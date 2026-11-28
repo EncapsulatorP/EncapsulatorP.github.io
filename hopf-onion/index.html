@@ -648,6 +648,11 @@
   .hud-top, .hud-bottom { --ink: #f6f5ff; --muted: #c6d1e8; --lilac: #c5bbff; }
   button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid #284cad; outline-offset: 2px; }
   @media (prefers-reduced-motion: reduce) { button { transition: none; } .btn-steroid.pulsing { animation: none; } }
+  html.zho-embedded body { min-height: 0; }
+  html.zho-embedded .canvas-stage { height: clamp(390px, 52vw, 600px); }
+  html.zho-embedded .app-shell { padding: 12px; }
+  .card a { color: #284cad !important; }
+  .hud-formula { color: #c5bbff; }
 </style>
 </head>
 <body>
@@ -1695,6 +1700,20 @@ window.onload = function () {
   selectBrick(0, false);
   syncUI();
   requestAnimationFrame(animate);
+  if (window.parent !== window) {
+    document.documentElement.classList.add("zho-embedded");
+    let previousHeight = 0;
+    const shell = document.querySelector(".app-shell");
+    const reportHeight = () => {
+      const height = Math.ceil(shell.getBoundingClientRect().height);
+      if (height !== previousHeight) {
+        previousHeight = height;
+        window.parent.postMessage({type:"encapsulatorp:zho-height",height}, "https://encapsulatorp.github.io");
+      }
+    };
+    new ResizeObserver(reportHeight).observe(shell);
+    reportHeight();
+  }
 };
 </script>
 </body>
