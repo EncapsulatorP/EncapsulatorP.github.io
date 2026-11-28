@@ -1,34 +1,1667 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ZHO · Hopf Onion Bakery</title><style>
-*{box-sizing:border-box}body{margin:auto;max-width:1200px;padding:24px;background:#faf9f6;color:#242136;font:16px/1.5 system-ui}h1{font-size:clamp(2rem,5vw,4rem);line-height:1;margin:16px 0}a{color:#6946a5}small{color:#655e70}.layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:16px}canvas{width:100%;display:block;background:#101322;border-radius:16px;touch-action:none}aside,details{border:1px solid #dcd7e4;border-radius:12px;padding:16px}label{display:block;margin:12px 0}input[type=range]{width:100%;accent-color:#e88b22}button,select{font:inherit;padding:8px;border:1px solid #b9a9d1;border-radius:8px;background:white;color:#242136;cursor:pointer}button[aria-pressed=true]{background:#ffe1a1}output{font-family:monospace}details{margin:12px 0}summary{cursor:pointer;font-weight:bold}@media(max-width:760px){.layout{grid-template-columns:1fr}}</style>
-<a href="../#atlas">← EncapsulatorP atlas</a><header><small>EXPLORATORY LAB / ZHO 01</small><h1>Hopf Onion Bakery</h1><p>Two arithmetic rails. A brick for each sampled transition. Turn their tails into linked circles, then stack the circles into an onion of tori. Zero edible calories.</p></header>
-<div class="layout"><section><canvas id="view" width="960" height="650" aria-label="Projected arithmetic bricks and Hopf fibre tails"></canvas><p id="readout" aria-live="polite"></p><p><span style="color:#a65500">■ n/2</span> &nbsp; <span style="color:#6946a5">■ 3n+1</span> · Drag to rotate. Click a brick to inspect its integer.</p><p id="inspect" aria-live="polite">Select a brick.</p></section><aside><b>Choose your pastry</b><p><button id="rails">Rails</button> <button id="donut">Donut</button> <button id="onion">Onion</button></p><button id="play" aria-pressed="false">Play</button> <button id="reset">Reset</button>
-<label>Fold <output id="fo"></output><input id="fold" type="range" min="0" max="1" step=".01" value="1"></label>
-<label>Layers <output id="lo"></output><input id="layers" type="range" min="1" max="8" value="4"></label>
-<label>Tail length <output id="to"></output><input id="tail" type="range" min="0" max="1" step=".01" value="1"></label>
-<label>Phase<input id="phase" type="range" min="0" max="6.283185" step=".01" value="0"></label>
-<label>Camera<input id="camera" type="range" min="0" max="6.283185" step=".01" value=".55"></label>
-<label>Phase law<select id="law"><option value="uniform">Uniform</option><option value="remainder">Remainder mod 7</option><option value="valuation">v₂(3n+1) for odd n</option></select></label>
-<label>Brick radius (S³ units)<input id="radius" type="range" min="0" max=".12" step=".001" value=".008"></label><p id="clearance"></p></aside></div>
-<details open><summary>Why an onion, not just a donut?</summary><p>A fixed η gives a Clifford torus in S³; varying the relative phase φ samples its Hopf circles. Several η values give nested tori after stereographic projection. The two colours share each shell but occupy distinct fibres.</p></details>
-<details><summary>The exact mathematics</summary><p>z=(cos η e^{it}, sin η e^{i(t+φ)}). Multiplication of both coordinates by e^{is} preserves H(z)=(2z₁ conjugate(z₂), |z₁|²−|z₂|²). Distinct fibres have absolute linking number 1. The minimum chordal distance between two full circles in S³ is sqrt(2−2|⟨u,v⟩|), where u,v are their unit complex representatives. Radius below half the global minimum guarantees disjoint chordal neighbourhoods. Screen bricks are glyphs, not physical solids.</p></details>
-<details><summary>What is arithmetic and what did we choose?</summary><p>Samples are regenerated from the Collatz rules, not digitized from the screenshot. For each colour we take 12 integer samples per layer, with logarithmically increasing n adjusted to the relevant parity. The branch gap at equal continuous x is log₁₀(6+2·10⁻ˣ). The assignment to torus and fibre coordinates is a designed embedding, not a Collatz theorem. Intermediate folding is a visual interpolation, not an isotopy. Remainder and valuation change phase speed only. No convergence claim.</p></details>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZHO Cerebral · Hopf Onion-to-Brain Engine</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #080710;
+    --panel: #12101e;
+    --panel-elev: #19162a;
+    --border: #2b2645;
+    --border-bright: #453c6e;
+    --ink: #f6f1ff;
+    --muted: #a69ec2;
+    --orange: #ff6a00;
+    --amber: #ffb000;
+    --lilac: #c792ff;
+    --uv: #7b2cff;
+    --lemon: #f4ff4d;
+    --crimson: #ff3864;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.45;
+    overflow-x: hidden;
+  }
+
+  body {
+    background:
+      radial-gradient(ellipse at 18% 0%, rgba(123, 44, 255, 0.14), transparent 46%),
+      radial-gradient(ellipse at 86% 8%, rgba(255, 106, 0, 0.11), transparent 44%),
+      var(--bg);
+    min-height: 100vh;
+  }
+
+  .app-shell {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: clamp(12px, 2.2vw, 24px);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  /* Header */
+  header.topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 18px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  }
+
+  .brand-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .brand-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .pill {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 9px;
+    border-radius: 999px;
+    border: 1px solid rgba(199, 146, 255, 0.45);
+    background: rgba(123, 44, 255, 0.18);
+    color: var(--lilac);
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(1.2rem, 2.3vw, 1.65rem);
+    font-weight: 750;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+
+  .subtitle {
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  .header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* Buttons & Inputs */
+  button {
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink);
+    background: var(--panel-elev);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 8px 12px;
+    cursor: pointer;
+    transition: border-color 0.16s ease, background 0.16s ease, transform 0.12s ease, box-shadow 0.16s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  button:hover {
+    border-color: var(--lilac);
+    background: #221d38;
+  }
+
+  button:active {
+    transform: translateY(1px);
+  }
+
+  button:focus-visible, input:focus-visible {
+    outline: 2px solid var(--lemon);
+    outline-offset: 2px;
+  }
+
+  button.active, button[aria-pressed="true"] {
+    background: rgba(123, 44, 255, 0.25);
+    border-color: var(--lilac);
+    color: var(--ink);
+  }
+
+  .btn-steroid {
+    background: linear-gradient(135deg, rgba(255, 106, 0, 0.28), rgba(244, 255, 77, 0.18));
+    border-color: var(--amber);
+    color: var(--lemon);
+    font-family: var(--mono);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    box-shadow: 0 0 18px rgba(255, 176, 0, 0.18);
+  }
+
+  .btn-steroid:hover {
+    border-color: var(--lemon);
+    background: linear-gradient(135deg, rgba(255, 106, 0, 0.42), rgba(244, 255, 77, 0.28));
+    box-shadow: 0 0 24px rgba(244, 255, 77, 0.3);
+  }
+
+  .btn-steroid.pulsing {
+    animation: steroidPulse 0.42s ease-out;
+  }
+
+  @keyframes steroidPulse {
+    0% { box-shadow: 0 0 0 0 rgba(244, 255, 77, 0.75); transform: scale(1.03); }
+    100% { box-shadow: 0 0 0 14px rgba(244, 255, 77, 0); transform: scale(1); }
+  }
+
+  .btn-mini {
+    padding: 6px 10px;
+    font-size: 11.5px;
+    font-family: var(--mono);
+    color: var(--muted);
+  }
+
+  .btn-lemon {
+    border-color: rgba(244, 255, 77, 0.5);
+    background: rgba(244, 255, 77, 0.12);
+    color: var(--lemon);
+    font-family: var(--mono);
+  }
+
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--amber);
+    cursor: pointer;
+    height: 6px;
+  }
+
+  input[type="checkbox"] {
+    accent-color: var(--orange);
+    width: 15px;
+    height: 15px;
+    cursor: pointer;
+  }
+
+  /* Stage Selector Strip */
+  .stage-strip {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .stage-btn {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 8px 10px;
+    text-align: left;
+    border-radius: 10px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    gap: 2px;
+  }
+
+  .stage-btn .s-num {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+  }
+
+  .stage-btn .s-name {
+    font-size: 12px;
+    font-weight: 650;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 100%;
+  }
+
+  .stage-btn.active {
+    background: linear-gradient(180deg, rgba(123, 44, 255, 0.24), rgba(255, 106, 0, 0.14));
+    border-color: var(--amber);
+    box-shadow: 0 0 14px rgba(255, 176, 0, 0.14);
+  }
+
+  .stage-btn.active .s-num {
+    color: var(--lemon);
+  }
+
+  /* Main Grid */
+  .workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 14px;
+    align-items: start;
+  }
+
+  /* Viewport Card */
+  .viewport-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .canvas-stage {
+    position: relative;
+    width: 100%;
+    height: clamp(420px, 60vh, 640px);
+    background: radial-gradient(ellipse at 50% 45%, #151128 0%, #080710 78%);
+    cursor: grab;
+    touch-action: none;
+  }
+
+  .canvas-stage:active {
+    cursor: grabbing;
+  }
+
+  canvas#viewport {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  /* Floating HUD Overlays inside Canvas */
+  .hud-top {
+    position: absolute;
+    inset: 12px 12px auto 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    pointer-events: none;
+    flex-wrap: wrap;
+  }
+
+  .hud-box {
+    background: rgba(12, 10, 22, 0.82);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 12px;
+    max-width: 100%;
+  }
+
+  .hud-stage-title {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .hud-formula {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--lilac);
+    margin-top: 3px;
+  }
+
+  .badge {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .badge-isotopy {
+    background: rgba(244, 255, 77, 0.14);
+    border: 1px solid rgba(244, 255, 77, 0.55);
+    color: var(--lemon);
+  }
+
+  .badge-surgery {
+    background: rgba(255, 56, 100, 0.16);
+    border: 1px solid rgba(255, 56, 100, 0.65);
+    color: #ff85a1;
+  }
+
+  .badge-crit {
+    background: rgba(255, 106, 0, 0.22);
+    border: 1px solid var(--orange);
+    color: var(--lemon);
+    display: none;
+  }
+
+  .badge-crit.visible {
+    display: inline-flex;
+  }
+
+  .hud-bottom {
+    position: absolute;
+    inset: auto 12px 12px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 10px;
+    pointer-events: none;
+    flex-wrap: wrap;
+  }
+
+  .legend-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    background: rgba(12, 10, 22, 0.8);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 6px 10px;
+  }
+
+  .swatch {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 2px;
+    margin-right: 4px;
+    vertical-align: middle;
+  }
+
+  /* Scrubber Bar under Canvas */
+  .scrubber-bar {
+    padding: 12px 16px;
+    border-top: 1px solid var(--border);
+    background: rgba(18, 16, 30, 0.95);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .scrubber-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .scrubber-slider-wrap {
+    flex: 1 1 240px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .mono-out {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--lemon);
+    min-width: 48px;
+    text-align: right;
+  }
+
+  .toggle-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  .toggle-row label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  /* Sidebar */
+  aside.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 16px;
+  }
+
+  .card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .card h2 {
+    margin: 0;
+    font-size: 13px;
+    font-family: var(--mono);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--lilac);
+  }
+
+  .steroid-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .steroid-btn-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .steroid-btn-row .btn-steroid {
+    flex: 1;
+    padding: 10px 12px;
+  }
+
+  .slider-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  /* Invariants Grid */
+  .inv-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .inv-cell {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 8px 10px;
+  }
+
+  .inv-lbl {
+    font-family: var(--mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+  }
+
+  .inv-val {
+    font-family: var(--mono);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-top: 2px;
+  }
+
+  .inv-val.orange { color: var(--orange); }
+  .inv-val.amber { color: var(--amber); }
+  .inv-val.lilac { color: var(--lilac); }
+  .inv-val.lemon { color: var(--lemon); }
+
+  /* Inspector */
+  .inspector-body {
+    font-size: 12.5px;
+    color: var(--muted);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .inspector-kv {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 4px 12px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 9px 10px;
+  }
+
+  .inspector-kv dt {
+    color: var(--muted);
+  }
+
+  .inspector-kv dd {
+    margin: 0;
+    color: var(--ink);
+    text-align: right;
+  }
+
+  .extremes-list {
+    display: grid;
+    gap: 6px;
+    margin-top: 4px;
+  }
+
+  .extreme-btn {
+    justify-content: space-between;
+    padding: 7px 10px;
+    font-size: 11.5px;
+    font-family: var(--mono);
+    background: var(--bg);
+  }
+
+  .extreme-btn span.tag {
+    color: var(--amber);
+  }
+
+  .help-foot {
+    font-size: 11.5px;
+    color: var(--muted);
+    font-family: var(--mono);
+    text-align: center;
+    padding-bottom: 8px;
+  }
+
+  @media (max-width: 1040px) {
+    .workspace {
+      grid-template-columns: 1fr;
+    }
+    .stage-strip {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 600px) {
+    .stage-strip {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .canvas-stage {
+      height: 390px;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <!-- Header -->
+  <header class="topbar">
+    <div class="brand-wrap">
+      <div class="brand-row">
+        <span class="pill">EncapsulatorP · Exploratory playground</span>
+        <h1>ZHO Cerebral · Hopf Onion-to-Brain Engine</h1>
+      </div>
+      <p class="subtitle">Reversible 7-stage visual transformation from Collatz phase-space rails to nested Hopf tori and a bilateral synaptic lattice.</p>
+    </div>
+    <div class="header-actions">
+      <button type="button" id="btn-play" aria-pressed="false">▶ Play Sequence</button>
+      <button type="button" id="btn-reverse" aria-pressed="false">⇄ Forward</button>
+      <button type="button" id="btn-reset-view">Reset View</button>
+    </div>
+  </header>
+
+  <!-- 7-Stage Selector Strip -->
+  <nav class="stage-strip" id="stage-strip" aria-label="7-Stage Topological Sequence"></nav>
+
+  <!-- Main Workspace -->
+  <div class="workspace">
+    <!-- Left: 3D Canvas & Scrubber -->
+    <section class="viewport-card" aria-label="3D Topological Viewport">
+      <div class="canvas-stage" id="canvas-stage">
+        <canvas id="viewport" tabindex="0" aria-label="3D Hopf Onion to Brain Engine. Drag to rotate, scroll to zoom, click any brick to inspect."></canvas>
+
+        <!-- Top HUD -->
+        <div class="hud-top">
+          <div class="hud-box">
+            <div class="hud-stage-title">
+              <span id="hud-stage-name">1 · Cascading Bricks</span>
+              <span id="hud-topo-badge" class="badge badge-isotopy">ISOTOPY · Topology Preserved</span>
+            </div>
+            <div class="hud-formula" id="hud-formula">(xₜ, yₜ) = (log₁₀ aₜ, log₁₀ aₜ₊₁)</div>
+          </div>
+          <div class="hud-box" style="display:flex;gap:8px;align-items:center;">
+            <span id="hud-crit-badge" class="badge badge-crit">λ ≥ 1 · Experimental setting</span>
+            <span style="font-family:var(--mono);font-size:11px;color:var(--muted);" id="hud-brick-count">0 bricks</span>
+          </div>
+        </div>
+
+        <!-- Bottom Legend -->
+        <div class="hud-bottom">
+          <div class="legend-row">
+            <span><i class="swatch" style="background:var(--orange)"></i>÷2 Left (V_L)</span>
+            <span><i class="swatch" style="background:var(--amber)"></i>High v₂(n)</span>
+            <span><i class="swatch" style="background:var(--lilac)"></i>3n+1 Right (V_R)</span>
+            <span><i class="swatch" style="background:var(--uv)"></i>Odd Lag</span>
+            <span><i class="swatch" style="background:var(--lemon)"></i>Synapse / Peak</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Continuous Reversible Morph Scrubber -->
+      <div class="scrubber-bar">
+        <div class="scrubber-row">
+          <div class="scrubber-slider-wrap">
+            <label for="morph-slider" style="font-family:var(--mono);font-size:12px;color:var(--muted);white-space:nowrap;">Morph s</label>
+            <input id="morph-slider" type="range" min="0" max="6" step="0.01" value="2.00" aria-label="Continuous Morph Stage">
+            <output id="morph-out" class="mono-out">2.00</output>
+          </div>
+        </div>
+        <div class="toggle-row">
+          <label><input type="checkbox" id="chk-cutaway"> Onion Cutaway (slice front half)</label>
+          <label><input type="checkbox" id="chk-strands" checked> Show orbit strands</label>
+          <label><input type="checkbox" id="chk-autorotate"> Auto-Orbit</label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right: Controls, Invariants & Brick Inspector -->
+    <aside class="sidebar">
+      <!-- Mathematical Steroids Card -->
+      <div class="card">
+        <div class="card-head">
+          <h2>Nonlinear Deformation</h2>
+          <span id="side-crit-badge" class="badge badge-crit">λ ≥ 1.00</span>
+        </div>
+        <div class="steroid-controls">
+          <div class="steroid-btn-row">
+            <button type="button" id="btn-steroid" class="btn-steroid">⚡ Supercharge the donut</button>
+            <button type="button" id="btn-steroid-reset" class="btn-mini" title="Reset λ to 0">Reset</button>
+          </div>
+          <div>
+            <div class="slider-label">
+              <span>Deformation strength λ</span>
+              <output id="lambda-out" style="font-family:var(--mono);color:var(--lemon);">0.45</output>
+            </div>
+            <input id="lambda-slider" type="range" min="0" max="1.50" step="0.01" value="0.00" aria-label="Deformation strength lambda">
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Topology & Invariants Card -->
+      <div class="card">
+        <div class="card-head">
+          <h2>Topology · model notes</h2>
+          <span id="side-topo-badge" class="badge badge-isotopy">ISOTOPY</span>
+        </div>
+        <div class="inv-grid">
+          <div class="inv-cell">
+            <div class="inv-lbl">Betti β₀ (Comp.)</div>
+            <div class="inv-val amber" id="inv-b0">4</div>
+          </div>
+          <div class="inv-cell">
+            <div class="inv-lbl">Betti β₁ (Loops)</div>
+            <div class="inv-val lilac" id="inv-b1">8</div>
+          </div>
+          <div class="inv-cell">
+            <div class="inv-lbl">Euler χ</div>
+            <div class="inv-val" id="inv-chi">0</div>
+          </div>
+          <div class="inv-cell">
+            <div class="inv-lbl">Boundary ∂M</div>
+            <div class="inv-val orange" id="inv-bd">∅ (Closed)</div>
+          </div>
+          <div class="inv-cell">
+            <div class="inv-lbl">Active λ</div>
+            <div class="inv-val lemon" id="inv-lam">0.45</div>
+          </div>
+          <div class="inv-cell">
+            <div class="inv-lbl">Active pulses</div>
+            <div class="inv-val lemon" id="inv-syn">0.0 Hz</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Selected Brick Inspector Card -->
+      <div class="card">
+        <div class="card-head">
+          <h2>Brick Inspector</h2>
+          <button type="button" id="btn-fire-selected" class="btn-mini btn-lemon" style="display:none;">Fire Jump</button>
+        </div>
+        <div class="inspector-body">
+          <dl class="inspector-kv" id="inspector-kv">
+            <dt>Transition</dt><dd id="insp-trans">Click any brick</dd>
+            <dt>Rule</dt><dd id="insp-rule">—</dd>
+            <dt>2-adic v₂(n)</dt><dd id="insp-v2">—</dd>
+            <dt>Hopf η_k</dt><dd id="insp-eta">—</dd>
+            <dt>Hemisphere</dt><dd id="insp-hemi">—</dd>
+          </dl>
+          <div style="font-family:var(--mono);font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;margin-top:2px;">Extreme Bricks</div>
+          <div class="extremes-list" id="extremes-list"></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="card"><p><a style="color:var(--lilac)" href="../#collatz">← Back to Collatz</a> · <a style="color:var(--lilac)" href="classic.html">Classic Hopf laboratory</a></p><h2>Play, then investigate</h2><p>Pick a stage, drag the bricks around, and click a brick to see its next Collatz value. The brain is a mathematical sculpture, not an anatomical model. The exact Collatz transitions and the standard Hopf lift are distinct from the designed morph. The drawn strands connect orbit samples, not necessarily a single Hopf fibre. The Betti values shown for undeformed donut/onion stages describe the ideal torus models, not measured brick topology. No isotopy, surgery, collision threshold or convergence is proved here. Pulses only follow sampled arithmetic successors.</p></div>
+  <div class="help-foot">
+    Drag to rotate · Scroll to zoom · Click any brick to inspect &amp; fire its Collatz synapse · Arrow keys rotate · + / − zoom
+  </div>
+</div>
+
 <script>
-'use strict';const $=id=>document.getElementById(id),C=$('view'),g=C.getContext('2d'),T=2*Math.PI,colors=['#ffb34a','#c0a0ff'];let running=false,clock=0,last=0,hit=[],dirty=true;
-const val=id=>Number($(id).value);
-function v2(n){let k=0;while(n%2===0){n/=2;k++}return k}
-function samples(L){return Array.from({length:24*L},(_,i)=>{let b=i%2,j=Math.floor(i/24),k=Math.floor(i/2)%12,u=(j*12+k)/(L*12-1),n=Math.round(10**(.4+4.5*u));n+= (b-n%2+2)%2;return {b,j,k,n,m:b?3*n+1:n/2,eta:.19+.49*(j+.5)/L,phi:T*(2*k+b)/24,u}})}
-function p(a,t){const s=Math.sin(a.eta),c=Math.cos(a.eta),d=1-s*Math.sin(t+a.phi);return [c*Math.cos(t)/d,c*Math.sin(t)/d,s*Math.cos(t+a.phi)/d]}
-function dist(a,b){const x=Math.cos(a.eta)*Math.cos(b.eta),y=Math.sin(a.eta)*Math.sin(b.eta),q=Math.hypot(x+y*Math.cos(a.phi-b.phi),y*Math.sin(a.phi-b.phi));return Math.sqrt(Math.max(0,2-2*Math.min(1,q)))}
-function draw(){let L=val('layers'),f=val('fold'),tail=val('tail'),ang=val('camera'),A=samples(L),segments=[],bricks=[];g.fillStyle='#101322';g.fillRect(0,0,960,650);
-function screen(a,t){let [x,y,z]=p(a,t),X=x*Math.cos(ang)+z*Math.sin(ang),Z=-x*Math.sin(ang)+z*Math.cos(ang),Y=.86*y-.51*Z;let x0=70+820*Math.log10(a.n)/5.5,y0=560-440*Math.log10(a.m)/5.5;return [x0*(1-f)+(480+X*128)*f,y0*(1-f)+(325-Y*128)*f,(.51*y+.86*Z)*f]}
-for(const a of A){let law=$('law').value,w=law==='remainder'?1+(a.n%7)/7:law==='valuation'&&a.b?1+v2(a.m)/4:1,t=val('phase')+clock*w+T*a.u+a.b*Math.PI;
-for(let k=0;k<64&&tail>0&&f>0;k++){let x=screen(a,t-tail*T*k/64),y=screen(a,t-tail*T*(k+1)/64);segments.push({x,y,z:(x[2]+y[2])/2,b:a.b,alpha:.22+.53*(1-k/64)})}bricks.push({...a,r:screen(a,t)})}
-segments.sort((a,b)=>a.z-b.z);for(const s of segments){g.globalAlpha=s.alpha*f;g.strokeStyle=colors[s.b];g.lineWidth=1.5;g.beginPath();g.moveTo(...s.x.slice(0,2));g.lineTo(...s.y.slice(0,2));g.stroke()}g.globalAlpha=1;hit=bricks.sort((a,b)=>a.r[2]-b.r[2]);for(const a of hit){let [x,y]=a.r;g.fillStyle=colors[a.b];g.fillRect(x-5,y-4,10,8);g.fillStyle='#ffffff88';g.fillRect(x-5,y-4,10,2)}
-let d=Infinity;for(let i=0;i<A.length;i++)for(let j=0;j<i;j++)d=Math.min(d,dist(A[i],A[j]));$('clearance').textContent='S³ clearance bound: '+(d-2*val('radius')).toFixed(5)+(d>2*val('radius')?' · disjoint envelopes':' · separation not guaranteed');$('readout').textContent=A.length+' bricks / '+L+' toroidal layers · '+(f===1?'Hopf coordinates':f===0?'arithmetic coordinates':'visual morph');$('fo').value=Math.round(f*100)+'%';$('lo').value=L;$('to').value=Math.round(tail*100)+'%'}
-function frame(t){if(running){clock+=Math.min(.05,(t-last)/1000)*.55;dirty=true}last=t;if(dirty){draw();dirty=false}requestAnimationFrame(frame)}
-function preset(f,l,t){$('fold').value=f;$('layers').value=l;$('tail').value=t;dirty=true}
-$('rails').onclick=()=>preset(0,4,0);$('donut').onclick=()=>preset(1,1,1);$('onion').onclick=()=>preset(1,4,1);$('reset').onclick=()=>{clock=0;running=false;$('play').textContent='Play';$('play').setAttribute('aria-pressed','false');$('phase').value=0;$('camera').value=.55;$('law').value='uniform';$('radius').value=.008;preset(1,4,1)};
-$('play').onclick=()=>{running=!running;$('play').textContent=running?'Pause':'Play';$('play').setAttribute('aria-pressed',String(running))};document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',()=>dirty=true));
-let down=null;C.addEventListener('pointerdown',e=>{down={x:e.clientX,a:val('camera'),m:false};C.setPointerCapture(e.pointerId)});C.addEventListener('pointermove',e=>{if(!down)return;let dx=e.clientX-down.x;if(Math.abs(dx)>4)down.m=true;if(down.m){$('camera').value=((down.a+dx*.01)%T+T)%T;dirty=true}});C.addEventListener('pointerup',e=>{if(down&&!down.m){let r=C.getBoundingClientRect(),x=(e.clientX-r.left)*960/r.width,y=(e.clientY-r.top)*650/r.height;let a=[...hit].reverse().find(a=>Math.hypot(a.r[0]-x,a.r[1]-y)<12);if(a)$('inspect').textContent=a.n+' → '+a.m+' · shell '+(a.j+1)+' · φ='+a.phi.toFixed(3)+' · remainder mod 7 = '+a.n%7}down=null});C.addEventListener('pointercancel',()=>down=null);
-requestAnimationFrame(frame);
-</script></html>
+"use strict";
+
+/* ============================================================================
+   1. STAGE DEFINITIONS & TOPOLOGICAL METADATA
+   ============================================================================ */
+const STAGES = [
+  {
+    id: 0,
+    short: "Cascading",
+    name: "1 · Cascading Bricks",
+    formula: "(xₜ, yₜ) = (log₁₀ aₜ, log₁₀ aₜ₊₁)",
+    preserved: true,
+    statusLabel: "BASELINE · ℝ² Phase Space",
+    b0: "2 rails",
+    b1: "0",
+    chi: "2",
+    bd: "Open ℝ²"
+  },
+  {
+    id: 1,
+    short: "Donut",
+    name: "2 · Single Hopf Donut",
+    formula: "π: S³ → ℝ³ on T²_{η₀}, η₀ = π/4",
+    preserved: false,
+    statusLabel: "SURGERY · Compactification ℝ² → T²",
+    b0: "1",
+    b1: "2",
+    chi: "0",
+    bd: "∅ (Closed)"
+  },
+  {
+    id: 2,
+    short: "Onion",
+    name: "3 · Nested Hopf Onion",
+    formula: "Foliation {T²_{η_k}}, η_k ∈ {0.34, 0.56, 0.80, 1.06}",
+    preserved: true,
+    statusLabel: "ISOTOPY · Foliated S³ Shells",
+    b0: "4 shells",
+    b1: "8",
+    chi: "0",
+    bd: "∅ (Closed)"
+  },
+  {
+    id: 3,
+    short: "Super Donut",
+    name: "4 · Super Donut",
+    formula: "Φ_λ(p) = p + λ·n(p)·[sin(3θ+2φ)+0.55cos(5θ−3φ)]",
+    preserved: true,
+    statusLabel: "ISOTOPY · Topology Preserved (λ < 1)",
+    b0: "4 shells",
+    b1: "8",
+    chi: "0",
+    bd: "∅ (Closed)"
+  },
+  {
+    id: 4,
+    short: "Cerebral",
+    name: "5 · ZHO Cerebral",
+    formula: "ℤ₂ Parity Split: M_L (÷2) ⊔ M_R (3n+1), x = 0 fissure",
+    preserved: false,
+    statusLabel: "SURGERY · Topology Modified (β₀: 1 → 2)",
+    b0: "2 (M_L⊔M_R)",
+    b1: "4",
+    chi: "0",
+    bd: "∅ (Closed)"
+  },
+  {
+    id: 5,
+    short: "Fractured",
+    name: "6 · Fractured Cerebral",
+    formula: "1-Manifold Meridian Cut → Open Escape Tails",
+    preserved: false,
+    statusLabel: "SURGERY · Topology Modified (Δχ ≠ 0)",
+    b0: "2 + tails",
+    b1: "2",
+    chi: "+2",
+    bd: "∂M ≠ ∅"
+  },
+  {
+    id: 6,
+    short: "Synaptic",
+    name: "7 · Synaptic Lattice",
+    formula: "G = (V_L ∪ V_R, E), Cross-Fissure Collatz Firing",
+    preserved: false,
+    statusLabel: "SURGERY · Bilateral Graph Overlay",
+    b0: "2 + E_syn",
+    b1: "2 + |E|",
+    chi: "Graph G",
+    bd: "∂M ≠ ∅"
+  }
+];
+
+const ETA_SHELLS = [0.34, 0.56, 0.80, 1.06];
+
+/* ============================================================================
+   2. COLLATZ ARITHMETIC BRICK ENGINE
+   ============================================================================ */
+function valuation2(n) {
+  let v = 0;
+  while (n > 0 && (n & 1) === 0) {
+    n = Math.floor(n / 2);
+    v++;
+  }
+  return v;
+}
+
+function buildCollatzDataset() {
+  // 28 diverse odd starting seeds up to 500
+  const seeds = [
+    27, 31, 41, 47, 55, 63, 71, 73, 83, 97,
+    103, 111, 127, 137, 151, 171, 193, 215, 231, 255,
+    271, 295, 313, 347, 377, 411, 455, 491
+  ];
+
+  const MAX_BRICKS = 740;
+  const bricks = [];
+  const valueToIndices = new Map();
+  const fibers = [];
+
+  for (let sIdx = 0; sIdx < seeds.length; sIdx++) {
+    if (bricks.length >= MAX_BRICKS) break;
+    let n = seeds[sIdx];
+    let step = 0;
+    const fiberIndices = [];
+
+    while (n > 1 && step < 42 && bricks.length < MAX_BRICKS) {
+      const isEven = (n % 2 === 0);
+      const next = isEven ? Math.floor(n / 2) : (3 * n + 1);
+      const v2 = isEven ? valuation2(n) : 0;
+      const logN = Math.log10(n);
+      const logNext = Math.log10(next);
+
+      // Stratum k in {0, 1, 2, 3} based on v2(n) and residue mod 6
+      let stratum;
+      if (isEven) {
+        stratum = Math.min(3, Math.max(0, v2 - 1));
+      } else {
+        stratum = (n % 6 === 1) ? 1 : (n % 6 === 5 ? 2 : 3);
+      }
+
+      // Base Hopf coordinates (theta = fiber angle, phi = phase along fiber)
+      const theta = (sIdx / seeds.length) * Math.PI * 2 + (isEven ? 0 : 0.11);
+      const phi = (step / 26) * Math.PI * 2 + (sIdx * 0.41);
+
+      // Escape tail designation for stage 5/6 (~16% of high-step or meridian bricks)
+      const isTail = (step >= 18 && (sIdx % 3 === 0)) || (Math.abs(Math.sin(phi - 1.2)) > 0.94 && step > 10);
+
+      const idx = bricks.length;
+      const brick = {
+        id: idx,
+        seed: seeds[sIdx],
+        fiberId: sIdx,
+        step,
+        n,
+        next,
+        isEven,
+        v2,
+        logN,
+        logNext,
+        stratum,
+        eta: ETA_SHELLS[stratum],
+        theta,
+        phi,
+        isTail,
+        targetIdx: -1,
+        // Precomputed stage positions [x, y, z]
+        pos: [],
+        // Normal for steroid deformation
+        norm: [0, 1, 0],
+        psi: Math.sin(3 * theta + 2 * phi) + 0.55 * Math.cos(5 * theta - 3 * phi)
+      };
+
+      bricks.push(brick);
+      fiberIndices.push(idx);
+
+      if (!valueToIndices.has(n)) valueToIndices.set(n, []);
+      valueToIndices.get(n).push(idx);
+
+      n = next;
+      step++;
+    }
+    if (fiberIndices.length > 1) fibers.push(fiberIndices);
+  }
+
+  // Link each brick to its Collatz target brick for cross-fissure synaptic firing
+  const evenBricks = [];
+  const oddBricks = [];
+  for (let i = 0; i < bricks.length; i++) {
+    if (bricks[i].isEven) evenBricks.push(i);
+    else oddBricks.push(i);
+  }
+
+  const crossFissureEdges = [];
+  for (let i = 0; i < bricks.length; i++) {
+    const b = bricks[i];
+    const candidates = valueToIndices.get(b.next);
+    if (candidates && candidates.length > 0) {
+      b.targetIdx = candidates[0];
+    } else { b.targetIdx = -1; }
+    if (b.targetIdx >= 0 && bricks[b.targetIdx].isEven !== b.isEven) {
+      crossFissureEdges.push([i, b.targetIdx]);
+    }
+  }
+
+  // Precompute exact 3D coordinates for all 7 stages
+  const maxLogN = Math.max(...bricks.map(b => b.logN), 4.5);
+
+  function hopfProject(eta, theta, phi, scale) {
+    const cE = Math.cos(eta);
+    const sE = Math.sin(eta);
+    const x1 = cE * Math.cos(phi);
+    const x2 = cE * Math.sin(phi);
+    const x3 = sE * Math.cos(theta + phi);
+    const x4 = sE * Math.sin(theta + phi);
+    // Stereographic projection S^3 -> R^3 with smooth denominator framing
+    const denom = 1 - x4;
+    return [
+      (x1 / denom) * scale,
+      (x3 / denom) * scale,
+      (x2 / denom) * scale
+    ];
+  }
+
+  for (let i = 0; i < bricks.length; i++) {
+    const b = bricks[i];
+
+    // Stage 0: Cascading Bricks (parallel Collatz rails)
+    const nx = (b.logN / maxLogN) * 2 - 1;
+    const ny = (b.logNext / (maxLogN + 0.5)) * 2 - 1;
+    const p0 = [
+      nx * 4.4,
+      ny * 2.8 + (b.isEven ? -0.35 : 0.45),
+      ((b.fiberId / seeds.length) - 0.5) * 1.4
+    ];
+
+    // Stage 1: Single Hopf Donut (eta0 = pi/4)
+    const p1 = hopfProject(Math.PI / 4, b.theta, b.phi, 2.05);
+
+    // Stage 2: Nested Hopf Onion (4 concentric shells eta_k)
+    const p2 = hopfProject(b.eta, b.theta, b.phi, 2.05);
+
+    // Outward normal estimate for Stage 3 (Super Donut)
+    const rLen = Math.hypot(p2[0], p2[1], p2[2]) || 1;
+    b.norm = [p2[0] / rLen, p2[1] / rLen, p2[2] / rLen];
+
+    // Stage 3 base is p2 (steroid displacement Phi_lambda is applied dynamically!)
+    const p3 = [p2[0], p2[1], p2[2]];
+
+    // Stage 4: ZHO Cerebral (Z_2 parity-split into bilateral hemispheres M_L and M_R)
+    const side = b.isEven ? -1 : 1; // Left = even (÷2), Right = odd (3n+1)
+    const u = b.phi; // longitudinal cortical angle
+    const v = b.theta; // transverse cortical angle
+    // Gyri / sulci cortical folding wave
+    const gyrus = 0.24 * Math.sin(5 * u + 3 * v) + 0.14 * Math.cos(7 * v - 2 * u);
+    const shellR = 0.72 + 0.28 * (b.stratum / 3);
+    const rx = (1.15 + gyrus) * shellR;
+    const ry = (1.55 + gyrus * 0.8) * shellR;
+    const rz = (2.15 + gyrus * 0.9) * shellR;
+
+    // Half-ellipsoid cortical lobes separated by central fissure along x = 0
+    const cx = side * (0.42 + Math.abs(Math.cos(v)) * rx * 1.35);
+    const cy = Math.sin(v) * ry * Math.sin(u * 0.5 + 0.8) + 0.18 * Math.cos(4 * u);
+    const cz = Math.cos(u) * rz;
+    const p4 = [cx, cy, cz];
+
+    // Stage 5: Fractured Cerebral (meridian cut releasing open escape tails)
+    let p5;
+    if (b.isTail) {
+      const tailProgress = Math.min(1, (b.step % 15) / 14 + 0.25);
+      const flare = 1.0 + tailProgress * 1.45;
+      p5 = [
+        cx * flare + side * (0.65 * tailProgress),
+        cy * (1 + 0.45 * tailProgress) + Math.sin(b.phi * 2) * 0.8 * tailProgress,
+        cz * (1 + 0.55 * tailProgress) + Math.cos(b.theta * 2) * 0.6 * tailProgress
+      ];
+    } else {
+      // Slight fissure widening & meridian tension
+      p5 = [cx + side * 0.14, cy, cz];
+    }
+
+    // Stage 6: Synaptic Lattice (same bilateral geometry as Stage 5, with graph overlay)
+    const p6 = [p5[0], p5[1], p5[2]];
+
+    b.pos = [p0, p1, p2, p3, p4, p5, p6];
+  }
+
+  return { bricks, fibers, crossFissureEdges };
+}
+
+const DATA = buildCollatzDataset();
+
+/* ============================================================================
+   3. APPLICATION STATE & DOM REFERENCES
+   ============================================================================ */
+const canvas = document.getElementById("viewport");
+const ctx = canvas.getContext("2d");
+const stageEl = document.getElementById("canvas-stage");
+
+const state = {
+  morph: 2.0,          // Start on Stage 2 (Hopf Onion) so user immediately sees the onion!
+  playing: false,
+  reverse: false,
+  lambda: 0.0,        // Steroid strength
+  cutaway: false,
+  showStrands: true,
+  autoRotate: false,
+  yaw: 0.42,
+  pitch: 0.36,
+  zoom: 1.0,
+  selectedIdx: -1,
+  time: 0,
+  // Synaptic pulses: { fromIdx, toIdx, t, speed, manual }
+  pulses: [],
+  fireRate: 0
+};
+
+let width = 800;
+let height = 520;
+let hitList = [];
+let pointer = null;
+
+// Build 7 Stage Buttons
+const stageStrip = document.getElementById("stage-strip");
+const stageButtons = STAGES.map((st) => {
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "stage-btn";
+  btn.innerHTML = `<span class="s-num">0${st.id + 1}</span><span class="s-name">${st.short}</span>`;
+  btn.addEventListener("click", () => {
+    state.morph = st.id;
+    state.playing = false;
+    syncUI();
+  });
+  stageStrip.appendChild(btn);
+  return btn;
+});
+
+// Populate Extreme Bricks in Inspector
+function populateExtremes() {
+  const list = document.getElementById("extremes-list");
+  const maxPeak = DATA.bricks.reduce((best, b) => (b.n > best.n ? b : best), DATA.bricks[0]);
+  const maxV2 = DATA.bricks.reduce((best, b) => (b.v2 > best.v2 ? b : best), DATA.bricks[0]);
+  const highOdd = DATA.bricks.filter(b => !b.isEven).reduce((best, b) => (b.next > best.next ? b : best), DATA.bricks[0]);
+
+  const picks = [
+    { label: `Peak n=${maxPeak.n}`, tag: maxPeak.isEven ? "÷2" : "3n+1", brick: maxPeak },
+    { label: `Max v₂=${maxV2.v2} (n=${maxV2.n})`, tag: "V_L", brick: maxV2 },
+    { label: `Odd Jump ${highOdd.n}→${highOdd.next}`, tag: "V_R", brick: highOdd }
+  ];
+
+  list.innerHTML = "";
+  picks.forEach((p) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "extreme-btn";
+    btn.innerHTML = `<span>${p.label}</span><span class="tag">${p.tag}</span>`;
+    btn.addEventListener("click", () => selectBrick(p.brick.id, true));
+    list.appendChild(btn);
+  });
+}
+
+function selectBrick(idx, fireSynapse = false) {
+  state.selectedIdx = idx;
+  const b = DATA.bricks[idx];
+  if (!b) return;
+
+  document.getElementById("insp-trans").textContent = `${b.n} → ${b.next}`;
+  document.getElementById("insp-rule").textContent = b.isEven ? "÷2 (Contractive)" : "3n+1 (Expansive)";
+  document.getElementById("insp-v2").textContent = String(b.v2);
+  document.getElementById("insp-eta").textContent = `k=${b.stratum} (η=${b.eta.toFixed(2)})`;
+  document.getElementById("insp-hemi").textContent = b.isEven ? "Left · V_L (Orange)" : "Right · V_R (Lilac)";
+  document.getElementById("btn-fire-selected").style.display = "inline-flex";
+
+  if (fireSynapse && b.targetIdx >= 0) {
+    state.pulses.push({
+      fromIdx: b.id,
+      toIdx: b.targetIdx,
+      t: 0,
+      speed: 1.15,
+      manual: true
+    });
+  }
+}
+
+/* ============================================================================
+   4. UI SYNCHRONIZATION
+   ============================================================================ */
+function syncUI() {
+  const s = state.morph;
+  const idx = Math.min(6, Math.max(0, Math.round(s)));
+  const st = STAGES[idx];
+
+  document.getElementById("morph-slider").value = s.toFixed(2);
+  document.getElementById("morph-out").textContent = s.toFixed(2);
+  document.getElementById("lambda-slider").value = state.lambda.toFixed(2);
+  document.getElementById("lambda-out").textContent = state.lambda.toFixed(2);
+  document.getElementById("inv-lam").textContent = state.lambda.toFixed(2);
+  document.getElementById("hud-brick-count").textContent = `${DATA.bricks.length} bricks`;
+
+  // Stage buttons
+  stageButtons.forEach((btn, i) => btn.classList.toggle("active", i === idx));
+
+  // Play & Reverse buttons
+  const playBtn = document.getElementById("btn-play");
+  playBtn.setAttribute("aria-pressed", String(state.playing));
+  playBtn.textContent = state.playing ? "⏸ Pause" : "▶ Play Sequence";
+
+  const revBtn = document.getElementById("btn-reverse");
+  revBtn.setAttribute("aria-pressed", String(state.reverse));
+  revBtn.textContent = state.reverse ? "⇄ Reverse" : "⇄ Forward";
+
+  // Critical steroid check
+  const isCrit = state.lambda >= 1.0;
+  document.getElementById("hud-crit-badge").classList.toggle("visible", isCrit);
+  document.getElementById("side-crit-badge").classList.toggle("visible", isCrit);
+
+  // Topology status
+  const hudBadge = document.getElementById("hud-topo-badge");
+  const sideBadge = document.getElementById("side-topo-badge");
+  const preserved = false;
+
+  hudBadge.className = "badge " + (preserved ? "badge-isotopy" : "badge-surgery");
+  hudBadge.textContent = "EXPLORATORY · Designed geometry";
+
+  sideBadge.className = "badge " + (preserved ? "badge-isotopy" : "badge-surgery");
+  sideBadge.textContent = "MODEL ONLY";
+
+  document.getElementById("hud-stage-name").textContent = st.name;
+  document.getElementById("hud-formula").textContent = st.formula;
+
+  document.getElementById("inv-b0").textContent = (s === 1 || s === 2) && state.lambda === 0 ? st.b0 : "Not measured";
+  document.getElementById("inv-b1").textContent = (s === 1 || s === 2) && state.lambda === 0 ? st.b1 : "Not measured";
+  document.getElementById("inv-chi").textContent = (s === 1 || s === 2) && state.lambda === 0 ? st.chi : "Not measured";
+  document.getElementById("inv-bd").textContent = (s === 1 || s === 2) && state.lambda === 0 ? st.bd : "Not measured";
+}
+
+/* ============================================================================
+   5. 3D PROJECTION & BRICK RENDERER
+   ============================================================================ */
+function lerp(a, b, t) {
+  return a + (b - a) * t;
+}
+
+function smoothstep(t) {
+  return t * t * (3 - 2 * t);
+}
+
+// Compute current 3D world position for brick b at morph s and steroid lambda
+function evalBrickPos(b, s, lam) {
+  const i0 = Math.min(5, Math.floor(s));
+  const i1 = Math.min(6, i0 + 1);
+  const f = smoothstep(s - i0);
+
+  const pA = b.pos[i0];
+  const pB = b.pos[i1];
+
+  let x = lerp(pA[0], pB[0], f);
+  let y = lerp(pA[1], pB[1], f);
+  let z = lerp(pA[2], pB[2], f);
+
+  // Apply nonlinear steroid diffeomorphism Phi_lambda(p) = p + lambda * n(p) * psi(theta, phi)
+  // Full strength around Stage 3 (Super Donut) and scales smoothly into Donut/Onion/Cerebral
+  const steroidWeight = (s >= 1.0 && s <= 5.5) ? (1.0 - Math.min(1, Math.abs(s - 3.0) / 2.6)) * 0.85 + 0.15 : (s > 0.2 ? 0.25 : 0);
+  if (lam > 0.001 && steroidWeight > 0) {
+    const disp = lam * steroidWeight * 0.72 * b.psi;
+    x += b.norm[0] * disp;
+    y += b.norm[1] * disp;
+    z += b.norm[2] * disp;
+  }
+
+  return [x, y, z];
+}
+
+function projectPoint(x, y, z, sy, cy, sp, cp, scale, cx, cy0) {
+  const rx = x * cy - z * sy;
+  const rz = x * sy + z * cy;
+  const ry = y * cp - rz * sp;
+  const depth = y * sp + rz * cp;
+  const persp = 9.5 / Math.max(2, 9.5 - depth * 0.65);
+  return [
+    cx + rx * scale * persp,
+    cy0 - ry * scale * persp,
+    depth,
+    persp
+  ];
+}
+
+// Draw a 3D faceted brick (oriented prism with top, left, right shading)
+function drawBrick3D(sx, sy, persp, isEven, v2, isTail, isSelected, energy) {
+  const w = Math.max(2.6, 5.4 * persp);
+  const h = Math.max(1.8, 3.2 * persp);
+  const d = Math.max(1.4, 2.4 * persp);
+
+  // Strictly citrus-ultraviolet palette (NO GREEN)
+  let topCol, sideCol, frontCol, strokeCol;
+  if (isSelected) {
+    topCol = "#f4ff4d";
+    frontCol = "#ffb000";
+    sideCol = "#ff6a00";
+    strokeCol = "#ffffff";
+  } else if (isTail && state.morph >= 4.4) {
+    topCol = "#f4ff4d";
+    frontCol = "#ffb000";
+    sideCol = "#ff6a00";
+    strokeCol = "#1b1429";
+  } else if (energy > 0.72 && state.lambda > 0.55) {
+    // High curvature peak under steroid deformation -> Electric Lemon
+    topCol = "#f4ff4d";
+    frontCol = isEven ? "#ffb000" : "#c792ff";
+    sideCol = isEven ? "#ff6a00" : "#7b2cff";
+    strokeCol = "#140f21";
+  } else if (isEven) {
+    // Acid Orange & Amber (÷2 / Left Hemisphere V_L), brightness scaled by v2(n)
+    const highV2 = v2 >= 3;
+    topCol = highV2 ? "#ffd24d" : "#ffb000";
+    frontCol = highV2 ? "#ff8c00" : "#ff6a00";
+    sideCol = "#b84300";
+    strokeCol = "#1a1118";
+  } else {
+    // Lilac & Ultraviolet (3n+1 / Right Hemisphere V_R)
+    topCol = "#d9b3ff";
+    frontCol = "#c792ff";
+    sideCol = "#7b2cff";
+    strokeCol = "#150e24";
+  }
+
+  // Top face
+  ctx.beginPath();
+  ctx.moveTo(sx, sy - h);
+  ctx.lineTo(sx + w, sy - h + d * 0.5);
+  ctx.lineTo(sx, sy - h + d);
+  ctx.lineTo(sx - w, sy - h + d * 0.5);
+  ctx.closePath();
+  ctx.fillStyle = topCol;
+  ctx.fill();
+  ctx.strokeStyle = strokeCol;
+  ctx.lineWidth = isSelected ? 1.4 : 0.65;
+  ctx.stroke();
+
+  // Left-front face
+  ctx.beginPath();
+  ctx.moveTo(sx - w, sy - h + d * 0.5);
+  ctx.lineTo(sx, sy - h + d);
+  ctx.lineTo(sx, sy + h);
+  ctx.lineTo(sx - w, sy + h - d * 0.5);
+  ctx.closePath();
+  ctx.fillStyle = frontCol;
+  ctx.fill();
+  ctx.stroke();
+
+  // Right-front face
+  ctx.beginPath();
+  ctx.moveTo(sx + w, sy - h + d * 0.5);
+  ctx.lineTo(sx, sy - h + d);
+  ctx.lineTo(sx, sy + h);
+  ctx.lineTo(sx + w, sy + h - d * 0.5);
+  ctx.closePath();
+  ctx.fillStyle = sideCol;
+  ctx.fill();
+  ctx.stroke();
+}
+
+function renderFrame(dt) {
+  if (!width || !height) return;
+
+  // Update animation timers
+  state.time += dt;
+  if (state.autoRotate && !pointer) {
+    state.yaw += dt * 0.24;
+  }
+  if (state.playing) {
+    const dir = state.reverse ? -1 : 1;
+    state.morph += dir * dt * 0.42;
+    if (state.morph >= 6.0) {
+      state.morph = 6.0;
+      state.reverse = true;
+    } else if (state.morph <= 0.0) {
+      state.morph = 0.0;
+      state.reverse = false;
+    }
+    syncUI();
+  }
+
+  // Spawn synaptic pulses in Stage 6 (Synaptic Lattice)
+  const synWeight = Math.max(0, Math.min(1, state.morph - 5.15));
+  if (synWeight > 0.05 && DATA.crossFissureEdges.length > 0) {
+    if (Math.random() < dt * 11 * synWeight && state.pulses.length < 28) {
+      const edge = DATA.crossFissureEdges[Math.floor(Math.random() * DATA.crossFissureEdges.length)];
+      state.pulses.push({
+        fromIdx: edge[0],
+        toIdx: edge[1],
+        t: 0,
+        speed: 0.9 + Math.random() * 0.7,
+        manual: false
+      });
+    }
+  }
+
+  // Advance pulses
+  let activeCount = 0;
+  for (let i = state.pulses.length - 1; i >= 0; i--) {
+    state.pulses[i].t += dt * state.pulses[i].speed;
+    if (state.pulses[i].t >= 1.0) {
+      state.pulses.splice(i, 1);
+    } else {
+      activeCount++;
+    }
+  }
+  document.getElementById("inv-syn").textContent = String(activeCount);
+
+  // Clear canvas
+  ctx.clearRect(0, 0, width, height);
+
+  const cx = width * 0.5;
+  const cy0 = height * 0.52;
+  const scale = Math.min(width, height) * 0.085 * state.zoom;
+  const sy = Math.sin(state.yaw);
+  const cy = Math.cos(state.yaw);
+  const sp = Math.sin(state.pitch);
+  const cp = Math.cos(state.pitch);
+
+  // Subtle central fissure plane guide in Cerebral stages (s >= 3.6)
+  if (state.morph >= 3.6) {
+    const fAlpha = Math.min(0.22, (state.morph - 3.6) * 0.2);
+    const pTop = projectPoint(0, 2.5, 0, sy, cy, sp, cp, scale, cx, cy0);
+    const pBot = projectPoint(0, -2.5, 0, sy, cy, sp, cp, scale, cx, cy0);
+    ctx.beginPath();
+    ctx.moveTo(pTop[0], pTop[1]);
+    ctx.lineTo(pBot[0], pBot[1]);
+    ctx.strokeStyle = `rgba(244, 255, 77, ${fAlpha.toFixed(3)})`;
+    ctx.setLineDash([4, 5]);
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+
+  // Evaluate and project all bricks
+  const projected = new Array(DATA.bricks.length);
+  const drawList = [];
+
+  for (let i = 0; i < DATA.bricks.length; i++) {
+    const b = DATA.bricks[i];
+    const [wx, wy, wz] = evalBrickPos(b, state.morph, state.lambda);
+    const pr = projectPoint(wx, wy, wz, sy, cy, sp, cp, scale, cx, cy0);
+    projected[i] = { wx, wy, wz, sx: pr[0], sy: pr[1], depth: pr[2], persp: pr[3] };
+
+    // Onion cutaway slices open the front half (wz > 0.15 in rotated/world space)
+    if (state.cutaway && pr[2] > 0.25 && state.morph >= 1.2 && state.morph <= 3.8) {
+      continue;
+    }
+    drawList.push(i);
+  }
+
+  // Draw faint Hopf / Fiber guide strands
+  if (state.showStrands) {
+    ctx.lineWidth = 0.85;
+    for (let f = 0; f < DATA.fibers.length; f++) {
+      const fIds = DATA.fibers[f];
+      ctx.beginPath();
+      let started = false;
+      for (let k = 0; k < fIds.length; k++) {
+        const id = fIds[k];
+        const p = projected[id];
+        if (state.cutaway && p.depth > 0.25 && state.morph >= 1.2 && state.morph <= 3.8) {
+          started = false;
+          continue;
+        }
+        if (!started) {
+          ctx.moveTo(p.sx, p.sy);
+          started = true;
+        } else {
+          ctx.lineTo(p.sx, p.sy);
+        }
+      }
+      ctx.strokeStyle = (f % 2 === 0) ? "rgba(255, 176, 0, 0.16)" : "rgba(199, 146, 255, 0.18)";
+      ctx.stroke();
+    }
+  }
+
+  // Depth sort back-to-front
+  drawList.sort((a, b) => projected[a].depth - projected[b].depth);
+
+  // Render 3D bricks
+  hitList = [];
+  for (let i = 0; i < drawList.length; i++) {
+    const id = drawList[i];
+    const b = DATA.bricks[id];
+    const p = projected[id];
+    const isSel = (id === state.selectedIdx);
+    const energy = Math.abs(b.psi);
+
+    drawBrick3D(p.sx, p.sy, p.persp, b.isEven, b.v2, b.isTail, isSel, energy);
+
+    hitList.push({
+      id,
+      sx: p.sx,
+      sy: p.sy,
+      r: Math.max(7, 8 * p.persp)
+    });
+  }
+
+  // Render Cross-Fissure Synaptic Lattice Arcs & Travelling Electric Lemon Pulses
+  if (state.pulses.length > 0) {
+    for (let i = 0; i < state.pulses.length; i++) {
+      const pulse = state.pulses[i];
+      const pA = projected[pulse.fromIdx];
+      const pB = projected[pulse.toIdx];
+      if (!pA || !pB) continue;
+
+      // Arching Bezier control point lifting across the central fissure
+      const midX = (pA.sx + pB.sx) * 0.5;
+      const midY = (pA.sy + pB.sy) * 0.5 - 38 * state.zoom;
+
+      ctx.beginPath();
+      ctx.moveTo(pA.sx, pA.sy);
+      ctx.quadraticCurveTo(midX, midY, pB.sx, pB.sy);
+      ctx.strokeStyle = pulse.manual ? "rgba(244, 255, 77, 0.85)" : "rgba(244, 255, 77, 0.34)";
+      ctx.lineWidth = pulse.manual ? 2.2 : 1.15;
+      ctx.stroke();
+
+      // Travelling signal spark at parameter t
+      const t = pulse.t;
+      const omt = 1 - t;
+      const qx = omt * omt * pA.sx + 2 * omt * t * midX + t * t * pB.sx;
+      const qy = omt * omt * pA.sy + 2 * omt * t * midY + t * t * pB.sy;
+
+      ctx.beginPath();
+      ctx.arc(qx, qy, pulse.manual ? 4.8 : 3.2, 0, Math.PI * 2);
+      ctx.fillStyle = "#f4ff4d";
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(qx, qy, pulse.manual ? 10 : 6.5, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(244, 255, 77, 0.25)";
+      ctx.fill();
+    }
+  }
+}
+
+/* ============================================================================
+   6. INTERACTION & EVENT LISTENERS
+   ============================================================================ */
+function resizeCanvas() {
+  const rect = stageEl.getBoundingClientRect();
+  width = rect.width;
+  height = rect.height;
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  canvas.width = Math.round(width * dpr);
+  canvas.height = Math.round(height * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+
+function clamp(v, lo, hi) {
+  return Math.max(lo, Math.min(hi, v));
+}
+
+// Pointer drag & click-to-inspect
+canvas.addEventListener("pointerdown", (e) => {
+  if (pointer) return;
+  pointer = { id: e.pointerId, x: e.clientX, y: e.clientY, dist: 0 };
+  canvas.setPointerCapture(e.pointerId);
+});
+
+canvas.addEventListener("pointermove", (e) => {
+  if (!pointer || pointer.id !== e.pointerId) return;
+  const dx = e.clientX - pointer.x;
+  const dy = e.clientY - pointer.y;
+  pointer.x = e.clientX;
+  pointer.y = e.clientY;
+  pointer.dist += Math.abs(dx) + Math.abs(dy);
+  if (pointer.dist < 4) return;
+  state.yaw += dx * 0.008;
+  state.pitch = clamp(state.pitch + dy * 0.008, -1.35, 1.35);
+});
+
+canvas.addEventListener("pointerup", (e) => {
+  if (!pointer || pointer.id !== e.pointerId) return;
+  if (pointer.dist < 6) {
+    const rect = canvas.getBoundingClientRect();
+    const mx = e.clientX - rect.left;
+    const my = e.clientY - rect.top;
+    // Search front-to-back
+    for (let i = hitList.length - 1; i >= 0; i--) {
+      const h = hitList[i];
+      if (Math.hypot(h.sx - mx, h.sy - my) <= h.r) {
+        selectBrick(h.id, true);
+        break;
+      }
+    }
+  }
+  pointer = null;
+});
+
+canvas.addEventListener("pointercancel", () => { pointer = null; });
+
+canvas.addEventListener("wheel", (e) => {
+  e.preventDefault();
+  state.zoom = clamp(state.zoom * Math.exp(-e.deltaY * 0.001), 0.45, 2.8);
+}, { passive: false });
+
+canvas.addEventListener("keydown", (e) => {
+  if (e.key === "ArrowLeft") { state.yaw -= 0.12; e.preventDefault(); }
+  else if (e.key === "ArrowRight") { state.yaw += 0.12; e.preventDefault(); }
+  else if (e.key === "ArrowUp") { state.pitch = clamp(state.pitch - 0.12, -1.35, 1.35); e.preventDefault(); }
+  else if (e.key === "ArrowDown") { state.pitch = clamp(state.pitch + 0.12, -1.35, 1.35); e.preventDefault(); }
+  else if (e.key === "+" || e.key === "=") { state.zoom = clamp(state.zoom + 0.12, 0.45, 2.8); e.preventDefault(); }
+  else if (e.key === "-") { state.zoom = clamp(state.zoom - 0.12, 0.45, 2.8); e.preventDefault(); }
+});
+
+// Controls
+document.getElementById("morph-slider").addEventListener("input", (e) => {
+  state.morph = parseFloat(e.target.value);
+  state.playing = false;
+  syncUI();
+});
+
+document.getElementById("lambda-slider").addEventListener("input", (e) => {
+  state.lambda = parseFloat(e.target.value);
+  syncUI();
+});
+
+document.getElementById("btn-steroid").addEventListener("click", (e) => {
+  const btn = e.currentTarget;
+  btn.classList.remove("pulsing");
+  void btn.offsetWidth; // trigger reflow
+  btn.classList.add("pulsing");
+
+  state.lambda = state.lambda >= 1.45 ? 0.35 : Math.min(1.50, +(state.lambda + 0.35).toFixed(2));
+  if (state.morph < 1.0) state.morph = 3.0; // Jump to Super Donut if on flat rails
+  syncUI();
+});
+
+document.getElementById("btn-steroid-reset").addEventListener("click", () => {
+  state.lambda = 0.0;
+  syncUI();
+});
+
+document.getElementById("btn-play").addEventListener("click", () => {
+  state.playing = !state.playing;
+  syncUI();
+});
+
+document.getElementById("btn-reverse").addEventListener("click", () => {
+  state.reverse = !state.reverse;
+  syncUI();
+});
+
+document.getElementById("btn-reset-view").addEventListener("click", () => {
+  state.yaw = 0.42;
+  state.pitch = 0.36;
+  state.zoom = 1.0;
+});
+
+document.getElementById("chk-cutaway").addEventListener("change", (e) => {
+  state.cutaway = e.target.checked;
+});
+
+document.getElementById("chk-strands").addEventListener("change", (e) => {
+  state.showStrands = e.target.checked;
+});
+
+document.getElementById("chk-autorotate").addEventListener("change", (e) => {
+  state.autoRotate = e.target.checked;
+});
+
+document.getElementById("btn-fire-selected").addEventListener("click", () => {
+  if (state.selectedIdx >= 0) selectBrick(state.selectedIdx, true);
+});
+
+/* ============================================================================
+   7. BOOTSTRAP & 60FPS LOOP
+   ============================================================================ */
+let lastTime = 0;
+function animate(ts) {
+  if (!lastTime) lastTime = ts;
+  const dt = Math.min(0.05, (ts - lastTime) / 1000);
+  lastTime = ts;
+  renderFrame(dt);
+  requestAnimationFrame(animate);
+}
+
+window.onload = function () {
+  new ResizeObserver(resizeCanvas).observe(stageEl);
+  resizeCanvas();
+  populateExtremes();
+  selectBrick(0, false);
+  syncUI();
+  requestAnimationFrame(animate);
+};
+</script>
+</body>
+</html>
