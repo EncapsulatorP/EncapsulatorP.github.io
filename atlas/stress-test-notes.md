@@ -46,7 +46,7 @@ coefficients and the right side using linear factors, truncating both exactly.
 integer coefficients. The discriminant $-23$ of $x^3-x-1$ is a separate fact;
 sharing the number 23 does not establish another correspondence.
 
-[Existing coefficient argument](../paper-atlas-preview.html#buried-ramanujan-23)
+[Existing coefficient argument](https://encapsulatorp.github.io/#buried-ramanujan-23)
 and its [Wilton source](https://gaetan.chenevier.perso.math.cnrs.fr/GT/wilton.pdf).
 
 <a id="rudinshapiro-circle-energy"></a>
@@ -71,7 +71,7 @@ The script reports the largest normalized error over its finite angle/depth
 grid. **Boundary:** the multiplier has modulus one only on the circle. The
 energy identity does not say that every root of either polynomial lies there.
 
-[Existing recurrence and proof](../paper-atlas-preview.html#buried-shapiro-rings);
+[Existing recurrence and proof](https://encapsulatorp.github.io/#buried-shapiro-rings);
 [Balister et al., *Flat Littlewood Polynomials*, §3](https://annals.math.princeton.edu/wp-content/uploads/annals-v192-n3-p06-s.pdf).
 
 <a id="the-210-wheel-product"></a>
@@ -81,7 +81,7 @@ There are $\varphi(210)=(2-1)(3-1)(5-1)(7-1)=48$ coprime remainder classes.
 Every prime greater than 7 belongs to exactly one. Hence, for $\Re s>1$,
 
 $$
-\prod_{\gcd(r,210)=1}\;
+\prod_{\gcd(r,210)=1}\quad
 \prod_{p\equiv r\pmod{210}}(1-p^{-s})^{-1}
 =\zeta(s)\prod_{p\mid210}(1-p^{-s}).
 $$
@@ -94,7 +94,7 @@ cutoff on both sides, including the four small-prime factors where required.
 against the full zeta function. The wheel is also only a candidate filter:
 $121=11^2$ survives it.
 
-[Existing wheel argument](../paper-atlas-preview.html#buried-euler-wheel);
+[Existing wheel argument](https://encapsulatorp.github.io/#buried-euler-wheel);
 [NIST DLMF 25.15.2, Euler products](https://dlmf.nist.gov/25.15.E2).
 
 <a id="critical-tower-next-order-term"></a>
@@ -134,7 +134,7 @@ $C=C(x_0)$,
 
 $$
 z_n=\frac n2+\frac{\log n}{6}+C
-+O\!\left(\frac{\log n}{n}\right).
++O\left(\frac{\log n}{n}\right).
 $$
 
 Expanding $e/z_n$ now gives the more informative form
@@ -143,7 +143,7 @@ $$
 e-x_n=\frac{2e}{n}
 -\frac{2e\log n}{3n^2}
 -\frac{4eC}{n^2}
-+O\!\left(\frac{\log^2 n}{n^3}\right).
++O\left(\frac{\log^2 n}{n^3}\right).
 $$
 
 In particular, the rail's shorter form
@@ -168,7 +168,7 @@ in $1-e^{-y}$ or $e-x_n$. The browser equivalent is `Math.expm1`.
 Finite residual behavior checks the code and specimen; the argument above
 establishes the asymptotic. It is not a machine-checked proof.
 
-[Existing leading-order argument](../paper-atlas-preview.html#buried-critical-tower).
+[Existing leading-order argument](https://encapsulatorp.github.io/#buried-critical-tower).
 
 <a id="the-smooth-zn-baseline"></a>
 ## 5. Smooth $Z(n)$: one more term is still a baseline
@@ -195,7 +195,7 @@ finite grid. A stable expression isolating the zeta-specific part is
 $$
 Z(n)-1-e^{\pi/n}
 =e^{\pi/n}\operatorname{expm1}
-\!\left(\frac{\pi[\zeta(n-1)-1]}n\right).
+\left(\frac{\pi[\zeta(n-1)-1]}n\right).
 $$
 
 **Boundary.** The expansion applies to the smooth real-input function; it does
@@ -203,7 +203,7 @@ not discriminate primes. Removing two polynomial terms leaves higher smooth
 terms, which can dominate the exponentially small zeta contribution. Large
 double-precision inputs can also erase small residuals by rounding.
 
-[Existing baseline argument](../paper-atlas-preview.html#buried-zp-asymptotic).
+[Existing baseline argument](https://encapsulatorp.github.io/#buried-zp-asymptotic).
 
 <a id="catalans-kernel"></a>
 ## 6. Quarter-turn kernel and Catalan's constant
@@ -220,15 +220,15 @@ For $\Re s>1$, absolute convergence justifies termwise integration, yielding
 
 $$
 \frac1{\Gamma(s)}\int_0^\infty
-\frac{t^{s-1}}{2\cosh t}\,dt=\beta(s).
+\frac{t^{s-1}}{2\cosh t}\thinspace dt=\beta(s).
 $$
 
 At $s=2$, $\Gamma(2)=1$ and this is Catalan's constant $G$. A truncation at
 $T>0$ has the elementary tail bound
 
 $$
-0< G-\int_0^T\frac{t}{2\cosh t}\,dt
-\le\int_T^\infty te^{-t}\,dt=(T+1)e^{-T}.
+0< G-\int_0^T\frac{t}{2\cosh t}\thinspace dt
+\le\int_T^\infty te^{-t}\thinspace dt=(T+1)e^{-T}.
 $$
 
 The script checks four damped sums against their finite geometric remainder
@@ -239,5 +239,5 @@ is mathematical; the quadrature is not an interval-certified integral.
 integration domain. The bubble/tube transport model is a separate exploratory
 interpretation. No physical conclusion follows from the Mellin identity alone.
 
-[Existing kernel story](../paper-atlas-preview.html#buried-bubble-tube);
+[Existing kernel story](https://encapsulatorp.github.io/#buried-bubble-tube);
 [NIST DLMF 25.15.1, Dirichlet character series](https://dlmf.nist.gov/25.15.E1).
