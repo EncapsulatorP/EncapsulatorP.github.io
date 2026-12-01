@@ -1,0 +1,154 @@
+{
+ "20000": {
+  "slips": 356,
+  "rank_profile_real": [
+   1,
+   3,
+   7,
+   15,
+   31,
+   63,
+   127,
+   189
+  ],
+  "rank_profile_slip_matched": {
+   "min": [
+    1,
+    3,
+    6,
+    13,
+    29,
+    57,
+    120,
+    230
+   ],
+   "max": [
+    1,
+    3,
+    7,
+    15,
+    31,
+    63,
+    127,
+    252
+   ],
+   "mean": [
+    1.0,
+    3.0,
+    7.0,
+    15.0,
+    30.9,
+    62.8,
+    126.4,
+    241.2
+   ]
+  },
+  "slip_rate": 0.0178,
+  "rank_real": 189,
+  "rank_slip_matched": {
+   "mean": 241.2,
+   "min": 230,
+   "max": 252,
+   "frac_le_real": 0.0
+  },
+  "rank_random": {
+   "min": 254,
+   "max": 255
+  },
+  "taken": 9992,
+  "blocked": 4062,
+  "median_taken": 7366.5,
+  "median_blocked": 5459.5,
+  "chordal_real": {
+   "mean": 0.0757,
+   "min": 0.0578,
+   "max": 0.0885
+  },
+  "chordal_shuffle": {
+   "mean": 0.0447,
+   "p95": 0.0611,
+   "max": 0.0711
+  },
+  "chordal_bitlength_stratified": {
+   "mean": 0.0484,
+   "p95": 0.0647,
+   "max": 0.0771
+  }
+ },
+ "50000": {
+  "slips": 617,
+  "rank_profile_real": [
+   1,
+   3,
+   7,
+   15,
+   31,
+   63,
+   127,
+   221
+  ],
+  "rank_profile_slip_matched": {
+   "min": [
+    1,
+    2,
+    5,
+    11,
+    26,
+    56,
+    114,
+    227
+   ],
+   "max": [
+    1,
+    3,
+    7,
+    15,
+    31,
+    63,
+    127,
+    252
+   ],
+   "mean": [
+    1.0,
+    3.0,
+    7.0,
+    14.9,
+    30.5,
+    61.4,
+    122.3,
+    241.0
+   ]
+  },
+  "slip_rate": 0.01234,
+  "rank_real": 221,
+  "rank_slip_matched": {
+   "mean": 241.0,
+   "min": 227,
+   "max": 252,
+   "frac_le_real": 0.0
+  },
+  "rank_random": {
+   "min": 253,
+   "max": 255
+  },
+  "taken": 24991,
+  "blocked": 9626,
+  "median_taken": 17030.0,
+  "median_blocked": 18517.5,
+  "chordal_real": {
+   "mean": 0.1095,
+   "min": 0.0961,
+   "max": 0.1215
+  },
+  "chordal_shuffle": {
+   "mean": 0.0293,
+   "p95": 0.0392,
+   "max": 0.0431
+  },
+  "chordal_bitlength_stratified": {
+   "mean": 0.0922,
+   "p95": 0.1027,
+   "max": 0.1097
+  }
+ }
+}

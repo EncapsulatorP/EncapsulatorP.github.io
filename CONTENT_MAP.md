@@ -25,3 +25,16 @@ mertens_counterexample, Catalan_ruelle_mayer, Diophantus).
 4. A short conjecture paper stating invariant and scaling law.
 
 Status: plan. Steps 2 and 3 are stated as goals; nothing in the repository proves them.
+
+## Grassmannian room (added 1 Dec 2026)
+
+All Grassmannian material now lives on one page, [atlas/grassmannian.html](atlas/grassmannian.html), with subsections
+(foundations, inverse flights, alpha margin, finite fields, Recamán shadows, Moonshine, Newton, cocycles).
+The eight pages published earlier the same day redirect to it; unchanged copies are in `qa/grassmannian-*.html`.
+
+| Check | File | Result |
+|---|---|---|
+| Exact statements, Newton boundary count | `atlas/verify_grassmannian.py` → `atlas/grassmannian-checks.json` | Shear leaves the plane fixed; seed 137 plane is 0.016° from the seedless plane; Rule 150 / Rule 90 claims hold by enumeration; boundary cells grow as 2^(1.37·depth). |
+| Recamán matched controls | `atlas/grassmannian_recaman_controls.py` → `atlas/grassmannian-recaman-controls.json` | Depth-7 GF(2) rank 221 vs 227–252 for slip-matched alternation (200 trials). Branch distance at 50,000 steps 0.110 vs 0.029 shuffled, 0.092 shuffled within bit length. |
+
+The 11 Nov row above (20,000 steps, +0.037, "weak") and the June results (50,000 steps, +0.075, "detected") are both reproduced; the label flips with run length.

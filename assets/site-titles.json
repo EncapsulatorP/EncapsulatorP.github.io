@@ -19,6 +19,7 @@
   "/atlas/entries/fermat-paths.html": "Prime paths on a Fermat-shaped surface",
   "/atlas/entries/forced-collatzscape.html": "Collatzscape: an exponential landscape with a named rule",
   "/atlas/entries/goldbach-power-two-spine.html": "Where twins can meet a power-of-two centre",
+  "/atlas/entries/grassmannian-shear-invariance.html": "A shear changes the frame, not the Grassmannian shadow",
   "/atlas/entries/kesten-regimes.html": "Kesten–Goldie: the theorem, the multiplier law and the Collatz experiment",
   "/atlas/entries/logarithmic-transport.html": "Carry a perturbation back through a power tower",
   "/atlas/entries/logistic-distributions.html": "A bifurcation diagram wants a distribution",
@@ -47,6 +48,7 @@
   "/atlas/entries/xo-sector-algebra.html": "XO sectors: ten roots, five mirror pairs",
   "/atlas/entries/zeta-branching.html": "A zeta landscape with a movable branch cut",
   "/atlas/entries/zp-even-zeta.html": "Z(p): a Bernoulli reduction worth keeping",
+  "/atlas/grassmannian.html": "Grassmannian",
   "/atlas/logistic-collapse-vanishing.html": "Logistic collapse and vanishing terms",
   "/atlas/logistic-vanishing-terms.html": "Logistic vanishing terms",
   "/atlas/proof-review-board.html": "Valid proofs & surviving arguments",
@@ -66,6 +68,8 @@
   "/atlas/traps/tower-two-bases-at-ceiling.html": "Do two bases remain at the summit?",
   "/atlas/treasure-hunt-guide.html": "Valid proofs & surviving arguments",
   "/evidence/": "Evidence index",
+  "/hopf-onion/classic.html": "ZHO · Hopf Onion Bakery",
+  "/hopf-onion/": "ZHO Cerebral · Hopf Onion-to-Brain Engine",
   "/": "Home",
   "/interactive/complex-tetration.html": "Complex tetration & sheet jumps · Gemini",
   "/interactive/goldbach-involution.html": "Goldbach involution · Gemini",
@@ -83,7 +87,7 @@
   "/planning/room.html": "Pirates Plan",
   "/recaman/": "Recamán · around the gaps",
   "/treasure-hunt/": "Valid proofs & surviving arguments",
-  "/treasure-hunt/quest/": "The flat tangent hides a cubic · a flying treasure hunt"
+  "/treasure-hunt/quest/": "Zebracorn crew · the flat tangent hides a cubic"
  },
  "rooms": [
   {
@@ -155,6 +159,8 @@
  "groups": {
   "Main routes": [
    "/evidence/",
+   "/hopf-onion/classic.html",
+   "/hopf-onion/",
    "/",
    "/interactive/complex-tetration.html",
    "/interactive/goldbach-involution.html",
@@ -204,6 +210,7 @@
    "/atlas/entries/fermat-paths.html",
    "/atlas/entries/forced-collatzscape.html",
    "/atlas/entries/goldbach-power-two-spine.html",
+   "/atlas/entries/grassmannian-shear-invariance.html",
    "/atlas/entries/kesten-regimes.html",
    "/atlas/entries/logarithmic-transport.html",
    "/atlas/entries/logistic-distributions.html",
@@ -240,6 +247,7 @@
   ],
   "Atlas · reading copies & boards": [
    "/atlas/README.html",
+   "/atlas/grassmannian.html",
    "/atlas/logistic-collapse-vanishing.html",
    "/atlas/logistic-vanishing-terms.html",
    "/atlas/proof-review-board.html",
