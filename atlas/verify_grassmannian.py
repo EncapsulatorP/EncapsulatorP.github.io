@@ -36,6 +36,25 @@ for x in itertools.product((0, 1), repeat=5):
         if (y == np.array(x)).all(): break
     per[t] = per.get(t, 0) + 1
 out["rule150_periods"] = per
+# all M-invariant subspaces of F2^5 for Rule 150 (enumerated through their element sets)
+def span(vs):
+    S = {(0,) * 5}
+    for g in vs: S |= {tuple((np.array(x) + np.array(g)) % 2) for x in S}
+    return frozenset(S)
+vecs = [x for x in itertools.product((0, 1), repeat=5) if any(x)]
+frontier = {span([])}; subs = set(frontier)
+while frontier:
+    nxt = set()
+    for S in frontier:
+        for g in vecs:
+            if g not in S:
+                T = frozenset(S | {tuple((np.array(x) + np.array(g)) % 2) for x in S})
+                if T not in subs: subs.add(T); nxt.add(T)
+    frontier = nxt
+inv = [S for S in subs if all(tuple((M @ np.array(x)) % 2) in S for x in S)]
+dims = sorted(int(math.log2(len(S))) for S in inv)
+out["rule150_subspaces_total"] = len(subs)
+out["rule150_invariant_subspace_dims"] = dims
 M4 = circ(4, (-1, 1)) % 2
 out["rule90_M2_zero"] = bool(((M4 @ M4) % 2 == 0).all())
 out["rule90_image"] = sorted({tuple((M4 @ np.array(x)) % 2) for x in itertools.product((0, 1), repeat=4)})

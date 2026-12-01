@@ -146,7 +146,7 @@ u ∧ (v + εu) = u ∧ v
 characteristic (λ+1)(λ²+λ+1)²
 minimal λ³+1,  so M³ = I
 M² + M + I : x ↦ parity(x)·11111</pre>
-<p>F₂⁵ = L ⊕ W with L the fixed line spanned by 11111 and W the even-parity hyperplane. M² + M + I is the projector onto L along W. The 32 states fall into 2 fixed points (00000, 11111) and 30 states of period three. In Grassmannian terms: M fixes one point of Gr(1,5) and one point of Gr(4,5), and those two points are the whole invariant flag.</p>
+<p>F₂⁵ = L ⊕ W with L the fixed line spanned by 11111 and W the even-parity hyperplane. M² + M + I is the projector onto L along W. The 32 states fall into 2 fixed points (00000, 11111) and 30 states of period three. M also acts on W as multiplication by a cube root of unity, which makes W a plane over F₄; its five F₄-lines are five more invariant planes. Enumeration of all 374 subspaces of F₂⁵ finds exactly 14 fixed by M: 0, L, five planes inside W, the five 3-spaces L ⊕ plane, W, and the whole space. L and W are complementary, a direct sum, not a flag.</p>
 <h3>Rule 90 on a ring of four cells</h3>
 <pre class="gr-eq">(Mx)ᵢ = xᵢ₋₁ + xᵢ₊₁
 M² = 0
@@ -238,7 +238,7 @@ N′(z) = ⅔·(z³ − 1)/z³</pre>
 <tr><td>"Remainder-matched control"</td><td>The repository's term is residue-matched.</td></tr>
 <tr><td>Newton page: two canvases, no number, no Grassmannian</td><td>Rebuilt around a measurement, the Gr(1,2) reading and the collatz_lift results.</td></tr>
 <tr><td>"Grassmannian Moonshine" with Q(q) and Eₙ undefined</td><td>Kept as a named format with one explicit series.</td></tr>
-<tr><td>Rule 150, Rule 90, parity law, continued fraction, reciprocal series</td><td>All confirmed, by exhaustive enumeration where finite.</td></tr>
+<tr><td>Rule 150, Rule 90, parity law, continued fraction, reciprocal series</td><td>All confirmed, by exhaustive enumeration where finite. Added: the full list of 14 invariant subspaces of Rule 150.</td></tr>
 </tbody></table></div>
 </section>
 
@@ -276,18 +276,20 @@ N′(z) = ⅔·(z³ − 1)/z³</pre>
     const ks = [k, k + 2, k + 4, k + 6];
     const ns = ks.map(q => (BigInt(m) * (1n << BigInt(q)) - 1n) / 3n);
     const r = ks.map(q => Math.log1p(-Math.pow(2, -q) / m));
-    const u = H(ks), hr = H(r), v = hr.map((x, i) => x + (Math.LN2 + e) * u[i]);
+    const u = H(ks), hr = H(r), v = hr.map((x, i) => x + (Math.LN2 + e) * u[i]);  // v only feeds the floating-point check
     const idx = [[0, 1], [0, 2], [0, 3], [1, 2], [1, 3], [2, 3]];
     const pl = b => idx.map(([i, j]) => u[i] * b[j] - u[j] * b[i]);
-    const p = pl(v), p0 = pl(hr);
-    const drift = Math.max(...p.map((x, i) => Math.abs(x / p[0] - p0[i] / p0[0])));
+    // Coordinates come from the correction alone: u ∧ v = u ∧ Hr exactly, and adding the
+    // order-one linear term before wedging would cancel away the digits of a tiny r.
+    const p = pl(hr), big = Math.max(...hr.map(Math.abs)) > 1e-9;
+    const drift = big ? Math.max(...pl(v).map((x, i, q) => Math.abs(x / q[0] - p[i] / p[0]))) : null;
     const a = unit(perp(hr, u)), b = unit(perp(H(ks.map(q => Math.pow(2, -q))), u));
     const s = Math.sign(dot(a, b)) || 1;
     const ang = 2 * Math.asin(Math.min(1, Math.sqrt(a.reduce((t, x, i) => t + (x - s * b[i]) ** 2, 0)) / 2)) * 180 / Math.PI;
     out.textContent = 'm ≡ ' + (m % 3) + ' (mod 3) → ' + (want ? 'odd' : 'even') + ' exponents k = ' + ks.join(', ') +
       '\nn = ' + ns.join(', ') +
       '\nPlücker point  1 : ' + p.slice(1).map(x => (x / p[0]).toFixed(5)).join(' : ') +
-      '\nlargest change in any coordinate caused by ε = ' + e + ':  ' + drift.toExponential(1) +
+      '\nε = ' + e + ' changes no coordinate (u ∧ εu = 0). ' + (drift === null ? 'Floating-point check skipped: r is below double precision next to k·log 2 at this exponent.' : 'Floating-point check: ' + drift.toExponential(1)) +
       '\nangle to the seedless plane: ' + (ang < 1e-3 ? ang.toExponential(2) : ang.toFixed(4)) + '°';
   }
   ['fl-m', 'fl-k', 'fl-e'].forEach(id => $(id).addEventListener('input', run)); run();
