@@ -1,0 +1,452 @@
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!50!black,
+  urlcolor=blue!50!black,
+  citecolor=blue!50!black
+}
+
+\setlist[itemize]{topsep=3pt,itemsep=2pt,parsep=0pt,leftmargin=1.3em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,parsep=0pt,leftmargin=1.5em}
+\renewcommand{\arraystretch}{1.25}
+
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{proposition}{Proposition}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+
+\newcommand{\Fp}{\mathbb{F}_p}
+\newcommand{\Ftwo}{\mathbb{F}_2}
+\newcommand{\Ztwo}{\mathbb{Z}_2}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\Proj}{\mathbb{P}}
+
+\title{Ranked Prime Tower / Grassmannian Embedding\\
+\large Closure Note, Corrected Lemma, and Working Finite-Field Example}
+\author{Thread closure draft}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\fbox{\parbox{0.92\linewidth}{
+\textbf{One-line verdict.} The pipeline
+\[
+  [\text{Prime Mask}] \longrightarrow [\text{Tower }L_1]\longrightarrow [\text{Grassmannian / Pluecker subspace}]
+\]
+is a valid rank/dependency detector for single-base, base-respecting systems. It is not a Collatz oracle. Kill the Collatz application; keep the machinery for finite-field, automatic, $p$-regular, and linearized base-respecting systems.
+}}
+\end{center}
+
+\section{Purpose}
+
+This note closes the ranked prime tower / Grassmannian thread in a way that preserves the useful mathematics and prevents the failed Collatz interpretation from re-entering through a side door.
+
+The core distinction is simple:
+
+\begin{itemize}
+  \item Over a fixed prime base $p$, the construction can detect finite carry-state closure, invariant subspaces, rank stabilization, shadow collapse, and fixed sectors.
+  \item For Collatz-style dynamics, the desired object is order-dependent orbit membership and cycle structure. A Grassmannian wedge forgets order by design, so it cannot see what the Collatz application wanted it to see.
+\end{itemize}
+
+This is a limitation of the method against that object, not a statement about the Collatz conjecture itself.
+
+\section{The clean construction}
+
+\subsection{Parameters that must be fixed}
+
+The earlier version was a schema. The following parameters must be pinned before the map $\varphi$ is meaningful.
+
+\begin{longtable}{>{\bfseries}p{0.19\linewidth}p{0.36\linewidth}p{0.36\linewidth}}
+\toprule
+Parameter & Fixed choice & Note \\
+\midrule
+Field & $V_k$ is a vector space over one fixed $\Fp$ & Non-negotiable. This decides which local arithmetic the construction can see. \\
+Flight & Orbit window of length $k$ for a map $G$ that respects base $p$ & Typically a $p$-adic transducer, a linear recurrence, a CA over $\Fp$, or a polynomial map over a finite field. \\
+Obstruction vectors & Carry/digit/residue vectors $v_1,\ldots,v_m\in V_k$ & These vectors are the actual content of $\varphi$. \\
+Output & $\varphi_k(\text{flight})=[v_1\wedge\cdots\wedge v_m]\in \Proj(\bigwedge^m V_k)$ & The wedge is a Pluecker point, hence a point of a Grassmannian when decomposable. \\
+Operative invariant & $r(k)=\dim \Span(v_1,\ldots,v_m)$ & The invariant is the subspace/rank support, not a single coordinate. \\
+\bottomrule
+\end{longtable}
+
+\begin{definition}[Tower/Grassmannian detector]
+Fix a prime $p$ and a tower of finite-dimensional $\Fp$-vector spaces $V_k$. For each orbit window of length $k$, form obstruction vectors
+\[
+  v_1(k),\ldots,v_m(k)\in V_k.
+\]
+If the wedge is nonzero, define
+\[
+  \varphi_k=[v_1(k)\wedge\cdots\wedge v_m(k)]\in \Proj\!\left(\bigwedge^m V_k\right),
+\]
+and define the rank observable
+\[
+  r(k)=\dim_{\Fp}\Span\{v_1(k),\ldots,v_m(k)\}.
+\]
+When $\varphi_k$ is decomposable, it represents an $m$-plane in $\Gr(m,V_k)$.
+\end{definition}
+
+\begin{remark}[Blindness clause]
+A decomposable wedge remembers only the subspace spanned by the vectors. It forgets the order of the vectors and their individual magnitudes up to projectivization. Therefore $\varphi_k$ is a rank/dependency/subspace detector. It is not an order detector, a cycle-membership detector, or an orbit-word decoder.
+\end{remark}
+
+\section{Corrected tower rank lemma}
+
+The clean lemma needs one extra hypothesis that the rough sketch did not state explicitly: the carry-state encoding must be faithful. Without that, rank stabilization may merely reflect a lossy projection.
+
+\begin{lemma}[Tower rank closure, faithful version]
+Fix a prime $p$. Let $(a_n)_{n\ge 0}$ be an obstruction sequence over $\Fp$ produced by a base-$p$ respecting system, and suppose the tower vectors encode the $p$-kernel states faithfully. Then:
+\begin{enumerate}
+  \item finite $p$-kernel $\Longleftrightarrow$ the obstruction process is $p$-automatic;
+  \item by Christol's theorem, this is equivalent to the generating series
+  \[
+    A(x)=\sum_{n\ge0}a_nx^n
+  \]
+  being algebraic over $\Fp(x)$;
+  \item in the faithful tower representation, finite $p$-kernel closure appears as stabilization of the finite carry-state/rank support detected by $r(k)$ and $\varphi_k$.
+\end{enumerate}
+If the $p$-kernel is infinite, then the sequence is not $p$-automatic, and $A(x)$ is not algebraic over $\Fp(x)$.
+\end{lemma}
+
+\begin{remark}[Where $p$-regular objects fit]
+A $p$-regular sequence can have an infinite $p$-kernel while the module spanned by that kernel is finitely generated. In that case the finite automaton picture is too small, but a finite-dimensional linear representation may still exist. This is the honest middle layer between ``automatic'' and ``fully non-regular.''
+\end{remark}
+
+\section{Collatz exclusion}
+
+\begin{corollary}[Why this does not solve Collatz]
+The standard Collatz/Syracuse dynamics combines division by $2$ with the odd branch $3n+1$ or $(3n+1)/2$. A $2$-adic encoding can certainly be built; the correct failure is not ``no $2$-adic object exists.'' The failure is that the Grassmannian detector does not encode the order-dependent property one wants.
+
+More precisely:
+\begin{enumerate}[label=(\alph*)]
+  \item \textbf{No usable single-base closure for the desired object.} The base-$2$ digit/carry reading and the multiplicative factor $3$ create cross-base tension. A single prime-base tower may produce evidence or statistics, but not a clean Collatz cycle invariant.
+  \item \textbf{No sight of orbit order.} Even if $\varphi_k$ is perfectly built over $\Ftwo$, it is basis-invariant and order-blind. It can see ranks and subspaces; it cannot know who belongs to the ordered cycle $1\to4\to2\to1$.
+\end{enumerate}
+Therefore the tower/Grassmannian construction is excluded as a Collatz proof instrument. This exclusion is about the method, not about the truth or falsehood of the Collatz conjecture.
+\end{corollary}
+
+\section{Quarantine table: claims to delete and replacements}
+
+These are the claims that should not be reused. The replacement column is the safe version.
+
+\begin{longtable}{p{0.28\linewidth}p{0.36\linewidth}p{0.28\linewidth}}
+\toprule
+\textbf{Stripped claim} & \textbf{Why it is wrong or under-specified} & \textbf{Replacement} \\
+\midrule
+``Grassmannian coordinate = Collatz cycle membership.'' & $\varphi$ is basis-invariant and order-blind; cycle membership is order-dependent. & $\varphi$ detects rank/subspace/dependency only. \\
+\midrule
+``26 shadow values hint at Monstrous Moonshine or a $j$-invariant.'' & Moonshine requires a $q$-series with nonnegative graded-module dimensions and a genus-zero McKay--Thompson setting. A bare integer count does not supply this. & Minimize the automaton first. Treat 26 as an overparameterized shadow count unless extra structure is proven. \\
+\midrule
+``6 and 8 force transcendental power series.'' & $8=2^3$ is only block memory in base $2$. $6=2\cdot3$ is dangerous only when simultaneous $2$- and $3$-automaticity is claimed. & Treat 6 and 8 as stress tests, not transcendence triggers. \\
+\midrule
+``Grassmannian detects Collatz invariants by shadowing dense flights.'' & This is plausible as experimental geometry-of-numbers evidence, but not as a proof. No Collatz-preserving Grassmannian invariant has been produced. & Use equidistribution/rank behavior as evidence-level structural filtering only. \\
+\midrule
+``The residue keeps biting, so the tower becomes transcendental.'' & Metaphor, not a checkable proposition. & Say: ``the carry-state automaton fails to close'' or ``the $p$-kernel appears/proves infinite.'' \\
+\midrule
+``$P(\text{generator}=1\to4\to2\to1 \mid \text{Grassmannian value}=-1)=\cdots$'' & No probability space was specified, and a Grassmannian has no single scalar ``value'' unless a coordinate chart and statistic are chosen. & Define $(\Omega,\mathcal F,\nu)$ first. Only after that can a probabilistic $L_4$ test be stated. \\
+\bottomrule
+\end{longtable}
+
+\section{Entry-condition cheat sheet}
+
+Invoke a tool only when the middle column holds. The right column is the signal to stop using it.
+
+\begin{longtable}{>{\bfseries}p{0.22\linewidth}p{0.38\linewidth}p{0.32\linewidth}}
+\toprule
+Tool / lemma & Use it only when & Disqualifier \\
+\midrule
+Christol & The object has been reduced to a sequence $(a_n)\in\Fp$, and finite $p$-kernel is the right question. & Kernel grows without finite closure; then the series is not algebraic over $\Fp(x)$. \\
+\midrule
+Cobham no-go & Bases $k,m$ are multiplicatively independent, both automaticities are claimed, and the sequence is non-periodic. & Bases share a prime factor, e.g. $2$ and $8$; then Cobham says nothing. \\
+\midrule
+Block-power lemma & The base is $q=p^d$. & Treating $8$ as mysterious by itself; it is just depth-$3$ block memory over base $2$. \\
+\midrule
+Mahler function & The sequence is $k$-automatic or $k$-regular, and a functional equation is visible. & The functional equation does not close; then non-regularity may be the answer. \\
+\midrule
+$p$-regular / linear representation & The $p$-kernel is infinite but spans a finitely generated module. & The linear representation also fails to close; then the object is genuinely non-regular. \\
+\midrule
+Carry-state closure & States $s_n=(\text{symbol},\text{carry},\text{residue},\text{level})$ can be enumerated. & The number of distinct states grows indefinitely under that base. \\
+\midrule
+Grassmannian / Pluecker & You want rank, incidence, or dependency in a genuine family of subspaces. & A finite automaton already solves the classification, or the ``shadow values'' are redundant. \\
+\midrule
+Moonshine / $j$-invariant & You have a characteristic-zero analytic $q$-series with nonnegative coefficients that are graded module dimensions, plus a genus-zero setting. & A bare integer, a characteristic-$p$ object, or coefficients without representation meaning. \\
+\bottomrule
+\end{longtable}
+
+\section{The field fork: the master switch}
+
+\begin{center}
+\begin{tabular}{p{0.15\linewidth}p{0.28\linewidth}p{0.28\linewidth}p{0.20\linewidth}}
+\toprule
+\textbf{Field} & \textbf{World} & \textbf{Invariant to watch} & \textbf{Output} \\
+\midrule
+$\Fp$ & Christol / automatic / carry tower & finite $p$-kernel; stable rank support & proof power: algebraicity, finite automaton, finite representation \\
+\midrule
+$\mathbb R$ or $\mathbb Q$ & equidistribution / geometry of numbers / statistics & discrepancy, rank distribution, linear independence & evidence only; never a Collatz proof \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+One unspecified field cannot deliver both outputs. Pick $\Fp$ if the goal is theorem-level finite-state closure. Pick $\mathbb R$ or $\mathbb Q$ if the goal is statistical evidence. Do not mix the two interpretations.
+
+\section{Kill / keep decision}
+
+\begin{center}
+\begin{tabular}{p{0.14\linewidth}p{0.34\linewidth}p{0.32\linewidth}p{0.14\linewidth}}
+\toprule
+ & \textbf{System type} & \textbf{Reason} & \textbf{Verdict} \\
+\midrule
+KILL & Maps mixing the target property across incompatible arithmetic readings, especially Collatz-style $\div 2$ with $3n+1$. & Single-base rank does not close into the desired cycle invariant; the wedge is order-blind. & Close the thread. \\
+\midrule
+KEEP & Maps whose operations respect one fixed base $p$. & The $p$-kernel, carry-state automaton, or finite linear representation can close; $\varphi$ reads real subspace invariants. & Deploy the machinery. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Main working example: Rule 150 on five cells over $\Ftwo$}
+
+This example gives a clean instance of
+\[
+  [\text{Prime Mask}]\to[\text{Tower }L_1]\to[\text{Grassmannian subspace}]
+\]
+detecting invariants, shadow thresholds, and fixed points.
+
+\subsection{System}
+
+Use the linear cellular automaton Rule 150 on a periodic ring of five cells:
+\[
+  x_i(t+1)=x_{i-1}(t)+x_i(t)+x_{i+1}(t)\pmod 2,
+\]
+with indices modulo $5$. The state space is
+\[
+  V=\Ftwo^5.
+\]
+The update is the linear map $M:V\to V$ with matrix
+\[
+M=\begin{pmatrix}
+1&1&0&0&1\\
+1&1&1&0&0\\
+0&1&1&1&0\\
+0&0&1&1&1\\
+1&0&0&1&1
+\end{pmatrix}.
+\]
+
+\subsection{Prime mask}
+
+Over $\Ftwo$, the characteristic polynomial is
+\[
+  \chi_M(\lambda)=(\lambda+1)(\lambda^2+\lambda+1)^2.
+\]
+The minimal polynomial is the square-free part
+\[
+  \mu_M(\lambda)=(\lambda+1)(\lambda^2+\lambda+1)=\lambda^3+1,
+\]
+so
+\[
+  M^3=I.
+\]
+The prime mask tells us that the dynamics splits into a fixed line and a primitive period-$3$ sector.
+
+\subsection{Tower $L_1$: invariant decomposition}
+
+Let
+\[
+  \one=(1,1,1,1,1)^T,
+\]
+and define
+\[
+  L=\ker(M+I)=\Span_{\Ftwo}\{\one\},
+\]
+\[
+  W=\ker(M^2+M+I).
+\]
+A direct calculation gives
+\[
+  W=\{x\in\Ftwo^5: x_0+x_1+x_2+x_3+x_4=0\}.
+\]
+Thus $W$ is the even-parity hyperplane and
+\[
+  V=L\oplus W.
+\]
+As Grassmannian objects,
+\[
+  L\in\Gr(1,5),\qquad W\in\Gr(4,5).
+\]
+The Pluecker point for $W$ is the subspace invariant detected by the machinery.
+
+\subsection{Invariant: parity}
+
+Define the parity functional
+\[
+  \pi(x)=x_0+x_1+x_2+x_3+x_4\in\Ftwo.
+\]
+Since each cell contributes to three output cells,
+\[
+  \pi(Mx)=3\pi(x)=\pi(x)\pmod2.
+\]
+Therefore parity is a true invariant. It is not guessed from numerology; it is forced by the linear map.
+
+\subsection{Shadow threshold}
+
+Let
+\[
+  q(\lambda)=\lambda^2+\lambda+1.
+\]
+Then
+\[
+  q(M)=M^2+M+I.
+\]
+This operator kills the period-$3$ sector $W$ and preserves the fixed line $L$. Concretely,
+\[
+  q(M)x=\pi(x)\one.
+\]
+Therefore the shadow threshold is exact:
+\[
+  q(M)x=0 \Longleftrightarrow x\in W \Longleftrightarrow \pi(x)=0.
+\]
+Even-parity states collapse under the $q$-shadow. Odd-parity states project to the fixed line.
+
+\subsection{Fixed points}
+
+The fixed states solve
+\[
+  Mx=x,
+\]
+equivalently
+\[
+  (M+I)x=0.
+\]
+Hence
+\[
+  \operatorname{Fix}(M)=L=\{0,\one\}.
+\]
+All nonzero states in $W$ have period $3$. Any odd state decomposes uniquely as
+\[
+  x=\one+w,
+  \qquad w\in W,
+\]
+and has period $1$ if $w=0$, otherwise period $3$.
+
+\subsection{What the example proves}
+
+This example gives the desired working pipeline:
+
+\begin{center}
+\begin{tabular}{p{0.28\linewidth}p{0.58\linewidth}}
+\toprule
+Prime mask & $\chi_M(\lambda)=(\lambda+1)(\lambda^2+\lambda+1)^2$ and $\mu_M(\lambda)=\lambda^3+1$. \\
+Tower $L_1$ & $V=L\oplus W$, with $L=\Span\{\one\}$ and $W=\ker(M^2+M+I)$. \\
+Grassmannian detector & $L\in\Gr(1,5)$ and $W\in\Gr(4,5)$ are the rank/subspace objects. \\
+Invariant & parity $\pi(x)$ is conserved. \\
+Shadow threshold & $q(M)x=\pi(x)\one$, so even states collapse to zero shadow. \\
+Fixed points & $\operatorname{Fix}(M)=\{0,\one\}$. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+This is the correct habitat of the machinery: a single prime field, a base-respecting linear operator, exact invariant subspaces, and a shadow map that has a precise algebraic meaning.
+
+\section{Corrected toy example: Rule 90 on four cells}
+
+The earlier Rule 90 example had the right instinct but the wrong characteristic polynomial. Here is the corrected version.
+
+Rule 90 on four periodic cells is
+\[
+  x_i(t+1)=x_{i-1}(t)+x_{i+1}(t)\pmod2.
+\]
+Its matrix is
+\[
+M_{90}=\begin{pmatrix}
+0&1&0&1\\
+1&0&1&0\\
+0&1&0&1\\
+1&0&1&0
+\end{pmatrix}.
+\]
+Since
+\[
+  M_{90}^2=0,
+\]
+the characteristic polynomial is
+\[
+  \chi_{M_{90}}(\lambda)=\lambda^4,
+\]
+and the minimal polynomial is
+\[
+  \mu_{M_{90}}(\lambda)=\lambda^2.
+\]
+So this is not a split eigenvalue example. It is a nilpotent collapse example.
+
+The kernel is
+\[
+  \ker(M_{90})=\{(a,b,a,b):a,b\in\Ftwo\},
+\]
+and in fact
+\[
+  \im(M_{90})=\ker(M_{90}).
+\]
+Every state collapses to zero after at most two steps:
+\[
+  M_{90}^2x=0.
+\]
+The even-parity hyperplane
+\[
+  W=\{x\in\Ftwo^4:x_0+x_1+x_2+x_3=0\}
+\]
+is invariant, and $\ker(M_{90})\subset W$. The fixed point equation
+\[
+  M_{90}x=x
+\]
+has only the zero solution, because applying $M_{90}$ again gives $x=0$.
+
+Thus Rule 90 on four cells is still useful, but only as a nilpotent shadow-collapse test:
+\[
+  \ker(M_{90}) \quad\text{collapses in one step, while all of }V\text{ collapses in two.}
+\]
+It should not be described by the mask $\lambda^2(\lambda+1)^2$.
+
+\section{Where the machinery is genuinely useful}
+
+Keep the pipeline for:
+
+\begin{itemize}
+  \item \textbf{Linear feedback shift registers over $\Fp$}: pure base-$p$ linear recurrences; finite kernel by construction.
+  \item \textbf{Linear/additive cellular automata over $\Fp$}: local rules in one fixed base; trace sequences are often $p$-automatic or $p$-regular.
+  \item \textbf{Polynomial maps over finite fields $\mathbb F_q$ with $q=p^d$}: still a single-prime tower, now with block size $d$.
+  \item \textbf{Automatic and $p$-regular sequences}: this is the natural habitat of Christol, Mahler equations, kernels, and finite linear representations.
+  \item \textbf{Linearized or tangent dynamics of nonlinear finite-field systems}: the Grassmannian can track rank, incidence, controllability, observability, and dependency layers after the correct finite-state reduction is chosen.
+\end{itemize}
+
+For these systems, the Grassmannian filter is a faithful rank/dependency detector, and tower stabilization is the geometric clothing of finite $p$-kernel or finite representation closure.
+
+\section{Final closure}
+
+The Grassmannian construction is neither numerology nor a Collatz oracle. It is a rank detector. The property that makes it useful--forgetting everything except the subspace--is exactly the property that makes it blind to ordered Collatz arithmetic.
+
+Build $\varphi$ over one fixed $\Fp$. Wedge the carry-obstruction vectors. Watch whether $r(k)$ stabilizes. Stable rank means finite-state or finite-representation closure. Unbounded state growth means the tower did not close. In neither case should one single shadow coordinate be promoted into a cycle invariant.
+
+\begin{center}
+\fbox{\parbox{0.85\linewidth}{
+\textbf{Thread closed.} Kill the Collatz application. Keep the prime-mask / tower / Grassmannian machinery for base-respecting finite-field and $p$-regular systems.
+}}
+\end{center}
+
+\end{document}
