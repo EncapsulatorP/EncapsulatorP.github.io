@@ -140,13 +140,16 @@
       var card = make('div', 'vf-reading-step'); card.appendChild(make('span', 'vf-step-number', part[0])); card.appendChild(make('h4', '', part[1]));
       (Array.isArray(part[2]) ? part[2] : [part[2]]).forEach(function (p) { card.appendChild(make('p', '', p)); }); grid.appendChild(card);
     });
-    section.appendChild(grid);
+    // The statement, assumptions and proof are background reading: folded by default so the
+    // visual work on the page stays in view. A deep link into the block opens it (see show()).
+    var fold = make('details', 'vf-fold'); fold.appendChild(make('summary', '', 'Statement, assumptions and proof'));
+    fold.appendChild(grid); section.appendChild(fold);
     var proof = make('details', 'vf-proof'); proof.open = true; proof.appendChild(make('summary', '', '04 / Read the proof'));
     data.proof.forEach(function (p) { proof.appendChild(make('p', '', p)); });
     if (data.limit) proof.appendChild(make('p', 'vf-scope', data.limit));
     var links = make('div', 'vf-proof-links');
     (data.links || []).forEach(function (source) { var a = make('a', '', source[0] + ' ↗'); a.href = source[1]; links.appendChild(a); });
-    if (links.childNodes.length) proof.appendChild(links); section.appendChild(proof); return section;
+    if (links.childNodes.length) proof.appendChild(links); fold.appendChild(proof); return section;
   }
   var proofs = {
     pairs: {
