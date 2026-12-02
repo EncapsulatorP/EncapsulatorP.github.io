@@ -44,27 +44,54 @@
 
 <main id="reader-content" class="reader-content reader-document">
 
+<section class="reader-section" id="live" aria-labelledby="live-title">
+<h2 id="live-title">Grassmannian</h2>
+<p>Planes cut out by arithmetic flights, finite-field shadows, Recamán rank towers and Newton basins, in one room.</p>
+<div class="gr-lab" id="newton-lab"><label>Depth <input id="nw-depth" type="range" min="0" max="6" value="4"> <output id="nw-level">4</output></label>
+<canvas id="nw-canvas" width="720" height="720" role="img" aria-label="Adaptive triangulation of the Newton basins of z cubed minus one; boundary cells drawn dark"></canvas>
+<p class="gr-out" id="nw-out" role="status">The triangulation needs JavaScript.</p></div>
+<p>Newton's method for z³ − 1 is a self-map of the smallest Grassmannian, ℙ¹ = Gr(1,2). Each colour is the set of lines that falls to one root; the dark cells are where the triangulation finds the boundary. Slide the depth: the dark cells multiply by 2^1.37 each step. <a href="#newton">What this measures ↓</a></p>
+</section>
+
 <section class="reader-section" id="what-stands">
 <h2>What stands</h2>
 <p>A Grassmannian point is a subspace, read without its basis. Every result in this room has the same shape: take numbers produced by a process, span a subspace with them, and ask what the subspace remembers. Four answers are settled.</p>
 <ul class="gr-board">
+<li><b>Measured</b>Adaptive triangulation of the Newton basins of z³ − 1 counts boundary cells growing as 2^(1.37·depth), against the published boundary dimension 1.429. <a href="#newton">Newton</a></li>
 <li><b>Exact</b>A shear never moves the plane. For inverse Collatz flights, the alpha margin ε drops out of all six Plücker coordinates, and the plane sits 0.016° from a plane that does not know the seed 137 at all. <a href="#inverse-flights">Inverse flights</a></li>
 <li><b>Exact</b>Rule 150 on five cells has order three and splits F₂⁵ into a fixed line and the even-parity hyperplane. Rule 90 on four cells squares to zero. <a href="#finite-fields">Finite fields</a></li>
 <li><b>Measured, with matched control</b>The Recamán obstruction stream has GF(2) rank 221 at depth 7. Random bits give 255. Alternation with phase slips at the same rate gives 227–252 in 200 trials, never 221. <a href="#recaman">Recamán shadows</a></li>
-<li><b>Measured</b>Adaptive triangulation of the Newton basins of z³ − 1 counts boundary cells growing as 2^(1.37·depth), against the published boundary dimension 1.429. <a href="#newton">Newton</a></li>
 </ul>
 <nav class="gr-toc" aria-label="Subsections"><h3>In this room</h3><ol>
+<li><a href="#newton">Newton</a></li>
 <li><a href="#foundations">Foundations</a></li>
 <li><a href="#inverse-flights">Inverse flights</a></li>
 <li><a href="#alpha">Alpha margin &amp; prime towers</a></li>
 <li><a href="#finite-fields">Finite fields</a></li>
 <li><a href="#recaman">Recamán shadows</a></li>
 <li><a href="#moonshine">Moonshine · graded shadows</a></li>
-<li><a href="#newton">Newton</a></li>
 <li><a href="#cocycles">Cocycles</a></li>
 <li><a href="#audit">Corrections in this edition</a></li>
 <li><a href="#sources">Sources &amp; checks</a></li>
 </ol></nav>
+</section>
+
+<section class="reader-section" id="newton">
+<h2>Newton</h2>
+<p><span class="gr-tag" data-k="measured">Measured</span></p>
+<p>Newton's method enters the programme twice: as a geometric object whose basins can be triangulated, and as the instrument that certifies zeros of the Collatz lift.</p>
+<h3>Where the Grassmannian is</h3>
+<p>The Newton map of a polynomial is a rational map of the Riemann sphere, and the sphere is the smallest Grassmannian: ℙ¹ = Gr(1,2), the lines of ℂ². For f(z) = z³ − 1,</p>
+<pre class="gr-eq">N(z) = (2z³ + 1) / (3z²)
+N′(z) = ⅔·(z³ − 1)/z³</pre>
+<p>a degree-three self-map of Gr(1,2) with three superattracting fixed lines (N′ = 0 at each root). Its basin boundary is the Julia set of N.</p>
+<h3>Triangulation as a measuring instrument</h3>
+<p>Start from 128 triangles covering [−2, 2]². Label each vertex by the root it converges to. A triangle whose vertices disagree is a boundary cell: split it in four and repeat. The number of boundary cells at each depth measures the boundary.</p>
+<p><a href="#newton-lab">The live triangulation is at the top of this page ↑</a></p>
+<div class="gr-scroll"><table class="gr-num" style="min-width:0"><thead><tr><th>Depth</th><th>Boundary cells</th><th>log₂ ratio to previous</th></tr></thead><tbody><tr><td>0</td><td>47</td><td></td></tr><tr><td>1</td><td>126</td><td>1.42</td></tr><tr><td>2</td><td>320</td><td>1.35</td></tr><tr><td>3</td><td>840</td><td>1.39</td></tr><tr><td>4</td><td>2,239</td><td>1.41</td></tr><tr><td>5</td><td>5,781</td><td>1.37</td></tr><tr><td>6</td><td>14,831</td><td>1.36</td></tr><tr><td>7</td><td>38,466</td><td>1.38</td></tr><tr><td>8</td><td>99,107</td><td>1.37</td></tr><tr><td>9</td><td>255,976</td><td>1.37</td></tr></tbody></table></div>
+<p>Each halving of the cell size multiplies the boundary cells by 2^1.37 (fit over depths 4–9). The boundary dimension reported in the literature for this map is 1.429. The triangulation comes in below it for a known reason: a triangle whose three vertices agree is not split, so filaments thinner than a cell are missed. The instrument works, and it errs on one side; testing edge midpoints as well as vertices is the correction to try.</p>
+<h3>Newton as certificate: zeros of the Collatz lift</h3>
+<p>In <a href="https://github.com/EncapsulatorP/collatz_lift/blob/7134ef3e85474810575209c436be8b6b16e8c5f2/results.md">collatz_lift</a> the roots of H(c) = 2πik are located by winding number and then refined by Newton iteration. In the window |Re c| ≤ 8, |Im c| ≤ 4 the scan finds 17 roots at every level k = −4, …, 4, 153 in all. A lattice ℤw₁ + ℤw₂ fits the cloud with RMS 0.256, and lattice-guided continuation confirms 41 further roots from 25 seeds. The lift is not a theta section: the quasi-periodicity residuals are 5037 and 5846. The constant count of 17 per level is the fact to explain.</p>
 </section>
 
 <section class="reader-section" id="foundations">
@@ -191,26 +218,6 @@ random bits  1 + 2q + … + 64q⁶ + 128q⁷ + …
              (1/(1 − 2q) up to the cap)
 alternation  1 + q</pre>
 <p>The first coefficient where Recamán leaves the free series 1/(1 − 2q) is q⁷: 94 instead of 128 (the 256-bit vectors would allow 128). A 2-automatic stream would have a polynomial Q. Pushing the valid depth range needs longer runs and longer vectors (depth j is clean while steps ≥ 256·2ʲ); the coefficient of q⁸ is the next number worth having.</p>
-</section>
-
-<section class="reader-section" id="newton">
-<h2>Newton</h2>
-<p><span class="gr-tag" data-k="measured">Measured</span></p>
-<p>Newton's method enters the programme twice: as a geometric object whose basins can be triangulated, and as the instrument that certifies zeros of the Collatz lift.</p>
-<h3>Where the Grassmannian is</h3>
-<p>The Newton map of a polynomial is a rational map of the Riemann sphere, and the sphere is the smallest Grassmannian: ℙ¹ = Gr(1,2), the lines of ℂ². For f(z) = z³ − 1,</p>
-<pre class="gr-eq">N(z) = (2z³ + 1) / (3z²)
-N′(z) = ⅔·(z³ − 1)/z³</pre>
-<p>a degree-three self-map of Gr(1,2) with three superattracting fixed lines (N′ = 0 at each root). Its basin boundary is the Julia set of N.</p>
-<h3>Triangulation as a measuring instrument</h3>
-<p>Start from 128 triangles covering [−2, 2]². Label each vertex by the root it converges to. A triangle whose vertices disagree is a boundary cell: split it in four and repeat. The number of boundary cells at each depth measures the boundary.</p>
-<div class="gr-lab" id="newton-lab"><label>Depth <input id="nw-depth" type="range" min="0" max="6" value="4"> <output id="nw-level">4</output></label>
-<canvas id="nw-canvas" width="720" height="720" role="img" aria-label="Adaptive triangulation of the Newton basins of z cubed minus one; boundary cells drawn dark"></canvas>
-<p class="gr-out" id="nw-out" role="status">The triangulation needs JavaScript.</p></div>
-<div class="gr-scroll"><table class="gr-num" style="min-width:0"><thead><tr><th>Depth</th><th>Boundary cells</th><th>log₂ ratio to previous</th></tr></thead><tbody><tr><td>0</td><td>47</td><td></td></tr><tr><td>1</td><td>126</td><td>1.42</td></tr><tr><td>2</td><td>320</td><td>1.35</td></tr><tr><td>3</td><td>840</td><td>1.39</td></tr><tr><td>4</td><td>2,239</td><td>1.41</td></tr><tr><td>5</td><td>5,781</td><td>1.37</td></tr><tr><td>6</td><td>14,831</td><td>1.36</td></tr><tr><td>7</td><td>38,466</td><td>1.38</td></tr><tr><td>8</td><td>99,107</td><td>1.37</td></tr><tr><td>9</td><td>255,976</td><td>1.37</td></tr></tbody></table></div>
-<p>Each halving of the cell size multiplies the boundary cells by 2^1.37 (fit over depths 4–9). The boundary dimension reported in the literature for this map is 1.429. The triangulation comes in below it for a known reason: a triangle whose three vertices agree is not split, so filaments thinner than a cell are missed. The instrument works, and it errs on one side; testing edge midpoints as well as vertices is the correction to try.</p>
-<h3>Newton as certificate: zeros of the Collatz lift</h3>
-<p>In <a href="https://github.com/EncapsulatorP/collatz_lift/blob/7134ef3e85474810575209c436be8b6b16e8c5f2/results.md">collatz_lift</a> the roots of H(c) = 2πik are located by winding number and then refined by Newton iteration. In the window |Re c| ≤ 8, |Im c| ≤ 4 the scan finds 17 roots at every level k = −4, …, 4, 153 in all. A lattice ℤw₁ + ℤw₂ fits the cloud with RMS 0.256, and lattice-guided continuation confirms 41 further roots from 25 seeds. The lift is not a theta section: the quasi-periodicity residuals are 5037 and 5846. The constant count of 17 per level is the fact to explain.</p>
 </section>
 
 <section class="reader-section" id="cocycles">

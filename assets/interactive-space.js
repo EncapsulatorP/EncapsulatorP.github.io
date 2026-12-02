@@ -47,13 +47,15 @@
     const boundary = el('p', 'is-boundary'), links = el('div', 'is-links'), exhibitLink = el('a', '', 'Open this exhibit on its own ↗'), roomLink = el('a'), sourceLink = el('a', '', 'Gemini’s original topic script ↗');
     links.append(exhibitLink, roomLink, sourceLink);
     const frameHost = el('div', 'is-frame-host'), placeholder = el('p', 'is-placeholder', 'The selected exhibit loads when this room is visible.');
-    frameHost.append(placeholder); panel.append(overview, boundary, links, frameHost);
+    // The exhibit comes first: its title, then the live view, then the claim boundary and links.
+    frameHost.append(placeholder); panel.append(overview, frameHost, boundary, links);
     const ledger = el('details', 'is-ledger'); ledger.append(el('summary', '', 'Source ledger · what was preserved, corrected and consolidated'));
     ledger.append(el('p', '', 'Fourteen supplied HTML exports contain eleven distinct source widgets, including the recovered standalone complex-tetration and Recamán-obstruction explorers. Nine sources are presented in ten views: the Poincaré cobweb and the compact threshold view share one source. Repeated torus and helix exports were consolidated.'));
     ledger.append(el('p', '', 'The visible concepts, original parameter ranges and topic logic remain Gemini’s contributions. The Atlas adaptation restores the red holes and energy readouts, adds explicit cobweb stepping, and strengthens the torus overlap. Numerical corrections are documented beside each exhibit. The coordinate-only twisted Recamán alternative remains in the inventory; the burst/Poisson widget remains withheld because its “High fit” label was not a valid fit test.'));
     const ledgerLinks = el('div', 'is-links'), notes = el('a', '', 'Adaptation notes ↗'), manifest = el('a', '', 'Complete source inventory ↗');
     notes.href = new URL('../atlas/gemini-interactive-notes.md', base).href; manifest.href = new URL('sources.json', base).href; ledgerLinks.append(notes, manifest); ledger.append(ledgerLinks);
-    mount.replaceChildren(head, picker, tabs, panel, ledger);
+    // The topic menu sits under the live exhibit, so the first screen shows a moving view, not a list.
+    mount.replaceChildren(head, panel, picker, tabs, ledger);
 
     function visible() { return inViewport && !document.hidden && mount.getClientRects().length > 0 && !document.querySelector('dialog[open]'); }
     function tellFrame(active) { if (frame?.contentWindow) frame.contentWindow.postMessage({ type: 'atlas-interactive-visibility', active }, location.origin); }

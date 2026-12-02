@@ -38,6 +38,44 @@
   <div class="proof-exhibits-links"><a href="#logistic-lab">Quarter-turn lab</a><a href="#vanishing">Vanishing terms</a><a href="#trails">Connections</a><a href="#geometry">Geometry</a><a href="#later-additions">Later results</a><a href="../atlas/treasure-hunt-guide.html">Review · HTML</a><a href="../atlas/proof-review-board.md">Math source</a></div>
 </details>
 
+<section id="logistic-lab" class="lab-section section" aria-labelledby="lab-title">
+    <div class="shell">
+      <div class="section-heading"><div><p class="eyebrow">Interactive / the exact logistic result</p><h2 id="lab-title">The cycle and its linear response</h2></div><p>At r = 1 + √6, the nonlinear map exchanges two cycle points. In rescaled coordinates, the paired derivative matrix turns a vector clockwise by 90°. Step through both objects together.</p></div>
+      <div class="lab-setting"><span class="status exact">Exact local result</span><span class="formula">f(x) = rx(1 − x)</span><span class="formula">r = 1 + √6</span><a href="../atlas/proofs/logistic-quarter-turn.html">Open the proof · HTML →</a></div>
+      <div class="lab-grid">
+        <figure class="lab-card"><div class="figure-heading"><span class="step-number">A</span><div><h3>Two-cycle of the map</h3><p>The two-cycle of the nonlinear map</p></div></div>
+          <svg id="cycle-chart" class="plot" viewBox="0 0 520 350" role="img" aria-label="Logistic parabola, diagonal and the two points of the cycle. The selected phase changes when you step."></svg>
+          <figcaption><span id="cycle-state" class="result-number">x₋ ≈ 0.439960</span><span>Each step applies the original logistic rule.</span></figcaption>
+        </figure>
+        <figure class="lab-card"><div class="figure-heading"><span class="step-number">B</span><div><h3>Quarter-turn after rescaling</h3><p>The paired derivative, in rescaled coordinates</p></div></div>
+          <svg id="turn-chart" class="plot" viewBox="0 0 520 350" role="img" aria-label="A normalized derivative arrow visits right, down, left and up, then returns to right after four steps."></svg>
+          <figcaption><span id="turn-state" class="result-number">J⁰e₁ = (1, 0)</span><span>The original matrix is similar to this turn; it is not an ordinary rotation in the original coordinates.</span></figcaption>
+        </figure>
+      </div>
+      <div class="lab-controls"><div class="actions"><button id="step-button" class="button primary" type="button">Advance one step →</button><button id="play-button" class="button secondary" type="button" aria-pressed="false">Play the steps</button><button id="reset-button" class="text-button" type="button">Reset</button></div><p id="step-status" role="status" aria-live="polite">Step 0 · start at the lower cycle point.</p></div>
+      <details class="proof-door"><summary>Read the matrix argument</summary><div class="proof-door-body"><p>At the cycle points, the two derivatives multiply to −1. Put them in the paired matrix C. Then C² = −I and C⁴ = I. With a = √2 − 1 and S = diag(√a, 1/√a), the matrix S⁻¹CS is J = [[0, 1], [−1, 0]]. This is the clockwise arrow shown here.</p><p>The nonlinear fourth iterate still has degree 16. Its derivative is 1 at the cycle points; the function is not the identity.</p><a href="../atlas/assets/logistic-proof.apng">Watch the downloadable animation · APNG →</a></div></details>
+    </div>
+  </section>
+<section id="vanishing" class="shell section" aria-labelledby="vanishing-title">
+    <div class="section-heading"><div><p class="eyebrow">Illustrations / the later local analysis</p><h2 id="vanishing-title">Logistic collapse and vanishing terms</h2></div><p>The figures below keep three objects separate: complementary inputs, the local return displacement, and a proposed geometric interpretation. The cubic calculation belongs to the later note below.</p></div>
+    <div class="collapse-grid">
+      <article class="collapse-card"><span class="status exact">Exact identity · seed folding</span><h3>Complementary seeds merge</h3><p>Mirror a starting number around ½. Both seeds land in the same place after one update.</p>
+        <div class="fold-visual"><span id="seed-left">0.20</span><i aria-hidden="true">→</i><strong id="seed-merged">0.551918</strong><i aria-hidden="true">→</i><span id="seed-right">0.80</span></div>
+        <label for="seed-slider">Choose a seed <output id="seed-output">0.20</output></label><input id="seed-slider" type="range" min="0.02" max="0.48" value="0.20" step="0.01">
+        <p class="formula">f(1 − x) = f(x)</p><p class="caption">The distinction between these two inputs is lost. No surface has been defined by this identity.</p>
+      </article>
+      <article class="collapse-card"><span class="status exact">Later derivation · local cubic</span><h3>The cubic survives</h3><p>At the critical cycle, subtract the starting value after four updates. The first surviving term is cubic.</p>
+        <svg id="remainder-chart" class="plot remainder-plot" viewBox="0 0 440 265" role="img" aria-label="The fourth-return displacement near the lower cycle point is flat at zero but bends away with a nonzero cubic term."></svg>
+        <p class="formula">G(0) = G′(0) = G″(0) = 0</p><p class="caption">G(h) = f⁴(x₋ + h) − (x₋ + h). Orange: computed polynomial. Dashes: leading cubic.</p>
+      </article>
+      <article class="collapse-card open-card"><span class="status open">Open question · physical interpretation</span><h3>Define “vanishing branes”</h3><p>A brane connection needs a specified surface or state family, an evolution rule, and a quantity whose vanishing can be proved.</p>
+        <ol class="model-steps"><li><strong>Name the space.</strong><span>What are its points or surfaces?</span></li><li><strong>Write the evolution.</strong><span>Which map moves them?</span></li><li><strong>Measure the collapse.</strong><span>Radius, volume, rank, or a different quantity?</span></li><li><strong>Prove the bridge.</strong><span>Show how that quantity follows from the logistic rule.</span></li></ol>
+        <a href="../atlas/proofs/logistic-collapse-vanishing.html">Read the exact steps and open target · HTML →</a>
+      </article>
+    </div>
+    <details class="proof-door"><summary>Read the later cubic argument</summary><div class="proof-door-body"><p>Set r* = 1 + √6 and F = f². Around either cycle point p = x±, write F(p + h) − p = −h + a±h² + b±h³ − r*³h⁴. Direct composition cancels the quadratic term and gives</p><p class="formula wide">f⁴(x± + h) − (x± + h) = −20r*²(2 ± √2)h³ + O(h⁴).</p><p>The coefficient is negative at both cycle points. For sufficiently small nonzero h, the four-step return moves toward the cycle point without crossing it. This local conclusion uses the surviving cubic; a zero Lyapunov exponent alone would not establish it.</p><p>This derivation was added after the earlier collected arguments. Its provenance is separate from the A/B/C review.</p><a href="../atlas/proofs/logistic-collapse-vanishing.html">Definitions and complete derivation →</a></div></details>
+    <article class="transport-lab" aria-labelledby="transport-title"><div class="transport-copy"><span class="status exact">Defined model · transverse attraction</span><h3 id="transport-title">Rotation with transverse attraction</h3><p>On S¹ × (−δ, δ), advance the angular coordinate by ω and update the transverse coordinate using the local four-step return g.</p><p class="formula">Φ(θ, h) = (θ + ω, g(h))</p><p>The circle h = 0 is invariant. For sufficiently small initial error, |gⁿ(h)| tends to zero while angular motion continues. This is the defined mathematical model in the later note.</p><label for="transport-step">Four-step returns <output id="transport-output">48</output></label><input id="transport-step" type="range" min="0" max="240" step="1" value="48"><p id="transport-readout" class="transport-readout" role="status"></p><a href="../atlas/proofs/logistic-collapse-vanishing.html">Follow the model’s derivation · HTML →</a></div><figure><svg id="transport-chart" class="plot" viewBox="0 0 560 420" role="img" aria-label="A computed orbit keeps turning around a circle while its transverse height approaches zero."></svg><figcaption class="caption">An orthographic view of (cos θ, sin θ, h). Height is enlarged 150 times for visibility. The trail is a finite numerical illustration; the local attraction proof is in the note.</figcaption></figure></article>
+  </section>
 <section id="revision-audit" class="shell section board-section" aria-labelledby="audit-title">
   <div class="section-heading"><div><p class="eyebrow">A / Document audit</p><h2 id="audit-title">What the <a href="../atlas/README.html">complete collection HTML</a> actually says</h2></div><p>The correct formulas are retained below. Inspection distinguishes printed notation, text-extraction damage, and the coverage of an earlier excerpt.</p></div>
   <div class="audit-summary"><strong>The inspected print and source already contain the correct notation.</strong><p>The confirmed defect is semantic loss when mathematics is extracted: nested powers can flatten and derivative marks can be misread. The prime-polynomial section is present in the complete PDFs. The earlier review’s exact file or excerpt is unknown.</p></div>
@@ -239,24 +277,6 @@
       <!-- PROOF_BOARD_END -->
   </div>
 </section>
-<section id="logistic-lab" class="lab-section section" aria-labelledby="lab-title">
-    <div class="shell">
-      <div class="section-heading"><div><p class="eyebrow">Interactive / the exact logistic result</p><h2 id="lab-title">The cycle and its linear response</h2></div><p>At r = 1 + √6, the nonlinear map exchanges two cycle points. In rescaled coordinates, the paired derivative matrix turns a vector clockwise by 90°. Step through both objects together.</p></div>
-      <div class="lab-setting"><span class="status exact">Exact local result</span><span class="formula">f(x) = rx(1 − x)</span><span class="formula">r = 1 + √6</span><a href="../atlas/proofs/logistic-quarter-turn.html">Open the proof · HTML →</a></div>
-      <div class="lab-grid">
-        <figure class="lab-card"><div class="figure-heading"><span class="step-number">A</span><div><h3>Two-cycle of the map</h3><p>The two-cycle of the nonlinear map</p></div></div>
-          <svg id="cycle-chart" class="plot" viewBox="0 0 520 350" role="img" aria-label="Logistic parabola, diagonal and the two points of the cycle. The selected phase changes when you step."></svg>
-          <figcaption><span id="cycle-state" class="result-number">x₋ ≈ 0.439960</span><span>Each step applies the original logistic rule.</span></figcaption>
-        </figure>
-        <figure class="lab-card"><div class="figure-heading"><span class="step-number">B</span><div><h3>Quarter-turn after rescaling</h3><p>The paired derivative, in rescaled coordinates</p></div></div>
-          <svg id="turn-chart" class="plot" viewBox="0 0 520 350" role="img" aria-label="A normalized derivative arrow visits right, down, left and up, then returns to right after four steps."></svg>
-          <figcaption><span id="turn-state" class="result-number">J⁰e₁ = (1, 0)</span><span>The original matrix is similar to this turn; it is not an ordinary rotation in the original coordinates.</span></figcaption>
-        </figure>
-      </div>
-      <div class="lab-controls"><div class="actions"><button id="step-button" class="button primary" type="button">Advance one step →</button><button id="play-button" class="button secondary" type="button" aria-pressed="false">Play the steps</button><button id="reset-button" class="text-button" type="button">Reset</button></div><p id="step-status" role="status" aria-live="polite">Step 0 · start at the lower cycle point.</p></div>
-      <details class="proof-door"><summary>Read the matrix argument</summary><div class="proof-door-body"><p>At the cycle points, the two derivatives multiply to −1. Put them in the paired matrix C. Then C² = −I and C⁴ = I. With a = √2 − 1 and S = diag(√a, 1/√a), the matrix S⁻¹CS is J = [[0, 1], [−1, 0]]. This is the clockwise arrow shown here.</p><p>The nonlinear fourth iterate still has degree 16. Its derivative is 1 at the cycle points; the function is not the identity.</p><a href="../atlas/assets/logistic-proof.apng">Watch the downloadable animation · APNG →</a></div></details>
-    </div>
-  </section>
 <section id="later-additions" class="section additions-section" aria-labelledby="additions-title"><div class="shell">
   <div class="section-heading"><div><p class="eyebrow">D / Later additions · separate provenance</p><h2 id="additions-title">The next mathematical steps</h2></div><p>These arguments were added after the earlier collection. They extend the local analysis and define one geometric model; they are recorded separately from the A/B/C review.</p></div>
   <div class="supplement-grid">
@@ -284,26 +304,6 @@
       <!-- SUPPLEMENTS_END -->
   </div>
 </div></section>
-<section id="vanishing" class="shell section" aria-labelledby="vanishing-title">
-    <div class="section-heading"><div><p class="eyebrow">Illustrations / the later local analysis</p><h2 id="vanishing-title">Logistic collapse and vanishing terms</h2></div><p>The figures below keep three objects separate: complementary inputs, the local return displacement, and a proposed geometric interpretation. The cubic calculation belongs to the later note above.</p></div>
-    <div class="collapse-grid">
-      <article class="collapse-card"><span class="status exact">Exact identity · seed folding</span><h3>Complementary seeds merge</h3><p>Mirror a starting number around ½. Both seeds land in the same place after one update.</p>
-        <div class="fold-visual"><span id="seed-left">0.20</span><i aria-hidden="true">→</i><strong id="seed-merged">0.551918</strong><i aria-hidden="true">→</i><span id="seed-right">0.80</span></div>
-        <label for="seed-slider">Choose a seed <output id="seed-output">0.20</output></label><input id="seed-slider" type="range" min="0.02" max="0.48" value="0.20" step="0.01">
-        <p class="formula">f(1 − x) = f(x)</p><p class="caption">The distinction between these two inputs is lost. No surface has been defined by this identity.</p>
-      </article>
-      <article class="collapse-card"><span class="status exact">Later derivation · local cubic</span><h3>The cubic survives</h3><p>At the critical cycle, subtract the starting value after four updates. The first surviving term is cubic.</p>
-        <svg id="remainder-chart" class="plot remainder-plot" viewBox="0 0 440 265" role="img" aria-label="The fourth-return displacement near the lower cycle point is flat at zero but bends away with a nonzero cubic term."></svg>
-        <p class="formula">G(0) = G′(0) = G″(0) = 0</p><p class="caption">G(h) = f⁴(x₋ + h) − (x₋ + h). Orange: computed polynomial. Dashes: leading cubic.</p>
-      </article>
-      <article class="collapse-card open-card"><span class="status open">Open question · physical interpretation</span><h3>Define “vanishing branes”</h3><p>A brane connection needs a specified surface or state family, an evolution rule, and a quantity whose vanishing can be proved.</p>
-        <ol class="model-steps"><li><strong>Name the space.</strong><span>What are its points or surfaces?</span></li><li><strong>Write the evolution.</strong><span>Which map moves them?</span></li><li><strong>Measure the collapse.</strong><span>Radius, volume, rank, or a different quantity?</span></li><li><strong>Prove the bridge.</strong><span>Show how that quantity follows from the logistic rule.</span></li></ol>
-        <a href="../atlas/proofs/logistic-collapse-vanishing.html">Read the exact steps and open target · HTML →</a>
-      </article>
-    </div>
-    <details class="proof-door"><summary>Read the later cubic argument</summary><div class="proof-door-body"><p>Set r* = 1 + √6 and F = f². Around either cycle point p = x±, write F(p + h) − p = −h + a±h² + b±h³ − r*³h⁴. Direct composition cancels the quadratic term and gives</p><p class="formula wide">f⁴(x± + h) − (x± + h) = −20r*²(2 ± √2)h³ + O(h⁴).</p><p>The coefficient is negative at both cycle points. For sufficiently small nonzero h, the four-step return moves toward the cycle point without crossing it. This local conclusion uses the surviving cubic; a zero Lyapunov exponent alone would not establish it.</p><p>This derivation was added after the earlier collected arguments. Its provenance is separate from the A/B/C review.</p><a href="../atlas/proofs/logistic-collapse-vanishing.html">Definitions and complete derivation →</a></div></details>
-    <article class="transport-lab" aria-labelledby="transport-title"><div class="transport-copy"><span class="status exact">Defined model · transverse attraction</span><h3 id="transport-title">Rotation with transverse attraction</h3><p>On S¹ × (−δ, δ), advance the angular coordinate by ω and update the transverse coordinate using the local four-step return g.</p><p class="formula">Φ(θ, h) = (θ + ω, g(h))</p><p>The circle h = 0 is invariant. For sufficiently small initial error, |gⁿ(h)| tends to zero while angular motion continues. This is the defined mathematical model in the later note.</p><label for="transport-step">Four-step returns <output id="transport-output">48</output></label><input id="transport-step" type="range" min="0" max="240" step="1" value="48"><p id="transport-readout" class="transport-readout" role="status"></p><a href="../atlas/proofs/logistic-collapse-vanishing.html">Follow the model’s derivation · HTML →</a></div><figure><svg id="transport-chart" class="plot" viewBox="0 0 560 420" role="img" aria-label="A computed orbit keeps turning around a circle while its transverse height approaches zero."></svg><figcaption class="caption">An orthographic view of (cos θ, sin θ, h). Height is enlarged 150 times for visibility. The trail is a finite numerical illustration; the local attraction proof is in the note.</figcaption></figure></article>
-  </section>
 <div class="legend-bar"><div class="shell legend-inner"><span class="legend-title">Connection types</span><span><i class="route-swatch exact"></i>Solid · proved implication</span><span><i class="route-swatch conditional"></i>Dotted · assumption required</span><span><i class="route-swatch open"></i>Dashed · open connection</span><a href="../#repo-interlinks">Repository map →</a></div></div>
 <section id="trails" class="shell section" aria-labelledby="trails-title">
     <div class="section-heading"><div><p class="eyebrow">Connections / follow the stated implications</p><h2 id="trails-title">How the arguments connect</h2></div><p>Select a node to inspect its statement, source and next task. Solid, dotted and dashed lines distinguish proved implications, conditional steps and open connections.</p></div>

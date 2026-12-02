@@ -840,6 +840,15 @@ footer{background:var(--blk);color:var(--paper);padding:52px 0 60px}
   .vf-flight-marker { filter:none; }
 }
 
+/* Reading routes are folded by default: the picture leads, the argument is one tap away. */
+.vf-reading-route h3 { margin-bottom:10px; }
+.vf-fold > summary { cursor:pointer; display:inline-flex; align-items:center; gap:8px; padding:8px 14px; border:1px solid var(--vf-edge); border-radius:50px; color:#345243; font:650 12px/1.4 system-ui,sans-serif; list-style:none; }
+.vf-fold > summary::-webkit-details-marker { display:none; }
+.vf-fold > summary::after { content:"+"; font-weight:400; font-size:15px; line-height:1; }
+.vf-fold[open] > summary::after { content:"–"; }
+.vf-fold[open] > summary { margin-bottom:22px; }
+.vf-fold > summary:focus-visible { outline:2px solid currentColor; outline-offset:2px; }
+
 /* evidence-board.css */
 /* Shared, quiet evidence rails. No separate visual theme. */
 .ev-rail{margin:20px 0 0;border-top:1px solid var(--atlas-line,#d5d9e6);border-bottom:1px solid var(--atlas-line,#d5d9e6);background:var(--atlas-surface,#fafbfd);color:var(--atlas-ink,#18243a);font:13px/1.65 system-ui,sans-serif;text-transform:none;letter-spacing:normal}
