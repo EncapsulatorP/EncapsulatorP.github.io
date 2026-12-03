@@ -29,8 +29,50 @@
 <p class="ky">computational mathematics · a shared cabinet of curiosities</p>
 <h1>There is a thread<br><em>worth pulling.</em></h1>
 <p>An open research project exploring prime pairs, Collatz dynamics, recursive towers and mathematical intelligence. Ideas grow through exact arguments, computational experiments and connections across fields.</p>
-<p><a class="site-home-search" href="#site-map">Search the site ↓</a></p>
+<p><a class="site-home-search" href="#exact-results">See the exact results ↓</a> <a href="#site-map" style="margin-left:14px;white-space:nowrap">Search the site ↓</a></p>
 </div></header>
+<section class="sec xr" id="exact-results" aria-labelledby="exact-results-title"><style>
+.xr .xr-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 32px;margin-bottom:26px}
+.xr h2{margin:6px 0 0}
+.xr .xr-lede{max-width:46ch;margin:0;color:#4e586a}
+.xr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.xr-grid a{display:flex;flex-direction:column;gap:8px;padding:18px 18px 16px;border:1px solid #d5d9e6;border-top:3px solid #284cad;border-radius:12px;background:#fff;color:inherit;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.xr-grid a:nth-child(even){border-top-color:#8054b5}
+.xr-grid a:hover,.xr-grid a:focus-visible{transform:translateY(-2px);box-shadow:0 8px 22px rgba(40,76,173,.13)}
+.xr-grid small{font:600 11px/1.3 system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#61518b}
+.xr-grid strong{font-size:18px;line-height:1.25;color:#18243a}
+.xr-grid code{display:block;font:600 14.5px/1.5 'DejaVu Sans Mono',ui-monospace,monospace;color:#253b7d;background:#f1f4fc;border-radius:7px;padding:8px 10px;white-space:normal;overflow-wrap:anywhere}
+.xr-grid span{font-size:14.5px;line-height:1.5;color:#4e586a}
+.xr-ideas{margin:30px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px 16px}
+.xr-ideas a{display:block;padding:12px 14px;border:1px dashed #c5b8e6;border-radius:10px;color:inherit;text-decoration:none;font-size:14.5px;line-height:1.5;background:#faf8fe}
+.xr-ideas b{display:block;font:600 11px/1.3 system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#61518b;margin-bottom:4px}
+.xr-more{margin:22px 0 0}
+@media (prefers-reduced-motion:reduce){.xr-grid a{transition:none}}
+</style><div class="wrap">
+<div class="xr-head"><div><p class="kick">Proved here</p><h2 class="t" id="exact-results-title">Twelve exact results.</h2></div><p class="xr-lede">Each has a statement, a proof and a check you can run. They are a selection: the atlas holds 29 exact entries.</p></div>
+<div class="xr-grid">
+<a href="atlas/entries/alternating-tower-convergence.html"><small>Towers</small><strong>Two phases for every base</strong><code>u = c^(−v) · v = c^u</code><span>A sign-flipping tower has exactly one lower and one upper phase for every base c &gt; 1.</span></a>
+<a href="atlas/entries/tower-envelope.html"><small>Towers</small><strong>A sharp ceiling</strong><code>v_max = exp(W₀(1/e)) ≈ 1.3211</code><span>The upper phase has a global maximum, and every smaller excess above one occurs at exactly two bases.</span></a>
+<a href="atlas/proofs/logistic-quarter-turn.html"><small>Logistic map</small><strong>A quarter-turn at period doubling</strong><code>r = 1 + √6 :  C² = −I</code><span>At the boundary of the two-cycle, its paired response matrix squares to minus the identity.</span></a>
+<a href="atlas/entries/beta-catalan-disk.html"><small>Catalan</small><strong>Catalan’s constant at the centre</strong><code>F(0) = G ·  |w| = 1 ↔ Re s = ½</code><span>A Möbius change of coordinates puts G at the centre of a disk whose rim is the critical line of Dirichlet’s beta.</span></a>
+<a href="atlas/entries/twin-mobius.html"><small>Twin primes</small><strong>An exact two-way test</strong><code>Ω(m² − 1) = 2 ⇔ m − 1, m + 1 prime</code><span>For m ≥ 3, counting prime factors of the neighbouring product decides twins in both directions.</span></a>
+<a href="atlas/entries/goldbach-power-two-spine.html"><small>Goldbach</small><strong>Twins meet a power-of-two centre once</strong><code>m = 2ᵏ ⇒ d ≡ 3 (mod 6)</code><span>Prime pairs centred on a power of two have half-gap 3 mod 6; the twin line meets that spine only at 3 + 5.</span></a>
+<a href="atlas/entries/binary-repunit-flight.html"><small>Collatz</small><strong>A repunit’s first flight</strong><code>Sʲ(2ᵏ − 1) = 3ʲ·2ᵏ⁻ʲ − 1</code><span>The first k shortcut steps from a binary repunit have a closed form, ending at a power of three less one.</span></a>
+<a href="atlas/entries/critical-tower.html"><small>Towers</small><strong>The tower that slows near e</strong><code>e − xₙ ∼ 2e / n</code><span>At the upper endpoint of real tetration the approach to the fixed point follows an exact inverse-depth law.</span></a>
+<a href="atlas/entries/zp-even-zeta.html"><small>Zeta</small><strong>Z(p) reduces to Bernoulli numbers</strong><code>c₃ = 1/18 · c₅ = 1/450 · c₇ = 1/6615</code><span>The prime-indexed family exp(πζ(p−1)/p) + 1 collapses to rational coefficients times πᵖ.</span></a>
+<a href="atlas/entries/abel-orbit-signature.html"><small>Orbits</small><strong>A cycle leaves a signature</strong><code>(1, 4, 2) ↦ 7/12</code><span>A discounted reciprocal orbit has an exact limit for every eventual cycle.</span></a>
+<a href="atlas/grassmannian.html#inverse-flights"><small>Grassmannian</small><strong>A shear never moves the plane</strong><code>u ∧ (v + εu) = u ∧ v</code><span>For inverse Collatz flights the plane sits 0.016° from one that does not depend on the seed at all.</span></a>
+<a href="atlas/grassmannian.html#finite-fields"><small>Finite fields</small><strong>Rule 150 on five cells</strong><code>M³ = I · 14 invariant subspaces</code><span>The automaton has order three, and every subspace it fixes is listed by enumeration.</span></a>
+</div>
+<p class="kick" style="margin-top:38px">Ideas in motion</p>
+<ul class="xr-ideas">
+<li><a href="atlas/grassmannian.html#recaman"><b>Recamán</b>GF(2) rank 221 at depth 7, below all 200 matched controls (227–252).</a></li>
+<li><a href="#scape"><b>Collatz</b>Metamorphoses: one entire map, five landscapes, the integers held fixed.</a></li>
+<li><a href="#archive"><b>Mertens</b>The lattice method for escape paths, kept as a template for other bounds.</a></li>
+<li><a href="#kesten-goldie"><b>Kesten–Goldie</b>Collatz-derived multipliers in an affine recursion: moment roots against tail fits.</a></li>
+</ul>
+<p class="xr-more"><a href="#atlas">Browse all 29 exact entries in the atlas →</a></p>
+</div></section>
 <section class="site-directory" id="site-map" aria-labelledby="site-map-title" data-site-directory>
   <div class="site-directory-shell">
     <div class="site-directory-head">
@@ -1171,7 +1213,7 @@
 </dialog>
 <footer><div class="wrap fg">
 <div><div class="fb"><img src="assets/logo-encapsulatorp-96.png" alt="" width="54" height="54">Encapsulator<span>P</span></div><div class="fc">ideas, experiments and small mathematical treasures.</div></div>
-<div class="fm">github &nbsp;·&nbsp; <a href="https://github.com/orgs/EncapsulatorP/repositories">EncapsulatorP</a><br>collatz · goldbach · tetration · rupert geometry · erdős · complex dynamics<br>mostly pending, gloriously</div>
+<div class="fm">github &nbsp;·&nbsp; <a href="https://github.com/orgs/EncapsulatorP/repositories">EncapsulatorP</a><br>collatz · goldbach · tetration · rupert geometry · erdős · complex dynamics<br>exact where proved · open where open</div>
 </div></footer>
 
 <script>
@@ -1382,7 +1424,7 @@ new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&auto&&!playing&
 </script>
 <script>
 (function(){
-var alias={'site-map':'home','pirates-plan':'pirates-plan','plan-timeline':'pirates-plan','plan-routes':'pirates-plan','repo-interlinks':'pirates-plan','repo-register':'pirates-plan','decision-targets':'pirates-plan','plan-bridges':'pirates-plan','paper-atlas':'atlas','paper-table':'atlas','kesten-goldie':'collatz','atlas-kesten-goldie':'atlas','map-credits':'map-credits',recaman:'recaman',interactive:'interactive','evidence-start':'home','evidence-comparison':'home','coordinate-primer':'home','disappointment-islands':'home',cabinet:'cabinet','catalan-disk':'cabinet','hopf-onion':'cabinet','mirror-dynamics':'cabinet','goldbach-lab':'goldbach','tr-lemma-lab':'lemmas','tr-collatz-flight':'collatz','shapiro-view':'buried-chat-stories','physics-explorations':'archive',home:'home',atlas:'atlas','atlas-credits':'atlas','research-paths':'home','home-mathematics':'home',lemmas:'lemmas','positive-results':'lemmas',roadmap:'roadmap',goldbach:'goldbach',collatz:'collatz',embed:'collatz',scape:'collatz',towers:'towers',tetra:'towers',validatron:'validatron',archive:'archive','pirate-chest':'buried-chat-stories','buried-chat-stories':'buried-chat-stories'};
+var alias={'exact-results':'home','site-map':'home','pirates-plan':'pirates-plan','plan-timeline':'pirates-plan','plan-routes':'pirates-plan','repo-interlinks':'pirates-plan','repo-register':'pirates-plan','decision-targets':'pirates-plan','plan-bridges':'pirates-plan','paper-atlas':'atlas','paper-table':'atlas','kesten-goldie':'collatz','atlas-kesten-goldie':'atlas','map-credits':'map-credits',recaman:'recaman',interactive:'interactive','evidence-start':'home','evidence-comparison':'home','coordinate-primer':'home','disappointment-islands':'home',cabinet:'cabinet','catalan-disk':'cabinet','hopf-onion':'cabinet','mirror-dynamics':'cabinet','goldbach-lab':'goldbach','tr-lemma-lab':'lemmas','tr-collatz-flight':'collatz','shapiro-view':'buried-chat-stories','physics-explorations':'archive',home:'home',atlas:'atlas','atlas-credits':'atlas','research-paths':'home','home-mathematics':'home',lemmas:'lemmas','positive-results':'lemmas',roadmap:'roadmap',goldbach:'goldbach',collatz:'collatz',embed:'collatz',scape:'collatz',towers:'towers',tetra:'towers',validatron:'validatron',archive:'archive','pirate-chest':'buried-chat-stories','buried-chat-stories':'buried-chat-stories'};
 var stories=Array.from(document.querySelectorAll('.story[id]'));
 stories.forEach(function(story){alias[story.id]='buried-chat-stories';});
 alias['early-birds']='buried-chat-stories';
