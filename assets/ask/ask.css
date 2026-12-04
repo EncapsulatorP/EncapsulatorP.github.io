@@ -1,0 +1,124 @@
+/* Ask the atlas — panel styles. Loaded by assets/ask/ask.js (not from <head>).
+   Colours follow the site: blue/violet on a light ground, yellow focus ring. */
+.ask-launcher,.ask-panel{
+  --ask-ink:var(--ink,#101B32);
+  --ask-soft:#465570;
+  --ask-paper:#F4F7FC;
+  --ask-card:#FFFFFF;
+  --ask-line:#d5d9e6;
+  --ask-blue:#284cad;
+  --ask-blue-soft:#e7edf8;
+  --ask-violet:#8054b5;
+  --ask-violet-soft:#efe9f8;
+  --ask-yellow:#ffe14d;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  box-sizing:border-box;
+}
+.ask-panel *,.ask-panel *::before,.ask-panel *::after{box-sizing:border-box}
+
+.ask-launcher{
+  position:fixed;right:18px;bottom:18px;z-index:2147482000;
+  display:inline-flex;align-items:center;gap:9px;
+  padding:10px 16px 10px 10px;border:1px solid #1d3a8c;border-radius:999px;
+  background:linear-gradient(135deg,#284cad,#8054b5);color:#fff;
+  font:600 15px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  cursor:pointer;box-shadow:0 6px 20px rgba(40,76,173,.28);
+  transition:transform .15s ease,box-shadow .15s ease;
+}
+.ask-launcher:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(40,76,173,.34)}
+.ask-launcher:focus-visible,.ask-panel :focus-visible{outline:3px solid var(--ask-yellow);outline-offset:2px}
+.ask-launcher-mark{
+  display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;
+  background:#fff;color:#284cad;font-weight:800;font-size:16px;line-height:1;
+}
+
+.ask-panel{
+  position:fixed;right:18px;bottom:74px;z-index:2147482001;
+  width:min(420px,calc(100vw - 36px));max-height:min(640px,calc(100vh - 100px));
+  display:flex;flex-direction:column;overflow:hidden;
+  background:var(--ask-paper);color:var(--ask-ink);
+  border:1px solid var(--ask-line);border-top:4px solid var(--ask-blue);border-radius:16px;
+  box-shadow:0 18px 48px rgba(16,27,50,.24);
+  font-size:15px;line-height:1.5;text-align:left;
+  animation:ask-rise .18s ease-out;
+}
+.ask-panel[hidden]{display:none}
+.ask-panel > :not(.ask-results){flex-shrink:0}
+@keyframes ask-rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.ask-header{display:flex;align-items:center;justify-content:space-between;padding:12px 14px 4px 16px}
+.ask-title{margin:0;font:700 18px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ask-ink);letter-spacing:0}
+.ask-close{
+  width:36px;height:36px;border:1px solid transparent;border-radius:10px;background:transparent;
+  color:var(--ask-soft);font-size:24px;line-height:1;cursor:pointer;
+}
+.ask-close:hover{background:var(--ask-blue-soft);color:var(--ask-ink)}
+.ask-intro{margin:0;padding:0 16px 10px;font-size:13px;line-height:1.45;color:var(--ask-soft)}
+
+.ask-form{padding:0 16px}
+.ask-label{display:block;margin:0 0 4px;font:600 12px/1.3 system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#61518b}
+.ask-row{display:flex;gap:8px}
+.ask-input{
+  flex:1;min-width:0;height:44px;padding:0 12px;border:1px solid #b9c2d8;border-radius:10px;
+  background:var(--ask-card);color:var(--ask-ink);font:400 16px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+.ask-input::placeholder{color:#7c88a1}
+.ask-go{
+  height:44px;padding:0 18px;border:1px solid #1d3a8c;border-radius:10px;background:var(--ask-blue);color:#fff;
+  font:600 15px/1 system-ui,sans-serif;cursor:pointer;
+}
+.ask-go:hover{background:#1f3d92}
+
+.ask-starters{display:flex;flex-wrap:wrap;gap:6px;padding:10px 16px 4px}
+.ask-chip{
+  padding:6px 11px;border:1px solid #c5b8e6;border-radius:999px;background:var(--ask-violet-soft);color:#3f2a6b;
+  font:500 13px/1.3 system-ui,sans-serif;cursor:pointer;
+}
+.ask-chip:hover{background:#e3d8f5;border-color:var(--ask-violet)}
+
+.ask-statusline{margin:0;padding:8px 16px 4px;min-height:1.5em;font-size:13px;color:var(--ask-soft)}
+.ask-results{flex:1;overflow-y:auto;padding:0 16px 14px;overscroll-behavior:contain}
+.ask-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ask-item{
+  margin:0;padding:12px 14px;background:var(--ask-card);border:1px solid var(--ask-line);
+  border-left:3px solid var(--ask-blue);border-radius:12px;
+}
+.ask-item:nth-child(even){border-left-color:var(--ask-violet)}
+.ask-item-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px}
+.ask-item-title{margin:0;font:650 15px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:0;text-transform:none}
+.ask-item-title a{color:#1d3a8c;text-decoration:none}
+.ask-item-title a:hover{text-decoration:underline}
+.ask-status{
+  display:inline-block;padding:2px 8px;border-radius:999px;border:1px solid #b9c7ea;background:var(--ask-blue-soft);color:#1d3a8c;
+  font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;white-space:normal;
+}
+.ask-status[data-kind="open"]{background:var(--ask-violet-soft);border-color:#c5b8e6;color:#4b2d80}
+.ask-status[data-kind="empirical"]{background:#fff1e0;border-color:#f0c48e;color:#8a4a06}
+.ask-status[data-kind="conditional"]{background:#fde8f1;border-color:#eeb3cd;color:#8a1f55}
+.ask-status[data-kind="tooling"],.ask-status[data-kind="other"]{background:#eef0f5;border-color:#cfd5e2;color:#3c4760}
+.ask-excerpt{margin:8px 0 8px;font-size:14.5px;line-height:1.55;color:var(--ask-ink);overflow-wrap:anywhere}
+.ask-excerpt mark{background:#fff3a6;color:inherit;padding:0 2px;border-radius:3px}
+.ask-more{font-size:13px;font-weight:600;color:#5a3a96;text-decoration:underline;text-underline-offset:2px}
+.ask-more::after{content:" →"}
+.ask-none{padding:14px;background:var(--ask-card);border:1px dashed #c5b8e6;border-radius:12px}
+.ask-none p{margin:0 0 8px;font-size:14.5px}
+.ask-none-title{font-weight:700;font-size:16px !important;color:var(--ask-ink)}
+.ask-issue{color:#1d3a8c;font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.ask-fine{margin:10px 0 0;font-size:12.5px;color:var(--ask-soft)}
+
+@media (max-width:560px){
+  .ask-launcher{right:12px;bottom:12px;padding:9px 14px 9px 9px;font-size:14px}
+  .ask-panel{
+    right:0;left:0;bottom:0;width:100%;max-height:86vh;max-height:86dvh;
+    border-radius:16px 16px 0 0;border-left:0;border-right:0;border-bottom:0;
+  }
+  .ask-open .ask-launcher{display:none}
+  .ask-close{width:44px;height:44px}
+  .ask-chip{padding:9px 12px}
+}
+@media (prefers-reduced-motion:reduce){
+  .ask-panel{animation:none}
+  .ask-launcher{transition:none}
+  .ask-launcher:hover{transform:none}
+}
+@media print{.ask-launcher,.ask-panel{display:none !important}}
