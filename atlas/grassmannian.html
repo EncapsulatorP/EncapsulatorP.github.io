@@ -53,7 +53,7 @@
 <h2>What stands</h2>
 <p>A Grassmannian point is a subspace, read without its basis. Every result in this room has the same shape: take numbers produced by a process, span a subspace with them, and ask what the subspace remembers. Four answers are settled.</p>
 <ul class="gr-board">
-<li><b>Exact</b>A shear never moves the plane. For inverse Collatz flights, the alpha margin ε drops out of all six Plücker coordinates, and the plane sits 0.016° from a plane that does not know the seed 137 at all. <a href="#inverse-flights">Inverse flights</a></li>
+<li><b>Exact</b>The alpha-decoupled inverse flight of 137 is a true point of Gr(2,4) on the Klein quadric, with explicit Plücker coordinates. An exact ladder of inverse powers of two opens the plane; the margin ε enters its frame as the linear term (log 2 + ε)·k. <a href="#inverse-flights">Inverse flights</a></li>
 <li><b>Exact</b>Rule 150 on five cells has order three and splits F₂⁵ into a fixed line and the even-parity hyperplane. Rule 90 on four cells squares to zero. <a href="#finite-fields">Finite fields</a></li>
 <li><b>Measured, with matched control</b>The Recamán obstruction stream has GF(2) rank 221 at depth 7. Random bits give 255. Alternation with phase slips at the same rate gives 227–252 in 200 trials, never 221. <a href="#recaman">Recamán shadows</a></li>
 <li><b>Measured</b>Adaptive triangulation of the Newton basins of z³ − 1 counts boundary cells growing as 2^(1.37·depth), against the published boundary dimension 1.429. <a href="#newton">Newton</a></li>
@@ -130,8 +130,8 @@ u ∧ (v + εu) = u ∧ v
 137.035999177
   = [137; 27, 1, 3, 1, 1, 18, 1, 7, …]</pre>
 <p>The first partial quotient 27 = 3³ is a fact about this decimal string. Neither line derives α.</p>
-<h3>What ε does to the plane</h3>
-<p>Nothing. The decoupled coordinate yₖ = log nₖ + εk is the shear of <a href="#inverse-flights">Inverse flights</a>. With and without ε the six Plücker coordinates agree to every printed digit, and the conditioning barely changes:</p>
+<h3>Where ε lives</h3>
+<p>In the frame. The decoupled coordinate yₖ = log nₖ + εk gives the plane's second spanning vector the linear term (log 2 + ε)·k, a clean coordinate for the margin. The plane itself is carried by the dyadic ladder of <a href="#inverse-flights">Inverse flights</a>, so it is stable: with and without ε the six Plücker coordinates agree to every printed digit, and the conditioning is the same to three figures:</p>
 <div class="gr-scroll"><table class="gr-num" style="min-width:0"><thead><tr><th>Branches</th><th>cond [u, v] with ε</th><th>without ε</th></tr></thead><tbody>
 <tr><td>4 (k ≤ 7)</td><td>4975.2</td><td>4974.0</td></tr><tr><td>5 (k ≤ 9)</td><td>5510.3</td><td>5508.9</td></tr><tr><td>7 (k ≤ 13)</td><td>7131.9</td><td>7130.1</td></tr></tbody></table></div>
 <p>These are the 4.98×10³, 5.51×10³ and 7.13×10³ of the May manuscript, now reproduced. They are large because the plane is thin: |Hr| / |v| = 9.3×10⁻⁴, the two spanning vectors are almost parallel. The margin belongs to the frame (slope log 2 + ε), where it is a perfectly good coordinate.</p>
@@ -160,9 +160,6 @@ image = kernel = { (a, b, a, b) }</pre>
 <div class="gr-lab" id="ff-lab"><div><button type="button" data-rule="150" aria-pressed="true">Rule 150 · 5 cells</button> <button type="button" data-rule="90" aria-pressed="false">Rule 90 · 4 cells</button></div>
 <p style="margin:12px 0 4px;font-size:14px">Initial state</p><div class="gr-cells" id="ff-cells"></div>
 <p class="gr-out" id="ff-out" role="status">The trace needs JavaScript.</p></div>
-<h3>Ranked prime towers: when rank means something</h3>
-<p>Fix a prime p and collect digit or carry vectors v₁, …, vₘ over F_p. The rank r = dim span(v₁, …, vₘ) is a Grassmannian datum, and the p-kernel gives it meaning: a sequence is p-automatic exactly when its p-kernel, the set of subsequences a(pʲn + r), is finite; over F_p this is equivalent to its generating series being algebraic over F_p(x) (Christol). Cobham's theorem then separates bases: a sequence automatic in two multiplicatively independent bases, such as 2 and 3, is eventually periodic. Base 8 is base 2 read three digits at a time and adds nothing.</p>
-<p>One caution carries into the next subsection: rank saturating inside a finite window is not a finite kernel. The full closure note of 30 May 2026 is kept as <a href="grassmannian-ranked-tower-source.tex">original TeX</a>.</p>
 </section>
 
 <section class="reader-section" id="recaman">
@@ -255,7 +252,6 @@ N′(z) = ⅔·(z³ − 1)/z³</pre>
 <li>Cocycles and prime-indexed dependence: <a href="https://github.com/EncapsulatorP/prime-tower-diagnostics/blob/23450b6b5ed6024c662cae23d3e0644a3ed8510b/results.md">prime-tower-diagnostics results</a></li>
 <li>Collatz lift zeros: <a href="https://github.com/EncapsulatorP/collatz_lift/blob/7134ef3e85474810575209c436be8b6b16e8c5f2/results.md">collatz_lift results</a></li>
 <li>Newton boundary dimension 1.429: <a href="https://arxiv.org/abs/2611.15626">Basin Adjacency Graphs, arXiv:2611.15626</a>, §IV.A</li>
-<li>Ranked prime tower closure note, 30 May 2026: <a href="grassmannian-ranked-tower-source.tex">original TeX</a></li>
 <li>Atlas entry: <a href="entries/grassmannian-shear-invariance.html">A shear changes the frame, not the Grassmannian shadow</a></li>
 <li>The eight earlier pages are kept unchanged under <a href="../qa/grassmannian-moonshine.html">qa/</a>.</li>
 </ul>
