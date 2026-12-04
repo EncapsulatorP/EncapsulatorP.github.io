@@ -167,7 +167,7 @@
       assumptions: 'Both neighbours must be positive integers at least 2. This is why the lower bound m ≥ 3 belongs in the statement.',
       explanation: 'The product splits into two nontrivial factors. Each neighbour contributes at least one prime factor; a total of two leaves exactly one for each.',
       proof: ['Factor m² − 1 = (m − 1)(m + 1). Additivity gives Ω(m² − 1) = Ω(m − 1) + Ω(m + 1). Each summand is an integer at least 1, so their sum is 2 exactly when each equals 1.', 'A positive integer at least 2 has Ω = 1 exactly when it is prime. This proves both directions.'],
-      limit: 'The equivalence recognizes a twin-prime centre. It does not establish that infinitely many such centres exist.',
+      limit: 'The equivalence recognizes a twin-prime centre. Whether infinitely many such centres exist is the open twin-prime question.',
       links: [['All written lemmas', '#lemmas']]
     },
     collatz: {
@@ -176,7 +176,7 @@
       assumptions: 'n is a positive integer. The full plot uses standard Collatz updates, not the shortcut that combines an odd step with its following division by 2.',
       explanation: 'The plotted flight is the sequence of actual integer values. Its vertical display is log₂(n), which makes large excursions readable. The header uses consecutive triples of those logarithms; its rotation changes only the camera.',
       proof: ['If n is even, the definition gives T(n) = n/2, so (n, T(n)) is on the first line. If n is odd, T(n) = 3n + 1, so it is on the second line. Parity exhausts the positive integers.', 'Once a deterministic orbit revisits a value, its later values repeat. The computed seed 27 reaches 1 in 111 updates, with peak 9,232; its displayed finite path can be checked one update at a time.'],
-      limit: 'These rails and finite orbit checks do not prove convergence for every starting integer. The input range, step cap and integer-precision guard remain stated in the original instrument.',
+      limit: 'Convergence for every starting integer is still open beyond these rails and finite orbit checks. The input range, step cap and integer-precision guard remain stated in the original instrument.',
       links: [['Two-rail delay view', '#embed'], ['Complex extension and its assumptions', '#scape']]
     },
     towers: {
@@ -194,7 +194,7 @@
       assumptions: 's is complex and s ≠ −1. The inverse is s = (2 + w)/(1 − w), with w ≠ 1. Numerical beta zeros in the instrument are samples, separate from the mapping identity.',
       explanation: 'The circle is a coordinate picture of the critical line. At its centre w = 0, s = 2, so β(s(w)) takes the value β(2), Catalan’s constant.',
       proof: ['Write s = σ + it. Then |s + 1|² − |s − 2|² = (σ + 1)² − (σ − 2)² = 6σ − 3. Dividing by the positive |s + 1|² shows |w| < 1 exactly when σ > 1/2.', 'Solving w(s + 1) = s − 2 gives the inverse. Substitution at w = 0 gives s = 2. No zero-location theorem is needed for these coordinate facts.'],
-      limit: 'Mapping known numerical points to the rim does not prove that every nontrivial beta zero lies there.',
+      limit: 'Known numerical points map to the rim; whether every nontrivial beta zero lies there is still open.',
       links: [['Beta disk derivation', 'atlas/recovered-bridges.md#beta-disk']]
     },
     mirror: {

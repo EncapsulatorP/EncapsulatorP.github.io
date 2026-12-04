@@ -618,7 +618,7 @@
       "family": "Dynamics and geometry",
       "purpose": "Forced complex tetration with cosine Collatz gate",
       "status": "Conditional queue",
-      "currentState": "Core package and CLI, configurations, experiments/tests/CI exist; README/MODEL mix finite computational model with unsupported universal/physical language; correction_plan proposes unproved acceleration claims.",
+      "currentState": "Core package and CLI, configurations, experiments/tests/CI exist; README/MODEL mix finite computational model with universal/physical language still to be derived; correction_plan proposes acceleration claims still to be proved.",
       "rank": 9,
       "priority": "P1",
       "stage": "S3",
@@ -681,7 +681,7 @@
       "family": "Dynamics and geometry",
       "purpose": "Affine-recursion regime/tail comparisons for Collatz-like maps",
       "status": "Conditional queue",
-      "currentState": "Scanner, representation screener, reports and plots; finite results explicitly unstable in several channels; simple shuffle does not establish a strong dependence separation.",
+      "currentState": "Scanner, representation screener, reports and plots; finite results explicitly unstable in several channels; a strong dependence separation is still open after the simple shuffle.",
       "rank": 10,
       "priority": "P1",
       "stage": "S3",
@@ -1185,7 +1185,7 @@
       "family": "Physics and information",
       "purpose": "Formal witness dynamics · physics relocation queued; retain the exact assumption-change kernel and local examples.",
       "status": "Physics relocation queued · destination and naming pending",
-      "currentState": "The private repository remains EncapsulatorP/antiverse at its current URL. Its recovered manuscript and six source-led notes contain exact local examples; there is no proof-assistant implementation or general generator. The owner has requested physics relocation and a naming review. “Formal witness dynamics” is a descriptive working label, not an agreed repository name. No transfer or rename has occurred, and the exact destination organization has not yet been recovered.",
+      "currentState": "The private repository remains EncapsulatorP/antiverse at its current URL. Its recovered manuscript and six source-led notes contain exact local examples; a proof-assistant implementation and general generator are still to come. The owner has requested physics relocation and a naming review. “Formal witness dynamics” is a descriptive working label, not an agreed repository name. No transfer or rename has occurred, and the exact destination organization has not yet been recovered.",
       "rank": 18,
       "priority": "P2",
       "stage": "S0",
@@ -1197,7 +1197,7 @@
       "effort": "1–2 h",
       "nextTarget": "Prepare the physics migration, redirect and search-link audit now: record the exact destination organization and naming choice; map current repository, atlas, Page, graph and code-search references to their intended destinations; preserve source history, private access and the exact local witnesses. Actual transfer or rename follows the destination decision. Optional Validatron/Obstruction witness reuse is reviewed from S5, after relocation is settled.",
       "acceptance": "A migration checklist and old-to-new reference map identify the destination, naming choice, source/history preservation and private-access requirements. Do not mark relocation complete until the transfer or rename and access/redirect/search checks are verified. Retain this repository in the current 32-repository inventory until then; after verified transfer, move it to an external physics bridge and adjust the organization count.",
-      "stopOrPivot": "Keep relocation queued while the exact destination or naming choice is unresolved; do not guess an organization or delete the source. Preserve the sound kernel and exact local examples. Park the universal generator and continuous polarity calculus. Treat the Validatron and Obstruction-Theory bridges as optional downstream work after relocation, with no proof success claimed before replay.",
+      "stopOrPivot": "Keep relocation queued while the exact destination or naming choice is unresolved; do not guess an organization or delete the source. Preserve the sound kernel and exact local examples. Park the universal generator and continuous polarity calculus. Treat the Validatron and Obstruction-Theory bridges as optional downstream work after relocation, with proof success claimed only after replay.",
       "source": {
         "commit": "5c3ed702b79fecf5f853022a251de513ca3e0384",
         "url": "https://github.com/EncapsulatorP/antiverse/blob/5c3ed702b79fecf5f853022a251de513ca3e0384/README.md"
@@ -1371,7 +1371,7 @@
       },
       "effort": "8–16 h",
       "nextTarget": "Select exact arithmetic and Hardy-Z helpers; add bounded reference fixtures and export contracts, then propose reuse in Goldbach/GUE without coupling unrelated toy ODEs.",
-      "acceptance": "Selected helpers agree with independent arithmetic/special-function references on declared domains; exported contracts do not imply all modules are integrated.",
+      "acceptance": "Selected helpers agree with independent arithmetic/special-function references on declared domains; integration of all modules is tracked separately from the exported contracts.",
       "stopOrPivot": "If the acceptance check fails, publish the failed case and repair the object or baseline before scaling. If the first bounded experiment is null, retain the reusable artifact and reconsider the next target.",
       "source": {
         "commit": "b0fd5c981cf3a867c18de65196dbfae494256d62",
@@ -2062,7 +2062,7 @@
       "to": "Erdos-Straus-Schinzel",
       "kind": "shared-object",
       "label": "Prime-pair fibers",
-      "mechanism": "Both compute finite Goldbach prime-pair fibers; ESC adds restricted Egyptian-fraction features on those fibers. No theorem implication or imported common backend is established.",
+      "mechanism": "Both compute finite Goldbach prime-pair fibers; ESC adds restricted Egyptian-fraction features on those fibers. A theorem implication or imported common backend is still open.",
       "status": "Existing independent computations",
       "evidence": [
         {
@@ -2126,7 +2126,7 @@
       "to": "Catalan_ruelle_mayer",
       "kind": "shared-object",
       "label": "χ4, beta and polylog channels",
-      "mechanism": "The exact χ4-weighted Goldbach identity and Li_s(i)/Dirichlet-beta decomposition are written in the bridge; Catalan generator evaluates the same polylog channels. No common Ruelle–Mayer determinant is established.",
+      "mechanism": "The exact χ4-weighted Goldbach identity and Li_s(i)/Dirichlet-beta decomposition are written in the bridge; Catalan generator evaluates the same polylog channels. A common Ruelle–Mayer determinant is still open.",
       "status": "Existing mathematical connection",
       "evidence": [
         {
@@ -2191,7 +2191,7 @@
       "to": "Periodic-Table-of-Primes-210",
       "kind": "shared-object",
       "label": "Local CRT and the 210 wheel",
-      "mechanism": "The Goldbach local CRT kernel and the PTP wheel both use unit residue classes, including mod210. Local compatibility counts do not establish prime existence.",
+      "mechanism": "The Goldbach local CRT kernel and the PTP wheel both use unit residue classes, including mod210. Local compatibility counts may suggest prime existence; proving it is still open.",
       "status": "Existing modular objects; reuse proposed",
       "evidence": [
         {
@@ -2681,7 +2681,7 @@
       "to": "Time_reversal_simulations",
       "kind": "proposed-reuse",
       "label": "Contour counts and root continuation",
-      "mechanism": "Both contain complex-root scans, sectors and continuation. The reconstructed Time_reversal models are not evidence for the same generating function.",
+      "mechanism": "Both contain complex-root scans, sectors and continuation. Whether the reconstructed Time_reversal models share the same generating function is still open.",
       "status": "Proposed root-scanner/continuation reuse",
       "evidence": [
         {
@@ -3143,7 +3143,7 @@
           "url": "https://github.com/EncapsulatorP/c3._2z/blob/7e8fb577bd3eb8da2e358d691164a9fee5c75f9b/README.md"
         }
       ],
-      "nextExperiment": "Adopt a named state, layer map and observable with exact composition formulas; reject unsupported quantization interpretation.",
+      "nextExperiment": "Adopt a named state, layer map and observable with exact composition formulas; hold the quantization interpretation until it is derived.",
       "deliverable": "A source-pinned comparison or adapter report for E34; include the inputs, output, acceptance result and keep/pivot/archive decision.",
       "stage": "S6",
       "keywords": [
@@ -3637,7 +3637,7 @@
         }
       ],
       "knownBasis": "The two exact identities are written in their respective sources. The Mahler ladder is external recovered material, not an implemented zp-program module.",
-      "openQuestion": "No equivalence with the Z(p) family or common transcendence theorem is established. Schanuel remains an explicit assumption for the separate Z(p) target.",
+      "openQuestion": "An equivalence with the Z(p) family or a common transcendence theorem is still open. Schanuel remains an explicit assumption for the separate Z(p) target.",
       "evidenceLevel": "proposed",
       "status": "Proposed interface or proof work; not an implemented cross-repository dependency"
     },
@@ -3786,7 +3786,7 @@
         }
       ],
       "knownBasis": "The shared Dirichlet-beta object is explicit in existing code, not merely a name similarity.",
-      "openQuestion": "A common signed determinant, Colmez-height identity or global operator correspondence is not established by evaluating these observables.",
+      "openQuestion": "A common signed determinant, Colmez-height identity or global operator correspondence remains open beyond evaluating these observables.",
       "evidenceLevel": "known",
       "status": "Documented shared object; cross-repository reuse remains proposed"
     },
@@ -3822,7 +3822,7 @@
         }
       ],
       "knownBasis": "Both repositories document valuation-based Collatz diagnostics.",
-      "openQuestion": "Whether the same higher-order valuation dependence explains window suppression and tail behavior; shared input data does not imply a shared limiting law.",
+      "openQuestion": "Whether the same higher-order valuation dependence explains window suppression and tail behavior; a shared limiting law is a separate question from shared input data.",
       "evidenceLevel": "known",
       "status": "Documented shared object; cross-repository reuse remains proposed"
     },
@@ -4402,12 +4402,12 @@
     }
   ],
   "claimBoundaries": [
-    "Repo names do not establish mathematical dependencies. An existing-code edge means an inspected import or computational dependency, with any unresolved checkout explicitly recorded. Existing navigation links have their own separate type.",
+    "Mathematical dependencies are shown separately from repo names. An existing-code edge means an inspected import or computational dependency, with any unresolved checkout explicitly recorded. Existing navigation links have their own separate type.",
     "All mathematical implementation targets are proposed work. The initial inventory reviewed every README and tree plus selected core files; it did not rerun all repository test suites or certify all published results.",
-    "The Riemann hypothesis is not assumed proved in this plan. A numerical window or an uploaded proposed proof does not establish the missing brane lemma.",
+    "The Riemann hypothesis is not assumed proved in this plan. A numerical window or an uploaded proposed proof may point toward the missing brane lemma; it is still to be proved.",
     "Schanuel-conditional statements stay conditional. Mahler results at algebraic inputs do not automatically transfer to the recovered transcendental ladder.",
     "Cardinality, ambient dimension, support dimension, convex-hull dimension and an estimated fractal dimension are different quantities. The intended meaning of 6=3·2 must be named per construction.",
-    "A finite search miss means no witness was found within that search. It does not prove non-Rupert geometry, an absolute Recamán hole, or a universal Diophantine obstruction."
+    "A finite search miss means no witness was found within that search. Non-Rupert geometry, an absolute Recamán hole, or a universal Diophantine obstruction remain open possibilities."
   ],
   "maintenance": "Edit planning/roadmap.json, run python3 planning/build_plan.py, and commit the generated browser data and reading copy together. Add a new source-pinned repo record and typed edges when the inventory changes. At stage review update only results actually observed, then synchronize the owner Page and organization Decision Targets link. Preserve older source snapshots and unresolved recovery slots.",
   "rupertMilestones": [
@@ -4415,7 +4415,7 @@
       "id": "RUP-01",
       "target": "Definitions and claims",
       "window": "S1",
-      "output": "Name raw time-augmented, normalized and consecutive-value embeddings; correct the 111-transitions/112-terms record and unsupported arithmetic implications."
+      "output": "Name raw time-augmented, normalized and consecutive-value embeddings; correct the 111-transitions/112-terms record and mark the arithmetic implications as open."
     },
     {
       "id": "RUP-02",
@@ -4460,7 +4460,7 @@
     "to": "compatible explicit tower checkout (unresolved)",
     "classification": "existing code dependency",
     "status": "Optional import implemented; compatible checkout not identified on current org main branches",
-    "summary": "scripts/research_bridge.py imports boundary_residues.constructive only after --tower-repo and verifies the module path. It expects notes/real_tower_theorem.md for source provenance. This is not evidence of a working dependency on the current public boundary repository.",
+    "summary": "scripts/research_bridge.py imports boundary_residues.constructive only after --tower-repo and verifies the module path. It expects notes/real_tower_theorem.md for source provenance. A working dependency on the current public boundary repository is still to be shown.",
     "evidence_urls": [
       "https://github.com/EncapsulatorP/goldbach_busy_collatz/blob/5adbd7d32efbec7f98ac51ee90d03cd347b249e1/scripts/research_bridge.py"
     ],

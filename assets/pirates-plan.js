@@ -492,7 +492,7 @@
       var path = pathById.get(state.path), container = clear('pp-itinerary'); container.hidden = !path;
       if (!path) return;
       var heading = node('div', 'pp-itinerary-heading'), text = node('div');
-      text.append(node('p', 'pp-eyebrow', 'Pirate path / planned expedition'), node('h4', '', path.title), node('p', '', path.summary || 'Each stop has a next target. The orange connections show work order, not a proof or dependency.'));
+      text.append(node('p', 'pp-eyebrow', 'Pirate path / planned expedition'), node('h4', '', path.title), node('p', '', path.summary || 'Each stop has a next target. The orange connections show work order rather than proof or dependency.'));
       heading.append(text);
       if (state.repo) heading.append(button('Return to the full expedition ↑', function () { state.repo = ''; state.edge = ''; saveState(true); renderDynamic(); scrollTo('pp-map-title', true); }, 'pp-button pp-button-expedition'));
       container.append(heading);
@@ -624,7 +624,7 @@
         field(body, 'Documented starting point', edge.knownBasis || edge.mechanism);
         if (edge.knownBasis && edge.knownBasis !== edge.mechanism) field(body, 'What connects them', edge.mechanism);
         field(body, 'Current evidence', edge.status);
-        field(body, 'Open question / what is not established', edge.openQuestion);
+        field(body, 'Open question / what is still open', edge.openQuestion);
         field(body, 'Next experiment', edge.nextExperiment);
         field(body, 'Deliverable', edge.deliverable);
         field(body, 'Earliest stage', stageTitle(edge.stage));

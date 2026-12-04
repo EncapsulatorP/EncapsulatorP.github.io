@@ -13,7 +13,7 @@
         lines.push('n = ' + n.toLocaleString('en-GB') + '  →  uₙ ≈ ' + u.toFixed(9));
       }
     }
-    lines.push('The remainder approaches a constant. This finite run does not prove convergence.');
+    lines.push('The remainder approaches a constant. This finite run is consistent with convergence; the proof is still open.');
     output.textContent = lines.join('\n');
   }
   function rail(entry) {

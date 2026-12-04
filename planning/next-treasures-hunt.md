@@ -537,7 +537,7 @@ Local search includes repo names, concepts and edge work. GitHub code search dep
 
 **Purpose:** Forced complex tetration with cosine Collatz gate
 
-**Current source state:** Core package and CLI, configurations, experiments/tests/CI exist; README/MODEL mix finite computational model with unsupported universal/physical language; correction_plan proposes unproved acceleration claims.
+**Current source state:** Core package and CLI, configurations, experiments/tests/CI exist; README/MODEL mix finite computational model with universal/physical language still to be derived; correction_plan proposes acceleration claims still to be proved.
 
 **Planning status:** Conditional queue. M/I/R: 5/4/4. Recover the survival/echo experiment and its biophysics route with explicit map and branch conventions.
 
@@ -559,7 +559,7 @@ Local search includes repo names, concepts and edge work. GitHub code search dep
 
 **Purpose:** Affine-recursion regime/tail comparisons for Collatz-like maps
 
-**Current source state:** Scanner, representation screener, reports and plots; finite results explicitly unstable in several channels; simple shuffle does not establish a strong dependence separation.
+**Current source state:** Scanner, representation screener, reports and plots; finite results explicitly unstable in several channels; a strong dependence separation is still open after the simple shuffle.
 
 **Planning status:** Conditional queue. M/I/R: 4/5/4. Gauge and dependence controls strengthen the entire dynamics route and the backward-IFS question.
 
@@ -735,7 +735,7 @@ Local search includes repo names, concepts and edge work. GitHub code search dep
 
 **Purpose:** Formal witness dynamics · physics relocation queued; retain the exact assumption-change kernel and local examples.
 
-**Current source state:** The private repository remains EncapsulatorP/antiverse at its current URL. Its recovered manuscript and six source-led notes contain exact local examples; there is no proof-assistant implementation or general generator. The owner has requested physics relocation and a naming review. “Formal witness dynamics” is a descriptive working label, not an agreed repository name. No transfer or rename has occurred, and the exact destination organization has not yet been recovered.
+**Current source state:** The private repository remains EncapsulatorP/antiverse at its current URL. Its recovered manuscript and six source-led notes contain exact local examples; a proof-assistant implementation and general generator are still to come. The owner has requested physics relocation and a naming review. “Formal witness dynamics” is a descriptive working label, not an agreed repository name. No transfer or rename has occurred, and the exact destination organization has not yet been recovered.
 
 **Planning status:** Physics relocation queued · destination and naming pending. M/I/R: 5/4/5. Follow the owner’s physics direction while preserving the useful exact kernel and avoiding another round of lost links or source reconstruction. The immediate target is organization and migration preparation; the mathematical follow-on is optional.
 
@@ -743,7 +743,7 @@ Local search includes repo names, concepts and edge work. GitHub code search dep
 
 **Acceptance:** A migration checklist and old-to-new reference map identify the destination, naming choice, source/history preservation and private-access requirements. Do not mark relocation complete until the transfer or rename and access/redirect/search checks are verified. Retain this repository in the current 32-repository inventory until then; after verified transfer, move it to an external physics bridge and adjust the organization count.
 
-**Stop or pivot:** Keep relocation queued while the exact destination or naming choice is unresolved; do not guess an organization or delete the source. Preserve the sound kernel and exact local examples. Park the universal generator and continuous polarity calculus. Treat the Validatron and Obstruction-Theory bridges as optional downstream work after relocation, with no proof success claimed before replay.
+**Stop or pivot:** Keep relocation queued while the exact destination or naming choice is unresolved; do not guess an organization or delete the source. Preserve the sound kernel and exact local examples. Park the universal generator and continuous polarity calculus. Treat the Validatron and Obstruction-Theory bridges as optional downstream work after relocation, with proof success claimed only after replay.
 
 **Connections:** E08, E32, E39
 
@@ -807,7 +807,7 @@ Local search includes repo names, concepts and edge work. GitHub code search dep
 
 **Next target (8–16 h):** Select exact arithmetic and Hardy-Z helpers; add bounded reference fixtures and export contracts, then propose reuse in Goldbach/GUE without coupling unrelated toy ODEs.
 
-**Acceptance:** Selected helpers agree with independent arithmetic/special-function references on declared domains; exported contracts do not imply all modules are integrated.
+**Acceptance:** Selected helpers agree with independent arithmetic/special-function references on declared domains; integration of all modules is tracked separately from the exported contracts.
 
 **Stop or pivot:** If the acceptance check fails, publish the failed case and repair the object or baseline before scaling. If the first bounded experiment is null, retain the reusable artifact and reconsider the next target.
 
@@ -1108,7 +1108,7 @@ Site README links the C3 prime-layer/Prime Forms source and preserves attributio
 
 **[Goldbach counts](https://github.com/EncapsulatorP/goldbach_busy_collatz) → [Egyptian fractions](https://github.com/EncapsulatorP/Erdos-Straus-Schinzel)** · review from S5
 
-Both compute finite Goldbach prime-pair fibers; ESC adds restricted Egyptian-fraction features on those fibers. No theorem implication or imported common backend is established.
+Both compute finite Goldbach prime-pair fibers; ESC adds restricted Egyptian-fraction features on those fibers. A theorem implication or imported common backend is still open.
 
 **Evidence level:** known. **Known basis:** Both sources compute finite Goldbach prime-pair fibers; the ESC source adds Egyptian-fraction features.
 
@@ -1126,7 +1126,7 @@ Both compute finite Goldbach prime-pair fibers; ESC adds restricted Egyptian-fra
 
 **[Goldbach counts](https://github.com/EncapsulatorP/goldbach_busy_collatz) → [Catalan operators](https://github.com/EncapsulatorP/Catalan_ruelle_mayer)** · review from S2
 
-The exact χ4-weighted Goldbach identity and Li_s(i)/Dirichlet-beta decomposition are written in the bridge; Catalan generator evaluates the same polylog channels. No common Ruelle–Mayer determinant is established.
+The exact χ4-weighted Goldbach identity and Li_s(i)/Dirichlet-beta decomposition are written in the bridge; Catalan generator evaluates the same polylog channels. A common Ruelle–Mayer determinant is still open.
 
 **Evidence level:** known. **Known basis:** The sources explicitly contain χ4, Dirichlet beta and polylog channels, including the finite weighted Goldbach identity.
 
@@ -1162,7 +1162,7 @@ Finite Goldbach and modular/arithmetic experiments overlap; NT integrations/ is 
 
 **[Goldbach counts](https://github.com/EncapsulatorP/goldbach_busy_collatz) → [Prime wheel 210](https://github.com/EncapsulatorP/Periodic-Table-of-Primes-210)** · review from S2
 
-The Goldbach local CRT kernel and the PTP wheel both use unit residue classes, including mod210. Local compatibility counts do not establish prime existence.
+The Goldbach local CRT kernel and the PTP wheel both use unit residue classes, including mod210. Local compatibility counts may suggest prime existence; proving it is still open.
 
 **Evidence level:** known. **Known basis:** Unit residue classes and mod-210 local arithmetic occur in both sources.
 
@@ -1364,7 +1364,7 @@ The decomposition repo explicitly computes beta(s)=L(s,chi_-4), its completed lo
 
 **Evidence level:** known. **Known basis:** The shared Dirichlet-beta object is explicit in existing code, not merely a name similarity.
 
-**Open question:** A common signed determinant, Colmez-height identity or global operator correspondence is not established by evaluating these observables.
+**Open question:** A common signed determinant, Colmez-height identity or global operator correspondence remains open beyond evaluating these observables.
 
 **Status:** Documented shared object; cross-repository reuse remains proposed
 
@@ -1382,7 +1382,7 @@ The decomposition repo extracts odd-Syracuse valuations and analyzes finite Coll
 
 **Evidence level:** known. **Known basis:** Both repositories document valuation-based Collatz diagnostics.
 
-**Open question:** Whether the same higher-order valuation dependence explains window suppression and tail behavior; shared input data does not imply a shared limiting law.
+**Open question:** Whether the same higher-order valuation dependence explains window suppression and tail behavior; a shared limiting law is a separate question from shared input data.
 
 **Status:** Documented shared object; cross-repository reuse remains proposed
 
@@ -1561,7 +1561,7 @@ Diophantus future_integrations explicitly pins the SSI-to-syllable/additive-corr
 
 **[collatz_lift](https://github.com/EncapsulatorP/collatz_lift) → [Time reversal](https://github.com/EncapsulatorP/Time_reversal_simulations)** · review from S6
 
-Both contain complex-root scans, sectors and continuation. The reconstructed Time_reversal models are not evidence for the same generating function.
+Both contain complex-root scans, sectors and continuation. Whether the reconstructed Time_reversal models share the same generating function is still open.
 
 **Evidence level:** proposed. **Known basis:** Both sources contain complex-root/sector computations, with different reconstructed generating models.
 
@@ -1695,7 +1695,7 @@ YPer currently only names hyperconstructions/chainladders; C3's exact two-layer 
 
 **Status:** Proposed first finite construction
 
-**Next experiment:** Adopt a named state, layer map and observable with exact composition formulas; reject unsupported quantization interpretation.
+**Next experiment:** Adopt a named state, layer map and observable with exact composition formulas; hold the quantization interpretation until it is derived.
 
 **Output:** A source-pinned comparison or adapter report for E34; include the inputs, output, acceptance result and keep/pivot/archive decision.
 
@@ -1889,7 +1889,7 @@ The recovered Mahler ladder has an exact per-layer recurrence and a 2^-k remaind
 
 **Evidence level:** proposed. **Known basis:** The two exact identities are written in their respective sources. The Mahler ladder is external recovered material, not an implemented zp-program module.
 
-**Open question:** No equivalence with the Z(p) family or common transcendence theorem is established. Schanuel remains an explicit assumption for the separate Z(p) target.
+**Open question:** An equivalence with the Z(p) family or a common transcendence theorem is still open. Schanuel remains an explicit assumption for the separate Z(p) target.
 
 **Status:** Proposed interface or proof work; not an implemented cross-repository dependency
 
@@ -2071,7 +2071,7 @@ The first win is a reliable geometry instrument and reusable witnesses. A Collat
 
 | Target | Review window | Concrete output |
 | --- | --- | --- |
-| RUP-01 · Definitions and claims | S1 | Name raw time-augmented, normalized and consecutive-value embeddings; correct the 111-transitions/112-terms record and unsupported arithmetic implications. |
+| RUP-01 · Definitions and claims | S1 | Name raw time-augmented, normalized and consecutive-value embeddings; correct the 111-transitions/112-terms record and mark the arithmetic implications as open. |
 | RUP-02 · Strict witness | S1 | Fixed-orientation translation feasibility, positive margin, saved transform and independent checker; origin-covariance regression. |
 | RUP-03 · Controls | S1–S2 | Verified cube passage; exact Noperthedron fixture with upstream provenance; explicit no-witness-found state. |
 | RUP-04 · Small predeclared pilot | S2–S3, after controls | Runtime profile, selected seeds/horizons, raw/normalized controls and true-order versus shuffled/block-preserving comparisons. |
@@ -2225,12 +2225,12 @@ Show documented, proposed and speculative connections with distinct colors and l
 
 # Claim boundaries and maintenance
 
-- Repo names do not establish mathematical dependencies. An existing-code edge means an inspected import or computational dependency, with any unresolved checkout explicitly recorded. Existing navigation links have their own separate type.
+- Mathematical dependencies are shown separately from repo names. An existing-code edge means an inspected import or computational dependency, with any unresolved checkout explicitly recorded. Existing navigation links have their own separate type.
 - All mathematical implementation targets are proposed work. The initial inventory reviewed every README and tree plus selected core files; it did not rerun all repository test suites or certify all published results.
-- The Riemann hypothesis is not assumed proved in this plan. A numerical window or an uploaded proposed proof does not establish the missing brane lemma.
+- The Riemann hypothesis is not assumed proved in this plan. A numerical window or an uploaded proposed proof may point toward the missing brane lemma; it is still to be proved.
 - Schanuel-conditional statements stay conditional. Mahler results at algebraic inputs do not automatically transfer to the recovered transcendental ladder.
 - Cardinality, ambient dimension, support dimension, convex-hull dimension and an estimated fractal dimension are different quantities. The intended meaning of 6=3·2 must be named per construction.
-- A finite search miss means no witness was found within that search. It does not prove non-Rupert geometry, an absolute Recamán hole, or a universal Diophantine obstruction.
+- A finite search miss means no witness was found within that search. Non-Rupert geometry, an absolute Recamán hole, or a universal Diophantine obstruction remain open possibilities.
 
 Edit planning/roadmap.json, run python3 planning/build_plan.py, and commit the generated browser data and reading copy together. Add a new source-pinned repo record and typed edges when the inventory changes. At stage review update only results actually observed, then synchronize the owner Page and organization Decision Targets link. Preserve older source snapshots and unresolved recovery slots.
 

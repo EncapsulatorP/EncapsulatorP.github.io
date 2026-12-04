@@ -8,7 +8,7 @@ The restoration recovers the standalone complex-tetration and Recamán-obstructi
 
 | Exhibit | Preserved contribution | Evidence boundary |
 | --- | --- | --- |
-| [Complex tetration & sheet jumps](../interactive/complex-tetration.html) | Principal-branch basin palette, white orbit, blue/red stochastic ensemble, all four parameter ranges, complex seed and critical-base presets. | Finite tolerance and escape tests. The sheet-jump experiment is separately specified; finite survival does not prove convergence. |
+| [Complex tetration & sheet jumps](../interactive/complex-tetration.html) | Principal-branch basin palette, white orbit, blue/red stochastic ensemble, all four parameter ranges, complex seed and critical-base presets. | Finite tolerance and escape tests. The sheet-jump experiment is separately specified; finite survival is consistent with convergence; the proof is still open. |
 | [Recamán · holes & Möbius](../interactive/recaman-obstructions.html) | Exact source delay and twisted Möbius coordinates, blue/green point split and red gap loci in the scene. | Exact finite sequence and gap counts in chosen coordinates, without a manifold or topological obstruction theorem. |
 | [Goldbach involution](../interactive/goldbach-involution.html) | Original mirror-orbit plot, N range, projection energies E+, E− and ratio ρ. | Exact finite prime-indicator calculations, without a general Goldbach proof. |
 | [Poincaré return map & cobweb](../interactive/poincare.html) | Five original parameter ranges, threshold rule, map/cobweb and orbit panels. | A defined return-map specimen, without a derivation from a physical flow. Original capped replay is labeled as a different recurrence. |

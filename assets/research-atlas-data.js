@@ -202,7 +202,7 @@ window.ENCAPSULATOR_ATLAS = {
       "why": "It joins an exact geometric coordinate change with a clearly posed zero-location question.",
       "detail": [
         "Comparing |s−2|² and |s+1|² gives the half-plane/disk equivalence. The inverse sends w = 0 to s = 2, where beta takes Catalan’s constant G.",
-        "Using beta’s functional equation and zero symmetry, zero-freeness of the open disk is equivalent to the critical-line assertion for beta’s nontrivial zeros. This is the Riemann hypothesis for L(s, χ₄), not a proof and not the ordinary zeta hypothesis.",
+        "Using beta’s functional equation and zero symmetry, zero-freeness of the open disk is equivalent to the critical-line assertion for beta’s nontrivial zeros. This is the Riemann hypothesis for L(s, χ₄), still open, and distinct from the ordinary zeta hypothesis.",
         "A related weighted Gauss construction satisfies (L_t 1)(0) = β(2t) in its absolute-convergence domain. One vanishing evaluation is different from a vanishing operator determinant."
       ],
       "next": "Specify the function space and branch convention before comparing an operator trace, determinant and point evaluation.",
@@ -680,7 +680,7 @@ window.ENCAPSULATOR_ATLAS = {
       "detail": [
         "For positive real logarithms, subtract their arguments multiplicatively: log_b((x+δ)/x). Repeating this step is valid only while each intermediate logarithm remains defined.",
         "The project applies it to the depth-three tower c^(c^(c^(2z))). Its recorded sweep at z = 1, 1.01 ≤ c ≤ 2.5, attained its smallest absolute remainder at the upper endpoint; this is a finite sweep result.",
-        "The exact transport equation and the sweep observation are separate pieces of evidence. A selected endpoint does not establish a universal preferred constant."
+        "The exact transport equation and the sweep observation are separate pieces of evidence. A selected endpoint may hint at a universal preferred constant; showing one is still open."
       ],
       "next": "Compare exact transported perturbations against direct high-precision evaluation and the first-order product of derivatives.",
       "sources": [
@@ -887,7 +887,7 @@ window.ENCAPSULATOR_ATLAS = {
       "detail": [
         "For j<k, the displayed value is odd. Applying the shortcut odd branch gives 3^(j+1)2^(k−j−1)−1, which proves the formula by induction.",
         "At k=5 the values are 31,47,71,107,161,242. At the end of the k-step flight the orbit reaches 3^k−1.",
-        "These counts use the shortcut map, unlike the standard-map 111-update count for seed 27 elsewhere in the atlas. The formula says nothing by itself about the subsequent stopping time."
+        "These counts use the shortcut map, unlike the standard-map 111-update count for seed 27 elsewhere in the atlas. The subsequent stopping time is a separate question, still open to study."
       ],
       "next": "Formalize the finite-flight induction and compare the next valuation v₂(3^k−1) across k.",
       "sources": [
@@ -1014,7 +1014,7 @@ window.ENCAPSULATOR_ATLAS = {
         "The scanner takes K_n from restarted integer r·m + 1 orbits and evolves Δ with independent exponential additions Q_n. It uses M_n = a·2^(−K_n), with a = r in raw gauge and a = r/2 in SSI gauge. Δ is the auxiliary affine process, not the integer orbit or its stopping time.",
         "Under the chosen geometric comparison P(K = k) = 2^(−k), k ≥ 1, E log M = log(a/4), E[M] = a/3, and a positive moment root exists exactly for 2 < a < 4. E[M] = 1 gives κ = 1; it is a mean-moment boundary, not by itself a loss of stationarity or a reason for logarithmic tail corrections.",
         "The saved empirical κ is computed from the sampled multipliers by solving mean(M_i^κ) = 1. It is different from a fitted tail exponent. For 7x+1 SSI, the geometric-law root, sample-moment root and top-5% tail fit are 0.3429, 0.3447 and 0.3417; for 5x+1 SSI they are 2.7635, 2.4342 and 2.2193. These original outputs were not rerun for this edition.",
-        "The saved canonical raw-gauge dependence controls remain on a similar finite-horizon scale after shuffling or iid resampling of K. A stationary-law conclusion for deterministic Collatz dynamics still requires a justified probabilistic model and its hypotheses; the finite comparison alone does not establish them."
+        "The saved canonical raw-gauge dependence controls remain on a similar finite-horizon scale after shuffling or iid resampling of K. A stationary-law conclusion for deterministic Collatz dynamics still requires a justified probabilistic model and its hypotheses; the finite comparison may suggest them, and proving them is the open step."
       ],
       "next": "Preserve all three exponent diagnostics, compare thresholds and horizons, and test dependence and restart sensitivity while retaining the original trajectories.",
       "sources": [
@@ -1062,7 +1062,7 @@ window.ENCAPSULATOR_ATLAS = {
       "detail": [
         "Specify the support and the treatment of the filtering primes themselves. A product of divisibility indicators creates an exact finite candidate filter.",
         "Surviving numbers can still be composite. Even if R_k(N) is positive, the surviving pair must be shown to be prime; increasing the filter changes the quantity under study.",
-        "The recovered thread proposed studying this leakage and the needed lower bound. No uniform Goldbach bound is established by the filter definition."
+        "The recovered thread proposed studying this leakage and the needed lower bound. A uniform Goldbach bound is still open beyond the filter definition."
       ],
       "next": "Measure survivor pairs and genuine prime pairs separately, then state a quantitative leakage bound that would be sufficient.",
       "sources": [
@@ -1094,7 +1094,7 @@ window.ENCAPSULATOR_ATLAS = {
       "detail": [
         "An inverse branch is allowed only when it produces a positive odd integer with the intended exact valuation. The exponent k is an arithmetic condition, not a free continuous parameter.",
         "The recovered proposal organizes admissible branches modulo 2^a3^b and seeks weighted composition operators, nuclearity, trace expansions and compatible Fredholm determinants.",
-        "The function space, weights and compatibility maps remain part of the proof task. A finite automaton or formal determinant notation does not establish the behavior of all integer orbits."
+        "The function space, weights and compatibility maps remain part of the proof task. A finite automaton or formal determinant notation may hint at the behavior of all integer orbits; proving it is still open."
       ],
       "next": "Start with one finite modulus and a specified function space; prove the operator and trace identities before taking a hierarchy limit.",
       "sources": [
@@ -1178,7 +1178,7 @@ window.ENCAPSULATOR_ATLAS = {
       "why": "The landscape can be explored as a mathematical dynamical system, with survival time and phase response tied to a reproducible map.",
       "detail": [
         "The model file defines the effective base and its tanh phase and paired terms. The logarithm branch, reset rule, escape threshold and iteration count are part of an experiment’s definition.",
-        "A point that survives N steps supplies finite-time evidence. It does not establish an infinitely bounded orbit. Escape sectors and phase fringes are useful numerical observables when settings remain attached.",
+        "A point that survives N steps supplies finite-time evidence. It may suggest an infinitely bounded orbit; proving one is still open. Escape sectors and phase fringes are useful numerical observables when settings remain attached.",
         "The exact integer spine and the conjugate-pair cancellation provide two independent controls for interpreting changes in the image."
       ],
       "next": "Compare paired and unpaired phase terms at matched finite horizons, retaining the complete parameter record.",

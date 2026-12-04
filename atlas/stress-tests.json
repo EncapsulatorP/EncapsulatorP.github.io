@@ -53,7 +53,7 @@
       "claimClass": "Analytic asymptotic for a fixed real seed x₀ < e",
       "obstruction": "The logarithmic correction produces slow pre-asymptotic drift. The corrected inverse-gap remainder tends to a seed-dependent constant, not to zero. At x₀ = e the gap is zero; seeds above e are excluded.",
       "formula": "e − xₙ = 2e/n − 2e log(n)/(3n²) + O(n⁻²), for xₙ₊₁ = exp(xₙ/e).",
-      "hook": "For x₀ = 1, run yₙ₊₁ = −expm1(−yₙ), y₀ = 1 − 1/e. Inspect uₙ = 1/(e yₙ) − n/(2e) − log(n)/(6e) at n = 100, 1,000, 10,000 and 100,000. A finite convergence check is not a proof.",
+      "hook": "For x₀ = 1, run yₙ₊₁ = −expm1(−yₙ), y₀ = 1 − 1/e. Inspect uₙ = 1/(e yₙ) − n/(2e) − log(n)/(6e) at n = 100, 1,000, 10,000 and 100,000. A finite convergence check suggests the limit; the proof is a separate step.",
       "storyIds": [
         "buried-critical-tower"
       ],
