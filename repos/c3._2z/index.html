@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>c3._2z · repository mirror · EncapsulatorP</title>
+<meta name="description" content="This project studies how perturbations travel through power towers and what survives a change of representation. The analytic framework uses iterated logarithms to measure how a perturbation at the output of a tower propagates back through …">
+<meta name="mirror-source" content="c3._2z@7e8fb577bd3eb8da2e358d691164a9fee5c75f9b">
+<meta name="mirror-fetched" content="2026-12-04">
+<link rel="canonical" href="https://encapsulatorp.github.io/repos/c3._2z/">
+<link rel="stylesheet" href="../mirror.css">
+</head>
+<body>
+<header class="top">
+<nav aria-label="Site"><a href="/">EncapsulatorP</a> · <a href="/repos/">Repository mirror</a> · <a href="/llms.txt">llms.txt</a></nav>
+</header>
+<main>
+
+<h1>c3._2z</h1>
+<dl class="meta">
+<dt>Source repository</dt><dd><a href="https://github.com/EncapsulatorP/c3._2z">https://github.com/EncapsulatorP/c3._2z</a></dd>
+<dt>Source commit</dt><dd><a href="https://github.com/EncapsulatorP/c3._2z/commit/7e8fb577bd3eb8da2e358d691164a9fee5c75f9b"><code>7e8fb577bd3eb8da2e358d691164a9fee5c75f9b</code></a></dd>
+<dt>Fetched</dt><dd>2026-12-04</dd>
+<dt>Files on this page</dt><dd><a href="#readme">README.md</a>, <a href="#results">results.md</a></dd>
+<dt>Not present at this commit</dt><dd>plan.md</dd>
+</dl>
+<section class="file" id="readme">
+<h2 class="file-name"><a href="https://github.com/EncapsulatorP/c3._2z/blob/7e8fb577bd3eb8da2e358d691164a9fee5c75f9b/README.md">README.md</a></h2>
+<div class="md">
+<h3 id="readme-c32z---power-tower-composition-in-physical-constants-like-the-speed-of--light-prime-power-tower-composition-forms-omega-wave-power-towers">c3.2z ·  Power tower composition in physical constants like the speed of  light. Prime power tower composition Forms. Omega wave power towers</h3>
+<p>This project studies <strong>how perturbations travel through power towers and what survives a change of representation</strong>. The analytic framework uses iterated logarithms to measure how a perturbation at the output of a tower propagates back through its layers. Prime Forms extends that inquiry by changing the units used to write the speed of light and reversing the order of prime-indexed maps.</p>
+<div class="html"><div>
+<a class="img" href="https://github.com/EncapsulatorP/c3._2z/blob/7e8fb577bd3eb8da2e358d691164a9fee5c75f9b/assets/omega-readme-banner.svg">[image: Omega Stability]</a>
+</div></div>
+<h4 id="readme-analytic-tower-framework">Analytic tower framework</h4>
+<p>Start with the seed <span class="math">$u=2z$</span> and the depth-three tower <span class="math">$c^{c^{c^u}}$</span>. Taking a logarithm transfers an additive perturbation back one layer. For a layer with base <span class="math">$b$</span> and unperturbed output <span class="math">$x$</span>, the update is exact wherever both logarithms are defined.</p>
+<div class="math">$$
+\log_b(x+\delta)-\log_b(x)=\frac{\ln(1+\delta/x)}{\ln b}.
+$$</div>
+<p>The script applies this update through the tower to recover the perturbation at the seed. It also sweeps the base to ask whether the response selects an interior minimum. In the recorded sweep at <span class="math">$z=1$</span>, over <span class="math">$1.01\le c\le 2.5$</span>, the smallest absolute remainder was at the upper endpoint. <a href="https://github.com/EncapsulatorP/c3._2z/blob/7e8fb577bd3eb8da2e358d691164a9fee5c75f9b/outputs/omega_stability/conclusions.md">Sweep results and validation</a></p>
+<p>The earlier work also uses <span class="math">$L_2(x)=\ln\ln x$</span> as a coordinate for numerical optimization and root-finding. The <a href="https://github.com/EncapsulatorP/c3._2z/blob/7e8fb577bd3eb8da2e358d691164a9fee5c75f9b/RESEARCH_ARCHIVE.md">research archive</a> preserves the original README, experiment inventory, and null models.</p>
+<h4 id="readme-two-constructions-in-prime-forms">Two constructions in Prime Forms</h4>
+<p><strong>A change of units changes the digit tower.</strong> Write the vacuum speed of light as <code>299792458</code> in metres per second. Counting prime factors with multiplicity in each digit gives <code>122121213</code>. Capping each count at two gives <code>122121212</code>. The only change is the third factor of <span class="math">$2$</span> in <span class="math">$8=2^3$</span>. You can reproduce the calculation with the unit selector and tower controls. The speed is the same physical quantity throughout, and the encoding depends on the displayed number.</p>
+<p><strong>Reversing two layers preserves the slope and changes the wave.</strong> Let <span class="math">$\Omega=W(1)$</span> and set <span class="math">$T_p(x)=\Omega p^{\Omega-x}$</span> for prime <span class="math">$p$</span>. Both compositions <span class="math">$T_q\circ T_p$</span> and <span class="math">$T_p\circ T_q$</span> fix <span class="math">$\Omega$</span> and have derivative <span class="math">$\Omega^2\ln p\ln q$</span> there. For distinct primes their second derivatives differ. With a small sinusoidal input around <span class="math">$\Omega$</span>, the mean-subtracted half-difference of the two outputs therefore has a leading second harmonic. The Ω towers screen computes the comparison, and <a href="https://github.com/EncapsulatorP/c3._2z/blob/7e8fb577bd3eb8da2e358d691164a9fee5c75f9b/assets/omega-tower-waves.png">The Order of Waves</a> draws it.</p>
+<h4 id="readme-explore-the-implementation">Explore the implementation</h4>
+<p>Open <a href="https://github.com/EncapsulatorP/c3._2z/blob/7e8fb577bd3eb8da2e358d691164a9fee5c75f9b/index.html">index.html</a> in a browser from a local checkout to run Prime Lab. The gallery combines a draggable lattice, prime forms, and feedback experiments. Neo developed the visual layout and the helper that exports the current settings and live checks as a Markdown specification. The main tour cycles through 17 stops, including <a href="https://github.com/EncapsulatorP/c3._2z/blob/7e8fb577bd3eb8da2e358d691164a9fee5c75f9b/index.html#thread-notes">From the original thread</a>.</p>
+<div class="table"><table>
+<thead><tr>
+<th>Screen</th>
+<th>What you can examine</th>
+</tr></thead>
+<tbody>
+<tr><td><a href="https://github.com/EncapsulatorP/c3._2z/blob/7e8fb577bd3eb8da2e358d691164a9fee5c75f9b/index.html#phase-slots">Optical phase slots</a></td><td>An ideal phase-modulation spectrum driven by digit-factor layers</td></tr>
+<tr><td><a href="https://github.com/EncapsulatorP/c3._2z/blob/7e8fb577bd3eb8da2e358d691164a9fee5c75f9b/index.html#logistic-fork">Logistic fork</a></td><td>Even and odd mirror responses as the strands are swapped or biased</td></tr>
+<tr><td><a href="https://github.com/EncapsulatorP/c3._2z/blob/7e8fb577bd3eb8da2e358d691164a9fee5c75f9b/index.html#dimensions">Hopf detector</a></td><td>Projecting an orbit to a detector and varying the pump setting</td></tr>
+<tr><td><a href="https://github.com/EncapsulatorP/c3._2z/blob/7e8fb577bd3eb8da2e358d691164a9fee5c75f9b/index.html#gain-title">Gain sweep</a></td><td>Stability thresholds across a family of towers driven by one gain</td></tr>
+</tbody></table></div>
+<div class="html"><div>
+<a href="https://github.com/EncapsulatorP/c3._2z/blob/7e8fb577bd3eb8da2e358d691164a9fee5c75f9b/assets/c32z-walkthrough.png">
+<span class="img">[image: Five scenes from Prime Lab]</span>
+</a>
+</div></div>
+<p><a href="https://github.com/EncapsulatorP/c3._2z/blob/7e8fb577bd3eb8da2e358d691164a9fee5c75f9b/assets/c32z-walkthrough.png">Animated walkthrough (APNG)</a></p>
+<h4 id="readme-reproduce-the-analytic-sweep">Reproduce the analytic sweep</h4>
+<pre><code class="language-bash">python -m pip install numpy matplotlib
+python omega_stability_tests.py --output-dir /tmp/omega-stability</code></pre>
+<p>The <a href="https://github.com/EncapsulatorP/c3._2z/blob/7e8fb577bd3eb8da2e358d691164a9fee5c75f9b/outputs/omega_stability">reference outputs</a> include the base sweep, the perturbation profiles, and a comparison against direct evaluation. The <a href="https://github.com/EncapsulatorP/c3._2z/blob/7e8fb577bd3eb8da2e358d691164a9fee5c75f9b/applications">applications</a> show the double-log coordinate in optimization and root-finding.</p>
+<h4 id="readme-from-the-original-thread">From the original thread</h4>
+<p>The project grew from Zolton’s question about which patterns in the digits of the speed of light could survive a change in representation. The <a href="https://github.com/EncapsulatorP/c3._2z/blob/7e8fb577bd3eb8da2e358d691164a9fee5c75f9b/index.html#thread-notes">original walkthrough</a> follows that question through the Goldbach and Collatz examples, the logistic quarter-turn, Catalan’s disk, and the prime-layer wave experiment.</p>
+<p><a href="https://github.com/EncapsulatorP/c3._2z/blob/7e8fb577bd3eb8da2e358d691164a9fee5c75f9b/assets/prime-forms-walkthrough.png"><span class="img">[image: Animated walkthrough of the unit tree, prime towers, and Ω wave plate]</span></a></p>
+<p><a href="https://github.com/EncapsulatorP/c3._2z/blob/7e8fb577bd3eb8da2e358d691164a9fee5c75f9b/assets/prime-forms-walkthrough-still.png">Still preview</a> · <a href="https://github.com/EncapsulatorP/c3._2z/blob/7e8fb577bd3eb8da2e358d691164a9fee5c75f9b/assets/prime-forms-walkthrough.svg">Animated SVG</a> · <a href="https://github.com/EncapsulatorP/c3._2z/blob/7e8fb577bd3eb8da2e358d691164a9fee5c75f9b/pages/prime-forms.html">Earlier gallery</a></p>
+<h4 id="readme-conjectural--recamán-and-exclusion-models">Conjectural · Recamán and exclusion models</h4>
+<p>The <a href="https://github.com/EncapsulatorP/c3._2z/blob/7e8fb577bd3eb8da2e358d691164a9fee5c75f9b/index.html#conjectural">Recamán lab</a> compares wall filters, duplicate counts, and alternative step rules over finite runs. Each count refers to the selected rule and step count. A quantitative correspondence with the toy optical blockade remains an open question.</p>
+</div>
+</section>
+<section class="file" id="results">
+<h2 class="file-name"><a href="https://github.com/EncapsulatorP/c3._2z/blob/7e8fb577bd3eb8da2e358d691164a9fee5c75f9b/results.md">results.md</a></h2>
+<div class="md">
+<h3 id="results-results-summary">Results Summary</h3>
+<p>This document collects the quantitative outcomes and conclusions from all seven omega-stability tests and the three application runs.</p>
+<hr>
+<h4 id="results-test-1--tower-residue-stability-omega_stability_testspy">Test 1 — Tower Residue Stability (<code>omega_stability_tests.py</code>)</h4>
+<p><strong>Goal:</strong> Verify that the depth-3 residue computation is numerically stable across a sweep of <code>z</code> values and base values <code>c</code>, and search for an interior canonical base <code>c*</code>.</p>
+<h5 id="results-residue-profile-vs-z-4-fixed-bases">Residue Profile vs <code>z</code> (4 fixed bases)</h5>
+<div class="table"><table>
+<thead><tr>
+<th>Base <code>c</code></th>
+<th>Min residue</th>
+<th>Max residue</th>
+</tr></thead>
+<tbody>
+<tr><td>1.2</td><td>4.18 × 10⁻⁵</td><td>1.06 × 10⁻⁴</td></tr>
+<tr><td>1.5</td><td>1.62 × 10⁻⁸</td><td>4.75 × 10⁻⁶</td></tr>
+<tr><td>e ≈ 2.718</td><td>0</td><td>8.12 × 10⁻⁹</td></tr>
+<tr><td>2.0</td><td>0</td><td>2.54 × 10⁻⁷</td></tr>
+</tbody></table></div>
+<p>Residues at base <code>e</code> and base <code>2</code> were the smallest, consistent with known tower convergence properties near those bases.</p>
+<h5 id="results-base-sweep-c--101-25-500-points">Base Sweep (c ∈ [1.01, 2.5], 500 points)</h5>
+<ul>
+<li><strong>Minimum <code>|omega|</code></strong> found at sweep boundary <code>c = 2.5</code> (value <code>4.65 × 10⁻¹³²</code>), <strong>not</strong> at an interior point.</li>
+<li>Zero sign flips in <code>d|omega|/dc</code>: the profile was monotone — no interior canonical base was found.</li>
+<li>Zero-crossing intervals: 0.</li>
+</ul>
+<h5 id="results-symmetry-breaking-test-3">Symmetry Breaking (Test 3)</h5>
+<ul>
+<li>Symmetric residue: <code>9.76 × 10⁻⁷</code></li>
+<li>Max adjacent jump after perturbation: <code>1.32 × 10⁻⁸</code> — smooth, no discontinuous pitchfork.</li>
+</ul>
+<h5 id="results-validation">Validation</h5>
+<ul>
+<li>100 direct vs. stable comparison points: max absolute error <code>1.66 × 10⁻¹⁰</code>. The two computation paths agree to 10 significant figures.</li>
+</ul>
+<h5 id="results-conclusion">Conclusion</h5>
+<p>The tower is <strong>numerically stable</strong> and well-conditioned. However, <strong>no interior canonical base</strong> was found in the tested range — the sweep is monotone, not structurally selective. This run is best treated as a stable negative control.</p>
+<hr>
+<h4 id="results-test-2--digit-chain-null-model-omega_stability_tests2py">Test 2 — Digit-Chain Null Model (<code>omega_stability_tests2.py</code>)</h4>
+<p><strong>Goal:</strong> Test whether the seed <code>299792458</code> (speed of light) produces a base-invariant chain under a digit operator <code>T</code>, and characterize the null-model behavior under the placeholder rule.</p>
+<h5 id="results-operator-check">Operator Check</h5>
+<div class="table"><table>
+<thead><tr>
+<th></th>
+<th></th>
+</tr></thead>
+<tbody>
+<tr><td>Expected <code>T(299792458)</code> in base 10</td><td><code>233732252</code></td></tr>
+<tr><td>Actual placeholder output</td><td><code>186616930</code></td></tr>
+<tr><td>Match</td><td><strong>No</strong></td></tr>
+</tbody></table></div>
+<p>The placeholder (cyclic adjacent sum mod base) does not reproduce the intended chain. All downstream results describe the placeholder behavior only.</p>
+<h5 id="results-seed-chain-across-bases">Seed Chain Across Bases</h5>
+<div class="table"><table>
+<thead><tr>
+<th>Base</th>
+<th>Terminal state</th>
+<th>Label</th>
+<th>Steps</th>
+</tr></thead>
+<tbody>
+<tr><td>8</td><td><code>1755717340</code></td><td><code>max_steps</code></td><td>60</td></tr>
+<tr><td>10</td><td><code>398729877</code></td><td><code>max_steps</code></td><td>60</td></tr>
+<tr><td>16</td><td><code>00000000</code></td><td><code>repdigit_fixed_point</code></td><td>20</td></tr>
+</tbody></table></div>
+<ul>
+<li>Cross-base consistency <strong>failed</strong>: 2 distinct terminal labels and 3 distinct terminal digit strings.</li>
+<li>The endpoint class changes with the base representation, confirming strong representation-dependence.</li>
+</ul>
+<h5 id="results-null-model">Null Model</h5>
+<div class="table"><table>
+<thead><tr>
+<th>Base</th>
+<th>P(same terminal label)</th>
+<th>P(repdigit endpoint)</th>
+</tr></thead>
+<tbody>
+<tr><td>8</td><td>0.995</td><td>0.000</td></tr>
+<tr><td>10</td><td>1.000</td><td>0.000</td></tr>
+<tr><td>16</td><td>1.000</td><td>1.000</td></tr>
+</tbody></table></div>
+<p>Base-16 collapse to repdigit <code>00000000</code> has null probability 1.0 — this outcome is generic under the placeholder rule, not structurally special.</p>
+<h5 id="results-conclusion-1">Conclusion</h5>
+<p>The scaffolding is functional. <strong>The scientific object (the real operator <code>T</code>) has not yet been plugged in.</strong> Until then, all results are about the placeholder and cannot serve as evidence for or against the quoted digit chain.</p>
+<hr>
+<h4 id="results-test-3--blind-spots-and-recaman-vs-null-walk-omega_stability_tests3py">Test 3 — Blind Spots and Recaman vs Null Walk (<code>omega_stability_tests3.py</code>)</h4>
+<p><strong>Goal:</strong> Test whether <code>x = 8</code> is a structurally selected point ("blind spot") at dyadic base 2, and whether the Recaman sequence's visit to 8 is anomalous versus a matched random-walk null model.</p>
+<h5 id="results-local-depth-3-residual-at-x--8">Local Depth-3 Residual at <code>x = 8</code></h5>
+<div class="table"><table>
+<thead><tr>
+<th>Base <code>c</code></th>
+<th><code>omega3(c, 8)</code></th>
+</tr></thead>
+<tbody>
+<tr><td>2</td><td><strong>0.000000</strong> (exact blind spot)</td></tr>
+<tr><td>2.01</td><td>−2.14 × 10⁻²</td></tr>
+<tr><td>√2</td><td>+3.000</td></tr>
+<tr><td>1.5</td><td>+2.129</td></tr>
+<tr><td>e</td><td>−0.921</td></tr>
+<tr><td>π</td><td>−1.183</td></tr>
+</tbody></table></div>
+<p>The value <code>omega3(2, 8) = 0</code> exactly because <code>log_2(8) = 3</code> — <code>8 = 2^3</code> is a perfect dyadic cube. This is a genuine, trivially-explained alignment at base 2.</p>
+<h5 id="results-base-sweep-at-x--8">Base Sweep at <code>x = 8</code></h5>
+<ul>
+<li>Minimum <code>|omega3(c, 8)|</code> on sweep occurs at <code>c = 2.000125</code> (near-base-2), confirming a sharp local alignment centered on the dyadic point.</li>
+<li>Compression factor is largest near <code>c = 2</code>.</li>
+</ul>
+<h5 id="results-recaman-vs-matched-random-walk">Recaman vs Matched Random Walk</h5>
+<ul>
+<li>Recaman first hits <code>8</code> at index <strong>16</strong>.</li>
+<li>Random-walk hit rate within 64 terms: <strong>0.444</strong> — hitting 8 is not rare.</li>
+<li>Among random walks that do hit 8: <strong>76.24%</strong> reach it by index 16 (Recaman's timing). Not exceptional.</li>
+</ul>
+<div class="table"><table>
+<thead><tr>
+<th>Base</th>
+<th>Recaman <code>|omega3|</code> (hit window)</th>
+<th>Null mean</th>
+<th>Percentile</th>
+</tr></thead>
+<tbody>
+<tr><td>2</td><td>1.446</td><td>1.174</td><td>0.779</td></tr>
+<tr><td>2.01</td><td>1.419</td><td>1.160</td><td>0.766</td></tr>
+<tr><td>√2</td><td>5.893</td><td>4.663</td><td>0.802</td></tr>
+<tr><td>1.5</td><td>4.601</td><td>3.602</td><td>0.802</td></tr>
+<tr><td><strong>e</strong></td><td><strong>0.619</strong></td><td><strong>0.841</strong></td><td><strong>0.266</strong></td></tr>
+<tr><td><strong>π</strong></td><td><strong>0.565</strong></td><td><strong>0.915</strong></td><td><strong>0.143</strong></td></tr>
+</tbody></table></div>
+<p>Dyadic and near-dyadic bases make Recaman look <em>worse</em> than the null (high percentile). Non-dyadic bases (e, π) make Recaman look <em>better</em> than the null — these are the informative discriminators.</p>
+<h5 id="results-conclusion-2">Conclusion</h5>
+<ul>
+<li>The dyadic blind spot at <code>x = 8</code> is <strong>real but trivial</strong> (an exact power of 2).</li>
+<li>Recaman's visit to 8 is <strong>not statistically exceptional</strong> in the null model.</li>
+<li>The most informative follow-up uses <strong>non-dyadic bases</strong> (e, π) where the base-2 alignment is not dominating.</li>
+</ul>
+<hr>
+<h4 id="results-test-4--digit-state-entropy-metrics-omega_stability_tests4py">Test 4 — Digit State Entropy Metrics (<code>omega_stability_tests4.py</code>)</h4>
+<p><strong>Goal:</strong> Define a normalized residue-robustness score from digit entropy and test whether it separates named digit states.</p>
+<h5 id="results-metric-residue_robustness_score--h--log2alphabet">Metric: <code>residue_robustness_score = H / log2(|alphabet|)</code></h5>
+<div class="table"><table>
+<thead><tr>
+<th>State</th>
+<th>Value</th>
+<th>Score</th>
+<th>Alphabet size</th>
+<th><code>same_alphabet_rate_pm1</code></th>
+<th><code>carry_slack_std</code></th>
+</tr></thead>
+<tbody>
+<tr><td><code>repunit</code></td><td>111111111</td><td>0.000</td><td>1</td><td>0.000</td><td>0.000</td></tr>
+<tr><td><code>balanced_12</code></td><td>122121212</td><td><strong>0.991</strong></td><td>2</td><td>0.500</td><td>0.497</td></tr>
+<tr><td><code>mixed_2357</code></td><td>233732252</td><td>0.876</td><td>4</td><td><strong>0.611</strong></td><td><strong>1.618</strong></td></tr>
+</tbody></table></div>
+<h5 id="results-findings">Findings</h5>
+<ul>
+<li>The entropy score separates all three states as claimed.</li>
+<li><code>122121212</code> scores highest by entropy (near-maximum entropy over a 2-symbol alphabet).</li>
+<li>However, <code>233732252</code> is <strong>more robust under single-digit ±1 perturbations</strong> (alphabet-size preservation rate 0.611 vs 0.500) and has <strong>lower mean score drift</strong> (0.017 vs 0.078).</li>
+<li>The carry-geometry story holds: <code>233732252</code> has much more uneven carry slack (std 1.618) — consistent with the "carry obstruction" picture.</li>
+</ul>
+<h5 id="results-conclusion-3">Conclusion</h5>
+<p>The normalized entropy score is a useful first-order discriminator, but <strong>it is not a complete robustness metric</strong>. Perturbation stability and carry geometry add independent information.</p>
+<hr>
+<h4 id="results-test-5--multi-precision-positional-layer-stability-omega_stability_tests5py">Test 5 — Multi-Precision Positional Layer Stability (<code>omega_stability_tests5.py</code>)</h4>
+<p><strong>Goal:</strong> Compare stability across a composite positional layer (base 10) and prime positional shadows (bases 5, 2) using 250-decimal-digit arithmetic, and evaluate whether cheap digit features can predict the stability class.</p>
+<h5 id="results-setup">Setup</h5>
+<ul>
+<li>1000 random 9-digit integers, mpmath 250 dps</li>
+<li>Stability = lower half of absorption ratio <code>Δ2/Δ1</code> where <code>Δ1 = log(V₁₀) − log(V₅)</code>, <code>Δ2 = log(log(V₁₀)) − log(log(V₅))</code></li>
+<li>Stability threshold (median Δ2/Δ1): <strong>0.05809</strong>; ratio range [0.0560, 0.0645], std 0.00200</li>
+</ul>
+<h5 id="results-cheap-feature-screening">Cheap-Feature Screening</h5>
+<div class="table"><table>
+<thead><tr>
+<th>Feature</th>
+<th>AUC</th>
+<th>Threshold Accuracy</th>
+<th>Pearson with ratio</th>
+</tr></thead>
+<tbody>
+<tr><td><code>first_digit_benford_prob</code></td><td><strong>0.9938</strong></td><td><strong>0.962</strong></td><td>0.942</td></tr>
+<tr><td><code>leading_trailing_asymmetry</code></td><td>0.5143</td><td>0.516</td><td>0.048</td></tr>
+<tr><td><code>digit_entropy_bits</code></td><td>0.5010</td><td>0.508</td><td>−0.005</td></tr>
+</tbody></table></div>
+<h5 id="results-conclusion-4">Conclusion</h5>
+<p>The stability split is <strong>almost entirely recoverable from the first-digit Benford probability</strong> (AUC 0.994, accuracy 96.2%). The tower classification is adding little beyond this cheap leading-digit statistic. Digit entropy by itself is uninformative (AUC ≈ 0.50).</p>
+<hr>
+<h4 id="results-test-6--obstruction-spectrum-bases-1052-omega_stability_tests6py">Test 6 — Obstruction Spectrum, Bases 10/5/2 (<code>omega_stability_tests6.py</code>)</h4>
+<p><strong>Goal:</strong> Compute a multi-base obstruction signature for each digit string and test whether cheap features recover the cross-layer disagreement, comparing Recaman against a matched random walk.</p>
+<h5 id="results-random-band-obstruction-spectrum-1000-samples">Random-Band Obstruction Spectrum (1000 samples)</h5>
+<ul>
+<li>Prime-signature disagreement rate: <strong>0.404</strong></li>
+<li>Late-prime-obstruction rate: <strong>0.401</strong></li>
+<li>Dominant signature (596/1000): <code>b10:h1:integer:d3||b5:h1:integer:d4||b2:h1:integer:d5</code></li>
+<li>Second signature (401/1000): <code>b10:h1:integer:d3||b5:h4:integer:d4||b2:h1:integer:d5</code></li>
+</ul>
+<h5 id="results-named-examples">Named Examples</h5>
+<div class="table"><table>
+<thead><tr>
+<th>Label</th>
+<th>Value</th>
+<th>Signature</th>
+<th>Disagreement</th>
+<th>Late-prime</th>
+</tr></thead>
+<tbody>
+<tr><td><code>light_speed</code></td><td>299792458</td><td><code>b10:h1:integer:d3‖b5:h4:integer:d4‖b2:h1:integer:d5</code></td><td><strong>1</strong></td><td><strong>1</strong></td></tr>
+<tr><td><code>balanced_12</code></td><td>122121212</td><td><code>b10:h1:integer:d3‖b5:h1:integer:d4‖b2:h1:integer:d5</code></td><td>0</td><td>0</td></tr>
+<tr><td><code>mixed_2357</code></td><td>233732252</td><td><code>b10:h1:integer:d3‖b5:h1:integer:d4‖b2:h1:integer:d5</code></td><td>0</td><td>0</td></tr>
+<tr><td><code>repunit</code></td><td>111111111</td><td><code>b10:sym‖b5:sym‖b2:sym</code></td><td>0</td><td>0</td></tr>
+</tbody></table></div>
+<p><code>299792458</code> (light speed) produces a <strong>nontrivial cross-layer signature</strong> with late-prime obstruction — it is not collapsed to the same object across all positional layers.</p>
+<h5 id="results-cheap-feature-recovery">Cheap-Feature Recovery</h5>
+<div class="table"><table>
+<thead><tr>
+<th>Label</th>
+<th>Best feature</th>
+<th>AUC</th>
+<th>Accuracy</th>
+</tr></thead>
+<tbody>
+<tr><td><code>prime_signature_disagreement</code></td><td><code>first_digit_benford_prob</code></td><td>0.805</td><td>0.738</td></tr>
+<tr><td><code>late_prime_obstruction</code></td><td><code>first_digit_benford_prob</code></td><td>0.810</td><td>0.741</td></tr>
+</tbody></table></div>
+<p>Benford partially recovers these labels but with meaningful residual error (~26%), unlike the near-perfect recovery in Test 5.</p>
+<h5 id="results-sequence-comparison">Sequence Comparison</h5>
+<div class="table"><table>
+<thead><tr>
+<th>Sequence</th>
+<th>Disagreement rate</th>
+<th>Signature changes</th>
+<th>Mean peak score</th>
+</tr></thead>
+<tbody>
+<tr><td>Recaman (64 terms)</td><td><strong>0.703</strong></td><td><strong>61</strong></td><td>5.885</td></tr>
+<tr><td>Matched random walk</td><td>0.719</td><td>52</td><td><strong>7.596</strong></td></tr>
+</tbody></table></div>
+<p>Recaman changes obstruction signature more often than the random walk (61 vs 52 changes), which is the <strong>desired direction</strong> for an anomaly detector. However, the random walk has a higher mean peak obstruction score, so the evidence is mixed.</p>
+<h5 id="results-conclusion-5">Conclusion</h5>
+<p>The light-speed seed is structurally distinguishable from the generic random band by its cross-layer signature. Cheap digit statistics only partially explain the obstruction labels, suggesting a <strong>small independent obstruction signal</strong>. Recaman shows more signature changes than the null but carries a lower mean score.</p>
+<hr>
+<h4 id="results-test-7--extended-obstruction-spectrum-bases-107532-omega_stability_tests7py">Test 7 — Extended Obstruction Spectrum, Bases 10/7/5/3/2 (<code>omega_stability_tests7.py</code>)</h4>
+<p><strong>Goal:</strong> Extend the obstruction framework to 5 bases including all primes up to 7, add a first-break depth metric alongside the peak metric, and re-characterize the Recaman vs null-walk comparison.</p>
+<h5 id="results-random-band-spectrum-1000-samples-9-digit-integers">Random-Band Spectrum (1000 samples, 9-digit integers)</h5>
+<ul>
+<li>Peak-signature disagreement rate: <strong>0.799</strong></li>
+<li>First-break-signature disagreement rate: <strong>1.000</strong> (base 10 is almost always contracting while prime layers almost always break later — the first-break label collapses)</li>
+<li>Late-prime peak delay rate: <strong>0.525</strong></li>
+<li>Dominant first-break signature (932/1000): <code>b10:contracting:d3||b7:h4:generic:d4||b5:h4:integer:d4||b3:h4:generic:d4||b2:h5:generic:d5</code></li>
+</ul>
+<h5 id="results-odd-prime-delay-check">Odd-Prime Delay Check</h5>
+<div class="table"><table>
+<thead><tr>
+<th>Base</th>
+<th>Peak delay vs base 10</th>
+<th>First-break delay vs base 10</th>
+</tr></thead>
+<tbody>
+<tr><td>7</td><td>0.004</td><td><strong>0.986</strong></td></tr>
+<tr><td>5</td><td>0.401</td><td><strong>1.000</strong></td></tr>
+<tr><td>3</td><td>0.120</td><td><strong>1.000</strong></td></tr>
+</tbody></table></div>
+<p><strong>Base 5 is the strongest odd-prime anomaly</strong> for peak delay. Base 7 shows almost no peak delay but always delays at the first-break level.</p>
+<h5 id="results-named-examples-1">Named Examples</h5>
+<div class="table"><table>
+<thead><tr>
+<th>Label</th>
+<th>Value</th>
+<th>Peak cores</th>
+<th>First-break score</th>
+</tr></thead>
+<tbody>
+<tr><td><code>light_speed</code></td><td>299792458</td><td><code>h1:generic‖h1:generic‖h4:integer‖h1:generic‖h1:generic</code></td><td><strong>0.991</strong></td></tr>
+<tr><td><code>balanced_12</code></td><td>122121212</td><td><code>h1:generic‖h1:generic‖h1:generic‖h2:integer‖h1:generic</code></td><td>0.278</td></tr>
+<tr><td><code>mixed_2357</code></td><td>233732252</td><td><code>h1:generic‖h1:generic‖h1:generic‖h1:generic‖h1:generic</code></td><td>0.085</td></tr>
+<tr><td><code>repunit</code></td><td>111111111</td><td><code>sym‖sym‖sym‖sym‖sym</code></td><td><strong>0.000</strong></td></tr>
+</tbody></table></div>
+<p><code>299792458</code> retains the highest first-break score (0.991), well above all others. Its distinction at base 5 (<code>h4:integer</code>) survives the expanded anchor-band fix.</p>
+<h5 id="results-cheap-feature-recovery-1">Cheap-Feature Recovery</h5>
+<div class="table"><table>
+<thead><tr>
+<th>Label</th>
+<th>Best feature</th>
+<th>AUC</th>
+<th>Accuracy</th>
+</tr></thead>
+<tbody>
+<tr><td><code>peak_signature_disagreement</code></td><td><code>first_digit_benford_prob</code></td><td>0.677</td><td>0.799</td></tr>
+<tr><td><code>late_prime_obstruction_peak</code></td><td><code>first_digit_benford_prob</code></td><td>0.716</td><td>0.697</td></tr>
+</tbody></table></div>
+<p>After Benford threshold: residual error on <code>late_prime_obstruction_peak</code> is 0.303; the strongest additional feature is <code>leading_trailing_asymmetry</code> (residual AUC 0.571), indicating a <strong>small but real independent obstruction signal</strong> beyond Benford.</p>
+<h5 id="results-sequence-comparison-256-recaman-terms">Sequence Comparison (256 Recaman terms)</h5>
+<div class="table"><table>
+<thead><tr>
+<th>Sequence</th>
+<th>First-break disagreement</th>
+<th>First-break changes</th>
+<th>Mean peak score</th>
+</tr></thead>
+<tbody>
+<tr><td>Recaman (163 terms analyzed)</td><td><strong>0.896</strong></td><td><strong>136</strong></td><td>3.586</td></tr>
+<tr><td>Matched random walk (202 terms)</td><td>0.871</td><td>103</td><td><strong>4.669</strong></td></tr>
+</tbody></table></div>
+<p>After removing small-width padding artifacts, Recaman still changes its first-break signature more often than the matched random walk (136 vs 103). The matched walk retains a higher mean peak score, so the sequence-level evidence is <strong>mixed but directionally consistent</strong> with Recaman exhibiting more structural variation.</p>
+<h5 id="results-conclusion-6">Conclusion</h5>
+<ul>
+<li>The light-speed seed remains structurally separated after the anchor-band refinement.</li>
+<li>First-break delay collapses to a near-constant under this base set, limiting its discriminative power as a random-band label.</li>
+<li>For the non-degenerate peak-delay statistic, <strong>base 5 is the strongest odd-prime discriminator</strong>; base 7 is nearly absent.</li>
+<li>There is a small independent obstruction signal beyond Benford (residual AUC 0.571 from leading-trailing asymmetry).</li>
+<li>Recaman evidence is mixed: more signature changes than the null, but lower mean peak score.</li>
+</ul>
+<hr>
+<h4 id="results-application-1--heavy-tailed-ml-optimization">Application 1 — Heavy-Tailed ML Optimization</h4>
+<p><strong>File:</strong> <code>applications/heavy_tailed_ml_optimization.py</code></p>
+<p><strong>Task:</strong> Minimize <code>0.5 * (L2(x) − 3)²</code> where <code>L2(x) = log(log(x))</code>, starting from a very large scale.</p>
+<div class="table"><table>
+<thead><tr>
+<th>Method</th>
+<th>Steps</th>
+<th>Final loss</th>
+<th>Final x</th>
+<th>Final L2</th>
+</tr></thead>
+<tbody>
+<tr><td>Raw gradient descent (in <code>x</code>)</td><td>40</td><td><strong>2.000</strong></td><td>2.85 × 10⁶⁴</td><td>5.000</td></tr>
+<tr><td>L2-coordinate descent</td><td>40</td><td><strong>9.86 × 10⁻³²</strong></td><td>5.28 × 10⁸</td><td><strong>3.000</strong></td></tr>
+</tbody></table></div>
+<p><strong>Result:</strong> L2-space descent converges to the exact minimum in the same number of steps. Raw-space descent fails to leave the plateau because the gradient is suppressed by <code>1/(x log x)</code>.</p>
+<hr>
+<h4 id="results-application-2--pathological-root-finding">Application 2 — Pathological Root Finding</h4>
+<p><strong>File:</strong> <code>applications/pathological_root_finding.py</code></p>
+<p><strong>Task:</strong> Solve <code>L2 + 0.05 sin(5 L2) = 5</code> (a perturbed equation with no closed form) using Newton's method.</p>
+<div class="table"><table>
+<thead><tr>
+<th>Method</th>
+<th>Iterations</th>
+<th>Final <code>|f|</code></th>
+<th>Final L2</th>
+</tr></thead>
+<tbody>
+<tr><td>Newton in raw <code>x</code></td><td>25</td><td><strong>7.99 × 10⁻³</strong></td><td>4.999</td></tr>
+<tr><td>Newton in <code>L2</code>-space</td><td><strong>5</strong></td><td><strong>6.22 × 10⁻¹⁵</strong></td><td>5.005</td></tr>
+</tbody></table></div>
+<p><strong>Result:</strong> L2-space Newton converges <strong>5× faster</strong> and to <strong>12 orders of magnitude better residual</strong>. Raw-space Newton pays the <code>1/(x log x)</code> conditioning penalty on every step.</p>
+<hr>
+<h4 id="results-application-3--shadow-thresholds-sequence-anomaly-detection">Application 3 — Shadow Thresholds (Sequence Anomaly Detection)</h4>
+<p><strong>File:</strong> <code>applications/shadow_thresholds.py</code></p>
+<p><strong>Task:</strong> Identify anomalous steps in the Recaman and Collatz(27) sequences using a multi-level log jump score <code>max(|ΔL1|, |ΔL2|, |ΔL3|)</code>.</p>
+<h5 id="results-top-recaman-anomalies">Top Recaman Anomalies</h5>
+<div class="table"><table>
+<thead><tr>
+<th>Index</th>
+<th>Value</th>
+<th>Raw Δ</th>
+<th>Jump score</th>
+</tr></thead>
+<tbody>
+<tr><td>112</td><td>152</td><td>+112</td><td><strong>1.317</strong></td></tr>
+<tr><td>111</td><td>40</td><td>−111</td><td>1.310</td></tr>
+<tr><td>65</td><td>91</td><td>+65</td><td>1.226</td></tr>
+<tr><td>64</td><td>26</td><td>−64</td><td>1.215</td></tr>
+<tr><td>32</td><td>46</td><td>+32</td><td>1.142</td></tr>
+</tbody></table></div>
+<h5 id="results-top-collatz27-anomalies">Top Collatz(27) Anomalies</h5>
+<div class="table"><table>
+<thead><tr>
+<th>Index</th>
+<th>Value</th>
+<th>Raw Δ</th>
+<th>Jump score</th>
+</tr></thead>
+<tbody>
+<tr><td>77</td><td>9232</td><td>+6155</td><td><strong>1.099</strong></td></tr>
+<tr><td>67</td><td>7288</td><td>+4859</td><td>1.098</td></tr>
+<tr><td>75</td><td>6154</td><td>+4103</td><td>1.098</td></tr>
+</tbody></table></div>
+<p><strong>Result:</strong> The log-level jump score identifies <strong>scale-class transitions</strong> (steps that cross a comparability boundary) while suppressing mere magnitude blow-ups. For Collatz, the ascending phase cluster is flagged as uniformly anomalous. For Recaman, the large backward jumps near index 111–112 score highest.</p>
+<hr>
+<h4 id="results-overall-cross-test-summary">Overall Cross-Test Summary</h4>
+<div class="table"><table>
+<thead><tr>
+<th>Theme</th>
+<th>Finding</th>
+</tr></thead>
+<tbody>
+<tr><td>Tower numerical stability</td><td>Confirmed to ≤10⁻¹⁰ error; the residue computation is reliable</td></tr>
+<tr><td>Canonical base <code>c*</code></td><td><strong>Not found</strong> in [1.01, 2.5]; profile is monotone</td></tr>
+<tr><td>Digit-chain operator</td><td>Placeholder does not match the intended chain; scaffolding verified</td></tr>
+<tr><td>Dyadic blind spot at <code>x=8</code></td><td>Real but trivial (<code>8 = 2³</code>); non-dyadic bases are informative</td></tr>
+<tr><td>Recaman vs null walk</td><td>Mixed: more signature changes, lower mean peak score</td></tr>
+<tr><td><code>299792458</code> obstruction</td><td>Persistently distinguished across all test configurations (first-break score 0.991)</td></tr>
+<tr><td>Benford dominance</td><td>First-digit Benford probability is the strongest cheap predictor (AUC up to 0.994), but residual obstruction signal exists</td></tr>
+<tr><td>L2 reparametrization</td><td>Dramatically improves both gradient descent (loss 2.0 → 10⁻³²) and root-finding (25 → 5 iterations)</td></tr>
+</tbody></table></div>
+<hr>
+<h4 id="results-next-steps">Next Steps</h4>
+<div class="table"><table>
+<thead><tr>
+<th>Area</th>
+<th>Recommended next action</th>
+</tr></thead>
+<tbody>
+<tr><td>L2 reparametrization</td><td>Dramatically improves both gradient descent (loss 2.0 → 10⁻³²) and root-finding (25 → 5 iterations)</td></tr>
+</tbody></table></div>
+<hr>
+<h4 id="results-remarks">Remarks</h4>
+<p><strong>1. Implement the real operator T (Test 2 is explicitly broken)</strong>
+Every Test 2 result describes the placeholder, not the intended object. The scaffolding is verified; the science has not been plugged in yet. All Test 2 conclusions are about the placeholder and cannot serve as evidence for or against the quoted digit chain.</p>
+<p><strong>2. Condition on Benford, then retest obstruction (highest priority)</strong>
+Test 5 shows AUC 0.994 for first-digit Benford probability — suspiciously close to perfect. This raises a concrete question: does the tower obstruction metric measure anything beyond Benford's law, or is it simply recovering it? Controlled test: stratify samples by leading digit, recompute within-stratum AUC. If within-stratum AUC ≈ 0.5, the obstruction signal is an artifact of Benford's law, not tower structure. This could invalidate a core claim.</p>
+<p><strong>3. Fix the collapsed first-break metric (Test 7)</strong>
+First-break disagreement rate reached 1.000 because base 10 is always contracting — the metric is degenerate when base 10 is used as the reference. Using relative first-break depths between prime bases only (e.g., base-5 delay vs. base-7 delay) would recover a non-trivial discriminator without the ceiling collapse.</p>
+<p><strong>4. Get a proper p-value for Recaman at non-dyadic bases</strong>
+Test 3 shows Recaman at base π is at the 14.3rd percentile vs. the null — suggestive but based on a small null sample. Running 10,000 null walks at bases e and π specifically would produce an actual p-value and either confirm or eliminate this as a signal worth pursuing.</p>
+</div>
+</section>
+</main>
+<footer class="foot">
+<p>Static copy generated by <code>tools/build_repo_mirror.py</code> from the public repositories of <a href="https://github.com/EncapsulatorP">github.com/EncapsulatorP</a>. The text of each file is the repository's own.</p>
+</footer>
+</body>
+</html>

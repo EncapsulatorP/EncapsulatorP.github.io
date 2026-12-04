@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rolt-phi-kappa3_expand · repository mirror · EncapsulatorP</title>
+<meta name="description" content="Entropy-bounded recursive systems often peak at an intermediate depth. The ROLT-phi-kappa3 hypothesis models this with two depth profiles whose product forms the performance landscape:">
+<meta name="mirror-source" content="rolt-phi-kappa3_expand@834b97b7f9eb2bb650dac93ecf46bf8c72b9425a">
+<meta name="mirror-fetched" content="2026-12-04">
+<link rel="canonical" href="https://encapsulatorp.github.io/repos/rolt-phi-kappa3_expand/">
+<link rel="stylesheet" href="../mirror.css">
+</head>
+<body>
+<header class="top">
+<nav aria-label="Site"><a href="/">EncapsulatorP</a> · <a href="/repos/">Repository mirror</a> · <a href="/llms.txt">llms.txt</a></nav>
+</header>
+<main>
+
+<h1>rolt-phi-kappa3_expand</h1>
+<dl class="meta">
+<dt>Source repository</dt><dd><a href="https://github.com/EncapsulatorP/rolt-phi-kappa3_expand">https://github.com/EncapsulatorP/rolt-phi-kappa3_expand</a></dd>
+<dt>Source commit</dt><dd><a href="https://github.com/EncapsulatorP/rolt-phi-kappa3_expand/commit/834b97b7f9eb2bb650dac93ecf46bf8c72b9425a"><code>834b97b7f9eb2bb650dac93ecf46bf8c72b9425a</code></a></dd>
+<dt>Fetched</dt><dd>2026-12-04</dd>
+<dt>Files on this page</dt><dd><a href="#readme">README.md</a>, <a href="#results">results.md</a></dd>
+<dt>Not present at this commit</dt><dd>plan.md</dd>
+</dl>
+<section class="file" id="readme">
+<h2 class="file-name"><a href="https://github.com/EncapsulatorP/rolt-phi-kappa3_expand/blob/834b97b7f9eb2bb650dac93ecf46bf8c72b9425a/README.md">README.md</a></h2>
+<div class="md">
+<h3 id="readme-rolt-phi-kappa3-recursive-layer-optimality">ROLT-phi-kappa3: Recursive Layer Optimality</h3>
+<p>Entropy-bounded recursive systems often peak at an intermediate depth. The ROLT-phi-kappa3 hypothesis models this with two depth profiles whose product forms the performance landscape:</p>
+<ul>
+<li>Coherence / gain <code>S_phi(d)</code>: typically a log-concave bump near the golden-ratio square (<code>phi^2 ~ 2.618</code>).</li>
+<li>Stability / capacity <code>S_kappa(d)</code>: a cubic-style saturation or decay with a mode in the 3-4 range.</li>
+</ul>
+<p>We study <code>ell(d) = S_phi(d) * S_kappa(d)</code> and the optimal depth <code>d*</code> that maximizes it. This repository documents simulations, not a universal law.</p>
+<hr>
+<h4 id="readme-what-this-repo-contains">What this repo contains</h4>
+<p><strong>Figure scripts</strong> (<code>scripts/figures/</code>):</p>
+<ul>
+<li><code>plot_phi_kappa3_profile.py</code> — coherence, stability, and their product overlay; writes <code>figs/rolt_phi_kappa3_fig1.png</code> and <code>data/rolt_phi_kappa3_template.csv</code>.</li>
+<li><code>plot_depth_scaling_gap.py</code> — classical vs quantum depth-scaling gap illustration; writes <code>figs/depth_gap.png</code>.</li>
+</ul>
+<p><strong>QAOA simulations</strong> (<code>scripts/qaoa/</code>):</p>
+<ul>
+<li><code>qaoa_maxcut_qiskit_aer.py</code> — QAOA MaxCut sweep on 3-regular graphs using Qiskit + Aer depolarizing noise model.</li>
+<li><code>qaoa_maxcut_pennylane.py</code> — same sweep using PennyLane <code>default.qubit</code> (ideal) vs <code>default.mixed</code> (depolarizing noise).</li>
+</ul>
+<p><strong>Dirac / APS lattice simulations</strong> (<code>scripts/dirac/</code>):</p>
+<ul>
+<li><code>rolt_dirac_hopping_options.py</code> — compares four hopping-term variants (standard, non-Hermitian i!, real |i!|, single-layer baseline) on the ROLT potential.</li>
+<li><code>rolt_aps_eta_3case.py</code> — APS-style eta and spectral gap for three Dirac model cases (non-Hermitian, domain-wall, hybrid+twist).</li>
+<li><code>rolt_aps_eta_5case_sweep.py</code> — corrective rewrite: five cases, fixed phases, proper Hermiticity checks, low-energy eta window, and m0 / lambda parameter sweeps; writes <code>figs/rolt_aps_v2_full_spectra.png</code>.</li>
+</ul>
+<p><strong>Paper scaffold</strong> (<code>paper/</code>): LaTeX stub and concise methods note.</p>
+<p><strong>Simulation outputs</strong> (<code>outputs/</code>): figures and data files written by scripts (not committed; regenerated on demand).</p>
+<hr>
+<h4 id="readme-conceptual-frame">Conceptual frame</h4>
+<ol>
+<li><strong>Competing effects</strong>: deeper recursion can increase coherence/expressivity while also accumulating noise/entropy/cost.</li>
+<li><strong>Product profile</strong>: if both <code>S_phi</code> and <code>S_kappa</code> are unimodal or log-concave near their modes, their product is unimodal with a single maximizer.</li>
+<li><strong>Non-Gaussian variants</strong>: skewed bells, stretched exponentials, <code>sech^2</code>, and light heavy-tails also produce a well-behaved product under mild regularity.</li>
+</ol>
+<hr>
+<h4 id="readme-quick-start">Quick start</h4>
+<p>Install dependencies (pip or conda):</p>
+<pre><code class="language-bash">pip install -r requirements.txt
+# or
+conda env create -f env.yml &amp;&amp; conda activate rolt</code></pre>
+<p>Generate the coherence/stability/product figure and template CSV:</p>
+<pre><code class="language-bash">python scripts/figures/plot_phi_kappa3_profile.py</code></pre>
+<p>Outputs: <code>outputs/figures/rolt_phi_kappa3_fig1.png</code>, <code>outputs/data/rolt_phi_kappa3_template.csv</code>.</p>
+<p>Visualize the classical-vs-quantum depth gap:</p>
+<pre><code class="language-bash">python scripts/figures/plot_depth_scaling_gap.py</code></pre>
+<p>Output: <code>outputs/figures/depth_gap.png</code>.</p>
+<p>Run QAOA simulations (small graphs only; adjust <code>p_max</code>, <code>shots</code>, and <code>noise</code> as needed):</p>
+<pre><code class="language-bash">python scripts/qaoa/qaoa_maxcut_qiskit_aer.py
+python scripts/qaoa/qaoa_maxcut_pennylane.py</code></pre>
+<p>Run Dirac / APS lattice simulations:</p>
+<pre><code class="language-bash">python scripts/dirac/rolt_dirac_hopping_options.py
+python scripts/dirac/rolt_aps_eta_3case.py
+python scripts/dirac/rolt_aps_eta_5case_sweep.py</code></pre>
+<hr>
+<h4 id="readme-repository-layout">Repository layout</h4>
+<pre><code>README.md                Project overview and usage
+LICENSE                  MIT
+requirements.txt         Pip dependencies
+env.yml                  Conda environment (python 3.11)
+scripts/
+  figures/               Plotting scripts (profile, depth gap)
+  qaoa/                  QAOA MaxCut simulations (Qiskit, PennyLane)
+  dirac/                 Dirac operator / APS eta simulations
+paper/                   LaTeX stub and methods note
+outputs/
+  figures/               Generated plots (PNG)
+  data/                  Generated data (CSV)
+results.md               Summary of simulation results
+nextsteps.md             Planned extensions and open tasks
+.gitignore</code></pre>
+<hr>
+<h4 id="readme-caveats">Caveats</h4>
+<ul>
+<li>Simulation-based: parameters are illustrative, not calibrated to hardware.</li>
+<li>Small-scale: graph sizes are tiny so brute-force MaxCut is feasible.</li>
+<li>Interpretive: ROLT-phi-kappa3 is a framing, not a theorem.</li>
+</ul>
+<hr>
+<p>##message: "If you use this software, please cite it as below."</p>
+<pre><code>title: "ROLT-phi-kappa3: Recursive Layer Optimality"
+authors:
+  - family-names: "Farkas"
+    given-names: "Zolton"
+version: "0.1.0"
+license: "MIT"</code></pre>
+<h4 id="readme-license">License</h4>
+<p>MIT License (c) 2025</p>
+<h4 id="readme-complete-html-readers">Complete HTML readers</h4>
+<p>Download a reader below and open the HTML file in a browser. Each file contains every original page, selectable extracted text where available, a cascading reveal, and <strong>Export GIF</strong> with the EncapsulatorP logo on every frame. All reading assets are included, so the downloaded reader works offline.</p>
+<p>The source documents keep their original arguments, qualifications, attribution and reference status. The reading effect does not change those claims. The original print files remain recoverable from the pinned source revisions recorded in <a href="https://github.com/EncapsulatorP/rolt-phi-kappa3_expand/blob/834b97b7f9eb2bb650dac93ecf46bf8c72b9425a/reading-editions.json">reading-editions.json</a>.</p>
+<div class="table"><table>
+<thead><tr>
+<th>Complete reader</th>
+<th class="right">Original pages</th>
+</tr></thead>
+<tbody>
+<tr><td><a href="https://github.com/EncapsulatorP/rolt-phi-kappa3_expand/blob/834b97b7f9eb2bb650dac93ecf46bf8c72b9425a/paper/rolt.html">rolt</a></td><td class="right">4</td></tr>
+</tbody></table></div>
+<p>To reproduce the reading editions, use the pinned source revisions and the <a href="https://github.com/EncapsulatorP/EncapsulatorP.github.io/blob/main/atlas/import_pdf_readers.py">shared HTML importer</a>. The manifest records the original byte hashes and page coverage.</p>
+</div>
+</section>
+<section class="file" id="results">
+<h2 class="file-name"><a href="https://github.com/EncapsulatorP/rolt-phi-kappa3_expand/blob/834b97b7f9eb2bb650dac93ecf46bf8c72b9425a/results.md">results.md</a></h2>
+<div class="md">
+<h3 id="results-results">Results</h3>
+<p>Simulation results for ROLT-phi-kappa3. All outputs are in <code>outputs/</code>.</p>
+<hr>
+<h4 id="results-1-rolt-phi-kappa3-toy-profile">1. ROLT-phi-kappa3 Toy Profile</h4>
+<p><strong>Script:</strong> <code>scripts/figures/plot_phi_kappa3_profile.py</code>
+<strong>Output:</strong> <code>outputs/figures/rolt_phi_kappa3_fig1.png</code>, <code>outputs/data/rolt_phi_kappa3_template.csv</code></p>
+<ul>
+<li>Coherence bump <code>S_phi(d)</code> centred at <code>phi^2 ≈ 2.618</code> (golden-ratio square), <code>sigma_phi = 0.6</code>.</li>
+<li>Stability bump <code>S_kappa(d)</code> centred at <code>kappa_mode = 3.5</code>, <code>sigma_kappa = 1.0</code>.</li>
+<li>Product <code>ell(d) = S_phi * S_kappa</code> peaks at <strong>d* = 2.85</strong>, consistent with the ROLT-phi-kappa3 prediction of an interior optimum under entropy bounds.</li>
+</ul>
+<hr>
+<h4 id="results-2-depth-scaling-gap">2. Depth-Scaling Gap</h4>
+<p><strong>Script:</strong> <code>scripts/figures/plot_depth_scaling_gap.py</code>
+<strong>Output:</strong> <code>outputs/figures/depth_gap.png</code></p>
+<p>Scaling illustration over problem sizes n = 1 × 10³ … 1 × 10⁵:</p>
+<div class="table"><table>
+<thead><tr>
+<th>Regime</th>
+<th>Scaling</th>
+</tr></thead>
+<tbody>
+<tr><td>Classical local</td><td>O(n), slope 0.02</td></tr>
+<tr><td>Classical residual</td><td>O(log n), scale 3.0</td></tr>
+<tr><td>Quantum fault-tolerant</td><td>O(log n), scale 1.2</td></tr>
+<tr><td>Quantum NISQ capped</td><td>min(FT, 1/lambda) with lambda = 0.02</td></tr>
+</tbody></table></div>
+<p>The quantum FT and residual classical curves converge at large n; the NISQ cap saturates at depth 50.</p>
+<hr>
+<h4 id="results-3-qaoa-maxcut-sweep">3. QAOA MaxCut Sweep</h4>
+<p><strong>Scripts:</strong> <code>scripts/qaoa/qaoa_maxcut_qiskit_aer.py</code>, <code>scripts/qaoa/qaoa_maxcut_pennylane.py</code>
+<strong>Output:</strong> printed CSV (depth, alpha, F)</p>
+<p>3-regular graph, n = 8 nodes, seed fixed. Both backends agree closely.</p>
+<div class="table"><table>
+<thead><tr>
+<th>depth</th>
+<th>alpha (Qiskit)</th>
+<th>F (Qiskit)</th>
+<th>alpha (PennyLane)</th>
+<th>F (PennyLane)</th>
+</tr></thead>
+<tbody>
+<tr><td>1</td><td>0.433</td><td>0.977</td><td>0.422</td><td>0.972</td></tr>
+<tr><td>2</td><td><strong>0.749</strong></td><td>0.954</td><td><strong>0.723</strong></td><td>0.937</td></tr>
+<tr><td>3</td><td>0.519</td><td>0.945</td><td>0.444</td><td>0.914</td></tr>
+<tr><td>4</td><td>0.533</td><td>0.925</td><td>0.556</td><td>0.903</td></tr>
+<tr><td>5</td><td>0.629</td><td>0.918</td><td>0.576</td><td>0.853</td></tr>
+<tr><td>6</td><td>0.612</td><td>0.850</td><td>0.611</td><td>0.886</td></tr>
+<tr><td>7</td><td>0.593</td><td>0.879</td><td>0.524</td><td>0.853</td></tr>
+<tr><td>8</td><td>0.575</td><td>0.886</td><td>0.591</td><td>0.896</td></tr>
+<tr><td>9</td><td>0.571</td><td>0.852</td><td>0.572</td><td>0.852</td></tr>
+<tr><td>10</td><td>0.594</td><td>0.894</td><td>0.569</td><td>0.864</td></tr>
+</tbody></table></div>
+<ul>
+<li>Approximation ratio peaks at <strong>p = 2</strong> with fixed heuristic parameters; no variational optimization was performed.</li>
+<li>Fidelity proxy (Hellinger affinity, ideal vs noisy) degrades monotonically with depth, consistent with depolarizing noise accumulation at lambda = 0.01.</li>
+<li>The non-optimized alpha values do not capture the ROLT d* signal; variational angle optimization is needed to expose the coherence/stability trade-off.</li>
+</ul>
+<hr>
+<h4 id="results-4-dirac-hopping-options">4. Dirac Hopping Options</h4>
+<p><strong>Script:</strong> <code>scripts/dirac/rolt_dirac_hopping_options.py</code>
+<strong>Parameters:</strong> L = 50, lambda = 1.2, r = 0.65, m0 = 0.1</p>
+<div class="table"><table>
+<thead><tr>
+<th>Option</th>
+<th>eta</th>
+<th>gap</th>
+</tr></thead>
+<tbody>
+<tr><td>standard</td><td>~0</td><td>~0 (near-zero mode)</td></tr>
+<tr><td>non_herm_i_fact</td><td>-0.0014</td><td>0.069</td></tr>
+<tr><td>real_abs_i_fact</td><td>~0</td><td>0.166</td></tr>
+<tr><td>single_layer (baseline)</td><td>~0</td><td>0.114</td></tr>
+</tbody></table></div>
+<p>The standard hopping has a near-zero spectral gap, indicating a near-zero mode at these parameters. The non-Hermitian i! hopping opens a small gap and shifts eta slightly. The real |i!| hopping gives the largest gap among the three ROLT-potential variants.</p>
+<hr>
+<h4 id="results-5-aps-eta--3-case-simulation">5. APS Eta — 3-Case Simulation</h4>
+<p><strong>Script:</strong> <code>scripts/dirac/rolt_aps_eta_3case.py</code>
+<strong>Parameters:</strong> L = 40, lambda = 1.2, r = 0.65, m0 = 0.1, random phases</p>
+<div class="table"><table>
+<thead><tr>
+<th>Case</th>
+<th>eta</th>
+<th>gap</th>
+</tr></thead>
+<tbody>
+<tr><td>Non-Herm i! tri-layer</td><td>1.000</td><td>1.915 – 2.129 (varies by phase draw)</td></tr>
+<tr><td>Hermitian domain-wall tri-layer</td><td>1.000</td><td>2.398 – 2.723</td></tr>
+<tr><td>Hybrid non-Herm + twist (0.3)</td><td>1.000</td><td>1.915 – 2.129</td></tr>
+<tr><td>Baseline single-layer</td><td>1.000</td><td>1.576 – 2.030</td></tr>
+</tbody></table></div>
+<p>All four cases yield eta ≈ 1. The domain-wall case consistently shows the largest gap; the tri-layer with non-Hermitian hopping exceeds the single-layer gap, consistent with the phi-kappa3 tri-layer enhancement claim.</p>
+<p><em>Note: random phases in this script mean results vary between runs. See the v2 script for reproducible fixed-phase runs.</em></p>
+<hr>
+<h4 id="results-6-aps-eta--5-case-sweep-corrected">6. APS Eta — 5-Case Sweep (Corrected)</h4>
+<p><strong>Script:</strong> <code>scripts/dirac/rolt_aps_eta_5case_sweep.py</code>
+<strong>Output:</strong> <code>outputs/figures/rolt_aps_v2_full_spectra.png</code>
+<strong>Parameters:</strong> L = 40, lambda = 1.2, r = 0.65, m0 = 0.1, fixed phases (0.0, 0.7, 1.4), delta = 0.01, low-energy cutoff = 0.5</p>
+<div class="table"><table>
+<thead><tr>
+<th>Case</th>
+<th>Hermitian</th>
+<th>Gap</th>
+<th>Full-spectrum eta</th>
+<th>Low-energy eta</th>
+<th>Low modes</th>
+</tr></thead>
+<tbody>
+<tr><td>1. Gamma-hop tri-layer</td><td>Yes</td><td>0.013</td><td>+13.87</td><td>+1.87</td><td>30</td></tr>
+<tr><td>2. Standard Hermitian tri-layer</td><td>Yes</td><td>0.029</td><td>+11.95</td><td>+1.95</td><td>24</td></tr>
+<tr><td>3. Domain-wall tri-layer</td><td>Yes</td><td>0.103</td><td>+4.00</td><td><strong>-1.00</strong></td><td>9</td></tr>
+<tr><td>4. Gamma-hop + twisted PBC</td><td>Yes</td><td>0.013</td><td>+13.87</td><td>+1.87</td><td>30</td></tr>
+<tr><td>5. Baseline single-layer</td><td>Yes</td><td>0.004</td><td>+10.58</td><td>+0.58</td><td>28</td></tr>
+</tbody></table></div>
+<p>Key observations:</p>
+<ul>
+<li>All matrices are confirmed Hermitian (||D − D†||_max = 0).</li>
+<li>The domain-wall case (3) is the only one with <strong>negative low-energy eta (-1.00)</strong>, indicating a sign reversal from asymmetric boundary conditions — the expected topological signature.</li>
+<li>The full-spectrum smoothed sum is bulk-dominated and not a reliable topological diagnostic; the low-energy window is the meaningful quantity.</li>
+<li>Single-layer baseline has fewer low modes and smaller eta than all tri-layer variants.</li>
+</ul>
+<p><strong>Parameter sweeps:</strong></p>
+<p><em>m0 sweep (−3 to +3, 121 points):</em></p>
+<ul>
+<li>Minimum gap 5.7 × 10⁻⁵ at m0 = −0.45.</li>
+<li>19 sign-count crossing windows; net change in negative-mode count = 0 (no net spectral flow over the full range).</li>
+</ul>
+<p><em>Lambda sweep (0 to 2, 81 points):</em></p>
+<ul>
+<li>Minimum gap 3.5 × 10⁻⁴ at lambda = +0.75.</li>
+<li>5 crossing windows; <strong>net change in negative-mode count = −1</strong> (one spectral flow event across the sweep).</li>
+</ul>
+</div>
+</section>
+</main>
+<footer class="foot">
+<p>Static copy generated by <code>tools/build_repo_mirror.py</code> from the public repositories of <a href="https://github.com/EncapsulatorP">github.com/EncapsulatorP</a>. The text of each file is the repository's own.</p>
+</footer>
+</body>
+</html>

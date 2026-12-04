@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gaussian_Unitary_Ensemble · repository mirror · EncapsulatorP</title>
+<meta name="description" content="A small, reproducible experiment suite for one question:">
+<meta name="mirror-source" content="Gaussian_Unitary_Ensemble@629a896a65ce6cd2e592cf7473a3d971d2471417">
+<meta name="mirror-fetched" content="2026-12-04">
+<link rel="canonical" href="https://encapsulatorp.github.io/repos/Gaussian_Unitary_Ensemble/">
+<link rel="stylesheet" href="../mirror.css">
+</head>
+<body>
+<header class="top">
+<nav aria-label="Site"><a href="/">EncapsulatorP</a> · <a href="/repos/">Repository mirror</a> · <a href="/llms.txt">llms.txt</a></nav>
+</header>
+<main>
+
+<h1>Gaussian_Unitary_Ensemble</h1>
+<dl class="meta">
+<dt>Source repository</dt><dd><a href="https://github.com/EncapsulatorP/Gaussian_Unitary_Ensemble">https://github.com/EncapsulatorP/Gaussian_Unitary_Ensemble</a></dd>
+<dt>Source commit</dt><dd><a href="https://github.com/EncapsulatorP/Gaussian_Unitary_Ensemble/commit/629a896a65ce6cd2e592cf7473a3d971d2471417"><code>629a896a65ce6cd2e592cf7473a3d971d2471417</code></a></dd>
+<dt>Fetched</dt><dd>2026-12-04</dd>
+<dt>Files on this page</dt><dd><a href="#readme">README.md</a></dd>
+<dt>Not present at this commit</dt><dd>results.md, plan.md</dd>
+</dl>
+<section class="file" id="readme">
+<h2 class="file-name"><a href="https://github.com/EncapsulatorP/Gaussian_Unitary_Ensemble/blob/629a896a65ce6cd2e592cf7473a3d971d2471417/README.md">README.md</a></h2>
+<div class="md">
+<h3 id="readme-gaussian-unitary-ensemble--poisson-spacing-experiment">Gaussian Unitary Ensemble / Poisson spacing experiment</h3>
+<h3 id="readme-gue-protocol-v1--zetaprime-spectral-rigidity-test-suite">GUE Protocol v1 — zeta/prime <strong>spectral rigidity</strong> test suite</h3>
+<p>A small, reproducible experiment suite for one question:</p>
+<blockquote>
+<p><strong>What “global constraints” turn a prime-based signal from Poisson-like spacings into GUE-like level repulsion?</strong></p>
+</blockquote>
+<p>This repo implements <strong>three model channels</strong> (baseline → symmetry → ground truth) plus <strong>two mandatory negative controls</strong>, then runs the same zero-finding + unfolding + spacing statistics pipeline across all of them.</p>
+<p>If you’re looking for a proof of RH: this is not that.
+If you’re looking for a <strong>clean numerical microscope</strong> for “rigidity vs collapse” in zeta-like spectra: this <em>is</em> that.</p>
+<hr>
+<h4 id="readme-inputs">Inputs</h4>
+<h5 id="readme-model-channels">Model channels</h5>
+<div class="table"><table>
+<thead><tr>
+<th>Channel</th>
+<th>What it is</th>
+<th>What it’s testing</th>
+</tr></thead>
+<tbody>
+<tr><td><code>independent_primes</code></td><td>Partial Euler product baseline (no functional equation)</td><td>“Independent primes” ≈ <strong>Poisson</strong> baseline</td></tr>
+<tr><td><code>riemann_siegel</code></td><td>Riemann–Siegel <strong>Z(t)</strong> approximation</td><td>Effect of <strong>global symmetry</strong> (functional equation–type structure)</td></tr>
+<tr><td><code>full_zeta</code></td><td><code>mpmath.zeta(1/2 + it)</code> mapped to <strong>Z(t)</strong></td><td>“Ground truth” reference</td></tr>
+</tbody></table></div>
+<h5 id="readme-negative-controls-nonnegotiable">Negative controls (non‑negotiable)</h5>
+<div class="table"><table>
+<thead><tr>
+<th>Control</th>
+<th>Why it exists</th>
+</tr></thead>
+<tbody>
+<tr><td><code>fake_primes_jitter</code></td><td>Same pipeline, but primes are “jittered” → breaks arithmetic coherence</td></tr>
+<tr><td><code>rs_phase_randomized</code></td><td>Same RS amplitude scaling, but phases randomized → destroys coherence</td></tr>
+</tbody></table></div>
+<hr>
+<h4 id="readme-quickstart">Quickstart</h4>
+<pre><code class="language-bash">pip install -r requirements.txt
+python3 run_full_experiment.py --t-min 10 --t-max 200 --dt 0.02 --max-zeros 120 --p-max 2000</code></pre>
+<p>Outputs go to <code>out_gue/</code> by default:</p>
+<ul>
+<li><code>zeros_&lt;model&gt;.csv</code> — zero locations <code>t</code></li>
+<li><code>summary.json</code> — metrics per model</li>
+</ul>
+<h5 id="readme-cli-options-most-useful">CLI options (most useful)</h5>
+<ul>
+<li><code>--t-min</code>, <code>--t-max</code>, <code>--dt</code>, <code>--max-zeros</code> — scan window + resolution</li>
+<li><code>--p-max</code> — maximum prime for the Euler-product baseline</li>
+<li><code>--k-max</code> — Euler product power truncation (k ≥ 1)</li>
+<li><code>--seed</code> — determinism for negative controls</li>
+<li><code>--outdir</code> — output folder</li>
+</ul>
+<hr>
+<h4 id="readme-what-the-pipeline-actually-does">What the pipeline actually does</h4>
+<h5 id="readme-1-zero-finding-robust-boring-correct">1) Zero finding (robust, boring, correct)</h5>
+<ul>
+<li>Scan for sign changes on a grid</li>
+<li>Refine each bracket by <strong>bisection</strong> (no free Newton wandering)</li>
+</ul>
+<p>Implementation: <code>guesuite/zeros.py</code>.</p>
+<h5 id="readme-2-unfolding-density-normalization">2) Unfolding (density normalization)</h5>
+<p>Given zeros at heights <span class="math">\(t_n\)</span>, spacings are unfolded via the standard density factor:</p>
+<div class="math">$$
+s_n = (t_{n+1}-t_n)\,\frac{\log(t_n/2\pi)}{2\pi},
+$$</div>
+<p>then normalized so <span class="math">\(\mathbb{E}[s]\approx 1\)</span>.</p>
+<p>Implementation: <code>guesuite/stats.py</code>.</p>
+<h5 id="readme-3-metrics">3) Metrics</h5>
+<p>We report:</p>
+<ul>
+<li><strong>KS vs Poisson</strong> (exponential spacing CDF)</li>
+<li><strong>KS vs GUE Wigner surmise</strong> (β=2):
+<div class="math">$$
+P_{\mathrm{GUE}}(s)=\frac{32}{\pi^2}s^2\exp\!\left(-\frac{4}{\pi}s^2\right)
+$$</div></li>
+<li>Mean <strong>r-statistic</strong>:
+<div class="math">$$
+r_n=\frac{\min(s_n,s_{n-1})}{\max(s_n,s_{n-1})}.
+$$</div></li>
+</ul>
+<hr>
+<h4 id="readme-how-to-read-the-results-dont-overfit">How to read the results (don’t overfit)</h4>
+<ul>
+<li>With too few zeros, <strong>everything is noise</strong>.
+If <code>spacing_summary.n &lt; ~100</code>, treat KS p-values as “suggestive at best.”</li>
+<li>The “interesting” signal is not a single metric — it’s the <strong>pattern across channels</strong>:
+<ul>
+<li>baseline vs symmetry vs ground truth</li>
+<li>and whether controls collapse as expected</li>
+</ul></li>
+</ul>
+<hr>
+<h4 id="readme-landscape-vs-swampland-metaphor-not-a-physics-claim">“Landscape vs Swampland” (metaphor, not a physics claim)</h4>
+<p>If you want a spicy framing (use it responsibly):</p>
+<ul>
+<li><strong>Rigid phase (“landscape”)</strong>: coherent global constraints → level repulsion emerges</li>
+<li><strong>Collapsed phase (“swampland”)</strong>: perturb the coherence (jitter phases/primes) → repulsion dies, clustering returns</li>
+</ul>
+<p>This repo is a <strong>rigidity probe</strong>. It does <em>not</em> prove a swampland conjecture.</p>
+<hr>
+<h4 id="readme-repo-layout">Repo layout</h4>
+<pre><code>guesuite/
+  models.py        # Z(t) models + negative controls
+  zeros.py         # sign-change scan + bisection refinement
+  stats.py         # unfolding + KS + r-statistics
+run_full_experiment.py
+requirements.txt
+protocol_v2_addendum.tex / .pdf
+PATCH_NOTES_v2.md</code></pre>
+<hr>
+<h4 id="readme-protocol-docs-recommended">Protocol docs (recommended)</h4>
+<ul>
+<li><strong><code>protocol_v2_addendum.pdf</code> / <code>.tex</code></strong> — the lab protocol: what must be present for a run to be considered valid</li>
+<li><strong><code>PATCH_NOTES_v2.md</code></strong> — minimal fixes that led to this v2 bundle (formula typos, non-negotiables)</li>
+</ul>
+<hr>
+<h4 id="readme-common-pitfalls">Common pitfalls</h4>
+<ul>
+<li><strong>dt too large</strong> → you miss sign changes → garbage zeros.</li>
+<li><strong>t_max too small</strong> → too few zeros → meaningless KS.</li>
+<li><strong>p_max too small</strong> → baseline degenerates (you’re not testing anything).</li>
+<li><strong>Comparing raw spacings without unfolding</strong> → invalid.</li>
+</ul>
+<hr>
+<h4 id="readme-roadmap-if-you-want-this-to-look-paper-ready">Roadmap (if you want this to look “paper-ready”)</h4>
+<ul>
+<li>Add plots: spacing histogram + empirical CDF vs Poisson/GUE</li>
+<li>Add CI: fast smoke test with small <code>t_max</code>, verify JSON schema + no regressions</li>
+<li>Add precision controls: <code>mp.mp.dps</code> knob + timing logs</li>
+<li>Add more deformation knobs: jitter width as CLI arg; controlled phase noise level</li>
+</ul>
+<hr>
+<h4 id="readme-license">License</h4>
+<p>MIT</p>
+<ul>
+<li></li>
+</ul>
+</div>
+</section>
+</main>
+<footer class="foot">
+<p>Static copy generated by <code>tools/build_repo_mirror.py</code> from the public repositories of <a href="https://github.com/EncapsulatorP">github.com/EncapsulatorP</a>. The text of each file is the repository's own.</p>
+</footer>
+</body>
+</html>

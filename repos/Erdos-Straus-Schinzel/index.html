@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Erdos-Straus-Schinzel · repository mirror · EncapsulatorP</title>
+<meta name="description" content="This repository centers on the generalized 3-slot Egyptian-fraction compression problem">
+<meta name="mirror-source" content="Erdos-Straus-Schinzel@43e99b9b4be67462c2ab232e23fde0006ae99131">
+<meta name="mirror-fetched" content="2026-12-04">
+<link rel="canonical" href="https://encapsulatorp.github.io/repos/Erdos-Straus-Schinzel/">
+<link rel="stylesheet" href="../mirror.css">
+</head>
+<body>
+<header class="top">
+<nav aria-label="Site"><a href="/">EncapsulatorP</a> · <a href="/repos/">Repository mirror</a> · <a href="/llms.txt">llms.txt</a></nav>
+</header>
+<main>
+
+<h1>Erdos-Straus-Schinzel</h1>
+<dl class="meta">
+<dt>Source repository</dt><dd><a href="https://github.com/EncapsulatorP/Erdos-Straus-Schinzel">https://github.com/EncapsulatorP/Erdos-Straus-Schinzel</a></dd>
+<dt>Source commit</dt><dd><a href="https://github.com/EncapsulatorP/Erdos-Straus-Schinzel/commit/43e99b9b4be67462c2ab232e23fde0006ae99131"><code>43e99b9b4be67462c2ab232e23fde0006ae99131</code></a></dd>
+<dt>Fetched</dt><dd>2026-12-04</dd>
+<dt>Files on this page</dt><dd><a href="#readme">README.md</a>, <a href="#results">results.md</a></dd>
+<dt>Not present at this commit</dt><dd>plan.md</dd>
+</dl>
+<section class="file" id="readme">
+<h2 class="file-name"><a href="https://github.com/EncapsulatorP/Erdos-Straus-Schinzel/blob/43e99b9b4be67462c2ab232e23fde0006ae99131/README.md">README.md</a></h2>
+<div class="md">
+<h3 id="readme-generalized-egyptian-fraction-compression-ml-diagnostics">Generalized Egyptian-Fraction Compression: ML Diagnostics</h3>
+<p>This repository centers on the generalized 3-slot Egyptian-fraction compression problem</p>
+<div class="math">$$
+L_{\mathrm{UF}}(k/n) \le 3,
+$$</div>
+<p>with Erdős-Straus (<span class="math">$k=4$</span>) treated as the canonical first hard case inside that broader family.
+It includes two machine-learning diagnostics: one on generalized compression gates, and one
+cross-domain channel comparison against Goldbach structure.</p>
+<hr>
+<h4 id="readme-background">Background</h4>
+<p>The <strong>Erdős-Straus Conjecture</strong> states that for every integer <span class="math">$n \ge 2$</span>:</p>
+<pre><code class="language-text">4/n = 1/a + 1/b + 1/c</code></pre>
+<p>for some positive integers <span class="math">$a,b,c$</span>. This is the <span class="math">$k=4$</span> case of the generalized family:</p>
+<pre><code class="language-text">k/n = 1/a + 1/b + 1/c,   k \in \{4, 5, 6, 7, ...\}</code></pre>
+<p>Despite extensive computations, the conjectural layer is open. The hard obstruction is arithmetic (not just slot counting), with classical concentration on Mordell residues modulo <span class="math">$840$</span>.</p>
+<hr>
+<h4 id="readme-mathematical-core">Mathematical Core</h4>
+<h5 id="readme-1-core-object-the-unit-fraction-length">1. Core object: the unit-fraction length</h5>
+<p>Define the set of values reachable with exactly <span class="math">$t$</span> positive unit fractions:</p>
+<div class="math">$$
+\mathcal{E}_t = \left\{ \sum_{i=1}^{t} \frac{1}{a_i} : a_i \in \mathbb{Z}_{&gt;0} \right\}
+$$</div>
+<p>(no distinctness requirement; repeats allowed). Then define the Egyptian compression length:</p>
+<div class="math">$$
+L_{\mathrm{UF}}(x) = \min\{ t : x \in \mathcal{E}_t \}
+$$</div>
+<p>Every positive rational has a finite expansion, so <span class="math">$L_{\mathrm{UF}}$</span> is always defined and finite. The interesting object is the bounded-length question <span class="math">$L_{\mathrm{UF}}(x) \le 3$</span>.</p>
+<p>For completeness:</p>
+<div class="math">$$
+\mathcal{E}_* = \bigcup_{t \ge 1} \mathcal{E}_t
+$$</div>
+<h5 id="readme-2-the-conjectures-restated-in-one-line-each">2. The conjectures, restated in one line each</h5>
+<div class="table"><table>
+<thead><tr>
+<th>Name</th>
+<th>Compact form</th>
+<th>Status</th>
+</tr></thead>
+<tbody>
+<tr><td>Erdős-Straus</td><td><span class="math">$L_{\mathrm{UF}}(4/n) \le 3$</span> for all <span class="math">$n \ge 2$</span></td><td>open</td></tr>
+<tr><td>Sierpiński</td><td><span class="math">$L_{\mathrm{UF}}(5/n) \le 3$</span> for all <span class="math">$n \ge 2$</span></td><td>open</td></tr>
+<tr><td>Schinzel (general)</td><td><span class="math">$L_{\mathrm{UF}}(k/n) \le 3$</span> for all sufficiently large <span class="math">$n$</span> (given <span class="math">$k$</span>)</td><td>open</td></tr>
+<tr><td>3-slot problem</td><td><span class="math">$L_{\mathrm{UF}}(k/n) \le 3$</span></td><td>family of hard Diophantine cases</td></tr>
+</tbody></table></div>
+<p>Structural point: the slot count is fixed at <span class="math">$3$</span>; what moves is the numerator <span class="math">$k$</span>.</p>
+<h5 id="readme-3-why-kt1-is-the-threshold-of-first-difficulty">3. Why <span class="math">$k=t+1$</span> is the threshold of first difficulty</h5>
+<p>For fixed slot count <span class="math">$t$</span>, any <span class="math">$k \le t$</span> is trivial by unary repetition:</p>
+<div class="math">$$
+\frac{k}{n} = \underbrace{\frac{1}{n} + \frac{1}{n} + \cdots + \frac{1}{n}}_{k\text{ copies}} \in \mathcal{E}_k \subseteq \mathcal{E}_t \qquad (k \le t)
+$$</div>
+<p>So at <span class="math">$t=3$</span>, <span class="math">$1/n$</span>, <span class="math">$2/n$</span>, and <span class="math">$3/n$</span> are immediate, while <span class="math">$4/n$</span> is the first overflow case.</p>
+<p>Pattern:</p>
+<ul>
+<li><span class="math">$t=2$</span>: threshold <span class="math">$k=3$</span> fails (for example, <span class="math">$3/7$</span> has no two-term unit-fraction form).</li>
+<li><span class="math">$t=3$</span>: threshold <span class="math">$k=4$</span> is open (Erdős-Straus).</li>
+</ul>
+<h5 id="readme-4-unary-basis--repunit-perspective">4. Unary basis / repunit perspective</h5>
+<p>The default representation of <span class="math">$k/n$</span> is a unary block of <span class="math">$k$</span> copies of <span class="math">$1/n$</span>. Compression asks whether this repetition can be rewritten in fewer reciprocal atoms.</p>
+<p>Clearing denominators in</p>
+<div class="math">$$
+\frac{k}{n} = \frac{1}{a} + \frac{1}{b} + \frac{1}{c}
+$$</div>
+<p>gives</p>
+<div class="math">$$
+kabc = n(ab + ac + bc)
+$$</div>
+<p>so the repetition reappears as a multiplicative symmetric channel.</p>
+<h5 id="readme-5-inversion-gate-multiplicative-obstruction">5. Inversion gate (multiplicative obstruction)</h5>
+<p>Fix the first denominator as <span class="math">$a = nt$</span>. Then</p>
+<div class="math">$$
+\frac{4}{n} - \frac{1}{nt} = \frac{4t - 1}{nt} = \frac{1}{b} + \frac{1}{c}
+$$</div>
+<p>Two-term inversion gives</p>
+<div class="math">$$
+\big((4t - 1)b - nt\big)\big((4t - 1)c - nt\big) = n^2 t^2
+$$</div>
+<p>Hence solutions correspond to divisor pairs <span class="math">$r, s \mid n^2 t^2$</span> with <span class="math">$rs = n^2 t^2$</span> such that</p>
+<div class="math">$$
+b = \frac{r + nt}{4t - 1}, \qquad c = \frac{s + nt}{4t - 1}
+$$</div>
+<p>are positive integers.</p>
+<h5 id="readme-6-why-it-is-hard-arithmetic-obstruction">6. Why it is hard: arithmetic obstruction</h5>
+<p>Classically, hard cases reduce to residue classes</p>
+<div class="math">$$
+n \equiv 1, 121, 169, 289, 361, 529 \pmod{840}, \qquad 840 = 2^3 \cdot 3 \cdot 5 \cdot 7
+$$</div>
+<p>These are square classes modulo <span class="math">$840$</span>, which explains why simple modular coverage misses the difficult fibers.</p>
+<h5 id="readme-7-goldbach-diagnostic-use">7. Goldbach diagnostic use</h5>
+<p>Applying ESC directly at even <span class="math">$N = p + q$</span> is weak because parity gives trivial closures. The more informative test is on prime fibers: compute an inversion obstruction score on <span class="math">$p, q$</span> (or shifted forms), then compare it against additive predictors.</p>
+<p>This repository uses that as a two-channel diagnostic, not as a proof bridge.</p>
+<h5 id="readme-8-verdict-table">8. Verdict table</h5>
+<div class="table"><table>
+<thead><tr>
+<th>Claim</th>
+<th>Verdict</th>
+</tr></thead>
+<tbody>
+<tr><td>Use ESC at <span class="math">$N=p+q$</span> directly</td><td>weak/trivial (even <span class="math">$N$</span> parity closure)</td></tr>
+<tr><td>Use ESC on prime fibers</td><td>good diagnostic</td></tr>
+<tr><td>Inversion formulas as obstruction gates</td><td>clean, usable</td></tr>
+<tr><td>Prove Goldbach from ESC (or vice versa)</td><td>no known bridge</td></tr>
+<tr><td>Generalize to <span class="math">$k/n$</span> with fixed 3 slots</td><td>natural, central direction</td></tr>
+</tbody></table></div>
+<h5 id="readme-quick-reference">Quick reference</h5>
+<div class="math">$$
+\mathcal{E}_t = \left\{ \sum_{i=1}^{t} \frac{1}{a_i} : a_i \in \mathbb{Z}_{&gt;0} \right\},
+\qquad
+L_{\mathrm{UF}}(x) = \min\{ t : x \in \mathcal{E}_t \}
+$$</div>
+<div class="math">$$
+\text{ESC: } L_{\mathrm{UF}}(4/n) \le 3 \quad \text{for all } n \ge 2
+$$</div>
+<div class="math">$$
+\text{General direction: } L_{\mathrm{UF}}(k/n) \le 3
+$$</div>
+<hr>
+<h4 id="readme-scripts">Scripts</h4>
+<h5 id="readme-esc_goldbach_split_mlpy--goldbach--erdősstraus-channel-split-diagnostic"><code>esc_goldbach_split_ml.py</code> — Goldbach / Erdős–Straus channel split diagnostic</h5>
+<p><strong>Question:</strong> Does the multiplicative structure of Erdős–Straus inversion carry predictive signal for Goldbach partition counts, beyond what Hardy–Littlewood and Ramanujan additive features already explain?</p>
+<p>For each even <span class="math">$N$</span> in <span class="math">$[4, N_{\max}]$</span>, it:</p>
+<ol>
+<li>Computes the Goldbach fiber: all prime pairs <span class="math">$(p, q)$</span> with <span class="math">$p + q = N$</span>.</li>
+<li>Computes Erdős–Straus inversion statistics over the prime fiber.</li>
+<li>Trains two Random Forest regressors on the residual (actual count minus the Hardy–Littlewood estimate):
+<ul>
+<li><strong>Model A</strong> — additive-only features.</li>
+<li><strong>Model B</strong> — additive plus Erdős–Straus inversion aggregates.</li>
+</ul></li>
+</ol>
+<p>Negative <span class="math">$\Delta(\mathrm{RMSE}, \mathrm{MAE})$</span> means Model B outperforms Model A, so the Erdős–Straus channel is carrying extra signal.</p>
+<p><strong>Run:</strong></p>
+<pre><code class="language-bash">python esc_goldbach_split_ml.py --n-max 20000 --es-m 64 --outdir results_split</code></pre>
+<p><strong>Outputs:</strong></p>
+<ul>
+<li><code>results_split/goldbach_split_dataset.csv</code> — one row per even <span class="math">$N$</span>, all 58 features</li>
+<li><code>results_split/goldbach_split_report.json</code> — held-out metrics and top feature importances</li>
+<li><code>results_split/feature_importance_all.csv</code> — full ranked feature importance table</li>
+<li><code>results_split/holdout_predictions.csv</code> — test-set predictions</li>
+</ul>
+<hr>
+<h5 id="readme-remainder_compression_mlpy--egyptian-fraction-3-term-compression-gate"><code>remainder_compression_ml.py</code> — Egyptian-fraction 3-term compression gate</h5>
+<p><strong>Question:</strong> For the generalized numerator overflow (<span class="math">$k &gt; 3$</span> slots), which <span class="math">$(k, n)$</span> pairs can be compressed to exactly 3 unit fractions via the restricted gate?</p>
+<p><strong>Gate definition:</strong> For each pair <span class="math">$(k, n)$</span>, search <span class="math">$m \le m_{\text{limit}}$</span> such that</p>
+<pre><code class="language-text">k/n = 1/(n·m) + 1/b + 1/c</code></pre>
+<p>This uses the divisor identity with <span class="math">$A = k \cdot m - 1$</span> and <span class="math">$B = n \cdot m$</span>:</p>
+<pre><code class="language-text">(A·b − B)(A·c − B) = B²</code></pre>
+<p>A 3-term solution exists iff <span class="math">$B^2$</span> has a factorization consistent with positive integers <span class="math">$b, c$</span>. The gate is intentionally restricted (first denominator fixed to <span class="math">$n \cdot m$</span>) to give a clean, reproducible obstruction score.</p>
+<p>For each <span class="math">$(k, n)$</span> with <span class="math">$k \in \{4,5,6,7\}$</span> and <span class="math">$n \le N_{\max}$</span>, it trains:</p>
+<ul>
+<li><strong>Classifier</strong>: <code>solved_within_gate</code> — binary, whether a solution was found</li>
+<li><strong>Regressor</strong>: <code>log_first_m</code> — magnitude of the smallest successful <span class="math">$m$</span></li>
+</ul>
+<p><strong>Run:</strong></p>
+<pre><code class="language-bash">python remainder_compression_ml.py --n-max 5000 --k-values 4 5 6 7 --m-limit 128 --outdir results_remainder</code></pre>
+<p><strong>Outputs:</strong></p>
+<ul>
+<li><code>results_remainder/remainder_dataset.csv</code> — one row per <span class="math">$(k, n)$</span> pair</li>
+<li><code>results_remainder/remainder_report.json</code> — classifier and regressor metrics</li>
+<li><code>results_remainder/feature_importance_classifier.csv</code> — feature importances for the classifier</li>
+</ul>
+<hr>
+<h4 id="readme-repository-structure">Repository Structure</h4>
+<pre><code class="language-text">esc_ml_scripts/
+├── esc_goldbach_split_ml.py       # Goldbach / Erdős–Straus channel split experiment
+├── remainder_compression_ml.py    # Egyptian-fraction compression gate experiment
+├── erdos_compression.pdf          # Background paper on Erdős–Straus compression
+├── results_split/                 # Outputs from esc_goldbach_split_ml.py
+│   ├── goldbach_split_dataset.csv
+│   ├── goldbach_split_report.json
+│   ├── feature_importance_all.csv
+│   └── holdout_predictions.csv
+└── results_remainder/             # Outputs from remainder_compression_ml.py</code></pre>
+<hr>
+<h4 id="readme-dependencies">Dependencies</h4>
+<pre><code class="language-text">numpy
+pandas
+scikit-learn</code></pre>
+<p>Install with:</p>
+<pre><code class="language-bash">pip install numpy pandas scikit-learn</code></pre>
+<hr>
+<h4 id="readme-interpretation-caveat">Interpretation Caveat</h4>
+<p>These are <strong>diagnostic tools, not proof engines</strong>. A positive result (Erdős–Straus features improve held-out prediction) means the Erdős–Straus channel leaks extra information about Goldbach structure under the chosen featureization. It does <strong>not</strong> establish implication in either direction.</p>
+</div>
+</section>
+<section class="file" id="results">
+<h2 class="file-name"><a href="https://github.com/EncapsulatorP/Erdos-Straus-Schinzel/blob/43e99b9b4be67462c2ab232e23fde0006ae99131/results.md">results.md</a></h2>
+<div class="md">
+<h3 id="results-experimental-results">Experimental Results</h3>
+<h4 id="results-experiment-1-goldbach--erdősstraus-channel-split">Experiment 1: Goldbach / Erdős–Straus Channel Split</h4>
+<p><strong>Script</strong>: <code>erdos_straus_goldbach_split_ml.py</code>
+<strong>Run parameters</strong>: <code>--n-max 20000 --esc-m 64 --outdir results_split</code>
+<strong>Dataset</strong>: 9,999 even integers N ∈ [4, 20000]
+<strong>Train range</strong>: N ∈ [4, 15000] | <strong>Test range</strong>: N ∈ [15002, 20000]
+<strong>Target</strong>: Residual of Goldbach count after subtracting the Hardy–Littlewood estimate</p>
+<h5 id="results-model-performance-held-out-test-set">Model Performance (held-out test set)</h5>
+<div class="table"><table>
+<thead><tr>
+<th>Model</th>
+<th>Features</th>
+<th>MAE</th>
+<th>RMSE</th>
+<th>R²</th>
+</tr></thead>
+<tbody>
+<tr><td>A — Additive only</td><td>48</td><td>0.0519</td><td>0.0761</td><td>−1.524</td></tr>
+<tr><td>B — Additive + Erdős–Straus</td><td>58</td><td>0.0443</td><td>0.0660</td><td>−0.895</td></tr>
+<tr><td><strong>Improvement (B − A)</strong></td><td>+10 Erdős–Straus features</td><td><strong>−0.0076</strong></td><td><strong>−0.0102</strong></td><td><strong>+0.629</strong></td></tr>
+</tbody></table></div>
+<p>Both R² values are negative, which is expected: the Hardy–Littlewood residual is nearly mean-zero white noise, making it harder to predict than the raw count. The key result is the <strong>delta</strong>: Model B reduces RMSE by 10.2 points and MAE by 7.6 points on the held-out range, indicating the Erdős–Straus inversion channel carries genuine extra signal.</p>
+<h5 id="results-top-features-by-permutation-importance">Top Features by Permutation Importance</h5>
+<div class="table"><table>
+<thead><tr>
+<th>Rank</th>
+<th>Feature</th>
+<th>Importance (mean)</th>
+<th>±std</th>
+</tr></thead>
+<tbody>
+<tr><td>1</td><td><code>erdos_straus_first_m_mean</code></td><td>0.01107</td><td>0.00046</td></tr>
+<tr><td>2</td><td><code>hl_estimate</code></td><td>0.00789</td><td>0.00023</td></tr>
+<tr><td>3</td><td><code>log_hl_estimate</code></td><td>0.00626</td><td>0.00013</td></tr>
+<tr><td>4</td><td><code>erdos_straus_density_std</code></td><td>0.00234</td><td>0.00011</td></tr>
+<tr><td>5</td><td><code>ramanujan_c_30_norm</code></td><td>0.00106</td><td>0.00020</td></tr>
+<tr><td>6</td><td><code>erdos_straus_first_m_max</code></td><td>0.00094</td><td>0.00011</td></tr>
+<tr><td>7</td><td><code>erdos_straus_pair_hard_any_rate</code></td><td>0.00087</td><td>0.000084</td></tr>
+<tr><td>8</td><td><code>erdos_straus_density_mean</code></td><td>0.00081</td><td>0.000049</td></tr>
+<tr><td>9</td><td><code>ramanujan_c_5_norm</code></td><td>0.00038</td><td>0.000019</td></tr>
+<tr><td>10</td><td><code>erdos_straus_first_m_min</code></td><td>0.00035</td><td>0.000043</td></tr>
+</tbody></table></div>
+<h5 id="results-key-observations">Key Observations</h5>
+<p><strong><code>erdos_straus_first_m_mean</code> is the single strongest predictor</strong>, ranking above the Hardy–Littlewood estimate itself. This feature aggregates, for each prime p in the Goldbach fiber of N, the smallest m for which the gate k/p = 1/(p·m) + ... succeeds. Its dominance suggests that the "difficulty" of the Erdős–Straus inversion over the prime fiber tracks the deviation of Goldbach counts from the Hardy–Littlewood prediction.</p>
+<p><strong>Erdős–Straus density features (<code>erdos_straus_density_std</code>, <code>erdos_straus_density_mean</code>) outperform most Ramanujan terms.</strong> The density measures how many m-values in [1, m_limit] solve the gate — a proxy for how "solvable" the multiplicative structure around N is. Variance of density across the fiber (<code>erdos_straus_density_std</code>) ranks 4th overall.</p>
+<p><strong><code>erdos_straus_pair_hard_any_rate</code></strong> measures the fraction of prime pairs in the Goldbach fiber where at least one prime falls in a Mordell hard residue class mod 840. Its presence in the top 10 confirms that the hard-residue obstruction structure has measurable impact on Goldbach counts beyond what smooth modular arithmetic captures.</p>
+<p><strong>Large-modulus features (N mod 840, N mod 210, Ramanujan c_840) show negative importance</strong>, suggesting they introduce noise at this scale. These may become useful at N &gt; 100,000 where the periodicity is better sampled.</p>
+<p><strong><code>logN</code> and <code>sqrtN</code> have zero importance</strong>, consistent with them being absorbed into the Hardy–Littlewood estimate and its log transform.</p>
+<hr>
+<h4 id="results-experiment-2-remainder-compression-gate">Experiment 2: Remainder Compression Gate</h4>
+<p><strong>Script</strong>: <code>remainder_compression_ml.py</code>
+<strong>Status</strong>: Results directory initialized; full run pending with <code>--n-max 5000 --k-values 4 5 6 7 --m-limit 128</code>.</p>
+<p>Once run, this experiment will provide:</p>
+<ul>
+<li>Solve rates per k: what fraction of (k, n) pairs are resolved by the restricted gate within m_limit</li>
+<li>Feature importance for the classifier: which arithmetic properties of n predict gate solvability</li>
+<li>Regressor analysis: what drives the magnitude of the first successful m (proxy for obstruction depth)</li>
+</ul>
+<p>See <a href="https://github.com/EncapsulatorP/Erdos-Straus-Schinzel/blob/43e99b9b4be67462c2ab232e23fde0006ae99131/next_steps.md">next_steps.md</a> for the planned analysis once results are available.</p>
+</div>
+</section>
+</main>
+<footer class="foot">
+<p>Static copy generated by <code>tools/build_repo_mirror.py</code> from the public repositories of <a href="https://github.com/EncapsulatorP">github.com/EncapsulatorP</a>. The text of each file is the repository's own.</p>
+</footer>
+</body>
+</html>
