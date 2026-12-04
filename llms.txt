@@ -38,5 +38,5 @@ The pages under /repos/ are static, JavaScript-free copies of the README.md, res
 
 ## Optional
 
-- [llms-full.txt](https://encapsulatorp.github.io/llms-full.txt): README and results text of every mirrored repository in one plain-text file.
+- [llms-full.txt](https://encapsulatorp.github.io/llms-full.txt): README, results and plan text of every mirrored repository in one plain-text file.
 - [sitemap.xml](https://encapsulatorp.github.io/sitemap.xml): All indexed pages of the site.

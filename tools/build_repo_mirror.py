@@ -8,7 +8,7 @@ and plan.md (root of the repository, any letter case), and writes
     repos/<repo>/index.html   one static, JavaScript-free page per repository
     repos/index.html          list of all mirrored repositories
     llms.txt                  llmstxt.org index of the key pages
-    llms-full.txt             the README / results text of every mirrored repo
+    llms-full.txt             README / results / plan text of every mirrored repo
 
 and appends the new pages to sitemap.xml (append only; existing lines are
 never changed).
@@ -28,8 +28,10 @@ anonymously (no credentials); a repository that cannot be cloned that way is
 private and must not be placed in --src. With --verify-public the script also
 runs an anonymous `git ls-remote` per repository and skips any that fails.
 
-The clones are treated as data: only the named text files are read, symbolic
-links are ignored, and nothing from a clone is executed.
+The clones are treated as data: the named text files are read from the tree
+of the clone's HEAD commit (never from the work tree, so local edits and
+untracked files are not mirrored), symbolic links are ignored, and nothing
+from a clone is executed.
 """
 import argparse
 import datetime
@@ -151,52 +153,73 @@ def anonymous_reachable(repo):
     return out.returncode == 0
 
 
-def read_text_file(repo_dir, rel):
-    """Read a regular file inside the clone; refuse links and oversize files."""
-    path = os.path.join(repo_dir, rel)
-    if os.path.islink(path) or not os.path.isfile(path):
+def tree_entries(repo_dir, sha, directory=""):
+    """Regular files of one directory of the commit's tree: {name: (blob, size)}.
+    Symbolic links, submodules and sub-directories are left out."""
+    spec = sha + ":" + directory
+    out = subprocess.run(
+        ["git", "--git-dir", os.path.join(repo_dir, ".git"), "ls-tree", "-l", "-z", spec],
+        capture_output=True,
+    )
+    if out.returncode != 0:
+        return {}
+    entries = {}
+    for record in out.stdout.decode("utf-8", errors="replace").split("\x00"):
+        if "\t" not in record:
+            continue
+        meta, name = record.split("\t", 1)
+        fields = meta.split()
+        if len(fields) != 4 or fields[1] != "blob" or fields[0] not in ("100644", "100755"):
+            continue
+        if not re.fullmatch(r"[0-9a-f]{40,64}", fields[2]) or not fields[3].isdigit():
+            continue
+        entries[name] = (fields[2], int(fields[3]))
+    return entries
+
+
+def read_blob(repo_dir, blob, size):
+    """Text of a blob of the commit; the work tree of the clone is not read."""
+    if size > MAX_BYTES:
         return None
-    real = os.path.realpath(path)
-    root = os.path.realpath(repo_dir)
-    if not real.startswith(root + os.sep):
+    out = subprocess.run(
+        ["git", "--git-dir", os.path.join(repo_dir, ".git"), "cat-file", "blob", blob],
+        capture_output=True,
+    )
+    if out.returncode != 0:
         return None
-    if os.path.getsize(path) > MAX_BYTES:
-        return None
-    with open(path, "rb") as handle:
-        data = handle.read()
-    text = data.decode("utf-8", errors="replace")
+    text = out.stdout.decode("utf-8", errors="replace")
     text = text.replace("\r\n", "\n").replace("\r", "\n").replace("\x00", "")
     text = text.replace("\x01", "")
-    if text.startswith("﻿"):
+    if text.startswith("\ufeff"):
         text = text[1:]
     return text
 
 
-def find_files(repo, repo_dir):
-    """Return [(key, label, relative path, text)] for the files that exist."""
-    try:
-        names = sorted(os.listdir(repo_dir))
-    except OSError:
-        return []
+def find_files(repo, repo_dir, sha):
+    """Return [(key, label, relative path, text)] for the files that exist in
+    the tree of commit `sha`. Files are read from the commit, not from the
+    work tree, so local edits and untracked files of a clone are not mirrored."""
+    root = tree_entries(repo_dir, sha)
     by_lower = {}
-    for name in names:
+    for name in sorted(root):
         by_lower.setdefault(name.lower(), name)
     found = []
     for key, label, wanted in WANTED:
-        rel = None
+        rel, entry = None, None
         if key == "readme" and repo == ".github":
             # The organisation profile README lives in profile/README.md.
-            candidate = os.path.join("profile", "README.md")
-            if os.path.isfile(os.path.join(repo_dir, candidate)):
-                rel = candidate
+            profile = tree_entries(repo_dir, sha, "profile")
+            if "README.md" in profile:
+                rel, entry = "profile/README.md", profile["README.md"]
         if rel is None and wanted in by_lower:
             rel = by_lower[wanted]
+            entry = root[rel]
         if rel is None:
             continue
-        text = read_text_file(repo_dir, rel)
+        text = read_blob(repo_dir, entry[0], entry[1])
         if text is None:
             continue
-        found.append((key, label, rel.replace(os.sep, "/"), text))
+        found.append((key, label, rel, text))
     return found
 
 
@@ -904,7 +927,7 @@ def index_page(entries):
         out.append('<p class="src">Files: %s · commit <code>%s</code> · fetched %s · <a href="https://github.com/%s/%s">GitHub</a></p>' % (esc(files), e["sha"][:12], e["date"], ORG, esc_attr(e["repo"])))
         out.append("</li>")
     out.append("</ul>")
-    out.append('<p>Plain-text versions: <a href="/llms.txt">llms.txt</a> (index) and <a href="/llms-full.txt">llms-full.txt</a> (README and results text of every repository).</p>')
+    out.append('<p>Plain-text versions: <a href="/llms.txt">llms.txt</a> (index) and <a href="/llms-full.txt">llms-full.txt</a> (README, results and plan text of every repository).</p>')
     out.append(PAGE_FOOT.format(org=ORG))
     return "\n".join(out)
 
@@ -974,20 +997,18 @@ def build_llms(site, entries):
     lines.append("")
     lines.append("## Optional")
     lines.append("")
-    lines.append("- [llms-full.txt](%s/llms-full.txt): README and results text of every mirrored repository in one plain-text file." % SITE)
+    lines.append("- [llms-full.txt](%s/llms-full.txt): README, results and plan text of every mirrored repository in one plain-text file." % SITE)
     lines.append("- [sitemap.xml](%s/sitemap.xml): All indexed pages of the site." % SITE)
     lines.append("")
     return "\n".join(lines)
 
 
 def build_llms_full(entries):
-    out = ["# EncapsulatorP — README and results text of the public repositories", "",
+    out = ["# EncapsulatorP — README, results and plan text of the public repositories", "",
            "Source: https://github.com/%s . Each section below is the unmodified text of one file at the named commit. HTML version: %s/repos/ ." % (ORG, SITE),
            ""]
     for e in entries:
         for key, label, rel, text in e["files"]:
-            if key not in ("readme", "results"):
-                continue
             out.append("=" * 78)
             out.append("Repository: %s/%s" % (ORG, e["repo"]))
             out.append("File: %s" % rel)
@@ -1159,7 +1180,7 @@ def main():
             notes.append("%s: anonymous ls-remote did not succeed, not mirrored" % repo)
             continue
         sha = git_head(repo_dir)
-        files = find_files(repo, repo_dir)
+        files = find_files(repo, repo_dir, sha)
         if not any(key == "readme" for key, _, _, _ in files):
             notes.append("%s: no README.md found, not mirrored" % repo)
             continue
