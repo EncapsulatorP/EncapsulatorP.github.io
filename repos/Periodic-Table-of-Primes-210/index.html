@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Periodic-Table-of-Primes-210 · repository mirror · EncapsulatorP</title>
+<meta name="description" content="Primes via symbolic residue classes modulo 210 (2·3·5·7) guided by the PTP a(n) sequence.">
+<meta name="mirror-source" content="Periodic-Table-of-Primes-210@03ff7288dab0b0e45aa517cc54cf29f1e7578aad">
+<meta name="mirror-fetched" content="2026-12-04">
+<link rel="canonical" href="https://encapsulatorp.github.io/repos/Periodic-Table-of-Primes-210/">
+<link rel="stylesheet" href="../mirror.css">
+</head>
+<body>
+<header class="top">
+<nav aria-label="Site"><a href="/">EncapsulatorP</a> · <a href="/repos/">Repository mirror</a> · <a href="/llms.txt">llms.txt</a></nav>
+</header>
+<main>
+
+<h1>Periodic-Table-of-Primes-210</h1>
+<dl class="meta">
+<dt>Source repository</dt><dd><a href="https://github.com/EncapsulatorP/Periodic-Table-of-Primes-210">https://github.com/EncapsulatorP/Periodic-Table-of-Primes-210</a></dd>
+<dt>Source commit</dt><dd><a href="https://github.com/EncapsulatorP/Periodic-Table-of-Primes-210/commit/03ff7288dab0b0e45aa517cc54cf29f1e7578aad"><code>03ff7288dab0b0e45aa517cc54cf29f1e7578aad</code></a></dd>
+<dt>Fetched</dt><dd>2026-12-04</dd>
+<dt>Files on this page</dt><dd><a href="#readme">README.md</a></dd>
+<dt>Not present at this commit</dt><dd>results.md, plan.md</dd>
+</dl>
+<section class="file" id="readme">
+<h2 class="file-name"><a href="https://github.com/EncapsulatorP/Periodic-Table-of-Primes-210/blob/03ff7288dab0b0e45aa517cc54cf29f1e7578aad/README.md">README.md</a></h2>
+<div class="md">
+<h3 id="readme-ptp210-prime-generator">PTP‑210 Prime Generator</h3>
+<blockquote>
+<p><em>Primes via symbolic residue classes modulo 210 (2·3·5·7) guided by the PTP a(n) sequence.</em></p>
+</blockquote>
+<p><a href="https://github.com/EncapsulatorP/Periodic-Table-of-Primes-210/actions"><span class="img">[image: CI]</span></a></p>
+<p>This project turns the PTP idea into a practical prime generator that
+<strong>only scans the 210‑wheel coprime residue classes suggested by a(n)</strong> and tests numbers of the form</p>
+<p><span class="math">$$\(a(n) + 210k\)$$</span>. It includes a CLI, library API, <strong>per‑residue logging</strong>, and a small test.</p>
+<h4 id="readme--the-sequence">📐 The sequence</h4>
+<div class="math">$$\[ a(n) = \left\lfloor \frac{(\zeta(3)+\varphi+\kappa^3(n))^n}{\log(n+\pi)} \right\rfloor \bmod 210 \]$$</div>
+<ul>
+<li><span class="math">$$\(\zeta(3) \approx 1.2020569\)$$</span> (Apéry's constant)</li>
+<li><div class="math">$$\(\varphi = \tfrac{1+\sqrt 5}2\)$$</div></li>
+<li><div class="math">$$\(\kappa^3(n) = \arg(n + i\cdot \sin(n^\varphi))\)$$</div></li>
+<li>Reduce mod 210 (product of first four primes). We <strong>filter</strong> to the 48 classes coprime to 210.</li>
+</ul>
+<h4 id="readme--quick-start">🚀 Quick start</h4>
+<pre><code class="language-bash">python -m venv .venv &amp;&amp; . .venv/bin/activate
+pip install -e .
+
+# run the CLI
+python ptp210.py --limit 200000 --seeds 96 --show-residues --diagnostics --print-table                  --log-csv logs/ptp_200k.csv --log-json logs/ptp_200k.json</code></pre>
+<p><strong>Example output (table):</strong></p>
+<pre><code> res    cand   hits   dens     first      last
+----------------------------------------------
+  11     952     16  0.017       431    199931
+ 119     952     15  0.016      1199    197579
+ ...</code></pre>
+<ul>
+<li><code>cand</code> = number of tested candidates in that residue class (≤ limit)</li>
+<li><code>hits</code> = primes found in that class</li>
+<li><code>dens</code> = hits / cand</li>
+<li><code>first</code>, <code>last</code> = first/last prime hit in that class</li>
+</ul>
+<h4 id="readme--cli-options">🔧 CLI options</h4>
+<ul>
+<li><code>--limit</code> upper bound for primes (inclusive)</li>
+<li><code>--seeds</code> how many <code>a(n)</code> residues to use (we de‑dup by default)</li>
+<li><code>--show-residues</code> print the residue list actually used</li>
+<li><code>--diagnostics</code> compare against a ground‑truth sieve (recall)</li>
+<li><code>--print-table</code> print a top‑20 residue table with densities</li>
+<li><code>--log-csv PATH</code> write per‑residue stats to CSV</li>
+<li><code>--log-json PATH</code> write full summary + stats to JSON</li>
+<li><code>--json</code> output primes as a JSON array</li>
+</ul>
+<h4 id="readme--library-usage">📚 Library usage</h4>
+<pre><code class="language-python">from ptp_sieve.ptp import primes_via_ptp
+
+primes = primes_via_ptp(
+    limit=1_000_000, seeds=128,
+    log_csv="logs/ptp_1M.csv", log_json="logs/ptp_1M.json", print_table=True
+)</code></pre>
+<h4 id="readme--ci-github-actions">🧪 CI (GitHub Actions)</h4>
+<p>CI runs tests on Python 3.10–3.12 using <code>.github/workflows/ci.yml</code>.</p>
+<pre><code>.github/workflows/ci.yml</code></pre>
+<h4 id="readme--scope--caveats">⚠️ Scope &amp; caveats</h4>
+<ul>
+<li>This is <strong>exploratory</strong>: the PTP sequence is a heuristic prioritization across the 210‑wheel classes.</li>
+<li>Deterministic Miller–Rabin is used for large numbers; for small limits we finish by trial division.</li>
+<li>For massive ranges you’ll want segmentation and/or parallelization.</li>
+</ul>
+<h4 id="readme--roadmap">🗺️ Roadmap</h4>
+<ul>
+<li>Adaptive seeding (multi‑armed bandits over residue performance)</li>
+<li>Segmented scanning over [A, B] windows (distributed searches)</li>
+<li>Multiprocessing for residue partitions</li>
+<li>Precision upgrades for constants and angle function variants</li>
+</ul>
+<h4 id="readme-license">License</h4>
+<p>MIT</p>
+<h4 id="readme--coverage--asymptotics">📊 Coverage &amp; asymptotics</h4>
+<p>Use <code>--coverage</code> to see <strong>per-residue capture %</strong> and overall coverage, plus an <strong>asymptotic ceiling</strong> estimate.</p>
+<pre><code class="language-bash">python ptp210.py --limit 300000 --seeds 96 --coverage \
+  --log-csv logs/ptp_300k.csv --log-json logs/ptp_300k.json</code></pre>
+<ul>
+<li><strong>Overall recall</strong> = % of all true primes ≤ limit that we captured.</li>
+<li><strong>Per-class recall</strong> = % of true primes in that residue class we captured.</li>
+<li><strong>Asymptotic ceiling</strong> ≈ <code>(# distinct scanned coprime classes) / 48</code> — assuming primes equidistribute across the 48 coprime classes mod 210 (Dirichlet). This is the <strong>max %</strong> we can ever capture with our current class set, regardless of limit.</li>
+</ul>
+<h4 id="readme--segmented-210-wheel-sieve-fast--complete">⚡ Segmented 210-wheel sieve (fast + complete)</h4>
+<p>You can now run a <strong>proper segmented sieve</strong> that enumerates primes up to <code>--limit</code> efficiently.
+Use PTP residues to <strong>prioritize</strong> classes, or add <code>--cover-all</code> to get a <strong>complete</strong> prime list.</p>
+<pre><code class="language-bash"># fast, PTP-driven subset of classes
+python ptp210.py --sieve --limit 2000000 --seeds 96 --segment-size 1000000
+
+# full correctness (all primes), still fast
+python ptp210.py --sieve --cover-all --limit 2000000 --segment-size 1000000</code></pre>
+<ul>
+<li>Precomputes base primes up to √N once.</li>
+<li>Segments <code>[low, high)</code> to keep memory flat.</li>
+<li>When <code>--cover-all</code> is on, this is a <strong>true sieve</strong> (no MR/BPSW needed) and matches a classic sieve.</li>
+<li>Without <code>--cover-all</code>, it returns only primes in the chosen residue classes (good for targeted hunts).</li>
+</ul>
+</div>
+</section>
+</main>
+<footer class="foot">
+<p>Static copy generated by <code>tools/build_repo_mirror.py</code> from the public repositories of <a href="https://github.com/EncapsulatorP">github.com/EncapsulatorP</a>. The text of each file is the repository's own.</p>
+</footer>
+</body>
+</html>

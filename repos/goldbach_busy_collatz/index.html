@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>goldbach_busy_collatz · repository mirror · EncapsulatorP</title>
+<meta name="description" content="Repository name aside, the active codebase is a Goldbach diagnostics workspace. Collatz is historical context only, and the Busy Beaver script is a separate toy encoding experiment rather than part of the main inference path.">
+<meta name="mirror-source" content="goldbach_busy_collatz@5adbd7d32efbec7f98ac51ee90d03cd347b249e1">
+<meta name="mirror-fetched" content="2026-12-04">
+<link rel="canonical" href="https://encapsulatorp.github.io/repos/goldbach_busy_collatz/">
+<link rel="stylesheet" href="../mirror.css">
+</head>
+<body>
+<header class="top">
+<nav aria-label="Site"><a href="/">EncapsulatorP</a> · <a href="/repos/">Repository mirror</a> · <a href="/llms.txt">llms.txt</a></nav>
+</header>
+<main>
+
+<h1>goldbach_busy_collatz</h1>
+<dl class="meta">
+<dt>Source repository</dt><dd><a href="https://github.com/EncapsulatorP/goldbach_busy_collatz">https://github.com/EncapsulatorP/goldbach_busy_collatz</a></dd>
+<dt>Source commit</dt><dd><a href="https://github.com/EncapsulatorP/goldbach_busy_collatz/commit/5adbd7d32efbec7f98ac51ee90d03cd347b249e1"><code>5adbd7d32efbec7f98ac51ee90d03cd347b249e1</code></a></dd>
+<dt>Fetched</dt><dd>2026-12-04</dd>
+<dt>Files on this page</dt><dd><a href="#readme">README.md</a>, <a href="#results">RESULTS.md</a></dd>
+<dt>Not present at this commit</dt><dd>plan.md</dd>
+</dl>
+<section class="file" id="readme">
+<h2 class="file-name"><a href="https://github.com/EncapsulatorP/goldbach_busy_collatz/blob/5adbd7d32efbec7f98ac51ee90d03cd347b249e1/README.md">README.md</a></h2>
+<div class="md">
+<h3 id="readme-goldbach-diagnostics-workspace">Goldbach Diagnostics Workspace</h3>
+<p>Repository name aside, the active codebase is a Goldbach diagnostics workspace.
+Collatz is historical context only, and the Busy Beaver script is a separate
+toy encoding experiment rather than part of the main inference path.</p>
+<h4 id="readme-mathematical-status">Mathematical status</h4>
+<ul>
+<li>The Goldbach conjecture is still open.</li>
+<li>No proof of the Goldbach conjecture is claimed. Elementary supporting identities are stated separately.</li>
+<li>The scripts compute exact Goldbach counts on finite ranges and compare them to heuristic expectations.</li>
+<li>The checked-in Collatz references are framing only. The current code and outputs are overwhelmingly Goldbach-centric.</li>
+</ul>
+<h4 id="readme-model-status">Model Status</h4>
+<p>The finite count backend uses an integer number-theoretic transform (NTT),
+with a stated coefficient bound and independent small-range tests. The
+<a href="https://github.com/EncapsulatorP/goldbach_busy_collatz/blob/5adbd7d32efbec7f98ac51ee90d03cd347b249e1/RESEARCH_BRIDGE.md">research bridge</a> produces one bounded JSON evidence report
+connecting Goldbach counts, modular constraints, Möbius/Mertens sums, the
+Catalan character split, and an optional explicit tower checkout. It records
+source hashes and keeps computational checks separate from formal proof.</p>
+<p>The main pipeline treats the heuristic as a model to be repaired, not as a
+finished reference curve.</p>
+<ul>
+<li>Raw <code>h(N)</code> is built from a reciprocal-log density convolution times the Hardy-Littlewood singular-series boost.</li>
+<li>Calibrated <code>h_cal(N)</code> is a positive two-parameter correction of the form <code>h * exp(alpha + beta / log N)</code>.</li>
+<li><code>z_h</code> is variance-scaled as <code>(r - h_cal) / sqrt(c * h_cal)</code> using an empirical fit for <code>c</code>.</li>
+<li>Legacy <code>eps_h</code>, <code>h_floor</code>, and mirror strings are retained only as diagnostics and backward-compatible CSV columns.</li>
+</ul>
+<p>That is a stricter setup than the older <code>alpha * h</code> normalization, but it does
+not by itself remove all model misspecification.</p>
+<h4 id="readme-repository-layout">Repository layout</h4>
+<pre><code class="language-text">.
+├── scripts/
+│   ├── busy_beaver_waring_goldbach.py
+│   ├── goldbach_automata.py
+│   ├── goldbach_native_filter.py
+│   ├── goldbach_volume.py
+│   ├── shattering_compressed.py
+│   └── shattering_mirrors.py
+├── tests/
+├── outputs/
+│   ├── csv/
+│   ├── html/
+│   └── plots/
+├── .github/workflows/ci.yml
+├── BOUNDARY_RELATION.md
+├── DATA_DICTIONARY.md
+├── README.md
+├── RESULTS.md
+├── next_steps.md
+└── requirements.txt</code></pre>
+<h4 id="readme-environment">Environment</h4>
+<pre><code class="language-bash">python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt</code></pre>
+<h4 id="readme-run">Run</h4>
+<p>The main scripts now default to the organized output folders.</p>
+<pre><code class="language-bash">python scripts/shattering_mirrors.py --max-n 100000 --plot --plot-prefix outputs/plots/shattering_mirrors_100k
+python scripts/shattering_compressed.py \
+  --max-n 100000 \
+  --plot \
+  --plot-prefix outputs/plots/shattering_compressed_100k \
+  --numbers-out outputs/csv/shattering_compressed_100k_numbers.csv \
+  --summary-out outputs/csv/shattering_compressed_100k_cluster_summary.csv \
+  --signatures-out outputs/csv/shattering_compressed_100k_pair_signatures.csv
+
+# Busy Beaver space-time tableau with a Waring-Goldbach-style encoding
+python scripts/busy_beaver_waring_goldbach.py --machine bb3 --plot
+python scripts/busy_beaver_waring_goldbach.py --machine bb4 --max-steps 200 --plot --plot-shells
+
+# Goldbach z/rho automata search and dashboard
+python scripts/goldbach_automata.py --max-n 100000
+
+# Legacy 3D volume splash, rebuilt around the same raw heuristic
+python scripts/goldbach_volume.py --max-n 5000 --plot --html</code></pre>
+<p>Run the regression checks with:</p>
+<pre><code class="language-bash">python -m unittest discover -s tests -v</code></pre>
+<h4 id="readme-html-splash-previews">HTML splash previews</h4>
+<p>Click any screenshot to open the interactive HTML artifact:</p>
+<p><a href="https://github.com/EncapsulatorP/goldbach_busy_collatz/blob/5adbd7d32efbec7f98ac51ee90d03cd347b249e1/outputs/html/goldbach_volume_5k.html"><span class="img">[image: Goldbach Volume 5k HTML preview]</span></a></p>
+<p><a href="https://github.com/EncapsulatorP/goldbach_busy_collatz/blob/5adbd7d32efbec7f98ac51ee90d03cd347b249e1/outputs/html/goldbach_volume_5k_mod30.html"><span class="img">[image: Goldbach Volume 5k mod30 HTML preview]</span></a></p>
+<p><a href="https://github.com/EncapsulatorP/goldbach_busy_collatz/blob/5adbd7d32efbec7f98ac51ee90d03cd347b249e1/outputs/html/goldbach_volume_5k_v2.html"><span class="img">[image: Goldbach Volume 5k v2 HTML preview]</span></a></p>
+<p><a href="https://github.com/EncapsulatorP/goldbach_busy_collatz/blob/5adbd7d32efbec7f98ac51ee90d03cd347b249e1/outputs/html/goldbach_volume_10k_mod210.html"><span class="img">[image: Goldbach Volume 10k mod210 HTML preview]</span></a></p>
+<h4 id="readme-busy-beaver-previews">Busy Beaver previews</h4>
+<p>The BB4 run needs a larger step cap than the default because the built-in 4-state
+machine halts after 107 steps.</p>
+<ul>
+<li>BB4 dashboard: <a href="https://github.com/EncapsulatorP/goldbach_busy_collatz/blob/5adbd7d32efbec7f98ac51ee90d03cd347b249e1/outputs/plots/busy_beaver_waring_goldbach_bb4_dashboard.png">outputs/plots/busy_beaver_waring_goldbach_bb4_dashboard.png</a></li>
+<li>BB4 shell diagram: <a href="https://github.com/EncapsulatorP/goldbach_busy_collatz/blob/5adbd7d32efbec7f98ac51ee90d03cd347b249e1/outputs/plots/busy_beaver_waring_goldbach_bb4_shells.png">outputs/plots/busy_beaver_waring_goldbach_bb4_shells.png</a></li>
+<li>BB4 cell tableau: <a href="https://github.com/EncapsulatorP/goldbach_busy_collatz/blob/5adbd7d32efbec7f98ac51ee90d03cd347b249e1/outputs/csv/busy_beaver_waring_goldbach_bb4_cells.csv">outputs/csv/busy_beaver_waring_goldbach_bb4_cells.csv</a></li>
+</ul>
+<h4 id="readme-data-model">Data model</h4>
+<p>The main dataset contains:</p>
+<ul>
+<li>exact counts <code>r</code></li>
+<li>raw heuristic <code>h</code></li>
+<li>fitted heuristic coefficients <code>h_alpha</code> and <code>h_beta</code></li>
+<li>fitted variance scale <code>var_scale</code></li>
+<li>calibrated heuristic <code>h_cal</code></li>
+<li>calibrated normalized residual <code>z_h</code></li>
+<li>legacy diagnostic residual <code>eps_h</code></li>
+<li>label columns <code>z_bucket</code> and <code>native_cluster</code></li>
+</ul>
+<p>See <a href="https://github.com/EncapsulatorP/goldbach_busy_collatz/blob/5adbd7d32efbec7f98ac51ee90d03cd347b249e1/DATA_DICTIONARY.md">DATA_DICTIONARY.md</a> for column definitions.</p>
+<h4 id="readme-scope-boundaries">Scope boundaries</h4>
+<ul>
+<li>Goldbach exact counting is the core result-producing path.</li>
+<li>The residue-family plots are descriptive diagnostics.</li>
+<li>The decimal mirror hits are negative controls and base-10 artifacts.</li>
+<li>The compressed pair-fiber plots are visualization aids, not theorem-bearing objects.</li>
+<li>The Busy Beaver script is a separate encoding toy, not evidence about Goldbach.</li>
+<li>Collatz is not part of the current measured pipeline; the repo name is historical.</li>
+<li>If one <code>z_bucket</code> label spans most of the range, that is a warning about the labeling choice, not a result by itself.</li>
+</ul>
+<h4 id="readme-references-in-repo">References in repo</h4>
+<ul>
+<li><a href="https://github.com/EncapsulatorP/goldbach_busy_collatz/blob/5adbd7d32efbec7f98ac51ee90d03cd347b249e1/BOUNDARY_RELATION.md">BOUNDARY_RELATION.md</a></li>
+<li><a href="https://github.com/EncapsulatorP/goldbach_busy_collatz/blob/5adbd7d32efbec7f98ac51ee90d03cd347b249e1/RESULTS.md">RESULTS.md</a></li>
+<li><a href="https://github.com/EncapsulatorP/goldbach_busy_collatz/blob/5adbd7d32efbec7f98ac51ee90d03cd347b249e1/next_steps.md">next_steps.md</a></li>
+</ul>
+</div>
+</section>
+<section class="file" id="results">
+<h2 class="file-name"><a href="https://github.com/EncapsulatorP/goldbach_busy_collatz/blob/5adbd7d32efbec7f98ac51ee90d03cd347b249e1/RESULTS.md">RESULTS.md</a></h2>
+<div class="md">
+<h3 id="results-results-snapshot">Results Snapshot</h3>
+<p>What the checked-in outputs actually show, stated plainly.</p>
+<p>The project is not trying to prove Goldbach; it is measuring exact Goldbach
+counts against a heuristic model and iterating on that model when the residuals
+show obvious misspecification.</p>
+<h4 id="results-one-line-summary">One-line summary</h4>
+<p>The exact Goldbach counts are solid; the heuristic is better than before, but it
+is still not finished. The current normalized residual is usable as a
+diagnostic, not as a final null-result engine.</p>
+<h4 id="results-what-was-tested">What was tested</h4>
+<p>For every even <code>N</code> up to 100,000:</p>
+<ul>
+<li><code>r</code> = exact unordered Goldbach pair count (FFT convolution, verified against brute force).</li>
+<li><code>h(N)</code> = reciprocal-log density convolution times the singular-series boost.</li>
+<li><code>h_cal(N)</code> = fitted positive correction <code>h * exp(alpha + beta / log N)</code>.</li>
+<li><code>z_h</code> = normalized residual <code>(r - h_cal) / sqrt(c * h_cal)</code>.</li>
+</ul>
+<p>Question: does <code>z_h</code> depend on <code>rho30 = N mod 30</code>?</p>
+<h4 id="results-current-diagnostics">Current Diagnostics</h4>
+<p>On the current 100k run:</p>
+<ul>
+<li><code>h_alpha ≈ 0.1422</code></li>
+<li><code>h_beta ≈ -1.6652</code></li>
+<li><code>var_scale ≈ 0.2177</code></li>
+<li><code>mean(z_h) ≈ -0.038</code></li>
+<li><code>sd(z_h) ≈ 1.01</code></li>
+<li>drift slope of <code>z_h</code> against <code>log N</code> is still about <code>-0.129</code></li>
+<li>the spread of <code>mean(z_h)</code> across <code>rho30</code> classes is still about <code>1.12</code></li>
+</ul>
+<p>So the improved normalization fixes the worst scale problem, but it does <strong>not</strong>
+support the stronger claim that the residue signal is gone. The remaining signal
+should be treated as heuristic error until a better model or a stronger
+validation package says otherwise.</p>
+<h4 id="results-known-open-issues-in-the-current-pipeline">Known open issues in the current pipeline</h4>
+<ul>
+<li><code>z_h</code> still drifts with <code>N</code>, so the two-parameter correction is an improvement, not an endpoint.</li>
+<li><code>rho30</code>-conditioned means are still separated enough that residue effects cannot yet be called a null.</li>
+<li>The <code>z_bucket</code> summary uses 0.5-wide bins, which is fine for dashboards but too coarse for final inference.</li>
+<li>There is still no standalone replication note or benchmark-style statistical appendix.</li>
+</ul>
+<h4 id="results-clarifications">Clarifications</h4>
+<ul>
+<li>The exact count <code>r</code> in this repo is an <strong>unordered</strong> Goldbach count, so the leading constant convention is different from the ordered-count formula often written with <code>2*C2</code>.</li>
+<li>Rewriting the boost over divisors of <code>N</code> rather than <code>N/2</code> is conceptually cleaner, but for even <code>N</code> it does not change the odd-prime support.</li>
+<li>The critique that the heuristic is incomplete is valid; the stronger claim that the current code was using the wrong odd-prime support is overstated.</li>
+</ul>
+<h4 id="results-decimal-mirror-hits">Decimal mirror hits</h4>
+<p><a href="https://github.com/EncapsulatorP/goldbach_busy_collatz/blob/5adbd7d32efbec7f98ac51ee90d03cd347b249e1/outputs/csv/goldbach_decimal_mirror_hits.csv">outputs/csv/goldbach_decimal_mirror_hits.csv</a>: 13 hits for <code>r_G(N) = floor(N/10)</code>.</p>
+<p>Base-10 artifact / negative control. Not a result.</p>
+<h4 id="results-scope">Scope</h4>
+<ul>
+<li>Goldbach counts are exact on the tested ranges.</li>
+<li>The conjecture itself, every even <code>N &gt; 2</code> is a sum of two primes, is <strong>not</strong> tested or proven here; it is only observed on the finite range, as already known far beyond this repo.</li>
+<li>This repo measures <em>how many</em> representations exist relative to a heuristic model that is still under repair.</li>
+<li>Nothing here is a proof.</li>
+<li>Most valuable current result: the exact-count pipeline is trustworthy, while the heuristic layer still needs work.</li>
+</ul>
+</div>
+</section>
+</main>
+<footer class="foot">
+<p>Static copy generated by <code>tools/build_repo_mirror.py</code> from the public repositories of <a href="https://github.com/EncapsulatorP">github.com/EncapsulatorP</a>. The text of each file is the repository's own.</p>
+</footer>
+</body>
+</html>

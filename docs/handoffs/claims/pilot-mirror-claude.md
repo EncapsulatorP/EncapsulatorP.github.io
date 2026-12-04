@@ -12,4 +12,4 @@
   - docs/handoffs/claims/pilot-mirror-claude.md
 - Not touched: index.html and every other existing file
 - Started: 2026-12-04
-- Status: in progress
+- Status: built and verified locally; PR to dev opened, not merged
