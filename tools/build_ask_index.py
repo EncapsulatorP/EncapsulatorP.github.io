@@ -170,6 +170,11 @@ class PageParser(HTMLParser):
         self.status_buf: list[str] | None = None
         self.status_depth = 0
         self.pending_status = ""  # label met in a page header, ahead of its heading
+        # label met at the top of a card, ahead of the card's heading:
+        # (card stack entry, label, chunk open at that moment) or None
+        self.card_label = None
+        self.card_owner = None    # (card stack entry, section) once the heading took it
+        self.home_router = None   # set by build() for the home page only
 
     # -- helpers
     def _ancestor(self, idx):
@@ -219,7 +224,10 @@ class PageParser(HTMLParser):
             return
         parent = self.stack[-1] if self.stack else None
         chunked = tag in CHUNK_TAGS or "card" in classes or bool(status)
-        self.stack.append([tag, el_id, status, skip, chunked])
+        room = a.get("data-page") or ""
+        if "story" in classes and el_id and self.home_router is not None:
+            self.home_router.alias.setdefault(el_id, "buried-chat-stories")
+        self.stack.append([tag, el_id, status, skip, chunked, room])
         if skip:
             self.skip_depth += 1
         if self.skip_depth:
@@ -251,8 +259,12 @@ class PageParser(HTMLParser):
         if not label or len(label) > 80:
             return
         sec = self.sections[-1]
+        card = next((e for e in reversed(self.stack) if e[4]), None)
         if self.stack_has("header") and (sec.level == 0 or sec.has_text()):
             self.pending_status = label  # belongs to the heading that follows
+        elif card is not None and not sec.chunks[-1].has_text() and not sec.chunks[-1].status_text:
+            # first thing in a card: a heading may follow inside the same card
+            self.card_label = (card, label, sec.chunks[-1])
         elif not sec.chunks[-1].status_text:
             sec.chunks[-1].status_text = label
 
@@ -269,9 +281,25 @@ class PageParser(HTMLParser):
         if idx is None:
             return
         while len(self.stack) > idx:
-            t, _id, _st, skip, chunked = self.stack.pop()
+            entry = self.stack.pop()
+            t, _id, _st, skip, chunked = entry[:5]
             if skip:
                 self.skip_depth -= 1
+            if self.card_label is not None and self.card_label[0] is entry:
+                # the card closed without a heading: the label stays with its text
+                _card, label, chunk = self.card_label
+                if not chunk.status_text:
+                    chunk.status_text = label
+                self.card_label = None
+            if self.card_owner is not None and self.card_owner[0] is entry:
+                # the card that carried the label closed: text after it in the
+                # same section does not inherit the label
+                owner = self.card_owner[1]
+                for chunk in owner.chunks:
+                    if not chunk.status_text:
+                        chunk.status_text = owner.status_text
+                owner.status_text = ""
+                self.card_owner = None
             if self.status_buf is not None and len(self.stack) < self.status_depth:
                 self._close_status()
             if chunked and not self.skip_depth and self.heading is None:
@@ -291,8 +319,14 @@ class PageParser(HTMLParser):
                 anchor = self.heading_id
                 if not anchor or anchor.endswith("-title"):
                     anchor = self._ancestor(1) or anchor
+                if self.home_router is not None:
+                    anchor = self.home_router.fragment(self.heading_id, self.stack)
                 sec = Section(title, anchor, self._ancestor(2), level)
                 sec.status_text, self.pending_status = self.pending_status, ""
+                if self.card_label is not None and any(e is self.card_label[0] for e in self.stack):
+                    sec.status_text = self.card_label[1]
+                    self.card_owner = (self.card_label[0], sec)
+                    self.card_label = None
                 self.sections.append(sec)
         elif self.heading is not None:
             return
@@ -319,6 +353,46 @@ class PageParser(HTMLParser):
 def tidy(text: str) -> str:
     text = re.sub(GAP + r"+(?=\s*[,.;:!?)\]])", "", text)
     return text.replace(GAP, " ")
+
+
+class HomeRouter:
+    """The home page shows one room (.page[data-page]) at a time. Its inline
+    show() looks the fragment up in an alias table: a known fragment opens its
+    room and scrolls to the element; an unknown one opens the Atlas room at
+    the top. So a link into the home page must use a fragment from that table
+    that maps to the room containing the section.
+    """
+
+    ALIAS_RE = re.compile(r"var alias=\{(.*?)\};", re.S)
+    PAIR_RE = re.compile(r"""(?:'([^']+)'|([A-Za-z_][\w-]*))\s*:\s*'([^']+)'""")
+    EXTRA_RE = re.compile(r"""alias\['([^']+)'\]\s*=\s*'([^']+)'""")
+
+    def __init__(self, html: str):
+        self.alias: dict[str, str] = {}
+        m = self.ALIAS_RE.search(html)
+        if m:
+            for quoted, bare, room in self.PAIR_RE.findall(m.group(1)):
+                self.alias[quoted or bare] = room
+        for key, room in self.EXTRA_RE.findall(html):
+            self.alias[key] = room
+        self.ok = bool(self.alias)
+
+    def fragment(self, heading_id: str, stack: list) -> str:
+        room = next((e[5] for e in reversed(stack) if e[5]), "")
+        ids = [heading_id] + [e[1] for e in reversed(stack)]
+        ids = [i for i in ids if i]
+        if not room:
+            # outside every room (the map dialog, page chrome): the dialog has
+            # its own fragment; anything else links to the page itself
+            if any(e[0] == "dialog" for e in stack):
+                return "paper-atlas" if "paper-atlas" in self.alias else ""
+            return ""
+        for i in ids:  # innermost element the router knows, in this room
+            if self.alias.get(i) == room:
+                return i
+        if self.alias.get(room) == room:
+            return room
+        return next((k for k, v in self.alias.items() if v == room), "")
 
 
 SENT_RE = re.compile(r"(?<=[.!?:;])\s+")
@@ -389,8 +463,15 @@ def build() -> dict:
     for path in site_files():
         rel = path.relative_to(ROOT).as_posix()
         parser = PageParser()
+        html = path.read_text(encoding="utf-8", errors="replace")
+        if rel == "index.html":
+            router = HomeRouter(html)
+            if router.ok:
+                parser.home_router = router
+            else:
+                print("  home router table not found; home links use plain ids", file=sys.stderr)
         try:
-            parser.feed(path.read_text(encoding="utf-8", errors="replace"))
+            parser.feed(html)
             parser.close()
         except Exception as exc:  # keep going; report at the end
             print(f"  skipped {rel}: {exc}", file=sys.stderr)

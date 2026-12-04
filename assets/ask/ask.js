@@ -108,10 +108,12 @@
       var terms = [];          // {term, weight, core}
       var intents = [];
       var content = 0;
+      // content counts distinct core terms, so a repeated word counts once
       function add(term, weight, core) {
         if (seen[term]) return;
         seen[term] = true;
         terms.push({ term: term, weight: weight, core: core });
+        if (core) content++;
       }
       rawWords(query).forEach(function (w) {
         if (w.length > 24) return;
@@ -127,7 +129,7 @@
         if (STOP_SET[w]) return;
         if (w.length < 2 && !/\d/.test(w)) return;
         var s = stem(w);
-        if (postings[s]) { add(s, 1, true); content++; return; }
+        if (postings[s]) { add(s, 1, true); return; }
         // not in the vocabulary as typed: accept a longer or shorter site word
         var near = null;
         if (s.length >= 5) {
@@ -138,7 +140,7 @@
             }
           }
         }
-        if (near) { add(near, 0.8, true); content++; } else { add(s, 1, true); content++; }
+        if (near) add(near, 0.8, true); else add(s, 1, true);
       });
       intents.forEach(function (name) {
         INTENTS[name].expand.forEach(function (w) { add(stem(w), content ? 0.35 : 0.6, false); });
@@ -242,7 +244,7 @@
   var script = document.currentScript;
   var assetBase = script && script.src ? script.src.replace(/ask\.js(\?.*)?$/, '') : 'assets/ask/';
   var siteBase = assetBase.replace(/assets\/ask\/$/, '');
-  var VERSION = '20261204';
+  var VERSION = '20261204b';
 
   var STARTERS = [
     'What is proved here?',
