@@ -111,27 +111,27 @@
 </div>
 
 <section class="sec bg-cream" id="research-paths"><div class="wrap">
-<p class="kick">Boundaries &amp; next questions</p><h2 class="t">Keep the correction<br><em>beside the claim.</em></h2>
+<p class="kick">Boundaries &amp; next questions</p><h2 class="t">Statements, constructions<br><em>and questions.</em></h2>
 <p class="lead">Start with a statement we can explain, a construction we can manipulate, or a question we can test. Each keeps its assumptions and evidence close by.</p>
 <div class="board">
-<article class="cell" style="--cc:#284cad"><span class="ck">Exact counterexample</span><h3>A filter that catches too much.</h3><p>At m = 34, the neighbour product is 1155 = 3 × 5 × 7 × 11. Its Möbius value is +1, although neither neighbour is prime.</p><p>Below 200,000, that pattern catches 2,160 twin centres and 30,215 non-twin centres. The failed converse makes the need for Ω = 2 concrete.</p><a class="go" href="#disappointment-islands">Inspect the counterexample and finite counts →</a></article>
+<article class="cell" style="--cc:#284cad"><span class="ck">Exact example</span><h3>The Möbius filter at m = 34.</h3><p>At m = 34, the neighbour product is 1155 = 3 × 5 × 7 × 11. Its Möbius value is +1, although neither neighbour is prime.</p><p>Below 200,000, that pattern catches 2,160 twin centres and 30,215 non-twin centres. The Ω = 2 test separates the two cases.</p><a class="go" href="#disappointment-islands">Inspect the example and finite counts →</a></article>
 <article class="cell" style="--cc:#5426a3"><span class="ck">Finite experiments</span><h3>Move something. Notice something.</h3>
-<p>Change a tower’s base, follow a prime pair, or revisit an orbit. The exhibits give a question visible structure; their definitions and finite ranges tell us what we have actually learned.</p>
+<p>Change a tower’s base, follow a prime pair, or revisit an orbit. The exhibits give a question visible structure; their definitions and finite ranges are stated beside them.</p>
 <a class="go" href="#goldbach">Explore prime-pair geometry →</a><a class="go" href="#towers">Explore alternating towers →</a></article>
-</div><details class="tr-reading-details"><summary>Recharted routes · counterexamples and ideas to revisit</summary><div class="board"><article class="cell" id="disappointment-islands" style="--cc:#948AC8"><span class="ck">False positive</span><h3>Disappointment Islands</h3>
-<p>The test said yes and the truth said no. Counterexamples and limits help locate where a statement applies. The Möbius identity remains valid; the counterexample concerns its converse.</p>
-<p><a class="go" href="atlas/traps/mobius-false-converse.html">Inspect the rejected converse →</a></p>
+</div><details class="tr-reading-details"><summary>Worked examples and ideas to revisit</summary><div class="board"><article class="cell" id="disappointment-islands" style="--cc:#948AC8"><span class="ck">Exact example</span><h3>Four-prime islands</h3>
+<p>The Möbius identity holds at every twin-prime centre. Its converse is a separate statement; m = 34 is the first centre where the two differ.</p>
+<p><a class="go" href="atlas/traps/mobius-false-converse.html">Open the converse page →</a></p>
 <article class="loot" data-evidence-entry="mobius-counterexample" style="--loot:#948AC8">
 <span class="serial">Treasure 003 · square_neighbour_filter</span>
 <h3>Four factors.<br>A sharper test.</h3>
 <div class="formula">μ(m² − 1) = +1<br>⇏ m − 1, m + 1 prime</div>
-<p>A positive Möbius value detects squarefreeness and an even number of prime factors. It cannot certify exactly two.</p>
-<span class="status">Exact · counterexample</span>
+<p>A positive Möbius value detects squarefreeness and an even number of prime factors. Exactly two is the job of the Ω test.</p>
+<span class="status">Exact · example</span>
 <details><summary>Open the treasure · proof</summary>
 <p>Take m = 34. Then m − 1 = 33 = 3 × 11 and m + 1 = 35 = 5 × 7. Thus m² − 1 = 1155 = 3 × 5 × 7 × 11, so μ(1155) = 1; also μ(1156) = μ(34²) = 0. The adjacent (+1, 0) occurs without twin primes. This is the smallest such m; the next are 56, 86, 92, 94 and 104.</p>
 <p>Scale check: for m below 200,000 the pattern μ(m² − 1) = +1 appears at 2,160 twin centres and at 30,215 non-twin centres. The filter mostly catches four-prime and six-prime products.</p>
-<p>The precise repair is treasure 004: count the prime factors with multiplicity and require exactly two.</p>
-<p>Lean status: formalization pending; no machine-checked proof claimed.</p>
+<p>Treasure 004 gives the exact test: count the prime factors with multiplicity and require exactly two.</p>
+<p>Lean status: formalization pending.</p>
 </details></article>
 <p>The Brun crossing matches a reference value by tuning the base; whether it marks a new dynamical transition is still open. Recamán now has a <a href="#recaman">credited finite-prefix explorer</a>. Its <a href="#buried-recaman">finite-horizon follow-up</a> remains open.</p></article></div></details>
 <a class="nextstrip" href="#roadmap"><span class="ck">Next steps</span><b>Reflect. Translate. One prime polynomial.</b><span>The Goldbach p + q roadmap: two exact identities to formalize, one open correlation bound. →</span></a>
@@ -663,14 +663,14 @@
 <option value="recurrences">Ramanujan, Shapiro and recurrences</option>
 <option value="sequences">Digits, units and sequences</option>
 <option value="spectral">Spectral experiments</option>
-<option value="corrections">Recharted routes and counterexamples</option>
+<option value="corrections">Worked checks and examples</option>
 </select>
 <span id="buried-story-count" role="status" aria-live="polite"></span>
 <button type="button" class="story-toggle" id="buried-toggle-all">Close all treasures</button>
 </div>
 <nav class="story-jumps" aria-label="Treasures in the chest">
 <a href="#buried-omega-feedback">Ω series</a>
-<a href="#buried-collatz-riemann-reversal">The reversed hint</a>
+<a href="#buried-collatz-riemann-reversal">Collatz weights</a>
 <a href="#buried-bubble-tube">Bubble tube</a>
 <a href="#buried-logistic-vanishing">Logistic vanishing terms</a>
 <a href="#buried-xo2">XO₂ geometron</a>
@@ -679,7 +679,7 @@
 <a href="#buried-ramanujan-23">Ramanujan</a>
 <a href="#buried-shapiro-rings">Shapiro rings</a>
 <a href="#buried-golden-plastic">Golden and plastic</a>
-<a href="#buried-prime-polarity">Recharted routes</a>
+<a href="#buried-prime-polarity">Prime polarity</a>
 </nav>
 <div class="grid story-grid">
 <article class="card story" id="buried-omega-feedback" data-topics="towers" style="--e:#284cad">
@@ -707,18 +707,18 @@
 </article>
 
 <article class="card story" id="buried-collatz-riemann-reversal" data-topics="collatz zeta corrections" style="--e:#284cad">
-<span class="tag">Exact correction</span>
-<h3 class="sub">The Collatz–Riemann hint that turned around</h3>
-<p>One version of the hint put Riemann zeros upstream of Collatz collapse. Another tried to detect a failed orbit through a singularity. A stopping-time weight exposed a flaw in that second step. If τ(n) is infinite, exp(−βτ(n)) can be set to zero, and skipping that term supplies no automatic singularity.</p>
-<details><summary>What failed, and what the reverse route gives</summary>
+<span class="tag">Collatz · orbit generating function</span>
+<h3 class="sub">Collatz weights and the Abel limit 7/12</h3>
+<p>Weight each integer by its stopping time τ(n) through exp(−βτ(n)); an infinite τ(n) gives weight zero. A known cycle offers a second object to study: the orbit generating function of 1 → 4 → 2 → 1, whose Abel limit is 7/12.</p>
+<details><summary>Two calculations to check for yourself</summary>
 <p>For β &gt; 0, the Dirichlet series with terms exp(−βτ(n))n<sup>−s</sup> converges absolutely for Re(s) &gt; 1, even with infinite stopping times. Changing the weight at a single index changes the function by a constant times n<sup>−s</sup>, which is entire. Behavior farther left depends on the whole coefficient sequence.</p>
-<p>Start instead with a known orbit and ask what analytic trace it leaves. On 1 → 4 → 2 → 1, the orbit potential ∑q<sup>k</sup>/T<sup>k</sup>(1) has the exact form (1 + q/4 + q²/2)/(1 − q³). Multiplying by 1 − q and taking q ↑ 1 gives 7/12. Here the cycle produces the pole in an orbit generating function. Relating an orbit observable to the Riemann zeta function remains an open step.</p>
+<p>Take a known orbit and ask what analytic trace it leaves. On 1 → 4 → 2 → 1, the orbit potential ∑q<sup>k</sup>/T<sup>k</sup>(1) has the exact form (1 + q/4 + q²/2)/(1 − q³). Multiplying by 1 − q and taking q ↑ 1 gives 7/12. Here the cycle produces the pole in an orbit generating function. Relating an orbit observable to the Riemann zeta function remains an open step.</p>
 </details>
 <a class="story-link" href="#buried-complex-collatz">One integer rule, many complex maps</a>
 </article>
 
 <article class="card story" id="buried-bubble-tube" data-topics="zeta" style="--e:#5426a3">
-<span class="tag">Speculative model · exact kernel</span>
+<span class="tag">Model · exact kernel</span>
 <h3 class="sub">The bubble, the tube, and a quarter-turn</h3>
 <p>Can something collapse sideways and still travel along an axis? The bubble-versals-tube conversation let those directions evolve separately. A bubble or geode provides a possible shape for that idea.</p>
 <div class="story-demo" data-story-demo="tube" hidden>
@@ -836,7 +836,7 @@
 </article>
 
 <article class="card story" id="buried-complex-collatz" data-topics="collatz spectral" style="--e:#5426a3">
-<span class="tag">Conjectural</span>
+<span class="tag">Open question</span>
 <h3 class="sub">One integer rule, many complex maps</h3>
 <p>Add a sin(πz) term to a complex Collatz extension. Every integer step survives exactly because the sine vanishes there, while off-integer orbits and zeros may move.</p>
 <details><summary>Design a control for the geometry</summary>
@@ -846,7 +846,7 @@
 </article>
 
 <article class="card story" id="buried-xo2" data-topics="zeta spectral" style="--e:#697994">
-<span class="tag">Speculative model · finite computation</span>
+<span class="tag">Model · finite computation</span>
 <h3 class="sub">XO₂ · turn the geometron over</h3>
 <p>Pick a point, lift it to either square-root sheet, feed that value to ζ, then wrap the result in a three-term geometric sum. The two surfaces come from the same input plane.</p>
 <div class="story-demo" data-story-demo="xo2" hidden>
@@ -867,7 +867,7 @@
 <article class="card story" id="buried-zeta-partitionings" data-topics="zeta" style="--e:#284cad">
 <span class="tag">Exact decomposition</span>
 <h3 class="sub">Zeta partitionings · separating the lanes</h3>
-<p>The 210-wheel story started with admissible remainders. In the region Re(s) &gt; 1, each prime belongs to one lane after removing 2, 3, 5 and 7, and each Euler factor comes along with it.</p>
+<p>The 210-wheel starts with admissible remainders. In the region Re(s) &gt; 1, each prime belongs to one lane after removing 2, 3, 5 and 7, and each Euler factor comes along with it.</p>
 <details><summary>What happens if the lanes receive different weights?</summary>
 <p>Write log P<sub>r</sub>(s) = ∑<sub>p ≡ r</sub> ∑<sub>k≥1</sub> p<sup>−ks</sup>/k. Exponentiating the sum of these analytic logs restores the product over all primes coprime to 210. Weighting the logs by Θ(r) instead defines a new function in that half-plane. Its continuation and zeros require separate work.</p>
 </details>
@@ -899,7 +899,7 @@
 <article class="card story" id="buried-shapiro-rings" data-topics="recurrences spectral" style="--e:#284cad">
 <span class="tag">Exact identity · root plots exploratory</span>
 <h3 class="sub">Shapiro rings · a perfectly balanced circle</h3>
-<p>In the recovered story, “Shapiro rings” meant the Rudin–Shapiro pair. Starting with P<sub>0</sub> = Q<sub>0</sub> = 1, set P<sub>j+1</sub> = P<sub>j</sub> + z<sup>2ʲ</sup>Q<sub>j</sub> and Q<sub>j+1</sub> = P<sub>j</sub> − z<sup>2ʲ</sup>Q<sub>j</sub>. On |z| = 1 their squared magnitudes sum to 2<sup>j+1</sup>.</p>
+<p>Here “Shapiro rings” means the Rudin–Shapiro pair. Starting with P<sub>0</sub> = Q<sub>0</sub> = 1, set P<sub>j+1</sub> = P<sub>j</sub> + z<sup>2ʲ</sup>Q<sub>j</sub> and Q<sub>j+1</sub> = P<sub>j</sub> − z<sup>2ʲ</sup>Q<sub>j</sub>. On |z| = 1 their squared magnitudes sum to 2<sup>j+1</sup>.</p>
 <details><summary>Why the energy stays balanced</summary>
 <p>Apply |a + b|² + |a − b|² = 2(|a|² + |b|²), with b = z<sup>2ʲ</sup>Q<sub>j</sub>. On the circle the multiplier has modulus one, so each step doubles the total energy. An individual root can move away from the circle. Root-location claims need their own bounds or certificates.</p>
 </details>
@@ -917,10 +917,10 @@
 </article>
 
 <article class="card story" id="buried-perrin-pseudoprime" data-topics="primes recurrences corrections" style="--e:#6b52a1">
-<span class="tag">Exact counterexample</span>
-<h3 class="sub">The plastic recurrence that let 521² through</h3>
+<span class="tag">Exact example</span>
+<h3 class="sub">The Perrin test and 271441 = 521²</h3>
 <p>The Perrin sequence P<sub>0</sub> = 3, P<sub>1</sub> = 0, P<sub>2</sub> = 2 with P<sub>n</sub> = P<sub>n−2</sub> + P<sub>n−3</sub> satisfies P<sub>p</sub> ≡ 0 (mod p) at every prime. The same test accepts 271441 = 521².</p>
-<details><summary>A proof of the rule and a replay of its failure</summary>
+<details><summary>A proof of the rule and the composite replay</summary>
 <p>The Perrin terms are power sums of the roots of x³ − x − 1. Over a splitting field in characteristic p, Frobenius turns the sum of their p-th powers into the p-th power of their sum, which is zero. For the composite example, iterate the same three-term recurrence modulo 271441 up to index 271441. The final remainder is zero.</p>
 </details>
 <a class="story-link" href="#buried-golden-plastic">Return to the plastic denominator</a>
@@ -937,27 +937,27 @@
 </article>
 
 <article class="card story" id="buried-prime-polarity" data-topics="primes spectral corrections" style="--e:#6b52a1">
-<span class="tag">Demoted · raw rank score</span>
-<h3 class="sub">Prime–transcendental polarity · a rank in disguise</h3>
-<p>The raw Z(n) decreases strictly for n &gt; 2. On the same sample, its exact ranking is identical to the ranking by −n. A raw AUC inherits all the effects of that ordering and any density drift across the window.</p>
-<details><summary>Which controls would earn a stronger claim?</summary>
+<span class="tag">Rank comparison · controls open</span>
+<h3 class="sub">Prime–transcendental polarity · score and rank</h3>
+<p>The raw Z(n) decreases strictly for n &gt; 2. On the same sample, its exact ranking is identical to the ranking by −n. A raw AUC therefore carries that ordering together with any density drift across the window.</p>
+<details><summary>Controls to run next</summary>
 <p>Compare against the input-rank baseline. Evaluate on odd or coprime inputs, shuffle scores within matched remainder groups, preserve ties, and use disjoint forward windows. Möbius and prime-power transforms need a feature audit, because an arithmetic label can re-enter the experiment through the feature or the sample construction.</p>
 </details>
 <a class="story-link" href="https://github.com/EncapsulatorP/prime-polarity">Prime Polarity code and scoring rules</a>
 </article>
 
 <article class="card story" id="buried-spectral-artifacts" data-topics="spectral corrections" style="--e:#6b52a1">
-<span class="tag">Demoted · detector artifact</span>
-<h3 class="sub">The spectral plot that inherited a spacing rule</h3>
-<p>A minimum-distance setting forces neighboring detected peaks apart. A spacing deficit below that distance can therefore come from the detector, even when the underlying signal carries no such repulsion.</p>
-<details><summary>How to make the comparison meaningful</summary>
+<span class="tag">Spectral comparison · controls open</span>
+<h3 class="sub">Peak spacing and the detector’s minimum distance</h3>
+<p>A minimum-distance setting forces neighboring detected peaks apart. A spacing deficit below that distance can come from the detector as well as from the signal; a randomized control separates the two.</p>
+<details><summary>Controls to run next</summary>
 <p>Replay the same window, sampling grid and peak detector on randomized controls. Keep the density normalization and detector settings fixed. Check that a difference persists across spacings and detector settings before fitting a random-matrix law. Fourier peaks from periodic truncation need their own control as well.</p>
 </details>
 <a class="story-link" href="#atlas?entry=spectral-comparison">The spectral comparison plan</a>
 </article>
 
 <article class="card story" id="buried-pi-six-prefix" data-topics="sequences corrections" style="--e:#6b52a1">
-<span class="tag">Demoted · numerical resemblance</span>
+<span class="tag">Numerical comparison</span>
 <h3 class="sub">Where the π/6 continued fractions part</h3>
 <p>A κ³ experiment reported 0.5237429570121888, close to π/6 ≈ 0.5235987755982989. The displayed number and π/6 share the continued-fraction prefix [0; 1, 1, 10]. Their next coefficients are 33 and 10.</p>
 <details><summary>Keep the comparison reproducible</summary>
@@ -967,20 +967,20 @@
 </article>
 
 <article class="card story" id="buried-digit-factor-collision" data-topics="sequences corrections" style="--e:#6b52a1">
-<span class="tag">Exact counterexample</span>
-<h3 class="sub">The digit encoding that confused 6 and 9</h3>
+<span class="tag">Exact example</span>
+<h3 class="sub">Digits 6 and 9 share the pair (3, 2)</h3>
 <p>The largest prime factor and the number of prime factors, counted with multiplicity, give the same pair (3, 2) for 6 and 9. The positional tower needs more information if it is to recover every input digit.</p>
-<details><summary>Repair the encoding</summary>
+<details><summary>An encoding that separates them</summary>
 <p>Keep the valuation vector instead. Over the primes 2 and 3, the digit 6 has exponents (1, 1) and 9 has (0, 2). Unique factorization gives the reconstruction for positive integers. The special handling of 0 in a digit display remains a separate convention.</p>
 </details>
 <a class="story-link" href="#buried-light-digits">The light-speed digit encoding</a>
 </article>
 
 <article class="card story" id="buried-depth-product-counterexample" data-topics="towers corrections" style="--e:#6b52a1">
-<span class="tag">Exact counterexample</span>
+<span class="tag">Exact example</span>
 <h3 class="sub">Two smooth-looking profiles, two peaks</h3>
-<p>The recursive-depth toy model multiplies a gain profile by a stability profile. Unimodality of both factors is too weak to ensure a single maximum pattern in their product.</p>
-<details><summary>A seven-point counterexample</summary>
+<p>The recursive-depth toy model multiplies a gain profile by a stability profile. Two unimodal factors can have a product with two maxima.</p>
+<details><summary>A seven-point example</summary>
 <p>Take (1, 2, 3, 4, 5, 6, 5) and (5, 6, 2.8, 2.5, 2.4, 1, 0.9). Each rises to a single peak and then falls. Their product is (5, 12, 8.4, 10, 12, 6, 4.5), with two global maximizers at positions 2 and 5. For positive profiles, log-concavity gives a stronger route because the log of the product is the sum of the logs.</p>
 </details>
 <a class="story-link" href="#atlas?entry=rolt-depth">The solved depth toy</a>
@@ -991,7 +991,7 @@
 <h3 class="t" id="early-birds-title">Early <em>Birds.</em></h3>
 <p class="lead">Some islands in the Chest already had a flag on them when we landed. These sailors got there first. Our conversations ran from November 2025 to November 2026; every date below is earlier.</p>
 <dl class="pm-source-list">
-  <div><dt>The plastic recurrence that let 521² through</dt><dd><p>Raoul Perrin asked the question in 1899. William Adams and Daniel Shanks published the answer, 271441 = 521², in 1982. Jon Grantham later proved there are infinitely many such numbers.</p><a href="https://en.wikipedia.org/wiki/Perrin_number">Perrin numbers and the first pseudoprime</a> · <a href="https://arxiv.org/abs/1903.06825">Grantham, infinitely many Perrin pseudoprimes</a></dd></div>
+  <div><dt>The Perrin test and 271441 = 521²</dt><dd><p>Raoul Perrin asked the question in 1899. William Adams and Daniel Shanks published the answer, 271441 = 521², in 1982. Jon Grantham later proved there are infinitely many such numbers.</p><a href="https://en.wikipedia.org/wiki/Perrin_number">Perrin numbers and the first pseudoprime</a> · <a href="https://arxiv.org/abs/1903.06825">Grantham, infinitely many Perrin pseudoprimes</a></dd></div>
   <div><dt>One integer rule, many complex maps</dt><dd><p>Marc Chamberland extended the Collatz map to the real line in 1996. Simon Letherman, Dierk Schleicher and Reg Wood carried it to the complex plane in 1999, with extra terms that vanish on the integers.</p><a href="https://www.projecteuclid.org/euclid.em/1047262405">The 3n+1-problem and holomorphic dynamics</a></dd></div>
   <div><dt>The 210-wheel and Zeta partitionings</dt><dd><p>Han-Lin Li, Shu-Cherng Fang and Way Kuo published the table of 48 roots in a period of 210 as “The Periodic Table of Primes” in 2024. Splitting primes into remainder classes inside an Euler product goes back to Euler and Dirichlet.</p><a href="https://doi.org/10.4236/apm.2024.145023">Li, Fang and Kuo, The Periodic Table of Primes</a></dd></div>
   <div><dt>The Ω series · the feedback loop</dt><dd><p>Leonhard Euler found where the infinite power tower converges; the loop x ↦ exp(−gx) is that tower with base e<sup>−g</sup>, and its flip at g = e is Euler’s lower boundary. The W function used for the fixed point was set out by Corless, Gonnet, Hare, Jeffrey and Knuth in 1996. The prime layers and their reversed-order wave are ours.</p><a href="https://www.johndcook.com/blog/2021/04/24/tower-of-powers-and-convergence/">Tower of powers and convergence</a> · <a href="https://arxiv.org/pdf/2611.03895">A recent statement of the same boundary</a></dd></div>

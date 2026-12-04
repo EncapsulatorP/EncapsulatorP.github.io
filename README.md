@@ -177,7 +177,7 @@ analytics and visual exhibits remain part of the showcase.
 Recovered threads and checked notes.
 
 - [The Ω series](https://encapsulatorp.github.io/#buried-omega-feedback) follows the Omega fixed point from a feedback loop to two prime layers whose order leaves a measurable second harmonic in the model.
-- [The Collatz–Riemann hint that turned around](https://encapsulatorp.github.io/#buried-collatz-riemann-reversal) traces the failed singularity argument back to something exact. The known 1–4–2 cycle produces a pole in its own orbit series, with Abel limit $7/12$ after normalization.
+- [Collatz weights and the Abel limit 7/12](https://encapsulatorp.github.io/#buried-collatz-riemann-reversal) studies stopping-time weights and an orbit series. The known 1–4–2 cycle produces a pole in its own orbit series, with Abel limit $7/12$ after normalization.
 - [The bubble versals tube](https://encapsulatorp.github.io/#buried-bubble-tube) pairs a model of sideways collapse and axial transport with the quarter-turn kernel behind the Catalan integral.
 - [Logistic vanishing terms](https://encapsulatorp.github.io/#buried-logistic-vanishing) links the exact logistic two-cycle calculation, recovered notes on exponential maps, Schanuel and Mahler, and a review of the written proofs. [Read the note and proof review (HTML)](atlas/logistic-vanishing-terms.html).
 - [XO₂, the two-sheet geometron](https://encapsulatorp.github.io/#buried-xo2) lets you flip the square-root sheet at the same input and compare what the zeta-based kernel returns.
