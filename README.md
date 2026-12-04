@@ -47,7 +47,7 @@ now has 46 entries; the two Cabinet views deepen existing threads. See the
 | [Catalan’s beta disk](https://encapsulatorp.github.io/#atlas?entry=beta-catalan-disk) | Exact coordinates and operator evaluation, with the zero-location question kept explicit |
 | [Abel orbit signature](https://encapsulatorp.github.io/#atlas?entry=abel-orbit-signature) | A proved asymptotic characterization of the standard Collatz orbit outcomes |
 
-**21 November 2026 edition:** 45 entries in five families. Twenty-eight entries
+**21 November 2026 edition:** 46 entries in five families. Twenty-eight entries
 contain exact identities or written arguments; the remainder are finite
 observations, reported computations, exploratory constructions, conjectural
 directions and research tooling. These are evidence labels, not claims that all
