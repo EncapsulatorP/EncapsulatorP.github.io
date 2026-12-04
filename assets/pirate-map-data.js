@@ -178,7 +178,7 @@ window.PIRATE_MAP_DATA = {
         "Open face layout"
       ],
       "lesson": "A hollow paper body suggests the cube-passage question: can a copy pass through a suitable opening? Its face layout gives us another way to arrange the research trail.",
-      "boundary": "This decorative body is not a passage certificate. The animation does not establish a Rupert property or a maximum passage ratio.",
+      "boundary": "This decorative body is not a passage certificate. A Rupert property or a maximum passage ratio would need its own certificate.",
       "unfoldable": true
     },
     {
@@ -200,7 +200,7 @@ window.PIRATE_MAP_DATA = {
       "sourceUrl": "https://github.com/EncapsulatorP/EncapsulatorP.github.io/blob/main/assets/paper-map-engine.js",
       "family": "studio",
       "foldable": false,
-      "lesson": "Terraces and islands arrange the same nine subject destinations. Their heights are an artistic choice, not an evidence or performance score.",
+      "lesson": "Terraces and islands arrange the same nine subject destinations. Their heights are an artistic choice rather than a score.",
       "boundary": "This form remains a landscape while the view moves around it."
     },
     {
@@ -308,7 +308,7 @@ window.PIRATE_MAP_DATA = {
         "Open face layout"
       ],
       "lesson": "A hollow paper body suggests the cube-passage question: can a copy pass through a suitable opening? Its face layout gives us another way to arrange the research trail.",
-      "boundary": "This decorative body is not a passage certificate. The animation does not establish a Rupert property or a maximum passage ratio.",
+      "boundary": "This decorative body is not a passage certificate. A Rupert property or a maximum passage ratio would need its own certificate.",
       "unfoldable": true
     },
     {
@@ -330,7 +330,7 @@ window.PIRATE_MAP_DATA = {
       "foldable": false,
       "sourceLabel": "Zolton’s paper-voyage direction · current 3D implementation",
       "sourceUrl": "https://github.com/EncapsulatorP/EncapsulatorP.github.io/blob/main/assets/paper-map-engine.js",
-      "lesson": "Terraces and islands arrange the same nine subject destinations. Their heights are an artistic choice, not an evidence or performance score.",
+      "lesson": "Terraces and islands arrange the same nine subject destinations. Their heights are an artistic choice rather than a score.",
       "boundary": "This form remains a landscape while the view moves around it."
     },
     {
@@ -417,7 +417,7 @@ window.PIRATE_MAP_DATA = {
       "stops": [
         "shuffle-signal"
       ],
-      "note": "A fold moves the drawing while its labels stay attached. The Fourier treasure asks which rearrangements preserve a basis. The shared idea is tracking identity through a change of representation; folding is not a proof of the permutation criterion."
+      "note": "A fold moves the drawing while its labels stay attached. The Fourier treasure asks which rearrangements preserve a basis. The shared idea is tracking identity through a change of representation; folding illustrates the permutation criterion; its proof is separate."
     },
     "sphere": {
       "kind": "setting",
@@ -440,7 +440,7 @@ window.PIRATE_MAP_DATA = {
       "stops": [
         "second-beat"
       ],
-      "note": "The prism depends on interacting tension and compression members. The prime-layer treasure compares two coupled maps and what changes when their order is reversed. This is a coupling analogy; mechanical balance does not prove the arithmetic expansion."
+      "note": "The prism depends on interacting tension and compression members. The prime-layer treasure compares two coupled maps and what changes when their order is reversed. This is a coupling analogy; mechanical balance illustrates the arithmetic expansion; its proof is separate."
     },
     "terrace": {
       "kind": "analogy",
@@ -468,7 +468,7 @@ window.PIRATE_MAP_DATA = {
       "kind": "study",
       "label": "Topology interlude",
       "stops": [],
-      "note": "The reversed seam makes nonorientability visible. The current arithmetic treasures do not establish a Klein-bottle connection. In particular, a square-root branch picture is not a Klein bottle."
+      "note": "The reversed seam makes nonorientability visible. A Klein-bottle connection for the current arithmetic treasures is still open. In particular, a square-root branch picture is not a Klein bottle."
     }
   },
   "mapMinimumPicks": {

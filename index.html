@@ -107,7 +107,7 @@
 <article data-evidence-entry="zp-asymptotic" class="card" style="--e:#284cad"><span class="tag">Exact asymptotic</span><h3 class="sub">The smooth part of Z(p)</h3><p>Z(n) = 2 + π/n + π²/(2n²) + O(n<sup>−3</sup>). The leading terms give Prime Polarity a baseline.</p><a data-evidence-open class="story-link" href="#buried-zp-asymptotic">Read the expansion</a></article>
 <article data-evidence-entry="catalan-kernel" class="card" style="--e:#284cad"><span class="tag">Exact kernel</span><h3 class="sub">A quarter-turn in the Catalan integral</h3><p>∑<sub>n≥1</sub> χ<sub>4</sub>(n)e<sup>−nt</sup> = 1/(2 cosh t) for t &gt; 0. Its Mellin integral at s = 2 gives Catalan’s constant.</p><a data-evidence-open class="story-link" href="#buried-bubble-tube">Read the kernel story</a></article>
 </div></div></section>
-<section class="sec bg-cream" id="coordinate-primer" aria-labelledby="primer-title"><div class="wrap"><p class="kick">Exact elementary identities · a coordinate primer</p><h2 class="t" id="primer-title">The centre. The gap.<br><em>The factor count.</em></h2><p class="ev-intro">Three small identities give prime pairs a common language. They organize the question; they do not establish the existence of a prime pair at every centre or infinitely many twin primes.</p><ul class="ev-primer-list"><li><small>TREASURE 001 · MÖBIUS</small><b>μ(p(p + 2)) = +1</b><p>For a twin-prime pair, the product is squarefree with two prime factors. The next integer is a square.</p></li><li><small>TREASURE 002 · COORDINATES</small><b>pq = m² − d²</b><p>Set m = (p + q)/2 and d = (q − p)/2. The difference-of-squares identity relates the centre and half-gap.</p></li><li><small>TREASURE 004 · THE EXACT TEST</small><b>Ω(m² − 1) = 2</b><p>For m ≥ 3, this is equivalent to both neighbours being prime. It restates the twin-prime condition.</p></li></ul><div class="ev-primer-actions"><a href="#lemmas" data-evidence-open>Open the elementary arguments →</a><a href="#goldbach" data-evidence-open>Try the prime-pair coordinates →</a></div><p class="cap">Written proofs · Lean formalization pending.</p></div></section>
+<section class="sec bg-cream" id="coordinate-primer" aria-labelledby="primer-title"><div class="wrap"><p class="kick">Exact elementary identities · a coordinate primer</p><h2 class="t" id="primer-title">The centre. The gap.<br><em>The factor count.</em></h2><p class="ev-intro">Three small identities give prime pairs a common language. They organize the question; a prime pair at every centre and infinitely many twin primes remain the open goals.</p><ul class="ev-primer-list"><li><small>TREASURE 001 · MÖBIUS</small><b>μ(p(p + 2)) = +1</b><p>For a twin-prime pair, the product is squarefree with two prime factors. The next integer is a square.</p></li><li><small>TREASURE 002 · COORDINATES</small><b>pq = m² − d²</b><p>Set m = (p + q)/2 and d = (q − p)/2. The difference-of-squares identity relates the centre and half-gap.</p></li><li><small>TREASURE 004 · THE EXACT TEST</small><b>Ω(m² − 1) = 2</b><p>For m ≥ 3, this is equivalent to both neighbours being prime. It restates the twin-prime condition.</p></li></ul><div class="ev-primer-actions"><a href="#lemmas" data-evidence-open>Open the elementary arguments →</a><a href="#goldbach" data-evidence-open>Try the prime-pair coordinates →</a></div><p class="cap">Written proofs · Lean formalization pending.</p></div></section>
 </div>
 
 <section class="sec bg-cream" id="research-paths"><div class="wrap">
@@ -133,7 +133,7 @@
 <p>The precise repair is treasure 004: count the prime factors with multiplicity and require exactly two.</p>
 <p>Lean status: formalization pending; no machine-checked proof claimed.</p>
 </details></article>
-<p>The Brun crossing matches a reference value by tuning the base; it does not establish a new dynamical transition. Recamán now has a <a href="#recaman">credited finite-prefix explorer</a>. Its <a href="#buried-recaman">finite-horizon follow-up</a> remains open.</p></article></div></details>
+<p>The Brun crossing matches a reference value by tuning the base; whether it marks a new dynamical transition is still open. Recamán now has a <a href="#recaman">credited finite-prefix explorer</a>. Its <a href="#buried-recaman">finite-horizon follow-up</a> remains open.</p></article></div></details>
 <a class="nextstrip" href="#roadmap"><span class="ck">Next steps</span><b>Reflect. Translate. One prime polynomial.</b><span>The Goldbach p + q roadmap: two exact identities to formalize, one open correlation bound. →</span></a>
 <a class="nextstrip chest-nextstrip" href="#pirate-chest"><b><span aria-hidden="true">†</span> The Pirate Chest</b><span>Orbital Treasures · open the research conversations behind the experiments. →</span></a>
 </div></section>
@@ -184,7 +184,7 @@
 <p>Squarefreeness comes free: m − 1 ≠ m + 1, so the product of the two primes is squarefree and μ(m² − 1) = +1, recovering treasure 001.</p>
 <p>Specimens: m = 12 gives 143 = 11 × 13 and m = 18 gives 323 = 17 × 19, both twin centres with Ω = 2. m = 34 gives 1155 with Ω = 4 and is rejected.</p>
 <p>Away from squares: for distinct primes p, q the pair (μ(pq), μ(pq + 1)) equals (+1, 0) exactly when pq + 1 has a square divisor. Twins supply one, since pq + 1 = (p + 1)². They are not required: 3 × 13 = 39 and 40 = 2³ × 5.</p>
-<p>The test restates the twin-prime condition; it does not show that it holds infinitely often.</p>
+<p>The test restates the twin-prime condition; whether it holds infinitely often is the open twin-prime question.</p>
 <p>Finite check: verified for 3 ≤ m &lt; 200,000 by lemmas/verify_lemmas.py. Lean status: formalization pending; no machine-checked proof claimed.</p>
 </details></article>
 
@@ -197,7 +197,7 @@
 <a href="https://github.com/EncapsulatorP/EncapsulatorP.github.io/blob/main/lemmas/verify_lemmas.py">Finite check script ↗</a>
 <a href="https://github.com/EncapsulatorP/EncapsulatorP.github.io/commits/main.atom">Atom updates ↗</a>
 </div>
-<p class="cap">Established elementary results with written proofs; Lean verification pending. These local identities do not imply prime-pair existence at every scale.</p>
+<p class="cap">Established elementary results with written proofs; Lean verification pending. Prime-pair existence at every scale is the open step beyond these local identities.</p>
 </div></section><div class="zebra"></div></div>
 </div>
 <div class="page" data-page="roadmap"><header class="tr-hero"><div class="wrap tr-hero-grid"><div><p class="kick">Goldbach / a route through the proof</p><h2>Reflect. Translate.<br><em>Find the missing bound.</em></h2><p>The centre–gap picture connects to two finite coefficient identities. From there, the next question is precise: can the main term stay ahead of the coupled arithmetic error?</p><div class="tr-hero-links"><a href="#goldbach">Try the pairs ↗</a><a href="#lemmas">Read the identities ↗</a></div></div><svg class="tr-orbit-emblem" viewBox="0 0 320 280" aria-hidden="true"><g fill="none" stroke="#49647e"><circle cx="160" cy="140" r="104"/><circle cx="160" cy="140" r="69" stroke-dasharray="3 7"/><path d="M22 140H298M160 12V268"/></g><ellipse cx="160" cy="140" rx="128" ry="45" transform="rotate(-35 160 140)" fill="none" stroke="#77ded6" stroke-width="2"/><ellipse cx="160" cy="140" rx="128" ry="45" transform="rotate(35 160 140)" fill="none" stroke="#bba4f6" stroke-width="2"/><circle cx="256" cy="95" r="5" fill="#d4f2a5"/><circle cx="78" cy="194" r="4" fill="#8ce8db"/><text x="160" y="156" text-anchor="middle" fill="#d7edee" font-family="Georgia,serif" font-size="42">p+q</text></svg></div></header>
@@ -282,7 +282,7 @@
       <article><span class="gb-discovery-index">02 / THE NEIGHBOURS</span><h3>Find the twins.</h3><p>A half-gap of one means q − p = 2. Their product is m² − 1: one step before a square. Choose N = 24 or 36 and pick the closest pair.</p><div class="gb-example-buttons" data-gb-enhanced hidden><button type="button" data-gb-n="24">Explore 11 + 13</button><button type="button" data-gb-n="36">Explore 17 + 19</button></div></article>
       <article><span class="gb-discovery-index">03 / THE DIAGONAL</span><h3>Let a prime meet itself.</h3><p>At d = 0, p = q and the product is a square. These are valid Goldbach pairs, including 2 + 2. Their Möbius value is 0; distinct prime pairs give +1.</p><a href="#roadmap">Where the next question begins <span aria-hidden="true">↗</span></a></article>
     </div>
-    <details class="gb-method"><summary>What this exhibit computes</summary><p>A sieve marks primes through 2,600. For the selected even N, the exhibit lists every prime p ≤ N/2 for which N − p is also prime. Each pair is counted once. The arcs are a visual arrangement; the product plot uses the exact identity pq = m² − d². The finite enumeration supplies examples and comparisons; Goldbach’s assertion for every even integer remains open.</p><p>The small identities organize the research and are proved in <a href="https://github.com/EncapsulatorP/EncapsulatorP.github.io/blob/main/lemmas/LEMMAS.md">the lemma notebook</a>. No claim of novelty or proof of the full conjecture is made here.</p></details>
+    <details class="gb-method"><summary>What this exhibit computes</summary><p>A sieve marks primes through 2,600. For the selected even N, the exhibit lists every prime p ≤ N/2 for which N − p is also prime. Each pair is counted once. The arcs are a visual arrangement; the product plot uses the exact identity pq = m² − d². The finite enumeration supplies examples and comparisons; Goldbach’s assertion for every even integer remains open.</p><p>The small identities organize the research and are proved in <a href="https://github.com/EncapsulatorP/EncapsulatorP.github.io/blob/main/lemmas/LEMMAS.md">the lemma notebook</a>. Novelty and the full conjecture are left open here.</p></details>
   </div>
 </section>
 
@@ -317,7 +317,7 @@
 <p class="kick">collatz · delay embedding</p><h2 class="t">A map hiding in <em>plain sight</em></h2>
 <p class="lead">Plot every Collatz value against the next — a delay embedding at lag τ=1. The 1,000 sampled orbits collapse onto <b>two rails</b>: the halving branch (÷2) and the tripling branch (3n+1). Each orbit is a walk between these two exact branches.</p>
 <div class="screen"><canvas aria-label="Collatz delay plot of 1000 finite integer orbits, showing the halving and tripling rails" id="emviz" class="viz" style="height:52vh;min-height:320px"></canvas></div>
-<div class="cap">seeds sampled: <b id="em-r1">—</b> · points: <b id="em-r2">—</b> — axes are log a(t) vs log a(t+1)</div><section aria-labelledby="zho-collatz-title" style="margin-top:24px"><p class="kick">ZHO · interactive visualizations</p><h3 id="zho-collatz-title">From rails to the Legolas donut</h3><p>Seven stages: bricks, donut, onion, super donut, cerebral, escape tails and synaptic jumps. Play with the geometry, then inspect the exact arithmetic behind each brick.</p><p><a href="hopf-onion/">Open full-screen playground ↗</a> · <a href="hopf-onion/classic.html">Classic Hopf laboratory</a></p><iframe id="zho-cerebral-frame" title="ZHO Cerebral interactive mathematical playground" src="hopf-onion/?v=atlas-paper-2" loading="lazy" sandbox="allow-scripts" style="display:block;width:100%;height:1200px;border:0;border-radius:14px;background:var(--atlas-paper,#f4f5fa)"></iframe><script>(function(){const frame=document.getElementById("zho-cerebral-frame");window.addEventListener("message",function(event){if(event.source!==frame.contentWindow||event.origin!=="null")return;const d=event.data;if(!d||d.type!=="encapsulatorp:zho-height"||!Number.isFinite(d.height)||d.height<300||d.height>6000)return;frame.style.height=Math.ceil(d.height)+"px";});})();</script><p class="cap">Exploratory visualization with ChatGPT · designed morph, not a proof of Collatz convergence.</p></section>
+<div class="cap">seeds sampled: <b id="em-r1">—</b> · points: <b id="em-r2">—</b> — axes are log a(t) vs log a(t+1)</div><section aria-labelledby="zho-collatz-title" style="margin-top:24px"><p class="kick">ZHO · interactive visualizations</p><h3 id="zho-collatz-title">From rails to the Legolas donut</h3><p>Seven stages: bricks, donut, onion, super donut, cerebral, escape tails and synaptic jumps. Play with the geometry, then inspect the exact arithmetic behind each brick.</p><p><a href="hopf-onion/">Open full-screen playground ↗</a> · <a href="hopf-onion/classic.html">Classic Hopf laboratory</a></p><iframe id="zho-cerebral-frame" title="ZHO Cerebral interactive mathematical playground" src="hopf-onion/?v=atlas-paper-2" loading="lazy" sandbox="allow-scripts" style="display:block;width:100%;height:1200px;border:0;border-radius:14px;background:var(--atlas-paper,#f4f5fa)"></iframe><script>(function(){const frame=document.getElementById("zho-cerebral-frame");window.addEventListener("message",function(event){if(event.source!==frame.contentWindow||event.origin!=="null")return;const d=event.data;if(!d||d.type!=="encapsulatorp:zho-height"||!Number.isFinite(d.height)||d.height<300||d.height>6000)return;frame.style.height=Math.ceil(d.height)+"px";});})();</script><p class="cap">Exploratory visualization with ChatGPT · designed morph; Collatz convergence itself is still open.</p></section>
 </div></section>
 <div class="zebra"></div>
 
@@ -863,7 +863,7 @@
 <a class="story-link" href="https://github.com/EncapsulatorP/zeta_branching/blob/main/scripts/zeta_branching.py#L23-L61">Read the XO₂ kernel and branch control</a>
 </article>
 
-<article class="card story" id="buried-recaman" data-topics="sequences" style="--e:#284cad"><span class="tag">Exact finite construction · open long-term question</span><h3 class="sub">Recamán · around the gaps</h3><p>The sequence tries a subtraction, then uses addition if subtraction is negative or revisits a value. Gemini’s supplied visual study now has a working exhibit: observed delay triples, an illustrative Möbius ribbon, and exact number-line arcs.</p><p>The repository’s saved mechanism report follows 10,000,000 transitions and 103 selected catalogue targets. Of those targets, 23 were proposed as addition candidates but bypassed by legal subtraction; 80 were never proposed. None was selected in that finite run. This does not prove permanent omission.</p><details><summary>What survives a second horizon?</summary><p>Compare the same candidate integers below the first prefix maximum at N and 2N. Freeze predictive features at N, evaluate later segments and report the horizon. The earlier 20,000-step Grassmannian run had weak separation from shuffled labels; its window rank matched the null. A visual ribbon does not repair that statistical limitation.</p></details><a class="story-link" href="#recaman">Open Gemini’s Recamán exhibit →</a><a class="story-link" href="recaman/">Open the standalone view ↗</a><a class="story-link" href="https://github.com/EncapsulatorP/recaman/blob/056452f2be03dad5f7bca0f7024c8357f42d8c6b/outputs/hole_mechanism_report.md">Saved finite mechanism report ↗</a><a class="story-link" href="CONTENT_MAP.md">Earlier Grassmannian record</a></article>
+<article class="card story" id="buried-recaman" data-topics="sequences" style="--e:#284cad"><span class="tag">Exact finite construction · open long-term question</span><h3 class="sub">Recamán · around the gaps</h3><p>The sequence tries a subtraction, then uses addition if subtraction is negative or revisits a value. Gemini’s supplied visual study now has a working exhibit: observed delay triples, an illustrative Möbius ribbon, and exact number-line arcs.</p><p>The repository’s saved mechanism report follows 10,000,000 transitions and 103 selected catalogue targets. Of those targets, 23 were proposed as addition candidates but bypassed by legal subtraction; 80 were never proposed. None was selected in that finite run. Permanent omission is still an open possibility.</p><details><summary>What survives a second horizon?</summary><p>Compare the same candidate integers below the first prefix maximum at N and 2N. Freeze predictive features at N, evaluate later segments and report the horizon. The earlier 20,000-step Grassmannian run had weak separation from shuffled labels; its window rank matched the null. A visual ribbon does not repair that statistical limitation.</p></details><a class="story-link" href="#recaman">Open Gemini’s Recamán exhibit →</a><a class="story-link" href="recaman/">Open the standalone view ↗</a><a class="story-link" href="https://github.com/EncapsulatorP/recaman/blob/056452f2be03dad5f7bca0f7024c8357f42d8c6b/outputs/hole_mechanism_report.md">Saved finite mechanism report ↗</a><a class="story-link" href="CONTENT_MAP.md">Earlier Grassmannian record</a></article>
 <article class="card story" id="buried-zeta-partitionings" data-topics="zeta" style="--e:#284cad">
 <span class="tag">Exact decomposition</span>
 <h3 class="sub">Zeta partitionings · separating the lanes</h3>
@@ -1077,7 +1077,7 @@
       <div class="pp-map-shell">
         <div class="pp-evidence-key" aria-label="Connection evidence and path legend">
           <div class="pp-evidence-items" id="pp-evidence-counts" role="status" aria-live="polite"></div>
-          <p><strong>Known / documented</strong> means the cited link or shared object has a documented basis. It does not prove an equivalence between repositories. Gold and purple lines name work still to do. <strong class="pp-expedition-key">Orange dash-dot: planned work order.</strong></p>
+          <p><strong>Known / documented</strong> means the cited link or shared object has a documented basis. An equivalence between repositories would be a further step. Gold and purple lines name work still to do. <strong class="pp-expedition-key">Orange dash-dot: planned work order.</strong></p>
         </div>
         <div class="pp-map-toolbar">
           <label for="pp-map-repo">Focus a repository<select id="pp-map-repo"><option value="">No single-repository focus</option></select></label>
@@ -1527,25 +1527,25 @@ window.addEventListener('hashchange',show);show();
  });
 })();
 </script>
-<script src="assets/research-atlas-data.js?v=coherent-20261121-r1"></script>
+<script src="assets/research-atlas-data.js?v=open-wording-20261204"></script>
 <script src="assets/research-atlas.js?v=picard-1"></script>
 <script src="assets/treasure-rooms.js"></script>
 <script src="assets/goldbach-lab.js"></script>
 <script src="assets/curious-cabinet.js"></script>
 <script src="assets/kesten-goldie.js?v=visual-20261121-r2"></script>
-<script src="assets/visual-first.js?v=visuals-first-20261202"></script>
-<script src="assets/pirate-map-data.js?v=coherent-20261121-r2"></script>
+<script src="assets/visual-first.js?v=open-wording-20261204"></script>
+<script src="assets/pirate-map-data.js?v=open-wording-20261204"></script>
 <script src="assets/paper-shape-lab.js?v=unfold-20261121-r3"></script>
 <script src="assets/paper-map-engine.js?v=unfold-20261121-r3"></script>
 <script src="assets/paper-atlas.js?v=map-layout-1"></script>
 <script src="assets/stress-test-data.js?v=evidence-20261121-r1"></script>
-<script src="assets/evidence-board.js?v=evidence-20261121-r1"></script>
+<script src="assets/evidence-board.js?v=open-wording-20261204"></script>
 <script src="assets/atlas-study-analytics.js?v=study-20261121-r1"></script>
 <script src="assets/evidence-experiment.js?v=evidence-20261121-r2"></script>
-<script src="assets/recaman-explorer.js?v=recaman-20261121-r1"></script>
-<script src="assets/interactive-space.js?v=visuals-first-20261202"></script>
-<script src="assets/pirates-plan-data.js?v=plan-20261121-r3"></script>
-<script src="assets/pirates-plan.js?v=plan-20261121-r3"></script>
+<script src="assets/recaman-explorer.js?v=open-wording-20261204"></script>
+<script src="assets/interactive-space.js?v=open-wording-20261204"></script>
+<script src="assets/pirates-plan-data.js?v=open-wording-20261204"></script>
+<script src="assets/pirates-plan.js?v=open-wording-20261204"></script>
 
 
 </body></html>

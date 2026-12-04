@@ -17,7 +17,7 @@
       "topic": "goldbach",
       "route": "goldbach.html",
       "evidenceClass": "Exact rule · finite search",
-      "boundary": "This is a finite search for even totals from 20 through 200. Finding every pair in this range does not prove Goldbach’s conjecture.",
+      "boundary": "This is a finite search for even totals from 20 through 200. Finding every pair in this range is consistent with Goldbach’s conjecture; the full proof is still open.",
       "adaptation": [
         "Enumerate all valid radii independently of animation frames.",
         "Label 1 correctly as non-prime.",
@@ -76,9 +76,9 @@
       "topic": "threshold",
       "route": "threshold.html",
       "evidenceClass": "Speculative toy model",
-      "boundary": "This is a toy inspired by Collatz-style branching. No physical relation to early dark energy or derived Poincaré return map is established. Staying within the sampled range is not a proof of boundedness.",
+      "boundary": "This is a toy inspired by Collatz-style branching. A physical relation to early dark energy or a derived Poincaré return map is still open. Staying within the sampled range suggests boundedness; a proof is still open.",
       "adaptation": [
-        "Replace unsupported cosmological labels with recurrence parameters.",
+        "Replace cosmological labels not yet derived with recurrence parameters.",
         "Remove value cap from iteration; stop after raw first escape above100.",
         "Replace bounded/unstable verdict with finite run status.",
         "Subscribe calculations only to actual parameter changes.",
@@ -104,11 +104,11 @@
       "topic": "recaman",
       "route": "recaman.html",
       "evidenceClass": "Exact sequence · chosen coordinates",
-      "boundary": "These coordinate pictures reveal the selected sample. They do not establish manifold topology, a growth rate, or a global geometric property of the infinite sequence.",
+      "boundary": "These coordinate pictures reveal the selected sample. They may hint at manifold topology, a growth rate, or a global geometric property of the infinite sequence; proving any of these is still open.",
       "adaptation": [
         "Rename Topology control to Coordinates.",
         "Start normalized triples at n3, excluding division by zero.",
-        "Remove unsupported roughly2n growth assumption; scale from finite ratios.",
+        "Set aside the roughly2n growth assumption until it is proved; scale from finite ratios.",
         "Use instanced meshes for the original addition/subtraction point clouds."
       ],
       "originalTopicScript": "sources/gemini-recaman-original.js.txt"
@@ -153,7 +153,7 @@
       "topic": "goldbach-involution",
       "route": "goldbach-involution.html",
       "evidenceClass": "Exact finite energies",
-      "boundary": "Exact prime-indicator projection energies for a selected even total N from 10 through 150. The finite ratio does not prove Goldbach’s conjecture.",
+      "boundary": "Exact prime-indicator projection energies for a selected even total N from 10 through 150. The finite ratio is consistent with Goldbach’s conjecture; the full proof is still open.",
       "originalTopicScript": "sources/gemini-goldbach-involution-original.js.txt",
       "adaptation": [
         "Preserve all source controls, mirror connectors and exact E+, E− and rho definitions with no new normalization.",
@@ -201,7 +201,7 @@
       "topic": "recaman-obstructions",
       "route": "recaman-obstructions.html",
       "evidenceClass": "Exact sequence · finite gaps",
-      "boundary": "Red holes are finite unvisited scalar values placed with the source’s chosen mapping. The display does not prove a manifold or topological obstruction.",
+      "boundary": "Red holes are finite unvisited scalar values placed with the source’s chosen mapping. The display may hint at a manifold or topological obstruction; proving one is still open.",
       "originalTopicScript": "sources/gemini-recaman-obstructions-original.js.txt",
       "adaptation": [
         "Restore exact source delay and twisted Möbius mappings, addition/subtraction colors and in-scene red-hole loci with the original sampling stride.",
