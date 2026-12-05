@@ -164,7 +164,7 @@
 
   const standalone = document.currentScript.hasAttribute('data-pq-standalone');
   if (standalone && window.top !== window) return;
-  const shared = import(new URL('site-shell.js?v=violet-unify-1', assetDirectory))
+  const shared = import(new URL('site-shell.js?v=discovery-20261205', assetDirectory))
     .then(({ mountSiteShell }) => mountSiteShell(assetDirectory))
     .catch(() => null);
   const style = document.createElement('link');
