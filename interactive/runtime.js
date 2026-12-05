@@ -11,6 +11,11 @@
     wordmark.setAttribute('data-pq-standalone', '');
     document.head.append(wordmark);
   }
+  // The hub reports the free height under its topic bar; layouts size their first screen to it.
+  window.addEventListener('message', event => {
+    if (event.source !== window.parent || event.origin !== location.origin || !event.data) return;
+    if (event.data.type === 'atlas-interactive-viewport' && Number.isFinite(event.data.height)) document.documentElement.style.setProperty('--ix-fit', Math.round(event.data.height) + 'px');
+  });
   const root = document.getElementById('widget');
   if (!root) return;
   if (window.parent !== window) document.documentElement.classList.add('ix-embedded');

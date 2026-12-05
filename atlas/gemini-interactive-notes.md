@@ -136,3 +136,20 @@ Main deep links use <code>#interactive?topic=</code> followed by complex-tetrati
 | node atlas/verify_torus_overlay.cjs | 12,000 source-equivalent frames/90 resets; retained-trail, pause/catch and renderer integration checks. |
 
 These are source-fidelity and implementation checks, not proofs of conjectures. The renderer harnesses exercise geometry and drawing calls; browser pixels and responsive interaction are reviewed separately under <code>qa/</code>.
+
+## 5 December 2026 · topic bar and Logistic swallows
+
+**No more scrolling to change topic or control.** The hub's topic list is now a bar that parks under the site header and stays on screen, with previous/next buttons (a native menu on phones). Picking a topic aligns the exhibit under the bar. Inside every exhibit the view and its controls sit side by side on wide screens and directly under one another on phones, sized to the free height the hub reports (`atlas-interactive-viewport`). The full card index of all views remains under the exhibit.
+
+**Logistic swallows** (`interactive/logistic.html`) joins Neon's Möbius origami flock to the map in four acts:
+
+1. *Flight.* Each swallow is one orbit of x → r·x(1 − x); its lane across the band is xₙ, one iteration per gate. The half-twist sends x to 1 − x and the map is unchanged by that swap, so the dynamics are defined on the Möbius band.
+2. *Unfold.* The band is a flattened tube; opening it gives the donut skin, where x = (1 − cos φ)/2. At r = 4 the map is φ → 2φ. The fold word bₙ = [xₙ > ½], read as Collatz parities, names one rational cycle c/(2ᵖ − 3ᵐ) (period p, m ones) or one residue mod 2ᵏ.
+3. *Navier–Stokes.* The wakes, one cell wide and signed by face, become the initial vorticity of a 256 × 128 periodic 2D Navier–Stokes solve on the skin (Fourier Poisson and viscosity, Arakawa transport).
+4. *Ocean.* Viscosity is raised to 4·10⁻³; the roughness readout max|∇ω| falls and the flock drifts as tracers.
+
+Gemini's two-panel period-three window is unchanged at `interactive/logistic-period-three.html`.
+
+| Command | Main gate |
+| --- | --- |
+| node interactive/verify_logistic.cjs | Collatz cycles for the words 110, 10 and the eleven-step word of −17; 200 random words close and match Terras residues; r = 4 angle doubling to 1e-12; Taylor–Green decay against exp(−2νt); shear-layer energy does not grow. |

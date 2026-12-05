@@ -1,0 +1,890 @@
+<!-- ... existing code ... -->
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Dynamic Flipping Möbius Origami Swallows &amp; Logistic Bifurcation Tracker</title>
+  <style>
+<!-- ... existing code ... -->
+      /* Cobalt / Cerulean / Steel Blue */
+      --blue-deep: #0f4c81;
+      --blue-mid: #1d6fa5;
+      --blue-bright: #0284c7;
+      --blue-light: #38bdf8;
+      --blue-tint: #f0f9ff;
+
+      /* Warm Amber / Burnt-Orange */
+      --amber-deep: #d97706;
+      --amber-burnt: #ea580c;
+      --amber-bright: #f59e0b;
+      --amber-tint: #fffbeb;
+<!-- ... existing code ... -->
+      <div class="hud-lead-box">
+        <div class="hud-lead-title">Lead Tracked Swallow · <span id="hudLapParity">Lap 1: Dorsal Cobalt (+N)</span></div>
+        <div id="hudLeadCoords">x = 0.00, y = 0.00, z = 0.00</div>
+        <div id="hudLeadAngles">Twist θ = 0.0° · Fold φ = 0.0° · u = 0.00 / 4π</div>
+      </div>
+    </div>
+<!-- ... existing code ... -->
+  <div class="app-shell">
+    <!-- HEADER -->
+    <header class="editorial-header">
+      <div>
+        <div class="eyebrow">Non-Orientable Topology &amp; Logistic Dynamics Laboratory</div>
+        <h1 class="main-title">Dynamic Flipping Möbius Origami Swallows &amp; Logistic Bifurcation Tracker</h1>
+        <p class="subtitle">
+          True non-orientable half-twist inversion (<code>N → −N</code> at <code>Δu = 2π</code>, full return at <code>4π</code>)
+          along a dynamically rolling horizontal Möbius immersion over torus <strong>T²</strong>, driven end-to-end by
+          <code>x_{n+1} = r x_n (1 − x_n)</code>.
+        </p>
+      </div>
+      <div class="header-legend">
+        <span class="legend-item">
+          <span class="swatch" style="background:#1d6fa5;"></span> Dorsal Face (+N Cobalt)
+        </span>
+        <span class="legend-item">
+          <span class="swatch" style="background:#ea580c;"></span> Ventral Face (−N Amber)
+        </span>
+      </div>
+    </header>
+<!-- ... existing code ... -->
+        <div class="btn-group" aria-label="Regime Presets">
+          <button class="btn btn-preset" data-r="2.9000" type="button">Laminar Fixed (2.900)</button>
+          <button class="btn btn-preset" data-r="3.2000" type="button">Period-2 Flip (3.200)</button>
+          <button class="btn btn-preset" data-r="3.5000" type="button">Period-4 Cascade (3.500)</button>
+          <button class="btn btn-preset active" data-r="3.8320" type="button">Period-3 Window (3.832)</button>
+          <button class="btn btn-preset" data-r="3.9600" type="button">Full Chaos (3.960)</button>
+        </div>
+      </div>
+
+      <div class="sliders-grid">
+        <div class="slider-box">
+          <div class="slider-head">
+            <label for="sliderR" class="slider-label">Logistic Control Parameter r</label>
+            <span id="valR" class="slider-value" style="color:var(--amber-burnt);">3.8320</span>
+          </div>
+          <input id="sliderR" class="amber-slider" type="range" min="2.8000" max="4.0000" step="0.0001" value="3.8320" />
+        </div>
+
+        <div class="slider-box">
+          <div class="slider-head">
+            <label for="sliderCount" class="slider-label">Swallow Swarm Count (N)</label>
+            <span id="valCount" class="slider-value">18</span>
+          </div>
+          <input id="sliderCount" type="range" min="6" max="36" step="1" value="18" />
+        </div>
+
+        <div class="slider-box">
+          <div class="slider-head">
+            <label for="sliderFold" class="slider-label">Origami Unfold / Roll Rate</label>
+            <span id="valFold" class="slider-value">75%</span>
+          </div>
+          <input id="sliderFold" type="range" min="0.15" max="1.00" step="0.01" value="0.75" />
+        </div>
+
+        <div class="slider-box">
+          <div class="slider-head">
+            <label for="selectTwist" class="slider-label">Möbius Half-Twists (k)</label>
+          </div>
+          <select id="selectTwist" class="select-compact">
+            <option value="1" selected>k = 1 (Non-Orientable ½ Twist · N → −N)</option>
+            <option value="2">k = 2 (Orientable Full Twist · N → +N)</option>
+            <option value="3">k = 3 (Non-Orientable 3/2 Twist · N → −N)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="toggles-strip">
+        <label class="toggle-label">
+          <input id="chkTorus" type="checkbox" checked /> Torus T² Wireframe
+        </label>
+        <label class="toggle-label">
+          <input id="chkRibbon" type="checkbox" checked /> Rolling Möbius Band
+        </label>
+        <label class="toggle-label">
+          <input id="chkNormals" type="checkbox" checked /> Single-Lap Normal Inversion (N → −N) Vectors
+        </label>
+        <label class="toggle-label">
+          <input id="chkWakes" type="checkbox" checked /> Two-Sided Ribbon Wakes
+        </label>
+      </div>
+    </section>
+
+    <!-- SYNCHRONIZED 2-PANEL ANALYTICAL DECK -->
+    <section class="analytical-deck">
+      <!-- PANEL 1: INTERACTIVE BIFURCATION DIAGRAM -->
+      <div class="panel-card">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Logistic Bifurcation Diagram</h2>
+            <div class="panel-sub">Click or drag horizontally to scrub r in real time (500 burn-in, 80 pts/r)</div>
+          </div>
+          <div class="zoom-tabs" role="group" aria-label="Bifurcation Range Zoom">
+            <button class="zoom-btn active" data-min="2.80" data-max="4.00" type="button">Full [2.8–4.0]</button>
+            <button class="zoom-btn" data-min="3.00" data-max="3.60" type="button">Cascade [3.0–3.6]</button>
+            <button class="zoom-btn" data-min="3.80" data-max="3.90" type="button">Period-3 [3.80–3.90]</button>
+          </div>
+        </div>
+        <div id="bifFrame" class="plot-frame scrubbable">
+          <canvas id="canvasBif"></canvas>
+        </div>
+      </div>
+
+      <!-- PANEL 2: ORBIT TIME SERIES & LIVE TELEMETRY -->
+      <div class="panel-card">
+        <div class="panel-header">
+          <div>
+            <h2 class="panel-title">Synchronized Orbit xₙ &amp; Orientation Parity</h2>
+            <div class="panel-sub">Post-burn-in iterations n = 51 … 150 · Lap 1 (+N) ↔ Lap 2 (−N)</div>
+          </div>
+        </div>
+        <div class="plot-frame" style="height:165px;">
+          <canvas id="canvasOrbit"></canvas>
+        </div>
+        <div class="telemetry-strip">
+          <div class="tel-cell">
+            <span class="tel-k">Parameter r</span>
+            <span id="telR" class="tel-v amber">3.8320</span>
+          </div>
+          <div class="tel-cell">
+            <span class="tel-k">Lyapunov λ(r)</span>
+            <span id="telLyap" class="tel-v blue">-0.042</span>
+          </div>
+          <div class="tel-cell">
+            <span class="tel-k">Normal Parity N(u)</span>
+            <span id="telParity" class="tel-v blue">Lap 1 · +N Dorsal</span>
+          </div>
+          <div class="tel-cell">
+            <span class="tel-k">Detected Regime</span>
+            <span id="telRegime" class="tel-v">Period-3 Window</span>
+          </div>
+          <div class="tel-cell">
+            <span class="tel-k">Twist / Fold (θ, φ)</span>
+            <span id="telFold" class="tel-v amber">0.0° / 24.0°</span>
+          </div>
+          <div class="tel-cell">
+            <span class="tel-k">Double-Cover u</span>
+            <span id="telPhase" class="tel-v blue">0.00 / 4π</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =======================================================================
+         1. STATE & CONSTANTS
+         ======================================================================= */
+      const TORUS_R = 3.15;       // Major radius of horizontal reference torus
+      const TORUS_A = 1.02;       // Minor radius
+      const MOBIUS_W = 1.24;      // Half-width of horizontal Möbius strip
+      const WAKE_LEN = 26;        // Ribbon trail segments per swallow
+
+      const state = {
+        r: 3.8320,
+        swallowCount: 18,
+        unfoldAmp: 0.75,
+        twistK: 1,
+        showTorus: true,
+        showRibbon: true,
+        showNormals: true,
+        showWakes: true,
+        sweeping: false,
+        sweepSpeed: 0.075,
+        bifMin: 2.80,
+        bifMax: 4.00,
+        simTime: 0,
+        rollPhase: 0,             // Active rolling phase of the Möbius half-twist throat
+        // 3D Orbit Camera
+        az: 0.55,
+        el: 0.44,
+        dist: 10.6,
+        targetAz: 0.55,
+        targetEl: 0.44,
+        targetDist: 10.6
+      };
+
+      // Logistic orbit & attractor state
+      let orbitSeries = [];       // 100 points (n = 51..150)
+      let attractorBranches = []; // Distinct branch values for active markers
+      let lyapunovExp = 0;
+      let regimeLabel = "Period-3 Window";
+
+      // Swallow swarm array
+      const swallows = [];
+
+      /* =======================================================================
+         2. DOM REFERENCES
+         ======================================================================= */
+      const viewportStage = document.getElementById("viewportStage");
+      const canvas3D = document.getElementById("canvas3D");
+      const ctx3D = canvas3D.getContext("2d");
+
+      const bifFrame = document.getElementById("bifFrame");
+      const canvasBif = document.getElementById("canvasBif");
+      const ctxBif = canvasBif.getContext("2d");
+
+      const canvasOrbit = document.getElementById("canvasOrbit");
+      const ctxOrbit = canvasOrbit.getContext("2d");
+
+      const btnSweep = document.getElementById("btnSweep");
+      const selectSpeed = document.getElementById("selectSpeed");
+      const btnResetCam = document.getElementById("btnResetCam");
+      const presetBtns = Array.from(document.querySelectorAll(".btn-preset"));
+      const zoomBtns = Array.from(document.querySelectorAll(".zoom-btn"));
+
+      const sliderR = document.getElementById("sliderR");
+      const sliderCount = document.getElementById("sliderCount");
+      const sliderFold = document.getElementById("sliderFold");
+      const selectTwist = document.getElementById("selectTwist");
+
+      const valR = document.getElementById("valR");
+      const valCount = document.getElementById("valCount");
+      const valFold = document.getElementById("valFold");
+
+      const chkTorus = document.getElementById("chkTorus");
+      const chkRibbon = document.getElementById("chkRibbon");
+      const chkNormals = document.getElementById("chkNormals");
+      const chkWakes = document.getElementById("chkWakes");
+
+      const hudRegimeDot = document.getElementById("hudRegimeDot");
+      const hudRegimeText = document.getElementById("hudRegimeText");
+      const hudLapParity = document.getElementById("hudLapParity");
+      const hudLeadCoords = document.getElementById("hudLeadCoords");
+      const hudLeadAngles = document.getElementById("hudLeadAngles");
+
+      const telR = document.getElementById("telR");
+      const telLyap = document.getElementById("telLyap");
+      const telParity = document.getElementById("telParity");
+      const telRegime = document.getElementById("telRegime");
+      const telFold = document.getElementById("telFold");
+      const telPhase = document.getElementById("telPhase");
+
+      /* =======================================================================
+         3. MATH & LOGISTIC MAP ENGINE
+         ======================================================================= */
+      function clamp(v, lo, hi) { return v < lo ? lo : v > hi ? hi : v; }
+      function lerp(a, b, t) { return a + (b - a) * t; }
+
+      function computeLogisticDynamics(r) {
+        let x = 0.5;
+        // 50 burn-in iterations for orbit time series
+        for (let i = 0; i < 50; i++) {
+          x = r * x * (1 - x);
+        }
+        orbitSeries = [];
+        for (let i = 0; i < 100; i++) {
+          x = r * x * (1 - x);
+          orbitSeries.push(x);
+        }
+
+        // Compute Lyapunov exponent lambda(r) over 600 post-burn-in steps
+        let lx = 0.5;
+        for (let i = 0; i < 300; i++) lx = r * lx * (1 - lx);
+        let sumLog = 0;
+        const N_LYAP = 600;
+        const tail = [];
+        for (let i = 0; i < N_LYAP; i++) {
+          const deriv = Math.abs(r * (1 - 2 * lx));
+          sumLog += Math.log(Math.max(deriv, 1e-12));
+          lx = r * lx * (1 - lx);
+          if (i >= N_LYAP - 64) tail.push(lx);
+        }
+        lyapunovExp = sumLog / N_LYAP;
+
+        // Detect distinct attractor branches for marker rings & regime classification
+        const unique = [];
+        for (let i = 0; i < tail.length; i++) {
+          const v = tail[i];
+          let found = false;
+          for (let j = 0; j < unique.length; j++) {
+            if (Math.abs(unique[j] - v) < 0.004) {
+              found = true;
+              break;
+            }
+          }
+          if (!found) unique.push(v);
+        }
+        attractorBranches = unique;
+
+        if (r < 3.0) {
+          regimeLabel = "Laminar Fixed Point";
+        } else if (unique.length === 2) {
+          regimeLabel = "Period-2 Flip";
+        } else if (unique.length === 3 && r >= 3.82 && r <= 3.86) {
+          regimeLabel = "Period-3 Window";
+        } else if (unique.length === 4) {
+          regimeLabel = "Period-4 Cascade";
+        } else if (unique.length <= 8 && lyapunovExp < 0) {
+          regimeLabel = `Period-${unique.length} Cascade`;
+        } else if (lyapunovExp > 0.005) {
+          regimeLabel = "Chaotic Disruption";
+        } else {
+          regimeLabel = "Periodic Window";
+        }
+      }
+
+      /* =======================================================================
+         4. DYNAMIC ROLLING HORIZONTAL MÖBIUS IMMERSION OVER TORUS T²
+            theta_twist(u, t) = (k * u) / 2 + rollPhase(t)
+            After Δu = 2π (one full circuit) for odd k:
+            theta_twist -> theta_twist + k*π  =>  ew -> -ew, en -> -en (N -> -N)!
+         ======================================================================= */
+      function evalMobiusFrame(u, vOffset, k, phaseShift) {
+        const cu = Math.cos(u);
+        const su = Math.sin(u);
+        // Horizontal radial outward, vertical up, and horizontal tangent
+        const er = [cu, 0, su];
+        const ey = [0, 1, 0];
+        const eu = [-su, 0, cu];
+
+        // Dynamic half-twist angle: half-twist throat travels continuously around T^2
+        const theta = (k * u) * 0.5 + phaseShift;
+        const ct = Math.cos(theta);
+        const st = Math.sin(theta);
+
+        // Transverse strip vector ew(u, t) and non-orientable normal en(u, t)
+        const ew = [ct * er[0] + st * ey[0], ct * er[1] + st * ey[1], ct * er[2] + st * ey[2]];
+        const en = [-st * er[0] + ct * ey[0], -st * er[1] + ct * ey[1], -st * er[2] + ct * ey[2]];
+
+        const pos = [
+          TORUS_R * er[0] + vOffset * ew[0],
+          TORUS_R * er[1] + vOffset * ew[1],
+          TORUS_R * er[2] + vOffset * ew[2]
+        ];
+
+        return { pos, tangent: eu, transverse: ew, normal: en, theta };
+      }
+
+      /* =======================================================================
+         5. SWARM INITIALIZATION & UPDATE
+         ======================================================================= */
+      function rebuildSwarm() {
+        swallows.length = 0;
+        for (let i = 0; i < 36; i++) {
+          swallows.push({
+            id: i,
+            u: (i / 36) * Math.PI * 4,
+            xState: 0.25 + (i / 36) * 0.5,
+            vSmooth: 0,
+            speed: 0.78 + (i % 5) * 0.032,
+            phaseOffset: i * 0.43,
+            wake: [] // Array of { left, right, normal }
+          });
+        }
+      }
+
+      function updateSwarm(dt) {
+        const N = state.swallowCount;
+        const chaoticBoost = lyapunovExp > 0 ? clamp(lyapunovExp * 1.4, 0, 1) : 0;
+
+        // Propagate the Möbius half-twist throat smoothly around the torus, coupled to r and unfoldAmp
+        const rollSpeed = (0.32 + (state.r - 2.8) * 0.28) * (0.45 + 0.85 * state.unfoldAmp);
+        state.rollPhase = (state.rollPhase + dt * rollSpeed) % (Math.PI * 4);
+
+        for (let i = 0; i < N; i++) {
+          const sw = swallows[i];
+          const prevU = sw.u;
+          sw.u = (sw.u + dt * sw.speed) % (Math.PI * 4);
+
+          // Coupled logistic map iteration driving multi-branch orbital lanes
+          const orbitIdx = (i + Math.floor(state.simTime * 2.6)) % orbitSeries.length;
+          const targetX = orbitSeries[orbitIdx];
+          const trackRate = 1 - Math.exp(-dt * (chaoticBoost > 0.1 ? 7.8 : 4.4));
+          sw.xState = lerp(sw.xState, targetX, trackRate);
+
+          const vTarget = (sw.xState - 0.5) * 2 * MOBIUS_W;
+          sw.vSmooth = lerp(sw.vSmooth, vTarget, trackRate);
+
+          // Evaluate dynamic rolling Möbius frame so swallow normal N(u, t) flips continuously
+          const frame = evalMobiusFrame(sw.u, sw.vSmooth, state.twistK, state.rollPhase);
+          const halfW = i === 0 ? 0.15 : 0.095;
+          const left = [
+            frame.pos[0] - frame.transverse[0] * halfW,
+            frame.pos[1] - frame.transverse[1] * halfW,
+            frame.pos[2] - frame.transverse[2] * halfW
+          ];
+          const right = [
+            frame.pos[0] + frame.transverse[0] * halfW,
+            frame.pos[1] + frame.transverse[1] * halfW,
+            frame.pos[2] + frame.transverse[2] * halfW
+          ];
+
+          if (Math.abs(sw.u - prevU) > 2.0) {
+            sw.wake.length = 0;
+          }
+          sw.wake.unshift({ left, right, normal: frame.normal });
+          if (sw.wake.length > WAKE_LEN) sw.wake.pop();
+        }
+      }
+
+      /* =======================================================================
+         6. 3D PERSPECTIVE CAMERA ENGINE
+         ======================================================================= */
+      let vw = 800, vh = 480;
+      let cam = null;
+
+      function updateCamera() {
+        state.az = lerp(state.az, state.targetAz, 0.14);
+        state.el = lerp(state.el, state.targetEl, 0.14);
+        state.dist = lerp(state.dist, state.targetDist, 0.14);
+
+        const ca = Math.cos(state.az), sa = Math.sin(state.az);
+        const ce = Math.cos(state.el), se = Math.sin(state.el);
+
+        const cx = state.dist * ce * sa;
+        const cy = state.dist * se;
+        const cz = state.dist * ce * ca;
+
+        const fl = Math.hypot(cx, cy, cz) || 1;
+        const fx = -cx / fl, fy = -cy / fl, fz = -cz / fl;
+
+        let rx = -fz, ry = 0, rz = fx;
+        const rl = Math.hypot(rx, rz) || 1;
+        rx /= rl; rz /= rl;
+
+        const ux = ry * fz - rz * fy;
+        const uy = rz * fx - rx * fz;
+        const uz = rx * fy - ry * fx;
+
+        const fov = Math.min(vw, vh) * 0.92;
+        cam = { cx, cy, cz, fx, fy, fz, rx, ry, rz, ux, uy, uz, fov };
+      }
+
+      function project(p) {
+        const dx = p[0] - cam.cx;
+        const dy = p[1] - cam.cy;
+        const dz = p[2] - cam.cz;
+        const z = dx * cam.fx + dy * cam.fy + dz * cam.fz;
+        if (z <= 0.25) return null;
+        const x = dx * cam.rx + dy * cam.ry + dz * cam.rz;
+        const y = dx * cam.ux + dy * cam.uy + dz * cam.uz;
+        const s = cam.fov / z;
+        return { sx: vw * 0.5 + x * s, sy: vh * 0.5 - y * s, depth: z, scale: s };
+      }
+
+      /* =======================================================================
+         7. EXPLICIT TWO-SIDED ORIGAMI SWALLOW & NORMAL INVERSION BUILDER
+         ======================================================================= */
+      const LIGHT = [0.42, 0.82, 0.39];
+
+      function shadeTwoSidedTri(a, b, c, alpha, isLead, strokeOverride) {
+        const pa = project(a), pb = project(b), pc = project(c);
+        if (!pa || !pb || !pc) return null;
+
+        // Geometric normal (+N = dorsal side of origami sheet)
+        const ab = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
+        const ac = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
+        let nx = ab[1] * ac[2] - ab[2] * ac[1];
+        let ny = ab[2] * ac[0] - ab[0] * ac[2];
+        let nz = ab[0] * ac[1] - ab[1] * ac[0];
+        const nl = Math.hypot(nx, ny, nz) || 1;
+        nx /= nl; ny /= nl; nz /= nl;
+
+        // View vector from triangle center to camera
+        const mx = (a[0] + b[0] + c[0]) / 3;
+        const my = (a[1] + b[1] + c[1]) / 3;
+        const mz = (a[2] + b[2] + c[2]) / 3;
+        const vx = cam.cx - mx, vy = cam.cy - my, vz = cam.cz - mz;
+        const frontFacing = (nx * vx + ny * vy + nz * vz) >= 0;
+
+        const lDot = Math.abs(nx * LIGHT[0] + ny * LIGHT[1] + nz * LIGHT[2]);
+        const shade = clamp(0.45 + lDot * 0.55, 0.35, 1.0);
+
+        let fill, stroke;
+        if (frontFacing) {
+          // Dorsal Cobalt / Cerulean Blue (+N face)
+          const r = Math.round(15 + shade * 38);
+          const g = Math.round(76 + shade * 92);
+          const bl = Math.round(135 + shade * 95);
+          fill = `rgba(${r},${g},${bl},${alpha.toFixed(3)})`;
+          stroke = strokeOverride || (isLead ? "#ea580c" : `rgba(15, 76, 129, ${(alpha * 0.85).toFixed(3)})`);
+        } else {
+          // Ventral Warm Amber / Burnt-Orange (-N face)
+          const r = Math.round(198 + shade * 52);
+          const g = Math.round(88 + shade * 76);
+          const bl = Math.round(12 + shade * 24);
+          fill = `rgba(${r},${g},${bl},${alpha.toFixed(3)})`;
+          stroke = strokeOverride || (isLead ? "#0f4c81" : `rgba(180, 65, 10, ${(alpha * 0.85).toFixed(3)})`);
+        }
+
+        return {
+          pa, pb, pc,
+          depth: (pa.depth + pb.depth + pc.depth) / 3,
+          fill,
+          stroke,
+          lineWidth: isLead ? 1.55 : 0.72
+        };
+      }
+
+      function addOrigamiSwallow(triList, normalArrows, sw, isLead) {
+        const frame = evalMobiusFrame(sw.u, sw.vSmooth, state.twistK, state.rollPhase);
+        const chaoticBoost = lyapunovExp > 0 ? clamp(lyapunovExp * 1.5, 0, 1) : 0;
+
+        // Origami dihedral unfolding wave driven by logistic iterate x_n, topological parity, and u(t)
+        const parityWave = Math.sin(frame.theta + sw.phaseOffset) * 0.52;
+        const logisticCrease = (sw.xState - 0.5) * 0.68;
+        const chaosFlap = chaoticBoost * Math.sin(state.simTime * 9.2 + sw.id * 1.7) * 0.38;
+        const phi = (parityWave + logisticCrease + chaosFlap) * state.unfoldAmp;
+
+        const size = isLead ? 0.38 : 0.25;
+        const F = frame.tangent;
+        const R = frame.transverse;
+        const U = frame.normal; // Non-orientable normal vector N(u, t)
+
+        function pt(lx, ly, lz) {
+          return [
+            frame.pos[0] + (R[0] * lx + U[0] * ly + F[0] * lz) * size,
+            frame.pos[1] + (R[1] * lx + U[1] * ly + F[1] * lz) * size,
+            frame.pos[2] + (R[2] * lx + U[2] * ly + F[2] * lz) * size
+          ];
+        }
+
+        const wingSpan = 1.26 * Math.cos(phi);
+        const wingLift = 0.86 * Math.sin(phi);
+        const midSpan = 0.64 * Math.cos(phi * 0.55);
+        const midLift = 0.36 * Math.sin(phi * 0.55);
+
+        // Articulated origami vertices
+        const nose = pt(0, 0.04, 1.16);
+        const spine = pt(0, 0.14, 0.10);
+        const keel = pt(0, -0.14, 0.15);
+        const creaseL = pt(-midSpan, midLift, 0.05);
+        const creaseR = pt(midSpan, midLift, 0.05);
+        const tipL = pt(-wingSpan, wingLift, -0.26);
+        const tipR = pt(wingSpan, wingLift, -0.26);
+        const tailMid = pt(0, 0.0, -0.55);
+        const tailL = pt(-0.36, 0.03, -1.18);
+        const tailR = pt(0.36, 0.03, -1.18);
+
+        // Consistently wound triangles: +U = Dorsal Cobalt, -U = Ventral Amber
+        const facets = [
+          [nose, spine, creaseL],
+          [nose, creaseR, spine],
+          [nose, creaseL, tipL],
+          [nose, tipR, creaseR],
+          [spine, tailMid, creaseL],
+          [spine, creaseR, tailMid],
+          [nose, keel, creaseL],
+          [nose, creaseR, keel],
+          [spine, tailMid, tailL],
+          [spine, tailR, tailMid]
+        ];
+
+        for (let i = 0; i < facets.length; i++) {
+          const t = shadeTwoSidedTri(facets[i][0], facets[i][1], facets[i][2], 0.95, isLead);
+          if (t) triList.push(t);
+        }
+
+        // Record normal vector arrows (+N cobalt dorsal, -N amber ventral) for verification
+        if (state.showNormals && (isLead || sw.id % 3 === 0)) {
+          const arrowLen = isLead ? 0.88 : 0.48;
+          const tipPlus = [
+            frame.pos[0] + U[0] * arrowLen,
+            frame.pos[1] + U[1] * arrowLen,
+            frame.pos[2] + U[2] * arrowLen
+          ];
+          const tipMinus = [
+            frame.pos[0] - U[0] * (arrowLen * 0.65),
+            frame.pos[1] - U[1] * (arrowLen * 0.65),
+            frame.pos[2] - U[2] * (arrowLen * 0.65)
+          ];
+          normalArrows.push({
+            origin: frame.pos,
+            tipPlus,
+            tipMinus,
+            isLead,
+            upDot: U[1]
+          });
+        }
+
+        if (isLead) {
+          const lapNum = sw.u < Math.PI * 2 ? 1 : 2;
+          const isDorsalUp = U[1] >= 0;
+          const parityText = isDorsalUp
+            ? `Lap ${lapNum}: +N Dorsal (Cobalt Up)`
+            : `Lap ${lapNum}: −N Inverted (Amber Up)`;
+
+          hudLapParity.textContent = parityText;
+          hudLeadCoords.textContent = `x = ${frame.pos[0].toFixed(2)}, y = ${frame.pos[1].toFixed(2)}, z = ${frame.pos[2].toFixed(2)}`;
+          const twistDeg = (((frame.theta * 180 / Math.PI) % 360 + 360) % 360).toFixed(1);
+          const foldDeg = (phi * 180 / Math.PI).toFixed(1);
+          hudLeadAngles.textContent = `Twist θ = ${twistDeg}° · Fold φ = ${foldDeg}° · u = ${sw.u.toFixed(2)} / 4π`;
+
+          telParity.textContent = isDorsalUp ? `Lap ${lapNum} · +N Dorsal` : `Lap ${lapNum} · −N Inverted`;
+          telParity.className = "tel-v " + (isDorsalUp ? "blue" : "amber");
+          telFold.textContent = `${twistDeg}° / ${foldDeg}°`;
+          telPhase.textContent = `${sw.u.toFixed(2)} / 4π`;
+        }
+      }
+
+      /* =======================================================================
+         8. 3D SCENE RENDERER
+         ======================================================================= */
+      function resize3D() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        vw = viewportStage.clientWidth || 800;
+        vh = viewportStage.clientHeight || 460;
+        canvas3D.width = Math.floor(vw * dpr);
+        canvas3D.height = Math.floor(vh * dpr);
+        ctx3D.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function drawArrow2D(ctx, p0, p1, color, width, headSize) {
+        if (!p0 || !p1) return;
+        const dx = p1.sx - p0.sx;
+        const dy = p1.sy - p0.sy;
+        const len = Math.hypot(dx, dy);
+        if (len < 3) return;
+        const ang = Math.atan2(dy, dx);
+
+        ctx.strokeStyle = color;
+        ctx.fillStyle = color;
+        ctx.lineWidth = width;
+        ctx.beginPath();
+        ctx.moveTo(p0.sx, p0.sy);
+        ctx.lineTo(p1.sx, p1.sy);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(p1.sx, p1.sy);
+        ctx.lineTo(p1.sx - headSize * Math.cos(ang - 0.42), p1.sy - headSize * Math.sin(ang - 0.42));
+        ctx.lineTo(p1.sx - headSize * Math.cos(ang + 0.42), p1.sy - headSize * Math.sin(ang + 0.42));
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      function render3DScene() {
+        ctx3D.clearRect(0, 0, vw, vh);
+
+        // 1. Horizontal Reference Torus T² Wireframe & u = 0 / 2π Seam Marker
+        if (state.showTorus) {
+          ctx3D.lineWidth = 0.85;
+          const uSegs = 40, vSegs = 16;
+
+          ctx3D.strokeStyle = "rgba(29, 111, 165, 0.15)";
+          for (let iv = 0; iv < vSegs; iv++) {
+            const v = (iv / vSegs) * Math.PI * 2;
+            ctx3D.beginPath();
+            let first = true;
+            for (let iu = 0; iu <= uSegs; iu++) {
+              const u = (iu / uSegs) * Math.PI * 2;
+              const rad = TORUS_R + TORUS_A * Math.cos(v);
+              const p = project([rad * Math.cos(u), TORUS_A * Math.sin(v), rad * Math.sin(u)]);
+              if (!p) continue;
+              if (first) { ctx3D.moveTo(p.sx, p.sy); first = false; }
+              else ctx3D.lineTo(p.sx, p.sy);
+            }
+            ctx3D.stroke();
+          }
+
+          ctx3D.strokeStyle = "rgba(29, 111, 165, 0.11)";
+          for (let iu = 0; iu < uSegs; iu += 2) {
+            const u = (iu / uSegs) * Math.PI * 2;
+            ctx3D.beginPath();
+            let first = true;
+            for (let iv = 0; iv <= vSegs; iv++) {
+              const v = (iv / vSegs) * Math.PI * 2;
+              const rad = TORUS_R + TORUS_A * Math.cos(v);
+              const p = project([rad * Math.cos(u), TORUS_A * Math.sin(v), rad * Math.sin(u)]);
+              if (!p) continue;
+              if (first) { ctx3D.moveTo(p.sx, p.sy); first = false; }
+              else ctx3D.lineTo(p.sx, p.sy);
+            }
+            ctx3D.stroke();
+          }
+
+          // Subtle dashed meridian at u = 0 / 2π seam so orientation inversion is easy to spot
+          ctx3D.save();
+          ctx3D.setLineDash([4, 4]);
+          ctx3D.strokeStyle = "rgba(234, 88, 12, 0.36)";
+          ctx3D.lineWidth = 1.2;
+          ctx3D.beginPath();
+          let firstSeam = true;
+          for (let iv = 0; iv <= 24; iv++) {
+            const v = (iv / 24) * Math.PI * 2;
+            const rad = TORUS_R + TORUS_A * Math.cos(v);
+            const p = project([rad, TORUS_A * Math.sin(v), 0]);
+            if (!p) continue;
+            if (firstSeam) { ctx3D.moveTo(p.sx, p.sy); firstSeam = false; }
+            else ctx3D.lineTo(p.sx, p.sy);
+          }
+          ctx3D.stroke();
+          ctx3D.restore();
+        }
+
+        const triList = [];
+        const normalArrows = [];
+
+        // 2. Dynamically Rolling Two-Sided Horizontal Möbius Band
+        if (state.showRibbon) {
+          const steps = 72;
+          for (let i = 0; i < steps; i++) {
+            const u0 = (i / steps) * Math.PI * 2;
+            const u1 = ((i + 1) / steps) * Math.PI * 2;
+            const f0L = evalMobiusFrame(u0, -MOBIUS_W, state.twistK, state.rollPhase).pos;
+            const f0R = evalMobiusFrame(u0, MOBIUS_W, state.twistK, state.rollPhase).pos;
+            const f1L = evalMobiusFrame(u1, -MOBIUS_W, state.twistK, state.rollPhase).pos;
+            const f1R = evalMobiusFrame(u1, MOBIUS_W, state.twistK, state.rollPhase).pos;
+
+            const t1 = shadeTwoSidedTri(f0L, f1L, f1R, 0.22, false, "rgba(15, 76, 129, 0.14)");
+            const t2 = shadeTwoSidedTri(f0L, f1R, f0R, 0.22, false, "rgba(15, 76, 129, 0.14)");
+            if (t1) triList.push(t1);
+            if (t2) triList.push(t2);
+          }
+        }
+
+        // 3. Two-Sided Tapering Ribbon Wakes (Flipping with the Swallows)
+        if (state.showWakes) {
+          for (let i = 0; i < state.swallowCount; i++) {
+            const sw = swallows[i];
+            const isLead = i === 0;
+            for (let w = 0; w < sw.wake.length - 1; w++) {
+              const a = sw.wake[w];
+              const b = sw.wake[w + 1];
+              const fade = (1 - w / sw.wake.length) * (isLead ? 0.68 : 0.42);
+              const t1 = shadeTwoSidedTri(a.left, b.left, b.right, fade, false, "transparent");
+              const t2 = shadeTwoSidedTri(a.left, b.right, a.right, fade, false, "transparent");
+              if (t1) triList.push(t1);
+              if (t2) triList.push(t2);
+            }
+          }
+        }
+
+        // 4. Faceted Two-Sided Origami Swallows
+        for (let i = 0; i < state.swallowCount; i++) {
+          addOrigamiSwallow(triList, normalArrows, swallows[i], i === 0);
+        }
+
+        // Sort all triangles back-to-front
+        triList.sort((a, b) => b.depth - a.depth);
+
+        for (let i = 0; i < triList.length; i++) {
+          const tr = triList[i];
+          ctx3D.fillStyle = tr.fill;
+          ctx3D.beginPath();
+          ctx3D.moveTo(tr.pa.sx, tr.pa.sy);
+          ctx3D.lineTo(tr.pb.sx, tr.pb.sy);
+          ctx3D.lineTo(tr.pc.sx, tr.pc.sy);
+          ctx3D.closePath();
+          ctx3D.fill();
+          if (tr.stroke !== "transparent") {
+            ctx3D.strokeStyle = tr.stroke;
+            ctx3D.lineWidth = tr.lineWidth;
+            ctx3D.stroke();
+          }
+        }
+
+        // 5. Render Normal-Vector Inversion Arrows (+N Cobalt vs -N Amber)
+        if (state.showNormals) {
+          for (let i = 0; i < normalArrows.length; i++) {
+            const na = normalArrows[i];
+            const p0 = project(na.origin);
+            const pPlus = project(na.tipPlus);
+            const pMinus = project(na.tipMinus);
+            if (!p0 || !pPlus) continue;
+
+            if (na.isLead) {
+              // Draw both +N (Cobalt) and -N (Amber) vectors on lead swallow
+              drawArrow2D(ctx3D, p0, pPlus, "#0f4c81", 2.4, 8);
+              if (pMinus) {
+                drawArrow2D(ctx3D, p0, pMinus, "#ea580c", 1.8, 6);
+              }
+              ctx3D.font = "700 11px ui-monospace, monospace";
+              ctx3D.fillStyle = "#0f4c81";
+              ctx3D.fillText("+N", pPlus.sx + 5, pPlus.sy - 4);
+              if (pMinus) {
+                ctx3D.fillStyle = "#ea580c";
+                ctx3D.fillText("−N", pMinus.sx + 5, pMinus.sy + 10);
+              }
+            } else {
+              const col = na.upDot >= 0 ? "rgba(15, 76, 129, 0.65)" : "rgba(234, 88, 12, 0.72)";
+              drawArrow2D(ctx3D, p0, pPlus, col, 1.35, 5);
+            }
+          }
+        }
+      }
+// ... existing code ...
+      // Controls
+      btnSweep.addEventListener("click", () => {
+        state.sweeping = !state.sweeping;
+        btnSweep.textContent = state.sweeping ? "❚❚ Pause Sweep" : "▶ Sweep End-to-End";
+      });
+
+      selectSpeed.addEventListener("change", () => {
+        state.sweepSpeed = parseFloat(selectSpeed.value);
+      });
+
+      btnResetCam.addEventListener("click", () => {
+        state.targetAz = 0.55;
+        state.targetEl = 0.44;
+        state.targetDist = 10.6;
+      });
+
+      presetBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const pr = parseFloat(btn.getAttribute("data-r"));
+          setParameterR(pr);
+        });
+      });
+
+      zoomBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.bifMin = parseFloat(btn.getAttribute("data-min"));
+          state.bifMax = parseFloat(btn.getAttribute("data-max"));
+          zoomBtns.forEach((b) => b.classList.toggle("active", b === btn));
+          bifCacheKey = "";
+          if (state.r < state.bifMin || state.r > state.bifMax) {
+            setParameterR((state.bifMin + state.bifMax) * 0.5);
+          } else {
+            renderBifurcationPlot();
+          }
+        });
+      });
+
+      sliderR.addEventListener("input", () => {
+        setParameterR(parseFloat(sliderR.value));
+      });
+
+      sliderCount.addEventListener("input", () => {
+        state.swallowCount = parseInt(sliderCount.value, 10);
+        valCount.textContent = String(state.swallowCount);
+      });
+
+      sliderFold.addEventListener("input", () => {
+        state.unfoldAmp = parseFloat(sliderFold.value);
+        valFold.textContent = `${Math.round(state.unfoldAmp * 100)}%`;
+      });
+
+      selectTwist.addEventListener("change", () => {
+        state.twistK = parseInt(selectTwist.value, 10);
+        swallows.forEach((s) => { s.wake.length = 0; });
+      });
+
+      chkTorus.addEventListener("change", () => { state.showTorus = chkTorus.checked; });
+      chkRibbon.addEventListener("change", () => { state.showRibbon = chkRibbon.checked; });
+      chkNormals.addEventListener("change", () => { state.showNormals = chkNormals.checked; });
+      chkWakes.addEventListener("change", () => { state.showWakes = chkWakes.checked; });
+
+      window.addEventListener("resize", () => {
+        resize3D();
+        bifCacheKey = "";
+        renderBifurcationPlot();
+        renderOrbitPlot();
+      });
+
+      /* =======================================================================
+         12. INITIALIZATION
+         ======================================================================= */
+      window.onload = function () {
+        resize3D();
+        rebuildSwarm();
+        setParameterR(state.r);
+        requestAnimationFrame(animate);
+      };
+    })();
+  </script>
+</body>
+</html>

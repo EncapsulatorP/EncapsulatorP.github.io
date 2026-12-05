@@ -32,3 +32,30 @@
 .ro-explorer>.ro-stage-actions,.ro-explorer>.ro-legend{order:2}
 .ro-explorer>.ro-controls{order:3;padding:16px 18px;background:var(--ix-surface);border:1px solid var(--ix-line);border-radius:12px;margin:16px 0 4px}
 .ro-explorer>.ro-horizon{order:4}
+
+/* One screen: the view and its controls stay together, so changing a control never needs a scroll.
+   --ix-fit is the free height under the hub's topic bar (sent by the hub), or the window when standalone. */
+:root{--ix-room:var(--ix-fit,calc(100vh - 84px))}
+.ix-three{height:clamp(300px,calc(var(--ix-room)*.56),540px)}
+.ix-plot{height:clamp(190px,calc(var(--ix-room)*.34),380px)}
+@media(min-width:900px){
+  #widget,.ro-explorer{display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:repeat(14,auto) 1fr;column-gap:18px;align-items:start}
+  #widget>*,.ro-explorer>*{grid-column:2;min-width:0}
+  #widget>.ix-viz,.ro-explorer>.ro-stage{grid-column:1;grid-row:1/-1;align-self:start}
+  #widget>.ix-hud,.ro-explorer>.ro-hud{border-top:0;padding:0 0 11px;margin:0 0 12px;gap:8px 18px}
+  #widget>.ix-hud dd,.ro-explorer>.ro-hud dd{font-size:15px}
+  #widget>.ix-controls,.ro-explorer>.ro-controls{margin:0 0 10px;padding:13px 14px;gap:12px}
+  #widget>.ix-controls .ix-field,.ro-explorer>.ro-controls .ix-field{min-width:100%;max-width:none}
+  #widget>.ix-legend,.ro-explorer>.ro-legend{margin:0 0 10px}
+  .ix-three{height:clamp(400px,calc(var(--ix-room) - 26px),700px)}
+  .ix-split .ix-plot{height:clamp(200px,calc((var(--ix-room) - 44px)/2),380px)}
+  .ix-plot:not(.ix-split .ix-plot){height:clamp(320px,calc(var(--ix-room) - 26px),560px)}
+}
+.ix-embedded .ix-exhibit{padding-top:14px}
+.ix-embedded .ix-exhibit>#widget,.ix-embedded .ix-exhibit>.ro-explorer{margin-top:0}
+@media(max-width:899px){
+  #widget>.ix-viz,.ro-explorer>.ro-stage{order:0}
+  #widget>.ix-controls,.ro-explorer>.ro-controls{order:1;margin-top:12px}
+  #widget>.ix-hud,.ro-explorer>.ro-hud{order:2}
+  #widget>.ix-legend,.ro-explorer>.ro-legend,.ro-explorer>.ro-stage-actions{order:3}
+}

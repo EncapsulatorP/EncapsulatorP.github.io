@@ -3,22 +3,92 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
-  <title>The period-three window · Gemini · EncapsulatorP</title>
-  <meta name="description" content="Explore a sampled bifurcation diagram and one orbit of the logistic map near its period-three window.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <title>Logistic swallows · Möbius origami to a Navier–Stokes ocean · EncapsulatorP</title>
+  <meta name="description" content="One flock, one map: logistic orbits fly a Möbius band, the band unfolds into a donut where the map becomes a binary shift and a Collatz dictionary, and the wakes become a Navier–Stokes flow that smooths into an ocean.">
   <link rel="icon" href="../assets/favicon-32.png">
-  <link rel="stylesheet" href="shared.css?v=gemini-look-1">
-  <script src="runtime.js?v=gemini-look-1" defer></script>
-  <script src="logistic.js?v=gemini-look-1" defer></script>
+  <link rel="stylesheet" href="shared.css?v=fit-1">
+  <link rel="stylesheet" href="logistic.css?v=swallows-1">
+  <script src="vendor/three-r146.min.js" defer></script>
+  <script src="vendor/OrbitControls-r146.js" defer></script>
+  <script src="runtime.js?v=fit-1" defer></script>
+  <script src="logistic-math.js?v=swallows-1" defer></script>
+  <script src="logistic-fluid.js?v=swallows-1" defer></script>
+  <script src="logistic.js?v=swallows-1" defer></script>
 </head>
 <body>
-<main class="ix-exhibit">
-  <header class="ix-header"><div><p class="ix-kicker">Interactive · Finite numerical sample</p><h1>The period-three window</h1><p>Explore a sampled bifurcation diagram and one orbit of the logistic map near its period-three window.</p></div><div class="ix-signature">Gemini<small>The period-three window<br>Interactive concept · Atlas adaptation</small></div></header>
-  <p class="ix-boundary"><strong>Claim boundary</strong>A finite parameter grid and transient cutoff can hide narrow windows or slow approach. Preset names orient the reader; the HUD gives sample counts rather than a hard-coded stability verdict.</p>
-  <section id="widget" aria-label="The period-three window controls and view"></section>
-  <noscript><p>The controls and visualization require JavaScript. The recurrence, boundaries and source notes below remain readable.</p></noscript>
-  <details class="ix-notes" open><summary>Rules, limits &amp; source notes</summary><p class="ix-equation">xₙ₊₁ = r xₙ(1 − xₙ), x₀ = 0.5; 3.8 ≤ r ≤ 3.9.</p><ul><li>Background: 181 parameter values, each with 500 transient iterations discarded and the next 60 plotted. Selected orbit: discard 50 iterations, then show iterations 51 through 150.</li><li>The slider can fall between background samples. Near the onset r = 1 + √8, finite transient choices matter; plotted point density is a property of this sampling procedure.</li><li>The original two-panel layout—parameter window above, time series below—is retained. Broad interval labels such as “Period-6” and “Full Chaos” were removed from the automatic HUD.</li></ul><p><a href="https://doi.org/10.4169/002557010x521859">Period Three Begins · Cheng Zhang (2010) ↗</a></p><p class="ix-source-code">Gemini source: <code>interactive_visual_im_33995aba88b532ea.html</code>. <a href="sources/gemini-logistic-original.js.txt">Read the supplied topic script</a> or <a href="sources.json">inspect the complete source inventory</a>.</p></details>
-  <footer class="ix-footer"><a href="index.html?topic=logistic">All interactive contributions</a><a href="../index.html#atlas?entry=logistic-quarter-turn">Logistic identity in the Atlas</a><a href="../atlas/gemini-interactive-notes.md">Adaptation notes</a></footer>
+<main class="ix-exhibit sw-exhibit">
+  <header class="ix-header"><div><p class="ix-kicker">Interactive · One map, four acts</p><h1>Logistic swallows</h1><p>Each swallow is one orbit of x → r·x(1 − x). The flock flies a Möbius band, the band unfolds into a donut, the folds spell Collatz cycles, and the wakes become a Navier–Stokes flow that smooths into an ocean.</p></div><div class="ix-signature">Neon · Claude<small>Concept by Zolton<br>Möbius swallows first drawn by Gemini (Neon)</small></div></header>
+
+  <section id="swallow-lab" class="sw-lab" aria-label="Logistic swallows laboratory">
+    <div class="sw-stage">
+      <div id="sw-canvas" class="sw-canvas" role="img" aria-label="Three-dimensional view of the flock on the band, the donut and the fluid sheet"></div>
+      <div class="sw-acts" role="group" aria-label="Acts">
+        <button type="button" data-act="0" aria-pressed="true"><b>1</b> Flight</button>
+        <button type="button" data-act="1" aria-pressed="false"><b>2</b> Unfold</button>
+        <button type="button" data-act="2" aria-pressed="false"><b>3</b> Navier–Stokes</button>
+        <button type="button" data-act="3" aria-pressed="false"><b>4</b> Ocean</button>
+      </div>
+      <p id="sw-caption" class="sw-caption" aria-live="polite"></p>
+      <p id="sw-lead" class="sw-lead"></p>
+    </div>
+
+    <aside class="sw-rail" aria-label="Controls and readouts">
+      <div class="sw-buttons">
+        <button type="button" id="sw-journey" class="sw-primary" aria-pressed="false">▶ Play the journey</button>
+        <button type="button" id="sw-pause" aria-pressed="false">Pause</button>
+        <button type="button" id="sw-camera">Reset view</button>
+      </div>
+
+      <label class="sw-field" for="sw-r"><span>Logistic parameter r</span><output id="sw-r-out" for="sw-r">3.8300</output></label>
+      <input id="sw-r" type="range" min="2.8" max="4" step="0.0001" value="3.83">
+      <div class="sw-presets" role="group" aria-label="Presets">
+        <button type="button" data-r="2.9">Fixed · 2.9</button>
+        <button type="button" data-r="3.3">Period 2 · 3.3</button>
+        <button type="button" data-r="3.5">Period 4 · 3.5</button>
+        <button type="button" data-r="3.83">Period 3 · 3.83</button>
+        <button type="button" data-r="3.96">Chaos · 3.96</button>
+        <button type="button" data-r="4">Shift · 4</button>
+      </div>
+
+      <div class="sw-bif" id="sw-bif-frame"><canvas id="sw-bif" aria-label="Bifurcation diagram. Click or drag to choose r."></canvas></div>
+      <p class="sw-hint">Drag the diagram to choose r. Blue is x &gt; ½, pink is x &lt; ½.</p>
+
+      <div class="sw-word">
+        <p class="sw-word-title">Fold word → Collatz</p>
+        <p id="sw-bits" class="sw-bits" aria-label="Fold word"></p>
+        <p id="sw-collatz" class="sw-collatz"></p>
+      </div>
+
+      <dl class="sw-readouts">
+        <div><dt>Regime</dt><dd id="sw-regime">–</dd></div>
+        <div><dt>Lyapunov λ</dt><dd id="sw-lyap">–</dd></div>
+        <div><dt>Roughness max|∇ω|</dt><dd id="sw-rough">–</dd></div>
+        <div><dt>Enstrophy</dt><dd id="sw-enst">–</dd></div>
+      </dl>
+
+      <div class="sw-pair">
+        <div><label class="sw-field" for="sw-nu"><span>Viscosity ν</span><output id="sw-nu-out" for="sw-nu">2.0e-5</output></label><input id="sw-nu" type="range" min="-5.3" max="-2" step="0.01" value="-4.7"></div>
+        <div><label class="sw-field" for="sw-count"><span>Flock</span><output id="sw-count-out" for="sw-count">24</output></label><input id="sw-count" type="range" min="6" max="48" step="1" value="24"></div>
+      </div>
+    </aside>
+  </section>
+  <noscript><p>The flock and the fluid need JavaScript. The rules and source notes below remain readable.</p></noscript>
+
+  <details class="ix-notes"><summary>Rules, exact statements &amp; sources</summary>
+    <p class="ix-equation">xₙ₊₁ = r·xₙ(1 − xₙ) · x = (1 − cos φ)/2 · T(x) = x/2 or (3x + 1)/2 · ωₜ + u·∇ω = ν∆ω</p>
+    <ul>
+      <li><strong>Flight.</strong> A swallow's lane across the band is its current xₙ, and it applies the map once at each of six gates per lap. Its wing dihedral follows 1 − 2x, the slope of the map divided by r, so the wings lie flat on the crease x = ½. The half-twist sends x to 1 − x after one lap. Since r·x(1 − x) is unchanged by that swap, the next lane is the same on both laps: the map lives on the Möbius band.</li>
+      <li><strong>Unfold.</strong> The band is drawn as a flattened tube. Opening it to a round tube turns a lane x into two skin points at angles ±φ with x = (1 − cos φ)/2; the band's two faces become the two halves of the donut skin. For r = 4 this substitution gives φ → 2φ exactly, the angle-doubling map, which shifts binary digits.</li>
+      <li><strong>Collatz dictionary.</strong> The fold word records bₙ = 1 when xₙ &gt; ½ and 0 otherwise. Reading 1 as "odd" and 0 as "even" for T, a word of period p with m ones is the parity pattern of exactly one rational cycle, starting at x = c/(2ᵖ − 3ᵐ). Examples computed live: the fixed point gives −1; the two-cycle past r = 1 + √5 gives 1 → 2; the period-three window gives −5 → −7 → −10 and, past its superstable point, 1/5 → 4/5 → 2/5. An aperiodic word of length 16 names one residue mod 2¹⁶ (Terras 1976). At r = 4 every finite word is flown by some orbit.</li>
+      <li><strong>Navier–Stokes.</strong> The donut skin is a periodic rectangle, 256 × 128 cells. Each swallow's wake is deposited as vorticity one cell wide, positive on one face and negative on the other, with the sign changing at the dashed seam (a one-sided band has no global choice of face). From act 3 the field evolves by the two-dimensional incompressible Navier–Stokes equation: exact Fourier Poisson solve and viscous decay, Arakawa transport, Adams–Bashforth stepping. The swallows become tracers moved by the computed velocity.</li>
+      <li><strong>Smoothness.</strong> A vortex sheet is rough initial data: its gradient is as large as the grid can hold. In two dimensions on the torus the solution is smooth for every t &gt; 0 (Leray, Ladyzhenskaya), and the roughness readout falls as viscosity acts; the Ocean act raises ν to 4·10⁻³ to show it quickly. In three dimensions the same question is the open Clay problem.</li>
+      <li><strong>Chosen.</strong> Six gates per lap, wake strength, tube radius 1 and ring radius 2, the grid, and the small spectral filter at the grid scale are choices of this model.</li>
+    </ul>
+    <p>Sources: <a href="https://doi.org/10.4064/aa-30-3-241-252">Terras, A stopping time problem on the positive integers (1976) ↗</a> · <a href="https://doi.org/10.2307/2322189">Lagarias, The 3x + 1 problem and its generalizations (1985) ↗</a> · <a href="https://doi.org/10.1016/0021-9991(66)90015-5">Arakawa, Computational design for long-term numerical integration (1966) ↗</a> · <a href="https://www.claymath.org/millennium/navier-stokes-equation/">Clay problem statement ↗</a></p>
+    <p class="ix-source-code">Earlier versions kept: <a href="logistic-period-three.html">Gemini's two-panel period-three window</a> · <a href="sources/gemini-logistic-original.js.txt">Gemini's original topic script</a> · <a href="sources/neon-mobius-swallows-excerpt.html.txt">Neon's Möbius origami swallows (supplied excerpt)</a> · <a href="sources.json">source inventory</a>.</p>
+  </details>
+  <footer class="ix-footer"><a href="index.html?topic=logistic">All interactive contributions</a><a href="../index.html#atlas?entry=logistic-quarter-turn">Logistic identity in the Atlas</a><a href="logistic-period-three.html">Period-three window (original view)</a></footer>
 </main>
 </body>
 </html>

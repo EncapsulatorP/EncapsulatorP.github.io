@@ -11,6 +11,7 @@
   },
   "scripts": {
     "check:reader": "node atlas/verify_reader.cjs",
+    "check:logistic": "node interactive/verify_logistic.cjs",
     "export:gif": "node atlas/export_gif.cjs"
   }
 }

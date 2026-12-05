@@ -57,14 +57,18 @@
       "status": "selected",
       "topic": "logistic",
       "route": "logistic.html",
-      "evidenceClass": "Finite numerical sample",
-      "boundary": "A finite parameter grid and transient cutoff can hide narrow windows or slow approach. Preset names orient the reader; the HUD gives sample counts rather than a hard-coded stability verdict.",
+      "evidenceClass": "Exact map · computed fluid",
+      "boundary": "The map, the x ↔ 1 − x symmetry, the angle-doubling form at r = 4 and the Collatz parity dictionary are exact. The fluid is a 256 × 128 numerical solution of 2D Navier–Stokes; gates, wake strength and grid are chosen.",
       "adaptation": [
         "Remove hard-coded stability classifications.",
         "Label recorded orbit by its actual iterations51–150.",
-        "Keep source sampling choices explicit; preserve bifurcation and orbit panels."
+        "Keep source sampling choices explicit; preserve bifurcation and orbit panels.",
+        "5 Dec 2026: the route now opens Logistic swallows (Neon’s Möbius origami flock joined to the map, a Collatz parity dictionary and a Navier–Stokes flow). The two-panel period-three window is kept unchanged at logistic-period-three.html."
       ],
-      "originalTopicScript": "sources/gemini-logistic-original.js.txt"
+      "originalTopicScript": "sources/gemini-logistic-original.js.txt",
+      "originalView": "logistic-period-three.html",
+      "relatedSource": "sources/neon-mobius-swallows-excerpt.html.txt",
+      "checks": "verify_logistic.cjs"
     },
     {
       "sha256": "e1e8eb202d3ee1066c1e268cad52799d94f8d11a69ba6200225be3a7e98f350e",
