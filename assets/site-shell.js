@@ -1,7 +1,8 @@
 /* Shared navigation and layout for standalone pages and Atlas rooms. */
 const sections = [
   ['home', 'Home', './'],
-  ['map', 'Map', 'map/'],
+  ['map', 'Search', 'map/'],
+  ['interactive', 'Interactives', 'interactive/'],
   ['atlas', 'Atlas', '#atlas'],
   ['treasure', 'Treasure Hunt', 'treasure-hunt/'],
   ['evidence', 'Evidence', 'evidence/']
@@ -18,6 +19,7 @@ const rooms = [
   ]],
   ['Read and follow the work', [
     ['atlas-contents', 'Atlas contents', 'atlas/README.html#contents'],
+    ['grassmannian', 'Grassmannian Moonshine', 'atlas/grassmannian-moonshine.html'],
     ['buried-chat-stories', 'Pirate Chest', '#pirate-chest'],
     ['paper-table', 'Paper workbench', '#paper-table'],
     ['lemmas', 'Hibernating Lemmas', '#lemmas'],
@@ -36,7 +38,7 @@ function currentLocation(root) {
   if (path.startsWith('planning/')) return { room: 'pirates-plan' };
   if (path.startsWith('atlas/')) return { page: 'atlas' };
   if (path.startsWith('recaman/')) return { room: 'recaman' };
-  if (path.startsWith('interactive/')) return { room: 'interactive' };
+  if (path.startsWith('interactive/')) return { page: 'interactive' };
   if (path) return {};
   const fragment = location.hash.slice(1).split('?')[0];
   if (['paper-table', 'paper-atlas', 'atlas-credits'].includes(fragment)) {
@@ -60,7 +62,7 @@ export async function mountSiteShell(assets) {
 
   const stylesheet = document.createElement('link');
   stylesheet.rel = 'stylesheet';
-  stylesheet.href = new URL('site-shell.css?v=violet-unify-1', assets);
+  stylesheet.href = new URL('site-shell.css?v=discovery-20261205', assets);
   const styled = new Promise(resolve => {
     stylesheet.addEventListener('load', () => resolve(true), { once: true });
     stylesheet.addEventListener('error', () => resolve(false), { once: true });
