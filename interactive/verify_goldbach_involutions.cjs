@@ -20,5 +20,7 @@ for (let M = 4; M <= 5000; M += 2) {
 assert.strictEqual(noPair.length, 0);
 assert.deepStrictEqual(noBoth, [4, 94, 96, 98, 400, 402, 404, 514, 516, 518, 784, 786, 788, 904, 906, 908, 1114, 1116, 1118, 1144, 1146, 1148, 1264, 1266, 1268, 1354, 1356, 1358, 3244, 3246, 3248, 4204, 4206, 4208]);
 assert.deepStrictEqual(noDbl6, [6, 96, 402, 516, 786, 906, 1116, 1146, 1266, 1356, 3246, 4206]);
+// the one exception to 'a prime dividing 2N has no partner': N itself when N is prime
+assert(P(13) && counts(26).G >= 1 && P(26 - 13));
 assert.strictEqual(rule, ruleAll); assert.strictEqual(ruleAll, 1666); assert.strictEqual(forced, 0); assert.strictEqual(split, 2495);
 console.log('gluing gap', glue.toExponential(1), '| wrong-shift gap', wrong.toFixed(2), '| 210 → 19 pairs, 12 double-twins | no twin-prime pair at', noBoth.length, 'numbers | no double-twin at', noDbl6.length, 'multiples of 6 | 3,5 rule', rule + '/' + ruleAll, '\nALL OK');

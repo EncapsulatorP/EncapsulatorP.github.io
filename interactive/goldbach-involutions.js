@@ -611,7 +611,7 @@
             if (ln.g) {
               const fb = evalManifoldFrame(ln.u + Math.PI * 2, -ln.v, state.lambda);
               const b = addOrigamiBird(triList, normalList, fb, 0.12, ln.phase + 1.1, false, false, 0.9);
-              loneChords.push([a, b]);
+              if (state.showChords) loneChords.push([a, b]);
             } else if (state.showGhosts) {
               ghostList.push(evalManifoldPos(ln.u + Math.PI * 2, -ln.v, state.lambda));
             }
@@ -978,9 +978,13 @@
 
         if (twinSwarms.length > 0) {
           const lead = twinSwarms[0];
-          // The normal comes back inverted after one lap of u and restored after two.
-          const isDorsal = (lead.u % (Math.PI * 4)) < Math.PI * 2;
-          hudParity.textContent = isDorsal ? "+N · lap 1 (Blue)" : "−N · lap 2 (Violet)";
+          // Lap of u is always counted. The normal returns inverted after one lap only on the Klein bottle;
+          // on the torus it returns unchanged, and in between the two laps are different sheets.
+          const lap2 = (lead.u % (Math.PI * 4)) >= Math.PI * 2;
+          const isDorsal = !(lap2 && state.lambda > 0.98);
+          hudParity.textContent = !lap2 ? "+N · lap 1 (Blue)"
+            : state.lambda > 0.98 ? "−N · lap 2, inverted on K² (Violet)"
+            : state.lambda < 0.02 ? "+N · lap 2, unchanged on T²" : "lap 2 · second sheet";
           hudParity.className = "hud-v " + (isDorsal ? "cobalt" : "amber");
         }
 
@@ -1028,7 +1032,8 @@
         out.push(row(c.dbl ? "holds" : "breaks", `<strong>Double-twin.</strong> ${c.dbl} double-twin pair${c.dbl === 1 ? "" : "s"}.${why}`));
         const forced = []; for (let p = 2; p < twoN; p++) if (isPrime[p] && twoN % p === 0 && twoN !== 2 * p) forced.push(p);
         let free = 0; for (let p = 3; p < twoN; p++) if (isPrime[p] && twoN % p !== 0 && !isPrime[twoN - p]) free++;
-        out.push(row("rule", `<strong>Forced lone birds.</strong> The primes dividing ${twoN} are <span class="num">${forced.join(", ")}</span>; none can have a partner, because p divides ${twoN} − p. ` +
+        const selfPair = isPrime[twoN / 2] ? ` The exception is the midpoint: ${twoN / 2} is prime and pairs with itself, ${twoN / 2} + ${twoN / 2}.` : "";
+        out.push(row("rule", `<strong>Forced lone birds.</strong> The primes dividing ${twoN}, apart from the midpoint, are <span class="num">${forced.join(", ")}</span>; none can have a partner, because p divides ${twoN} − p, which is larger than p.${selfPair} ` +
           `${free} other prime${free === 1 ? " has" : "s have"} a composite mirror with no such reason.`));
         const broken = activeData.twinPairs.filter((tp) => isPrime[twoN - tp.p] !== isPrime[twoN - tp.p2]);
         out.push(row("rule", `<strong>Split twins.</strong> A twin pair keeps both partners exactly when it belongs to a double-twin. Here ` + (broken.length
@@ -1057,7 +1062,7 @@
           row("breaks", `<strong>Pair of twin primes.</strong> Breaks at ${noBoth.length} numbers, 4 and then eleven triples: ${list(noBoth)}. The last is 4208. This is the published list (OEIS A007534, without its entry 2); Dubner's conjecture is that there are no more.`) +
           row("rule", `<strong>Double-twin, 6 not dividing 2N.</strong> Exact rule: one exists exactly when 2N − 5 and 2N − 3 are twins, paired with the twins 3 , 5. The rule matched ${ruleOk} of ${ruleOk + ruleBad} cases.`) +
           row("breaks", `<strong>Double-twin, 6 dividing 2N.</strong> Breaks at ${noDbl6.length} of 833 multiples of 6: ${list(noDbl6)}. Each is the middle of a triple above.`) +
-          row(forcedBad ? "breaks" : "holds", `<strong>Forced lone birds.</strong> ${forcedBad} exceptions: a prime dividing 2N never has a partner. This one is a theorem.`) +
+          row(forcedBad ? "breaks" : "holds", `<strong>Forced lone birds.</strong> ${forcedBad} exceptions: a prime dividing 2N has no partner, except N itself when N is prime (N + N). This one is a theorem.`) +
           row("rule", `<strong>Split twins.</strong> At ${2499 - coupled} of 2,499 even numbers at least one twin pair splits: one bird finds a partner and its twin does not. A pair stays whole exactly when it belongs to a double-twin.`);
       }
 
@@ -1135,6 +1140,7 @@
       let dragging3D = false, lastX = 0, lastY = 0, pinchDist = 0;
 
       viewportStage.addEventListener("pointerdown", (e) => {
+        if (e.target && e.target.closest && e.target.closest("button")) return;   // camera buttons keep their own clicks
         if (state.swallowCam) return;
         dragging3D = true;
         lastX = e.clientX; lastY = e.clientY;
