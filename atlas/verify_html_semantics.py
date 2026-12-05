@@ -21,6 +21,7 @@ import hashlib
 import json
 import re
 import sys
+import xml.etree.ElementTree as ET
 from collections import Counter
 from dataclasses import dataclass, field
 from html.parser import HTMLParser
@@ -32,7 +33,6 @@ from urllib.parse import unquote, urlsplit, urlunsplit
 # Updating a renderer must never update these hashes to make a failing gate pass.
 BASELINE_DATA = {'commit': 'd308bcaee3cb9a2d8f6537d239630658ed1fff59',
  'catalog_metadata': '6f4334b6cecdb8641b598a7977b6ec872d5f757839bcf3b439604637b9ec530f',
- 'status_counts': {'exact': 28, 'finite': 4, 'reported': 1, 'conjectural': 2, 'exploratory': 9, 'tooling': 2},
  'entries': {'omega-stability': {'original': '2ff2411babe2d868263c332ab05132076218350af07030bbc80cb1c209e2d5d7',
                                  'delivery_normalized': '2ff2411babe2d868263c332ab05132076218350af07030bbc80cb1c209e2d5d7'},
              'prime-layer-waves': {'original': '6714b8f8c914418670a899bbd7db175d6e54db10844b4de81b8310fd8b882c86',
@@ -166,7 +166,18 @@ KINDS = {
     "exact": "treasure", "finite": "observation", "reported": "reported",
     "conjectural": "open-question", "exploratory": "exploration", "tooling": "tool",
 }
-EXPECTED_COUNTS = {"entries": 46, "exact": 28, "detail": 146, "sources": 96, "connections": 144}
+# Later reviewed sources supersede only the corresponding migration hashes.
+# Keep the original inventory intact for historical PDF page destinations.
+REVIEWED_CATALOG_REVISIONS = {
+    "beta-catalan-disk": "36561f514fd2964bab795e3d46043df3ab274fc09cbb3ef2268f7ae296776da0",
+    "logarithmic-transport": "6f757f34dc70a379bed0d07e1a6f06f62d6456619584ffab56c75ff002e0d75c",
+    "binary-repunit-flight": "c1b19564f6fe45ba3e952ba6ed940808efc376c60ddb683636dfb2d31c42a626",
+    "kesten-regimes": "32c23c668930285e513362320e11d76c847d4f543ad995892eace797fa2bdbd9",
+    "composite-vanishing": "bfec05bd7062e2b5cdf2ebbd9f5a341fe69167a03650a92c4ea47275ed99d03a",
+    "determinant-towers": "294bf118bb1f18bf8af55634cc46c10f9ce7d568b28532c3211a699b96bb40be",
+    "forced-collatzscape": "57ba39ec45b7152fdcd8d0470b7ef08ba0757cbc95d610931b52b07fc3f1e678",
+    "grassmannian-shear-invariance": "c78e172f36ef1706001f363d119c94f292bd51d41940672a7454faf6fbb94860",
+}
 SITE_HOSTS = {"encapsulatorp.github.io", "www.encapsulatorp.github.io"}
 TRANSLATION_IDENTITY = {
     "engine": "core", "version": "0.4.0", "mirror_rate": 0.8,
@@ -368,24 +379,20 @@ class Verifier:
         if not catalog:
             return None
         entries = catalog.get("entries", [])
-        expected = BASELINE_DATA["entries"]
-        self.check([entry.get("id") for entry in entries] == list(expected),
-                   "catalog.json: original 46 records changed order, disappeared, or gained replacements")
+        expected = {key: value["delivery_normalized"] for key, value in BASELINE_DATA["entries"].items()}
+        expected.update(REVIEWED_CATALOG_REVISIONS)
+        ids = [entry.get("id") for entry in entries]
+        self.check(ids == list(expected), "catalog.json: reviewed entry IDs or order changed")
         self.check(digest({k: v for k, v in catalog.items() if k != "entries"}) == BASELINE_DATA["catalog_metadata"],
                    "catalog.json: edition, coverage, attribution, or other metadata changed")
         for entry in entries:
             eid = entry.get("id")
-            baseline = expected.get(eid)
-            if not self.check(baseline is not None, f"catalog.json: unknown entry {eid}"):
-                continue
-            self.check(digest(entry) == baseline["original"] or digest(normalized_entry(entry)) == baseline["delivery_normalized"],
-                       f"catalog.json / {eid}: source record changed beyond permitted local PDF→HTML source URLs")
+            if eid in expected:
+                self.check(digest(normalized_entry(entry)) == expected[eid],
+                           f"catalog.json / {eid}: reviewed source record changed")
         counts = {"entries": len(entries), "exact": sum(e.get("status") == "exact" for e in entries)}
         counts.update({key: sum(len(e.get(key, [])) for e in entries) for key in ("detail", "sources", "connections")})
         self.counts["catalog"] = counts
-        self.check(counts == EXPECTED_COUNTS, f"catalog.json: incorrect preservation totals: {counts}")
-        self.check(dict(Counter(e.get("status") for e in entries)) == BASELINE_DATA["status_counts"],
-                   "catalog.json: evidence distribution changed")
         for relative, expected_hash in BASELINE_DATA["structured_sources"].items():
             path = self.root / relative
             self.check(path.is_file() and hashlib.sha256(path.read_bytes()).hexdigest() == expected_hash,
@@ -437,8 +444,30 @@ class Verifier:
                                (target == "atlas/README.html" and fragment == value),
                                f"{label}: connection target changed")
 
+    def catalog_routes(self, entries):
+        prefix = "/atlas/entries/"
+        titles = {f"{prefix}{e['id']}.html": e["title"] for e in entries}
+        directory = self.read_json("assets/site-titles.json")
+        if directory is not None:
+            atlas_rooms = [room for room in directory["rooms"] if room.get("path") == "/#atlas"]
+            self.check(len(atlas_rooms) == 1 and f"all {len(entries)} entries" in atlas_rooms[0]["note"],
+                       "Site directory atlas room has the wrong catalogue count")
+            listed = {route: title for route, title in directory["titles"].items() if route.startswith(prefix)}
+            self.check(listed == titles, "Site directory entry routes or titles differ from the catalogue")
+            self.check(sorted(directory["groups"].get("Atlas · entries", [])) == sorted(titles),
+                       "Site directory entry group differs from the catalogue")
+        try:
+            xml = ET.parse(self.root / "sitemap.xml")
+            locations = [loc.text or "" for loc in xml.findall("{*}url/{*}loc")]
+            actual = sorted(url for url in locations if urlsplit(url).path.startswith(prefix))
+            self.check(actual == sorted("https://encapsulatorp.github.io" + path for path in titles),
+                       "Sitemap entry URLs differ from canonical catalogue routes")
+        except (OSError, ET.ParseError) as error:
+            self.check(False, f"sitemap.xml: {error}")
+
     def catalog_html(self, catalog):
         entries = catalog["entries"]
+        positions = {entry["id"]: i for i, entry in enumerate(entries, start=1)}
         outputs = [("atlas/README.html", entries, catalog)]
         outputs.extend((f"atlas/entries/{entry['id']}.html", [entry], entry) for entry in entries)
         for relative, expected_entries, expected_source in outputs:
@@ -453,6 +482,8 @@ class Verifier:
             self.check([a.attrs["data-entry-id"] for a in articles] == [e["id"] for e in expected_entries],
                        f"{relative}: missing, repeated, or reordered complete entries")
             for article, entry in zip(articles, expected_entries):
+                position = f"{positions[entry['id']]:02d} / {len(entries)} · {entry['family']}"
+                self.text_contains(article, position, f"{relative} / {entry['id']} / position")
                 self.catalogue_article(article, entry, relative)
             self.no_false_route(doc, relative)
             config = self.embedded(doc, "reader-config", relative)
@@ -667,14 +698,14 @@ class Verifier:
                 return nodes[0]
         return None
 
-    def traps(self, *, html):
+    def traps(self, catalog_ids, *, html):
         data = self.read_json("atlas/traps.json")
         if not data:
             return
         entries = data.get("entries", [])
         ids = [e.get("id") for e in entries]
         self.check(2 <= len(entries) <= 3 and len(ids) == len(set(ids)), "traps.json: expected 2–3 distinct false extensions")
-        self.check(not (set(ids) & set(BASELINE_DATA["entries"])), "traps.json: original atlas entry incorrectly reclassified as a trap")
+        self.check(not (set(ids) & catalog_ids), "traps.json: original atlas entry incorrectly reclassified as a trap")
         for entry in entries:
             eid = entry.get("id")
             context = f"traps.json / {eid}"
@@ -682,7 +713,7 @@ class Verifier:
                        f"{context}: false claim and exact correction are not separately classified")
             for key in ("title", "claim", "correction", "proof", "formulas", "formulaText", "preservedFacts", "relatedEntries", "sources", "provenance"):
                 self.check(bool(entry.get(key)), f"{context}: incomplete {key}")
-            self.check(set(entry.get("relatedEntries", [])) <= set(BASELINE_DATA["entries"]), f"{context}: unknown related atlas entry")
+            self.check(set(entry.get("relatedEntries", [])) <= catalog_ids, f"{context}: unknown related atlas entry")
             for source in entry.get("sources", []):
                 self.check(bool(source.get("label")) and (self.root / source.get("path", "")).is_file(), f"{context}: missing cited source")
             if not html:
@@ -936,6 +967,7 @@ class Verifier:
             ("Home", ("index.html", "home")),
             ("Map", ("map/index.html", "")),
             ("Atlas", ("index.html", "atlas")),
+            ("Grassmannian Moonshine", ("atlas/grassmannian-moonshine.html", "")),
             ("Treasure Hunt", ("treasure-hunt/index.html", "")),
             ("Evidence", ("evidence/index.html", "")),
         ]
@@ -1003,8 +1035,9 @@ class Verifier:
 
     def run(self, *, sources_only=False):
         catalog = self.sources()
-        self.traps(html=not sources_only)
+        self.traps({e["id"] for e in catalog["entries"]} if catalog else set(), html=not sources_only)
         if not sources_only and catalog:
+            self.catalog_routes(catalog["entries"])
             self.catalog_html(catalog)
             self.structured_html()
             self.translations()

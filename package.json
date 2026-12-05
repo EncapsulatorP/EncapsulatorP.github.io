@@ -10,7 +10,7 @@
     "@napi-rs/canvas": "0.1.100"
   },
   "scripts": {
-    "check:reader": "node atlas/verify_reader.cjs",
+    "check:reader": "python3 atlas/build_catalog.py --check && node atlas/verify_reader.cjs",
     "export:gif": "node atlas/export_gif.cjs"
   }
 }

@@ -1482,6 +1482,42 @@ window.ENCAPSULATOR_ATLAS = {
       ],
       "promoted": "Gemini · visual contribution",
       "keyFormula": "Subtract when legal; otherwise add. Finite gaps are not permanent holes."
+    },
+    {
+      "id": "grassmannian-shear-invariance",
+      "title": "A shear changes the frame, not the Grassmannian shadow",
+      "family": "Dynamics & geometry",
+      "status": "exact",
+      "origin": "Alpha-decoupling and prime towers · Gemini / EncapsulatorP · 1 December 2026",
+      "summary": "A determinant-one shear preserves the exterior product of two spanning vectors. For centered inverse arithmetic flights, the dyadic log correction supplies the geometric opening.",
+      "formula": "u = Hk, v = H log n, H = I − 11ᵀ/4\nu ∧ (v + εu) = u ∧ v = Hk ∧ Hr\np₁₂p₃₄ − p₁₃p₂₄ + p₁₄p₂₃ = 0\nr(k) = log(1 − 2^(−k)/137)",
+      "why": "Separate intrinsic subspace geometry from affine and framed data, then explore genuinely nonlinear positional deformations.",
+      "detail": [
+        "For independent vectors u,v in ℝ⁴ and any real ε, bilinearity and u ∧ u = 0 give the shear identity. The six Plücker coordinates are unchanged, so the projective plane is unchanged.",
+        "For four distinct positive odd exponents, nₖ = (137·2ᵏ−1)/3 and log nₖ = log(137/3) + k log 2 + r(k). Mean-centering removes the constant and wedging with Hk removes the linear term. Strict concavity of r as a real function of k ensures independence for distinct exponents.",
+        "Both centered vectors lie in the three-dimensional sum-zero hyperplane; the resulting plane lies in Gr(2,3) inside Gr(2,4). The affine lift retains the logarithmic anchor and frame slope separately.",
+        "The exact convergent expansion is r(k) = −Σⱼ≥₁ 2^(−jk)/(j·137ʲ). The reciprocal alpha expansion is α = (1/137) Σⱼ≥₀(−ε)ʲ for ε=(α⁻¹−137)/137 and |ε|<1."
+      ],
+      "next": "Compare nonlinear dyadic and triadic perturbations, principal-angle trajectories and ranked geometric shadows; construct analogous observables for Newton triangulation.",
+      "sources": [
+        {
+          "label": "Grassmannian research collection",
+          "url": "https://encapsulatorp.github.io/atlas/grassmannian-moonshine.html"
+        },
+        {
+          "label": "Alpha-decoupling and ranked prime towers",
+          "url": "https://encapsulatorp.github.io/atlas/grassmannian-alpha.html"
+        },
+        {
+          "label": "Four-dimensional inverse-flight laboratory",
+          "url": "https://encapsulatorp.github.io/atlas/grassmannian-inverse-flights.html"
+        }
+      ],
+      "connections": [
+        "logarithmic-transport",
+        "determinant-towers"
+      ],
+      "keyFormula": "u ∧ (v + εu) = u ∧ v"
     }
   ]
 };

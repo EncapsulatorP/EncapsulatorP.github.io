@@ -14,10 +14,13 @@ const checks=[];function pass(name,detail){checks.push({name,status:'PASS',detai
 (async()=>{
  const logoPath=path.join(ASSETS,'logo-encapsulatorp-512.png'),logoImage=await loadImage(logoPath);assert.equal(crypto.createHash('sha256').update(fs.readFileSync(logoPath)).digest('hex'),'9b28152f5f5f8e59f0b1a6e24e31cc8191ec46097a4ab5bbbb80d7441e194d27');
  const common={createCanvas,logoImage,readHoldMs:3500,readPerWordMs:0};
- const entryFiles=fs.readdirSync(path.join(ATLAS,'entries')).filter(n=>n.endsWith('.html'));assert.equal(entryFiles.length,46,'The current atlas must retain all 46 entry pages.');
+ const catalog = JSON.parse(fs.readFileSync(path.join(ATLAS, 'catalog.json'), 'utf8'));
+ const entryFiles = fs.readdirSync(path.join(ATLAS, 'entries')).filter(name => name.endsWith('.html')).sort();
+ const expectedFiles = catalog.entries.map(entry => entry.id + '.html').sort();
+ assert.deepStrictEqual(entryFiles, expectedFiles, 'Reader filenames must match the canonical catalogue IDs.');
  let blocks=0,pages=0;
  for(const name of entryFiles){const config=readConfig(path.join(ATLAS,'entries',name)),plan=A.buildGifPlan(config,common);assert.equal(plan.inputBlockCount,config.gifBlocks.filter(b=>String(b.text||'').trim()||b.image).length);blocks+=plan.inputBlockCount;pages+=plan.pages.length;for(const page of plan.pages)for(const chunk of page.chunks){if(chunk.keepTogether){assert.equal(chunk.wordStart,0);assert.equal(chunk.wordEnd,chunk.wordTotal)}assert(chunk.y+chunk.height<=plan.height-plan.padding-plan.footerHeight+.1);if(A.evidenceKind(chunk.status)==='neutral')assert.equal(chunk.kind,'neutral')}}
- pass('Real 46-entry GIF pagination retains every block',blocks+' blocks across '+pages+' bounded pages');
+ pass(`GIF pagination retains every block across ${entryFiles.length} catalogue entries`,blocks+' blocks across '+pages+' bounded pages');
  const full=readConfig(path.join(ATLAS,'README.html')),plan=A.buildGifPlan(full,common);assert.equal(plan.inputBlockCount,full.gifBlocks.filter(b=>String(b.text||'').trim()||b.image).length);for(const coverage of plan.coverage){let end=0;for(const part of coverage.parts){assert.equal(part.start,end);end=part.end}assert.equal(end,coverage.words)}pass('Full atlas GIF has contiguous complete coverage',plan.inputBlockCount+' blocks, '+plan.pages.length+' pages');
  assert(['exploratory','conjectural','conditional','numerical'].every(s=>A.evidenceKind(s)==='neutral'));assert(!fs.readFileSync(path.join(ASSETS,'atlas-reveal.js'),'utf8').includes('Math.random'));pass('Evidence classification is deterministic and uncertainty stays neutral');
  const tower=readConfig(path.join(ATLAS,'proofs','alternating-towers.html')),trap=readConfig(path.join(ATLAS,'traps','logistic-global-identity.html'));

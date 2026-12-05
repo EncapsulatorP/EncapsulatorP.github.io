@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "title": "Traps: the claim and the correction",
-  "scope": "These challenges isolate false extensions. Their related proofs, identities and exact counterexamples retain their own evidence status. None of the 46 atlas entries is reclassified as a trap.",
+  "scope": "These challenges isolate false extensions. Their related proofs, identities and exact counterexamples retain their own evidence status. All catalogue entries retain their original classifications.",
   "entries": [
     {
       "id": "logistic-global-identity",
