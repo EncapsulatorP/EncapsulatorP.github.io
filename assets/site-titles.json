@@ -83,12 +83,14 @@
   "/interactive/threshold.html": "Threshold branching · Gemini",
   "/interactive/torus.html": "Bitemporal torus · Gemini",
   "/interactive/twin-torus.html": "Twin primes on a torus · Zolton · Claude",
+  "/interactive/goldbach-involutions.html": "Goldbach involutions · Neon · Zolton · Claude",
   "/interactive/zeta-branching.html": "Zeta branching · Zolton · Claude",
   "/map/": "Map",
   "/planning/room.html": "Pirates Plan",
   "/recaman/": "Recamán · around the gaps",
   "/treasure-hunt/": "Valid proofs & surviving arguments",
-  "/treasure-hunt/quest/": "Zebracorn crew · the flat tangent hides a cubic"
+  "/treasure-hunt/quest/": "Zebracorn crew · the flat tangent hides a cubic",
+  "/treasure-hunt/swallow-duels/": "The swallow duels · twin-prime swallows on T² → K²"
  },
  "rooms": [
   {
@@ -176,6 +178,7 @@
    "/interactive/threshold.html",
    "/interactive/torus.html",
    "/interactive/twin-torus.html",
+   "/interactive/goldbach-involutions.html",
    "/interactive/zeta-branching.html",
    "/map/",
    "/planning/room.html",
@@ -257,7 +260,8 @@
    "/atlas/treasure-hunt-guide.html"
   ],
   "Treasure hunt": [
-   "/treasure-hunt/quest/"
+   "/treasure-hunt/quest/",
+   "/treasure-hunt/swallow-duels/"
   ]
  }
 }
