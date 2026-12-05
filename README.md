@@ -32,7 +32,7 @@ The other rooms have fresh entrances and working views of the mathematics:
 - [Subject map and repositories](https://encapsulatorp.github.io/#archive): browse mathematics by subject, with a separate shelf explaining the scope of physics explorations.
 
 Atlas Spark's content and its own CSS/JavaScript are preserved. The collection
-now has 46 entries; the two Cabinet views deepen existing threads. See the
+now has <!--atlas:entries-->47 entries; the two Cabinet views deepen existing threads. See the
 [edition notes and checks](atlas/living-rooms.md) and
 [Cabinet formulas and provenance](atlas/cabinet-notes.md).
 
@@ -47,7 +47,7 @@ now has 46 entries; the two Cabinet views deepen existing threads. See the
 | [Catalan’s beta disk](https://encapsulatorp.github.io/#atlas?entry=beta-catalan-disk) | Exact coordinates and operator evaluation, with the zero-location question kept explicit |
 | [Abel orbit signature](https://encapsulatorp.github.io/#atlas?entry=abel-orbit-signature) | A proved asymptotic characterization of the standard Collatz orbit outcomes |
 
-**21 November 2026 edition:** 46 entries in five families. Twenty-eight entries
+**21 November 2026 edition:** <!--atlas:entries-->47 entries in <!--atlas:families-->5 families. <!--atlas:exact-->29 entries
 contain exact identities or written arguments; the remainder are finite
 observations, reported computations, exploratory constructions, conjectural
 directions and research tooling. These are evidence labels, not claims that all
@@ -113,10 +113,15 @@ Edit [atlas/catalog.json](atlas/catalog.json), then rebuild the complete reading
 python3 atlas/build_reading_site.py
 ```
 
-This validates IDs, evidence labels, source URLs and related threads. It rebuilds
-all 46 complete HTML entries, the full `atlas/README.html`, the Markdown source,
+When adding or removing entry routes, run `python3 assets/build_sitemap.py` after
+generating the readers to refresh the sitemap and site directory.
+`python3 atlas/build_catalog.py --check` compares the browser data, Markdown
+reading copy and public counts with the catalogue without writing files.
+
+The build validates IDs, evidence labels, source URLs and related threads. It rebuilds
+all individual HTML entries, the full `atlas/README.html`, the Markdown source,
 and the existing browser catalogue. The original evidence labels are preserved:
-28 exact entries; finite, reported, conjectural, exploratory and tooling entries
+exact, finite, reported, conjectural, exploratory and tooling entries
 keep their own stated scope.
 
 The reading edition uses white pages and an azure / sapphire / cyan / indigo /

@@ -4,6 +4,14 @@ on:
   push:
     paths:
       - 'atlas/**'
+      - 'assets/research-atlas*.js'
+      - 'assets/build_sitemap.py'
+      - 'assets/site-titles.json'
+      - 'assets/ask/index.json'
+      - 'tools/build_ask_index.py'
+      - 'sitemap.xml'
+      - 'README.md'
+      - 'llms.txt'
       - 'assets/atlas-*.js'
       - 'assets/atlas-*.css'
       - 'assets/logo-encapsulatorp-*.png'
@@ -16,6 +24,14 @@ on:
   pull_request:
     paths:
       - 'atlas/**'
+      - 'assets/research-atlas*.js'
+      - 'assets/build_sitemap.py'
+      - 'assets/site-titles.json'
+      - 'assets/ask/index.json'
+      - 'tools/build_ask_index.py'
+      - 'sitemap.xml'
+      - 'README.md'
+      - 'llms.txt'
       - 'assets/atlas-*.js'
       - 'assets/atlas-*.css'
       - 'assets/logo-encapsulatorp-*.png'
@@ -43,8 +59,12 @@ jobs:
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Check reader links, source content and evidence labels
         run: python3 atlas/verify_html_semantics.py
-      - name: Check playback and complete GIF exports
-        run: node atlas/verify_reader.cjs
+      - name: Check catalogue copies, playback and complete GIF exports
+        run: npm run check:reader
+      - name: Check searchable excerpts against the readers
+        run: |
+          python3 tools/build_ask_index.py
+          git diff --exit-code --stat -- assets/ask/index.json
       - name: Parse the browser components
         run: |
           node --check assets/atlas-gif.js

@@ -244,7 +244,7 @@
   var script = document.currentScript;
   var assetBase = script && script.src ? script.src.replace(/ask\.js(\?.*)?$/, '') : 'assets/ask/';
   var siteBase = assetBase.replace(/assets\/ask\/$/, '');
-  var VERSION = '20261204b';
+  var VERSION = '20261205-atlas';
 
   var STARTERS = [
     'What is proved here?',

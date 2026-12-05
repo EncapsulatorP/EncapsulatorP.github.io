@@ -13,6 +13,7 @@ PRIMARY_ROUTES = (
     ("Home", HOME),
     ("Map", "map/"),
     ("Atlas", "index.html#atlas"),
+    ("Grassmannian Moonshine", "atlas/grassmannian-moonshine.html"),
     ("Treasure Hunt", "treasure-hunt/"),
     ("Evidence", "evidence/"),
 )
