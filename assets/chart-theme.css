@@ -1,19 +1,19 @@
 /* Pirate-chart theme for the site map and the plan room.
-   Paper, ink, a compass and a dashed route; palette follows the site
-   (navy / violet ink, orange / pink / yellow accents). Presentation only. */
+   Paper, ink, a compass and a dashed route; colours are
+   (the site palette: navy ink, blue and violet accents on lavender paper). Presentation only. */
 .chart-page, .pp-page {
-  --chart-paper: #f5eedd;
-  --chart-card: #fcf8ee;
+  --chart-paper: #f4f5fa;
+  --chart-card: #fafbfd;
   --chart-ink: #1b2545;
   --chart-soft: #55597a;
-  --chart-line: #cdbf9f;
+  --chart-line: #d5d9e6;
   --chart-violet: #5a45b0;
   --chart-blue: #284cad;
-  --chart-orange: #dd7d2a;
-  --chart-pink: #d4558c;
-  --chart-yellow: #f0c64a;
-  --chart-compass: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%231b2545' stroke-width='1.2'%3E%3Ccircle cx='60' cy='60' r='44'/%3E%3Ccircle cx='60' cy='60' r='36' stroke-dasharray='2 5'/%3E%3Cpath d='M60 8v104M8 60h104M23 23l74 74M97 23L23 97' stroke-width='.7'/%3E%3C/g%3E%3Cpath d='M60 12l9 48-9 48-9-48z' fill='%231b2545'/%3E%3Cpath d='M60 12l9 48H51z' fill='%23dd7d2a'/%3E%3Cpath d='M12 60l48-8 48 8-48 8z' fill='%235a45b0' opacity='.75'/%3E%3Ccircle cx='60' cy='60' r='4' fill='%23f5eedd' stroke='%231b2545'/%3E%3C/svg%3E");
-  --chart-route: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 40' preserveAspectRatio='none'%3E%3Cpath d='M4 28C90 2 150 38 240 20s150-22 230-4 80 10 96 6' fill='none' stroke='%23dd7d2a' stroke-width='2.4' stroke-dasharray='9 8' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  --chart-orange: #5a45b0;
+  --chart-pink: #284cad;
+  --chart-yellow: #dfe8ff;
+  --chart-compass: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%231b2545' stroke-width='1.2'%3E%3Ccircle cx='60' cy='60' r='44'/%3E%3Ccircle cx='60' cy='60' r='36' stroke-dasharray='2 5'/%3E%3Cpath d='M60 8v104M8 60h104M23 23l74 74M97 23L23 97' stroke-width='.7'/%3E%3C/g%3E%3Cpath d='M60 12l9 48-9 48-9-48z' fill='%231b2545'/%3E%3Cpath d='M60 12l9 48H51z' fill='%23284cad'/%3E%3Cpath d='M12 60l48-8 48 8-48 8z' fill='%235a45b0' opacity='.75'/%3E%3Ccircle cx='60' cy='60' r='4' fill='%23f3f1f9' stroke='%231b2545'/%3E%3C/svg%3E");
+  --chart-route: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 40' preserveAspectRatio='none'%3E%3Cpath d='M4 28C90 2 150 38 240 20s150-22 230-4 80 10 96 6' fill='none' stroke='%235a45b0' stroke-width='2.4' stroke-dasharray='9 8' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
   --chart-grid:
     linear-gradient(#1b254509 1px, transparent 1px),
     linear-gradient(90deg, #1b254509 1px, transparent 1px);
@@ -32,7 +32,7 @@ body.chart-page {
   border-bottom: 3px double var(--chart-ink);
   background:
     radial-gradient(ellipse at 88% 10%, #5a45b01f, transparent 55%),
-    radial-gradient(ellipse at 6% 100%, #dd7d2a1c, transparent 50%);
+    radial-gradient(ellipse at 6% 100%, #284cad14, transparent 50%);
 }
 .chart-page .hero.map-heading::before {
   content: "";
@@ -145,7 +145,7 @@ body.chart-page {
 .pp-page .pp-hero {
   background:
     radial-gradient(ellipse at 90% 8%, #5a45b024, transparent 52%),
-    radial-gradient(ellipse at 4% 96%, #dd7d2a20, transparent 48%),
+    radial-gradient(ellipse at 4% 96%, #284cad14, transparent 48%),
     var(--chart-paper) !important;
   color: var(--chart-ink) !important;
   border-bottom: 3px double var(--chart-ink) !important;
