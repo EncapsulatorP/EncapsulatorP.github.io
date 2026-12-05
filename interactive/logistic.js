@@ -332,7 +332,7 @@
     const THREE = window.THREE; if (!THREE) return false;
     try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' }); } catch (error) { return false; }
     webgl2 = renderer.capabilities.isWebGL2;
-    if (!webgl2 && !renderer.extensions.get('OES_standard_derivatives')) return false;
+    if (!webgl2 && !renderer.extensions.get('OES_standard_derivatives')) { renderer.dispose(); renderer = null; return false; }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); renderer.setClearColor(0xffffff, 0);
     host.append(renderer.domElement); renderer.domElement.tabIndex = 0; renderer.domElement.setAttribute('aria-label', 'Drag to orbit, scroll or pinch to zoom');
     scene = new THREE.Scene(); camera = new THREE.PerspectiveCamera(38, 1, 0.1, 200); camera.position.set(6.4, 4.6, 3.4);
@@ -448,7 +448,8 @@
     const dt = last ? Math.min((now - last) / 1000, 0.05) : 0.016; last = now;
     if (!state.paused) simulate(dt);
     render(dt); readouts(dt);
-    if (!state.paused || now < idleUntil) raf = requestAnimationFrame(tick); else last = 0;
+    // A camera 'change' during render may already have scheduled the next frame: keep exactly one.
+    if (!state.paused || now < idleUntil) { if (!raf) raf = requestAnimationFrame(tick); } else if (!raf) last = 0;
   }
   function visibility() { if (active()) wake(); else { cancelAnimationFrame(raf); raf = 0; last = 0; } }
   document.addEventListener('visibilitychange', visibility);
