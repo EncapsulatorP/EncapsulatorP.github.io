@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <title>Twin primes on a torus · six configurations · EncapsulatorP</title>
+  <meta name="description" content="Six ways to seat the twin primes on a donut: doubling knots from the logistic map at r = 4, wheel lanes mod 210, an octave ring, a delay ring, a bracelet that splits into four donuts, and the nested traceback to 5 mod 6.">
+  <link rel="icon" href="../assets/favicon-32.png">
+  <link rel="stylesheet" href="shared.css?v=fit-1">
+  <link rel="stylesheet" href="twin-torus.css?v=twins-1">
+  <script src="twin-torus.js?v=twins-1" defer></script>
+</head>
+<body>
+<main class="ix-exhibit tw-exhibit">
+  <header class="ix-header"><div><p class="ix-kicker">Interactive · Twin primes</p><h1>Twin primes on a torus</h1><p>Six ways to seat the twin primes on a donut. Blue is the lower twin p, pink is p + 2. Each tab says what is exact and what is a chosen picture. Drag to turn.</p></div><div class="ix-signature">Zolton · Claude<small>Logistic doubling, wheels and a bracelet<br>Exact integer arithmetic</small></div></header>
+  <div class="tw-body" id="tw-lab">
+<div class="tabs" id="tabs" role="group" aria-label="Configuration"></div>
+<section class="lab">
+  <div class="stage"><canvas id="cv" aria-label="Rotating torus with twin primes"></canvas><span class="tag" id="tag"></span></div>
+  <aside class="rail">
+    <h2 id="title"></h2>
+    <p id="what"></p>
+    <label class="field" for="sl"><span id="sl-name"></span><output id="sl-out"></output></label>
+    <input id="sl" type="range">
+    <dl id="read"></dl>
+    <div class="key"><span><i style="background:var(--blue)"></i>p</span><span><i style="background:var(--pink)"></i>p + 2</span><span><i style="background:#c3c9dc"></i>everything else</span></div>
+    <div class="row"><button id="play" type="button" hidden>▶ Thread the beads</button><button id="spin" type="button">Pause</button></div>
+    <p id="exact"></p>
+  </aside>
+</section>
+  </div>
+  <noscript><p>The torus needs JavaScript. The notes below remain readable.</p></noscript>
+
+  <details class="ix-notes"><summary>What is exact, what is chosen &amp; sources</summary>
+    <ul>
+      <li><strong>Doubling knots (exact).</strong> At r = 4 the logistic map x → 4x(1 − x) becomes angle doubling under x = sin²(πθ). Starting at θ = 1/p, the orbit returns first after m steps, where m is the least exponent with 2ᵐ ≡ ±1 (mod p). The string drawn for p visits 2ʲ/p around the ring.</li>
+      <li><strong>Wheel lanes (exact seats).</strong> For p &gt; 7 a lower twin lies in 15 of the 210 residue classes mod 210: (3 − 2)(5 − 2)(7 − 2). The counts per seat are computed; that they even out is the Hardy–Littlewood expectation, a conjecture.</li>
+      <li><strong>Octave ring (exact lanes).</strong> p mod 30 is 11, 17 or 29. The comparison count uses the Hardy–Littlewood estimate 2C₂ Σ 1/ln² t with C₂ ≈ 0.6601618, a conjecture.</li>
+      <li><strong>Delay ring (illustration).</strong> The orbit of 0.2137 is computed in double precision. The step number being a twin prime has no known link to the orbit’s position; the lit steps spread like the others.</li>
+      <li><strong>Bracelet split (exact seats, chosen rule).</strong> Twins use 15 seats mod 210, 30 mod 420 and 60 mod 840. The rule “split on the first overlap and sort by the next binary digit of ⌊p/210⌋” is a construction of this page, made to mirror period doubling; under it the splits fall at 227 (meets 17) and 431 (meets 11).</li>
+      <li><strong>Nested traceback (exact).</strong> Reduction mod 840 → 420 → 210 → 30 → 6 merges the 60 seats into 30, 15, 3 and 1. Every twin above 5 ends on 5 mod 6, because p = 6k − 1.</li>
+      <li><strong>Still open.</strong> Whether there are infinitely many twins, and whether the seats fill evenly for ever. The pictures stop at the first 2,158 pairs (p below 200,000).</li>
+    </ul>
+    <p>Sources: G. H. Hardy and J. E. Littlewood, “Some problems of ‘Partitio numerorum’ III”, <em>Acta Mathematica</em> 44 (1923) · the r = 4 conjugacy: S. Ulam and J. von Neumann (1947); see R. Devaney, <em>An Introduction to Chaotic Dynamical Systems</em>, §1.8.</p>
+    <p class="ix-source-code">Checks: <code>node interactive/verify_twin_torus.cjs</code>.</p>
+  </details>
+  <footer class="ix-footer"><a href="index.html?topic=twin-torus">All interactive contributions</a><a href="logistic.html">Logistic swallows</a><a href="zeta-branching.html">Zeta branching</a></footer>
+</main>
+</body>
+</html>

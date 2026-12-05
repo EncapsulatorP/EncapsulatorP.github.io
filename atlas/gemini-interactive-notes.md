@@ -154,6 +154,7 @@ Gemini's two-panel period-three window is unchanged at `interactive/logistic-per
 | --- | --- |
 | node interactive/verify_logistic.cjs | Collatz cycles for the words 110, 10 and the eleven-step word of −17; 200 random words close and match Terras residues; r = 4 angle doubling to 1e-12; Taylor–Green decay against exp(−2νt); shear-layer energy does not grow. |
 | node interactive/verify_zeta_branching.cjs | ζ at seven known points; the two sheets at z = ¼ (0.140269 and 2.817643); 63 values sampled from the repository’s Python kernel to 1e-9; all 6,561 default-parameter orbits of an 81 × 81 grid rest at 0.0854776274; real-axis cycles of period 2 at b = 0.3 and 3 at b = 0.7. |
+| node interactive/verify_twin_torus.cjs | 2,158 twin pairs below 200,000; logistic period rule for ten primes; seats 15 / 30 / 60 mod 210 / 420 / 840, 3 mod 30, 1 mod 6; bracelet splits at 227 and 431; 589 pairs to 40,000 against a Hardy–Littlewood 609. |
 
 ## 5 December 2026 · Zeta branching (Zolton · Claude)
 
@@ -164,3 +165,13 @@ Gemini's two-panel period-three window is unchanged at `interactive/logistic-per
 - **Real axis.** For each shift b the diagram shows where positive real orbits end. ζ’s pole reaches the axis at b = 1; above it there is one resting point, below it cycles.
 - **Checked.** The JavaScript port agrees with the repository’s Python kernel on 61 × 61 grids for seven parameter sets at depths 1, 2 and 4 (largest relative difference 7.1e-8 away from ζ’s pole). The graphics-card picture was compared with the double-precision picture pixel by pixel for ten views; between 0.1% and 4.2% of pixels differ visibly, at band edges and in the finest fractal detail.
 - **Still open.** A proof that every starting point reaches z* at the default parameters, and a description of the cycle windows for b < 1.
+
+## 5 December 2026 · Twin primes on a torus (Zolton · Claude)
+
+[Twin primes on a torus](../interactive/twin-torus.html) is a new view, outside the Gemini inventory: six seatings of the twin primes on a donut, each labelled exact, chosen or illustrative.
+
+- **Doubling knots.** The logistic map at r = 4 is angle doubling; from 1/p the orbit closes after the least m with 2ᵐ ≡ ±1 (mod p). Exact.
+- **Wheel lanes, Octave ring.** 15 seats mod 210 and three lanes mod 30. Exact seats; even filling and thinning are the Hardy–Littlewood expectation.
+- **Delay ring.** An illustration of the orbit with twin-numbered steps lit.
+- **Bracelet split.** Beads threaded at p mod 210; the donut divides at the first overlap (227, then 431) into four. Exact seats, with a splitting rule constructed for the page.
+- **Nested traceback.** Donuts mod 840, 420, 210, 30 and 6, hole in hole; every twin traces back to 5 mod 6. Exact.
