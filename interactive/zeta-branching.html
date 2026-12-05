@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <title>Zeta branching · the XO₂ kernel as an iterated map · EncapsulatorP</title>
+  <meta name="description" content="The zeta_branching kernel run live as an iterated map: turn the branch cut through every layer, follow single orbits to their resting point or cycle, and slide the shift b until ζ's pole meets the real axis.">
+  <link rel="icon" href="../assets/favicon-32.png">
+  <link rel="stylesheet" href="shared.css?v=fit-1">
+  <link rel="stylesheet" href="zeta-branching.css?v=zeta-1">
+  <script src="zeta-branching-math.js?v=zeta-1" defer></script>
+  <script src="zeta-branching.js?v=zeta-1" defer></script>
+</head>
+<body>
+<main class="ix-exhibit zb-exhibit">
+  <header class="ix-header"><div><p class="ix-kicker">Interactive · XO₂ geometron</p><h1>Zeta branching</h1><p>One rule, applied again and again: z → f(z), with ζ inside and a branch cut you can turn. Every pixel is a starting point; the colour is where it has travelled after d steps.</p></div><div class="ix-signature">Zolton · Claude<small>Kernel from the zeta_branching repository<br>Live iterated map</small></div></header>
+
+  <section id="zb-lab" class="zb-lab" aria-label="Zeta branching laboratory">
+    <div class="zb-stage" id="zb-stage">
+      <canvas id="zb-gl" class="zb-layer" aria-hidden="true"></canvas>
+      <canvas id="zb-overlay" class="zb-layer zb-overlay" tabindex="0" role="img" aria-label="Complex plane coloured by the iterated map. Drag to move, pinch or scroll to zoom, tap to place the orbit. Arrow keys move, plus and minus zoom."></canvas>
+      <p id="zb-fallback" class="zb-fallback" hidden>This browser did not provide WebGL, so the plane is computed on the processor at a lower resolution.</p>
+      <div class="zb-modes" role="group" aria-label="Colouring">
+        <button type="button" data-mode="0" aria-pressed="true">Value fᵈ(z)</button>
+        <button type="button" data-mode="1" aria-pressed="false">Last step</button>
+        <button type="button" data-palette aria-pressed="false">Repo colours</button>
+      </div>
+      <div class="zb-zoom" role="group" aria-label="Zoom">
+        <button type="button" id="zb-zoom-in" aria-label="Zoom in">+</button>
+        <button type="button" id="zb-zoom-out" aria-label="Zoom out">−</button>
+        <button type="button" id="zb-home" aria-label="Reset the view">⌂</button>
+      </div>
+      <p id="zb-caption" class="zb-caption" aria-live="polite"></p>
+    </div>
+
+    <aside class="zb-rail" aria-label="Controls and readouts">
+      <div class="zb-buttons"><button type="button" id="zb-play" class="zb-primary" aria-pressed="false">▶ Turn the cut</button></div>
+
+      <div class="zb-pair">
+        <div><label class="zb-field" for="zb-depth"><span>Depth d</span><output id="zb-depth-out" for="zb-depth">4</output></label><input id="zb-depth" type="range" min="1" max="8" step="1" value="4"></div>
+        <div><label class="zb-field" for="zb-alpha"><span>Exponent α</span><output id="zb-alpha-out" for="zb-alpha">0.50</output></label><input id="zb-alpha" type="range" min="0.25" max="2" step="0.01" value="0.5"></div>
+      </div>
+      <label class="zb-field" for="zb-cut"><span>Cut angle</span><output id="zb-cut-out" for="zb-cut">0</output></label>
+      <input id="zb-cut" type="range" min="0" max="6.2831" step="0.001" value="0">
+      <label class="zb-field" for="zb-b"><span>Shift b</span><output id="zb-b-out" for="zb-b">1.000</output></label>
+      <input id="zb-b" type="range" min="-1.2" max="2.5" step="0.005" value="1.25">
+
+      <div class="zb-presets" role="group" aria-label="Presets">
+        <button type="button" data-preset='{"alpha":0.5,"b":1.25,"cut":0,"depth":4,"N":3,"lam":1}'>Repo default</button>
+        <button type="button" data-preset='{"alpha":1,"b":1.25,"cut":0,"depth":3,"N":3,"lam":1}'>α = 1</button>
+        <button type="button" data-preset='{"alpha":2,"b":1.25,"cut":0,"depth":2,"N":3,"lam":1}'>α = 2</button>
+        <button type="button" data-preset='{"alpha":0.5,"b":1,"cut":0,"depth":4,"N":3,"lam":1}'>Pole at 0</button>
+        <button type="button" data-preset='{"alpha":0.5,"b":0.3,"cut":0,"depth":5,"N":3,"lam":1}'>Two-cycle</button>
+        <button type="button" data-preset='{"alpha":0.5,"b":0.7,"cut":0,"depth":6,"N":3,"lam":1}'>Three-cycle</button>
+      </div>
+
+      <div class="zb-diagram"><canvas id="zb-diagram" aria-label="Where orbits on the positive real axis end up, for each shift b. Drag to choose b."></canvas></div>
+      <p class="zb-hint">Real-axis orbits against b. Drag to choose b. At the dashed line, b = 1, ζ’s pole meets the axis.</p>
+      <p class="zb-hint zb-sheet" id="zb-sheet" hidden>The cut has swept past the positive axis, so the plane now uses the next sheet there. This diagram stays on the first sheet.</p>
+
+      <dl class="zb-readouts">
+        <div class="zb-wide"><dt>Orbit</dt><dd id="zb-orbit">–</dd></div>
+        <div><dt>Pull |f′| on the attractor</dt><dd id="zb-pull">–</dd></div>
+        <div><dt>ζ pole in this plane</dt><dd id="zb-pole">–</dd></div>
+        <div class="zb-wide"><dt>View</dt><dd id="zb-view">–</dd></div>
+      </dl>
+
+      <details class="zb-more"><summary>More knobs</summary>
+        <div class="zb-pair">
+          <div><label class="zb-field" for="zb-n"><span>Series length N</span><output id="zb-n-out" for="zb-n">3</output></label><input id="zb-n" type="range" min="1" max="8" step="1" value="3"></div>
+          <div><label class="zb-field" for="zb-lam"><span>Gain λ</span><output id="zb-lam-out" for="zb-lam">1.00</output></label><input id="zb-lam" type="range" min="0.25" max="3" step="0.01" value="1"></div>
+        </div>
+      </details>
+    </aside>
+  </section>
+  <noscript><p>The plane and the diagram need JavaScript. The rule and the notes below remain readable.</p></noscript>
+
+  <details class="ix-notes"><summary>The rule, what is exact &amp; sources</summary>
+    <p class="ix-equation">s = (z − a)<sup>α</sup> + b · w = ζ(s) · r = λ / (1 + e<sup>w</sup>) · f(z) = r + r² + … + r<sup>N</sup> · z → f(z) → f(f(z)) → …</p>
+    <ul>
+      <li><strong>The kernel.</strong> This is <code>xo2_kernel</code> and <code>xo2_recursion</code> from the repository, with its defaults a = 0, b = 1.25, α = ½, N = 3, λ = 1. The power uses the repository’s rule for the cut: the phase jumps on the ray arg(z − a) = cut + π, drawn dashed. Turning the cut by 2π at α = ½ carries every point from the sheet +√z to the sheet −√z.</li>
+      <li><strong>Checked against the repository.</strong> The double-precision port matches the Python kernel (mpmath) on 61 × 61 grids for seven parameter sets at depths 1, 2 and 4, to a relative difference below 10⁻⁶ everywhere except the two grid points that sit exactly on ζ’s pole. Where the Python code overflows to NaN, this page uses the limit of r instead: 0 when Re ζ → +∞, λ when Re ζ → −∞.</li>
+      <li><strong>Orbits.</strong> Tap a point and its orbit is computed for 240 steps in double precision. With the repository defaults, all 6,561 starting points of an 81 × 81 grid over the square shown came to rest at the same point, z* = 0.08548, with pull |f′(z*)| = 0.486: each step keeps just under half of the remaining distance. So the depth pictures are the transient of one global contraction, and “Last step” shows it: its bands approach the level curves of the linearizing (Kœnigs) coordinate of z*.</li>
+      <li><strong>The pole as a wall.</strong> ζ has its pole at s = 1, which in the z plane sits where (z − a)<sup>α</sup> = 1 − b (the crossed ring). On the positive real axis, f is real and stays between 0 and λ + … + λ<sup>N</sup>, so the axis carries a one-dimensional map of its own. For b &gt; 1 the pole is off the axis and the diagram shows one resting point. At b = 1 the pole arrives at z = 0; for b &lt; 1 it sits on the axis at x = (1 − b)<sup>1/α</sup>, where f jumps from its top value to 0, and the single point gives way to cycles: period 2 near b = 0.3, period 3 near b = 0.7, longer ones in between.</li>
+      <li><strong>Precision of the picture.</strong> The plane is drawn on the graphics card in single precision with a 20-term Euler–Maclaurin sum for ζ and the functional equation for Re s &lt; 0. It agrees with the double-precision picture to the eye at the scales offered here; deep zooms near the cut and the pole are the first places where single precision shows. Readouts never use the graphics card.</li>
+      <li><strong>Still open.</strong> The grid result is a finite computation. A proof that every starting point reaches z* at the default parameters, and a description of the cycle windows for b &lt; 1, are the natural next treasures.</li>
+    </ul>
+    <p>Sources: <a href="https://github.com/EncapsulatorP/zeta_branching/blob/main/scripts/zeta_branching.py">zeta_branching.py in the repository ↗</a> · <a href="https://dlmf.nist.gov/25.2#E9">Euler–Maclaurin form of ζ, DLMF 25.2.9 ↗</a> · <a href="https://dlmf.nist.gov/25.4#E1">functional equation, DLMF 25.4.1 ↗</a> · Kœnigs linearization: J. Milnor, <em>Dynamics in One Complex Variable</em>, §8.</p>
+    <p class="ix-source-code">Checks: <code>node interactive/verify_zeta_branching.cjs</code>.</p>
+  </details>
+  <footer class="ix-footer"><a href="index.html?topic=zeta-branching">All interactive contributions</a><a href="https://github.com/EncapsulatorP/zeta_branching">zeta_branching repository</a><a href="logistic.html">Logistic swallows</a></footer>
+</main>
+</body>
+</html>
