@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <title>Goldbach involutions · twin-prime origami swallows on T² → K² · EncapsulatorP</title>
+  <meta name="description" content="The Goldbach involution p → 2N − p as the gluing that turns a torus into a Klein bottle: twin-prime origami swallows meet their partners as the shape morphs, with exact pattern checks for every even number to 5000.">
+  <link rel="icon" href="../assets/favicon-32.png">
+  <script src="goldbach-involutions.js?v=goldbach-1" defer></script>
+  <style>
+    /* =========================================================================
+       ENCAPSULATOR-P SITE THEME (encapsulatorp.github.io), applied to Neon's layout
+       Palette:
+         - Surfaces: paper #F4F5FA / white cards / Borders: #D5D9E6 / Ink: #18243A
+         - Dorsal (+N) & Standard Goldbach: site blue (#284CAD)
+         - Ventral (-N) & Twin-Prime Coupling: violet (#6C46C4)
+         - Double-Twin Resonance & Klein Seam: pink (#E0457F)
+       ========================================================================= */
+    :root {
+      --bg-page: #f4f5fa;
+      --bg-card: #ffffff;
+      --bg-subtle: #eeedf6;
+      --border: #d5d9e6;
+      --border-strong: #c3c9dc;
+
+      --ink: #18243a;
+      --slate: #3a465e;
+      --muted: #4e586a;
+
+      --cobalt-deep: #253b7d;
+      --cobalt: #284cad;
+      --cobalt-bright: #3d63c9;
+      --cobalt-tint: #dfe8ff;
+
+      --amber-deep: #5b3fa6;
+      --amber: #6c46c4;
+      --amber-bright: #8054b5;
+      --amber-tint: #e8def8;
+
+      --crimson-deep: #b72b62;
+      --crimson: #e0457f;
+      --crimson-tint: #fdeef4;
+
+      --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+      --font-serif: Georgia, "Times New Roman", serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 1px 3px rgba(24, 36, 58, 0.05);
+      --shadow-md: 0 4px 16px rgba(24, 36, 58, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 16px 14px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .ix-embedded .app-shell { padding-top: 4px; }
+    /* inside the hub the title is already shown above the frame; keep only the legend */
+    .ix-embedded .lab-header > div:first-child { display: none; }
+    .ix-embedded .lab-header { padding: 10px 14px; }
+
+    /* Header */
+    .lab-header {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--cobalt);
+      margin-bottom: 4px;
+    }
+
+    .lab-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.2rem, 2.2vw, 1.72rem);
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .lab-subtitle {
+      font-size: 0.84rem;
+      color: var(--slate);
+      margin-top: 5px;
+      max-width: 860px;
+    }
+
+    .lab-subtitle code {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      background: var(--bg-subtle);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: var(--ink);
+    }
+
+    .legend-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .legend-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--ink);
+    }
+
+    .swatch {
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    /* 3D Viewport Card */
+    .viewport-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .viewport-stage {
+      position: relative;
+      width: 100%;
+      height: clamp(390px, 58vh, 600px);
+      background: radial-gradient(circle at 50% 45%, #ffffff 0%, #f4f5fa 100%);
+      touch-action: none;
+      cursor: grab;
+      overflow: hidden;
+    }
+
+    .viewport-stage:active {
+      cursor: grabbing;
+    }
+
+    #canvas3D {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Floating Telemetry HUD */
+    .hud-overlay {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      box-shadow: var(--shadow-sm);
+      pointer-events: none;
+      display: grid;
+      grid-template-columns: repeat(3, auto);
+      gap: 6px 14px;
+      max-width: calc(100% - 160px);
+    }
+
+    @media (max-width: 760px) {
+      .hud-overlay {
+        grid-template-columns: repeat(2, auto);
+        max-width: calc(100% - 24px);
+        padding: 8px 10px;
+        gap: 4px 10px;
+      }
+    }
+
+    .hud-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hud-k {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .hud-v {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .hud-v.cobalt { color: var(--cobalt); }
+    .hud-v.amber { color: var(--amber-deep); }
+    .hud-v.crimson { color: var(--crimson); }
+
+    .hud-top-right {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      align-items: flex-end;
+    }
+
+    @media (max-width: 760px) {
+      .hud-top-right {
+        top: auto;
+        bottom: 10px;
+        right: 10px;
+        flex-direction: row;
+      }
+    }
+
+    .hud-hint {
+      position: absolute;
+      bottom: 10px;
+      left: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 8px;
+      pointer-events: none;
+    }
+
+    @media (max-width: 640px) {
+      .hud-hint { display: none; }
+    }
+
+    /* Controls Card */
+    .controls-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.77rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+
+    .btn:hover {
+      background: var(--bg-subtle);
+      border-color: #a899cc;
+    }
+
+    .btn-cobalt {
+      background: var(--cobalt);
+      border-color: var(--cobalt);
+      color: #ffffff;
+    }
+
+    .btn-cobalt:hover {
+      background: var(--cobalt-deep);
+      border-color: var(--cobalt-deep);
+    }
+
+    .btn-amber {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: #ffffff;
+    }
+
+    .btn-amber:hover {
+      background: var(--amber-deep);
+      border-color: var(--amber-deep);
+    }
+
+    .btn-crimson.active {
+      background: var(--crimson);
+      border-color: var(--crimson);
+      color: #ffffff;
+    }
+
+    .btn.active-cobalt {
+      background: var(--cobalt-tint);
+      border-color: var(--cobalt);
+      color: var(--cobalt-deep);
+    }
+
+    .btn.active-amber {
+      background: var(--amber-tint);
+      border-color: var(--amber);
+      color: var(--amber-deep);
+    }
+
+    .sliders-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 960px) {
+      .sliders-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 560px) {
+      .sliders-grid { grid-template-columns: 1fr; }
+    }
+
+    .slider-box {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .slider-label {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--slate);
+    }
+
+    .slider-val {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--cobalt);
+    }
+
+    .slider-val.amber { color: var(--amber-deep); }
+    .slider-val.crimson { color: var(--crimson); }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      background: #d5d9e6;
+      border-radius: 999px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--cobalt);
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(24, 36, 58, 0.25);
+      cursor: pointer;
+    }
+
+    input[type="range"].amber-range::-webkit-slider-thumb { background: var(--amber); }
+    input[type="range"].crimson-range::-webkit-slider-thumb { background: var(--crimson); }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--cobalt);
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(24, 36, 58, 0.25);
+      cursor: pointer;
+    }
+
+    input[type="range"].amber-range::-moz-range-thumb { background: var(--amber); }
+    input[type="range"].crimson-range::-moz-range-thumb { background: var(--crimson); }
+
+    .toggles-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      padding-top: 2px;
+    }
+
+    .toggle-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--slate);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-item input[type="checkbox"] {
+      accent-color: var(--cobalt);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    .claude-read { border-top: 1px solid var(--border); padding-top: 12px; display: flex; flex-direction: column; gap: 5px; font-size: 0.8rem; color: var(--slate); }
+    .claude-cap { font-family: var(--font-serif); font-size: 0.95rem; color: var(--ink); }
+    .claude-v { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; color: var(--ink); overflow-wrap: anywhere; }
+
+    /* Pattern checks */
+    .check-list { display: flex; flex-direction: column; gap: 7px; font-size: 0.82rem; color: var(--slate); line-height: 1.5; }
+    .check-row { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 10px; align-items: start; }
+    .badge { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; padding: 3px 0; border-radius: 999px; text-align: center; border: 1px solid transparent; }
+    .badge.holds { background: var(--cobalt-tint); color: var(--cobalt-deep); border-color: var(--cobalt); }
+    .badge.breaks { background: var(--crimson-tint); color: var(--crimson-deep); border-color: var(--crimson); }
+    .badge.rule { background: var(--amber-tint); color: var(--amber-deep); border-color: var(--amber); }
+    .check-row strong { color: var(--ink); }
+    .check-row .num { font-family: var(--font-mono); font-size: 0.76rem; }
+    .jump { appearance: none; border: 1px solid var(--border-strong); background: var(--bg-card); color: var(--cobalt-deep); font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700; padding: 1px 6px; border-radius: 6px; cursor: pointer; margin: 1px 1px; }
+    .jump:hover { background: var(--cobalt-tint); }
+
+    /* Synchronized 2D Diagnostic Section */
+    .plots-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .plots-grid { grid-template-columns: 1fr; }
+    }
+
+    .plot-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .plot-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .plot-title {
+      font-family: var(--font-serif);
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .plot-sub {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--muted);
+    }
+
+    .plot-box {
+      width: 100%;
+      height: 225px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: #ffffff;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .plot-box.scrubbable {
+      cursor: ew-resize;
+      touch-action: none;
+    }
+
+    .plot-box canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Mathematical Notes & Claim Boundaries Footer */
+    .notes-footer {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      box-shadow: var(--shadow-sm);
+      font-size: 0.82rem;
+      color: var(--slate);
+      line-height: 1.55;
+    }
+
+    .notes-footer h3 {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--cobalt-deep);
+      margin-bottom: 6px;
+    }
+
+    .notes-footer code {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      background: var(--bg-subtle);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: var(--ink);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- HEADER -->
+    <header class="lab-header">
+      <div>
+        <div class="eyebrow">Additive Number Theory &amp; Non-Orientable Topology Laboratory · Neon · Zolton · Claude</div>
+        <h1 class="lab-title">Goldbach Involutions &amp; Twin-Prime Origami Swallows on T² → K²</h1>
+        <p class="lab-subtitle">
+          Aligning the arithmetic Goldbach involution <code>ι_{2N}(p) = 2N − p</code> (reflecting signed midpoint
+          coordinates <code>δ(p) → −δ(p)</code>) with the Klein bottle's orientation-reversing deck involution
+          <code>τ(u, v) = (u + 2π, −v)</code>, <code>u ∈ [0, 4π)</code>, as coupled twin-prime origami swallows fly across <strong>T² → K²</strong>.
+          Each swallow's Goldbach partner flies one lap ahead; on K² the two meet at the same point, belly to belly.
+        </p>
+      </div>
+      <div class="legend-pills">
+        <span class="legend-pill"><span class="swatch" style="background:#284cad;"></span> Dorsal (+N) / Goldbach</span>
+        <span class="legend-pill"><span class="swatch" style="background:#6c46c4;"></span> Ventral (−N) / Twin Pair</span>
+        <span class="legend-pill"><span class="swatch" style="background:#e0457f;"></span> Double-Twin / Klein Seam</span>
+      </div>
+    </header>
+
+    <!-- 3D VIEWPORT -->
+    <section class="viewport-card">
+      <div id="viewportStage" class="viewport-stage">
+        <canvas id="canvas3D"></canvas>
+
+        <!-- Floating Live HUD -->
+        <div class="hud-overlay" aria-label="Live Goldbach and Topological Telemetry">
+          <div class="hud-item">
+            <span class="hud-k">Target 2N</span>
+            <span id="hud2N" class="hud-v crimson">210 (N=105)</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-k">Goldbach G(2N)</span>
+            <span id="hudG" class="hud-v cobalt">19</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-k">Twin Pairs &lt; 2N</span>
+            <span id="hudTwins" class="hud-v amber">15</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-k">Double-Twin G_twin</span>
+            <span id="hudGtwin" class="hud-v crimson">5</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-k">Morph λ (T² → K²)</span>
+            <span id="hudLam" class="hud-v cobalt">0.35</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-k">Lead Swallow Parity</span>
+            <span id="hudParity" class="hud-v cobalt">+N Dorsal</span>
+          </div>
+        </div>
+
+        <div class="hud-top-right">
+          <button id="btnSwallowCam" class="btn btn-crimson" type="button">◎ Swallow-Cam (Lead Twin)</button>
+          <button id="btnResetCam" class="btn" type="button">↺ Reset Orbit</button>
+        </div>
+
+        <div class="hud-hint">Drag to Orbit · Scroll / Pinch to Zoom</div>
+      </div>
+    </section>
+
+    <!-- CONTROLS PANEL (deck involution corrected to τ(u, v) = (u + 2π, −v); partner swallows added) -->
+    <section class="controls-card">
+      <div class="control-row">
+        <div class="btn-group">
+          <button id="btnAutoMorph" class="btn btn-cobalt" type="button">▶ Auto-Morph T² ↔ K²</button>
+          <button id="btnSweep2N" class="btn btn-amber" type="button">▶ Sweep 2N</button>
+          <button id="btnCentreTwins" class="btn" type="button">⇥ Centre on twins</button>
+        </div>
+
+        <div class="btn-group" aria-label="2N Presets">
+          <button class="btn preset-2n" data-n="60" type="button">60 (Highly Composite)</button>
+          <button class="btn preset-2n" data-n="120" type="button">120</button>
+          <button class="btn preset-2n active-amber" data-n="210" type="button">210 (Primorial 2·3·5·7)</button>
+          <button class="btn preset-2n" data-n="300" type="button">300</button>
+          <button class="btn preset-2n" data-n="360" type="button">360</button>
+        </div>
+      </div>
+
+      <div class="sliders-grid">
+        <div class="slider-box">
+          <div class="slider-head">
+            <label for="sliderLam" class="slider-label">Manifold Morph λ (T² → K²)</label>
+            <span id="valLam" class="slider-val">0.35</span>
+          </div>
+          <input id="sliderLam" type="range" min="0" max="1" step="0.005" value="0.35" />
+        </div>
+
+        <div class="slider-box">
+          <div class="slider-head">
+            <label for="slider2N" class="slider-label">Target Even Integer 2N</label>
+            <span id="val2N" class="slider-val crimson">210</span>
+          </div>
+          <input id="slider2N" class="crimson-range" type="range" min="24" max="420" step="2" value="210" />
+        </div>
+
+        <div class="slider-box">
+          <div class="slider-head">
+            <label for="sliderSpeed" class="slider-label">Flight Speed</label>
+            <span id="valSpeed" class="slider-val amber">0.55</span>
+          </div>
+          <input id="sliderSpeed" class="amber-range" type="range" min="0.05" max="1.60" step="0.05" value="0.55" />
+        </div>
+
+        <div class="slider-box">
+          <div class="slider-head">
+            <label for="sliderDihedral" class="slider-label">Origami Wing Dihedral</label>
+            <span id="valDihedral" class="slider-val">75%</span>
+          </div>
+          <input id="sliderDihedral" type="range" min="0.15" max="1.00" step="0.01" value="0.75" />
+        </div>
+      </div>
+
+      <div class="toggles-row">
+        <label class="toggle-item">
+          <input id="chkChords" type="checkbox" checked /> Involution Chords
+        </label>
+        <label class="toggle-item">
+          <input id="chkRibbons" type="checkbox" checked /> Twin Coupling Ribbons
+        </label>
+        <label class="toggle-item">
+          <input id="chkNormals" type="checkbox" checked /> Normal Vectors (±N)
+        </label>
+        <label class="toggle-item">
+          <input id="chkWireframe" type="checkbox" checked /> Wireframe Manifold
+        </label>
+        <label class="toggle-item">
+          <input id="chkLone" type="checkbox" /> Lone Primes
+        </label>
+        <label class="toggle-item">
+          <input id="chkGhosts" type="checkbox" checked /> Composite Mirrors
+        </label>
+      </div>
+
+      <!-- Added options: live caption, the pairs themselves, and the midpoint -->
+      <div class="claude-read">
+        <p id="capState" class="claude-cap"></p>
+        <p><span class="hud-k">Goldbach pairs</span> <span id="readPairs" class="claude-v"></span></p>
+        <p><span class="hud-k">Midpoint</span> <span id="readMid" class="claude-v"></span></p>
+      </div>
+    </section>
+
+    <!-- PATTERN CHECKS: where each pattern holds and where it breaks -->
+    <section class="plot-card" aria-label="Pattern checks">
+      <div class="plot-head">
+        <h2 class="plot-title">Pattern Checks: where each pattern holds, and where it breaks</h2>
+        <span class="plot-sub">Live for the current 2N · exact integer arithmetic</span>
+      </div>
+      <div id="checkList" class="check-list" aria-live="polite"></div>
+      <div class="btn-group">
+        <button id="btnScan" class="btn btn-cobalt" type="button">Scan every even number from 4 to 5000</button>
+        <span class="plot-sub">Break points inside the lab's range are buttons: tap one to fly there.</span>
+      </div>
+      <div id="scanOut" class="check-list"></div>
+    </section>
+
+    <!-- SYNCHRONIZED 2D DIAGNOSTIC SECTION -->
+    <section class="plots-grid" aria-label="Goldbach Comet and Involution Arc Diagnostics">
+      <div class="plot-card">
+        <div class="plot-head">
+          <h2 class="plot-title">Goldbach Comet &amp; Twin-Resonance Spectrum</h2>
+          <span class="plot-sub">Click or drag to scrub 2N ∈ [24, 420] · Blue: G(2N) · Pink: G_twin(2N) · Violet ×: no pair of twin primes</span>
+        </div>
+        <div id="cometBox" class="plot-box scrubbable">
+          <canvas id="canvasComet"></canvas>
+        </div>
+      </div>
+
+      <div class="plot-card">
+        <div class="plot-head">
+          <h2 class="plot-title">Goldbach Involution Arc Diagram (Centered on N)</h2>
+          <span class="plot-sub">Pink: Double-Twin · Violet: Single-Twin · Blue: Standard Goldbach</span>
+        </div>
+        <div class="plot-box">
+          <canvas id="canvasArcs"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- MATHEMATICAL NOTES & CLAIM BOUNDARIES -->
+    <footer class="notes-footer">
+      <h3>Mathematical Notes &amp; Claim Boundaries</h3>
+      <p>
+        For any even integer <code>2N</code>, the map <code>ι_{2N}(p) = 2N − p</code> is an exact arithmetic involution
+        on the interval <code>[2, 2N − 2]</code> fixing the midpoint <code>N</code>. Under the signed coordinate
+        <code>δ(p) = (p − N) / N ∈ (−1, 1)</code> and poloidal angle <code>v(p) = 0.88π · δ(p)</code>, every Goldbach
+        partition <code>p + q = 2N</code> satisfies <code>v(q) = −v(p)</code>. The Figure-8 immersion used here closes
+        after two laps of <code>u</code> and satisfies <code>K(u + 2π, −v) = K(u, v)</code> exactly, so its deck involution
+        is <code>τ(u, v) = (u + 2π, −v)</code>: it flips <code>v</code> and inverts the surface normal <code>N → −N</code>.
+        A swallow at <code>(u, v(p))</code> and its partner <code>2N − p</code> at <code>(u + 2π, v(q))</code> are therefore
+        mirror birds on the torus (<code>λ = 0</code>) and occupy the same surface point on K² (<code>λ = 1</code>), on
+        opposite faces. Between the two shapes one sheet is drawn solid; it opens along the pink seam and closes again
+        with the flip, and the second lap is drawn in light lines. All prime sets, twin pairs
+        <code>(p, p + 2)</code>, and the counts <code>G(2N)</code> and <code>G_twin(2N)</code> are computed
+        exactly by the Sieve of Eratosthenes (to 5200, so the pattern scan can reach 2N = 5000); up to 16 twin pairs fly at once, double-twins first. The gluing
+        identity and the counts are exact; the Goldbach and Twin Prime conjectures themselves remain open.
+        When <code>N</code> lies between twins, the twins themselves are a Goldbach pair of <code>2N</code>.
+        The Pattern Checks card tests five patterns exactly, for the current <code>2N</code> and, on request, for every even number to 5000.
+        Design and engine: Neon (Gemini). Gluing correction, partner swallows, lone primes, composite mirrors, the readouts and the pattern checks: Claude. Concept: Zolton.
+      </p>
+    </footer>
+  </div>
+
+    <p style="max-width:1360px;margin:0 auto;padding:0 14px 28px;font:600 12px system-ui,sans-serif"><a href="index.html?topic=goldbach-involutions" style="color:#253b7d">All interactive contributions</a> · <a href="twin-torus.html" style="color:#253b7d">Twin primes on a torus</a> · <a href="logistic.html" style="color:#253b7d">Logistic swallows</a></p>
+</body>
+</html>
