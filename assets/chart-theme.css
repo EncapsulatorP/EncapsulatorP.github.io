@@ -1,0 +1,236 @@
+/* Pirate-chart theme for the site map and the plan room.
+   Paper, ink, a compass and a dashed route; colours are
+   (the site palette: navy ink, blue and violet accents on lavender paper). Presentation only. */
+.chart-page, .pp-page {
+  --chart-paper: #f4f5fa;
+  --chart-card: #fafbfd;
+  --chart-ink: #1b2545;
+  --chart-soft: #55597a;
+  --chart-line: #d5d9e6;
+  --chart-violet: #5a45b0;
+  --chart-blue: #284cad;
+  --chart-orange: #5a45b0;
+  --chart-pink: #284cad;
+  --chart-yellow: #dfe8ff;
+  --chart-compass: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%231b2545' stroke-width='1.2'%3E%3Ccircle cx='60' cy='60' r='44'/%3E%3Ccircle cx='60' cy='60' r='36' stroke-dasharray='2 5'/%3E%3Cpath d='M60 8v104M8 60h104M23 23l74 74M97 23L23 97' stroke-width='.7'/%3E%3C/g%3E%3Cpath d='M60 12l9 48-9 48-9-48z' fill='%231b2545'/%3E%3Cpath d='M60 12l9 48H51z' fill='%23284cad'/%3E%3Cpath d='M12 60l48-8 48 8-48 8z' fill='%235a45b0' opacity='.75'/%3E%3Ccircle cx='60' cy='60' r='4' fill='%23f3f1f9' stroke='%231b2545'/%3E%3C/svg%3E");
+  --chart-route: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 40' preserveAspectRatio='none'%3E%3Cpath d='M4 28C90 2 150 38 240 20s150-22 230-4 80 10 96 6' fill='none' stroke='%235a45b0' stroke-width='2.4' stroke-dasharray='9 8' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  --chart-grid:
+    linear-gradient(#1b254509 1px, transparent 1px),
+    linear-gradient(90deg, #1b254509 1px, transparent 1px);
+}
+
+/* ---------- Site map page ---------- */
+body.chart-page {
+  background: var(--chart-paper);
+  background-image: var(--chart-grid);
+  background-size: 56px 56px;
+  color: var(--chart-ink);
+}
+.chart-page .hero.map-heading {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 3px double var(--chart-ink);
+  background:
+    radial-gradient(ellipse at 88% 10%, #5a45b01f, transparent 55%),
+    radial-gradient(ellipse at 6% 100%, #284cad14, transparent 50%);
+}
+.chart-page .hero.map-heading::before {
+  content: "";
+  position: absolute;
+  top: 18px;
+  right: clamp(12px, 4vw, 48px);
+  width: clamp(84px, 16vw, 150px);
+  aspect-ratio: 1;
+  background: var(--chart-compass) center / contain no-repeat;
+  opacity: .9;
+  pointer-events: none;
+}
+.chart-page .hero .heroin { position: relative; }
+.chart-page .hero .heroin::before {
+  content: "Chart of the whole site · every room, proof and experiment";
+  display: block;
+  max-width: calc(100% - clamp(96px, 18vw, 170px));
+  margin-bottom: 10px;
+  color: var(--chart-violet);
+  font: 600 11px/1.5 "IBM Plex Mono", ui-monospace, monospace;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.chart-page .hero h1 {
+  max-width: calc(100% - clamp(96px, 18vw, 170px));
+  font-family: "Fraunces", Georgia, serif;
+  color: var(--chart-ink);
+}
+.chart-page .hero h1::after {
+  content: "";
+  display: block;
+  height: 26px;
+  width: min(100%, 420px);
+  margin-top: 6px;
+  background: var(--chart-route) left center / 100% 100% no-repeat;
+}
+.chart-page .hero p { color: var(--chart-soft); max-width: 46ch; }
+.chart-page .map-room-links { gap: 8px; }
+.chart-page .map-room-links a {
+  padding: 6px 11px;
+  border: 1.5px dashed var(--chart-ink);
+  border-radius: 999px;
+  background: var(--chart-card);
+  color: var(--chart-ink);
+  font: 600 12px/1.3 "IBM Plex Sans", system-ui, sans-serif;
+  text-decoration: none;
+}
+.chart-page .map-room-links a::before { content: "✕ "; color: var(--chart-pink); font-weight: 700; }
+.chart-page .map-room-links a:hover { background: var(--chart-yellow); border-style: solid; }
+
+.chart-page .site-directory { background: transparent; border-bottom: 0; }
+.chart-page .site-directory-head h2 { font-family: "Fraunces", Georgia, serif; color: var(--chart-ink); }
+.chart-page .site-directory-search input {
+  border: 1.5px solid var(--chart-ink);
+  border-radius: 10px;
+  background: var(--chart-card);
+}
+.chart-page .site-directory-filters button {
+  border: 1.5px solid var(--chart-ink);
+  border-radius: 999px;
+  background: var(--chart-card);
+  color: var(--chart-ink);
+  font-weight: 600;
+}
+.chart-page .site-directory-filters button:hover,
+.chart-page .site-directory-filters button[aria-pressed="true"] {
+  background: var(--chart-ink);
+  border-color: var(--chart-ink);
+  color: var(--chart-paper);
+}
+.chart-page .site-directory-count { color: var(--chart-soft); font-family: "IBM Plex Mono", ui-monospace, monospace; }
+.chart-page .site-directory-group {
+  position: relative;
+  padding: 16px 16px 12px;
+  border: 1.5px solid var(--chart-ink);
+  border-radius: 14px 14px 14px 4px;
+  background: var(--chart-card);
+  box-shadow: 5px 6px 0 #1b254514;
+}
+.chart-page .site-directory-group h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding-bottom: 9px;
+  border-bottom: 2px dashed var(--chart-orange);
+  font: 600 18px/1.25 "Fraunces", Georgia, serif;
+  color: var(--chart-ink);
+}
+.chart-page .site-directory-group h3::before {
+  content: "✕";
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--chart-pink);
+  color: #fff;
+  font: 700 12px/1 system-ui, sans-serif;
+}
+.chart-page .site-directory-group li,
+.chart-page .site-directory-group summary { border-top: 1px dotted var(--chart-line); }
+.chart-page .site-directory-group li:first-child { border-top: 0; }
+.chart-page .site-directory-group a { color: var(--chart-blue); font-weight: 600; font-size: 14px; }
+.chart-page .site-directory-group a::after { content: " →"; color: var(--chart-orange); }
+.chart-page .site-directory-group summary { color: var(--chart-violet); font-weight: 600; }
+
+/* ---------- Plan room hero ---------- */
+.pp-page .pp-hero {
+  background:
+    radial-gradient(ellipse at 90% 8%, #5a45b024, transparent 52%),
+    radial-gradient(ellipse at 4% 96%, #284cad14, transparent 48%),
+    var(--chart-paper) !important;
+  color: var(--chart-ink) !important;
+  border-bottom: 3px double var(--chart-ink) !important;
+}
+.pp-page .pp-hero::before {
+  opacity: 1 !important;
+  background-image: var(--chart-grid) !important;
+  background-size: 56px 56px !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+}
+.pp-page .pp-hero-top { border-bottom: 1.5px dashed var(--chart-ink) !important; }
+.pp-page .pp-hero-top .pp-eyebrow { color: var(--chart-violet) !important; }
+.pp-page .pp-hero .pp-edition { color: var(--chart-soft) !important; }
+.pp-page .pp-hero h2 { color: var(--chart-ink) !important; }
+.pp-page .pp-hero h2 em { color: var(--chart-violet) !important; }
+.pp-page .pp-hero h2::after {
+  content: "";
+  display: block;
+  height: 26px;
+  width: min(100%, 420px);
+  margin-top: 8px;
+  background: var(--chart-route) left center / 100% 100% no-repeat;
+}
+.pp-page .pp-hero-summary { color: var(--chart-soft) !important; }
+.pp-page .pp-hero .pp-button {
+  border: 1.5px solid var(--chart-ink) !important;
+  border-radius: 999px !important;
+  background: var(--chart-card) !important;
+  color: var(--chart-ink) !important;
+  box-shadow: 3px 4px 0 #1b254518;
+}
+.pp-page .pp-hero .pp-button-primary,
+.pp-page .pp-hero .pp-button-expedition {
+  background: var(--chart-ink) !important;
+  color: var(--chart-paper) !important;
+}
+.pp-page .pp-hero .pp-button:hover { background: var(--chart-yellow) !important; color: var(--chart-ink) !important; }
+.pp-page .pp-hero .pp-reading-link,
+.pp-page .pp-hero .pp-page-access,
+.pp-page .pp-hero .pp-page-access a { color: var(--chart-blue) !important; }
+.pp-page .pp-compass { border-left: 1.5px dashed var(--chart-ink) !important; }
+.pp-page .pp-compass svg { display: none; }
+.pp-page .pp-compass::before {
+  content: "";
+  display: block;
+  width: min(170px, 60%);
+  aspect-ratio: 1;
+  margin: 0 auto 6px;
+  background: var(--chart-compass) center / contain no-repeat;
+}
+.pp-page .pp-compass p { color: var(--chart-soft) !important; }
+.pp-page .pp-compass strong { color: var(--chart-ink) !important; }
+.pp-page .pp-stats { border-top: 1.5px dashed var(--chart-ink) !important; }
+.pp-page .pp-stats > div + div { border-left: 1px dotted var(--chart-ink) !important; }
+.pp-page .pp-stats dt { color: var(--chart-violet) !important; }
+.pp-page .pp-stats dd { color: var(--chart-ink) !important; }
+.pp-page .pp-stats dd small, .pp-page .pp-stats dd span { color: var(--chart-soft) !important; }
+
+@media (max-width: 720px) {
+  .pp-page .pp-compass { border-left: 0 !important; border-top: 1.5px dashed var(--chart-ink) !important; }
+  .pp-page .pp-compass::before { width: 110px; }
+}
+
+/* Overrides for rules set later or with !important elsewhere */
+html body.chart-page {
+  background-color: var(--chart-paper) !important;
+  background-image: var(--chart-grid) !important;
+  background-size: 56px 56px !important;
+}
+.chart-page .hero.map-heading { background-color: transparent !important; }
+.pp-page .pp-hero a.pp-button-primary,
+.pp-page .pp-hero a.pp-button-primary *,
+.pp-page .pp-hero a.pp-button-expedition,
+.pp-page .pp-hero a.pp-button-expedition * { color: var(--chart-paper) !important; }
+.pp-page .pp-hero a.pp-button-primary:hover,
+.pp-page .pp-hero a.pp-button-primary:hover *,
+.pp-page .pp-hero a.pp-button-expedition:hover,
+.pp-page .pp-hero a.pp-button-expedition:hover * { color: var(--chart-ink) !important; }
+.pp-page .pp-hero .pp-compass {
+  background: var(--chart-card) !important;
+  border: 1.5px solid var(--chart-ink) !important;
+  border-radius: 14px 14px 14px 4px !important;
+  box-shadow: 5px 6px 0 #1b254514;
+  padding: 20px !important;
+}
+.pp-page .pp-hero .pp-compass p { color: var(--chart-soft) !important; }
+.pp-page .pp-hero .pp-compass strong { color: var(--chart-ink) !important; }
