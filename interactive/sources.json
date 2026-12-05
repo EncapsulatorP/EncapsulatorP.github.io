@@ -244,5 +244,15 @@
     "requestPolicy": "No runtime network calls; exhibit CSP connect-src none.",
     "originalSourcePolicy": "Only original topic scripts are published as text; the remote scaffold is retained in the supplied uploads, not executed here."
   },
-  "publicViews": 11
+  "publicViews": 12,
+  "additionalViews": [
+    {
+      "topic": "zeta-branching",
+      "route": "zeta-branching.html",
+      "authors": "Zolton · Claude",
+      "evidenceClass": "Exact kernel · computed orbits",
+      "source": "https://github.com/EncapsulatorP/zeta_branching/blob/main/scripts/zeta_branching.py",
+      "verification": "node interactive/verify_zeta_branching.cjs"
+    }
+  ]
 }

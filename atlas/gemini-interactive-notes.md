@@ -123,7 +123,7 @@ The hub mounts at <code>[data-interactive-space]</code>, loads one selected ifra
 
 Reduced motion starts continuous animations paused. The Poincaré trace starts paused for everyone. Keyboard and pointer controls remain available. The desktop topic chooser supports arrows, Home and End. Phones use a compact native topic selector so the instrument stays close; controls remain in document flow. 3D fallback notes and numerical content remain accessible.
 
-Main deep links use <code>#interactive?topic=</code> followed by complex-tetration, recaman-obstructions, goldbach-involution, poincare, torus, goldbach, logistic, recaman, threshold or phase-slip. The [standalone hub](../interactive/index.html) accepts the same values in <code>?topic=</code>. Every topic also has a standalone HTML route.
+Main deep links use <code>#interactive?topic=</code> followed by complex-tetration, recaman-obstructions, goldbach-involution, poincare, torus, goldbach, logistic, recaman, threshold or phase-slip, plus rg-lattice-hopf and zeta-branching. The [standalone hub](../interactive/index.html) accepts the same values in <code>?topic=</code>. Every topic also has a standalone HTML route.
 
 ## Reproducible verification
 
@@ -153,3 +153,14 @@ Gemini's two-panel period-three window is unchanged at `interactive/logistic-per
 | Command | Main gate |
 | --- | --- |
 | node interactive/verify_logistic.cjs | Collatz cycles for the words 110, 10 and the eleven-step word of −17; 200 random words close and match Terras residues; r = 4 angle doubling to 1e-12; Taylor–Green decay against exp(−2νt); shear-layer energy does not grow. |
+| node interactive/verify_zeta_branching.cjs | ζ at seven known points; the two sheets at z = ¼ (0.140269 and 2.817643); 63 values sampled from the repository’s Python kernel to 1e-9; all 6,561 default-parameter orbits of an 81 × 81 grid rest at 0.0854776274; real-axis cycles of period 2 at b = 0.3 and 3 at b = 0.7. |
+
+## 5 December 2026 · Zeta branching (Zolton · Claude)
+
+[Zeta branching](../interactive/zeta-branching.html) is a new view, outside the Gemini inventory: the kernel of the [zeta_branching](https://github.com/EncapsulatorP/zeta_branching) repository run as an iterated map z → f(z).
+
+- **Plane.** Every pixel is a starting point, coloured by fᵈ(z) or by the last step fᵈ(z) − fᵈ⁻¹(z). The branch cut is a control; a Play button turns it through 2π. Drawn on the graphics card in single precision, with a double-precision processor fallback.
+- **Orbits.** A tapped point is followed for 240 steps in double precision; the readout names the resting point or cycle and its pull |f′|.
+- **Real axis.** For each shift b the diagram shows where positive real orbits end. ζ’s pole reaches the axis at b = 1; above it there is one resting point, below it cycles.
+- **Checked.** The JavaScript port agrees with the repository’s Python kernel on 61 × 61 grids for seven parameter sets at depths 1, 2 and 4 (largest relative difference 7.1e-8 away from ζ’s pole). The graphics-card picture was compared with the double-precision picture pixel by pixel for ten views; between 0.1% and 4.2% of pixels differ visibly, at band edges and in the finest fractal detail.
+- **Still open.** A proof that every starting point reaches z* at the default parameters, and a description of the cycle windows for b < 1.
