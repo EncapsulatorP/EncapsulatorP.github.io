@@ -1,4 +1,4 @@
-/* One selected Gemini exhibit. Local sources only; hidden exhibits pause. */
+/* One selected exhibit under a topic bar that stays on screen. Local sources only; hidden exhibits pause. */
 (function () {
   'use strict';
   const script = document.currentScript;
@@ -11,7 +11,7 @@
     { id: 'poincare', title: 'Poincaré map & cobweb', glyph: 'xₙ → F(xₙ)', label: 'Defined return-map toy', summary: 'Step vertically to the map, then horizontally to y = x. The cobweb and orbit chart expose every update of Gemini’s threshold recurrence.', boundary: '“Poincaré” preserves the supplied exhibit’s name. This specified toy is not a return map derived from a physical flow. The original capped replay is labeled separately.', source: '3fd6497132606067', room: '#collatz', roomLabel: 'Collatz laboratory' },
     { id: 'torus', title: 'Bitemporal torus', glyph: 'u ↻ v', label: 'Conceptual animation', summary: 'See four colored passes superimposed on the rotating reference mesh. Catch the next reset to inspect its marked endpoints and jump.', boundary: 'The retained paths show successive passes of one prescribed trajectory. The reset counter and arbitrary units are chosen rules, not a physical superposition or monodromy result.', source: '2a608082e24c9bed', room: '#paper-table', roomLabel: 'Shape workbench' },
     { id: 'goldbach', title: 'Goldbach mirror', glyph: 'p ↔ q', label: 'Exact rule · finite search', summary: 'Scan equal distances from a center. A prime on each side makes a Goldbach pair.', boundary: 'The displayed range is finite. Finding pairs here is consistent with Goldbach’s conjecture; the full proof is still open.', source: '2424efeacfe55a9b', room: '#goldbach', roomLabel: 'Goldbach laboratory' },
-    { id: 'logistic', title: 'The period-three window', glyph: 'r · x(1−x)', label: 'Finite numerical sample', summary: 'Move through a logistic-map window and compare its sampled bifurcation diagram with one orbit.', boundary: 'A finite grid and transient cutoff can miss narrow windows and slow approach. The display makes no stability verdict.', source: '33995aba88b532ea', room: '#atlas?entry=logistic-quarter-turn', roomLabel: 'Logistic identity in the Atlas' },
+    { id: 'logistic', author: 'Neon · Claude', title: 'Logistic swallows', glyph: 'x ↦ r·x(1−x)', label: 'Exact map · computed fluid', summary: 'One flock, four acts: logistic orbits fly a Möbius band, the band unfolds into a donut, the folds spell Collatz cycles, and the wakes become a Navier–Stokes flow that smooths into an ocean.', boundary: 'The map, the x ↔ 1 − x symmetry, the angle-doubling form at r = 4 and the Collatz parity dictionary are exact. The fluid is a 256 × 128 numerical solution of 2D Navier–Stokes; gates, wake strength and grid are chosen. Smoothness for all time is a 2D theorem; the 3D case is open.', source: '33995aba88b532ea', room: '#atlas?entry=logistic-quarter-turn', roomLabel: 'Logistic identity in the Atlas' },
     { id: 'recaman', title: 'Recamán coordinates', glyph: '(aₙ, aₙ₋₁, aₙ₋₂)', label: 'Exact sequence · chosen coordinates', summary: 'Turn the same sequence through delay triples, normalized delay and time/value coordinates.', boundary: 'The coordinates show a selected finite sample. Apparent holes, growth rates and manifold topology are open questions.', source: '40a9d6898acfe388', room: '#recaman', roomLabel: 'Recamán sequence explorer' },
     { id: 'threshold', title: 'Threshold branching', glyph: '⌊λx / V⌋', label: 'Speculative toy model', summary: 'Follow a piecewise recurrence, its cobweb trace and the first part of its orbit.', boundary: 'This is a defined toy inspired by Collatz-style branching. A link to early dark energy or a derived Poincaré map is still open.', source: '3fd6497132606067', room: '#collatz', roomLabel: 'Collatz laboratory' },
     { id: 'phase-slip', title: 'Phase slip & lifted helix', glyph: 'θ ↗ h', label: 'Conceptual comparison', summary: 'Compare a circle with a reset rule and a lifted path whose height retains the same accumulation.', boundary: 'Reset and retention come from the programmed rules. A circle does not force information loss; this helix is not a constructed Riemann surface.', source: '57e7fdb3e8fe183e', room: '#paper-table', roomLabel: 'Shape workbench' }
@@ -29,90 +29,128 @@
     const prefix = 'gemini-space-' + mountIndex;
     const head = el('header', 'is-heading'), kicker = el('p', 'is-kicker', 'Interactive · Gemini’s contributions');
     head.append(kicker, el('h2', '', 'One question. A world to move.'), el('p', 'is-intro', 'Eleven interactive views, recovered from Gemini’s supplied visualizations. Move through complex towers, red Recamán holes, prime energies and visible iteration. Each topic keeps its original idea and a clear claim boundary.'));
-    const sourceTrail = el('p', 'is-intro', 'New in this room: Gemini (Neon)’s coarse-graining lattice and Hopf detector from c3.2z Prime Forms. ');
-    const latticeLink = el('a', '', 'Open the RG lattice & Hopf detector');
-    latticeLink.href = (standalone ? '?topic=' : '#interactive?topic=') + 'rg-lattice-hopf';
-    latticeLink.addEventListener('click', event => { const topic = topics.find(item => item.id === 'rg-lattice-hopf'); if (topic) { event.preventDefault(); choose(topic, true); } });
-    sourceTrail.append(latticeLink, '.');
-    head.append(sourceTrail);
-    const tabs = el('div', 'is-topics'); tabs.setAttribute('role', 'tablist'); tabs.setAttribute('aria-label', 'Interactive topics');
     const panel = el('section', 'is-selected'); panel.id = prefix + '-panel'; panel.setAttribute('role', 'tabpanel');
-    const picker = el('label', 'is-topic-picker', 'Choose a topic'), pickerSelect = el('select');
+
+    // The topic bar stays on screen: choosing a topic never needs a scroll.
+    const bar = el('div', 'is-bar'), previous = el('button', 'is-step', '‹'), next = el('button', 'is-step', '›'), counter = el('span', 'is-count');
+    previous.type = next.type = 'button'; previous.setAttribute('aria-label', 'Previous topic'); next.setAttribute('aria-label', 'Next topic');
+    const tabs = el('div', 'is-rail'); tabs.setAttribute('role', 'tablist'); tabs.setAttribute('aria-label', 'Interactive topics');
+    const picker = el('label', 'is-topic-picker'), pickerSelect = el('select');
     pickerSelect.setAttribute('aria-label', 'Interactive topic'); pickerSelect.setAttribute('aria-controls', panel.id);
-    topics.forEach(topic => { const option = el('option', '', topic.title); option.value = topic.id; pickerSelect.append(option); });
-    pickerSelect.addEventListener('change', () => { const topic = topics.find(item => item.id === pickerSelect.value); if (topic) choose(topic, true); });
+    topics.forEach((topic, index) => { const option = el('option', '', (index + 1) + ' · ' + topic.title); option.value = topic.id; pickerSelect.append(option); });
+    pickerSelect.addEventListener('change', () => { const topic = topics.find(item => item.id === pickerSelect.value); if (topic) choose(topic, true, true); });
     picker.append(pickerSelect);
+    bar.append(previous, tabs, picker, next, counter);
+    const step = delta => choose(topics[(topics.indexOf(selected) + delta + topics.length) % topics.length], true, true);
+    previous.addEventListener('click', () => step(-1)); next.addEventListener('click', () => step(1));
+
     const overview = el('div', 'is-overview'), copy = el('div'), title = el('h3'), evidence = el('p', 'is-evidence'), description = el('p', 'is-description'), signature = el('p', 'is-signature');
     copy.append(evidence, title, description); overview.append(copy, signature);
     const boundary = el('p', 'is-boundary'), links = el('div', 'is-links'), exhibitLink = el('a', '', 'Open this exhibit on its own ↗'), roomLink = el('a'), sourceLink = el('a', '', 'Gemini’s original topic script ↗');
     links.append(exhibitLink, roomLink, sourceLink);
     const frameHost = el('div', 'is-frame-host'), placeholder = el('p', 'is-placeholder', 'The selected exhibit loads when this room is visible.');
-    // The exhibit comes first: its title, then the live view, then the claim boundary and links.
     frameHost.append(placeholder); panel.append(overview, frameHost, boundary, links);
     const ledger = el('details', 'is-ledger'); ledger.append(el('summary', '', 'Source ledger · what was preserved, corrected and consolidated'));
     ledger.append(el('p', '', 'Fourteen supplied HTML exports contain eleven distinct source widgets, including the recovered standalone complex-tetration and Recamán-obstruction explorers. Nine sources are presented in ten views: the Poincaré cobweb and the compact threshold view share one source. Repeated torus and helix exports were consolidated.'));
     ledger.append(el('p', '', 'The visible concepts, original parameter ranges and topic logic remain Gemini’s contributions. The Atlas adaptation restores the red holes and energy readouts, adds explicit cobweb stepping, and strengthens the torus overlap. Numerical corrections are documented beside each exhibit. The coordinate-only twisted Recamán alternative remains in the inventory; the burst/Poisson widget remains withheld because its “High fit” label was not a valid fit test.'));
-    const ledgerLinks = el('div', 'is-links'), notes = el('a', '', 'Adaptation notes ↗'), manifest = el('a', '', 'Complete source inventory ↗');
-    notes.href = new URL('../atlas/gemini-interactive-notes.md', base).href; manifest.href = new URL('sources.json', base).href; ledgerLinks.append(notes, manifest); ledger.append(ledgerLinks);
-    // The topic menu sits under the live exhibit, so the first screen shows a moving view, not a list.
-    mount.replaceChildren(head, panel, picker, tabs, ledger);
+    ledger.append(el('p', '', 'The logistic view is now Logistic swallows: Neon’s Möbius origami flock joined to the map, a Collatz parity dictionary and a computed Navier–Stokes flow. Gemini’s two-panel period-three window is kept as its own page.'));
+    const ledgerLinks = el('div', 'is-links'), notes = el('a', '', 'Adaptation notes ↗'), manifest = el('a', '', 'Complete source inventory ↗'), periodThree = el('a', '', 'Period-three window (original view) ↗');
+    notes.href = new URL('../atlas/gemini-interactive-notes.md', base).href; manifest.href = new URL('sources.json', base).href; periodThree.href = new URL('logistic-period-three.html', base).href; ledgerLinks.append(notes, manifest, periodThree); ledger.append(ledgerLinks);
+    // A full index of the views sits under the exhibit; picking one there returns to the view.
+    const indexTitle = el('p', 'is-index-title', 'All ' + topics.length + ' views'), cards = el('div', 'is-topics');
+    mount.replaceChildren(head, bar, panel, indexTitle, cards, ledger);
 
     function visible() { return inViewport && !document.hidden && mount.getClientRects().length > 0 && !document.querySelector('dialog[open]'); }
     function tellFrame(active) { if (frame?.contentWindow) frame.contentWindow.postMessage({ type: 'atlas-interactive-visibility', active }, location.origin); }
+    // Height of any site header pinned to the top, so the bar parks under it.
+    function pinnedTop() {
+      let top = 0;
+      document.querySelectorAll('.site-shell, body > header, .nav, nav.top').forEach(node => {
+        const position = getComputedStyle(node).position; if (position !== 'sticky' && position !== 'fixed') return;
+        const rect = node.getBoundingClientRect(); if (rect.height > 0 && rect.height < 160 && rect.top <= 2 && rect.bottom > top) top = rect.bottom;
+      });
+      return Math.round(top);
+    }
+    // The exhibit's first screen is sized to what is left under the bar.
+    function fitHeight() { return Math.max(430, Math.round(window.innerHeight - pinnedTop() - bar.offsetHeight - Math.min(overview.offsetHeight, 150) - 34)); }
+    function tellViewport() {
+      mount.style.setProperty('--is-top', pinnedTop() + 'px');
+      if (frame?.contentWindow) frame.contentWindow.postMessage({ type: 'atlas-interactive-viewport', height: fitHeight() }, location.origin);
+    }
     function ensureFrame() {
       if (frame || !visible()) return;
       frame = el('iframe', 'is-frame'); frame.title = (selected.author || 'Gemini') + ' · ' + selected.title;
       frame.setAttribute('sandbox', 'allow-scripts allow-same-origin'); frame.setAttribute('loading', 'lazy');
-      frame.src = new URL(selected.id + '.html?v=gemini-look-1', base).href;
-      frame.addEventListener('load', () => tellFrame(visible())); frameHost.replaceChildren(frame);
+      frame.src = new URL(selected.id + '.html?v=fit-1', base).href;
+      frame.addEventListener('load', () => { tellViewport(); tellFrame(visible()); }); frameHost.replaceChildren(frame);
     }
     function syncVisibility() {
       const active = visible(); if (active) ensureFrame();
       if (active !== lastActive) { lastActive = active; tellFrame(active); }
     }
-    const buttons = new Map();
+    function bringIntoView() {
+      const top = pinnedTop() + bar.offsetHeight + 10, rect = panel.getBoundingClientRect();
+      if (Math.abs(rect.top - top) < 12) return;
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: Math.max(0, window.scrollY + rect.top - top), behavior: reduce ? 'auto' : 'smooth' });
+    }
+    const buttons = new Map(), cardButtons = new Map();
     topics.forEach((topic, index) => {
-      const button = el('button', 'is-topic'); button.type = 'button'; button.id = prefix + '-' + topic.id;
+      const button = el('button', 'is-chip'); button.type = 'button'; button.id = prefix + '-' + topic.id;
       button.setAttribute('role', 'tab'); button.setAttribute('aria-controls', panel.id);
-      const glyph = el('span', 'is-glyph', topic.glyph); glyph.setAttribute('aria-hidden', 'true');
-      button.append(glyph, el('strong', '', topic.title), el('small', '', topic.label));
-      button.addEventListener('click', () => choose(topic, true));
+      button.append(el('span', 'is-chip-number', String(index + 1)), el('strong', '', topic.title));
+      button.addEventListener('click', () => choose(topic, true, true));
       button.addEventListener('keydown', event => {
-        const next = event.key === 'ArrowRight' || event.key === 'ArrowDown' ? (index + 1) % topics.length : event.key === 'ArrowLeft' || event.key === 'ArrowUp' ? (index - 1 + topics.length) % topics.length : event.key === 'Home' ? 0 : event.key === 'End' ? topics.length - 1 : null;
-        if (next === null) return; event.preventDefault(); choose(topics[next], true); buttons.get(topics[next].id).focus();
+        const target = event.key === 'ArrowRight' || event.key === 'ArrowDown' ? (index + 1) % topics.length : event.key === 'ArrowLeft' || event.key === 'ArrowUp' ? (index - 1 + topics.length) % topics.length : event.key === 'Home' ? 0 : event.key === 'End' ? topics.length - 1 : null;
+        if (target === null) return; event.preventDefault(); choose(topics[target], true, true); buttons.get(topics[target].id).focus({ preventScroll: true });
       }); buttons.set(topic.id, button); tabs.append(button);
+      const card = el('button', 'is-topic'); card.type = 'button';
+      const glyph = el('span', 'is-glyph', topic.glyph); glyph.setAttribute('aria-hidden', 'true');
+      card.append(glyph, el('strong', '', topic.title), el('small', '', topic.label));
+      card.addEventListener('click', () => choose(topic, true, true)); cardButtons.set(topic.id, card); cards.append(card);
     });
-    function choose(topic, updateAddress) {
+    function choose(topic, updateAddress, fromUser) {
       const changed = selected.id !== topic.id; selected = topic;
-      pickerSelect.value = topic.id;
+      pickerSelect.value = topic.id; counter.textContent = (topics.indexOf(topic) + 1) + ' / ' + topics.length;
       buttons.forEach((button, id) => { const current = id === topic.id; button.setAttribute('aria-selected', String(current)); button.tabIndex = current ? 0 : -1; });
+      cardButtons.forEach((card, id) => card.setAttribute('aria-current', String(id === topic.id)));
+      const chip = buttons.get(topic.id);
+      if (tabs.scrollWidth > tabs.clientWidth) tabs.scrollTo({ left: chip.offsetLeft - (tabs.clientWidth - chip.offsetWidth) / 2, behavior: fromUser ? 'smooth' : 'auto' });
       panel.setAttribute('aria-labelledby', prefix + '-' + topic.id); title.textContent = topic.title; evidence.textContent = topic.label; description.textContent = topic.summary;
       signature.replaceChildren(el('span', '', (topic.author || 'Gemini') + ' · ' + topic.title), el('small', '', 'Interactive concept · Atlas adaptation'));
       boundary.replaceChildren(el('strong', '', 'Claim boundary. '), document.createTextNode(topic.boundary));
       exhibitLink.href = new URL(topic.id + '.html', base).href;
       roomLink.href = new URL('../index.html' + topic.room, base).href; roomLink.textContent = topic.roomLabel + ' ↗';
       sourceLink.href = new URL('sources/gemini-' + topic.id + '-original.js.txt', base).href;
-      if (changed && frame) { frame.remove(); frame = null; frameHost.replaceChildren(placeholder); lastActive = null; }
+      if (changed && frame) {
+        // Hold the space while the next exhibit loads, so the page does not jump.
+        frameHost.style.minHeight = frame.offsetHeight + 'px';
+        frame.remove(); frame = null; frameHost.replaceChildren(placeholder); lastActive = null;
+      }
       if (updateAddress) {
         const url = new URL(location.href);
         if (standalone) url.searchParams.set('topic', topic.id); else url.hash = 'interactive?topic=' + topic.id;
         history.replaceState(null, '', url);
       }
       syncVisibility();
+      if (fromUser) bringIntoView();
     }
     window.addEventListener('message', event => {
       if (!frame || event.source !== frame.contentWindow || event.origin !== location.origin) return;
-      if (event.data?.type === 'atlas-interactive-ready') tellFrame(visible());
-      if (event.data?.type === 'atlas-interactive-size' && Number.isFinite(event.data.height)) frame.style.height = Math.max(420, Math.min(2600, event.data.height)) + 'px';
+      if (event.data?.type === 'atlas-interactive-ready') { tellViewport(); tellFrame(visible()); }
+      if (event.data?.type === 'atlas-interactive-size' && Number.isFinite(event.data.height)) { frame.style.height = Math.max(420, Math.min(2600, event.data.height)) + 'px'; frameHost.style.minHeight = ''; }
     });
     const observer = new MutationObserver(syncVisibility), page = mount.closest('.page');
     if (page) observer.observe(page, { attributes: true, attributeFilter: ['hidden', 'class', 'style'] });
     document.querySelectorAll('dialog').forEach(dialog => observer.observe(dialog, { attributes: true, attributeFilter: ['open'] }));
     if ('IntersectionObserver' in window) new IntersectionObserver(entries => { inViewport = entries[0].isIntersecting; syncVisibility(); }, { rootMargin: '240px 0px' }).observe(frameHost);
     document.addEventListener('visibilitychange', syncVisibility);
-    window.addEventListener('hashchange', () => { const match = topics.find(t => t.id === requestedTopic()); if (match && match.id !== selected.id) choose(match, false); syncVisibility(); });
+    let resizeTimer = 0;
+    window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(tellViewport, 120); });
+    window.addEventListener('load', tellViewport); setTimeout(tellViewport, 900);
+    window.addEventListener('hashchange', () => { const match = topics.find(t => t.id === requestedTopic()); if (match && match.id !== selected.id) choose(match, false); syncVisibility(); tellViewport(); });
     window.addEventListener('pagehide', () => tellFrame(false));
     window.addEventListener('pageshow', () => { lastActive = null; syncVisibility(); });
-    choose(selected, false);
+    choose(selected, false); tellViewport();
   });
 }());

@@ -29,3 +29,15 @@
 @media(max-width:520px){.rg-panel{padding:16px 14px}.rg-stage{height:300px}}
 .ix-exhibit>.rg-hopf{order:1;margin-top:20px}
 .hopf-stage{width:100%;max-width:100%}.hopf-stage canvas{width:100%;max-width:100%;height:auto}
+
+/* One screen: the lattice on the left, its readouts and controls beside it. */
+@media(min-width:900px){
+  .rg-hopf>.rg-panel:first-child{display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:auto repeat(6,auto) 1fr;column-gap:20px}
+  .rg-hopf>.rg-panel:first-child>*{grid-column:2;min-width:0}
+  .rg-hopf>.rg-panel:first-child>.rg-head{grid-column:1/-1}
+  .rg-hopf>.rg-panel:first-child>.rg-stage{grid-column:1;grid-row:2/-1;height:clamp(320px,calc(var(--ix-room) - 175px),440px)}
+  .rg-hopf>.rg-panel:first-child>.rg-kpis{margin:14px 0 8px;border-top:0;padding-top:0}
+  .rg-hopf>.rg-panel:first-child>.rg-controls{margin-top:12px;padding-top:12px}
+  .rg-hopf>.rg-panel:first-child .ix-field{min-width:100%;max-width:none}
+}
+.ix-embedded .ix-exhibit>.rg-hopf{margin-top:0}
