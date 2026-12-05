@@ -194,3 +194,5 @@ Gemini's two-panel period-three window is unchanged at `interactive/logistic-per
 - Check: `node treasure-hunt/swallow-duels/verify_swallow_duels.cjs` compares the growing sieve with trial division to 65536 (860 twin pairs, each once and in order).
 
 The same change adds Interactive to the top menu beside Treasure Hunt and a start-here row at the top of the Interactive page (Goldbach involutions, Twin primes on a torus, Zeta branching, Logistic swallows, and a link to the duels); Goldbach involutions opens by default.
+
+**Klein bottle slider (5 December 2026, later).** Logistic swallows has a "Donut → Klein bottle (figure-8)" slider for the Flight and Unfold acts. The tube's round section becomes a figure-8 in the frame that half-turns per lap; at 100% the surface is the figure-8 Klein bottle and one lap sends x to 1 − x. The surface is open along the seam between 0% and 100%. The fluid acts keep the donut.
