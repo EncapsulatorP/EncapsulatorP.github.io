@@ -153,3 +153,5 @@ Gemini's two-panel period-three window is unchanged at `interactive/logistic-per
 | Command | Main gate |
 | --- | --- |
 | node interactive/verify_logistic.cjs | Collatz cycles for the words 110, 10 and the eleven-step word of −17; 200 random words close and match Terras residues; r = 4 angle doubling to 1e-12; Taylor–Green decay against exp(−2νt); shear-layer energy does not grow. |
+
+**Klein bottle slider (5 December 2026, later).** Logistic swallows has a "Donut → Klein bottle (figure-8)" slider for the Flight and Unfold acts. The tube's round section becomes a figure-8 in the frame that half-turns per lap; at 100% the surface is the figure-8 Klein bottle and one lap sends x to 1 − x. The surface is open along the seam between 0% and 100%. The fluid acts keep the donut.
