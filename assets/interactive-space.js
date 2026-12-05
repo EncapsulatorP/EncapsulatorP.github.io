@@ -28,10 +28,18 @@
     if (mount.dataset.interactiveReady) return;
     mount.dataset.interactiveReady = 'true'; mount.classList.add('is-space');
     const standalone = !mount.closest('.page');
-    let selected = topics.find(t => t.id === requestedTopic()) || topics[0], frame = null, lastActive = null, inViewport = !('IntersectionObserver' in window);
+    // The views promoted at the very start; the first one opens by default.
+    const featuredPicks = [['goldbach-involutions', 'Swallows meet their Goldbach partners as a torus folds into a Klein bottle'], ['twin-torus', 'Six seatings of the twin primes, from doubling knots to four donuts'], ['zeta-branching', 'The zeta kernel running as a live iterated map'], ['logistic', 'A Möbius origami flock riding the logistic map']];
+    let selected = topics.find(t => t.id === requestedTopic()) || topics.find(t => t.id === featuredPicks[0][0]) || topics[0], frame = null, lastActive = null, inViewport = !('IntersectionObserver' in window);
     const prefix = 'gemini-space-' + mountIndex;
     const head = el('header', 'is-heading'), kicker = el('p', 'is-kicker', 'Interactive · Gemini’s contributions');
     head.append(kicker, el('h2', '', 'One question. A world to move.'), el('p', 'is-intro', 'Fourteen interactive views: eleven recovered from Gemini’s supplied visualizations, plus the zeta branching kernel as a live iterated map, twin primes seated on a torus, and Goldbach involutions on a torus that becomes a Klein bottle. Move through complex towers, red Recamán holes, prime energies and visible iteration. Each topic keeps its original idea and a clear claim boundary.'));
+    const featured = el('div', 'is-featured'); featured.setAttribute('aria-label', 'Start here');
+    featured.append(el('p', 'is-featured-title', 'Start here · the newest worlds'));
+    const featuredRow = el('div', 'is-featured-row'), featuredButtons = new Map();
+    featuredPicks.forEach(([id, hook]) => { const topic = topics.find(item => item.id === id); if (!topic) return; const card = el('button', 'is-feature'); card.type = 'button'; card.append(el('span', 'is-feature-glyph', topic.glyph), el('strong', '', topic.title), el('small', '', hook)); card.addEventListener('click', () => choose(topic, true, true)); featuredButtons.set(id, card); featuredRow.append(card); });
+    const duels = el('a', 'is-feature is-feature-link'); duels.href = new URL('../treasure-hunt/swallow-duels/', base).href; duels.append(el('span', 'is-feature-glyph', '(p, p+2) ⚔'), el('strong', '', 'The swallow duels ↗'), el('small', '', 'Treasure Hunt game: twin-prime swallows duel on the same surface')); featuredRow.append(duels);
+    featured.append(featuredRow); head.insertBefore(featured, head.lastChild);
     const panel = el('section', 'is-selected'); panel.id = prefix + '-panel'; panel.setAttribute('role', 'tabpanel');
 
     // The topic bar stays on screen: choosing a topic never needs a scroll.
@@ -120,6 +128,7 @@
       pickerSelect.value = topic.id; counter.textContent = (topics.indexOf(topic) + 1) + ' / ' + topics.length;
       buttons.forEach((button, id) => { const current = id === topic.id; button.setAttribute('aria-selected', String(current)); button.tabIndex = current ? 0 : -1; });
       cardButtons.forEach((card, id) => card.setAttribute('aria-current', String(id === topic.id)));
+      featuredButtons.forEach((card, id) => card.setAttribute('aria-pressed', String(id === topic.id)));
       const chip = buttons.get(topic.id);
       if (tabs.scrollWidth > tabs.clientWidth) tabs.scrollTo({ left: chip.offsetLeft - (tabs.clientWidth - chip.offsetWidth) / 2, behavior: fromUser ? 'smooth' : 'auto' });
       panel.setAttribute('aria-labelledby', prefix + '-' + topic.id); title.textContent = topic.title; evidence.textContent = topic.label; description.textContent = topic.summary;

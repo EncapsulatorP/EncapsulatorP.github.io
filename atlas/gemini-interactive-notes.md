@@ -184,3 +184,13 @@ Gemini's two-panel period-three window is unchanged at `interactive/logistic-per
 - **Gluing.** The immersion closes after two laps of u and satisfies K(u + 2π, −v) = K(u, v). With v(p) = 0.88π (p − N)/N, the Goldbach partner 2N − p sits at −v(p), so a swallow and its partner one lap ahead are mirror birds on the torus and meet at one point on the Klein bottle. Claude's pass corrected the involution from u + π to u + 2π and added the partner swallows.
 - **Options added.** Site colour theme, Centre on twins, Lone Primes, Composite Mirrors, live caption, pairs and midpoint readouts.
 - **Pattern checks.** Live for the current 2N and, on request, for every even number to 5000: Goldbach pair (no break); pair of twin primes (breaks at 34 numbers, the published list ending at 4208); double-twin (when 6 does not divide 2N, exactly when 2N − 5 and 2N − 3 are twins; when 6 divides 2N, breaks at 12 numbers); a prime dividing 2N is never paired (theorem); a twin pair keeps both partners exactly when it belongs to a double-twin.
+
+## 5 December 2026 · The swallow duels (Neon · Zolton · Claude)
+
+[The swallow duels](../treasure-hunt/swallow-duels/) is Neon's Twin-Prime Infinite Arena, placed in the Treasure Hunt section after the Flying cubic quest, on a concept by Zolton. Twin-prime swallows fly a torus that folds into a figure-8 Klein bottle while 2N climbs by 2 each epoch; pairs duel when they meet in flight or when their primes add up to 2N.
+
+- Exact: the primes and twin pairs (sieve of Eratosthenes) and the Goldbach meeting test `p₁ + p₂ = 2N`. The flight paths and the duel score `I(p, 2N)` are Neon's game rule and are labelled as such on the page.
+- Claude's adaptation: site palette (blue, violet, pink), external script for the page's content-security policy, camera buttons keep their clicks, pinch-zoom of the page is allowed, the animation pauses when the tab is hidden, and the sieve resumes at the first odd `p` whose partner lay beyond the previous limit so every twin pair enters once.
+- Check: `node treasure-hunt/swallow-duels/verify_swallow_duels.cjs` compares the growing sieve with trial division to 65536 (860 twin pairs, each once and in order).
+
+The same change adds Interactive to the top menu beside Treasure Hunt and a start-here row at the top of the Interactive page (Goldbach involutions, Twin primes on a torus, Zeta branching, Logistic swallows, and a link to the duels); Goldbach involutions opens by default.

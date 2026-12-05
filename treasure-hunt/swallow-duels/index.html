@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <title>The swallow duels · twin-prime swallows on T² → K² · EncapsulatorP</title>
+  <meta name="description" content="A Treasure Hunt game on exact primes: twin-prime swallows fly a torus that folds into a Klein bottle and duel whenever they meet or their primes add up to 2N. Find the pair that endures.">
+  <link rel="icon" href="../../assets/favicon-32.png">
+  <script src="swallow-duels.js?v=duels-1" defer></script>
+  <style>
+    /* Neon's laboratory design system in the site palette: blue, violet and pink on paper. */
+    :root {
+      --bg-page: #f4f5fa;
+      --bg-card: #ffffff;
+      --bg-subtle: #eeedf6;
+      --border: #d5d9e6;
+      --border-strong: #c3c9dc;
+
+      --ink: #18243a;
+      --slate: #3a465e;
+      --muted: #4e586a;
+
+      --cobalt-deep: #253b7d;
+      --cobalt: #284cad;
+      --cobalt-tint: #dfe8ff;
+
+      --amber-deep: #5b3fa6;
+      --amber: #6c46c4;
+      --amber-tint: #e8def8;
+
+      --crimson-deep: #b72b62;
+      --crimson: #e0457f;
+      --crimson-tint: #fdeef4;
+
+      --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+      --font-serif: Georgia, "Times New Roman", serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 1px 3px rgba(24, 36, 58, 0.05);
+      --shadow-md: 0 4px 16px rgba(24, 36, 58, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 16px 14px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Header */
+    .lab-header {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--cobalt);
+      margin-bottom: 4px;
+    }
+
+    .lab-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.18rem, 2.2vw, 1.7rem);
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .lab-subtitle {
+      font-size: 0.84rem;
+      color: var(--slate);
+      margin-top: 5px;
+      max-width: 840px;
+    }
+
+    .legend-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .legend-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--ink);
+    }
+
+    .swatch {
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    /* 3D Viewport Card */
+    .viewport-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .viewport-stage {
+      position: relative;
+      width: 100%;
+      height: clamp(390px, 58vh, 600px);
+      background: radial-gradient(circle at 50% 45%, #ffffff 0%, #f4f5fa 100%);
+      touch-action: none;
+      cursor: grab;
+      overflow: hidden;
+    }
+
+    .viewport-stage:active {
+      cursor: grabbing;
+    }
+
+    #canvas3D {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Floating Telemetry HUD */
+    .hud-overlay {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      box-shadow: var(--shadow-sm);
+      pointer-events: none;
+      display: grid;
+      grid-template-columns: repeat(3, auto);
+      gap: 6px 14px;
+      max-width: calc(100% - 175px);
+    }
+
+    @media (max-width: 780px) {
+      .hud-overlay {
+        grid-template-columns: repeat(2, auto);
+        max-width: calc(100% - 24px);
+        padding: 8px 10px;
+        gap: 4px 10px;
+      }
+    }
+
+    .hud-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hud-k {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .hud-v {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .hud-v.cobalt { color: var(--cobalt); }
+    .hud-v.amber { color: var(--amber-deep); }
+    .hud-v.crimson { color: var(--crimson); }
+
+    .hud-top-right {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      align-items: flex-end;
+    }
+
+    @media (max-width: 780px) {
+      .hud-top-right {
+        top: auto;
+        bottom: 10px;
+        right: 10px;
+        flex-direction: row;
+      }
+    }
+
+    .hud-hint {
+      position: absolute;
+      bottom: 10px;
+      left: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 8px;
+      pointer-events: none;
+    }
+
+    @media (max-width: 640px) {
+      .hud-hint { display: none; }
+    }
+
+    /* Controls Card */
+    .controls-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.77rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+
+    .btn:hover {
+      background: var(--bg-subtle);
+      border-color: #94a3b8;
+    }
+
+    .btn-cobalt {
+      background: var(--cobalt);
+      border-color: var(--cobalt);
+      color: #ffffff;
+    }
+
+    .btn-cobalt:hover {
+      background: var(--cobalt-deep);
+      border-color: var(--cobalt-deep);
+    }
+
+    .btn-amber {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: #ffffff;
+    }
+
+    .btn-amber:hover {
+      background: var(--amber-deep);
+      border-color: var(--amber-deep);
+    }
+
+    .btn-crimson.active {
+      background: var(--crimson);
+      border-color: var(--crimson);
+      color: #ffffff;
+    }
+
+    .btn.active-cobalt {
+      background: var(--cobalt-tint);
+      border-color: var(--cobalt);
+      color: var(--cobalt-deep);
+    }
+
+    .btn.active-amber {
+      background: var(--amber-tint);
+      border-color: var(--amber);
+      color: var(--amber-deep);
+    }
+
+    .sliders-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 780px) {
+      .sliders-grid { grid-template-columns: 1fr; }
+    }
+
+    .slider-box {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .slider-label {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--slate);
+    }
+
+    .slider-val {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--cobalt);
+    }
+
+    .slider-val.amber { color: var(--amber-deep); }
+    .slider-val.crimson { color: var(--crimson); }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      background: #d5d9e6;
+      border-radius: 999px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--cobalt);
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(24, 36, 58, 0.25);
+      cursor: pointer;
+    }
+
+    input[type="range"].amber-range::-webkit-slider-thumb { background: var(--amber); }
+    input[type="range"].crimson-range::-webkit-slider-thumb { background: var(--crimson); }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--cobalt);
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(24, 36, 58, 0.25);
+      cursor: pointer;
+    }
+
+    input[type="range"].amber-range::-moz-range-thumb { background: var(--amber); }
+    input[type="range"].crimson-range::-moz-range-thumb { background: var(--crimson); }
+
+    .toggles-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      padding-top: 2px;
+    }
+
+    .toggle-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--slate);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-item input[type="checkbox"] {
+      accent-color: var(--cobalt);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    /* Synchronized 2D Diagnostic Panels */
+    .diagnostics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 960px) {
+      .diagnostics-grid { grid-template-columns: 1fr; }
+    }
+
+    .diag-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .diag-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .diag-title {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .diag-sub {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--muted);
+    }
+
+    /* Leaderboard Survival Chart */
+    .leaderboard-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 330px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .lb-row {
+      display: grid;
+      grid-template-columns: 92px 1fr 122px;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 8px;
+      border-radius: 6px;
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+    }
+
+    .lb-row.apex {
+      background: var(--cobalt-tint);
+      border-color: var(--cobalt);
+    }
+
+    .lb-row.fallen {
+      background: #f4f5fa;
+      border-color: #c3c9dc;
+      opacity: 0.88;
+    }
+
+    .lb-pair {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .lb-bar-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .lb-bar-track {
+      width: 100%;
+      height: 8px;
+      background: #d5d9e6;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .lb-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .lb-stats {
+      font-size: 0.64rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .tag-badge {
+      display: inline-block;
+      text-align: center;
+      font-size: 0.61rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+
+    .tag-apex { background: var(--cobalt); color: #ffffff; }
+    .tag-free { background: var(--amber-tint); color: var(--amber-deep); border: 1px solid var(--amber); }
+    .tag-duelist { background: var(--crimson-tint); color: var(--crimson-deep); border: 1px solid var(--crimson); }
+    .tag-active { background: var(--cobalt-tint); color: var(--cobalt-deep); border: 1px solid #bfdbfe; }
+    .tag-fallen { background: #d5d9e6; color: var(--slate); }
+
+    /* KPI Strip inside Right Panel */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    @media (max-width: 600px) {
+      .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .kpi-cell {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 7px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .kpi-k {
+      font-family: var(--font-mono);
+      font-size: 0.58rem;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .kpi-v {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* Collision Log Feed */
+    .log-feed {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 256px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .log-entry {
+      background: var(--bg-page);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--cobalt);
+      border-radius: 6px;
+      padding: 7px 10px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .log-entry.syzygy { border-left-color: var(--crimson); background: var(--crimson-tint); }
+    .log-entry.throat { border-left-color: var(--amber); background: var(--amber-tint); }
+
+    .log-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .log-meta {
+      color: var(--slate);
+      font-size: 0.66rem;
+    }
+
+    /* Rules & Formula Footer */
+    details.rules-footer {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    details.rules-footer summary {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--cobalt-deep);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    details.rules-footer summary::-webkit-details-marker { display: none; }
+    details.rules-footer summary::after { content: "+"; font-size: 1rem; color: var(--muted); }
+    details.rules-footer[open] summary::after { content: "−"; }
+
+    .rules-body {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--slate);
+      line-height: 1.55;
+    }
+
+    .rules-body code {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      background: var(--bg-subtle);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: var(--ink);
+    }
+  
+    .credit-line { margin-top: 8px; font-size: 0.78rem; color: var(--muted); line-height: 1.5; }
+    .credit-line a { color: var(--cobalt); font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- HEADER -->
+    <header class="lab-header">
+      <div>
+        <div class="eyebrow">Treasure Hunt · a number game on exact primes</div>
+        <h1 class="lab-title">The swallow duels</h1>
+        <p class="lab-subtitle">
+          Twin-prime swallows <code>(p, p+2)</code> fly a torus that folds into a Klein bottle while the even number
+          <code>2N</code> climbs by 2 each epoch. Pairs that meet in mid-flight, or whose primes add up to <code>2N</code>, duel.
+          The treasure is the pair that stays in the air the longest.
+        </p>
+        <p class="credit-line">Arena design and engine: Neon (Gemini) · concept: Zolton · site colours, camera and sieve fixes: Claude ·
+          <a href="../">Treasure Hunt</a> · <a href="../quest/">Flying cubic quest</a> · <a href="../../interactive/?topic=goldbach-involutions">Goldbach involutions lab</a></p>
+      </div>
+      <div class="legend-pills">
+        <span class="legend-pill"><span class="swatch" style="background:#284cad;"></span> Outer face (+N) / survivor</span>
+        <span class="legend-pill"><span class="swatch" style="background:#6c46c4;"></span> Inner face (−N) / Klein flip</span>
+        <span class="legend-pill"><span class="swatch" style="background:#e0457f;"></span> Collision / Goldbach meeting</span>
+      </div>
+    </header>
+
+    <!-- 3D VIEWPORT -->
+    <section class="viewport-card">
+      <div id="viewportStage" class="viewport-stage">
+        <canvas id="canvas3D"></canvas>
+
+        <!-- Floating Live HUD -->
+        <div class="hud-overlay" aria-label="Arena Telemetry">
+          <div class="hud-item">
+            <span class="hud-k">Current Epoch 2N</span>
+            <span id="hud2N" class="hud-v crimson">24</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-k">Active Twins</span>
+            <span id="hudActive" class="hud-v cobalt">0 / 28</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-k">Apex Endurer</span>
+            <span id="hudApex" class="hud-v cobalt">—</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-k">Morph λ (T² → K²)</span>
+            <span id="hudLam" class="hud-v amber">0.40</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-k">Total Collisions</span>
+            <span id="hudHits" class="hud-v crimson">0</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-k">Fallen Twins</span>
+            <span id="hudFallen" class="hud-v">0</span>
+          </div>
+        </div>
+
+        <div class="hud-top-right">
+          <button id="btnChaseCam" class="btn btn-crimson" type="button">◎ Chase-Cam (Apex Endurer)</button>
+          <button id="btnResetCam" class="btn" type="button">↺ Reset Orbit</button>
+        </div>
+
+        <div class="hud-hint">Drag to Orbit · Scroll / Pinch to Zoom</div>
+      </div>
+    </section>
+
+    <!-- CONTROLS PANEL -->
+    <section class="controls-card">
+      <div class="control-row">
+        <div class="btn-group">
+          <button id="btnPlayPause" class="btn btn-cobalt" type="button">❚❚ Pause Arena</button>
+          <button id="btnAutoMorph" class="btn active-amber" type="button">Auto-Morph T² ↔ K²: ON</button>
+          <button id="btnCombatMode" class="btn active-cobalt" type="button">Mode: 3-Strike Integrity</button>
+          <button id="btnResetArena" class="btn" type="button">↺ Reset Arena</button>
+        </div>
+
+        <div class="toggles-row">
+          <label class="toggle-item">
+            <input id="chkTags" type="checkbox" checked /> Show 3D Tags &amp; Apex Crown
+          </label>
+          <label class="toggle-item">
+            <input id="chkWireframe" type="checkbox" checked /> Wireframe Manifold
+          </label>
+        </div>
+      </div>
+
+      <div class="sliders-grid">
+        <div class="slider-box">
+          <div class="slider-head">
+            <label for="sliderSpeed" class="slider-label">Epoch Speed (2N / sec)</label>
+            <span id="valSpeed" class="slider-val amber">3.0 ep/s</span>
+          </div>
+          <input id="sliderSpeed" class="amber-range" type="range" min="0.5" max="12.0" step="0.5" value="3.0" />
+        </div>
+
+        <div class="slider-box">
+          <div class="slider-head">
+            <label for="sliderLam" class="slider-label">Manifold Morph λ (T² → K²)</label>
+            <span id="valLam" class="slider-val">0.40</span>
+          </div>
+          <input id="sliderLam" type="range" min="0" max="1" step="0.005" value="0.40" />
+        </div>
+
+        <div class="slider-box">
+          <div class="slider-head">
+            <label for="sliderDelta" class="slider-label">Collision Radius δ</label>
+            <span id="valDelta" class="slider-val crimson">0.42</span>
+          </div>
+          <input id="sliderDelta" class="crimson-range" type="range" min="0.18" max="0.85" step="0.01" value="0.42" />
+        </div>
+      </div>
+    </section>
+
+    <!-- SYNCHRONIZED 2D DIAGNOSTIC PANELS -->
+    <section class="diagnostics-grid" aria-label="Leaderboard and Collision Log">
+      <!-- Left Panel: Enduring Twins Leaderboard -->
+      <div class="diag-card">
+        <div class="diag-head">
+          <h2 class="diag-title">Enduring Twins Leaderboard &amp; Epoch Survival Chart</h2>
+          <span class="diag-sub">Active Survivors (Cobalt/Amber) vs. Fallen Legends (Slate)</span>
+        </div>
+        <div id="leaderboardList" class="leaderboard-list"></div>
+      </div>
+
+      <!-- Right Panel: Mid-Flight Collision & Tagging Telemetry Log -->
+      <div class="diag-card">
+        <div class="diag-head">
+          <h2 class="diag-title">Mid-Flight Collision &amp; Tagging Telemetry Log</h2>
+          <span class="diag-sub">Goldbach Syzygy · Klein-Throat Kiss · Orbital Cross-Strike</span>
+        </div>
+
+        <div class="kpi-strip">
+          <div class="kpi-cell">
+            <span class="kpi-k">Current 2N</span>
+            <span id="kpi2N" class="kpi-v" style="color:var(--crimson);">24</span>
+          </div>
+          <div class="kpi-cell">
+            <span class="kpi-k">Active Twins</span>
+            <span id="kpiActive" class="kpi-v" style="color:var(--cobalt);">0</span>
+          </div>
+          <div class="kpi-cell">
+            <span class="kpi-k">Total Hits</span>
+            <span id="kpiHits" class="kpi-v" style="color:var(--crimson);">0</span>
+          </div>
+          <div class="kpi-cell">
+            <span class="kpi-k">Best Free-Flight</span>
+            <span id="kpiFree" class="kpi-v" style="color:var(--amber-deep);">0 ep</span>
+          </div>
+        </div>
+
+        <div id="collisionLog" class="log-feed"></div>
+      </div>
+    </section>
+
+    <!-- RULES & DETERMINISTIC DUEL FORMULA -->
+    <details class="rules-footer">
+      <summary>Arena Rules, Deterministic Duel Formula &amp; Collision Taxonomy</summary>
+      <div class="rules-body">
+        <p style="margin-bottom:6px;">
+          <strong>Exact here:</strong> every prime and every twin pair comes from a sieve of Eratosthenes, and the Goldbach
+          meeting test <code>p₁ + p₂ = 2N</code> is integer arithmetic. <strong>Game rule:</strong> the flight paths and the duel
+          score below are Neon's invention for the arena; they decide the winner of a duel and are part of the play.
+        </p>
+        <p>
+          <strong>On-Demand Infinite Sieve:</strong> The arena starts at <code>2N = 24</code> and advances
+          <code>2N += 2</code> indefinitely. Whenever <code>2N</code> passes <code>p + 2</code> for a twin-prime pair
+          <code>(p, p+2)</code>, that pair queues to enter the arena (up to 28 simultaneous active pairs; veterans stay
+          in flight until eliminated).
+        </p>
+        <p style="margin-top:6px;">
+          <strong>Collision Taxonomy:</strong> Two active twin pairs collide when their 3D Euclidean separation is
+          <code>&lt; δ</code> or when they satisfy exact <strong>Goldbach Syzygy</strong>
+          (<code>p₁ + p₂ = 2N</code>, <code>(p₁+2) + p₂ = 2N</code>, <code>p₁ + (p₂+2) = 2N</code>, or
+          <code>(p₁+2) + (p₂+2) = 2N</code>). Spatial hits near the Figure-8 self-intersection throat
+          (<code>λ &gt; 0.35</code>, <code>|sin v| &lt; 0.36</code>) are tagged <strong>Klein-Throat Kiss</strong>;
+          general mid-flight hits are tagged <strong>Orbital Cross-Strike</strong>.
+        </p>
+        <p style="margin-top:6px;">
+          <strong>Deterministic Duel Resolution:</strong> Local modular inertia is evaluated as
+          <code>I(p, 2N) = ((p · 17 + 2N) mod 97) / 97 + 0.12 · ln(p)</code>. The higher-inertia pair wins the duel
+          (earning a <code>DUELIST</code> tag), while the loser takes 1 integrity strike (or falls immediately in
+          <em>Sudden-Death Duel</em> mode). Pairs surviving <code>≥ 10</code> epochs with zero hits earn the
+          <code>FREE-FLIGHT ENDURER</code> tag; the longest-surviving active pair wears the <code>APEX ENDURER</code>
+          crown in 3D.
+        </p>
+      </div>
+    </details>
+  </div>
+</body>
+</html>

@@ -89,7 +89,8 @@
   "/planning/room.html": "Pirates Plan",
   "/recaman/": "Recamán · around the gaps",
   "/treasure-hunt/": "Valid proofs & surviving arguments",
-  "/treasure-hunt/quest/": "Zebracorn crew · the flat tangent hides a cubic"
+  "/treasure-hunt/quest/": "Zebracorn crew · the flat tangent hides a cubic",
+  "/treasure-hunt/swallow-duels/": "The swallow duels · twin-prime swallows on T² → K²"
  },
  "rooms": [
   {
@@ -259,7 +260,8 @@
    "/atlas/treasure-hunt-guide.html"
   ],
   "Treasure hunt": [
-   "/treasure-hunt/quest/"
+   "/treasure-hunt/quest/",
+   "/treasure-hunt/swallow-duels/"
   ]
  }
 }
