@@ -8,13 +8,13 @@
   <meta name="description" content="One flock, one map: logistic orbits fly a Möbius band, the band unfolds into a donut where the map becomes a binary shift and a Collatz dictionary, and the wakes become a Navier–Stokes flow that smooths into an ocean.">
   <link rel="icon" href="../assets/favicon-32.png">
   <link rel="stylesheet" href="shared.css?v=fit-1">
-  <link rel="stylesheet" href="logistic.css?v=swallows-1">
+  <link rel="stylesheet" href="logistic.css?v=klein-1">
   <script src="vendor/three-r146.min.js" defer></script>
   <script src="vendor/OrbitControls-r146.js" defer></script>
   <script src="runtime.js?v=fit-1" defer></script>
   <script src="logistic-math.js?v=swallows-1" defer></script>
   <script src="logistic-fluid.js?v=swallows-1" defer></script>
-  <script src="logistic.js?v=swallows-1" defer></script>
+  <script src="logistic.js?v=klein-1" defer></script>
 </head>
 <body>
 <main class="ix-exhibit sw-exhibit">
@@ -67,6 +67,8 @@
         <div><dt>Enstrophy</dt><dd id="sw-enst">–</dd></div>
       </dl>
 
+      <label class="sw-field" for="sw-klein"><span>Donut → Klein bottle (figure-8)</span><output id="sw-klein-out" for="sw-klein">0%</output></label>
+      <input id="sw-klein" type="range" min="0" max="100" step="1" value="0">
       <div class="sw-pair">
         <div><label class="sw-field" for="sw-nu"><span>Viscosity ν</span><output id="sw-nu-out" for="sw-nu">2.0e-5</output></label><input id="sw-nu" type="range" min="-5.3" max="-2" step="0.01" value="-4.7"></div>
         <div><label class="sw-field" for="sw-count"><span>Flock</span><output id="sw-count-out" for="sw-count">24</output></label><input id="sw-count" type="range" min="6" max="48" step="1" value="24"></div>
@@ -80,6 +82,7 @@
     <ul>
       <li><strong>Flight.</strong> A swallow's lane across the band is its current xₙ, and it applies the map once at each of six gates per lap. Its wing dihedral follows 1 − 2x, the slope of the map divided by r, so the wings lie flat on the crease x = ½. The half-twist sends x to 1 − x after one lap. Since r·x(1 − x) is unchanged by that swap, the next lane is the same on both laps: the map lives on the Möbius band.</li>
       <li><strong>Unfold.</strong> The band is drawn as a flattened tube. Opening it to a round tube turns a lane x into two skin points at angles ±φ with x = (1 − cos φ)/2; the band's two faces become the two halves of the donut skin. For r = 4 this substitution gives φ → 2φ exactly, the angle-doubling map, which shifts binary digits.</li>
+      <li><strong>Klein bottle.</strong> The slider replaces the round cross-section by a figure-8, (cos β, 0.8·sin 2β), in the same frame that turns half a turn per lap. At 100% the surface closes up as the figure-8 Klein bottle: one lap sends β to π − β, which is x → 1 − x, so the map is defined on it as it is on the band. A donut cannot be deformed into a Klein bottle without a cut, so between 0% and 100% the surface is open along the dashed seam. The surface crosses itself along the core circle, the lane x = ½. Wakes there carry one sign, since a one-sided surface has no second face. The Navier–Stokes and Ocean acts use the donut.</li>
       <li><strong>Collatz dictionary.</strong> The fold word records bₙ = 1 when xₙ &gt; ½ and 0 otherwise. Reading 1 as "odd" and 0 as "even" for T, a word of period p with m ones is the parity pattern of exactly one rational cycle, starting at x = c/(2ᵖ − 3ᵐ). Examples computed live: the fixed point gives −1; the two-cycle past r = 1 + √5 gives 1 → 2; the period-three window gives −5 → −7 → −10 and, past its superstable point, 1/5 → 4/5 → 2/5. An aperiodic word of length 16 names one residue mod 2¹⁶ (Terras 1976). At r = 4 every finite word is flown by some orbit.</li>
       <li><strong>Navier–Stokes.</strong> The donut skin is a periodic rectangle, 256 × 128 cells. Each swallow's wake is deposited as vorticity one cell wide, positive on one face and negative on the other, with the sign changing at the dashed seam (a one-sided band has no global choice of face). From act 3 the field evolves by the two-dimensional incompressible Navier–Stokes equation: exact Fourier Poisson solve and viscous decay, Arakawa transport, Adams–Bashforth stepping. The swallows become tracers moved by the computed velocity.</li>
       <li><strong>Smoothness.</strong> A vortex sheet is rough initial data: its gradient is as large as the grid can hold. In two dimensions on the torus the solution is smooth for every t &gt; 0 (Leray, Ladyzhenskaya), and the roughness readout falls as viscosity acts; the Ocean act raises ν to 4·10⁻³ to show it quickly. In three dimensions the same question is the open Clay problem.</li>

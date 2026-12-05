@@ -23,7 +23,7 @@
 
   const state = {
     r: 3.83, flock: 24, nu: Math.pow(10, -4.7), tau: 0, target: 0, journey: false, journeyClock: 0, paused: false,
-    roll: 0, fluidOn: false, release: 0, clock: 0, inkScale: 1, rough: 0, rough0: 0, enstrophy: 0, lyap: 0
+    roll: 0, klein: 0, kleinShown: 0, fluidOn: false, release: 0, clock: 0, inkScale: 1, rough: 0, rough0: 0, enstrophy: 0, lyap: 0
   };
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -41,7 +41,13 @@
     const within = (b.U % gateSpan) / gateSpan;
     b.xs = mix(b.xPrev, b.x, ease(ramp(within, 0, 0.38)));
     const beta = Math.acos(clamp(2 * b.xs - 1, -1, 1));
-    b.fu = wrapPi(b.U); b.fp = beta + b.U / 2;
+    b.fu = wrapPi(b.U);
+    const secondLap = b.U > Math.PI && b.U < 3 * Math.PI;
+    // Donut gluing puts the second lap at beta + PI, Klein gluing at PI - beta. The swallow slides
+    // between the two around the rim (through PI) instead of jumping when the slider passes 50%.
+    const kleinTarget = state.klein > 0.5 && state.tau < 1.03 ? 1 : 0;
+    b.glue = b.glue === undefined ? kleinTarget : b.glue + clamp(kleinTarget - b.glue, -dt / 0.7, dt / 0.7);
+    b.fp = (secondLap ? mix(beta + Math.PI, Math.PI - beta, ease(b.glue)) : beta) + b.fu / 2;
   }
 
   /* ---------- 2D instruments ---------- */
@@ -119,6 +125,11 @@
   rIn.addEventListener('input', () => setR(parseFloat(rIn.value)));
   presetButtons.forEach(b => b.addEventListener('click', () => setR(parseFloat(b.dataset.r))));
   nuIn.addEventListener('input', () => { state.nu = Math.pow(10, parseFloat(nuIn.value)); nuOut.value = state.nu.toExponential(1); wake(); });
+  const kleinIn = $('sw-klein'), kleinOut = $('sw-klein-out');
+  kleinIn.addEventListener('input', () => {
+    state.klein = parseFloat(kleinIn.value) / 100; kleinOut.value = Math.round(state.klein * 100) + '%';
+    if (state.klein > 0 && state.target > 1) goTo(1); else wake();
+  });
   countIn.addEventListener('input', () => { state.flock = parseInt(countIn.value, 10); countOut.value = String(state.flock); wake(); });
 
   /* ---------- acts ---------- */
@@ -128,12 +139,15 @@
     ['Navier–Stokes.', ' The wakes are vortex sheets, blue turning one way and pink the other. The donut skin is a periodic sheet, so the wakes now obey the 2D Navier–Stokes equation. Sheets one cell wide roll up into spirals: rough data.'],
     ['Ocean.', ' Viscosity rounds every edge. On this periodic sheet the flow is smooth for all t > 0, and the roughness readout falls. The flock drifts as tracers among swallows scattered at random.']
   ];
+  const kleinCaption = ['Klein bottle.', ' Cut the donut at the dashed seam, flip one end and glue it back: the round tube becomes a figure-8 and the surface has one side. The flip sends x to 1 − x, the map’s own symmetry, so the flock flies on unchanged. The crease x = ½ is the circle where the surface passes through itself, and every wake is one colour because there is no second face.'];
   let shownAct = -1;
   function showAct(act) {
-    if (act === shownAct) return; shownAct = act;
+    const klein = act <= 1 && state.kleinShown > 0.5, key = act + (klein ? 10 : 0);
+    if (key === shownAct) return; shownAct = key;
     actButtons.forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.act) === act)));
-    const strong = document.createElement('strong'); strong.textContent = captions[act][0];
-    captionEl.replaceChildren(strong, captions[act][1]);
+    const text = klein ? kleinCaption : captions[act];
+    const strong = document.createElement('strong'); strong.textContent = text[0];
+    captionEl.replaceChildren(strong, text[1]);
   }
   function goTo(act, fromJourney) { state.target = act; if (!fromJourney) setJourney(false); cameraAuto = true; wake(); }
   function setJourney(on) { state.journey = on; state.journeyClock = 0; journeyBtn.setAttribute('aria-pressed', String(on)); journeyBtn.textContent = on ? '■ Stop the journey' : '▶ Play the journey'; if (on) { state.paused = false; syncPause(); } }
@@ -221,7 +235,7 @@
   let renderer = null, scene, camera, controls, paperUniforms, birdUniforms, inkTexture, inkData, inkHalf, birdMeshes = [], iPos, iHead, iParam, cameraAuto = true, webgl2 = false;
 
   const EMBED = `
-    uniform float uInflate; uniform float uRoll; uniform float uBend; uniform float uRollOut; uniform vec2 uTile; uniform float uTileOn;
+    uniform float uInflate; uniform float uKlein; uniform float uRoll; uniform float uBend; uniform float uRollOut; uniform vec2 uTile; uniform float uTileOn;
     const float RING = 2.0; const float TUBE = 1.0; const float PI = 3.14159265358979;
     float wrapPi(float a) { return a - 2.0 * PI * floor((a + PI) / (2.0 * PI)); }
     float sOverK(float k, float p) { return abs(k) < 1e-4 ? p : sin(k * p) / k; }
@@ -234,7 +248,7 @@
         d = -sOverK(k2, s); y = TUBE - cmOverK(k2, s) - TUBE * uRollOut;
       } else {
         float th = 0.5 * u + uRoll; float b = q + 0.5 * PI - uRoll - 0.5 * u;
-        float cw = TUBE * cos(b); float sn = TUBE * uInflate * sin(b);
+        float cw = TUBE * cos(b); float sn = TUBE * (uInflate * sin(b) * (1.0 - uKlein) + uKlein * 0.8 * sin(2.0 * b));
         d = cw * cos(th) - sn * sin(th); y = cw * sin(th) + sn * cos(th);
       }
       float k1 = (1.0 - uBend) / RING; float p = RING * u;
@@ -260,7 +274,7 @@
     }`;
   const PAPER_FRAG = `
     precision highp float;
-    uniform sampler2D uInk; uniform float uInkGain; uniform float uByte; uniform float uFluidMix; uniform float uOcean; uniform float uGates; uniform vec3 uEye; uniform float uFade;
+    uniform float uKleinTint; uniform sampler2D uInk; uniform float uInkGain; uniform float uByte; uniform float uFluidMix; uniform float uOcean; uniform float uGates; uniform vec3 uEye; uniform float uFade;
     varying vec2 vAngles; varying vec3 vWorld;
     const float PI = 3.14159265358979;
     float lineAt(float v, float width) { return 1.0 - smoothstep(0.0, width, abs(v) / max(fwidth(v), 1e-6)); }
@@ -268,7 +282,8 @@
       float u = vAngles.x; float psi = vAngles.y; float beta = psi - 0.5 * u;
       float face = sin(beta);
       vec3 dorsal = vec3(0.905, 0.930, 0.992); vec3 ventral = vec3(0.996, 0.925, 0.948);
-      vec3 base = mix(mix(ventral, dorsal, smoothstep(-0.04, 0.04, face)), vec3(0.975, 0.98, 0.995), uFluidMix);
+      vec3 twoFaces = mix(ventral, dorsal, smoothstep(-0.04, 0.04, face));
+      vec3 base = mix(mix(twoFaces, vec3(0.93, 0.915, 0.985), uKleinTint), vec3(0.975, 0.98, 0.995), uFluidMix);
       float w = texture2D(uInk, vec2(u / (2.0 * PI), psi / (2.0 * PI))).r;
       if (uByte > 0.5) w = (w - 0.5) * 2.0; else w *= uInkGain;
       float mag = 1.0 - exp(-2.6 * abs(w));
@@ -345,7 +360,7 @@
     else { inkData = new Uint8Array(NX * NY * 4); inkTexture = new THREE.DataTexture(inkData, NX, NY, THREE.RGBAFormat, THREE.UnsignedByteType); }
     inkTexture.wrapS = inkTexture.wrapT = THREE.RepeatWrapping; inkTexture.magFilter = inkTexture.minFilter = THREE.LinearFilter; inkTexture.needsUpdate = true;
 
-    const shared = { uInflate: { value: 0.05 }, uRoll: { value: 0 }, uBend: { value: 0 }, uRollOut: { value: 0 }, uTileOn: { value: 0 }, uEye: { value: new THREE.Vector3() }, uOcean: { value: 0 } };
+    const shared = { uKlein: { value: 0 }, uKleinTint: { value: 0 }, uInflate: { value: 0.05 }, uRoll: { value: 0 }, uBend: { value: 0 }, uRollOut: { value: 0 }, uTileOn: { value: 0 }, uEye: { value: new THREE.Vector3() }, uOcean: { value: 0 } };
     // paper: one sheet, Yoshimura-style alternate vertices for the crease pattern
     const SU = 72, SQ = 26, grid = [], parity = [], index = [];
     for (let j = 0; j <= SQ; j++) for (let i = 0; i <= SU; i++) { grid.push(i / SU, j / SQ); parity.push((i + j) % 2 ? 1 : -1); }
@@ -403,7 +418,7 @@
   function render(dt) {
     if (!renderer) return;
     const tau = state.tau, inflate = mix(0.05, 1, ease(ramp(tau, 0, 1))), bend = ease(ramp(tau, 1.2, 1.68)), rollOut = ease(ramp(tau, 1.5, 2)), ocean = ease(ramp(tau, 2, 3));
-    const u = paperUniforms; u.uInflate.value = inflate; u.uRoll.value = state.roll; u.uBend.value = bend; u.uRollOut.value = rollOut; u.uOcean.value = ocean;
+    const u = paperUniforms; u.uInflate.value = inflate; u.uKlein.value = ease(state.kleinShown); u.uKleinTint.value = ease(state.kleinShown); u.uRoll.value = state.roll; u.uBend.value = bend; u.uRollOut.value = rollOut; u.uOcean.value = ocean;
     u.uTileOn.value = rollOut >= 1 ? 1 : 0; u.uFluidMix.value = ease(ramp(tau, 1.03, 1.45));
     u.uCrumple.value = (0.035 + 0.075 * Math.sin(Math.PI * ramp(tau, 0, 1))) * (1 - ease(ramp(tau, 1.05, 1.9)));
     scene.children.forEach(mesh => { if (mesh.userData.center) return; mesh.visible = rollOut >= 1 && ocean > 0.01; mesh.userData.uniforms.uFade.value = ocean; });
@@ -446,7 +461,9 @@
   function tick(now) {
     raf = 0; if (!active()) { last = 0; return; }
     const dt = last ? Math.min((now - last) / 1000, 0.05) : 0.016; last = now;
-    if (!state.paused) simulate(dt);
+    // Presentation state is refreshed every frame, so the Klein slider also works while paused.
+    state.kleinShown = state.klein * (1 - ease(ramp(state.tau, 1.0, 1.25)));
+    if (!state.paused) simulate(dt); else showAct(state.tau < 0.5 ? 0 : state.tau < 1.5 ? 1 : state.tau < 2.5 ? 2 : 3);
     render(dt); readouts(dt);
     // A camera 'change' during render may already have scheduled the next frame: keep exactly one.
     if (!state.paused || now < idleUntil) { if (!raf) raf = requestAnimationFrame(tick); } else if (!raf) last = 0;
