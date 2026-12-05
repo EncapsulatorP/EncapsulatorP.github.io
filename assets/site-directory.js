@@ -25,6 +25,16 @@
     ['/interactive/', 'Gemini Neon Prime Forms coarse-graining RG lattice Hopf detector bifurcation']
   ]);
   const previewSize = 8;
+  const vocabulary = [
+    [/goldbach|prime-pair|prime-polynomial|twin/, 'prime pairs centre center gap reflection translation convolution'],
+    [/tower|tetration|picard/, 'recursive towers fixed point convergence iteration tetration'],
+    [/collatz|repunit/, 'Collatz 3n+1 orbit dynamics binary inverse branches'],
+    [/logistic|poincare|hopf/, 'dynamical systems bifurcation period doubling return map'],
+    [/grassmannian|plucker|klein/, 'geometry planes exterior algebra Plucker coordinates'],
+    [/recaman/, 'Recamán recurrence sequence gaps holes'],
+    [/zeta|euler|remainder/, 'analytic number theory Euler product remainder modular'],
+    [/kesten/, 'affine recursion stochastic perpetuity tail exponent']
+  ];
   let active = 'all';
   let routes = [];
   let pageTitles = {};
@@ -44,7 +54,8 @@
     const title = titles.get(path) || pageTitles[path] || slug.replace(/\.html$/, '').replace(/[-_]/g, ' ')
       .replace(/\b[a-z]/g, letter => letter.toUpperCase());
     const href = new URL(path.replace(/^\/+/, ''), siteRoot).href;
-    const search = normalize([title, path, labels.get(group), keywords.get(path)].join(' '));
+    const extra = vocabulary.filter(([pattern]) => pattern.test(path.toLowerCase())).map(([, words]) => words);
+    const search = normalize([title, path, labels.get(group), keywords.get(path), ...extra].join(' '));
     return { group, title, href, search };
   }
 
