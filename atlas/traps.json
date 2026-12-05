@@ -47,49 +47,6 @@
       "provenance": "The false global conclusion is an added challenge, not the current source conclusion. The degree argument is in the source; the rational-radical witness was independently obtained by four exact polynomial substitutions."
     },
     {
-      "id": "mobius-false-converse",
-      "kind": "trap",
-      "status": "refuted",
-      "title": "Does the Möbius sign certify twins?",
-      "claim": "If μ(m² − 1) = +1 and μ(m²) = 0, then m − 1 and m + 1 must both be prime.",
-      "correctionStatus": "exact",
-      "correction": "The implication from twin primes to this sign pattern is true. Its converse is false. The exact counterexample at m = 34 remains a mathematical treasure.",
-      "proof": [
-        "Set m = 34. Then m² − 1 = 1155 = 3 × 5 × 7 × 11 is squarefree with four prime factors, so μ(1155) = +1. The next integer is 34², so μ(1156) = 0.",
-        "Nevertheless, m − 1 = 33 = 3 × 11 and m + 1 = 35 = 5 × 7 are both composite. Thus the required sign pattern holds while the claimed conclusion fails.",
-        "For integers m ≥ 3, the stronger condition Ω(m² − 1) = 2 is equivalent to both neighbours being prime: Ω is additive on the product (m − 1)(m + 1), and both factors are at least two."
-      ],
-      "formulas": [
-        "1155=3\\cdot5\\cdot7\\cdot11,\\qquad \\mu(1155)=+1,\\quad\\mu(1156)=0",
-        "33=3\\cdot11,\\qquad35=5\\cdot7",
-        "m\\ge3:\\quad\\Omega(m^2-1)=2\\iff m-1\\text{ and }m+1\\text{ are prime}"
-      ],
-      "formulaText": [
-        "m = 34: (μ(1155), μ(1156)) = (+1, 0)",
-        "33 = 3 × 11 and 35 = 5 × 7 are composite",
-        "For m ≥ 3: Ω(m² − 1) = 2 ⇔ both neighbours are prime"
-      ],
-      "preservedFacts": [
-        "Twin primes do imply the adjacent Möbius pattern (+1, 0).",
-        "The m = 34 counterexample is an exact refutation of the converse.",
-        "The Ω = 2 characterization retains its stated domain m ≥ 3."
-      ],
-      "relatedEntries": ["twin-mobius"],
-      "sources": [
-        {
-          "label": "Hibernating Lemmas 001, 003 and 004",
-          "path": "lemmas/LEMMAS.md",
-          "href": "https://github.com/EncapsulatorP/EncapsulatorP.github.io/blob/main/lemmas/LEMMAS.md"
-        },
-        {
-          "label": "The exact twin-prime identity and counterexample",
-          "path": "atlas/README.md",
-          "href": "/atlas/entries/twin-mobius.html"
-        }
-      ],
-      "provenance": "The false converse is separated from the existing source's valid counterexample. This challenge does not reclassify that source, its forward implication, or its exact Ω criterion."
-    },
-    {
       "id": "tower-two-bases-at-ceiling",
       "kind": "trap",
       "status": "refuted",
