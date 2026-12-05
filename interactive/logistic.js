@@ -43,7 +43,11 @@
     const beta = Math.acos(clamp(2 * b.xs - 1, -1, 1));
     b.fu = wrapPi(b.U);
     const secondLap = b.U > Math.PI && b.U < 3 * Math.PI;
-    b.fp = state.klein > 0.5 && state.tau < 1.03 ? (secondLap ? Math.PI - beta : beta) + b.fu / 2 : beta + b.U / 2;
+    // Donut gluing puts the second lap at beta + PI, Klein gluing at PI - beta. The swallow slides
+    // between the two around the rim (through PI) instead of jumping when the slider passes 50%.
+    const kleinTarget = state.klein > 0.5 && state.tau < 1.03 ? 1 : 0;
+    b.glue = b.glue === undefined ? kleinTarget : b.glue + clamp(kleinTarget - b.glue, -dt / 0.7, dt / 0.7);
+    b.fp = (secondLap ? mix(beta + Math.PI, Math.PI - beta, ease(b.glue)) : beta) + b.fu / 2;
   }
 
   /* ---------- 2D instruments ---------- */
@@ -181,7 +185,6 @@
     if (!state.fluidOn && state.tau > 1.03) startFluid();
     if (state.fluidOn && state.tau < 0.97) stopFluid();
     state.release = state.fluidOn ? Math.min(1, state.release + dt / 1.6) : Math.max(0, state.release - dt / 1.2);
-    state.kleinShown = state.klein * (1 - ease(ramp(state.tau, 1.0, 1.25)));
     showAct(state.tau < 0.5 ? 0 : state.tau < 1.5 ? 1 : state.tau < 2.5 ? 2 : 3);
     if (!state.fluidOn) state.roll += dt * (0.1 + 0.22 * Math.max(0, state.lyap)) * (1 - ramp(state.tau, 0.6, 1));
 
@@ -458,7 +461,9 @@
   function tick(now) {
     raf = 0; if (!active()) { last = 0; return; }
     const dt = last ? Math.min((now - last) / 1000, 0.05) : 0.016; last = now;
-    if (!state.paused) simulate(dt);
+    // Presentation state is refreshed every frame, so the Klein slider also works while paused.
+    state.kleinShown = state.klein * (1 - ease(ramp(state.tau, 1.0, 1.25)));
+    if (!state.paused) simulate(dt); else showAct(state.tau < 0.5 ? 0 : state.tau < 1.5 ? 1 : state.tau < 2.5 ? 2 : 3);
     render(dt); readouts(dt);
     // A camera 'change' during render may already have scheduled the next frame: keep exactly one.
     if (!state.paused || now < idleUntil) { if (!raf) raf = requestAnimationFrame(tick); } else if (!raf) last = 0;
