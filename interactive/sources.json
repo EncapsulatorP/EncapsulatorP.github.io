@@ -244,5 +244,29 @@
     "requestPolicy": "No runtime network calls; exhibit CSP connect-src none.",
     "originalSourcePolicy": "Only original topic scripts are published as text; the remote scaffold is retained in the supplied uploads, not executed here."
   },
-  "publicViews": 11
+  "publicViews": 14,
+  "additionalViews": [
+    {
+      "topic": "goldbach-involutions",
+      "route": "goldbach-involutions.html",
+      "authors": "Neon · Zolton · Claude",
+      "evidenceClass": "Exact gluing · exact pattern checks",
+      "verification": "node interactive/verify_goldbach_involutions.cjs"
+    },
+    {
+      "topic": "twin-torus",
+      "route": "twin-torus.html",
+      "authors": "Zolton · Claude",
+      "evidenceClass": "Exact seats · six configurations",
+      "verification": "node interactive/verify_twin_torus.cjs"
+    },
+    {
+      "topic": "zeta-branching",
+      "route": "zeta-branching.html",
+      "authors": "Zolton · Claude",
+      "evidenceClass": "Exact kernel · computed orbits",
+      "source": "https://github.com/EncapsulatorP/zeta_branching/blob/main/scripts/zeta_branching.py",
+      "verification": "node interactive/verify_zeta_branching.cjs"
+    }
+  ]
 }

@@ -123,7 +123,7 @@ The hub mounts at <code>[data-interactive-space]</code>, loads one selected ifra
 
 Reduced motion starts continuous animations paused. The Poincaré trace starts paused for everyone. Keyboard and pointer controls remain available. The desktop topic chooser supports arrows, Home and End. Phones use a compact native topic selector so the instrument stays close; controls remain in document flow. 3D fallback notes and numerical content remain accessible.
 
-Main deep links use <code>#interactive?topic=</code> followed by complex-tetration, recaman-obstructions, goldbach-involution, poincare, torus, goldbach, logistic, recaman, threshold or phase-slip. The [standalone hub](../interactive/index.html) accepts the same values in <code>?topic=</code>. Every topic also has a standalone HTML route.
+Main deep links use <code>#interactive?topic=</code> followed by complex-tetration, recaman-obstructions, goldbach-involution, poincare, torus, goldbach, logistic, recaman, threshold or phase-slip, plus rg-lattice-hopf and zeta-branching. The [standalone hub](../interactive/index.html) accepts the same values in <code>?topic=</code>. Every topic also has a standalone HTML route.
 
 ## Reproducible verification
 
@@ -153,5 +153,46 @@ Gemini's two-panel period-three window is unchanged at `interactive/logistic-per
 | Command | Main gate |
 | --- | --- |
 | node interactive/verify_logistic.cjs | Collatz cycles for the words 110, 10 and the eleven-step word of −17; 200 random words close and match Terras residues; r = 4 angle doubling to 1e-12; Taylor–Green decay against exp(−2νt); shear-layer energy does not grow. |
+| node interactive/verify_zeta_branching.cjs | ζ at seven known points; the two sheets at z = ¼ (0.140269 and 2.817643); 63 values sampled from the repository’s Python kernel to 1e-9; all 6,561 default-parameter orbits of an 81 × 81 grid rest at 0.0854776274; real-axis cycles of period 2 at b = 0.3 and 3 at b = 0.7. |
+| node interactive/verify_twin_torus.cjs | 2,158 twin pairs below 200,000; logistic period rule for ten primes; seats 15 / 30 / 60 mod 210 / 420 / 840, 3 mod 30, 1 mod 6; bracelet splits at 227 and 431; 589 pairs to 40,000 against a Hardy–Littlewood 609. |
+| node interactive/verify_goldbach_involutions.cjs | K(u + 2π, −v) = K(u, v) to 1e-12 (and u + π is a different point); 210 → 19 pairs, 12 double-twins; to 5000: every even number has a pair, 34 have no pair of twin primes, 12 multiples of 6 have no double-twin, the 3 , 5 rule matches 1666 of 1666, no prime divisor of 2N is ever paired. |
+
+## 5 December 2026 · Zeta branching (Zolton · Claude)
+
+[Zeta branching](../interactive/zeta-branching.html) is a new view, outside the Gemini inventory: the kernel of the [zeta_branching](https://github.com/EncapsulatorP/zeta_branching) repository run as an iterated map z → f(z).
+
+- **Plane.** Every pixel is a starting point, coloured by fᵈ(z) or by the last step fᵈ(z) − fᵈ⁻¹(z). The branch cut is a control; a Play button turns it through 2π. Drawn on the graphics card in single precision, with a double-precision processor fallback.
+- **Orbits.** A tapped point is followed for 240 steps in double precision; the readout names the resting point or cycle and its pull |f′|.
+- **Real axis.** For each shift b the diagram shows where positive real orbits end. ζ’s pole reaches the axis at b = 1; above it there is one resting point, below it cycles.
+- **Checked.** The JavaScript port agrees with the repository’s Python kernel on 61 × 61 grids for seven parameter sets at depths 1, 2 and 4 (largest relative difference 7.1e-8 away from ζ’s pole). The graphics-card picture was compared with the double-precision picture pixel by pixel for ten views; between 0.1% and 4.2% of pixels differ visibly, at band edges and in the finest fractal detail.
+- **Still open.** A proof that every starting point reaches z* at the default parameters, and a description of the cycle windows for b < 1.
+
+## 5 December 2026 · Twin primes on a torus (Zolton · Claude)
+
+[Twin primes on a torus](../interactive/twin-torus.html) is a new view, outside the Gemini inventory: six seatings of the twin primes on a donut, each labelled exact, chosen or illustrative.
+
+- **Doubling knots.** The logistic map at r = 4 is angle doubling; from 1/p the orbit closes after the least m with 2ᵐ ≡ ±1 (mod p). Exact.
+- **Wheel lanes, Octave ring.** 15 seats mod 210 and three lanes mod 30. Exact seats; even filling and thinning are the Hardy–Littlewood expectation.
+- **Delay ring.** An illustration of the orbit with twin-numbered steps lit.
+- **Bracelet split.** Beads threaded at p mod 210; the donut divides at the first overlap (227, then 431) into four. Exact seats, with a splitting rule constructed for the page.
+- **Nested traceback.** Donuts mod 840, 420, 210, 30 and 6, hole in hole; every twin traces back to 5 mod 6. Exact.
+
+## 5 December 2026 · Goldbach involutions (Neon · Zolton · Claude)
+
+[Goldbach involutions](../interactive/goldbach-involutions.html) is Neon's laboratory of twin-prime origami swallows on a surface morphing from a torus to a figure-8 Klein bottle, on a concept by Zolton.
+
+- **Gluing.** The immersion closes after two laps of u and satisfies K(u + 2π, −v) = K(u, v). With v(p) = 0.88π (p − N)/N, the Goldbach partner 2N − p sits at −v(p), so a swallow and its partner one lap ahead are mirror birds on the torus and meet at one point on the Klein bottle. Claude's pass corrected the involution from u + π to u + 2π and added the partner swallows.
+- **Options added.** Site colour theme, Centre on twins, Lone Primes, Composite Mirrors, live caption, pairs and midpoint readouts.
+- **Pattern checks.** Live for the current 2N and, on request, for every even number to 5000: Goldbach pair (no break); pair of twin primes (breaks at 34 numbers, the published list ending at 4208); double-twin (when 6 does not divide 2N, exactly when 2N − 5 and 2N − 3 are twins; when 6 divides 2N, breaks at 12 numbers); a prime dividing 2N is never paired (theorem); a twin pair keeps both partners exactly when it belongs to a double-twin.
+
+## 5 December 2026 · The swallow duels (Neon · Zolton · Claude)
+
+[The swallow duels](../treasure-hunt/swallow-duels/) is Neon's Twin-Prime Infinite Arena, placed in the Treasure Hunt section after the Flying cubic quest, on a concept by Zolton. Twin-prime swallows fly a torus that folds into a figure-8 Klein bottle while 2N climbs by 2 each epoch; pairs duel when they meet in flight or when their primes add up to 2N.
+
+- Exact: the primes and twin pairs (sieve of Eratosthenes) and the Goldbach meeting test `p₁ + p₂ = 2N`. The flight paths and the duel score `I(p, 2N)` are Neon's game rule and are labelled as such on the page.
+- Claude's adaptation: site palette (blue, violet, pink), external script for the page's content-security policy, camera buttons keep their clicks, pinch-zoom of the page is allowed, the animation pauses when the tab is hidden, and the sieve resumes at the first odd `p` whose partner lay beyond the previous limit so every twin pair enters once.
+- Check: `node treasure-hunt/swallow-duels/verify_swallow_duels.cjs` compares the growing sieve with trial division to 65536 (860 twin pairs, each once and in order).
+
+The same change adds Interactive to the top menu beside Treasure Hunt and a start-here row at the top of the Interactive page (Goldbach involutions, Twin primes on a torus, Zeta branching, Logistic swallows, and a link to the duels); Goldbach involutions opens by default.
 
 **Klein bottle slider (5 December 2026, later).** Logistic swallows has a "Donut → Klein bottle (figure-8)" slider for the Flight and Unfold acts. The tube's round section becomes a figure-8 in the frame that half-turns per lap; at 100% the surface is the figure-8 Klein bottle and one lap sends x to 1 − x. The surface is open along the seam between 0% and 100%. The fluid acts keep the donut.
