@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>zeta_branching · repository mirror · EncapsulatorP</title>
+<meta name="description" content="This repository explores recursive complex-domain transformations based on a zeta-inspired kernel, and includes a learned surrogate model for faster plotting and parameter sweeps.">
+<meta name="mirror-source" content="zeta_branching@96c28da08d6d0a76cb2e625062f59abbb51eb93f">
+<meta name="mirror-fetched" content="2026-12-04">
+<link rel="canonical" href="https://encapsulatorp.github.io/repos/zeta_branching/">
+<link rel="stylesheet" href="../mirror.css">
+</head>
+<body>
+<header class="top">
+<nav aria-label="Site"><a href="/">EncapsulatorP</a> · <a href="/repos/">Repository mirror</a> · <a href="/llms.txt">llms.txt</a></nav>
+</header>
+<main>
+
+<h1>zeta_branching</h1>
+<dl class="meta">
+<dt>Source repository</dt><dd><a href="https://github.com/EncapsulatorP/zeta_branching">https://github.com/EncapsulatorP/zeta_branching</a></dd>
+<dt>Source commit</dt><dd><a href="https://github.com/EncapsulatorP/zeta_branching/commit/96c28da08d6d0a76cb2e625062f59abbb51eb93f"><code>96c28da08d6d0a76cb2e625062f59abbb51eb93f</code></a></dd>
+<dt>Fetched</dt><dd>2026-12-04</dd>
+<dt>Files on this page</dt><dd><a href="#readme">README.md</a></dd>
+<dt>Not present at this commit</dt><dd>results.md, plan.md</dd>
+</dl>
+<section class="file" id="readme">
+<h2 class="file-name"><a href="https://github.com/EncapsulatorP/zeta_branching/blob/96c28da08d6d0a76cb2e625062f59abbb51eb93f/README.md">README.md</a></h2>
+<div class="md">
+<h3 id="readme-zeta-branching-project">Zeta Branching Project</h3>
+<p>This repository explores recursive complex-domain transformations based on a zeta-inspired kernel, and includes a learned surrogate model for faster plotting and parameter sweeps.</p>
+<h4 id="readme-3d-intuition">3D intuition</h4>
+<p>The visual below gives a quick intuition for how the transformed complex response can be interpreted as a surface over the complex plane:</p>
+<p><a class="img" href="https://github.com/EncapsulatorP/zeta_branching/blob/96c28da08d6d0a76cb2e625062f59abbb51eb93f/outputs/zeta_3d_concept_surface.svg">[image: 3D conceptual surface of zeta branching response]</a></p>
+<ul>
+<li>Horizontal plane: input complex plane coordinates <code>(Re(z), Im(z))</code></li>
+<li>Surface height: transformed response level</li>
+<li>Surface color: response magnitude intensity</li>
+</ul>
+<h4 id="readme-folder-layout">Folder layout</h4>
+<ul>
+<li><code>scripts/</code>: all Python source scripts
+<ul>
+<li><code>zeta_branching.py</code>: baseline recursive kernel and plot generation</li>
+<li><code>zeta_surrogate.py</code>: surrogate training and validation for <code>(alpha, cut_angle)</code></li>
+<li><code>branched_mp4_zeta.py</code>: extended surrogate with <code>gamma</code> and animation support</li>
+<li><code>navier_stokes_branching.py</code>: Navier-Stokes-inspired branching renderer using a phase integral kernel</li>
+</ul></li>
+<li><code>models/</code>: trained model checkpoints and cached datasets
+<ul>
+<li><code>.pt</code> files: PyTorch model checkpoints</li>
+<li><code>.npz</code> files: cached generated datasets</li>
+</ul></li>
+<li><code>outputs/</code>: generated visual artifacts
+<ul>
+<li><code>.png</code>: sweep and validation figures</li>
+<li><code>.gif</code> / <code>.mp4</code>: animations</li>
+</ul></li>
+</ul>
+<h4 id="readme-what-each-script-does">What each script does</h4>
+<h5 id="readme-scriptszeta_branchingpy"><code>scripts/zeta_branching.py</code></h5>
+<ul>
+<li>Computes recursive zeta-branch transforms directly (ground truth behavior).</li>
+<li>Produces depth, alpha, and branch-cut sweep plots.</li>
+<li>Saves figures into <code>outputs/</code>.</li>
+</ul>
+<h5 id="readme-scriptszeta_surrogatepy"><code>scripts/zeta_surrogate.py</code></h5>
+<ul>
+<li>Builds training data from the recursive kernel.</li>
+<li>Trains an MLP surrogate to predict transformed complex outputs quickly.</li>
+<li>Loads/saves model and dataset in <code>models/</code>.</li>
+<li>Saves validation and sweep plots into <code>outputs/</code>.</li>
+</ul>
+<h5 id="readme-scriptsbranched_mp4_zetapy"><code>scripts/branched_mp4_zeta.py</code></h5>
+<ul>
+<li>Adds <code>gamma</code> as an extra control parameter.</li>
+<li>Trains/loads a richer surrogate model.</li>
+<li>Can generate validation plots and cut-angle/alpha sweep animations.</li>
+<li>Reads/writes model data in <code>models/</code> and media in <code>outputs/</code>.</li>
+</ul>
+<h5 id="readme-scriptsnavier_stokes_branchingpy"><code>scripts/navier_stokes_branching.py</code></h5>
+<ul>
+<li>Replaces the zeta kernel with a Navier-Stokes-inspired scalar field.</li>
+<li>Uses the integral <code>int_0^1 exp(i * 2*pi * NS(z) * alpha) d alpha</code> as the complex response.</li>
+<li>Produces depth, viscosity, and frequency sweep plots plus a hero shot.</li>
+<li>Saves figures into <code>outputs/</code>.</li>
+</ul>
+<h4 id="readme-typical-usage">Typical usage</h4>
+<p>Run from the repository root:</p>
+<pre><code class="language-powershell">python scripts/zeta_branching.py</code></pre>
+<pre><code class="language-powershell">python scripts/zeta_surrogate.py</code></pre>
+<pre><code class="language-powershell">python scripts/branched_mp4_zeta.py --frames 60 --param cut_angle</code></pre>
+<p>Optional examples:</p>
+<pre><code class="language-powershell">python scripts/branched_mp4_zeta.py --skip-validation
+python scripts/branched_mp4_zeta.py --param alpha --frames 80
+python scripts/branched_mp4_zeta.py --retrain
+python scripts/navier_stokes_branching.py --skip-show</code></pre>
+<h4 id="readme-notes">Notes</h4>
+<ul>
+<li>Existing generated artifacts were moved into <code>models/</code> and <code>outputs/</code>.</li>
+<li>Scripts were updated to use project-root-relative paths, so they keep working after the reorganization.</li>
+<li>If <code>ffmpeg</code> is unavailable, animation export falls back to GIF when possible.</li>
+</ul>
+</div>
+</section>
+</main>
+<footer class="foot">
+<p>Static copy generated by <code>tools/build_repo_mirror.py</code> from the public repositories of <a href="https://github.com/EncapsulatorP">github.com/EncapsulatorP</a>. The text of each file is the repository's own.</p>
+</footer>
+</body>
+</html>

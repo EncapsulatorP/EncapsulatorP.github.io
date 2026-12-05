@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>recaman · repository mirror · EncapsulatorP</title>
+<meta name="description" content="Computational research into values that Recamán&#x27;s sequence may never reach—or at least avoids for exceptionally long periods—and the blocked moves that create its distinctive dynamics.">
+<meta name="mirror-source" content="recaman@056452f2be03dad5f7bca0f7024c8357f42d8c6b">
+<meta name="mirror-fetched" content="2026-12-04">
+<link rel="canonical" href="https://encapsulatorp.github.io/repos/recaman/">
+<link rel="stylesheet" href="../mirror.css">
+</head>
+<body>
+<header class="top">
+<nav aria-label="Site"><a href="/">EncapsulatorP</a> · <a href="/repos/">Repository mirror</a> · <a href="/llms.txt">llms.txt</a></nav>
+</header>
+<main>
+
+<h1>recaman</h1>
+<dl class="meta">
+<dt>Source repository</dt><dd><a href="https://github.com/EncapsulatorP/recaman">https://github.com/EncapsulatorP/recaman</a></dd>
+<dt>Source commit</dt><dd><a href="https://github.com/EncapsulatorP/recaman/commit/056452f2be03dad5f7bca0f7024c8357f42d8c6b"><code>056452f2be03dad5f7bca0f7024c8357f42d8c6b</code></a></dd>
+<dt>Fetched</dt><dd>2026-12-04</dd>
+<dt>Files on this page</dt><dd><a href="#readme">README.md</a></dd>
+<dt>Not present at this commit</dt><dd>results.md, plan.md</dd>
+</dl>
+<section class="file" id="readme">
+<h2 class="file-name"><a href="https://github.com/EncapsulatorP/recaman/blob/056452f2be03dad5f7bca0f7024c8357f42d8c6b/README.md">README.md</a></h2>
+<div class="md">
+<h3 id="readme-recamán-obstruction-research">Recamán Obstruction Research</h3>
+<p><a href="https://github.com/EncapsulatorP/recaman/actions/workflows/ci-cd.yml"><span class="img">[image: CI]</span></a>
+<a href="https://github.com/EncapsulatorP/recaman/blob/056452f2be03dad5f7bca0f7024c8357f42d8c6b/LICENSE"><span class="img">[image: License: MIT]</span></a></p>
+<p>Computational research into values that Recamán's sequence may never reach—or
+at least avoids for exceptionally long periods—and the blocked moves that
+create its distinctive dynamics.</p>
+<p>Recamán's sequence starts at <code>a(0) = 0</code>. At step <code>n</code> it subtracts <code>n</code> when the
+result is positive and has not appeared before; otherwise it adds <code>n</code>:</p>
+<pre><code class="language-text">a(n) = a(n - 1) - n    if the result is positive and unvisited
+a(n) = a(n - 1) + n    otherwise</code></pre>
+<p>The repository tests whether persistent gaps have detectable structure,
+whether blocked moves can be predicted without temporal leakage, and which
+patterns survive honest validation.</p>
+<blockquote>
+<p><strong>Research status:</strong> this is empirical work, not a proof that any integer is
+absent forever. Here, a <em>catalogued hole</em> means membership in
+<a href="https://github.com/EncapsulatorP/recaman/blob/056452f2be03dad5f7bca0f7024c8357f42d8c6b/obstructions.txt"><code>obstructions.txt</code></a>. The catalogue is evidence for
+candidate absolute obstructions. It is Benjamin Chaffin's published list of
+holes below <code>2^32</code> after computing beyond <code>10^612</code> terms; that result is a
+verified frontier, not a resumable checkpoint included in this repository.</p>
+</blockquote>
+<h4 id="readme-two-questions-two-meanings">Two questions, two meanings</h4>
+<div class="table"><table>
+<thead><tr>
+<th>Side</th>
+<th>Question</th>
+<th>Object</th>
+</tr></thead>
+<tbody>
+<tr><td><strong>Value</strong></td><td>Which integers remain unvisited?</td><td>Catalogue membership in <a href="https://github.com/EncapsulatorP/recaman/blob/056452f2be03dad5f7bca0f7024c8357f42d8c6b/obstructions.txt"><code>obstructions.txt</code></a></td></tr>
+<tr><td><strong>Process</strong></td><td>When is the attempted backward move blocked?</td><td>The step bit <code>b(n)</code>: blocked/up = <code>1</code>, free/down = <code>0</code></td></tr>
+</tbody></table></div>
+<p>A blocked step is not a missing integer. Predicting <code>b(n)</code> does not identify
+which values are permanently absent.</p>
+<h4 id="readme-interactive-applications">Interactive applications</h4>
+<p>The repository includes three locally runnable Gradio tools:</p>
+<ul>
+<li><a href="https://github.com/EncapsulatorP/recaman/blob/056452f2be03dad5f7bca0f7024c8357f42d8c6b/apps/claude_ai_holes/README.md">Recamán Obstruction Compression Lab</a> — lossless range/delta codecs, phase-slip encoding and exact round-trip checks.</li>
+<li><a href="https://github.com/EncapsulatorP/recaman/blob/056452f2be03dad5f7bca0f7024c8357f42d8c6b/apps/space/README.md">Recamán Next-Move Model Lab</a> — inferred agents, chronological holdouts, tower/modular ablations and predictive code length.</li>
+<li><a href="https://github.com/EncapsulatorP/recaman/blob/056452f2be03dad5f7bca0f7024c8357f42d8c6b/apps/comparison/README.md">Recamán Independent Check Visualizer</a> — exact NPZ checks plus a ten-million-step, per-value trace of how early holes were missed by the recurrence.</li>
+</ul>
+<p>They are not advertised as public hosted demos. See <a href="https://github.com/EncapsulatorP/recaman/blob/056452f2be03dad5f7bca0f7024c8357f42d8c6b/wiki/Demos-and-Deployment.md">Demos and CI</a>
+for local launch commands and automated checks.</p>
+<h4 id="readme-current-picture">Current picture</h4>
+<ul>
+<li>The catalogue expands to <strong>1,277,400 values</strong> in <strong>3,103 events</strong>, spanning
+<code>852,655</code> to <code>4,293,242,951</code>. These are exact statements about the file, not
+a theorem about the infinite sequence.</li>
+<li>Across 24 equal multiplicative value bins after <code>852,655</code>, deeper contiguous
+obstruction runs become more frequent at every tested threshold (Holm-adjusted
+permutation <code>p ≤ 0.00060</code>); this supports the pattern, not its proposed
+visited-set-saturation mechanism.</li>
+<li>A mechanism-first trace covers all <strong>103 catalogue values at or below
+10,000,000</strong>. Of these, <strong>23</strong> appeared as an addition candidate but were
+bypassed by a legal subtraction; <strong>80</strong> were never proposed on either branch
+through ten million steps. This is finite transition evidence, not a
+permanence proof.</li>
+<li>The strongest leakage-reduced value-side result is dataset <code>D</code> with mean AUC
+<strong>0.7588</strong> under forward-chaining validation. It shows statistical
+separation, not a per-integer test.</li>
+<li>On a saved <strong>10,000,000-step</strong> run, the proposed <code>Theta_3</code> wheel has
+essentially no predictive separation (<code>|delta q| = 0.000011</code>).</li>
+<li>The process bit is instead almost alternating: same-bit phase slips occur at
+rate <strong>0.001084</strong> in that run. Explaining where those rare slips occur remains
+open.</li>
+</ul>
+<p>See <a href="https://github.com/EncapsulatorP/recaman/blob/056452f2be03dad5f7bca0f7024c8357f42d8c6b/wiki/Findings.md">Findings</a> for the measurements and their limits.</p>
+<h4 id="readme-navigate-the-research">Navigate the research</h4>
+<div class="table"><table>
+<thead><tr>
+<th>If you want to…</th>
+<th>Start here</th>
+</tr></thead>
+<tbody>
+<tr><td>Understand the purpose and terminology</td><td><a href="https://github.com/EncapsulatorP/recaman/blob/056452f2be03dad5f7bca0f7024c8357f42d8c6b/wiki/Concepts-and-Scope.md">Concepts and scope</a></td></tr>
+<tr><td>Review the best-supported results</td><td><a href="https://github.com/EncapsulatorP/recaman/blob/056452f2be03dad5f7bca0f7024c8357f42d8c6b/wiki/Findings.md">Findings</a></td></tr>
+<tr><td>Audit the hole catalogue and saved outputs</td><td><a href="https://github.com/EncapsulatorP/recaman/blob/056452f2be03dad5f7bca0f7024c8357f42d8c6b/wiki/Data-and-Provenance.md">Data and provenance</a></td></tr>
+<tr><td>Understand controls, leakage, and validation</td><td><a href="https://github.com/EncapsulatorP/recaman/blob/056452f2be03dad5f7bca0f7024c8357f42d8c6b/wiki/Methods-and-Validation.md">Methods and validation</a></td></tr>
+<tr><td>Reproduce an experiment</td><td><a href="https://github.com/EncapsulatorP/recaman/blob/056452f2be03dad5f7bca0f7024c8357f42d8c6b/wiki/Reproducing-the-Research.md">Reproducing the research</a></td></tr>
+<tr><td>Find a script or output</td><td><a href="https://github.com/EncapsulatorP/recaman/blob/056452f2be03dad5f7bca0f7024c8357f42d8c6b/wiki/Repository-Guide.md">Repository guide</a></td></tr>
+<tr><td>See what remains unresolved</td><td><a href="https://github.com/EncapsulatorP/recaman/blob/056452f2be03dad5f7bca0f7024c8357f42d8c6b/wiki/Open-Questions.md">Open questions</a></td></tr>
+<tr><td>Run the interactive apps</td><td><a href="https://github.com/EncapsulatorP/recaman/blob/056452f2be03dad5f7bca0f7024c8357f42d8c6b/wiki/Demos-and-Deployment.md">Demos and CI</a></td></tr>
+</tbody></table></div>
+<p>The full entry point is the <a href="https://github.com/EncapsulatorP/recaman/blob/056452f2be03dad5f7bca0f7024c8357f42d8c6b/wiki/Home.md">research wiki</a>.</p>
+<h4 id="readme-quick-start">Quick start</h4>
+<p>Python 3.10–3.12 is covered by CI.</p>
+<pre><code class="language-powershell">python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements-dev.txt
+python -m pytest -q
+python run_all.py --dry-run</code></pre>
+<p>Focused reproductions:</p>
+<pre><code class="language-powershell"># Leakage-reduced value-side benchmark
+python .\scripts\321_210_version_c.py --input-file .\obstructions.txt --datasets D
+
+# Long-run process-side wheel and phase-slip validation
+python .\scripts\recaman_wheel_validator.py</code></pre>
+<p>The long-run experiments can be compute-intensive. Commands for individual
+results and generated assets are listed in
+<a href="https://github.com/EncapsulatorP/recaman/blob/056452f2be03dad5f7bca0f7024c8357f42d8c6b/wiki/Reproducing-the-Research.md">Reproducing the research</a>.</p>
+<h4 id="readme-repository-map">Repository map</h4>
+<div class="table"><table>
+<thead><tr>
+<th>Path</th>
+<th>Purpose</th>
+</tr></thead>
+<tbody>
+<tr><td><a href="https://github.com/EncapsulatorP/recaman/blob/056452f2be03dad5f7bca0f7024c8357f42d8c6b/obstructions.txt"><code>obstructions.txt</code></a></td><td>Catalogued value-side holes and ranges</td></tr>
+<tr><td><a href="https://github.com/EncapsulatorP/recaman/blob/056452f2be03dad5f7bca0f7024c8357f42d8c6b/scripts"><code>scripts/</code></a></td><td>Generators, feature searches, validators, and plots</td></tr>
+<tr><td><a href="https://github.com/EncapsulatorP/recaman/blob/056452f2be03dad5f7bca0f7024c8357f42d8c6b/outputs"><code>outputs/</code></a></td><td>Saved measurements and generated figures</td></tr>
+<tr><td><a href="https://github.com/EncapsulatorP/recaman/blob/056452f2be03dad5f7bca0f7024c8357f42d8c6b/apps"><code>apps/</code></a></td><td>Three separate Gradio explorers</td></tr>
+<tr><td><a href="https://github.com/EncapsulatorP/recaman/blob/056452f2be03dad5f7bca0f7024c8357f42d8c6b/supporting_docs"><code>supporting_docs/</code></a></td><td>Extended mathematical notes and papers</td></tr>
+<tr><td><a href="https://github.com/EncapsulatorP/recaman/blob/056452f2be03dad5f7bca0f7024c8357f42d8c6b/wiki"><code>wiki/</code></a></td><td>Navigable research documentation</td></tr>
+<tr><td><a href="https://github.com/EncapsulatorP/recaman/blob/056452f2be03dad5f7bca0f7024c8357f42d8c6b/tests"><code>tests/</code></a></td><td>Unit, provenance, and smoke checks</td></tr>
+</tbody></table></div>
+<h4 id="readme-further-reading">Further reading</h4>
+<ul>
+<li><a href="https://github.com/EncapsulatorP/recaman/blob/056452f2be03dad5f7bca0f7024c8357f42d8c6b/supporting_docs/recaman_final_math.md">Extended mathematical note</a></li>
+<li><a href="https://github.com/EncapsulatorP/recaman/blob/056452f2be03dad5f7bca0f7024c8357f42d8c6b/DEPLOYMENT.md">CI and local apps</a></li>
+<li><a href="https://github.com/EncapsulatorP/recaman/blob/056452f2be03dad5f7bca0f7024c8357f42d8c6b/LICENSE">MIT License</a></li>
+</ul>
+<div class="html"><a class="img" href="https://github.com/EncapsulatorP/recaman/blob/056452f2be03dad5f7bca0f7024c8357f42d8c6b/assets/online-presence.svg">[image: Online presence]</a></div>
+<div class="html"><sub>The online-presence mark is project artwork and does not modify the MIT License.</sub></div>
+</div>
+</section>
+</main>
+<footer class="foot">
+<p>Static copy generated by <code>tools/build_repo_mirror.py</code> from the public repositories of <a href="https://github.com/EncapsulatorP">github.com/EncapsulatorP</a>. The text of each file is the repository's own.</p>
+</footer>
+</body>
+</html>

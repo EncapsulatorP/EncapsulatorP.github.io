@@ -1,0 +1,42 @@
+# EncapsulatorP
+
+> EncapsulatorP — computational number theory. Computational mathematics · experimental number theory · dynamical systems. GitHub organisation: https://github.com/EncapsulatorP . Site: https://encapsulatorp.github.io/ .
+
+The pages under /repos/ are static, JavaScript-free copies of the README.md, results.md and plan.md files of the organisation's public repositories. Each page names its source repository, source commit and fetch date. Descriptions in this file are quoted from the pages and READMEs themselves (page description or title; README first heading and first line).
+
+## Site
+
+- [Home](https://encapsulatorp.github.io/): Explore EncapsulatorP’s research atlas: Omega Stability, prime pairs, recursive towers, complex worlds and 45 source-linked mathematical threads.
+- [Research atlas](https://encapsulatorp.github.io/atlas/README.html): The complete EncapsulatorP research atlas: all 47 entries, equations, evidence labels and sources, with Zyntalic reading and animated GIF export.
+- [Lemmas](https://encapsulatorp.github.io/lemmas/LEMMAS.md): Exact, elementary statements used on the site (Treasures 001–004). Notation: μ is the Möbius function; Ω(n) counts prime factors with multiplicity.
+- [Evidence index](https://encapsulatorp.github.io/evidence/): A compact evidence index: exact claims, asymptotics, counterexamples, finite computations and their verification boundaries.
+- [Treasure hunt](https://encapsulatorp.github.io/treasure-hunt/): A mathematical review board: nine complete-collection audit findings, fourteen statements with hypotheses, and the valid proofs and conditional arguments. Logistic vanishing, alternating towers, dyadic remainders and later additions.
+- [Planning](https://encapsulatorp.github.io/planning/room.html): Pirates Plan · EncapsulatorP
+- [Repository mirror](https://encapsulatorp.github.io/repos/): Static copies of the README, results.md and plan.md files of the 19 public repositories.
+
+## Repositories
+
+- [.github](https://encapsulatorp.github.io/repos/dot-github/): EncapsulatorP. Computational mathematics · experimental number theory · dynamical systems (Files: profile/README.md.)
+- [rolt-phi-kappa3_expand](https://encapsulatorp.github.io/repos/rolt-phi-kappa3_expand/): ROLT-phi-kappa3: Recursive Layer Optimality. Entropy-bounded recursive systems often peak at an intermediate depth. The ROLT-phi-kappa3 hypothesis models this with two depth profiles whose product forms the performance landscape: (Files: README.md, results.md.)
+- [c3._2z](https://encapsulatorp.github.io/repos/c3._2z/): c3.2z · Power tower composition in physical constants like the speed of light. Prime power tower composition Forms. Omega wave power towers. This project studies how perturbations travel through power towers and what survives a change of representation. The analytic framework uses iterated logarithms to measure how a perturbation at the output of a tower propagates back through … (Files: README.md, results.md.)
+- [goldbach_busy_collatz](https://encapsulatorp.github.io/repos/goldbach_busy_collatz/): Goldbach Diagnostics Workspace. Repository name aside, the active codebase is a Goldbach diagnostics workspace. Collatz is historical context only, and the Busy Beaver script is a separate toy encoding experiment rather than part of the main inference path. (Files: README.md, RESULTS.md.)
+- [Some_playful_boundary_paths_and_brun_twin_prime_sign_flipping_towers](https://encapsulatorp.github.io/repos/Some_playful_boundary_paths_and_brun_twin_prime_sign_flipping_towers/): boundary_systems. Mathematical visualization of fractal surfaces with overlaid path trajectories. (Files: README.md, plan.md.)
+- [collatz_rupert_delay_embedding](https://encapsulatorp.github.io/repos/collatz_rupert_delay_embedding/): Collatz · Rupert · Delay Embedding. Exploring the convergence structure of the Collatz sequence through delay embeddings, phase portraits, and the surprising role of the Euler totient function φ. (Files: README.md.)
+- [zp-program](https://encapsulatorp.github.io/repos/zp-program/): Z(p) Irrationality & Transcendence Explorer. Heuristic probes for algebraic structure of hard constants (odd zetas, polylog-type periods, and Schanuel-style tuples). We document the closed form for even cases, then run reproducible PSLQ scans—both algebraic (single number) and … (Files: README.md.)
+- [Periodic-Table-of-Primes-210](https://encapsulatorp.github.io/repos/Periodic-Table-of-Primes-210/): PTP‑210 Prime Generator. Primes via symbolic residue classes modulo 210 (2·3·5·7) guided by the PTP a(n) sequence. (Files: README.md.)
+- [prime-tower-diagnostics](https://encapsulatorp.github.io/repos/prime-tower-diagnostics/): Ranked Prime-Power Towers, Drift Diagnostics, and Lyapunov Splits. This repository is a numerical notebook in script form. Its scope is limited and specific: (Files: README.md, results.md.)
+- [recaman](https://encapsulatorp.github.io/repos/recaman/): Recamán Obstruction Research. Computational research into values that Recamán's sequence may never reach—or at least avoids for exceptionally long periods—and the blocked moves that create its distinctive dynamics. (Files: README.md.)
+- [collatz_kesten-goldie](https://encapsulatorp.github.io/repos/collatz_kesten-goldie/): RBOI Collatz Generalization Cross-Check. Status as of 2026-05-02. (Files: README.md, results.md, plan.md.)
+- [Catalan_ruelle_mayer](https://encapsulatorp.github.io/repos/Catalan_ruelle_mayer/): Catalan_Ruelle_Mayer. This repository now has a reproducible generation pipeline for the exploratory Catalan / Mg / ZDED visuals that were previously stored mostly as flat artifacts. (Files: README.md, RESULTS.md, PLAN.md.)
+- [Erdos-Straus-Schinzel](https://encapsulatorp.github.io/repos/Erdos-Straus-Schinzel/): Generalized Egyptian-Fraction Compression: ML Diagnostics. This repository centers on the generalized 3-slot Egyptian-fraction compression problem (Files: README.md, results.md.)
+- [zeta_branching](https://encapsulatorp.github.io/repos/zeta_branching/): Zeta Branching Project. This repository explores recursive complex-domain transformations based on a zeta-inspired kernel, and includes a learned surrogate model for faster plotting and parameter sweeps. (Files: README.md.)
+- [prime-polarity](https://encapsulatorp.github.io/repos/prime-polarity/): Prime Polarity. Prime Polarity scores how well numeric generators separate primes from composites. It computes ROC AUC and the Polarity Index (PI = 2 * AUC - 1) for raw generators and for a set of simple transforms (differences, Möbius twist … (Files: README.md.)
+- [collatz_lift](https://encapsulatorp.github.io/repos/collatz_lift/): Nevanlinna Analysis of the Collatz Lift. Numerical investigation of the lifted Collatz function using Nevanlinna theory and complex analysis. The central object is the log-plane observable F̂(u) = exp(Ĥ(u)) − 1, studied through its zero set, sectoral asymmetry, Nevanlinna … (Files: README.md, results.md.)
+- [collatz_quasi_particle_by_forced_tetration](https://encapsulatorp.github.io/repos/collatz_quasi_particle_by_forced_tetration/): Collatzscape: Forced Tetration with Direction-Dependent Collapse. Collatzscape is a reproducible implementation of a forced complex dynamical system: (Files: README.md, results.md.)
+- [collatz_backoff](https://encapsulatorp.github.io/repos/collatz_backoff/): Collatz-Seeded Backoff (Kubernetes demo). Deterministic, collision-free backoff scheduling using a Collatz-seeded affine permutation. (Files: README.md.)
+- [Gaussian_Unitary_Ensemble](https://encapsulatorp.github.io/repos/Gaussian_Unitary_Ensemble/): Gaussian Unitary Ensemble / Poisson spacing experiment. A small, reproducible experiment suite for one question: (Files: README.md.)
+
+## Optional
+
+- [llms-full.txt](https://encapsulatorp.github.io/llms-full.txt): README, results and plan text of every mirrored repository in one plain-text file.
+- [sitemap.xml](https://encapsulatorp.github.io/sitemap.xml): All indexed pages of the site.

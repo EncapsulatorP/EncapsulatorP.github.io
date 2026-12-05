@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>collatz_rupert_delay_embedding · repository mirror · EncapsulatorP</title>
+<meta name="description" content="Exploring the convergence structure of the Collatz sequence through delay embeddings, phase portraits, and the surprising role of the Euler totient function φ.">
+<meta name="mirror-source" content="collatz_rupert_delay_embedding@cf7e78217e05d9568e0382be3577254a1d96f167">
+<meta name="mirror-fetched" content="2026-12-04">
+<link rel="canonical" href="https://encapsulatorp.github.io/repos/collatz_rupert_delay_embedding/">
+<link rel="stylesheet" href="../mirror.css">
+</head>
+<body>
+<header class="top">
+<nav aria-label="Site"><a href="/">EncapsulatorP</a> · <a href="/repos/">Repository mirror</a> · <a href="/llms.txt">llms.txt</a></nav>
+</header>
+<main>
+
+<h1>collatz_rupert_delay_embedding</h1>
+<dl class="meta">
+<dt>Source repository</dt><dd><a href="https://github.com/EncapsulatorP/collatz_rupert_delay_embedding">https://github.com/EncapsulatorP/collatz_rupert_delay_embedding</a></dd>
+<dt>Source commit</dt><dd><a href="https://github.com/EncapsulatorP/collatz_rupert_delay_embedding/commit/cf7e78217e05d9568e0382be3577254a1d96f167"><code>cf7e78217e05d9568e0382be3577254a1d96f167</code></a></dd>
+<dt>Fetched</dt><dd>2026-12-04</dd>
+<dt>Files on this page</dt><dd><a href="#readme">README.md</a></dd>
+<dt>Not present at this commit</dt><dd>results.md, plan.md</dd>
+</dl>
+<section class="file" id="readme">
+<h2 class="file-name"><a href="https://github.com/EncapsulatorP/collatz_rupert_delay_embedding/blob/cf7e78217e05d9568e0382be3577254a1d96f167/README.md">README.md</a></h2>
+<div class="md">
+<h3 id="readme-collatz--rupert--delay-embedding">Collatz · Rupert · Delay Embedding</h3>
+<blockquote>
+<p>Exploring the convergence structure of the Collatz sequence through delay embeddings,
+phase portraits, and the surprising role of the <strong>Euler totient function φ</strong>.</p>
+</blockquote>
+<p><a href="#readme-interactive-visualization">Visualization availability</a>
+<a href="https://www.python.org/"><span class="img">[image: Python]</span></a>
+<a href="https://plotly.com/python/"><span class="img">[image: Plotly]</span></a></p>
+<h4 id="readme-preview">Preview</h4>
+<h4 id="readme-image-collatz-rupert-delay-embedding-preview"><a class="img" href="https://github.com/EncapsulatorP/collatz_rupert_delay_embedding/blob/cf7e78217e05d9568e0382be3577254a1d96f167/docs/assets/preview.png">[image: Collatz Rupert Delay Embedding Preview]</a></h4>
+<h4 id="readme-why-this-matters-now">Why This Matters Now</h4>
+<p>This project is positioned as a <strong>post-2025 geometric reformulation</strong> effort, not just
+another Collatz visualizer. In particular, it is motivated by the Noperthedron-era
+discussion (Steininger &amp; Yurkevich, 2025) that renewed interest in Rupert-style
+geometric encodings of arithmetic dynamics.</p>
+<p>The working teaser conjecture for this repo is:</p>
+<blockquote>
+<p>For the delay-hull family built from Collatz trajectories, convergence behavior should
+be equivalent to eventual geometric stabilization (Rupert-admissible finite horizons),
+while non-convergent behavior should force non-compact or non-Rupert limit geometry.</p>
+</blockquote>
+<p>This is a research program statement, not a proved theorem here; see
+<code>docs/CLAIMS_AND_NONCLAIMS.md</code> for exact claim boundaries.</p>
+<hr>
+<h4 id="readme-overview">Overview</h4>
+<p>This repository studies the Collatz trajectory of <strong>n = 27</strong> — the first integer with a
+stopping time exceeding 100 steps — through the lens of delay embeddings. The key finding
+is that the <em>geometry</em> of the phase portrait is not accidental: it is structured by the
+Euler totient function and the multiplicative order of 3 in (ℤ / 2^k ℤ)*.</p>
+<pre><code>n = 27  →  112 steps  →  peak value 9,232  →  collapses to 1</code></pre>
+<p>The interactive Plotly visualization (4 tabs: funnel, 2-D embed, 3-D phase portrait,
+sequence log) is described below; see <a href="#readme-interactive-visualization">availability status</a> before attempting to run it.</p>
+<hr>
+<h4 id="readme-the-collatz-map">The Collatz Map</h4>
+<p>For any positive integer n:</p>
+<pre><code>x(t+1) = x(t) / 2          if x(t) is even
+x(t+1) = 3·x(t) + 1        if x(t) is odd</code></pre>
+<p>The <strong>conjecture</strong> (still unproven) is that every positive integer eventually reaches 1.</p>
+<h5 id="readme-why-n--27-is-special">Why n = 27 is special</h5>
+<p>Among all integers up to some bound, n = 27 holds an anomalously long stopping time.
+This is not a numerical coincidence — it is rooted in the totient structure of 27, as
+explained below.</p>
+<hr>
+<h4 id="readme-delay-embedding">Delay Embedding</h4>
+<p>A delay embedding reconstructs a phase portrait from a scalar time series x(t) by
+forming vectors of lagged values. With lag τ = 1:</p>
+<div class="table"><table>
+<thead><tr>
+<th>Dimension</th>
+<th>Coordinates</th>
+</tr></thead>
+<tbody>
+<tr><td>2-D</td><td>(x(t), x(t+1))</td></tr>
+<tr><td>3-D</td><td>(x(t), x(t+1), x(t+2))</td></tr>
+</tbody></table></div>
+<h5 id="readme-what-the-2-d-plot-shows">What the 2-D plot shows</h5>
+<p>Every point lies on exactly one of two affine lines, determined by the parity of x(t):</p>
+<div class="table"><table>
+<thead><tr>
+<th>Parity of x(t)</th>
+<th>Next value</th>
+<th>Slope in embedding</th>
+</tr></thead>
+<tbody>
+<tr><td>Even</td><td>x(t)/2</td><td>1/2</td></tr>
+<tr><td>Odd</td><td>3·x(t)+1</td><td>3</td></tr>
+</tbody></table></div>
+<p>The points are <em>not</em> uniformly distributed along these lines. They cluster at dyadic
+scales 2^k, and the number of distinct residue classes at each scale is <strong>φ(2^k)</strong>.
+This is why the 2-D scatter has a self-similar, progressively thinning structure as
+you zoom toward the origin.</p>
+<h5 id="readme-what-the-3-d-portrait-shows">What the 3-D portrait shows</h5>
+<p>The helical structure in (x(t), x(t+1), x(t+2)) space arises from the odd/even
+alternation of the Collatz rule. Each full revolution of the helix corresponds to one
+complete cycle of residues mod 2^k — a cycle whose length is exactly <strong>φ(2^k) / 2</strong>.
+The long spiral of n = 27 before final collapse is a geometric signature of the
+totient structure of 27 itself.</p>
+<hr>
+<h4 id="readme-connection-to-the-euler-totient-function-φ">Connection to the Euler Totient Function φ</h4>
+<p>This is the central mathematical thread of the project. The connections range from
+exact algebraic equalities to geometric consequences visible directly in the plots.</p>
+<h5 id="readme-1--multiplicative-order-and-orbit-lengths">1 · Multiplicative order and orbit lengths</h5>
+<p>The Collatz map acting on odd residues mod 2^k has orbit structure governed by:</p>
+<pre><code>ord_{2^k}(3) = λ(2^k) = φ(2^k) / 2 = 2^{k-2}     (k ≥ 3)</code></pre>
+<p>where λ is the Carmichael function. The cluster scales you see in the delay
+embedding at each level k are exactly the orbits of size φ(2^k).</p>
+<h5 id="readme-2--why-n--27-is-maximally-delayed-primitive-roots">2 · Why n = 27 is maximally delayed: primitive roots</h5>
+<p>The key algebraic fact is:</p>
+<pre><code>ord_{27}(2) = 18 = φ(27)</code></pre>
+<p><strong>2 is a primitive root mod 27.</strong> The powers {2¹, 2², ..., 2¹⁸} cycle through <em>all</em>
+φ(27) = 18 invertible residues before repeating — the maximum possible order. In
+practice this means:</p>
+<ul>
+<li>When the n = 27 trajectory passes through the 2-adic funnel (repeated halving),
+it exhausts the full orbit before finding a shortcut to 1.</li>
+<li>The delay embedding points for n = 27 are <strong>maximally spread</strong> in phase space
+rather than clustering early — the 3-D portrait shows a long spiral before collapse.</li>
+<li>This is a structural reason why n = 27 holds the stopping-time record for n ≤ 100.</li>
+</ul>
+<p>Contrast with n = 24: ord_{24}(2) &lt; φ(24), so the trajectory short-circuits and
+stops in far fewer steps.</p>
+<h5 id="readme-3--the-syracuse-map-and-exact-φ-counts">3 · The Syracuse map and exact φ counts</h5>
+<p>If we project out the even steps and track only odd values — the <em>Syracuse map</em>
+T(n) = (3n+1) / 2^{ν₂(3n+1)} — then the distribution of halving exponents is
+exactly controlled by φ:</p>
+<pre><code># { odd n in [1, 2^k] : ν₂(3n+1) = j } = φ(2^j) / 2 = 2^{j-2}     (j ≥ 2)</code></pre>
+<p>This is a <strong>direct equality</strong>, not an approximation. In the delay embedding built
+from only the odd steps of n = 27, the cluster sizes at each level are precisely
+these φ values.</p>
+<h5 id="readme-4--self-similarity-ratio">4 · Self-similarity ratio</h5>
+<p>The density of points at scale 2^k relative to 2^{k+1} in the 2-D delay plot is:</p>
+<pre><code>φ(2^k) / 2^k  =  1/2     for all k ≥ 1</code></pre>
+<p>The totient ratio for powers of 2 is always 1/2, which is why the self-similar
+"thinning" in the delay scatter is perfectly geometric with ratio 2.</p>
+<h5 id="readme-5--stopping-time-and-totient-statistical-connection">5 · Stopping time and totient: statistical connection</h5>
+<p>Empirically, integers n for which 2 is a primitive root mod n (i.e. ord_n(2) = φ(n))
+tend to have longer-than-average Collatz stopping times. The primitive-root condition
+means there is no "shortcut" in the multiplicative structure — the trajectory must
+traverse the full orbit before descending. This remains a conjecture for the general
+case but is consistent with all computed trajectories.</p>
+<h5 id="readme-summary-table">Summary table</h5>
+<div class="table"><table>
+<thead><tr>
+<th>Connection</th>
+<th>Type</th>
+</tr></thead>
+<tbody>
+<tr><td>ord_{2^k}(3) = φ(2^k)/2 → cluster scales in delay plot</td><td>Exact, algebraic</td></tr>
+<tr><td>2 is primitive root mod 27 → maximal spread in 3-D portrait</td><td>Exact, explains n=27 anomaly</td></tr>
+<tr><td>Syracuse halving-count distribution = φ(2^j)/2</td><td>Exact formula</td></tr>
+<tr><td>Delay embedding self-similarity ratio = φ(2^k)/2^k = 1/2</td><td>Geometric consequence</td></tr>
+<tr><td>Stopping time correlated with primitive-root structure of n</td><td>Statistical / conjectural</td></tr>
+</tbody></table></div>
+<hr>
+<h4 id="readme-interactive-visualization">Interactive Visualization</h4>
+<p><strong>Availability:</strong> The previously linked demo used the former owner's Pages address. A live demo under EncapsulatorP has not been verified. The advertised root files <code>generate_n27_plotly.py</code>, <code>collatz_n27_funnel.html</code>, and <code>docs/index.html</code> are absent from the current branch. The generation and hosting instructions below are historical reference until those files are restored and validated.</p>
+<p>The file <code>collatz_n27_funnel.html</code> is a standalone Plotly visualization (~75 KB,
+no server required). It contains four interactive tabs:</p>
+<div class="table"><table>
+<thead><tr>
+<th>Tab</th>
+<th>Content</th>
+</tr></thead>
+<tbody>
+<tr><td><strong>Funnel (All n)</strong></td><td>All Collatz trajectories n ∈ [1, 80]; n=27 highlighted orange; Linear/Log-Y toggle</td></tr>
+<tr><td><strong>Delay Embed 2D</strong></td><td>Scatter of (x(t), x(t+1)) for all n; n=27 outermost; Linear/Log-Log toggle</td></tr>
+<tr><td><strong>Phase Portrait 3D</strong></td><td>(x(t), x(t+1), x(t+2)) for n=27, colour-coded by time step; fully rotatable</td></tr>
+<tr><td><strong>Sequence Log</strong></td><td>Bar chart (even=blue, odd=orange) + log₂ overlay, with peak annotation</td></tr>
+</tbody></table></div>
+<h5 id="readme-generate-locally">Generate locally</h5>
+<pre><code class="language-bash">pip install plotly
+python generate_n27_plotly.py
+# → writes collatz_n27_funnel.html</code></pre>
+<h5 id="readme-host-on-github-pages">Host on GitHub Pages</h5>
+<pre><code class="language-bash">mkdir -p docs
+cp collatz_n27_funnel.html docs/index.html
+git add docs/
+git commit -m "feat: add interactive Plotly n=27 funnel viz"
+git push
+# Then: Settings → Pages → Source: Deploy from /docs
+# Expected URL after deployment (not verified live):
+# https://encapsulatorp.github.io/collatz_rupert_delay_embedding/</code></pre>
+<hr>
+<h4 id="readme-repository-structure">Repository Structure</h4>
+<pre><code>collatz_rupert_delay_embedding/
+├── generate_n27_plotly.py     # Regenerate the Plotly HTML from scratch
+├── collatz_n27_funnel.html    # Standalone interactive visualization
+├── docs/
+│   └── index.html             # GitHub Pages entry point (copy of above)
+└── README.md                  # This file</code></pre>
+<hr>
+<h4 id="readme-mathematical-background">Mathematical Background</h4>
+<h5 id="readme-euler-totient-φn">Euler totient φ(n)</h5>
+<p>φ(n) counts the positive integers up to n that are coprime to n. For prime powers:</p>
+<pre><code>φ(p^k) = p^{k-1} · (p − 1)
+φ(2^k) = 2^{k-1}
+φ(27)  = φ(3³) = 3² · (3−1) = 18</code></pre>
+<h5 id="readme-multiplicative-order">Multiplicative order</h5>
+<p>ord_n(a) is the smallest positive integer m such that a^m ≡ 1 (mod n).
+If ord_n(a) = φ(n), then a is a <strong>primitive root</strong> mod n.</p>
+<h5 id="readme-the-open-problem">The open problem</h5>
+<p>The deepest version of this connection remains conjectural: if the Collatz conjecture
+is true and a natural invariant measure exists on the attractor visible in the 3-D
+delay embedding, that measure should be expressible in terms of a totient-weighted
+Dirichlet series over the 2-adic integers. This sits at the boundary of ergodic
+theory and analytic number theory and is an active area of research.</p>
+<hr>
+<h4 id="readme-references">References</h4>
+<ul>
+<li>Lagarias, J. C. (1985). <em>The 3x+1 problem and its generalizations.</em> Amer. Math. Monthly.</li>
+<li>Tao, T. (2019). <em>Almost all Collatz orbits attain almost bounded values.</em> arXiv:1909.03562.</li>
+<li>Ireland &amp; Rosen. <em>A Classical Introduction to Modern Number Theory</em> — Ch. 4 (primitive roots).</li>
+<li>Takens, F. (1981). <em>Detecting strange attractors in turbulence.</em> Lecture Notes in Mathematics.</li>
+<li>Steininger &amp; Yurkevich (2025). <em>Noperthedron</em> line of work (contextual motivation for
+Rupert-style geometric reformulations; treated as program context here, not as a proved implication).</li>
+</ul>
+<hr>
+<h4 id="readme-license">License</h4>
+<p>MIT — see <code>LICENSE</code> for details.</p>
+<hr>
+<p><em>"The 3x+1 problem is extraordinarily difficult. It is, perhaps, the simplest unsolved
+problem in mathematics."</em> — Paul Erdős</p>
+</div>
+</section>
+</main>
+<footer class="foot">
+<p>Static copy generated by <code>tools/build_repo_mirror.py</code> from the public repositories of <a href="https://github.com/EncapsulatorP">github.com/EncapsulatorP</a>. The text of each file is the repository's own.</p>
+</footer>
+</body>
+</html>

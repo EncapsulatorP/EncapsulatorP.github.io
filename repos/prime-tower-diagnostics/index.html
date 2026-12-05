@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prime-tower-diagnostics · repository mirror · EncapsulatorP</title>
+<meta name="description" content="This repository is a numerical notebook in script form. Its scope is limited and specific:">
+<meta name="mirror-source" content="prime-tower-diagnostics@23450b6b5ed6024c662cae23d3e0644a3ed8510b">
+<meta name="mirror-fetched" content="2026-12-04">
+<link rel="canonical" href="https://encapsulatorp.github.io/repos/prime-tower-diagnostics/">
+<link rel="stylesheet" href="../mirror.css">
+</head>
+<body>
+<header class="top">
+<nav aria-label="Site"><a href="/">EncapsulatorP</a> · <a href="/repos/">Repository mirror</a> · <a href="/llms.txt">llms.txt</a></nav>
+</header>
+<main>
+
+<h1>prime-tower-diagnostics</h1>
+<dl class="meta">
+<dt>Source repository</dt><dd><a href="https://github.com/EncapsulatorP/prime-tower-diagnostics">https://github.com/EncapsulatorP/prime-tower-diagnostics</a></dd>
+<dt>Source commit</dt><dd><a href="https://github.com/EncapsulatorP/prime-tower-diagnostics/commit/23450b6b5ed6024c662cae23d3e0644a3ed8510b"><code>23450b6b5ed6024c662cae23d3e0644a3ed8510b</code></a></dd>
+<dt>Fetched</dt><dd>2026-12-04</dd>
+<dt>Files on this page</dt><dd><a href="#readme">README.md</a>, <a href="#results">results.md</a></dd>
+<dt>Not present at this commit</dt><dd>plan.md</dd>
+</dl>
+<section class="file" id="readme">
+<h2 class="file-name"><a href="https://github.com/EncapsulatorP/prime-tower-diagnostics/blob/23450b6b5ed6024c662cae23d3e0644a3ed8510b/README.md">README.md</a></h2>
+<div class="md">
+<h3 id="readme-ranked-prime-power-towers-drift-diagnostics-and-lyapunov-splits">Ranked Prime-Power Towers, Drift Diagnostics, and Lyapunov Splits</h3>
+<h4 id="readme-scope">Scope</h4>
+<p>This repository is a numerical notebook in script form. Its scope is limited and specific:</p>
+<ul>
+<li>study the prime-power decomposition of a structured coefficient family,</li>
+<li>examine whether the decomposition heights show nontrivial dependence,</li>
+<li>compare additive and multiplicative realizations of the same base quantity <code>6</code>,</li>
+<li>use tower maps, cocycles, and a Borwein-like integral as drift diagnostics,</li>
+<li>record the places where the construction may fail or become biased.</li>
+</ul>
+<p>It is not a proof repository. Most of what is here should be read as a sequence of controlled experiments, with a few sharper heuristic claims collected in <a href="https://github.com/EncapsulatorP/prime-tower-diagnostics/blob/23450b6b5ed6024c662cae23d3e0644a3ed8510b/Lemma.md">Lemma.md</a> and the execution status summarized in <a href="https://github.com/EncapsulatorP/prime-tower-diagnostics/blob/23450b6b5ed6024c662cae23d3e0644a3ed8510b/results.md">results.md</a>.</p>
+<h4 id="readme-central-object-a-ranked-prime-power-tower">Central Object: A Ranked Prime-Power Tower</h4>
+<p>The arithmetic object behind the prime experiments is</p>
+<pre><code class="language-text">A_n = (6n)! / ((3n)! (n!)^3).</code></pre>
+<p>For each prime <code>p</code>, define the <code>p</code>-height</p>
+<pre><code class="language-text">h_p(n) = v_p(A_n).</code></pre>
+<p>Then the vector</p>
+<pre><code class="language-text">(h_2(n), h_3(n), h_5(n), h_7(n), ...)</code></pre>
+<p>is the prime-power decomposition tower at level <code>n</code>. In this repository, “ranked” means two related things:</p>
+<ul>
+<li>we compare the heights across an ordered list of primes, usually small primes first,</li>
+<li>we compare the same height coordinates across different index sets, especially all <code>n</code> versus prime indices <code>n = q_k</code>.</li>
+</ul>
+<p>So the tower height is not one scalar. It is a coordinatewise stack of <code>p</code>-adic heights, and the experiments look for dependence among those coordinates.</p>
+<p>For this specific <code>A_n</code>, Legendre’s formula gives</p>
+<pre><code class="language-text">h_p(n) = v_p((6n)!) - v_p((3n)!) - 3 v_p(n!),</code></pre>
+<p>and the fast version used in <code>scripts/prime_index_dependence_test.py</code> rewrites this in terms of base-<code>p</code> digit sums. This matters conceptually: the tower heights are controlled by carry structure, and the factor <code>6</code> enters the carry structure directly through <code>3n</code> and <code>6n</code>.</p>
+<h4 id="readme-why-6-is-the-structural-pivot">Why <code>6</code> Is the Structural Pivot</h4>
+<p>The number <code>6</code> appears in two different ways in this project.</p>
+<p>First, it is arithmetic. The coefficient family contains <code>6n</code>, <code>3n</code>, and <code>n</code>, so <code>6 = 2 * 3</code> is built into the valuation identities. This makes the <code>2</code>- and <code>3</code>-channels the most immediate places where dependence or carry interactions can accumulate.</p>
+<p>Second, it is dynamical. The cocycle toy models compare two ways of realizing the same gross scale:</p>
+<ul>
+<li>additive path: <code>6 = 3 + 3</code>, implemented as a doubled base-<code>3</code> channel,</li>
+<li>multiplicative path: <code>6 = 3 * 2</code>, implemented as a single base-<code>6</code> channel.</li>
+</ul>
+<p>This is not just notation. The two realizations have different local derivatives, different average log-growth, and therefore different Lyapunov behavior. The project’s main warning signal is that these two realizations may not stay balanced as the tower grows.</p>
+<h4 id="readme-what-the-prime-scripts-actually-test">What the Prime Scripts Actually Test</h4>
+<p>The prime-dependence scripts do not prove a theorem about all primes. They ask narrower questions:</p>
+<ul>
+<li>do the height coordinates <code>(h_p(n), h_q(n))</code> exhibit copula or tail dependence?</li>
+<li>does the prime-indexed subsequence <code>n = q_k</code> behave differently from random index controls?</li>
+<li>can random subsets reproduce the observed cross-prime dependence?</li>
+<li>after residue matching, is there still a gap-linked effect tied to prime spacing?</li>
+</ul>
+<p>The current run summary in <a href="https://github.com/EncapsulatorP/prime-tower-diagnostics/blob/23450b6b5ed6024c662cae23d3e0644a3ed8510b/results.md">results.md</a> indicates that the prime-indexed subsequence does retain extra dependence beyond a naive random control, and that part of the effect survives a residue-matched control. That should be read as evidence for structure, not as a finished classification.</p>
+<h4 id="readme-borwein-like-integration-as-a-drift-diagnostic">Borwein-Like Integration as a Drift Diagnostic</h4>
+<p>The script <a href="https://github.com/EncapsulatorP/prime-tower-diagnostics/blob/23450b6b5ed6024c662cae23d3e0644a3ed8510b/scripts/borwein_integral_logistic_6.py">scripts/borwein_integral_logistic_6.py</a> builds a ladder of scales</p>
+<pre><code class="language-text">{2, 3}
+{2, 3, 6}
+{2, 3, 6, sqrt(6)}
+{2, 3, 6, sqrt(6), 1 + sqrt(6)}
+{2, 3, 6, sqrt(6), 1 + sqrt(6), 1 / (1 + sqrt(6))}</code></pre>
+<p>and evaluates</p>
+<pre><code class="language-text">I_L = ∫_0^∞ ∏ sinc(x / a_j) dx</code></pre>
+<p>for the scale set at level <code>L</code>.</p>
+<p>In this repository, that integral is not treated as a theorem-generator. It is treated as a drift probe. The quantities</p>
+<ul>
+<li><code>|2 I_L / π - 1|</code>,</li>
+<li>c10 signature distances,</li>
+<li>jumps between successive levels,</li>
+</ul>
+<p>are used to see whether adding the <code>6</code>-derived scales nudges the construction toward or away from a <code>π/2</code>-like reference.</p>
+<p>Operationally, the question is:</p>
+<blockquote>
+<p>when the tower is extended by scales forced by <code>6</code>, does the numerical signature stay coherent, or does it jump?</p>
+</blockquote>
+<p>The current run reports the largest c10 jump at <code>L3 -&gt; L4</code>, which is consistent with a drift warning rather than a stability certificate.</p>
+<h4 id="readme-the-main-risk-nonuniform-cocycle-growth">The Main Risk: Nonuniform Cocycle Growth</h4>
+<p>The most important caveat in the whole project is the cocycle split.</p>
+<p>The picture in <code>spinor_split.png</code> and the argument in <a href="https://github.com/EncapsulatorP/prime-tower-diagnostics/blob/23450b6b5ed6024c662cae23d3e0644a3ed8510b/Lemma.md">Lemma.md</a> both point in the same direction:</p>
+<ul>
+<li>the additive realization of <code>6</code> and the multiplicative realization of <code>6</code> share the same base orbit support,</li>
+<li>but the multiplicative path appears to accumulate larger log-expansion on average,</li>
+<li>so the two channels peel apart in height.</li>
+</ul>
+<p>That matters because many tower constructions quietly assume that two ways of packaging the same scale will stay interchangeable after many iterates. If the Lyapunov exponents differ, that interchangeability degrades with depth.</p>
+<p>In practical terms, a persistent split can negatively affect the construction in at least three ways:</p>
+<ul>
+<li>it can bias tower height toward one channel, so the decomposition no longer reflects a balanced arithmetic superposition,</li>
+<li>it can make glued layers drift apart, meaning that equal-looking boundary data does not remain equal after transport,</li>
+<li>it can corrupt any inference that assumes approximate uniformity of local growth across channels.</li>
+</ul>
+<p>This negative impact is not proved for the prime tower itself. The prime tower and the cocycle toy model are not the same object. But the toy model is relevant precisely because it isolates a mechanism that could contaminate the arithmetic construction: one channel grows faster everywhere, not just on rare spikes.</p>
+<p>That is why the right panel in <code>spinor_split.png</code> is important. The histogram shift is interpreted here as a uniformity failure, not merely as a larger variance. Uniformity failures are harder to average away, so they are more dangerous for a tower construction than isolated outliers.</p>
+<h4 id="readme-relation-to-the-lemma">Relation to the Lemma</h4>
+<p><a href="https://github.com/EncapsulatorP/prime-tower-diagnostics/blob/23450b6b5ed6024c662cae23d3e0644a3ed8510b/Lemma.md">Lemma.md</a> states the intended sign claim:</p>
+<pre><code class="language-text">λ_mul &gt; λ_add</code></pre>
+<p>for the base-<code>6</code> comparison, under mild empirical assumptions on orbit occupation.</p>
+<p>The README should be read conservatively here:</p>
+<ul>
+<li>the lemma is the conceptual spine of the spinor split story,</li>
+<li>the repository provides numerical support for that sign,</li>
+<li>the sign matters because it predicts systematic peeling in tower height,</li>
+<li>but the transfer from the toy cocycle to the prime-power tower is still heuristic.</li>
+</ul>
+<p>So the repository’s position is not “the prime tower theorem is proved.” It is:</p>
+<blockquote>
+<p>if the multiplicative channel really has uniformly larger growth, then any construction that treats additive and multiplicative <code>6</code>-channels as neutral substitutes is at risk.</p>
+</blockquote>
+<h4 id="readme-why-π-looks-special-in-the-tower-plots">Why <code>π</code> Looks Special in the Tower Plots</h4>
+<p>The tower maps in <a href="https://github.com/EncapsulatorP/prime-tower-diagnostics/blob/23450b6b5ed6024c662cae23d3e0644a3ed8510b/scripts/tower_maps.py">scripts/tower_maps.py</a> compare several bases under</p>
+<pre><code class="language-text">T(y) = frac(b^y)</code></pre>
+<p>and under the Gauss-like map</p>
+<pre><code class="language-text">T(y) = frac((1 / y)^(1 / y)).</code></pre>
+<p>For the pure positional tower <code>frac(b^y)</code>, <code>π</code> is visually richer than <code>sqrt(2)</code> and <code>φ</code>, and usually richer than <code>e</code>, for a simple reason: on <code>y in [0, 1]</code>, the quantity <code>π^y</code> crosses more integer thresholds than bases closer to <code>1</code>. More threshold crossings mean more wraps under <code>frac</code>, and more wraps mean more visible branches in the delayed embedding.</p>
+<p>This does not make <code>π</code> “better” in any absolute sense. It makes it less collapsed for this specific positional tower diagnostic.</p>
+<p>In the Pisot-vs-<code>π</code> comparison, <code>π</code> is used as a reference precisely because it keeps a visibly multi-sheeted embedding where several other candidate bases collapse toward thinner supports.</p>
+<h4 id="readme-the-problem-with-sqrt2-and-the-liouville-constant">The Problem with <code>sqrt(2)</code> and the Liouville Constant</h4>
+<p>The weakness of <code>sqrt(2)</code> and the Liouville constant in the pure positional tower is not mysterious once the map is fixed.</p>
+<p>For <code>sqrt(2)</code>:</p>
+<ul>
+<li>the base is only slightly above <code>1</code>,</li>
+<li><code>b^y</code> ranges over a narrow interval,</li>
+<li>there are very few integer threshold crossings,</li>
+<li>so <code>frac(b^y)</code> has little wrapping and quickly collapses toward a thin attractor.</li>
+</ul>
+<p>For the Liouville constant used here:</p>
+<ul>
+<li>the base is less than <code>1</code>,</li>
+<li>the map does even less wrapping,</li>
+<li>the orbit tends to stay confined to a very thin set,</li>
+<li>so its famous Diophantine extremality does not translate into rich positional tower geometry in this model.</li>
+</ul>
+<p>This is an important methodological point. Exceptional number-theoretic status by itself does not guarantee a rich tower image. The chosen map can suppress that richness almost completely.</p>
+<h4 id="readme-what-to-take-seriously-and-what-not-to-overclaim">What to Take Seriously and What Not to Overclaim</h4>
+<p>Take seriously:</p>
+<ul>
+<li>the valuation tower has observable cross-prime structure,</li>
+<li>the prime-indexed subsequence is not obviously random relative to simple controls,</li>
+<li>the multiplicative and additive <code>6</code>-channels need not grow at the same rate,</li>
+<li>a Borwein-like integral can be used as a practical drift monitor.</li>
+</ul>
+<p>we do not overclaim:</p>
+<ul>
+<li>that the cocycle lemma has already been transferred rigorously to the prime tower,</li>
+<li>that the Borwein-like integral proves the drift rather than diagnosing it,</li>
+<li>that <code>π</code> is canonically privileged rather than just less collapsed in these tower maps,</li>
+<li>that <code>sqrt(2)</code> or the Liouville constant are intrinsically defective rather than poorly matched to this specific positional model.</li>
+</ul>
+<h4 id="readme-repository-map">Repository Map</h4>
+<ul>
+<li><a href="https://github.com/EncapsulatorP/prime-tower-diagnostics/blob/23450b6b5ed6024c662cae23d3e0644a3ed8510b/scripts/prime_index_dependence_test.py">scripts/prime_index_dependence_test.py</a>: prime-indexed dependence versus random and residue-matched controls.</li>
+<li><a href="https://github.com/EncapsulatorP/prime-tower-diagnostics/blob/23450b6b5ed6024c662cae23d3e0644a3ed8510b/scripts/5_copula_test.py">scripts/5_copula_test.py</a>: small copula / tail-dependence tests on valuation pairs.</li>
+<li><a href="https://github.com/EncapsulatorP/prime-tower-diagnostics/blob/23450b6b5ed6024c662cae23d3e0644a3ed8510b/scripts/bonferroni_failed_readressing.py">scripts/bonferroni_failed_readressing.py</a>: scan across prime pairs, sizes, and tail levels.</li>
+<li><a href="https://github.com/EncapsulatorP/prime-tower-diagnostics/blob/23450b6b5ed6024c662cae23d3e0644a3ed8510b/scripts/borwein_integral_logistic_6.py">scripts/borwein_integral_logistic_6.py</a>: Borwein-like drift diagnostic for the <code>6</code>-scale ladder.</li>
+<li><a href="https://github.com/EncapsulatorP/prime-tower-diagnostics/blob/23450b6b5ed6024c662cae23d3e0644a3ed8510b/scripts/spinor_split_plot.py">scripts/spinor_split_plot.py</a>: the additive versus multiplicative Lyapunov split visualization.</li>
+<li><a href="https://github.com/EncapsulatorP/prime-tower-diagnostics/blob/23450b6b5ed6024c662cae23d3e0644a3ed8510b/scripts/spinor_cocycles.py">scripts/spinor_cocycles.py</a>: Newton / Collatz-like / Pisot-like cocycle comparison.</li>
+<li><a href="https://github.com/EncapsulatorP/prime-tower-diagnostics/blob/23450b6b5ed6024c662cae23d3e0644a3ed8510b/scripts/tower_maps.py">scripts/tower_maps.py</a>: pure positional and Gauss-like tower maps, including <code>π</code>, <code>sqrt(2)</code>, and the Liouville constant.</li>
+<li><a href="https://github.com/EncapsulatorP/prime-tower-diagnostics/blob/23450b6b5ed6024c662cae23d3e0644a3ed8510b/scripts/cf_recurrence.py">scripts/cf_recurrence.py</a>: continued-fraction recurrence plots for <code>sqrt(2)</code>, <code>e</code>, and <code>π</code>.</li>
+</ul>
+<h4 id="readme-running-the-scripts">Running the Scripts</h4>
+<p>From the repository root:</p>
+<pre><code class="language-bash">python3 scripts/prime_index_dependence_test.py
+python3 scripts/borwein_integral_logistic_6.py
+python3 scripts/spinor_split_plot.py
+python3 scripts/tower_maps.py
+python3 scripts/cf_recurrence.py
+python3 scripts/pi_e_copulas.py
+python3 scripts/spinor_cocycles.py
+python3 scripts/5_copula_test.py
+python3 scripts/bonferroni_failed_readressing.py</code></pre>
+<p>Generated outputs and verification logs are summarized in <a href="https://github.com/EncapsulatorP/prime-tower-diagnostics/blob/23450b6b5ed6024c662cae23d3e0644a3ed8510b/results.md">results.md</a> with GPT and Claude tools support.</p>
+</div>
+</section>
+<section class="file" id="results">
+<h2 class="file-name"><a href="https://github.com/EncapsulatorP/prime-tower-diagnostics/blob/23450b6b5ed6024c662cae23d3e0644a3ed8510b/results.md">results.md</a></h2>
+<div class="md">
+<h3 id="results-results">Results</h3>
+<p>Verified on 2026-05-28 by running the scripts from the repository root as <code>python3 scripts/&lt;name&gt;.py</code>.</p>
+<h4 id="results-verification-summary">Verification summary</h4>
+<ul>
+<li><code>python3 -m py_compile scripts/*.py</code> passed.</li>
+<li>Every file under <code>scripts/</code> now executes cleanly from the repo root.</li>
+<li>Run logs were saved under <code>outputs/run_logs/</code>.</li>
+</ul>
+<h4 id="results-fixes-made-during-verification">Fixes made during verification</h4>
+<ul>
+<li>The plotting scripts were importing <code>scripts.plot_io</code>, which fails under direct execution (<code>python3 scripts/foo.py</code>). They now fall back to <code>from plot_io import save_figure</code> when needed.</li>
+<li><code>scripts/bonferroni_failed_readressing.py</code> was previously treating undefined jump-mode tests as if they had <code>p=0</code>. It now propagates <code>NaN</code> correctly and ranks finite results only.</li>
+</ul>
+<h4 id="results-script-by-script-status">Script-by-script status</h4>
+<h5 id="results-scriptsplot_iopy"><code>scripts/plot_io.py</code></h5>
+<ul>
+<li>Exit status: success.</li>
+<li>Notes: helper module only; no output by design.</li>
+</ul>
+<h5 id="results-scripts5_copula_testpy"><code>scripts/5_copula_test.py</code></h5>
+<ul>
+<li>Exit status: success.</li>
+<li>Output: numeric summary only.</li>
+<li>Strongest tail-dependence signal in the tested set was <code>(p, q) = (3, 5)</code> with observed tail dependence <code>0.154867</code> versus null mean <code>0.109991</code>, permutation <code>p=0.0160</code>.</li>
+</ul>
+<h5 id="results-scriptsbonferroni_failed_readressingpy"><code>scripts/bonferroni_failed_readressing.py</code></h5>
+<ul>
+<li>Exit status: success.</li>
+<li>Output: numeric summary only.</li>
+<li>Level-mode scan produced several strong signals after BH correction; the strongest printed rows include:
+<ul>
+<li><code>(2, 5), N=500, alpha=0.85</code>, observed <code>0.4167</code>, null <code>0.1618</code>, <code>p=0.0000</code>, <code>BH-q=0.0000</code></li>
+<li><code>(5, 11), N=500, alpha=0.85</code>, observed <code>0.1750</code>, null <code>0.0801</code>, <code>p=0.0000</code>, <code>BH-q=0.0000</code></li>
+<li><code>(2, 3), N=5000, alpha=0.90</code>, observed <code>0.1411</code>, null <code>0.0876</code>, <code>p=0.0000</code>, <code>BH-q=0.0000</code></li>
+</ul></li>
+<li>Jump / carry-change mode no longer reports bogus zero p-values. The best printed jump-mode row was <code>(5, 11), N=500, alpha=0.90</code> with <code>p=0.2660</code>, so there is no compelling jump-mode signal in the top rows.</li>
+</ul>
+<h5 id="results-scriptsborwein_integral_logistic_6py"><code>scripts/borwein_integral_logistic_6.py</code></h5>
+<ul>
+<li>Exit status: success.</li>
+<li>Output: numeric summary only.</li>
+<li><code>rcrit = 1 + sqrt(6) = 3.44948974278317809819728407471</code></li>
+<li>Logistic Lyapunov at <code>rcrit</code> came out near zero: <code>-0.00012013927484664507908</code>.</li>
+<li>Largest c10 jump across the tower ladder was <code>L3 -&gt; L4 = 0.039597</code>.</li>
+</ul>
+<h5 id="results-scriptsprime_index_dependence_testpy"><code>scripts/prime_index_dependence_test.py</code></h5>
+<ul>
+<li>Exit status: success.</li>
+<li>Output: numeric summary only.</li>
+<li>Prime-indexed subsequence test used <code>N=50000</code>, <code>warmup&gt;100</code>, <code>5108</code> prime indices, <code>B=300</code>.</li>
+<li>Observed mean off-diagonal cross-base correlation was <code>0.116390</code>.</li>
+<li>Uniform control mean was <code>0.092338 +/- 0.005663</code>, Monte Carlo <code>p=0.0033</code>.</li>
+<li>Residue-matched control mean was <code>0.094929 +/- 0.004369</code>, Monte Carlo <code>p=0.0033</code>.</li>
+<li>Gap-linked effects remained visible after residue matching, especially for bases <code>2</code>, <code>5</code>, and <code>11</code> with matched-control <code>q=0.0042</code>.</li>
+</ul>
+<h5 id="results-scriptspi_e_copulaspy"><code>scripts/pi_e_copulas.py</code></h5>
+<ul>
+<li>Exit status: success.</li>
+<li>Output: eight copula figures under <code>outputs/prime_copulas/</code>.</li>
+<li>Notable observed Spearman correlations:
+<ul>
+<li><code>(2, 5)</code>: <code>0.223641</code></li>
+<li><code>(61, 1103)</code>: <code>0.325592</code></li>
+<li><code>(7, 1103)</code>: <code>0.364694</code></li>
+</ul></li>
+</ul>
+<h5 id="results-scriptscf_recurrencepy"><code>scripts/cf_recurrence.py</code></h5>
+<ul>
+<li>Exit status: success.</li>
+<li>Output files:
+<ul>
+<li><code>recurrence.png</code></li>
+<li><code>outputs/recurrence/sqrt2.png</code></li>
+<li><code>outputs/recurrence/e.png</code></li>
+<li><code>outputs/recurrence/pi.png</code></li>
+</ul></li>
+</ul>
+<h5 id="results-scriptsspinor_cocyclespy"><code>scripts/spinor_cocycles.py</code></h5>
+<ul>
+<li>Exit status: success.</li>
+<li>Output files saved under <code>outputs/spinor_cocycles/</code>.</li>
+<li>Summary values:
+<ul>
+<li>Mean cocycle collision: <code>0.7996125336724942</code></li>
+<li>Mean spinor mismatch Newton/Collatz: <code>0.6168496654521637</code></li>
+<li>Mean spinor mismatch Newton/Pisot: <code>0.5688242172532343</code></li>
+<li>Mean spinor mismatch Collatz/Pisot: <code>0.4863814833564132</code></li>
+</ul></li>
+</ul>
+<h5 id="results-scriptsspinor_split_plotpy"><code>scripts/spinor_split_plot.py</code></h5>
+<ul>
+<li>Exit status: success.</li>
+<li>Output files:
+<ul>
+<li><code>spinor_split.png</code></li>
+<li><code>outputs/spinor_split/growth.png</code></li>
+<li><code>outputs/spinor_split/scatter.png</code></li>
+<li><code>outputs/spinor_split/histogram.png</code></li>
+</ul></li>
+</ul>
+<h5 id="results-scriptstower_mapspy"><code>scripts/tower_maps.py</code></h5>
+<ul>
+<li>Exit status: success.</li>
+<li>Output files:
+<ul>
+<li><code>gt_tower.png</code></li>
+<li><code>pt_tower.png</code></li>
+<li><code>pisot_tower.png</code></li>
+<li>split panels under <code>outputs/gt_tower/</code>, <code>outputs/pt_tower/</code>, and <code>outputs/pisot_tower/</code></li>
+</ul></li>
+</ul>
+<h4 id="results-main-generated-artifacts">Main generated artifacts</h4>
+<p>Top-level combined figures:</p>
+<ul>
+<li><code>gt_tower.png</code></li>
+<li><code>pt_tower.png</code></li>
+<li><code>pisot_tower.png</code></li>
+<li><code>recurrence.png</code></li>
+<li><code>spinor_split.png</code></li>
+</ul>
+<p>Split figures and logs:</p>
+<ul>
+<li><code>outputs/prime_copulas/</code></li>
+<li><code>outputs/gt_tower/</code></li>
+<li><code>outputs/pt_tower/</code></li>
+<li><code>outputs/pisot_tower/</code></li>
+<li><code>outputs/recurrence/</code></li>
+<li><code>outputs/spinor_cocycles/</code></li>
+<li><code>outputs/spinor_split/</code></li>
+<li><code>outputs/run_logs/</code></li>
+</ul>
+</div>
+</section>
+</main>
+<footer class="foot">
+<p>Static copy generated by <code>tools/build_repo_mirror.py</code> from the public repositories of <a href="https://github.com/EncapsulatorP">github.com/EncapsulatorP</a>. The text of each file is the repository's own.</p>
+</footer>
+</body>
+</html>
