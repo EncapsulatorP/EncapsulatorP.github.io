@@ -21,7 +21,7 @@
   // zeta(s) for Re s >= 0 by Euler-Maclaurin; returns [re, im]. (mr, mi) = s - 1, when known more precisely.
   function zetaDirect(sr, si, mr, mi) {
     if (mr === undefined) { mr = sr - 1; mi = si; }
-    const size = Math.hypot(sr, si), n = Math.min(600, Math.max(24, Math.ceil(size * 0.75)));
+    const size = Math.hypot(sr, si), n = Math.min(20000, Math.max(24, Math.ceil(size * 0.75)));
     let re = 0, im = 0;
     for (let k = 1; k < n; k++) { const l = Math.log(k), m = Math.exp(-sr * l); re += m * Math.cos(si * l); im -= m * Math.sin(si * l); }
     const ln = Math.log(n), m = Math.exp(-sr * ln), pr = m * Math.cos(si * ln), pi = -m * Math.sin(si * ln); // n^-s

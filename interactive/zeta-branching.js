@@ -48,19 +48,23 @@
 precision highp float;
 uniform vec2 uRes, uCenter; uniform float uPx, uAlpha, uCut, uB, uLam, uA, uN, uDepth, uMode, uPal;
 const float PI = 3.141592653589793, TAU = 6.283185307179586, LN2 = 0.6931471805599453, LNPI = 1.1447298858494002;
-const int NT = 20;
+const int NMAX = 384;
+bool gBeyond = false;   // set when zeta is asked for an argument outside the range this sum resolves
 vec2 cmul(vec2 a, vec2 b) { return vec2(a.x * b.x - a.y * b.y, a.x * b.y + a.y * b.x); }
 vec2 cdiv(vec2 a, vec2 b) { return vec2(a.x * b.x + a.y * b.y, a.y * b.x - a.x * b.y) / dot(b, b); }
 vec2 clog(vec2 a) { return vec2(0.5 * log(dot(a, a)), atan(a.y, a.x)); }
 // sm1 = s - 1, passed separately so the pole term keeps its precision
 vec2 zetaDirect(vec2 s, vec2 sm1) {
   if (s.x > 30.0) return vec2(1.0, 0.0);
+  // Euler-Maclaurin needs about |s|/2 terms: 20 near the origin, more as the argument grows.
+  float size = length(s), n = clamp(ceil(0.5 * size), 20.0, float(NMAX));
+  if (size > 2.0 * float(NMAX) && s.x < 3.0) gBeyond = true;
   vec2 sum = vec2(0.0);
-  for (int k = 1; k < NT; k++) { float l = log(float(k)), m = exp(-s.x * l), ph = -s.y * l; sum += m * vec2(cos(ph), sin(ph)); }
-  float n = float(NT), ln = log(n), m = exp(-s.x * ln);
+  for (int k = 1; k < NMAX; k++) { if (float(k) >= n) break; float l = log(float(k)), m = exp(-s.x * l), ph = -s.y * l; sum += m * vec2(cos(ph), sin(ph)); }
+  float ln = log(n), m = exp(-s.x * ln);
   vec2 p = m * vec2(cos(-s.y * ln), sin(-s.y * ln));
   sum += 0.5 * p + cdiv(n * p, sm1);
-  if (dot(s, s) < 2500.0) {
+  if (size <= 2.0 * float(NMAX)) {
     float n2 = n * n; vec2 t = cmul(s, p) / n;
     sum += t / 12.0; t = cmul(t, cmul(s + vec2(1.0, 0.0), s + vec2(2.0, 0.0))) / n2;
     sum -= t / 720.0; t = cmul(t, cmul(s + vec2(3.0, 0.0), s + vec2(4.0, 0.0))) / n2;
@@ -112,7 +116,7 @@ void main() {
   vec4 st = vec4(uCenter + (gl_FragCoord.xy - 0.5 * uRes) / uPx, 1.0, 0.0); vec2 prev = st.xy;
   for (int d = 0; d < 8; d++) { if (float(d) < uDepth) { prev = st.xy; st = kernel(st); } }
   vec2 v = uMode > 0.5 ? st.xy - prev : st.xy;
-  if (!(abs(v.x) < 1e30 && abs(v.y) < 1e30)) { gl_FragColor = vec4(0.851, 0.867, 0.925, 1.0); return; }
+  if (gBeyond || !(abs(v.x) < 1e30 && abs(v.y) < 1e30)) { gl_FragColor = vec4(0.851, 0.867, 0.925, 1.0); return; }
   float h = (atan(v.y, v.x) + PI) / TAU, L = 0.5 * log(dot(v, v) + 1e-37);
   if (uMode < 0.5 && st.z < 0.5) { L = max(st.z, -1e4); h = (atan(sin(st.w), cos(st.w)) + PI) / TAU; }   // a tiny value keeps its own size and direction
   vec3 col;
