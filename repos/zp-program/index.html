@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>zp-program · repository mirror · EncapsulatorP</title>
+<meta name="description" content="Heuristic probes for algebraic structure of hard constants (odd zetas, polylog-type periods, and Schanuel-style tuples). We document the closed form for even cases, then run reproducible PSLQ scans—both algebraic (single number) and …">
+<meta name="mirror-source" content="zp-program@70454700844d882615b9ff93fed17b5707af834d">
+<meta name="mirror-fetched" content="2026-12-04">
+<link rel="canonical" href="https://encapsulatorp.github.io/repos/zp-program/">
+<link rel="stylesheet" href="../mirror.css">
+</head>
+<body>
+<header class="top">
+<nav aria-label="Site"><a href="/">EncapsulatorP</a> · <a href="/repos/">Repository mirror</a> · <a href="/llms.txt">llms.txt</a></nav>
+</header>
+<main>
+
+<h1>zp-program</h1>
+<dl class="meta">
+<dt>Source repository</dt><dd><a href="https://github.com/EncapsulatorP/zp-program">https://github.com/EncapsulatorP/zp-program</a></dd>
+<dt>Source commit</dt><dd><a href="https://github.com/EncapsulatorP/zp-program/commit/70454700844d882615b9ff93fed17b5707af834d"><code>70454700844d882615b9ff93fed17b5707af834d</code></a></dd>
+<dt>Fetched</dt><dd>2026-12-04</dd>
+<dt>Files on this page</dt><dd><a href="#readme">README.md</a></dd>
+<dt>Not present at this commit</dt><dd>results.md, plan.md</dd>
+</dl>
+<section class="file" id="readme">
+<h2 class="file-name"><a href="https://github.com/EncapsulatorP/zp-program/blob/70454700844d882615b9ff93fed17b5707af834d/README.md">README.md</a></h2>
+<div class="md">
+<h3 id="readme-zp-irrationality--transcendence-explorer">Z(p) Irrationality &amp; Transcendence Explorer</h3>
+<p><a href="https://github.com/EncapsulatorP/zp-program/actions/workflows/ci.yml"><span class="img">[image: CI]</span></a>
+<a href="https://opensource.org/licenses/MIT"><span class="img">[image: License: MIT]</span></a></p>
+<p>Heuristic probes for algebraic structure of hard constants (odd zetas, polylog-type periods, and Schanuel-style tuples). We document the closed form for even cases, then run reproducible PSLQ scans—both algebraic (single number) and linear-independence (many numbers)—to gather numerical evidence where proofs are out of reach.</p>
+<hr>
+<h4 id="readme-overview">Overview</h4>
+<ul>
+<li><strong>Algebraic relation scans</strong>: does a single constant satisfy a polynomial with small integer coefficients?</li>
+<li><strong>Linear-independence scans</strong>: does a tuple of constants satisfy an integer linear relation?</li>
+<li>Targets include <span class="math">$$\zeta(3),\ \zeta(5),\ \zeta(7),\ \zeta(9)$$</span>, Catalan, Euler–Mascheroni, and Schanuel-style tuples such as <span class="math">$$\{\pi, e, \ln 2\}$$</span>.</li>
+</ul>
+<hr>
+<h4 id="readme-quick-start">Quick start</h4>
+<pre><code class="language-bash">python -m venv .venv
+source .venv/bin/activate    # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+pytest -q</code></pre>
+<hr>
+<h4 id="readme-experiments">Experiments</h4>
+<h5 id="readme-algebraic-relation-scans-single-number">Algebraic relation scans (single number)</h5>
+<ul>
+<li><code>z_p/experiments/pslq_scan.py</code>: sweep odd primes and search for algebraic relations of <span class="math">$$Z(p)$$</span> itself.
+Example:
+<pre><code class="language-bash">python z_p/experiments/pslq_scan.py --pmin 3 --pmax 31 --prec 300 --deg 6 --height 2000 --processes 4 --timeout 30</code></pre>
+<p>Multiprocessing is used for prime sweeps; <code>--timeout</code> (seconds) skips slow outliers.</p></li>
+<li><code>z_p/experiments/maximal_pslq_scan.py</code>: targeted probe for specific constants (e.g., <span class="math">$$\zeta(3), \zeta(5), \zeta(7), \zeta(9)$$</span>, Catalan, Euler–Mascheroni). Run as-is for built-ins or call <code>run_maximal_scan</code> with your own bounds.</li>
+</ul>
+<h5 id="readme-linear-independence-scans-multi-number">Linear independence scans (multi-number)</h5>
+<ul>
+<li><code>z_p/experiments/linear_independence_scan.py</code>: searches for integer linear relations
+<div class="math">$$c_0 + c_1 x_1 + \dots + c_n x_n = 0$$</div>
+<p>Demos include:</p>
+<ul>
+<li>Odd zetas: <span class="math">$$\{1, \zeta(3), \zeta(5), \zeta(7), \zeta(9)\}$$</span></li>
+<li>Schanuel-ish trio: <span class="math">$$\{\pi, e, \ln 2\}$$</span></li>
+<li>Sanity check: <span class="math">$$\sin^2 \theta + \cos^2 \theta - 1 = 0$$</span></li>
+</ul></li>
+</ul>
+<hr>
+<h4 id="readme-reading-the-output">Reading the output</h4>
+<ul>
+<li><strong>Algebraic scans:</strong> a coefficient vector from PSLQ is a candidate polynomial; inspect the residual and re-run at higher precision to confirm stability. <code>None</code> means no relation within the chosen degree/height.</li>
+<li><strong>Linear-independence scans:</strong> a printed linear combination signals dependence; otherwise the set appears independent up to the searched coefficient bound.</li>
+</ul>
+<hr>
+<h4 id="readme-math-snapshot">Math snapshot</h4>
+<p>For odd primes <span class="math">$$p$$</span>,
+</p>
+<div class="math">$$Z(p)=e^{\pi\,\zeta(p-1)/p}+1 = e^{c_p\pi^p}+1$$</div>
+<div class="html">
+with
+<div>
+<span class="math">$$c_p = (-1)^{\frac{p+1}{2}}\,\frac{2^{\,p-2} B_{p-1}}{p\,(p-1)!}\in\mathbb{Q}\setminus\{0\}$$</span>
+</div>
+Even zetas (periods) give a sanity check; odd zetas and related periods remain open, making PSLQ evidence valuable.</div>
+<hr>
+<h4 id="readme-repository-map">Repository map</h4>
+<pre><code>z_p/
+  zeta_even_reduction.md        # Derivation of c_p
+  proof_sketch.md               # Conditional routes and barriers
+  experiments/
+    pslq_scan.py                # Z(p) algebraic scans across primes
+    maximal_pslq_scan.py        # Single-constant algebraic scan
+    linear_independence_scan.py # PSLQ search for linear relations
+  utils/
+    pslq_helpers.py             # Shared PSLQ helpers
+tests/
+  test_cp.py                    # Rational values of c_p for p=3,5,7
+  test_linear_independence.py   # Integration tests for linear relations
+.github/workflows/
+  ci.yml                        # Python 3.11 CI: lint + tests
+notebooks/
+  odd_zeta_scan.ipynb           # Example PSLQ run on ζ(3)
+requirements.txt
+CONTRIBUTING.md
+LICENSE</code></pre>
+<hr>
+<h4 id="readme-roadmap">Roadmap</h4>
+<ul>
+<li>Broaden numeric coverage: raise precision/degree/height and log stability of hits.</li>
+<li>Extend independence experiments: add polylogarithms and other period candidates.</li>
+<li>Tighten docs: relate independence scans to Schanuel prerequisites; capture parameter choices in notebooks.</li>
+</ul>
+<hr>
+<h4 id="readme-citation">Citation</h4>
+<p>If you use this work:</p>
+<pre><code>@software{Z(p)IrrationalityTranscendenceExplorer2025,
+  title   = {Z(p) Irrationality &amp; Transcendence Explorer},
+  author  = {kugguk2022},
+  year    = {2025},
+  url     = {https://github.com/EncapsulatorP/zp-program}
+}</code></pre>
+<hr>
+<h4 id="readme-license">License</h4>
+<p>MIT — see <code>LICENSE</code>.</p>
+</div>
+</section>
+</main>
+<footer class="foot">
+<p>Static copy generated by <code>tools/build_repo_mirror.py</code> from the public repositories of <a href="https://github.com/EncapsulatorP">github.com/EncapsulatorP</a>. The text of each file is the repository's own.</p>
+</footer>
+</body>
+</html>

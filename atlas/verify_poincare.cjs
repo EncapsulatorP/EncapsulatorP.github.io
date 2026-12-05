@@ -17,6 +17,14 @@ assert.deepEqual(raw.segments.map(segment => [segment.from.x, segment.from.y, se
 ]);
 assert.deepEqual(raw.transitions.map(step => step.branch), ['Odd', 'Odd', 'Odd', 'Odd']);
 
+// The pictured seed starts in band 2 and crosses the display cutoff on its second burst.
+const pictured = buildRun({ ...DEFAULTS, x0: 6.3 });
+assert.equal(pictured.transitions[0].band, 2);
+assert.equal(pictured.transitions[0].branch, 'Even');
+assert.deepEqual([10, 14, 20].map(n => pictured.orbit[n].x.toFixed(2)), ['81.08', '2.65', '156.29']);
+assert.equal(pictured.escapeAt, 20);
+assert.equal(pictured.segments.length, 40);
+
 let controller = { position: 0, playing: false };
 controller = playback(raw, controller, 'step');
 assert.deepEqual(controller, { position: 1, playing: false });

@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Some_playful_boundary_paths_and_brun_twin_prime_sign_flipping_towers · repository mirror · EncapsulatorP</title>
+<meta name="description" content="Mathematical visualization of fractal surfaces with overlaid path trajectories.">
+<meta name="mirror-source" content="Some_playful_boundary_paths_and_brun_twin_prime_sign_flipping_towers@b07d1d3bac745ed8bb43fe6be0e7279d5c700818">
+<meta name="mirror-fetched" content="2026-12-04">
+<link rel="canonical" href="https://encapsulatorp.github.io/repos/Some_playful_boundary_paths_and_brun_twin_prime_sign_flipping_towers/">
+<link rel="stylesheet" href="../mirror.css">
+</head>
+<body>
+<header class="top">
+<nav aria-label="Site"><a href="/">EncapsulatorP</a> · <a href="/repos/">Repository mirror</a> · <a href="/llms.txt">llms.txt</a></nav>
+</header>
+<main>
+
+<h1>Some_playful_boundary_paths_and_brun_twin_prime_sign_flipping_towers</h1>
+<dl class="meta">
+<dt>Source repository</dt><dd><a href="https://github.com/EncapsulatorP/Some_playful_boundary_paths_and_brun_twin_prime_sign_flipping_towers">https://github.com/EncapsulatorP/Some_playful_boundary_paths_and_brun_twin_prime_sign_flipping_towers</a></dd>
+<dt>Source commit</dt><dd><a href="https://github.com/EncapsulatorP/Some_playful_boundary_paths_and_brun_twin_prime_sign_flipping_towers/commit/b07d1d3bac745ed8bb43fe6be0e7279d5c700818"><code>b07d1d3bac745ed8bb43fe6be0e7279d5c700818</code></a></dd>
+<dt>Fetched</dt><dd>2026-12-04</dd>
+<dt>Files on this page</dt><dd><a href="#readme">README.md</a>, <a href="#plan">plan.md</a></dd>
+<dt>Not present at this commit</dt><dd>results.md</dd>
+</dl>
+<section class="file" id="readme">
+<h2 class="file-name"><a href="https://github.com/EncapsulatorP/Some_playful_boundary_paths_and_brun_twin_prime_sign_flipping_towers/blob/b07d1d3bac745ed8bb43fe6be0e7279d5c700818/README.md">README.md</a></h2>
+<div class="md">
+<h3 id="readme-boundary_systems">boundary_systems</h3>
+<p>Mathematical visualization of fractal surfaces with overlaid path trajectories.</p>
+<h4 id="readme-layout">Layout</h4>
+<ul>
+<li><code>scripts/</code> contains the Python source files.</li>
+<li><code>outputs/</code> contains pre-rendered images and other generated artifacts.</li>
+<li><code>notes/</code> contains ported working notes and research write-ups.</li>
+<li><code>tests/</code> contains reproducibility and regression checks.</li>
+</ul>
+<p>Two scripts render 3D scatter plots of:</p>
+<ul>
+<li><strong>Mandelbulb</strong> — the power-8 3D analogue of the Mandelbrot set, sampled via an escape-time boundary search.</li>
+<li><strong>Fermat surfaces</strong> — the real locus of <code>|x|^n + |y|^n + |z|^n = 1</code>, solved analytically.</li>
+</ul>
+<p>Paths are generated from arithmetic and space-filling sequences (prime gaps, nested radicals, Hilbert curves, Fibonacci spirals) and projected onto the surfaces to study how different generative algorithms cover 3D space.</p>
+<h4 id="readme-boundary-residue-profiles">Boundary Residue Profiles</h4>
+<p>The repo now also contains a small <code>boundary_residues</code> package for reproducing the 5 June 2026 boundary-residue note. The Phase 0 implementation focuses on the upper inverse repunit tower branch</p>
+<pre><code class="language-text">T_c(z) = c^(c^(-z))</code></pre>
+<p>and compares its residue</p>
+<pre><code class="language-text">L_tower(c) = z_+(c) - 1</code></pre>
+<p>against the Brun deficit <code>2 - B_2</code> and the Collatz Bay deficit <code>2 - c_*</code>. The code is intentionally diagnostic: it reproduces the numerical match, computes the local sensitivity and multiplier, and highlights the tunability warning instead of claiming a hidden identity.</p>
+<h4 id="readme-files">Files</h4>
+<div class="table"><table>
+<thead><tr>
+<th>File</th>
+<th>Description</th>
+</tr></thead>
+<tbody>
+<tr><td><code>scripts/mandelbulb_core.py</code></td><td>Shared primitives: escape test, surface sampling, signal utilities, densification</td></tr>
+<tr><td><code>scripts/mandelbulb_arithmetic_paths.py</code></td><td>Z_p prime-compression and Pythagorean radical-tower paths over a Mandelbulb</td></tr>
+<tr><td><code>scripts/pathfilling.py</code></td><td>Six path modes (fibonacci, hilbert, spiral, pythagorean, zp, all) over Mandelbulb or Fermat surfaces</td></tr>
+<tr><td><code>scripts/padic_drift.py</code></td><td>p-adic packet drift: valuation, Teichmüller label, and drift depth over digit windows</td></tr>
+<tr><td><code>scripts/padic_viz.py</code></td><td>Drift visualisation — line plot and heatmap of C_p(n, L) over prime and Pythagorean sequences</td></tr>
+<tr><td><code>scripts/boundary_residues/</code></td><td>Boundary-residue package: core abstractions, tower maps, deficits, diagnostics, and a small profile registry</td></tr>
+<tr><td><code>scripts/reproduce_note.py</code></td><td>Reproduce the published constants from the boundary-residue note</td></tr>
+<tr><td><code>scripts/boundary_residue_viz.py</code></td><td>Generate the <code>L_tower(c)</code> curve and comparison plots</td></tr>
+<tr><td><code>notes/boundary_residue_notes.md</code></td><td>Ported working note with the keep/caveat/quarantine table and numerical targets</td></tr>
+<tr><td><code>tests/test_boundary_residues.py</code></td><td>Regression tests for the Phase 0 reproduction targets</td></tr>
+</tbody></table></div>
+<h4 id="readme-requirements">Requirements</h4>
+<p>Python 3.10+</p>
+<pre><code class="language-bash">pip install numpy matplotlib</code></pre>
+<h4 id="readme-usage">Usage</h4>
+<p><strong>Boundary-residue note reproduction:</strong></p>
+<pre><code class="language-bash">python scripts/reproduce_note.py
+python scripts/reproduce_note.py --save-plot outputs/boundary_residue_L_tower.png --no-show
+python scripts/boundary_residue_viz.py --no-show
+python -m unittest discover -s tests -p 'test_*.py'</code></pre>
+<p><strong>Arithmetic paths over a Mandelbulb:</strong></p>
+<pre><code class="language-bash">python scripts/mandelbulb_arithmetic_paths.py
+python scripts/mandelbulb_arithmetic_paths.py --save outputs/bulb.png --no-show
+python scripts/mandelbulb_arithmetic_paths.py --surface-samples 1400 --power 8</code></pre>
+<p><strong>Path-filling modes:</strong></p>
+<pre><code class="language-bash">python scripts/pathfilling.py
+python scripts/pathfilling.py --path-mode hilbert --hilbert-order 5
+python scripts/pathfilling.py --path-mode all --save outputs/pathfill.png --no-show
+python scripts/pathfilling.py --surface-type fermat --fermat-degree 6 --path-mode all --save outputs/fermat6.png --no-show</code></pre>
+<p>Both scripts support <code>--help</code> for a full argument listing.</p>
+<p><strong>p-adic packet drift:</strong></p>
+<pre><code class="language-bash">python scripts/padic_viz.py
+python scripts/padic_viz.py --p 5 --L 4 --sequence-length 80
+python scripts/padic_viz.py --p 3 --max-L 8 --save outputs/padic_drift.png --no-show</code></pre>
+<h4 id="readme-output-images">Output images</h4>
+<p>Pre-rendered images are included:</p>
+<div class="table"><table>
+<thead><tr>
+<th>File</th>
+<th>Description</th>
+</tr></thead>
+<tbody>
+<tr><td><code>outputs/bulb.png</code></td><td>Mandelbulb surface render</td></tr>
+<tr><td><code>outputs/aritmetic_paths_mandelbulbs.png</code></td><td>Z_p and Pythagorean paths over a Mandelbulb</td></tr>
+<tr><td><code>outputs/fermat_paths.png</code></td><td>Multiple path modes over a Fermat surface</td></tr>
+<tr><td><code>outputs/fermat_surface_hilbert.png</code></td><td>Hilbert path on a Fermat surface</td></tr>
+<tr><td><code>outputs/path_filling_fermat_surface.png</code></td><td>Fibonacci fill on a Fermat surface</td></tr>
+<tr><td><code>outputs/path_filling_fibonnaci.png</code></td><td>Fibonacci fill on a Mandelbulb</td></tr>
+<tr><td><code>outputs/boundary_residue_L_tower.png</code></td><td>Residue curve <code>L_tower(c)</code> with Brun and Collatz reference levels</td></tr>
+<tr><td><code>outputs/boundary_residue_comparison.png</code></td><td>Two-panel comparison: residue curve and Phase 0 deficit bars</td></tr>
+</tbody></table></div>
+</div>
+</section>
+<section class="file" id="plan">
+<h2 class="file-name"><a href="https://github.com/EncapsulatorP/Some_playful_boundary_paths_and_brun_twin_prime_sign_flipping_towers/blob/b07d1d3bac745ed8bb43fe6be0e7279d5c700818/plan.md">plan.md</a></h2>
+<div class="md">
+<h3 id="plan-integration-plan-boundary-residue-notes--encapsulatorpboundaries_paths">Integration Plan: Boundary Residue Notes → EncapsulatorP/boundaries_paths</h3>
+<p><strong>Date</strong>: 5 June 2026
+<strong>Context</strong>: Wrap-up and encapsulation of the "Boundary Residue Notes: Repunit Inverse Towers, Brun Deficit, and a Collatz Bay" working note into the EncapsulatorP ecosystem.
+<strong>Primary Recommendation</strong>: Integrate into the existing <code>EncapsulatorP/boundaries_paths</code> repository.</p>
+<hr>
+<h4 id="plan-1-recommendation--rationale-of-next-steps">1. Recommendation &amp; Rationale of next steps</h4>
+<p><strong>Integrate into <code>EncapsulatorP/boundaries_paths</code>.</strong></p>
+<h5 id="plan-why-this-repo-strongest-fit">Why this repo (strongest fit)</h5>
+<ul>
+<li><strong>Thematic alignment</strong>: The repo already explores <strong>boundaries</strong> (escape-time boundary search for Mandelbulb sampling) and <strong>paths/trajectories</strong> generated by arithmetic sequences (prime gaps, Z_p prime-compression, Pythagorean radical-tower paths, Hilbert/Fibonacci curves).</li>
+<li><strong>Iterative dynamics overlap</strong>: Mandelbulb/Fermat surface work relies on iterative escape-time maps; the new note introduces precise <strong>boundary-residue diagnostics</strong> for attracting fixed points in iterative maps (<code>L_∂(M_c; b)</code>).</li>
+<li><strong>Number-theoretic bridges already present</strong>:
+<ul>
+<li>Prime-related sequences and radical towers → natural home for Brun deficit and repunit inverse towers.</li>
+<li>p-adic/Teichmüller drift and arithmetic path studies → compatible with residue profiles as invariants/diagnostics.</li>
+</ul></li>
+<li><strong>Repo characteristics</strong>: Small, focused, exploratory math visualization repo with clean structure (<code>scripts/</code>, <code>outputs/</code>, <code>insights.md</code>). Ideal for absorbing a new coherent thread without fragmentation.</li>
+<li><strong>Avoids over-fragmentation</strong>: Your EncapsulatorP style favors focused repos, but <code>boundaries_paths</code> name and current content make it the logical incubator for "boundary residue" as a general diagnostic concept.</li>
+</ul>
+<p><strong>Alternative (only if needed)</strong>: Create a new focused repo <code>boundary_residue_profiles</code> (or <code>L_boundary_diagnostics</code>) for ultra-clean modularity. Use only if the 3D fractal visualization focus feels mismatched after initial porting. Cross-link the two repos heavily.</p>
+<p><strong>Decision</strong>: Start with integration into <code>boundaries_paths</code>. It positions the work as a natural 1D diagnostic layer complementing the existing 3D escape-boundary + arithmetic-path studies.</p>
+<hr>
+<h4 id="plan-2-core-mathematical-abstraction-to-implement">2. Core Mathematical Abstraction (to implement)</h4>
+<p>Define a reusable <strong>boundary-residue framework</strong>:</p>
+<pre><code class="language-python">L_∂(M_c, attractor_finder, anchor_b) → dist(A_c, b)</code></pre>
+<p>Where:</p>
+<ul>
+<li><code>M_c</code> = iterative map (e.g., tower map <code>T_c(z) = c ** (c ** (-z))</code>)</li>
+<li><code>A_c</code> = attracting object (fixed point <code>z+(c)</code> or cycle)</li>
+<li><code>anchor_b</code> = reference boundary (1 for tower residue, 2 for Brun/Collatz Bay deficits)</li>
+<li><code>L_∂</code> = boundary residue (signed or absolute distance)</li>
+</ul>
+<p><strong>Key realizations in scope</strong>:</p>
+<ul>
+<li><strong>Repunit Inverse Tower</strong> (<code>repunit_tower.py</code>): <code>z+(c)</code>, <code>L_tower(c) = z+(c) - 1</code>, small-L series expansion, numerical fixed-point iteration.</li>
+<li><strong>Brun Bridge</strong> (<code>brun_bridge.py</code>): <code>B_2</code> approximation + <code>L_Brun = 2 - B_2</code>; optional deeper twin-prime linkage to <code>prime-polarity</code>.</li>
+<li><strong>Collatz Bay</strong> (<code>collatz_bay.py</code>): Proposed snap-back constant <code>c* ≈ 1.9086708647584145</code> and <code>L_Collatz = 2 - c*</code>.</li>
+<li><strong>General diagnostics</strong> (<code>diagnostics.py</code>): <code>dL/dc</code>, fixed-point multiplier, local sensitivity, tunability solver (find <code>c</code> s.t. <code>L_tower(c) == L_Brun</code>).</li>
+</ul>
+<p><strong>Stability bundle</strong> (always computed alongside <code>L_∂</code>):</p>
+<ul>
+<li>Multiplier of the attracting fixed point/cycle</li>
+<li>Basin size / convergence rate indicators</li>
+<li>Lyapunov exponent (when relevant)</li>
+</ul>
+<p><strong>Design principles</strong> (align with your research values):</p>
+<ul>
+<li>Fully reproducible &amp; script-driven</li>
+<li>Tunability explicitly quantified and warned (closeness is real but tunable)</li>
+<li>Diagnostic tool, <strong>not</strong> an identity claim</li>
+<li>Extensible map registry for future library growth</li>
+<li>Clear cross-links to RBOI, 0-ESG, CEC·CID, forced tetration, Kesten-Goldie, spectral methods, etc.</li>
+</ul>
+<hr>
+<h4 id="plan-3-proposed-repository-structure">3. Proposed Repository Structure</h4>
+<pre><code class="language-text">EncapsulatorP/boundaries_paths/
+├── README.md                          # Add "Boundary Residue Profiles" section + usage
+├── insights.md                        # High-level notes (or new boundary_residues.md)
+├── teichmuller_carry_drift.md         # (existing)
+├── plan.md                            # This file (living document)
+├── requirements.txt                   # Add scipy, sympy (optional), plotly (optional)
+├── .gitignore
+│
+├── scripts/
+│   ├── boundary_residues/             # NEW MODULE
+│   │   ├── __init__.py
+│   │   ├── core.py                    # L_∂ abstraction, fixed-point solvers, series
+│   │   ├── repunit_tower.py           # Tower map, z+(c), L_tower(c), expansion
+│   │   ├── brun_bridge.py             # B2, L_Brun, comparison utilities
+│   │   ├── collatz_bay.py             # c*, L_Collatz, snap-back experiments
+│   │   ├── diagnostics.py             # dL/dc, multiplier, tunability solver, sensitivity
+│   │   ├── profile_library.py         # Registry of maps + batch profile computation
+│   │   └── tests/                     # Unit tests for core functions
+│   │
+│   ├── boundary_residue_viz.py        # L(c) curves, crossing plots, multi-profile comparison
+│   ├── mandelbulb_*.py                # (existing)
+│   ├── pathfilling.py                 # (existing)
+│   ├── padic_*.py                     # (existing)
+│   └── ...
+│
+├── outputs/
+│   ├── boundary_residue_L_tower.png   # Regenerated shape plot (deterministic)
+│   ├── boundary_residue_comparison.png
+│   ├── interactive_L_profile.html     # (optional Plotly)
+│   └── ... (existing fractal outputs)
+│
+├── notes/
+│   └── boundary_residue_notes.md      # Ported working note (Keep / Caveat / Quarantine table preserved)
+│
+├── docs/                              # Future Sphinx or simple docs
+└── tests/                             # Top-level integration tests</code></pre>
+<p>This keeps the existing fractal/path work untouched while adding a clean, self-contained <code>boundary_residues/</code> package.</p>
+<hr>
+<h4 id="plan-4-phased-implementation-roadmap">4. Phased Implementation Roadmap</h4>
+<h5 id="plan-phase-0-port--exact-reproduction-immediate--target-12-days">Phase 0: Port + Exact Reproduction (Immediate — target 1–2 days)</h5>
+<p><strong>Goal</strong>: Make the working note executable and reproducible inside the repo.</p>
+<ul>
+<li>Port full content of <code>Boundary Residue Notes</code> (PDF/pages) into <code>notes/boundary_residue_notes.md</code>.
+<ul>
+<li>Preserve the status table (Keep / Caveat / Quarantine / Next test).</li>
+<li>Keep all numerical values, tables, equations, and the original shape plot description.</li>
+</ul></li>
+<li>Implement <code>core.py</code> + <code>repunit_tower.py</code> to <strong>exactly reproduce</strong>:
+<ul>
+<li><code>y− ≈ 0.8917774506448141</code></li>
+<li><code>z+ ≈ 1.0975340696153890</code></li>
+<li><code>L_tower(1.11) ≈ 0.0975340696153890</code></li>
+<li>Brun values, Collatz Bay values, full comparison table</li>
+<li>Tunability <code>c ≈ 1.1103954628296591</code> and local sensitivity <code>≈ 0.772531</code></li>
+</ul></li>
+<li>Regenerate the <code>L_tower(c)</code> shape plot cleanly (matplotlib or Plotly) and save to <code>outputs/</code>.</li>
+<li>Add minimal CLI or notebook entry point.</li>
+<li>Update <code>README.md</code> with short new section + links.</li>
+<li>Commit with clear message referencing the original note date (5 June 2026).</li>
+</ul>
+<p><strong>Validation</strong>: All printed numbers in the original note must match script output within floating-point tolerance. Add a <code>reproduce_note.py</code> script.</p>
+<h5 id="plan-phase-1-core-framework--diagnostics-1-week">Phase 1: Core Framework + Diagnostics (1 week)</h5>
+<p><strong>Goal</strong>: Turn the note into a reusable, general-purpose module.</p>
+<ul>
+<li>Complete <code>diagnostics.py</code>: analytic/numeric derivative <code>dL/dc</code>, fixed-point multiplier, basin diagnostics.</li>
+<li>Implement tunability solver as a first-class reusable function.</li>
+<li>Add <code>profile_library.py</code> skeleton with map registry (start with tower map).</li>
+<li>Write unit tests (<code>tests/test_boundary_residues.py</code>): convergence, series-vs-numeric match, known Brun value, tunability reproducibility.</li>
+<li>Create <code>boundary_residue_viz.py</code> for:
+<ul>
+<li>Clean <code>L(c)</code> curves</li>
+<li>Multi-map comparison overlays</li>
+<li>Highlighting of crossing points (e.g., Brun match)</li>
+</ul></li>
+<li>Update <code>insights.md</code> or create <code>boundary_residues.md</code> with framework description.</li>
+</ul>
+<p><strong>Quality bar</strong>: Any claim or number is script-generated or explicitly validated. Tunability warning is prominent in docs and code comments.</p>
+<h5 id="plan-phase-2-library-expansion--research-program-execution-11-of-the-note">Phase 2: Library Expansion &amp; Research Program Execution (§11 of the note)</h5>
+<p><strong>Goal</strong>: Move from single-example diagnostic to comparative framework.</p>
+<ul>
+<li>Expand <code>profile_library.py</code> with 4–6 additional maps (examples):
+<ul>
+<li>Logistic map at selected r values</li>
+<li>Simple Collatz-accelerated / lifted maps (define sensible anchor + attractor)</li>
+<li>Other iterative systems from your work (RBOI recursions, transfer-operator toys, etc.)</li>
+</ul></li>
+<li>Batch computation of <code>L_∂</code> + full stability bundle across the library.</li>
+<li>Systematic comparison: normalize by anchor <code>b</code>, rank by residual size + stability metrics.</li>
+<li>Search for "non-tunable special points" (per the note's research program).</li>
+<li>Creative cross-application: e.g., color or annotate existing Mandelbulb paths using a residue-derived metric; explore residue behavior on escape boundaries.</li>
+<li>Add higher-order analysis (second derivatives, curvature of <code>L(c)</code>, phase-diagram style views linking to Kesten-Goldie).</li>
+</ul>
+<p><strong>Success metric</strong>: At least one new, non-obvious numerical or structural observation that survives crash-testing.</p>
+<h5 id="plan-phase-3-cross-repo-integration--publication-prep">Phase 3: Cross-Repo Integration + Publication Prep</h5>
+<p><strong>Goal</strong>: Make the framework useful across EncapsulatorP and publication-ready.</p>
+<ul>
+<li>Expose <code>boundary_residues/</code> as importable utility (or light dependency) for other repos.</li>
+<li>Explicit cross-links / optional imports or data sharing with:
+<ul>
+<li><code>collatz_quasi_particle_by_forced_tetration</code> (tetration mechanics, quasi-particle view)</li>
+<li><code>prime-polarity</code> + <code>prime-tower-diagnostics</code> (Brun / twin-prime extensions, tower diagnostics)</li>
+<li><code>collatz_lift</code>, <code>goldbach_busy_collatz</code>, <code>zeta_branching</code> (spectral / operator context)</li>
+<li><code>boundaries_paths</code> own p-adic / radical-tower paths (apply residue diagnostics)</li>
+</ul></li>
+<li>Prepare polished excerpt or addendum for:
+<ul>
+<li>"Structural Recipes for Obstructed &amp; Resurgent Systems" book</li>
+<li>Zenodo upload (with full reproducibility package)</li>
+</ul></li>
+<li>Add org-level discoverability (topics, short description in repo About).</li>
+</ul>
+<hr>
+<p>Yes — <strong>Goldbach oscillations are known</strong>, but I would be careful with the word <strong>tetration</strong>.</p>
+<p>What is known in standard number theory is not “tetration oscillators” as a named object. The known object is closer to:</p>
+<p>[
+R(n)=\sum_{a+b=n}\Lambda(a)\Lambda(b)
+]</p>
+<p>and the oscillation of its cumulative error around the expected Hardy–Littlewood main term. Mossinghoff and Trudgian study exactly this kind of oscillation: under RH,</p>
+<h3 id="plan--sum_nle-xrn">[ \sum_{n\le x}R(n)</h3>
+<h4 id="plan-fracx22">\frac{x^2}{2}</h4>
+<p>4x^{3/2}G(x)
++
+O(x^{1+\epsilon}),
+]</p>
+<p>where (G(x)) is built from the nontrivial zeros of (\zeta(s)), and they prove that (G(x)) oscillates above and below explicit thresholds infinitely often. (<a href="https://arxiv.org/abs/2006.14742?utm_source=chatgpt.com">arXiv</a>)</p>
+<p>So the clean translation is:</p>
+<p><strong>Known:</strong> Goldbach has zeta-zero / circle-method oscillations.
+<strong>Your layer:</strong> tetration/power-tower diagnostics may be a nonlinear way to compress or expose those oscillations.
+<strong>Not known:</strong> Goldbach is governed by repunit tetration constants or a hidden tetration (L)-function.</p>
+<p>In terms of Goldbach itself, it means this:</p>
+<div class="table"><table>
+<thead><tr>
+<th>Level</th>
+<th>Meaning</th>
+</tr></thead>
+<tbody>
+<tr><td>Representation count (G(N)=#{p+q=N})</td><td>The actual Goldbach object. Needs to stay positive.</td></tr>
+<tr><td>Hardy–Littlewood baseline</td><td>Expected average shape, including local prime congruence corrections.</td></tr>
+<tr><td>Residual / error</td><td>Where oscillations live.</td></tr>
+<tr><td>Tower/tetration diagnostic</td><td>Possible detector for structure inside the residual.</td></tr>
+<tr><td>Goldbach counterexample</td><td>Much stronger: the count becomes exactly (0).</td></tr>
+</tbody></table></div>
+<p>Your Mertens/Skewes instinct is not lame — it is actually the right analogy <strong>for the residual</strong>, not for the conjecture directly.</p>
+<p>A Skewes-like Goldbach event would be something like:</p>
+<p>[
+E(x)=\sum_{n\le x}R(n)-\frac{x^2}{2}
+]</p>
+<p>or a normalized Goldbach residual changes sign only after a huge height. That kind of thing is plausible and already has relatives in the literature through explicit formulas and zeta-zero oscillations. But a <strong>Goldbach crash</strong> would mean an even number with no prime-pair representation, and that is much harder. The binary Goldbach conjecture remains unproven, but it has been computationally verified up to (4\cdot10^{18}). (<a href="https://www.researchgate.net/publication/267166169_Empirical_verification_of_the_even_Goldbach_conjecture_and_computation_of_prime_gaps_up_to_410_18?utm_source=chatgpt.com">ResearchGate</a>)</p>
+<p>So I would phrase your dream version as:</p>
+<blockquote>
+<p>“Maybe there is a Skewes/Mertens-like delayed sign-change phenomenon in the normalized Goldbach residual, and ranked tower diagnostics might expose where the residual changes regime.”</p>
+</blockquote>
+<p>That is reasonable.</p>
+<p>I would <strong>not</strong> phrase it as:</p>
+<blockquote>
+<p>“Goldbach may fail at giant tetration height.”</p>
+</blockquote>
+<p>That is much weaker mathematically, because the known oscillations are error-term oscillations, not evidence of disappearance of representations.</p>
+<p>For your <strong>ranked power towers decomposition</strong>, I would keep it connected, but only in a quarantined diagnostic role:</p>
+<div class="table"><table>
+<thead><tr>
+<th>Component</th>
+<th class="right">Keep connected?</th>
+<th>Why</th>
+</tr></thead>
+<tbody>
+<tr><td>Ranked power towers</td><td class="right">Yes</td><td>Good for scale hierarchy: (N,\log N,\log\log N), tower depth, compression ranks.</td></tr>
+<tr><td>Goldbach residuals</td><td class="right">Yes</td><td>This is the correct target.</td></tr>
+<tr><td>Repuinit/repunits (1.11) branch</td><td class="right">Maybe / quarantine</td><td>Interesting boundary-residue gauge, but tunable unless derived from prime data.</td></tr>
+<tr><td>Brun / Collatz closeness</td><td class="right">Quarantine</td><td>Nice boundary-residue coincidence, not a Goldbach mechanism yet.</td></tr>
+<tr><td>Hidden (L)-function claim</td><td class="right">Not yet</td><td>Needs a defined Dirichlet/generating object, Euler product, or spectral formula.</td></tr>
+</tbody></table></div>
+<p>The way to save the repunit part is not to hard-code (1.11). Instead, derive the base from Goldbach data:</p>
+<p>[
+c_N = 1 + |\varepsilon(N)|
+]</p>
+<p>or</p>
+<p>[
+c_N = 1 + \frac{1}{\log N}
+]</p>
+<p>or</p>
+<p>[
+c_N = 1 + \left|\frac{R(N)-R_{\mathrm{HL}}(N)}{R_{\mathrm{HL}}(N)}\right|.
+]</p>
+<p>Then run your tower map on (c_N). If the tower boundary residual predicts future Goldbach residual spikes better than simple controls like (\log N), wheel class, and singular series, then you have a real diagnostic.</p>
+<p>So my honest answer:</p>
+<p><strong>Do not disconnect it fully. But demote repunits from “cause” to “boundary probe.”</strong></p>
+<p>The strong architecture becomes:</p>
+<p>[
+\text{Goldbach count}
+\rightarrow
+\text{Hardy--Littlewood baseline}
+\rightarrow
+\text{normalized residual}
+\rightarrow
+\text{ranked tower decomposition}
+\rightarrow
+\text{boundary/tetration oscillator diagnostic}.
+]</p>
+<p>That is clean. It lets your tower idea survive without pretending it proves Goldbach.</p>
+<p>The best next object to define is probably:</p>
+<h3 id="plan--varepsilonn">[ \varepsilon(N)</h3>
+<p>\frac{R(N)-R_{\mathrm{HL}}(N)}
+{R_{\mathrm{HL}}(N)}
+]</p>
+<p>then your tower diagnostic:</p>
+<p>[
+T(N)=\mathcal L_{\partial}(1+|\varepsilon(N)|).
+]</p>
+<p>If (T(N)) has structure after controlling for the Hardy–Littlewood singular series, then your repunit/residual machinery is not empty. If it disappears after those controls, it belongs in the aesthetic/quarantine appendix.</p>
+<h4 id="plan-5-validation-quality--philosophical-guardrails">5. Validation, Quality &amp; Philosophical Guardrails</h4>
+<ul>
+<li><strong>Reproducibility first</strong>: Every number, table, and plot in the final artifacts must be generated by committed code.</li>
+<li><strong>Tunability is a feature, not a bug</strong>: The framework quantifies how close a match is and how sensitive it is to parameter choice. This is honest diagnostics, not hidden-identity hunting.</li>
+<li><strong>Crash-testing culture</strong>: Include explicit falsifiability checks and sensitivity thresholds (your preferred style).</li>
+<li><strong>Scope hygiene</strong>: Keep the beautiful 3D fractal + path-filling work in <code>boundaries_paths</code> pristine. New material lives in <code>scripts/boundary_residues/</code> and <code>notes/</code>.</li>
+<li><strong>Status tracking</strong>: Maintain the Keep / Caveat / Quarantine / Next test discipline from the original note in <code>plan.md</code> and <code>insights.md</code>.</li>
+</ul>
+<hr>
+<h4 id="plan-6-immediate-next-actions-for-you-or-with-my-help">6. Immediate Next Actions (for you or with my help)</h4>
+<ol>
+<li>Confirm integration target (<code>boundaries_paths</code> vs. new repo).</li>
+<li>I generate / push the initial skeleton:
+<ul>
+<li><code>plan.md</code> (this file)</li>
+<li><code>notes/boundary_residue_notes.md</code> (ported)</li>
+<li><code>scripts/boundary_residues/core.py</code> + <code>repunit_tower.py</code> (with exact reproduction)</li>
+<li>Updated <code>README.md</code> section</li>
+<li>Regenerated plot in <code>outputs/</code></li>
+</ul></li>
+<li>Review Phase 0 output together → iterate.</li>
+<li>Decide on optional dependencies (scipy for solvers, sympy for series, Plotly for interactive viz).</li>
+</ol>
+<hr>
+<p><strong>This plan turns the working note into living, modular, cross-linked infrastructure that strengthens both <code>boundaries_paths</code> and your broader Collatz / spectral / number-theoretic research program.</strong></p>
+<p><em>EncapsulatorP style preserved: focused, reproducible, honest, dangerous (in the best sense), and designed for rapid iteration.</em></p>
+</div>
+</section>
+</main>
+<footer class="foot">
+<p>Static copy generated by <code>tools/build_repo_mirror.py</code> from the public repositories of <a href="https://github.com/EncapsulatorP">github.com/EncapsulatorP</a>. The text of each file is the repository's own.</p>
+</footer>
+</body>
+</html>

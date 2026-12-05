@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catalan_ruelle_mayer · repository mirror · EncapsulatorP</title>
+<meta name="description" content="This repository now has a reproducible generation pipeline for the exploratory Catalan / Mg / ZDED visuals that were previously stored mostly as flat artifacts.">
+<meta name="mirror-source" content="Catalan_ruelle_mayer@1aa0f8d76753cfa34d128d5d29598bb94eaf2131">
+<meta name="mirror-fetched" content="2026-12-04">
+<link rel="canonical" href="https://encapsulatorp.github.io/repos/Catalan_ruelle_mayer/">
+<link rel="stylesheet" href="../mirror.css">
+</head>
+<body>
+<header class="top">
+<nav aria-label="Site"><a href="/">EncapsulatorP</a> · <a href="/repos/">Repository mirror</a> · <a href="/llms.txt">llms.txt</a></nav>
+</header>
+<main>
+
+<h1>Catalan_ruelle_mayer</h1>
+<dl class="meta">
+<dt>Source repository</dt><dd><a href="https://github.com/EncapsulatorP/Catalan_ruelle_mayer">https://github.com/EncapsulatorP/Catalan_ruelle_mayer</a></dd>
+<dt>Source commit</dt><dd><a href="https://github.com/EncapsulatorP/Catalan_ruelle_mayer/commit/1aa0f8d76753cfa34d128d5d29598bb94eaf2131"><code>1aa0f8d76753cfa34d128d5d29598bb94eaf2131</code></a></dd>
+<dt>Fetched</dt><dd>2026-12-04</dd>
+<dt>Files on this page</dt><dd><a href="#readme">README.md</a>, <a href="#results">RESULTS.md</a>, <a href="#plan">PLAN.md</a></dd>
+</dl>
+<section class="file" id="readme">
+<h2 class="file-name"><a href="https://github.com/EncapsulatorP/Catalan_ruelle_mayer/blob/1aa0f8d76753cfa34d128d5d29598bb94eaf2131/README.md">README.md</a></h2>
+<div class="md">
+<h3 id="readme-catalan_ruelle_mayer">Catalan_Ruelle_Mayer</h3>
+<p>This repository now has a reproducible generation pipeline for the exploratory Catalan / Mg / ZDED visuals that were previously stored mostly as flat artifacts.</p>
+<p>The PDF note at <code>catalan_ruelle_mayer_research_note_final_with_mg_figures.pdf</code> is still the narrative source. The code under <code>src/catalan_mg/</code> now rebuilds the figure families, data tables, and SVG diagnostics into an organized <code>results/</code> tree.</p>
+<h4 id="readme-layout">Layout</h4>
+<pre><code class="language-text">.
+|- catalan_ruelle_mayer_research_note_final_with_mg_figures.pdf
+|- src/catalan_mg/                 # canonical generators
+|- generate_results.py             # main entrypoint
+|- MG_lattice.py                   # legacy compatibility entrypoint
+|- zded_mg_lattice_calibration.py  # legacy compatibility entrypoint
+|- results/
+|  |- figures/
+|  |- data/
+|  |- html/
+|  `- generated_manifest.csv
+`- requirements.txt</code></pre>
+<p>The historical root-level PNG/SVG/CSV files are still present for compatibility. The canonical output location is now <code>results/</code>.</p>
+<h4 id="readme-rebuild">Rebuild</h4>
+<p>Install dependencies if needed:</p>
+<pre><code class="language-bash">python3 -m pip install -r requirements.txt</code></pre>
+<p>Generate the organized results tree:</p>
+<pre><code class="language-bash">python3 generate_results.py --output-root results --layout canonical</code></pre>
+<p>Recreate the historical flat-layout outputs for the original scripts:</p>
+<pre><code class="language-bash">python3 MG_lattice.py
+python3 zded_mg_lattice_calibration.py</code></pre>
+<h4 id="readme-generated-outputs">Generated outputs</h4>
+<ul>
+<li><code>results/figures/</code> contains the MG lattice plots, Catalan radical board, prime diagnostics, pressure plots, and the exploratory ZDED toy calibration figure.</li>
+<li><code>results/data/</code> contains the MG lattice CSV exports and the deterministic ZDED irrational-layer hypothesis scan.</li>
+<li><code>results/html/</code> contains the Lyapunov-vs-Catalan SVG variants.</li>
+<li><code>results/generated_manifest.csv</code> lists every artifact produced by the canonical build.</li>
+</ul>
+<h4 id="readme-scope-guardrails">Scope guardrails</h4>
+<p>The PDF explicitly treats these figures as exploratory debugging surfaces, not proof objects. This repo now follows that same boundary:</p>
+<ul>
+<li>Safe: reproducible Mg-channel visualizations, pressure proxy scans, Catalan radical convergence boards, Ti2/tanh prime diagnostics, and toy calibration experiments.</li>
+<li>Unsafe: claiming a direct Selberg-zeta identity for Catalan's constant, treating Liouville numbers as singularities of a signed determinant, or presenting the ZDED scan as an exact collapse/proof.</li>
+</ul>
+<h4 id="readme-notes">Notes</h4>
+<ul>
+<li>The pressure plots implement a finite-cutoff proxy for the branch-summability threshold <code>u = 2t - 1</code> discussed in the PDF.</li>
+<li>The <code>Ti2</code> plots use the dilogarithm relation <code>Ti2(x) = Im Li_2(ix)</code>.</li>
+<li>The ZDED plot is deliberately labeled as a toy calibration because the current model remains exploratory and does not tightly collapse the rational layers.</li>
+</ul>
+</div>
+</section>
+<section class="file" id="results">
+<h2 class="file-name"><a href="https://github.com/EncapsulatorP/Catalan_ruelle_mayer/blob/1aa0f8d76753cfa34d128d5d29598bb94eaf2131/RESULTS.md">RESULTS.md</a></h2>
+<div class="md">
+<h3 id="results-results">Results</h3>
+<p>Canonical build command:</p>
+<pre><code class="language-bash">python3 generate_results.py --output-root results --layout canonical</code></pre>
+<p>The current generated artifact set is indexed in <code>results/generated_manifest.csv</code>.</p>
+<h4 id="results-output-summary">Output summary</h4>
+<ul>
+<li><p>MG lattice family:</p>
+<ul>
+<li><code>results/figures/mg_lattice_checkerboard.png</code></li>
+<li><code>results/figures/mg_lattice_double_helix.png</code></li>
+<li><code>results/figures/mg_lattice_prime_style_funnel.png</code></li>
+<li><code>results/figures/catalan_apery_3d_heatmap.png</code></li>
+<li><code>results/figures/catalan_Mg_3d.png</code></li>
+<li><code>results/figures/Mg_catalan_zeta.png</code></li>
+<li><code>results/data/mg_lattice_discrete.csv</code></li>
+<li><code>results/data/mg_lattice_continuous.csv</code></li>
+</ul></li>
+<li><p>Catalan radical / Ramanujan family:</p>
+<ul>
+<li><code>results/figures/catalan_radical_riemann.png</code></li>
+<li><code>results/figures/ramanujan_catalan_spiral_projection.svg</code></li>
+<li>These correspond to the PDF's Catalan radical / Riemann-sphere convergence board theme.</li>
+</ul></li>
+<li><p>Pressure / cusp proxy family:</p>
+<ul>
+<li><code>results/figures/pressure_phase_diagram.png</code></li>
+<li><code>results/figures/pressure_slice_t1.png</code></li>
+<li>These implement the positive pressure proxy around the branch threshold <code>u = 2t - 1</code>.</li>
+</ul></li>
+<li><p>Prime diagnostics:</p>
+<ul>
+<li><code>results/figures/Figure_1.png</code></li>
+<li><code>results/figures/tanh_diophantine.png</code></li>
+<li><code>results/figures/ti2_primes.png</code></li>
+</ul></li>
+<li><p>ZDED calibration:</p>
+<ul>
+<li><code>results/figures/zded_mg_lattice_calibration.png</code></li>
+<li><code>results/data/zded_irrational_hypotheses.csv</code></li>
+<li>Deterministic default run: the toy calibration residual is about <code>6.81e-01</code>, which is still exploratory rather than collapsed.</li>
+</ul></li>
+<li><p>HTML / SVG diagnostics:</p>
+<ul>
+<li><code>results/html/flight_map_lyapunov_vs_catalan.svg</code></li>
+<li><code>results/html/flight_map_lyapunov_vs_catalan_bijective.svg</code></li>
+<li><code>results/html/flight_map_lyapunov_vs_catalan_bijective_transposed.svg</code></li>
+<li><code>results/html/flight_map_lyapunov_vs_catalan_injective.svg</code></li>
+<li><code>results/html/flight_map_lyapunov_vs_catalan_injective_transposed.svg</code></li>
+<li><code>results/html/flight_map_lyapunov_vs_catalan_surjective.svg</code></li>
+</ul></li>
+</ul>
+<h4 id="results-interpretation">Interpretation</h4>
+<ul>
+<li>The MG lattice figures are the clearest reproducible outputs tied directly to the PDF. They expose the parity switch between the rational and deep channels.</li>
+<li>The Catalan radical board is a visualization layer for convergence behavior, not a proof of arithmetic structure.</li>
+<li>The pressure figures are finite-cutoff scans meant to support the PDF's separate positive-pressure track for cusp behavior.</li>
+<li>The ZDED plot is intentionally scoped as a toy model. It is useful as a reproducible experiment, but not as evidence of a solved matching problem.</li>
+</ul>
+</div>
+</section>
+<section class="file" id="plan">
+<h2 class="file-name"><a href="https://github.com/EncapsulatorP/Catalan_ruelle_mayer/blob/1aa0f8d76753cfa34d128d5d29598bb94eaf2131/PLAN.md">PLAN.md</a></h2>
+<div class="md">
+<h3 id="plan-plan">Plan</h3>
+<p>This plan is based on the PDF note in the repo <code>docs</code>.</p>
+<p>The working assumptions are:</p>
+<ul>
+<li>zero proof inflation</li>
+<li>explicit labeling of speculative numerics</li>
+<li>scoped exploratory generators instead of narrative-only artifacts</li>
+<li>reproducibility first, claims second</li>
+</ul>
+<h4 id="plan-current-objective">Current objective</h4>
+<p>Turn the repo into a reproducible exploratory lab for the PDF's three main tracks:</p>
+<ol>
+<li>the signed / twisted Catalan determinant track</li>
+<li>the separate positive pressure / cusp track</li>
+<li>the MG-lattice visual and numerical scaffolding</li>
+</ol>
+<h4 id="plan-completed">Completed</h4>
+<ul>
+<li>Added a canonical source tree under <code>src/catalan_mg/</code>.</li>
+<li>Added <code>scripts/generate_results.py</code> to rebuild the organized <code>results/</code> tree.</li>
+<li>Fixed <code>REPO_ROOT</code> path bug in <code>generate_results.py</code> (was pointing at <code>scripts/</code> instead of repo root).</li>
+<li>Removed stale <code>results/zded_irrational_hypotheses.csv</code> duplicate (canonical copy lives in <code>results/data/</code>).</li>
+<li>Kept <code>scripts/MG_lattice.py</code> and <code>scripts/zded_mg_lattice_calibration.py</code> as compatibility entry-points.</li>
+<li>Rebuilt missing generator coverage for the orphan PNG/SVG artifacts.</li>
+<li>Added <code>README.md</code> and <code>RESULTS.md</code>.</li>
+<li>All 24 artifacts (14 figures, 3 CSVs, 6 SVGs, manifest) now regenerate cleanly from one command:
+<pre><code>python scripts/generate_results.py</code></pre></li>
+</ul>
+<h4 id="plan-next-workstreams">Next workstreams</h4>
+<h5 id="plan-1-determinant-reproducibility">1. Determinant reproducibility</h5>
+<ul>
+<li>Implement the beta-matrix determinant experiments from the PDF appendix with stable precision controls.</li>
+<li>Sweep over matrix size <code>N</code>, precision, and parameter <code>t</code>; write outputs to <code>results/data/</code>.</li>
+<li>Add one comparison plot showing numerical stability across <code>N</code> rather than a single snapshot.</li>
+<li>Use <code>mpmath</code> for high-precision arithmetic; record the working precision alongside each result.</li>
+</ul>
+<h5 id="plan-2-trace-and-periodic-word-checks">2. Trace and periodic-word checks</h5>
+<ul>
+<li>Enumerate periodic odd-continued-fraction words for short lengths <code>m = 2, 3</code>.</li>
+<li>Verify sign character bookkeeping <code>chi(w) = (-1)^(sum k_i)</code> numerically against the PDF's claim.</li>
+<li>Export trace tables to <code>results/data/</code> so they can be inspected independently of any plot.</li>
+</ul>
+<h5 id="plan-3-pressure-track">3. Pressure track</h5>
+<ul>
+<li>Extend the current finite-cutoff proxy from a single sweep into a small grid over cutoff values.</li>
+<li>Detect where the pressure picture is stable versus where it is a truncation artifact.</li>
+<li>Keep this track in its own section; do not mix with signed-determinant claims.</li>
+<li>Report the cutoff sensitivity explicitly in the figure titles.</li>
+</ul>
+<h5 id="plan-4-zded-track">4. ZDED track</h5>
+<ul>
+<li>Treat the current ZDED output as a toy calibration benchmark only.</li>
+<li>Improve the parameter search (larger grid or simple gradient descent) and write residuals for both rational and irrational layers.</li>
+<li>Do not promote this track beyond "exploratory model comparison" until rational layers collapse tightly.</li>
+<li>Add a second CSV column for the rational-layer calibration residuals so the calibration quality is machine-checkable.</li>
+</ul>
+<h5 id="plan-5-test-coverage">5. Test coverage</h5>
+<ul>
+<li>Add a lightweight smoke test (e.g. <code>pytest tests/</code>) that runs <code>generate_all_artifacts</code> on a small <code>--section mg</code> call and asserts the manifest is non-empty and all listed files exist on disk.</li>
+<li>This catches path bugs and import regressions without re-running the full 2-minute generation.</li>
+</ul>
+<h5 id="plan-6-proof-hygiene">6. Proof hygiene</h5>
+<ul>
+<li>Maintain a clear boundary between "safe statement", "conjectural statement", and "visual heuristic".</li>
+<li>When new claims are added, cite the exact PDF section or numerical artifact that supports them.</li>
+<li>Keep the quarantine list from the PDF inside <code>docs/</code>.</li>
+</ul>
+<h4 id="plan-success-criteria">Success criteria</h4>
+<ul>
+<li>A fresh clone can rebuild all figures and CSVs with one documented command.</li>
+<li>MG-lattice outputs and Catalan radical outputs are stable across reruns.</li>
+<li>Determinant, trace, pressure, and ZDED experiments are stored as separate reproducible tracks under <code>results/</code>.</li>
+<li>Speculative claims stay labeled as speculative.</li>
+</ul>
+<h4 id="plan-do-not">Do not</h4>
+<ul>
+<li>Claim a direct Selberg zeta identity for Catalan's constant from the current numerics.</li>
+<li>Treat Liouville numbers as poles or singularities of the signed Catalan determinant.</li>
+<li>Treat fitted exponents or finite-cutoff visual agreement as proof.</li>
+<li>Describe the current ZDED run as an exact calibration.</li>
+</ul>
+</div>
+</section>
+</main>
+<footer class="foot">
+<p>Static copy generated by <code>tools/build_repo_mirror.py</code> from the public repositories of <a href="https://github.com/EncapsulatorP">github.com/EncapsulatorP</a>. The text of each file is the repository's own.</p>
+</footer>
+</body>
+</html>

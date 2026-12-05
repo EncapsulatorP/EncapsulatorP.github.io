@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>collatz_backoff · repository mirror · EncapsulatorP</title>
+<meta name="description" content="Deterministic, collision-free backoff scheduling using a Collatz-seeded affine permutation.">
+<meta name="mirror-source" content="collatz_backoff@0a8a3b0bbefc68f818b61b79030b26da10bcc3aa">
+<meta name="mirror-fetched" content="2026-12-04">
+<link rel="canonical" href="https://encapsulatorp.github.io/repos/collatz_backoff/">
+<link rel="stylesheet" href="../mirror.css">
+</head>
+<body>
+<header class="top">
+<nav aria-label="Site"><a href="/">EncapsulatorP</a> · <a href="/repos/">Repository mirror</a> · <a href="/llms.txt">llms.txt</a></nav>
+</header>
+<main>
+
+<h1>collatz_backoff</h1>
+<dl class="meta">
+<dt>Source repository</dt><dd><a href="https://github.com/EncapsulatorP/collatz_backoff">https://github.com/EncapsulatorP/collatz_backoff</a></dd>
+<dt>Source commit</dt><dd><a href="https://github.com/EncapsulatorP/collatz_backoff/commit/0a8a3b0bbefc68f818b61b79030b26da10bcc3aa"><code>0a8a3b0bbefc68f818b61b79030b26da10bcc3aa</code></a></dd>
+<dt>Fetched</dt><dd>2026-12-04</dd>
+<dt>Files on this page</dt><dd><a href="#readme">README.md</a></dd>
+<dt>Not present at this commit</dt><dd>results.md, plan.md</dd>
+</dl>
+<section class="file" id="readme">
+<h2 class="file-name"><a href="https://github.com/EncapsulatorP/collatz_backoff/blob/0a8a3b0bbefc68f818b61b79030b26da10bcc3aa/README.md">README.md</a></h2>
+<div class="md">
+<h3 id="readme-collatz-seeded-backoff-kubernetes-demo">Collatz-Seeded Backoff (Kubernetes demo)</h3>
+<p>Deterministic, collision-free backoff scheduling using a Collatz-seeded affine permutation.</p>
+<h4 id="readme-why-this-exists">Why this exists</h4>
+<p>Standard exponential backoff with random jitter reduces the thundering herd problem, but:</p>
+<ul>
+<li>RNG jitter can clump (collisions)</li>
+<li>fairness is probabilistic</li>
+<li>debugging is harder</li>
+</ul>
+<p>Here we use a per-retry-step bijection:</p>
+<p>offset_k(id) = (a_k * id + b_k) mod M</p>
+<p>where (a_k, b_k) are generated cheaply from Collatz iterations. This gives:</p>
+<ul>
+<li>no collisions per retry step (for distinct IDs mod M)</li>
+<li>deterministic replays and debugging</li>
+<li>tiny compute footprint</li>
+</ul>
+<h4 id="readme-collision-free-conditions-and-proof-sketch">Collision-free conditions (and proof sketch)</h4>
+<ul>
+<li>Use a stable numeric ID per pod (StatefulSet ordinal is perfect)</li>
+<li>Ensure <code>BACKOFF_SLOTS_M &gt;= replicas</code></li>
+<li>Choose <code>BACKOFF_SLOTS_M</code> as a power-of-two</li>
+</ul>
+<p>An affine map <code>f(x) = (a * x + b) mod M</code> is a bijection iff <code>gcd(a, M) = 1</code>.
+For power-of-two M, any odd <code>a</code> is invertible. This implementation forces <code>a_k</code> odd
+and falls back to <code>a_k = 1</code> if <code>gcd(a_k, M) != 1</code>.</p>
+<h4 id="readme-simple-intuition-minimal-math">Simple intuition (minimal math)</h4>
+<p>Think of M slots in a ring. For a fixed retry step, we pick two numbers <code>a</code> and <code>b</code>:</p>
+<ul>
+<li><code>a</code> tells you how far to jump around the ring per ID</li>
+<li><code>b</code> is a fixed shift for everyone</li>
+</ul>
+<p>If <code>a</code> is coprime to M, each ID lands on a unique slot, so there are no collisions
+at that retry step. The Collatz sequence is just a cheap way to pick new <code>a, b</code>
+values per step.</p>
+<h4 id="readme-caveats-and-security-notes">Caveats and security notes</h4>
+<ul>
+<li>If <code>replicas &gt; M</code>, collisions are guaranteed by the pigeonhole principle.</li>
+<li>Deterministic schedules are predictable; for adversarial environments, consider
+a hybrid mode with RNG jitter or per-deploy seed rotation.</li>
+<li>Python integers do not overflow, but large <code>k</code> increases compute and wait times;
+the cap limits this.</li>
+</ul>
+<h4 id="readme-python-usage">Python usage</h4>
+<pre><code class="language-python">from collatz_backoff import BackoffConfig, CollatzBackoff
+
+cfg = BackoffConfig(slots_M=1024, slot_ms=1, collatz_seed=27)
+b = CollatzBackoff(cfg)
+wait_s = b.wait_seconds(node_id=3, retry_k=5)</code></pre>
+<h4 id="readme-demo-local">Demo (local)</h4>
+<pre><code class="language-bash">python -m pip install -e .
+python demo_client.py</code></pre>
+<p>Configure with env vars (defaults are in code):</p>
+<ul>
+<li><code>POD_NAME</code></li>
+<li><code>TARGET_URL</code></li>
+<li><code>BACKOFF_BASE_SECONDS</code></li>
+<li><code>BACKOFF_SLOT_MS</code></li>
+<li><code>BACKOFF_SLOTS_M</code></li>
+<li><code>COLLATZ_SEED</code></li>
+<li><code>BACKOFF_CAP_SECONDS</code></li>
+<li><code>MAX_RETRIES</code></li>
+<li><code>PROBE_TIMEOUT</code></li>
+<li><code>HYBRID_RNG_PROB</code> (0.0 disables; &gt;0 enables mixed RNG jitter)</li>
+<li><code>HYBRID_RNG_SEED</code> (seed for RNG in hybrid mode)</li>
+</ul>
+<h4 id="readme-docker">Docker</h4>
+<pre><code class="language-bash">docker build -t kugguk2022/collatz_backoff:latest .
+docker push EncapsulatorP/collatz_backoff:latest</code></pre>
+<h4 id="readme-kubernetes">Kubernetes</h4>
+<p>Apply the demo manifests:</p>
+<pre><code class="language-bash">kubectl apply -f k8s/</code></pre>
+<p>The StatefulSet uses the pod name for a stable ordinal ID and runs <code>demo_client.py</code>.</p>
+<h4 id="readme-scripts">Scripts</h4>
+<p>Show offsets and waits:</p>
+<pre><code class="language-bash">python scripts/show_offsets.py</code></pre>
+<p>Compare collision counts against random jitter:</p>
+<pre><code class="language-bash">python scripts/benchmark_jitter.py --slots 1024 --replicas 128 --steps 20</code></pre>
+<p>Hybrid test mode (deterministic + RNG). This is not collision-free and is only
+for benchmarking predictability tradeoffs:</p>
+<pre><code class="language-bash">python scripts/benchmark_jitter.py --mode hybrid --hybrid-prob 0.1</code></pre>
+<h4 id="readme-tests">Tests</h4>
+<pre><code class="language-bash">python -m pip install -r requirements-dev.txt
+pytest -q</code></pre>
+<h4 id="readme-license">License</h4>
+<p>MIT. See <code>LICENSE</code>.</p>
+</div>
+</section>
+</main>
+<footer class="foot">
+<p>Static copy generated by <code>tools/build_repo_mirror.py</code> from the public repositories of <a href="https://github.com/EncapsulatorP">github.com/EncapsulatorP</a>. The text of each file is the repository's own.</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>collatz_quasi_particle_by_forced_tetration · repository mirror · EncapsulatorP</title>
+<meta name="description" content="Collatzscape is a reproducible implementation of a forced complex dynamical system:">
+<meta name="mirror-source" content="collatz_quasi_particle_by_forced_tetration@e712b2e5d9ca4f1da5c973be9b7a39753b8a127b">
+<meta name="mirror-fetched" content="2026-12-04">
+<link rel="canonical" href="https://encapsulatorp.github.io/repos/collatz_quasi_particle_by_forced_tetration/">
+<link rel="stylesheet" href="../mirror.css">
+</head>
+<body>
+<header class="top">
+<nav aria-label="Site"><a href="/">EncapsulatorP</a> · <a href="/repos/">Repository mirror</a> · <a href="/llms.txt">llms.txt</a></nav>
+</header>
+<main>
+
+<h1>collatz_quasi_particle_by_forced_tetration</h1>
+<dl class="meta">
+<dt>Source repository</dt><dd><a href="https://github.com/EncapsulatorP/collatz_quasi_particle_by_forced_tetration">https://github.com/EncapsulatorP/collatz_quasi_particle_by_forced_tetration</a></dd>
+<dt>Source commit</dt><dd><a href="https://github.com/EncapsulatorP/collatz_quasi_particle_by_forced_tetration/commit/e712b2e5d9ca4f1da5c973be9b7a39753b8a127b"><code>e712b2e5d9ca4f1da5c973be9b7a39753b8a127b</code></a></dd>
+<dt>Fetched</dt><dd>2026-12-04</dd>
+<dt>Files on this page</dt><dd><a href="#readme">README.md</a>, <a href="#results">results.md</a></dd>
+<dt>Not present at this commit</dt><dd>plan.md</dd>
+</dl>
+<section class="file" id="readme">
+<h2 class="file-name"><a href="https://github.com/EncapsulatorP/collatz_quasi_particle_by_forced_tetration/blob/e712b2e5d9ca4f1da5c973be9b7a39753b8a127b/README.md">README.md</a></h2>
+<div class="md">
+<h3 id="readme-collatzscape-forced-tetration-with-direction-dependent-collapse">Collatzscape: Forced Tetration with Direction-Dependent Collapse</h3>
+<p>Collatzscape is a reproducible implementation of a forced complex dynamical system:</p>
+<ul>
+<li>a cosine-interpolated Collatz gate <span class="math">$C(z)$</span>,</li>
+<li>a phase-kicked effective base <span class="math">$c_{\mathrm{eff}}$</span>,</li>
+<li>exponential update <span class="math">$z_{n+1}=\exp(C(z_n)\log(c_{\mathrm{eff},n}))$</span>,</li>
+<li>direction-dependent coupling that can produce asymmetric bounded/escape behavior.</li>
+</ul>
+<h4 id="readme-start-here">Start Here</h4>
+<ol>
+<li><code>docs/00_start_here.md</code></li>
+<li><code>docs/00_foundations.md</code></li>
+<li><code>MODEL.md</code></li>
+<li><code>docs/01_theory.md</code></li>
+<li><code>docs/02_experiments.md</code></li>
+</ol>
+<h4 id="readme-the-model-in-a-nutshell">The Model in a Nutshell</h4>
+<p>We study a non-autonomous iterated map in the complex plane:</p>
+<ol>
+<li><p><strong>Collatz gate</strong> <span class="math">$C(z)$</span> - a smooth interpolation of the classic Collatz function:</p>
+<p><span class="math">$C(z) = \frac{z}{4}(1+\cos\pi z) + \frac{3z+1}{2}\(1-\cos\pi z\)$</span></p>
+<p>For integer <span class="math">$z$</span>, this reproduces <span class="math">$C(2k)=k$</span> (the "brake") and <span class="math">$C(2k+1)=3(2k+1)+1$</span> (the "accelerator").</p></li>
+<li><p><strong>Tetration core</strong> - we iterate</p>
+<p><span class="math">$z_{n+1} = \exp\bigl(C(z_n)\,\log c_{\mathrm{eff}}(z_n)\bigr)$</span></p>
+<p>where <span class="math">$c_{\mathrm{eff}}(z_n)=c\cdot e^{i\phi_n}$</span>, and the phase kick <span class="math">$\phi_n$</span> depends on <span class="math">$\mathrm{Re}(C(z_n))$</span> (e.g., <span class="math">$\phi_n=\alpha\tanh(\mathrm{Re}(C(z_n))/s)$</span>, with scale parameter <span class="math">$s$</span>).</p></li>
+<li><p><strong>State-dependent feedback</strong> - the phase kick acts as a self-interaction that can either stabilise or destabilise the orbit, depending on the base parameter <span class="math">$c$</span> and the kick strength <span class="math">$\alpha$</span>.</p></li>
+</ol>
+<p>The key discovery is a <strong>"Collatz Bay"</strong> - a large region in the <span class="math">$c$</span>-plane where orbits remain bounded indefinitely. This stability is explained by an exact <strong>period-2 snap-back cycle</strong> <span class="math">$\{c^{\star},2\}$</span> with</p>
+<p>$
+c^{\star}\approx 1.9086708647584145,\qquad C(c^{\star})=\frac{\ln 2}{\ln c^{\star}}\approx 1.07230747.
+$</p>
+<p>Whenever the orbit visits <span class="math">$z\approx 2$</span>, the next step resets the magnitude to <span class="math">$|c|$</span>, creating a negative feedback loop.</p>
+<p>Note:</p>
+<h4 id="readme-extended-theoretical-notes">Extended Theoretical Notes</h4>
+<h5 id="readme-i-the-energy-landscape-böttcher-coordinates-and-greens-functions">I. The “Energy” Landscape: Böttcher Coordinates and Green’s Functions</h5>
+<p>A physical quasiparticle exists within a potential field. For the map <span class="math">\(f_c(z)\)</span>, we can define this field rigorously using potential theory. Instead of viewing <span class="math">\(z_n\)</span> as merely a number, we treat its trajectory as the microstate of the particle <span class="math">\(c\)</span>. The continuous “energy” landscape is provided by the Green’s function of the filled Julia set:</p>
+<p><span class="math">\[
+G_c(z) = \lim_{n \to \infty} \frac{1}{2^n} \log_+|f_c^n(z)|
+\]</span></p>
+<p>This function is harmonic outside the Julia set and yields the exact electrostatic potential analog for our particle. The rate at which the internal state <span class="math">\(z_n\)</span> traverses these equipotential lines to infinity (the escape rate) serves as the observable kinetic energy of the quasiparticle <span class="math">\(c\)</span>.</p>
+<h5 id="readme-ii-thermodynamic-formalism">II. Thermodynamic Formalism</h5>
+<p>To transition into the realm of statistical mechanics, we apply the Sinai‑Ruelle‑Bowen (SRB) thermodynamic formalism. We redefine the bundle of discrete dynamical systems using a partition function <span class="math">\(Z_n\)</span>. If we take a potential function <span class="math">\(\phi(z) = -t \log |f_c'(z)|\)</span> (where <span class="math">\(t\)</span> is analogous to inverse temperature), we can calculate the topological pressure <span class="math">\(P(t)\)</span>. The internal state <span class="math">\(z_n\)</span> becomes a statistical distribution of states evolving under the Perron‑Frobenius (transfer) operator. Phase transitions in this thermodynamic limit correspond exactly to the parameters <span class="math">\(c\)</span> crossing the bifurcation locus of the Mandelbrot set.</p>
+<h5 id="readme-iii-formalizing-quasiparticle-kinematics">III. Formalizing Quasiparticle Kinematics</h5>
+<p>To satisfy the definition of a quasiparticle, <span class="math">\(c\)</span> must exhibit quantifiable physical properties. We can derive these from the structural stability of the system:</p>
+<ul>
+<li><strong>Effective Mass (<span class="math">\(m^*\)</span>)</strong> – In solid‑state physics, effective mass is derived from the curvature of the energy band. Here, we can define <span class="math">\(m^*\)</span> by examining the multiplier of periodic orbits, <span class="math">\(\lambda = (f_c^p)'(z_0)\)</span>. The derivative of this multiplier with respect to <span class="math">\(c\)</span>, <span class="math">\(\frac{\partial \lambda}{\partial c}\)</span>, measures the “inertia” of the orbit’s stability against perturbation in the parameter space.</li>
+<li><strong>Observables</strong> – By utilizing the Koopman operator—which acts on the space of observable functions rather than the state space directly—we construct an analog to the Heisenberg picture of quantum mechanics, governing how measurable properties of <span class="math">\(c\)</span> evolve with iteration <span class="math">\(n\)</span>.</li>
+</ul>
+<h5 id="readme-iv-generating-interactions-the-field-theory-requirement">IV. Generating Interactions (The Field Theory Requirement)</h5>
+<p>The most glaring flaw in the current metaphor is that quasiparticles represent collective excitations, whereas each <span class="math">\(c\)</span> currently exists in a vacuum, entirely decoupled from <span class="math">\(c'\)</span>. To generate a valid framework, we must introduce a topological coupling. We can embed the parameters into a spatially extended Coupled Map Lattice (CML). If <span class="math">\(c_i\)</span> and <span class="math">\(c_j\)</span> represent adjacent “particles” on a discrete spatial grid, their internal states must exchange information at each iteration:</p>
+<p><span class="math">\[
+z_{n+1}^{(i)} = (1-\epsilon)f_{c_i}(z_n^{(i)}) + \frac{\epsilon}{2} \left[ f_{c_{i-1}}(z_n^{(i-1)}) + f_{c_{i+1}}(z_n^{(i+1)}) \right]
+\]</span></p>
+<p>Here, <span class="math">\(\epsilon\)</span> acts as the coupling constant. Only with this step does the “bundle of isolated systems” transform into a lattice of interacting computational quasiparticles, allowing for the observation of emergent phenomena like wave propagation, synchronization, and spatiotemporal chaos.</p>
+<h5 id="readme-v-thermodynamic-phase-transitions-via-topological-pressure">V. Thermodynamic Phase Transitions via Topological Pressure</h5>
+<p>To prove that crossing the bifurcation locus constitutes a formal thermodynamic phase transition, we map the dynamical system <span class="math">\(f_c(z) = z^2 + c\)</span> to statistical mechanics using the Bowen‑Ruelle‑Sinai formalism. We define a partition function over the periodic orbits of the system. Let <span class="math">\(\text{Fix}(f_c^n)\)</span> be the set of fixed points of the <span class="math">\(n\)</span>-th iterate of <span class="math">\(f_c\)</span>. The partition function <span class="math">\(Z_n(t)\)</span>, parameterized by the “inverse temperature” <span class="math">\(t\)</span>, is constructed using the multiplier of these orbits:</p>
+<p><span class="math">\[
+Z_n(t) = \sum_{x \in \text{Fix}(f_c^n)} |(f_c^n)'(x)|^{-t}
+\]</span></p>
+<p>From this, we extract the topological pressure <span class="math">\(P(t)\)</span>, which serves as the analog to the negative Gibbs free energy density in statistical mechanics:</p>
+<p><span class="math">$P(t) = \lim_{n \to \infty} \frac{1}{n} \log Z_n(t)$</span></p>
+<p>In rigorous thermodynamics, a phase transition is strictly defined as a point of non‑analyticity in the free energy function. As long as the parameter <span class="math">\(c\)</span> remains within a hyperbolic component of the Mandelbrot set (e.g., the main cardioid), the system is structurally stable, and <span class="math">\(P(t)\)</span> is a real‑analytic function of <span class="math">\(t\)</span>. However, when <span class="math">\(c\)</span> crosses the bifurcation locus (the boundary of the Mandelbrot set <span class="math">\(\partial M\)</span>), structural stability fails. The Lyapunov exponent <span class="math">\(\chi\)</span> of the physical invariant measure drops to zero or exhibits a discontinuity. At this precise parametric boundary, the function <span class="math">\(P(t)\)</span> loses real‑analyticity. This proves that the parameter <span class="math">\(c\)</span> crossing the bifurcation locus is not merely a dynamical change, but a strict thermodynamic phase transition, shifting the internal state <span class="math">\(z_n\)</span> of the “particle” from an ordered, localized phase into a chaotic, uniformly distributed phase over the Julia set.</p>
+<h5 id="readme-vi-lattice-topologies-and-quasiparticle-dispersion">VI. Lattice Topologies and Quasiparticle Dispersion</h5>
+<p>To validate the “computational quasiparticle” as a physical entity, it must possess a definable momentum <span class="math">\(k\)</span> and a dispersion relation <span class="math">\(\omega(k)\)</span>. This requires embedding the isolated systems into a Coupled Map Lattice (CML) with exact topological boundary conditions. For a 1D spatial lattice of <span class="math">\(N\)</span> sites, each containing an internal state <span class="math">\(z^{(i)}_n\)</span> governed by a local parameter <span class="math">\(c_i\)</span>, we impose periodic boundary conditions to ensure discrete translational invariance, creating a torus topology (<span class="math">\(S^1\)</span>):</p>
+<p><span class="math">$z^{(i+N)}_n = z^{(i)}_n \quad \text{and} \quad c_{i+N} = c_i$</span></p>
+<p>We apply a nearest‑neighbor diffusive coupling operator with a coupling strength <span class="math">\(\epsilon\)</span>:</p>
+<p><span class="math">$z_{n+1}^{(i)} = (1-\epsilon)f_{c_i}(z_n^{(i)}) + \frac{\epsilon}{2} \left[ f_{c_{i-1}}(z_n^{(i-1)}) + f_{c_{i+1}}(z_n^{(i+1)}) \right]$</span></p>
+<p>To extract the quasiparticle kinematics, we assume a uniform baseline parameter field (<span class="math">\(c_i = c\)</span> for all <span class="math">\(i\)</span>) and linearize the CML operator around a homogeneous stationary state. Because of the periodic boundary conditions, the spatial translation operator commutes with the time evolution operator. This allows us to apply a discrete spatial Fourier transform, decoupling the local perturbations into independent planar wave modes characterized by a wave vector (momentum):</p>
+<p><span class="math">$k = \frac{2\pi j}{N} \quad \text{for } j \in \{0, 1, \dots, N-1\}$</span></p>
+<p>By tracking the evolution of these modes, we derive a set of eigenvalues <span class="math">\(\Lambda_k\)</span> corresponding to each spatial frequency. The functional dependence of the temporal multiplier <span class="math">\(\Lambda_k\)</span> on the spatial momentum <span class="math">\(k\)</span> yields the exact equivalent of a dispersion relation for the lattice. At this stage, the parameter <span class="math">\(c\)</span> formally behaves as a collective excitation—a quasiparticle—capable of propagating waves of computational state across the lattice.</p>
+<h5 id="readme-visual-highlights">Visual Highlights</h5>
+<ul>
+<li><strong>Survival maps</strong> - probability that an orbit survives <span class="math">$N$</span> steps (noise-averaged).</li>
+<li><strong>Escape-time fractals</strong> - deterministic coloring by iteration count before escape.</li>
+<li><strong>Entropy fringes</strong> - red/blue maps showing where the orbit spends more time in odd-heavy (red, high entropy) or even-heavy (blue, low entropy) phases.</li>
+</ul>
+<h5 id="readme-what-makes-this-interesting">What Makes This Interesting</h5>
+<ul>
+<li><strong>Continuous shadow of the Collatz conjecture</strong> - the bay visualizes a stable region where the accelerator/brake balance is tuned.</li>
+<li><strong>Quasiparticle interpretation</strong> - each <span class="math">$c$</span> behaves like a computational quasiparticle whose internal state <span class="math">$z$</span> evolves under Collatz forcing.</li>
+<li><strong>Topological extensions</strong> - by enforcing conjugate pairing (<span class="math">$w\approx\overline{z}$</span>), the system mimics Majorana-like modes and exhibits directional braiding with non-Abelian fusion rules.</li>
+<li><strong>Reproducible atlas</strong> - figures in the paper (or planned paper) can be regenerated with the provided scripts and configs.</li>
+</ul>
+<h5 id="readme-open-questions--future-directions">Open Questions / Future Directions</h5>
+<ul>
+<li>How does the bay change under different Collatz interpolations (for example, <span class="math">$\(\sin^2\)$</span> instead of cosine)?</li>
+<li>Can the fractal dimension of the boundary be linked to known Collatz statistics (for example, average parity ratio)?</li>
+<li>Does the quasiparticle spectral function reveal quantized energy levels?</li>
+<li>Can the Majorana-like braiding be demonstrated with higher particle numbers?</li>
+</ul>
+<h4 id="readme-quickstart">Quickstart</h4>
+<pre><code class="language-bash">python -m venv .venv
+# Windows: .venv\Scripts\activate
+source .venv/bin/activate
+pip install -r requirements.txt</code></pre>
+<p>Baseline runs:</p>
+<pre><code class="language-bash">python -m collatzscape.cli demo --config configs/default.yaml --out figures/
+python -m collatzscape.cli sweep --config configs/default.yaml --out figures/
+python -m collatzscape.cli fatou --config configs/default.yaml --out figures/</code></pre>
+<p>Deterministic tanh phase-kick (no float noise):</p>
+<pre><code class="language-bash">python scripts/Collatz_tetration_quasiparticles.py --deterministic-tanh
+python scripts/falseability.py --deterministic-tanh</code></pre>
+<h4 id="readme-applications-explicit">Applications (Explicit)</h4>
+<ol>
+<li>Benchmarking direction-dependent stability transitions.</li>
+<li>Reproducible basin/escape atlas generation.</li>
+<li>Numerical stress-testing for branch-sensitive transcendental maps.</li>
+<li>Deterministic vs noisy forcing comparisons.</li>
+<li>Optional exploratory analogy layer for quasiparticle/fusion interpretation.</li>
+</ol>
+<h4 id="readme-repo-layout">Repo Layout</h4>
+<ul>
+<li><code>src/collatzscape/</code>: core model and CLI</li>
+<li><code>configs/</code>: run configurations</li>
+<li><code>docs/</code>: foundations, theory, experiments, glossary, references</li>
+<li><code>scripts/</code>: exploratory variants</li>
+<li><code>paper/</code>: preprint-style summary</li>
+<li><code>figures/</code>: generated artifacts</li>
+</ul>
+<h4 id="readme-citing">Citing</h4>
+<p>See <code>CITATION.cff</code>. For archival citation, create a release and attach a DOI via Zenodo.</p>
+<h4 id="readme-license">License</h4>
+<p>MIT (<code>LICENSE</code>).</p>
+<blockquote>
+<blockquote>
+<blockquote>
+<blockquote>
+<blockquote>
+<blockquote>
+<blockquote>
+<p>17318795d5f68ec29c404562bd3a86b4e82b898f</p>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+</div>
+</section>
+<section class="file" id="results">
+<h2 class="file-name"><a href="https://github.com/EncapsulatorP/collatz_quasi_particle_by_forced_tetration/blob/e712b2e5d9ca4f1da5c973be9b7a39753b8a127b/results.md">results.md</a></h2>
+<div class="md">
+<h3 id="results-results-summary-and-figure-atlas">Results Summary and Figure Atlas</h3>
+<p>Last updated: 2026-03-01 (workspace snapshot)</p>
+<p>This file summarizes the meaningful numerical results and figure artifacts currently present in this repository.</p>
+<h4 id="results-1-headline-results">1. Headline Results</h4>
+<h5 id="results-11-core-gamma-direction-sweep-collatzscapecli-sweep">1.1 Core gamma-direction sweep (<code>collatzscape.cli sweep</code>)</h5>
+<p>Source: <code>figures/sweep_metrics.csv</code> (12 runs: 6 gamma values x 2 directions)</p>
+<div class="table"><table>
+<thead><tr>
+<th>Direction</th>
+<th class="right">Escape-rate range</th>
+<th class="right">MLE range (accurate)</th>
+<th>Trend vs gamma</th>
+</tr></thead>
+<tbody>
+<tr><td><code>+1</code></td><td class="right"><code>0.5905</code> to <code>0.5985</code></td><td class="right"><code>0.9920658</code> to <code>0.9925071</code></td><td>MLE decreases as gamma increases</td></tr>
+<tr><td><code>-1</code></td><td class="right"><code>0.5970</code> to <code>0.6025</code></td><td class="right"><code>0.9924966</code> to <code>0.9930939</code></td><td>MLE increases as gamma increases</td></tr>
+</tbody></table></div>
+<p>Directional gap (<code>direction=-1</code> minus <code>direction=+1</code>):</p>
+<div class="table"><table>
+<thead><tr>
+<th class="right">gamma</th>
+<th class="right">Delta escape rate</th>
+<th class="right">Delta MLE</th>
+</tr></thead>
+<tbody>
+<tr><td class="right">0.00</td><td class="right">0.0000</td><td class="right">-0.0000105</td></tr>
+<tr><td class="right">0.05</td><td class="right">0.0065</td><td class="right">0.0000876</td></tr>
+<tr><td class="right">0.10</td><td class="right">0.0000</td><td class="right">0.0002406</td></tr>
+<tr><td class="right">0.15</td><td class="right">0.0025</td><td class="right">0.0002496</td></tr>
+<tr><td class="right">0.30</td><td class="right">0.0040</td><td class="right">0.0006838</td></tr>
+<tr><td class="right">0.50</td><td class="right">0.0025</td><td class="right">0.0010281</td></tr>
+</tbody></table></div>
+<p>Interpretation: directional asymmetry is present, especially in the MLE separation at larger gamma.</p>
+<h5 id="results-12-mle-estimator-upgrade-rough-vs-accurate">1.2 MLE estimator upgrade (rough vs accurate)</h5>
+<p>Sources: <code>figures/sweep_lyapunov_compare_dir1.png</code>, <code>figures/sweep_lyapunov_compare_dir-1.png</code>, <code>figures/mle_sweep.png</code></p>
+<ul>
+<li>Rough single-trial proxy stays near <code>~3.144</code> and is weakly informative.</li>
+<li>Accurate Benettin-style MLE is near <code>~0.992-0.993</code>, with consistent directional drift and trial uncertainty (<code>mle_std</code> in CSV).</li>
+<li>Practical outcome: the accurate estimator resolves directional effects that the rough proxy largely masks.</li>
+</ul>
+<h5 id="results-13-survival-map-structure-basinescape-geography">1.3 Survival-map structure (basin/escape geography)</h5>
+<p>Sources: <code>figures/survival_map.png</code>, <code>figures/survival_map_quasiparticles.png</code>, <code>figures/Dynamic_Decoherence_survivors_gamma_annealing.png</code></p>
+<ul>
+<li>A compact high-survival core is centered near <code>c ~ 0</code>, surrounded by filamentary low-survival regions.</li>
+<li>The dynamic-decoherence map is more binary: only deep-core orbit families survive after annealing.</li>
+<li>These maps visually support the "core basin + fragmented boundary" picture.</li>
+</ul>
+<h5 id="results-14-tetration-boundary-continuation-under-collatz-weighting">1.4 Tetration-boundary continuation under Collatz weighting</h5>
+<p>Source: <code>outputs/csv/tetration_boundaries_summary.csv</code> and <code>outputs/figures/tetration_boundaries_edges.png</code></p>
+<p>Primary convergent real-base interval:</p>
+<div class="table"><table>
+<thead><tr>
+<th class="right">collatz_weight</th>
+<th class="right">interval_lo</th>
+<th class="right">interval_hi</th>
+<th class="right">interval_width</th>
+</tr></thead>
+<tbody>
+<tr><td class="right">1.0</td><td class="right">0.772836</td><td class="right">1.122069</td><td class="right">0.349232</td></tr>
+<tr><td class="right">0.8</td><td class="right">0.728921</td><td class="right">1.151346</td><td class="right">0.422425</td></tr>
+<tr><td class="right">0.6</td><td class="right">0.666185</td><td class="right">1.203626</td><td class="right">0.537442</td></tr>
+<tr><td class="right">0.4</td><td class="right">0.563715</td><td class="right">1.446207</td><td class="right">0.882492</td></tr>
+<tr><td class="right">0.2</td><td class="right">0.383871</td><td class="right">1.471301</td><td class="right">1.087430</td></tr>
+<tr><td class="right">0.0</td><td class="right">0.101557</td><td class="right">1.442024</td><td class="right">1.340467</td></tr>
+</tbody></table></div>
+<p>Interpretation: as <code>collatz_weight</code> decreases (toward pure tetration), the convergent interval widens strongly.</p>
+<h5 id="results-15-type-2-sector-invariants-stability-regimes">1.5 Type-2 sector invariants (stability regimes)</h5>
+<p>Sources:</p>
+<ul>
+<li><code>outputs/csv/type2_default_check_summary.json</code></li>
+<li><code>outputs/csv/type2_test_summary.json</code></li>
+<li><code>outputs/csv/type2_tuned_summary.json</code></li>
+<li><code>outputs/csv/type_2_sector_invariants_summary.json</code></li>
+</ul>
+<div class="table"><table>
+<thead><tr>
+<th>Run</th>
+<th>Escaped</th>
+<th class="right">Steps executed</th>
+<th class="right">Lyapunov proxy</th>
+<th class="right">Final gamma</th>
+<th class="right">Max |z|</th>
+</tr></thead>
+<tbody>
+<tr><td>default_check</td><td>no</td><td class="right">40</td><td class="right">0.04418</td><td class="right">0.23241</td><td class="right">4.2878</td></tr>
+<tr><td>test</td><td>yes (step 1)</td><td class="right">2</td><td class="right">13.38565</td><td class="right">0.23255</td><td class="right">3.0815e11</td></tr>
+<tr><td>tuned</td><td>no</td><td class="right">80</td><td class="right">-0.42777</td><td class="right">~5.12e-34</td><td class="right">4.2878</td></tr>
+<tr><td>canonical summary</td><td>no</td><td class="right">80</td><td class="right">-0.42777</td><td class="right">~5.12e-34</td><td class="right">4.2878</td></tr>
+</tbody></table></div>
+<p>Interpretation: tuned parameters move the run from unstable growth to strongly contractive behavior.</p>
+<h5 id="results-16-braid-diode-closed-loop-stabilization">1.6 Braid-diode closed-loop stabilization</h5>
+<p>Source: <code>outputs/csv/braid_diod_trace.csv</code></p>
+<ul>
+<li>Open-loop: diverges in 2 steps (<code>final |z| ~ 1.6854e68</code>).</li>
+<li>Closed-loop: remains bounded for 80 steps (<code>max |z| ~ 6.25</code>, <code>final |z| = 0</code>).</li>
+</ul>
+<p>Interpretation: feedback direction control suppresses the runaway branch.</p>
+<h5 id="results-17-dynamical-zeta-finite-product-scans-exploratory">1.7 Dynamical-zeta finite-product scans (exploratory)</h5>
+<p>Sources:</p>
+<ul>
+<li><code>outputs/csv/dynamical_zeta/multi_cool_20260301.csv</code></li>
+<li><code>outputs/figures/dynamical_zeta_multi_cool_20260301.png</code></li>
+<li>smoke variants under <code>outputs/csv/dynamical_zeta/</code> and <code>outputs/figures/</code></li>
+</ul>
+<p>Current <code>multi_cool_20260301</code> snapshot:</p>
+<ul>
+<li>5600 curve points across 4 complex-base settings.</li>
+<li>Detected cycle count shown in legend is 1 per setting.</li>
+<li><code>|zeta(s)|</code> spans roughly <code>1e-7</code> to <code>4.8567e-1</code>.</li>
+</ul>
+<p>Interpretation: the current sample is a lightweight exploratory signal, not yet a dense cycle census.</p>
+<h4 id="results-2-figure-atlas">2. Figure Atlas</h4>
+<h5 id="results-21-core-figures-figures">2.1 Core figures (<code>figures/</code>)</h5>
+<div class="table"><table>
+<thead><tr>
+<th>Figure</th>
+<th>Meaning</th>
+<th>Generator</th>
+</tr></thead>
+<tbody>
+<tr><td><code>figures/demo_escape.png</code></td><td>Escape-set map for default model config</td><td><code>python -m collatzscape.cli demo --config configs/default.yaml --out figures/</code></td></tr>
+<tr><td><code>figures/sweep_escape_rate_dir1.png</code></td><td>Escape rate vs gamma, direction <code>+1</code></td><td><code>python -m collatzscape.cli sweep --config configs/default.yaml --out figures/</code></td></tr>
+<tr><td><code>figures/sweep_escape_rate_dir-1.png</code></td><td>Escape rate vs gamma, direction <code>-1</code></td><td>same as above</td></tr>
+<tr><td><code>figures/sweep_lyapunov_dir1.png</code></td><td>Accurate MLE vs gamma (with error bars), direction <code>+1</code></td><td>same as above</td></tr>
+<tr><td><code>figures/sweep_lyapunov_dir-1.png</code></td><td>Accurate MLE vs gamma (with error bars), direction <code>-1</code></td><td>same as above</td></tr>
+<tr><td><code>figures/sweep_lyapunov_compare_dir1.png</code></td><td>Rough vs accurate MLE comparison, direction <code>+1</code></td><td>same as above</td></tr>
+<tr><td><code>figures/sweep_lyapunov_compare_dir-1.png</code></td><td>Rough vs accurate MLE comparison, direction <code>-1</code></td><td>same as above</td></tr>
+<tr><td><code>figures/mle_sweep.png</code></td><td>Two-panel rough-vs-accurate MLE plot</td><td><code>python scripts/MLE.py</code></td></tr>
+<tr><td><code>figures/survival_map_quasiparticles.png</code></td><td>Quasiparticle survival-probability map <code>S(c)</code></td><td><code>python scripts/Collatz_tetration_quasiparticles.py</code></td></tr>
+<tr><td><code>figures/survival_map.png</code></td><td>Survival map (legacy artifact)</td><td>older script output, retained as reference</td></tr>
+<tr><td><code>figures/Dynamic_Decoherence_survivors_gamma_annealing.png</code></td><td>Binary survivors under gamma annealing (legacy artifact)</td><td>older script output, retained as reference</td></tr>
+</tbody></table></div>
+<h5 id="results-22-exploratory-figures-outputsfigures">2.2 Exploratory figures (<code>outputs/figures/</code>)</h5>
+<div class="table"><table>
+<thead><tr>
+<th>Figure</th>
+<th>Meaning</th>
+<th>Generator</th>
+</tr></thead>
+<tbody>
+<tr><td><code>outputs/figures/tetration_boundaries_edges.png</code></td><td>Convergent real-base interval edges vs <code>collatz_weight</code></td><td><code>python scripts/tetration_boundaries.py</code></td></tr>
+<tr><td><code>outputs/figures/dynamical_zeta_multi_cool_20260301.png</code></td><td>Multi-<code>c</code> finite-product <code>|zeta(s)|</code> scan</td><td><code>python scripts/dynamical_zeta/scan_and_plot.py ...</code></td></tr>
+<tr><td><code>outputs/figures/dynamical_zeta_multi_default_smoke.png</code></td><td>Multi-<code>c</code> zeta smoke test</td><td>same pipeline (smoke params)</td></tr>
+<tr><td><code>outputs/figures/dynamical_zeta_multi_smoke.png</code></td><td>Single/limited-<code>c</code> zeta smoke test</td><td>same pipeline (smoke params)</td></tr>
+<tr><td><code>outputs/figures/dynamical_zeta_default_smoke.png</code></td><td>Single-curve finite-product zeta smoke test</td><td><code>python scripts/dynamical_zeta/finite_product.py ...</code></td></tr>
+<tr><td><code>outputs/figures/dynamical_zeta_smoke.png</code></td><td>Additional finite-product zeta smoke run</td><td>same pipeline</td></tr>
+</tbody></table></div>
+<h4 id="results-3-supporting-data-artifacts">3. Supporting Data Artifacts</h4>
+<div class="table"><table>
+<thead><tr>
+<th>Data file</th>
+<th>Purpose</th>
+</tr></thead>
+<tbody>
+<tr><td><code>figures/sweep_metrics.csv</code></td><td>Main sweep table: gamma, direction, escape rate, rough Lyapunov, accurate MLE, MLE std, valid trials</td></tr>
+<tr><td><code>outputs/mle_sweep.csv</code></td><td>Standalone MLE script output table</td></tr>
+<tr><td><code>outputs/csv/tetration_boundaries_summary.csv</code></td><td>Convergent interval edges/widths per <code>collatz_weight</code></td></tr>
+<tr><td><code>outputs/csv/type_2_sector_invariants_summary.json</code></td><td>Canonical Type-2 run summary</td></tr>
+<tr><td><code>outputs/csv/type2_default_check_summary.json</code></td><td>Stability check baseline summary</td></tr>
+<tr><td><code>outputs/csv/type2_tuned_summary.json</code></td><td>Tuned stable run summary</td></tr>
+<tr><td><code>outputs/csv/type2_test_summary.json</code></td><td>Unstable/escape run summary</td></tr>
+<tr><td><code>outputs/csv/braid_diod_trace.csv</code></td><td>Open-loop vs closed-loop per-step trace for diode controller</td></tr>
+<tr><td><code>outputs/csv/dynamical_zeta/*.csv</code></td><td>Cycle-product zeta curves and scan outputs</td></tr>
+</tbody></table></div>
+<h4 id="results-4-reproduction-commands-main">4. Reproduction Commands (Main)</h4>
+<pre><code class="language-bash">python -m collatzscape.cli demo --config configs/default.yaml --out figures/
+python -m collatzscape.cli sweep --config configs/default.yaml --out figures/
+python -m collatzscape.cli fatou --config configs/default.yaml --out figures/
+
+python scripts/MLE.py --out-csv outputs/mle_sweep.csv --out-plot figures/mle_sweep.png
+python scripts/tetration_boundaries.py
+python scripts/Collatz_tetration_quasiparticles.py --deterministic-tanh
+python scripts/dynamical_zeta/scan_and_plot.py --log-y</code></pre>
+<h4 id="results-5-current-gaps">5. Current Gaps</h4>
+<ul>
+<li><code>fatou</code> outputs are expected by the CLI (<code>fatou_components.png</code>, <code>fatou_attractors.csv</code>, <code>fatou_basin_measure.csv</code>) but are not present in the current <code>figures/</code> snapshot.</li>
+<li>Some legacy figures in <code>figures/</code> are present without a pinned generation command in the current scripts; they are still included above because they encode meaningful visual outcomes.</li>
+</ul>
+<h4 id="results-6-floquet-connection-analogy-vs-difference">6. Floquet Connection (Analogy vs Difference)</h4>
+<p>For a disciplined Floquet-style interpretation, see:
+<code>docs/04_floquet_connection.md</code>.</p>
+<p>Short version:</p>
+<ul>
+<li>Floquet-like analogs exist (stroboscopic map, cycle multipliers, gain/loss channel).</li>
+<li>The model is not a canonical periodically driven linear Hamiltonian.</li>
+<li>Main novelty here is the direction-odd anti-term channel plus the Type-2 sector-invariant feedback loop.</li>
+</ul>
+</div>
+</section>
+</main>
+<footer class="foot">
+<p>Static copy generated by <code>tools/build_repo_mirror.py</code> from the public repositories of <a href="https://github.com/EncapsulatorP">github.com/EncapsulatorP</a>. The text of each file is the repository's own.</p>
+</footer>
+</body>
+</html>

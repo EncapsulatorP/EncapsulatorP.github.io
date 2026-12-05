@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>collatz_lift · repository mirror · EncapsulatorP</title>
+<meta name="description" content="Numerical investigation of the lifted Collatz function using Nevanlinna theory and complex analysis. The central object is the log-plane observable F̂(u) = exp(Ĥ(u)) − 1, studied through its zero set, sectoral asymmetry, Nevanlinna …">
+<meta name="mirror-source" content="collatz_lift@7134ef3e85474810575209c436be8b6b16e8c5f2">
+<meta name="mirror-fetched" content="2026-12-04">
+<link rel="canonical" href="https://encapsulatorp.github.io/repos/collatz_lift/">
+<link rel="stylesheet" href="../mirror.css">
+</head>
+<body>
+<header class="top">
+<nav aria-label="Site"><a href="/">EncapsulatorP</a> · <a href="/repos/">Repository mirror</a> · <a href="/llms.txt">llms.txt</a></nav>
+</header>
+<main>
+
+<h1>collatz_lift</h1>
+<dl class="meta">
+<dt>Source repository</dt><dd><a href="https://github.com/EncapsulatorP/collatz_lift">https://github.com/EncapsulatorP/collatz_lift</a></dd>
+<dt>Source commit</dt><dd><a href="https://github.com/EncapsulatorP/collatz_lift/commit/7134ef3e85474810575209c436be8b6b16e8c5f2"><code>7134ef3e85474810575209c436be8b6b16e8c5f2</code></a></dd>
+<dt>Fetched</dt><dd>2026-12-04</dd>
+<dt>Files on this page</dt><dd><a href="#readme">README.md</a>, <a href="#results">results.md</a></dd>
+<dt>Not present at this commit</dt><dd>plan.md</dd>
+</dl>
+<section class="file" id="readme">
+<h2 class="file-name"><a href="https://github.com/EncapsulatorP/collatz_lift/blob/7134ef3e85474810575209c436be8b6b16e8c5f2/README.md">README.md</a></h2>
+<div class="md">
+<h3 id="readme-nevanlinna-analysis-of-the-collatz-lift">Nevanlinna Analysis of the Collatz Lift</h3>
+<p>Numerical investigation of the lifted Collatz function using Nevanlinna theory and complex analysis. The central object is the <em>log-plane observable</em> F̂(u) = exp(Ĥ(u)) − 1, studied through its zero set, sectoral asymmetry, Nevanlinna characteristic, and response to lattice-guided continuation.</p>
+<hr>
+<h4 id="readme-mathematical-setup">Mathematical Setup</h4>
+<p>The Collatz gate in the complex plane is</p>
+<pre><code>G(c)  = (1/4)c · (1 + exp(2πic)) + (1/4)(3c + 1) · (1 − exp(2πic))
+H(c)  = G(c)·Log(c) − log(2)          # closure identity
+F(c)  = exp(H(c)) − 1                  # lifted observable
+Q_k(c) = H(c) − 2πik                  # level family; zeros = resonance set</code></pre>
+<p>The change of variables u = log(c) moves to the log-plane, where</p>
+<pre><code>Ĥ(u) = H(eᵘ)     F̂(u) = exp(Ĥ(u)) − 1</code></pre>
+<p>The vertical line Re(u) = ln 2 partitions the plane into <em>left</em> (Re &lt; ln 2) and <em>right</em> (Re ≥ ln 2) sectors. The ratio of zero counts across this boundary defines the sector asymmetry index</p>
+<pre><code>I2(r) = (N_right(r) − N_left(r)) / N_total(r)</code></pre>
+<p>and is the primary invariant tracked throughout.</p>
+<hr>
+<h4 id="readme-key-results-summary">Key Results (summary)</h4>
+<div class="table"><table>
+<thead><tr>
+<th>Quantity</th>
+<th>Value</th>
+</tr></thead>
+<tbody>
+<tr><td>Zeros found (k ∈ [−4, +4], direct scan)</td><td>153 (17 per k level)</td></tr>
+<tr><td>Lattice generators</td><td>w₁ = 0.713 + 0.164i, w₂ = −1.277 + 0.127i</td></tr>
+<tr><td>Lattice fit RMS</td><td>0.256 (moderate — structure present, noisy)</td></tr>
+<tr><td>Modular ratio τ = w₂/w₁</td><td>−1.662 + 0.560i</td></tr>
+<tr><td>Quasi-periodicity of F</td><td><strong>No</strong> (residual RMS ≫ 1)</td></tr>
+<tr><td>Sector imbalance sign</td><td>Flips at k = 0 (lower-biased for k &lt; 0, upper-biased for k ≥ 0)</td></tr>
+<tr><td>I2 sign under perturbation</td><td><strong>Preserved</strong> across all three families (ε = ±0.02)</td></tr>
+<tr><td>Roots after 2-generation lattice continuation</td><td>133 total (25 seeds → 108 new)</td></tr>
+</tbody></table></div>
+<p>Full numerical results: <a href="https://github.com/EncapsulatorP/collatz_lift/blob/7134ef3e85474810575209c436be8b6b16e8c5f2/results.md">results.md</a>
+Research directions: <a href="https://github.com/EncapsulatorP/collatz_lift/blob/7134ef3e85474810575209c436be8b6b16e8c5f2/next_steps.md">next_steps.md</a></p>
+<hr>
+<h4 id="readme-repository-layout">Repository Layout</h4>
+<pre><code>nevanlinna/
+├── scripts/
+│   ├── core/           # Foundation modules (imported by analysis scripts)
+│   │   ├── collatz.py      # G, H, F̂, Newton refinement, I2 curve, T(r)
+│   │   ├── nevanlinna.py   # Classical Nevanlinna utilities, log-plus, batch scanning
+│   │   └── sector.py       # Stable sector-invariant API (precise + curve + plot)
+│   ├── analysis/       # Runnable experiment scripts
+│   │   ├── dashboard.py    # 8-panel master visualization (zeros, T(r), I2, deficiency)
+│   │   ├── zero_scan.py    # Argument-principle box scanner + Newton root finder
+│   │   ├── quasiperiod.py  # Wide scan + lattice fit + quasi-periodicity test
+│   │   ├── resonance.py    # Lattice-guided continuation for new resonances
+│   │   ├── interference.py # Perturbation-family robustness of I2^delta
+│   │   └── rouche.py       # Rouché bound on vertical interface Re(u) = ln 2
+│   └── quarantine/     # Non-functional files kept for reference
+│       ├── robustness.py       # Incomplete (missing imports)
+│       ├── dashboard_dup.py    # Broken duplicate of dashboard.py
+│       └── alias.py            # Typo-era compatibility stub
+├── data/
+│   ├── roots.csv           # Deduplicated roots from argument-principle scan (k ∈ [−2, +2])
+│   ├── roots_wide.csv      # Extended scan roots (k ∈ [−4, +4], 153 total)
+│   └── sectors.csv         # Sector counts by k and angular sector
+├── reports/
+│   ├── quasiperiod.txt     # Lattice fit + quasi-periodicity test output
+│   └── sectors.json        # Sector imbalance data with normalized differences
+└── outputs/
+    ├── figures/            # Publication-quality PNG outputs
+    │   ├── dashboard.png       # 8-panel Nevanlinna dashboard
+    │   ├── phase.png           # Phase plot of Q_k(c) with root overlay
+    │   ├── root_branches.png   # Root branch structure (k ∈ [−2, +2])
+    │   ├── robustness.png      # I2(r) across scan configurations
+    │   ├── sector_test.png     # Sector invariant curve test
+    │   └── test.png            # Basic function test plot
+    └── runs/               # Per-run output bundles
+        ├── interference/       # Perturbation family comparison (JSON + PNG)
+        ├── resonance/          # Generation-1 continuation (CSV + JSON + PNG)
+        └── resonance_g2/       # Generation-2 continuation (CSV + JSON + PNG)</code></pre>
+<hr>
+<h4 id="readme-scripts-reference">Scripts Reference</h4>
+<h5 id="readme-core-modules">Core modules</h5>
+<div class="table"><table>
+<thead><tr>
+<th>Module</th>
+<th>Purpose</th>
+</tr></thead>
+<tbody>
+<tr><td><code>scripts/core/collatz.py</code></td><td>Defines G, H, Ĥ, F̂ and their derivatives. Newton-refined zero finder with three-gate acceptance (convergence + residual + deduplication). I2 curve, T(r) via Ahlfors–Shimizu, sector counts.</td></tr>
+<tr><td><code>scripts/core/nevanlinna.py</code></td><td>Classical Nevanlinna utilities: log⁺, T characteristic, batch radius scanning, type-2 sector invariant. Earlier approach (tolerance-based clustering), kept as reference.</td></tr>
+<tr><td><code>scripts/core/sector.py</code></td><td>Clean API wrapping the Newton-refined scanner. Functions: <code>precise_sector_invariant</code>, <code>sector_invariant_curve</code>, <code>plot_sector_invariant</code>. CLI-runnable.</td></tr>
+</tbody></table></div>
+<h5 id="readme-analysis-scripts">Analysis scripts</h5>
+<div class="table"><table>
+<thead><tr>
+<th>Script</th>
+<th>How to run</th>
+<th>Output</th>
+</tr></thead>
+<tbody>
+<tr><td><code>dashboard.py</code></td><td><code>python scripts/analysis/dashboard.py</code></td><td><code>outputs/figures/dashboard.png</code></td></tr>
+<tr><td><code>zero_scan.py</code></td><td><code>python scripts/analysis/zero_scan.py --help</code></td><td>CSV of roots + phase PNG</td></tr>
+<tr><td><code>quasiperiod.py</code></td><td><code>python scripts/analysis/quasiperiod.py</code></td><td><code>data/roots_wide.csv</code>, <code>reports/quasiperiod.txt</code></td></tr>
+<tr><td><code>resonance.py</code></td><td><code>python scripts/analysis/resonance.py --help</code></td><td><code>outputs/runs/resonance/</code></td></tr>
+<tr><td><code>interference.py</code></td><td><code>python scripts/analysis/interference.py --help</code></td><td><code>outputs/runs/interference/</code></td></tr>
+<tr><td><code>rouche.py</code></td><td><code>python scripts/analysis/rouche.py</code></td><td>Bound printed to stdout</td></tr>
+</tbody></table></div>
+<hr>
+<h4 id="readme-installation">Installation</h4>
+<pre><code class="language-bash">pip install numpy scipy matplotlib
+python -m pytest          # no tests yet — see next_steps.md</code></pre>
+<p>Python 3.10 or later required (uses <code>match</code>, <code>__future__</code> annotations).</p>
+<hr>
+<h4 id="readme-notes-on-numerical-strategy">Notes on Numerical Strategy</h4>
+<p>Zero finding uses a <strong>three-gate acceptance</strong> protocol to avoid false positives:</p>
+<ol>
+<li><strong>Newton convergence</strong> — step size |Δu| &lt; 1 × 10⁻⁹</li>
+<li><strong>Residual check</strong> — |F̂(u) − a| &lt; tolerance (blocks stall artifacts, especially near a = −1 where exp(Ĥ) → 0 numerically)</li>
+<li><strong>Deduplication</strong> — minimum distance to existing roots &gt; spatial tolerance</li>
+</ol>
+<p>The a = −1 case requires an additional guard: F̂(u) = −1 requires exp(Ĥ) = 0, which is analytically impossible. Numerically, the clip at Ĥ → −40 gives |F̂ − (−1)| ≈ 4 × 10⁻¹⁸, which passes a naive residual check. Gate 2b rejects candidates where |exp(Ĥ)| &lt; exp(−35).</p>
+</div>
+</section>
+<section class="file" id="results">
+<h2 class="file-name"><a href="https://github.com/EncapsulatorP/collatz_lift/blob/7134ef3e85474810575209c436be8b6b16e8c5f2/results.md">results.md</a></h2>
+<div class="md">
+<h3 id="results-numerical-results">Numerical Results</h3>
+<p>All figures are in <a href="https://github.com/EncapsulatorP/collatz_lift/blob/7134ef3e85474810575209c436be8b6b16e8c5f2/outputs/figures">outputs/figures/</a>. Per-run data bundles (CSV + JSON + PNG) are in <a href="https://github.com/EncapsulatorP/collatz_lift/blob/7134ef3e85474810575209c436be8b6b16e8c5f2/outputs/runs">outputs/runs/</a>.</p>
+<hr>
+<h4 id="results-1-zero-set--direct-scan">1. Zero Set — Direct Scan</h4>
+<p><strong>Script:</strong> <code>scripts/analysis/quasiperiod.py</code> (Stage 1)
+<strong>Data:</strong> <code>data/roots_wide.csv</code></p>
+<p>Roots of Q_k(c) = H(c) − 2πik were found via argument-principle winding number on a box grid followed by Newton refinement. Scan window: Re(c) ∈ [−8, 8], Im(c) ∈ [−4, 4].</p>
+<div class="table"><table>
+<thead><tr>
+<th>k</th>
+<th>Roots found</th>
+</tr></thead>
+<tbody>
+<tr><td>−4</td><td>17</td></tr>
+<tr><td>−3</td><td>17</td></tr>
+<tr><td>−2</td><td>17</td></tr>
+<tr><td>−1</td><td>17</td></tr>
+<tr><td>0</td><td>17</td></tr>
+<tr><td>+1</td><td>17</td></tr>
+<tr><td>+2</td><td>17</td></tr>
+<tr><td>+3</td><td>17</td></tr>
+<tr><td>+4</td><td>17</td></tr>
+<tr><td><strong>Total (deduplicated)</strong></td><td><strong>153</strong></td></tr>
+</tbody></table></div>
+<p>The constant count of 17 per level is striking. It holds across all nine k values in the scan window and is preserved in the resonance continuation (see Section 4).</p>
+<hr>
+<h4 id="results-2-lattice-fit">2. Lattice Fit</h4>
+<p><strong>Script:</strong> <code>scripts/analysis/quasiperiod.py</code> (Stage 2a)
+<strong>Report:</strong> <code>reports/quasiperiod.txt</code></p>
+<p>The 153-root cloud was fit to a candidate lattice Λ = ℤ·w₁ + ℤ·w₂ by minimising the sum of squared distances from each root to the nearest lattice point (least-squares over the four real parameters Re/Im of w₁, w₂).</p>
+<div class="table"><table>
+<thead><tr>
+<th>Parameter</th>
+<th>Value</th>
+</tr></thead>
+<tbody>
+<tr><td>w₁</td><td>0.713112 + 0.163858i  (|w₁| = 0.7317)</td></tr>
+<tr><td>w₂</td><td>−1.276774 + 0.126781i  (|w₂| = 1.2831)</td></tr>
+<tr><td>τ = w₂/w₁</td><td>−1.661831 + 0.559639i</td></tr>
+<tr><td>Im(τ)</td><td>0.5596</td></tr>
+<tr><td>Lattice fit RMS</td><td><strong>0.256</strong></td></tr>
+</tbody></table></div>
+<p>The fit is classified as <em>moderate</em> — the zero cloud has a detectable lattice pattern but significant scatter. Im(τ) = 0.5596 places τ outside the Bobenko rhombic range (Im(τ) &gt; 1/√3 ≈ 0.577 is required), which is relevant if Bonnet pair machinery is considered.</p>
+<hr>
+<h4 id="results-3-quasi-periodicity-test">3. Quasi-Periodicity Test</h4>
+<p><strong>Script:</strong> <code>scripts/analysis/quasiperiod.py</code> (Stage 2b)
+<strong>Report:</strong> <code>reports/quasiperiod.txt</code></p>
+<p>For each generator wⱼ, we test whether F(c + wⱼ)/F(c) = exp(αⱼ c + βⱼ), which would indicate that F is a quasi-periodic theta-function section. We sample the ratio on a 12×12 probe grid and fit a complex linear model log(ratio) = α·c + β, reporting the residual RMS.</p>
+<div class="table"><table>
+<thead><tr>
+<th>Generator</th>
+<th>α</th>
+<th>β</th>
+<th>Residual RMS</th>
+<th>Result</th>
+</tr></thead>
+<tbody>
+<tr><td>w₁ = 0.713 + 0.164i</td><td>−89.04 − 390.10i</td><td>+28.63 − 76.00i</td><td><strong>5037</strong></td><td>✗ Not quasi-periodic</td></tr>
+<tr><td>w₂ = −1.277 + 0.127i</td><td>−189.58 − 475.91i</td><td>+29.27 + 376.79i</td><td><strong>5846</strong></td><td>✗ Not quasi-periodic</td></tr>
+</tbody></table></div>
+<p><strong>Conclusion:</strong> F is not a theta section. The lattice captures a zero-cloud geometry but not the function's multiplicative symmetry. The residuals (5037, 5846) are four orders of magnitude above any reasonable threshold, ruling out quasi-periodicity under the fitted lattice. This motivates studying the <em>modified</em> function F/θ_ref, where θ_ref is a reference theta function with the same lattice — the ratio might have a cleaner structure.</p>
+<hr>
+<h4 id="results-4-lattice-guided-resonance-continuation">4. Lattice-Guided Resonance Continuation</h4>
+<p><strong>Script:</strong> <code>scripts/analysis/resonance.py</code>
+<strong>Data:</strong> <code>outputs/runs/resonance/</code>, <code>outputs/runs/resonance_g2/</code></p>
+<p>Starting from 25 seed roots (5 per k ∈ {−2, −1, 0, +1, +2}), new candidate roots are proposed by translating seeds along ±w₁ and ±w₂, then revalidated with Newton refinement. Only analytically confirmed roots are kept.</p>
+<h5 id="results-generation-1">Generation 1</h5>
+<div class="table"><table>
+<thead><tr>
+<th>Metric</th>
+<th>Value</th>
+</tr></thead>
+<tbody>
+<tr><td>Seed roots</td><td>25</td></tr>
+<tr><td>Newly continued</td><td>41</td></tr>
+<tr><td>Total</td><td><strong>66</strong></td></tr>
+<tr><td>k range of continued roots</td><td>−9 to +7</td></tr>
+<tr><td>Seed lattice RMS</td><td>0.312</td></tr>
+<tr><td>Continued lattice RMS</td><td>0.443</td></tr>
+<tr><td>All lattice RMS</td><td>0.399</td></tr>
+</tbody></table></div>
+<h5 id="results-generation-2">Generation 2</h5>
+<div class="table"><table>
+<thead><tr>
+<th>Metric</th>
+<th>Value</th>
+</tr></thead>
+<tbody>
+<tr><td>Seed roots</td><td>25</td></tr>
+<tr><td>Newly continued</td><td>108</td></tr>
+<tr><td>Total</td><td><strong>133</strong></td></tr>
+<tr><td>k range</td><td>−21 to +15</td></tr>
+<tr><td>Continued lattice RMS</td><td>0.429</td></tr>
+<tr><td>All lattice RMS</td><td>0.410</td></tr>
+</tbody></table></div>
+<p>The lattice error does not decrease with continuation — continued roots sit further from lattice points than the original seeds (RMS 0.44 vs 0.31). This confirms that the lattice is a <em>proposal mechanism</em>, not an exact symmetry of the zero set. Despite this, the Newton solver's accept/reject rate is high enough that the continuation meaningfully expands the known resonance cloud.</p>
+<p><strong>Root distribution by k (generation 2, selected):</strong></p>
+<div class="table"><table>
+<thead><tr>
+<th>k</th>
+<th>Count</th>
+<th>k</th>
+<th>Count</th>
+</tr></thead>
+<tbody>
+<tr><td>−21</td><td>1</td><td>0</td><td>9</td></tr>
+<tr><td>−9</td><td>4</td><td>+4</td><td>9</td></tr>
+<tr><td>−7</td><td>5</td><td>+7</td><td>5</td></tr>
+<tr><td>−5</td><td>6</td><td>+9</td><td>4</td></tr>
+<tr><td>−3</td><td>9</td><td>+11</td><td>2</td></tr>
+<tr><td>−2</td><td>10</td><td>+15</td><td>1</td></tr>
+<tr><td>−1</td><td>10</td><td></td><td></td></tr>
+<tr><td>+1</td><td>10</td><td></td><td></td></tr>
+</tbody></table></div>
+<hr>
+<h4 id="results-5-sector-asymmetry-i2">5. Sector Asymmetry (I2)</h4>
+<p><strong>Script:</strong> <code>scripts/core/sector.py</code>, <code>scripts/analysis/dashboard.py</code>
+<strong>Data:</strong> <code>data/sectors.csv</code>, <code>reports/sectors.json</code>
+<strong>Figure:</strong> <code>outputs/figures/dashboard.png</code></p>
+<p>The sector asymmetry index I2(r) = (N_right − N_left) / N_total tracks how zeros distribute across the boundary Re(u) = ln 2. Sector counts from the direct scan (k ∈ {−2, −1, 0, +1, +2}):</p>
+<div class="table"><table>
+<thead><tr>
+<th>k</th>
+<th>Upper</th>
+<th>Lower</th>
+<th>Normalized imbalance</th>
+</tr></thead>
+<tbody>
+<tr><td>−2</td><td>2</td><td>3</td><td>−0.20 (lower-biased)</td></tr>
+<tr><td>−1</td><td>2</td><td>3</td><td>−0.20 (lower-biased)</td></tr>
+<tr><td>0</td><td>3</td><td>2</td><td>+0.20 (upper-biased)</td></tr>
+<tr><td>+1</td><td>3</td><td>2</td><td>+0.20 (upper-biased)</td></tr>
+<tr><td>+2</td><td>3</td><td>2</td><td>+0.20 (upper-biased)</td></tr>
+</tbody></table></div>
+<p>The <strong>sign of the imbalance flips at k = 0</strong>. Negative k levels (below the principal sheet) are lower-biased; non-negative k levels are upper-biased. This pattern is exact and symmetric in the scan range, suggesting it is a genuine structural feature rather than scan-window artifact.</p>
+<hr>
+<h4 id="results-6-perturbation-robustness-of-i2">6. Perturbation Robustness of I2</h4>
+<p><strong>Script:</strong> <code>scripts/analysis/interference.py</code>
+<strong>Data:</strong> <code>outputs/runs/interference/option_b_summary.json</code>
+<strong>Figure:</strong> <code>outputs/runs/interference/option_b_i2_delta_families.png</code></p>
+<p>Three perturbation families were applied to the Collatz gate G at amplitudes ε ∈ {−0.02, −0.01, 0, +0.01, +0.02}:</p>
+<ul>
+<li><strong>sin</strong> — additive sinusoidal modulation</li>
+<li><strong>cos</strong> — additive cosinusoidal modulation</li>
+<li><strong>local</strong> — exponentially decaying local bump</li>
+</ul>
+<p>For each family and each ε, I2^δ(r) was computed and compared against the unperturbed I2(r).</p>
+<div class="table"><table>
+<thead><tr>
+<th>Family</th>
+<th>Sign preserved (all ε)</th>
+<th>Max deviation from ε = 0</th>
+<th>Avg band width</th>
+</tr></thead>
+<tbody>
+<tr><td>sin</td><td><strong>Yes</strong> (ratio 1.0)</td><td>0.198 at r = 2.84</td><td>0.066</td></tr>
+<tr><td>cos</td><td><strong>Yes</strong> (ratio 1.0)</td><td>0.205 at r = 4.68</td><td>0.101</td></tr>
+<tr><td>local</td><td><strong>Yes</strong> (ratio 1.0)</td><td>0.046 at r = 4.32</td><td>0.022</td></tr>
+</tbody></table></div>
+<p>All three families preserve the sign of I2 at every r and every ε tested. The local perturbation has the smallest effect (max deviation 0.046), as expected — its support is spatially concentrated. The sin/cos families show larger deviations (up to ~0.20) but never flip the sign. <strong>The sign of I2 is a robust invariant</strong> of the Collatz gate, stable under the class of perturbations tested.</p>
+<hr>
+<h4 id="results-7-deficiency-spectrum">7. Deficiency Spectrum</h4>
+<p><strong>Script:</strong> <code>scripts/analysis/dashboard.py</code>
+<strong>Figure:</strong> <code>outputs/figures/dashboard.png</code> (Panel F)</p>
+<p>The Nevanlinna deficiency δ(a) = max(0, 1 − limsup_{r→∞} N(r,a)/T(r)) was estimated for probe values a ∈ {0, 1, −1, i, ∞}.</p>
+<div class="table"><table>
+<thead><tr>
+<th>a</th>
+<th>δ(a)</th>
+<th>Notes</th>
+</tr></thead>
+<tbody>
+<tr><td>0</td><td>(from scan)</td><td>Primary zero set</td></tr>
+<tr><td>1</td><td>(from scan)</td><td>a-point cloud</td></tr>
+<tr><td>−1</td><td>(from scan)</td><td>Requires exp(Ĥ) = 0; gate-2b rejects numerical artifacts</td></tr>
+<tr><td>i</td><td>(from scan)</td><td></td></tr>
+<tr><td>∞</td><td>1.0</td><td>Entire function — no poles</td></tr>
+</tbody></table></div>
+<p>The δ(∞) = 1.0 result is exact: F̂ is entire (no poles), so ∞ is fully deficient by definition.</p>
+<hr>
+<h4 id="results-summary-of-invariants">Summary of Invariants</h4>
+<div class="table"><table>
+<thead><tr>
+<th>Invariant</th>
+<th>Status</th>
+<th>Strength</th>
+</tr></thead>
+<tbody>
+<tr><td>Zero count per k level (= 17)</td><td>Consistent across k ∈ [−4, +4]</td><td>Strong (9 independent levels)</td></tr>
+<tr><td>Lattice structure in zero cloud</td><td>Present but noisy (RMS 0.256)</td><td>Moderate</td></tr>
+<tr><td>Quasi-periodicity of F</td><td><strong>Negative result</strong> — F is not a theta section</td><td>Definitive</td></tr>
+<tr><td>Sector imbalance sign-flip at k = 0</td><td>Consistent across scan</td><td>Strong</td></tr>
+<tr><td>Robustness of I2 sign under perturbation</td><td>Preserved across all tested families</td><td>Strong</td></tr>
+<tr><td>τ outside Bobenko rhombic range</td><td>Im(τ) = 0.560 &lt; 1/√3 ≈ 0.577</td><td>Noted</td></tr>
+</tbody></table></div>
+</div>
+</section>
+</main>
+<footer class="foot">
+<p>Static copy generated by <code>tools/build_repo_mirror.py</code> from the public repositories of <a href="https://github.com/EncapsulatorP">github.com/EncapsulatorP</a>. The text of each file is the repository's own.</p>
+</footer>
+</body>
+</html>

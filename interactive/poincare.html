@@ -8,15 +8,27 @@
   <meta name="description" content="Step through Gemini’s threshold return-map specimen: move vertically to F(x), horizontally to y=x, and follow each iterate in the orbit panel.">
   <link rel="icon" href="../assets/favicon-32.png">
   <link rel="stylesheet" href="shared.css?v=gemini-look-1">
-  <link rel="stylesheet" href="poincare.css?v=gemini-look-1">
+  <link rel="stylesheet" href="poincare.css?v=sweet-spots-1">
   <script src="runtime.js?v=gemini-look-1" defer></script>
-  <script src="poincare.js?v=gemini-look-1" defer></script>
+  <script src="poincare.js?v=sweet-spots-1" defer></script>
 </head>
 <body>
 <main class="ix-exhibit poincare">
   <header class="ix-header"><div><p class="ix-kicker">Interactive · Defined return-map specimen</p><h1>Poincaré return map &amp; cobweb</h1><p>Move vertically to F(x), then horizontally to y = x. The cobweb makes every iteration visible; the neighboring orbit panel shows the same sequence over time.</p></div><div class="ix-signature">Gemini<small>Poincaré map &amp; cobweb<br>Interactive concept · Atlas adaptation</small></div></header>
   <p class="ix-boundary"><strong>Claim boundary</strong>This is Gemini’s named Poincaré exhibit, presented as a defined threshold-map toy. A return map derived from a continuous physical system, a cosmological claim or a general stability theorem is still open.</p>
-  <section id="widget" aria-label="Poincaré return-map specimen controls and cobweb"></section>
+  <section id="widget" aria-label="Poincaré return-map specimen controls and cobweb">
+    <fieldset id="pc-sweet-spots" hidden>
+      <legend>Sweet spots</legend>
+      <p>Restore the raw orbit at λ = 0.85, threshold 2, shift 1 and 50 steps.</p>
+      <div class="pc-spot-buttons">
+        <button type="button" class="ix-button" data-x0="2.4">Late crossing <span>x₀ = 2.4</span></button>
+        <button type="button" class="ix-button" data-x0="4">One jump <span>x₀ = 4.0</span></button>
+        <button type="button" class="ix-button" data-x0="6.3">Two bursts <span>x₀ = 6.3</span></button>
+        <button type="button" class="ix-button" data-x0="8.5">High peak <span>x₀ = 8.5</span></button>
+      </div>
+      <datalist id="pc-seed-marks"></datalist>
+    </fieldset>
+  </section>
   <noscript><p>The interactive display requires JavaScript. With λ = 1, Vth = 2, shift = 1 and x₀ = 2, the raw orbit is 2 → 7 → 22 → 67 → 202; this finite display stops after recording 202.</p></noscript>
   <details class="ix-notes" open><summary>Map, cobweb &amp; source notes</summary>
     <p class="ix-equation">b(x) = ⌊λx / Vth⌋.<br>F(x) = λx/2 when b(x) is even;<br>F(x) = 3λx + Vshift when b(x) is odd.<br>x<sub>n+1</sub> = F(x<sub>n</sub>).</p>

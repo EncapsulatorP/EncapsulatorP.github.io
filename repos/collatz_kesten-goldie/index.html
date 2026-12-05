@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>collatz_kesten-goldie · repository mirror · EncapsulatorP</title>
+<meta name="description" content="Status as of 2026-05-02.">
+<meta name="mirror-source" content="collatz_kesten-goldie@791f509561d1d4cf77a471e94e808648741858ed">
+<meta name="mirror-fetched" content="2026-12-04">
+<link rel="canonical" href="https://encapsulatorp.github.io/repos/collatz_kesten-goldie/">
+<link rel="stylesheet" href="../mirror.css">
+</head>
+<body>
+<header class="top">
+<nav aria-label="Site"><a href="/">EncapsulatorP</a> · <a href="/repos/">Repository mirror</a> · <a href="/llms.txt">llms.txt</a></nav>
+</header>
+<main>
+
+<h1>collatz_kesten-goldie</h1>
+<dl class="meta">
+<dt>Source repository</dt><dd><a href="https://github.com/EncapsulatorP/collatz_kesten-goldie">https://github.com/EncapsulatorP/collatz_kesten-goldie</a></dd>
+<dt>Source commit</dt><dd><a href="https://github.com/EncapsulatorP/collatz_kesten-goldie/commit/791f509561d1d4cf77a471e94e808648741858ed"><code>791f509561d1d4cf77a471e94e808648741858ed</code></a></dd>
+<dt>Fetched</dt><dd>2026-12-04</dd>
+<dt>Files on this page</dt><dd><a href="#readme">README.md</a>, <a href="#results">results.md</a>, <a href="#plan">plan.md</a></dd>
+</dl>
+<section class="file" id="readme">
+<h2 class="file-name"><a href="https://github.com/EncapsulatorP/collatz_kesten-goldie/blob/791f509561d1d4cf77a471e94e808648741858ed/README.md">README.md</a></h2>
+<div class="md">
+<h3 id="readme-rboi-collatz-generalization-cross-check">RBOI Collatz Generalization Cross-Check</h3>
+<p>Status as of 2026-05-02.</p>
+<p>This repo scans several RBOI/Collatz-type cases through the affine recursions</p>
+<div class="math">$$
+\Delta_{n+1} = M_n \Delta_n + Q_n
+$$</div>
+<p>and compares the observed behavior against the Kesten-style regime picture:</p>
+<ul>
+<li>pinned: no genuine Pareto mechanism</li>
+<li>boundary/critical: onset behavior near <span class="math">$E[M] \approx 1$</span></li>
+<li>intermittent: genuine heavy-tail mechanism with <span class="math">$E[\log M] &lt; 0$</span> and <span class="math">$P(M &gt; 1) &gt; 0$</span></li>
+<li>explosive: no stationary regime</li>
+</ul>
+<h4 id="readme-current-conclusion">Current conclusion</h4>
+<p>The current numerical evidence supports the regime split.</p>
+<ul>
+<li>Canonical Collatz in SSI gauge behaves like a pinned/light-tail case, not a genuine Pareto tail. The Hill curve drifts strongly as the threshold changes.</li>
+<li>Canonical Collatz in raw gauge sits near the critical line with empirical <span class="math">$\kappa^*$</span> close to 1, but with visible finite-sample instability in the tail fit.</li>
+<li>A direct dependence-control test for canonical Collatz raw gauge does not yet show the dramatic separation one would want: both the shuffled-<span class="math">$K$</span> replay and the i.i.d. empirical-<span class="math">$K$</span> replay remain on a similar finite-horizon scale as the true-order path.</li>
+<li>7x+1 in SSI gauge is the cleanest positive check of the Kesten picture: the empirical tail exponent is almost exactly on top of theory.</li>
+<li>5x+1 in SSI gauge is intermittent/heavy-tail in the expected direction, but the empirical exponent is still materially below the geometric-law prediction.</li>
+<li>The explosive synthetic boundary remains a useful cautionary note: it produces a dramatic survival plot even though the regime is non-stationary.</li>
+</ul>
+<h4 id="readme-what-the-new-plots-show">What the new plots show</h4>
+<ul>
+<li><a href="https://github.com/EncapsulatorP/collatz_kesten-goldie/blob/791f509561d1d4cf77a471e94e808648741858ed/plots/hill_curves.png">plots/hill_curves.png</a>
+Stable Hill plateaus appear for genuine heavy-tail cases; strong drift flags fake Pareto behavior.</li>
+<li><a href="https://github.com/EncapsulatorP/collatz_kesten-goldie/blob/791f509561d1d4cf77a471e94e808648741858ed/plots/kappa_crosscheck.png">plots/kappa_crosscheck.png</a>
+Theory vs empirical <span class="math">$\kappa^*$</span> is very tight for 7x+1 SSI and the synthetic <span class="math">$r=6$</span> critical test, looser for 5x+1 SSI.</li>
+<li><a href="https://github.com/EncapsulatorP/collatz_kesten-goldie/blob/791f509561d1d4cf77a471e94e808648741858ed/plots/regime_summary.png">plots/regime_summary.png</a>
+A compact phase map using theory <span class="math">$E[M]$</span> on the x-axis and empirical <span class="math">$E[\log M]$</span> on the y-axis. The vertical line at <span class="math">$E[M]=1$</span> and horizontal line at <span class="math">$E[\log M]=0$</span> separate the cases in the expected way.</li>
+<li><a href="https://github.com/EncapsulatorP/collatz_kesten-goldie/blob/791f509561d1d4cf77a471e94e808648741858ed/plots/k_law_crosscheck.png">plots/k_law_crosscheck.png</a>
+The empirical <span class="math">$K$</span> distributions are all close to the geometric reference law <span class="math">$\mathrm{Geom}(1/2)$</span>. The total-variation gaps are small: about 0.017 for the two canonical Collatz cases and about 0.003 for the others.</li>
+<li><a href="https://github.com/EncapsulatorP/collatz_kesten-goldie/blob/791f509561d1d4cf77a471e94e808648741858ed/plots/dependence_collatz_raw_shuffle.png">plots/dependence_collatz_raw_shuffle.png</a>
+True-order raw-gauge Collatz is compared against two dependence controls that preserve the empirical marginal <span class="math">$K$</span> law: a permutation of the observed <span class="math">$K$</span> sequence and i.i.d. resampling from the empirical <span class="math">$K$</span> multiset. On the current horizon, neither control shows a clean rapid blow-up relative to the true path.</li>
+<li><a href="https://github.com/EncapsulatorP/collatz_kesten-goldie/blob/791f509561d1d4cf77a471e94e808648741858ed/plots/survival_explosive_boundary.png">plots/survival_explosive_boundary.png</a>
+Keep this as a warning example. A visually dramatic log-log survival curve does not by itself certify a valid stationary Pareto regime.</li>
+</ul>
+<h4 id="readme-main-read-of-the-evidence">Main read of the evidence</h4>
+<p>The direct <span class="math">$K$</span>-law comparison is important. Right now it suggests that the main qualitative regime picture is not being driven by a gross failure of the geometric <span class="math">$K$</span> marginal. Even the real RBOI cases remain fairly close to the geometric reference. That means the remaining mismatch for 5x+1 SSI is more likely due to one of these:</p>
+<ul>
+<li>finite-sample tail estimation error</li>
+<li>slow approach to the asymptotic tail regime</li>
+<li>dependence structure in the <span class="math">$K_n$</span> sequence, rather than the one-step marginal alone</li>
+<li>sensitivity to the additive driver or burn-in settings</li>
+</ul>
+<p>The new dependence-control test sharpens one point: preserving only the empirical marginal <span class="math">$K$</span> law is not enough, by itself, to produce an obvious finite-horizon divergence in the canonical raw-gauge 3x+1 experiment. That does not rule out a genuine dependence effect, but it does rule out the strongest easy version of the claim on this setup.</p>
+<h4 id="readme-files">Files</h4>
+<ul>
+<li><a href="https://github.com/EncapsulatorP/collatz_kesten-goldie/blob/791f509561d1d4cf77a471e94e808648741858ed/rboi_kesten_scanner.py">rboi_kesten_scanner.py</a>: main scanner and plot generator</li>
+<li><a href="https://github.com/EncapsulatorP/collatz_kesten-goldie/blob/791f509561d1d4cf77a471e94e808648741858ed/scan_results.csv">scan_results.csv</a>: compact table of current cases</li>
+<li><a href="https://github.com/EncapsulatorP/collatz_kesten-goldie/blob/791f509561d1d4cf77a471e94e808648741858ed/scan_results.txt">scan_results.txt</a>: full formatted output</li>
+<li><a href="https://github.com/EncapsulatorP/collatz_kesten-goldie/blob/791f509561d1d4cf77a471e94e808648741858ed/plots">plots</a>: generated figures</li>
+</ul>
+<h4 id="readme-how-to-rerun">How to rerun</h4>
+<p>From this directory:</p>
+<pre><code class="language-powershell">python .\rboi_kesten_scanner.py</code></pre>
+<p>The script refreshes the text/CSV outputs and regenerates the plots.</p>
+<h4 id="readme-best-next-step-tomorrow">Best next step tomorrow</h4>
+<p>If the goal is to test the generalization more sharply, the next step should be to check dependence, not just marginals.</p>
+<p>Suggested order:</p>
+<ol>
+<li>Add autocorrelation or transition diagnostics for the observed <span class="math">$K_n$</span> sequence in the real RBOI cases.</li>
+<li>Extend the dependence test to longer horizons and block-preserving null models, since simple shuffle and i.i.d. empirical-<span class="math">$K$</span> controls do not yet separate from the true-order path.</li>
+<li>Re-estimate tails with larger samples or threshold-stability diagnostics for 5x+1 SSI.</li>
+<li>Test whether changing the additive driver <span class="math">$Q_n$</span> changes only pre-asymptotic shape or also distorts the inferred tail exponent.</li>
+</ol>
+</div>
+</section>
+<section class="file" id="results">
+<h2 class="file-name"><a href="https://github.com/EncapsulatorP/collatz_kesten-goldie/blob/791f509561d1d4cf77a471e94e808648741858ed/results.md">results.md</a></h2>
+<div class="md">
+<h3 id="results-scan-results-key-conclusions-and-next-steps">Scan Results: Key Conclusions and Next Steps</h3>
+<p>Generated from <code>scan_results.txt</code> / <code>scan_results.csv</code> — run date 2026-06-08.</p>
+<hr>
+<h4 id="results-numerical-results-by-case">Numerical results by case</h4>
+<div class="table"><table>
+<thead><tr>
+<th>Case</th>
+<th>Theory E[M]</th>
+<th>Emp. E[log M]</th>
+<th>kappa*_theory</th>
+<th>kappa*_emp</th>
+<th>Regime</th>
+</tr></thead>
+<tbody>
+<tr><td>Canonical 3x+1, SSI gauge</td><td>0.500</td><td>−0.979</td><td>—</td><td>—</td><td>pinned (fake Pareto)</td></tr>
+<tr><td>Canonical 3x+1, raw gauge</td><td>1.000</td><td>−0.285</td><td>1.000</td><td>1.028</td><td>critical</td></tr>
+<tr><td>SSI r=6 synthetic</td><td>1.000</td><td>−0.285</td><td>1.000</td><td>0.995</td><td>critical</td></tr>
+<tr><td>5x+1, SSI gauge</td><td>0.833</td><td>−0.528</td><td>2.764</td><td>2.434</td><td>intermittent</td></tr>
+<tr><td>7x+1, SSI gauge</td><td>1.167</td><td>−0.134</td><td>0.343</td><td>0.345</td><td>intermittent</td></tr>
+<tr><td>boundary: M_max=1 (r=4 SSI)</td><td>0.667</td><td>−0.690</td><td>—</td><td>—</td><td>boundary</td></tr>
+<tr><td>explosive boundary (r=8 SSI)</td><td>1.333</td><td>+0.003</td><td>—</td><td>—</td><td>explosive</td></tr>
+<tr><td>5x+1, raw gauge</td><td>1.667</td><td>+0.165</td><td>—</td><td>—</td><td>explosive</td></tr>
+</tbody></table></div>
+<hr>
+<h4 id="results-key-conclusions">Key conclusions</h4>
+<p><strong>1. The regime picture holds across all 8 cases.</strong>
+Every case falls in the correct quadrant of the (theory E[M], empirical E[log M]) plane. The vertical line at E[M]=1 and horizontal line at E[log M]=0 separate the regimes cleanly, as predicted by the affine residual theory.</p>
+<p><strong>2. Canonical 3x+1 SSI is firmly pinned — not a Pareto tail.</strong>
+E[M]=0.50, E[log M]=−0.98. The Hill curve drifts from kappa≈9.4 at k=0.1% to kappa≈4.2 at k=10%, a strong fake-Pareto signature. There is no Kesten mechanism here.</p>
+<p><strong>3. Canonical 3x+1 raw gauge sits exactly on the critical line.</strong>
+Theory kappa*=1.00, empirical 1.03 (3% above). The Hill curve is noisy (range 0.84–1.39), consistent with log-corrections expected at E[M]=1. The SSI r=6 synthetic case at the same coordinates serves as an iid-K control: its Hill plateau is flat at 1.00 with only 0.5% error, confirming the solver is correct and the noise in the real-orbit case is finite-sample and/or dependence-driven.</p>
+<p><strong>4. 7x+1 SSI is the strongest Kesten confirmation.</strong>
+kappa*_theory=0.343 vs kappa*_emp=0.345 — 0.5% relative error. The Hill curve is stable from k=2% to k=10%. This is the cleanest empirical validation of the Kesten-Goldie tail exponent in the scanner.</p>
+<p><strong>5. 5x+1 SSI is intermittent but the kappa* estimate is 12% below theory.</strong>
+kappa*_theory=2.764, kappa*_emp=2.434. The Hill curve drifts from 2.46 to 2.06 as the threshold rises, suggesting the asymptotic Pareto regime has not been reached. The mismatch is unresolved: it could be finite-sample bias, slow tail convergence, or dependence structure in K_n.</p>
+<p><strong>6. The dependence test is inconclusive at the current horizon.</strong>
+On a 240k-step path for 3x+1 raw gauge, shuffling K or resampling iid from the empirical K marginal does not produce dramatically different behavior from the true-order path (shuffled-K median p99 is 89% of true, iid-K is 86%). This rules out the simplest marginal-only claim but leaves dependence via block structure unmeasured.</p>
+<hr>
+<h4 id="results-open-questions">Open questions</h4>
+<div class="table"><table>
+<thead><tr>
+<th>Question</th>
+<th>Evidence state</th>
+</tr></thead>
+<tbody>
+<tr><td>Does K_n satisfy exponential φ-mixing (Lemma B prerequisite)?</td><td>Unmeasured</td></tr>
+<tr><td>Is the 5x+1 SSI kappa* gap finite-sample bias or genuine model mismatch?</td><td>Unresolved</td></tr>
+<tr><td>Does the critical regime produce the predicted log-corrections?</td><td>Not tested</td></tr>
+<tr><td>Does block structure in K_n separate from the true path?</td><td>Not tested (only full shuffle tried)</td></tr>
+<tr><td>Do the inverse-branch constraints (Lemma 7) hold empirically for 3x+1?</td><td>Not verified</td></tr>
+</tbody></table></div>
+<hr>
+<h4 id="results-critical-next-steps">Critical next steps</h4>
+<p>Ordered by priority from <a href="https://github.com/EncapsulatorP/collatz_kesten-goldie/blob/791f509561d1d4cf77a471e94e808648741858ed/plan.md">plan.md</a>:</p>
+<h5 id="results-step-1--autocorrelation-and-φ-mixing-diagnostics-priority-1-low-effort">Step 1 — Autocorrelation and φ-mixing diagnostics <em>(Priority 1, low effort)</em></h5>
+<p>Add <code>autocorr_K</code> and <code>estimate_mixing_rate</code> to <code>scan_rboi</code>. Report the estimated decay rate λ in <code>scan_results.csv</code>.</p>
+<p><strong>Connects to:</strong> Lemma B (subgaussian bound) requires exponential φ-mixing with rate λ &lt; 1. Currently this condition is assumed, not verified. For 7x+1 SSI, λ should be well below 1 and stable across seeds. For 3x+1 raw gauge, measuring λ will clarify whether dependence can account for the noisy Hill curve.</p>
+<h5 id="results-step-3--exact-critical-q-per-gauge-priority-2-low-effort">Step 3 — Exact critical q* per gauge <em>(Priority 2, low effort)</em></h5>
+<p>Implement <code>critical_q_star(a, i) = (a − i) / (a − 1)</code> from Lemma 5 and add <code>q_star</code> to <code>MLawTheory</code>. Update <code>classify_regime</code> to use it instead of the heuristic <code>abs(E[M]−1) &lt; tol</code>.</p>
+<p><strong>Connects to:</strong> For 3x+1 raw gauge, q*=0.5 exactly matches the geometric default, so the case should self-classify as critical with zero tolerance. For SSI gauges, q* is negative (always pinned), resolving the classifier inconsistency.</p>
+<h5 id="results-step-5--threshold-stability-scan-for-5x1-ssi-priority-3-low-effort">Step 5 — Threshold-stability scan for 5x+1 SSI <em>(Priority 3, low effort)</em></h5>
+<p>Fit <code>pareto_alpha</code> at quantile thresholds 0.90–0.99. A flat curve means the estimate is stable; a drifting curve means the tail regime has not been reached. Increase n_samples for this case from 400k to 1M.</p>
+<p><strong>Connects to:</strong> Directly diagnoses whether the 12% kappa* gap is a threshold-selection artefact or something deeper. This is the fastest way to settle that open question.</p>
+<h5 id="results-step-2--block-preserving-null-model-priority-4-medium-effort">Step 2 — Block-preserving null model <em>(Priority 4, medium effort)</em></h5>
+<p>Add <code>block_shuffle_K(K, block_size, rng)</code> to the dependence experiment. Plot as a third control band alongside full-shuffle and iid-K.</p>
+<p><strong>Connects to:</strong> If block-shuffle separates from the true-order path more cleanly than full-shuffle, it confirms that local run structure (autocorrelation within blocks) carries the dependence signal — addressing the Step 1 mixing question from the empirical side.</p>
+<h5 id="results-step-4--inverse-branch-enumeration-priority-5-lowmedium-effort">Step 4 — Inverse branch enumeration <em>(Priority 5, low–medium effort)</em></h5>
+<p>Add <code>inverse_branches(r, b, i, m)</code> and <code>verify_lemma7()</code>. Run once in <code>main()</code> and print pass/fail.</p>
+<p><strong>Connects to:</strong> Verifies the combinatorial structure of the classical 3x+1 map independently of the stochastic model. Multiples of 3 should have empty inverse-branch lists (Lemma 7 claim), checkable on the first 10k odd integers.</p>
+<h5 id="results-step-6--modular-pyramid-diagnostics-priority-6-high-effort">Step 6 — Modular pyramid diagnostics <em>(Priority 6, high effort)</em></h5>
+<p>Add residue-count vector, Newton prefactor, and simplex scatter plot. Extend <code>default_grid</code> with a mod-3 synthetic case.</p>
+<p><strong>Connects to:</strong> Generalizes the entire framework beyond binary collapse. The Newton prefactor for classical m=2 Collatz should reduce to 3^{k_1}/2^k (Corollary 3.1), providing a consistency check before generalizing.</p>
+<hr>
+<h4 id="results-summary-map">Summary map</h4>
+<div class="table"><table>
+<thead><tr>
+<th>Conclusion</th>
+<th>Open question it raises</th>
+<th>Closed by</th>
+</tr></thead>
+<tbody>
+<tr><td>3x+1 raw = critical, Hill noisy</td><td>K_n φ-mixing not measured</td><td>Step 1</td></tr>
+<tr><td>Classifier uses heuristic E[M]~1</td><td>Replace with exact q*</td><td>Step 3</td></tr>
+<tr><td>5x+1 SSI kappa* 12% below theory</td><td>Finite-sample or structure?</td><td>Step 5</td></tr>
+<tr><td>Dependence test inconclusive</td><td>Block structure effect?</td><td>Step 2</td></tr>
+<tr><td>No inverse-branch verification</td><td>Tree structure correct?</td><td>Step 4</td></tr>
+<tr><td>Scanner hardcoded to binary collapse</td><td>Can it generalize?</td><td>Step 6</td></tr>
+</tbody></table></div>
+</div>
+</section>
+<section class="file" id="plan">
+<h2 class="file-name"><a href="https://github.com/EncapsulatorP/collatz_kesten-goldie/blob/791f509561d1d4cf77a471e94e808648741858ed/plan.md">plan.md</a></h2>
+<div class="md">
+<h3 id="plan-enhancement-plan-rboi_kesten_scannerpy">Enhancement Plan: rboi_kesten_scanner.py</h3>
+<p>Derived from <code>docs/</code> against the current scanner (2026-06-05).</p>
+<hr>
+<h4 id="plan-background">Background</h4>
+<p>The scanner implements the affine residual recursion</p>
+<pre><code>Delta_{n+1} = M_n * Delta_n + Q_n</code></pre>
+<p>for RBOI/Collatz-type systems and classifies cases into the Kesten regime picture
+(pinned / boundary / critical / intermittent / explosive).</p>
+<p>The five docs in <code>docs/</code> introduce theory and structures not yet reflected in the code.
+Each step below closes one of those gaps.</p>
+<hr>
+<h4 id="plan-step-1--autocorrelation-and-φ-mixing-diagnostics-for-k_n">Step 1 — Autocorrelation and φ-mixing diagnostics for K_n</h4>
+<p><strong>Source:</strong> <code>docs/lemma_B_bounded.pdf</code> Definition 4, Lemma 1</p>
+<p><strong>Gap:</strong> The subgaussian bound (Lemma B) requires the valuation process <code>K_n</code> to be
+exponentially φ-mixing with rate λ &lt; 1. The scanner never measures or reports this.</p>
+<p><strong>Changes to <code>rboi_kesten_scanner.py</code>:</strong></p>
+<ul>
+<li><p>Add <code>autocorr_K(K: np.ndarray, max_lag: int) -&gt; np.ndarray</code>
+Returns the lag-k sample autocorrelation of the K sequence for k = 1 … max_lag.</p></li>
+<li><p>Add <code>estimate_mixing_rate(autocorr: np.ndarray) -&gt; float</code>
+Fits a log-linear decay to the autocorrelation envelope and returns the estimated
+rate λ (slope of log|autocorr| vs lag). A value &lt; 1 supports the exponential mixing
+hypothesis of Definition 4.</p></li>
+<li><p>Wire both into <code>scan_rboi</code>: call after the simulation, store results in <code>ScanResult</code>,
+print in <code>format_result</code>, and add a <code>lambda_est</code> column to <code>scan_results.csv</code>.</p></li>
+</ul>
+<p><strong>Acceptance check:</strong> For 7x+1 SSI (cleanest Kesten case) the estimated λ should be
+noticeably below 1 and stable across seeds.</p>
+<hr>
+<h4 id="plan-step-2--block-preserving-null-model-for-the-dependence-test">Step 2 — Block-preserving null model for the dependence test</h4>
+<p><strong>Source:</strong> README "Best next step" item 2; <code>docs/generalized collatz.pdf</code></p>
+<p><strong>Gap:</strong> <code>run_collatz_dependence_experiment</code> only uses full random shuffle and i.i.d.
+resampling. These controls do not preserve local run structure. The README explicitly
+asks for block-preserving null models.</p>
+<p><strong>Changes to <code>rboi_kesten_scanner.py</code>:</strong></p>
+<ul>
+<li><p>Add <code>block_shuffle_K(K: np.ndarray, block_size: int, rng) -&gt; np.ndarray</code>
+Partitions K into non-overlapping blocks of length <code>block_size</code>, permutes the blocks
+randomly, and concatenates. Preserves within-block autocorrelation while destroying
+long-range order.</p></li>
+<li><p>Add <code>n_block_shuffles: int = 8</code> and <code>block_size: int = 500</code> parameters to
+<code>run_collatz_dependence_experiment</code>.</p></li>
+<li><p>Compute and store <code>block_shuffled_tracks</code> alongside <code>shuffled_tracks</code> and
+<code>iid_tracks</code> in <code>DependenceExperiment</code>.</p></li>
+<li><p>Extend <code>format_dependence_experiment</code> and <code>plot_dependence_experiment</code> to include
+the block-shuffle band as a third control series.</p></li>
+</ul>
+<p><strong>Acceptance check:</strong> If block-shuffle tracks separate from true-order tracks more
+cleanly than random-shuffle tracks do, it confirms that local run structure carries
+the dependence signal.</p>
+<hr>
+<h4 id="plan-step-3--critical-surface-q-per-normalization-gauge">Step 3 — Critical surface q* per normalization gauge</h4>
+<p><strong>Source:</strong> <code>docs/generalized collatz.pdf</code> Lemma 5</p>
+<p><strong>Gap:</strong> <code>classify_regime</code> uses a flat <code>abs(E[M] - 1) &lt; crit_tol</code> heuristic. Lemma 5
+derives the exact critical value of the geometric parameter q as a function of the
+gauge factor <code>a</code> and collapse base <code>i</code>:</p>
+<pre><code>q* = (a - i) / (a - 1)</code></pre>
+<p>Raw classical (a=3, i=2) gives q*=1/2. SSI classical (a=3/2, i=2) gives q*&lt;0,
+meaning the SSI gauge is always pinned — consistent with scan results.</p>
+<p><strong>Changes to <code>rboi_kesten_scanner.py</code>:</strong></p>
+<ul>
+<li><p>Add <code>critical_q_star(a: float, i: float) -&gt; Optional[float]</code>
+Returns q* = (a - i) / (a - 1) when a &gt; 1 and 0 &lt; q* &lt; 1, else None.</p></li>
+<li><p>Add <code>q_star</code> field to <code>MLawTheory</code> dataclass.</p></li>
+<li><p>Populate it in <code>m_law_theory_geometric</code> and print in <code>format_result</code>.</p></li>
+<li><p>Update <code>classify_regime</code>: replace the raw <code>E[M] ~ 1</code> check with a comparison of
+the simulation's empirical q against q* when q* is not None.</p></li>
+</ul>
+<p><strong>Acceptance check:</strong> For raw 3x+1, q* = 0.5 should match the geometric default and
+the case should still classify as critical.</p>
+<hr>
+<h4 id="plan-step-4--inverse-branch-enumeration">Step 4 — Inverse branch enumeration</h4>
+<p><strong>Source:</strong> <code>docs/generalized collatz.pdf</code> Lemmas 6 and 7</p>
+<p><strong>Gap:</strong> No inverse-branch analysis exists. The docs prove that preimages of
+<code>T_{r,b,o,i}</code> form an affine IFS with a known arithmetic structure (Lemma 6) and
+that for classical parameters multiples of 3 have no odd predecessors (Lemma 7).</p>
+<p><strong>Changes to <code>rboi_kesten_scanner.py</code>:</strong></p>
+<ul>
+<li><p>Add <code>inverse_branches(r: int, b: int, i: int, m: int, max_k: int = 20) -&gt; list[int]</code>
+Enumerates admissible branch indices k &gt;= 1 where i^k * m - b is divisible by r
+and gcd((i^k * m - b) // r, i) == 1. Returns the list of preimage values.</p></li>
+<li><p>Add <code>verify_lemma7() -&gt; dict</code>
+Checks a sample of odd integers m modulo 3:</p>
+<ul>
+<li>m ≡ 0 (mod 3): expects empty inverse branch list (leaf).</li>
+<li>m ≡ 1 (mod 3): expects only even branch indices.</li>
+<li>m ≡ 2 (mod 3): expects only odd branch indices.
+Returns a pass/fail dict.</li>
+</ul></li>
+<li><p>Call <code>verify_lemma7</code> once in <code>main()</code> and print the result.</p></li>
+</ul>
+<p><strong>Acceptance check:</strong> <code>verify_lemma7</code> should return all-pass for the first 10 000 odd
+integers.</p>
+<hr>
+<h4 id="plan-step-5--threshold-stability-scan-for-5x1-ssi">Step 5 — Threshold-stability scan for 5x+1 SSI</h4>
+<p><strong>Source:</strong> README item 3; <code>docs/generalized collatz.pdf</code> (intermittency section)</p>
+<p><strong>Gap:</strong> The 5x+1 SSI empirical kappa* sits materially below theory. It is not yet
+clear whether this is finite-sample bias, slow approach to the asymptotic tail, or
+genuine model mismatch.</p>
+<p><strong>Changes to <code>rboi_kesten_scanner.py</code>:</strong></p>
+<ul>
+<li><p>Add <code>threshold_stability_scan(samples: np.ndarray,
+quantiles: Sequence[float] = (0.90, 0.92, 0.94, 0.96, 0.97, 0.98, 0.99)
+) -&gt; list[tuple[float, float]]</code>
+Calls <code>fit_gamma_pareto</code> at each tail quantile threshold and returns
+(quantile, pareto_alpha) pairs.</p></li>
+<li><p>Add a dedicated plot <code>plot_threshold_stability</code> that draws pareto_alpha vs
+tail-quantile for the 5x+1 SSI case. A flat curve means the estimate is stable; a
+drifting curve means the sample is too small or the tail is not yet Pareto.</p></li>
+<li><p>Increase the default <code>n_samples</code> for the (5, 1, "ssi", "rboi") grid entry from
+400 000 to 1 000 000.</p></li>
+</ul>
+<p><strong>Acceptance check:</strong> The stability curve should show clearly whether the mismatch
+persists as the threshold rises or collapses to the theoretical value.</p>
+<hr>
+<h4 id="plan-step-6--residue-count-vector-and-modular-pyramid-diagnostics">Step 6 — Residue-count vector and modular pyramid diagnostics</h4>
+<p><strong>Source:</strong> <code>docs/modular_pyramid.pdf</code> Definitions 2.1–2.2, Propositions 3.1–3.2;
+<code>docs/piecewise_endomorphisms.pdf</code> §3</p>
+<p><strong>Gap:</strong> The scanner is hardcoded to the binary collapse base i=2. The modular pyramid
+framework covers arbitrary modulus m &gt;= 2. The residue-count vector k = (k_0,...,k_{m-1})
+is the load-bearing combinatorial invariant (Pascal layer = multinomial coefficients,
+Newton layer = value-growth factor).</p>
+<p><strong>Changes to <code>rboi_kesten_scanner.py</code>:</strong></p>
+<ul>
+<li><p>Add <code>residue_count_vector(orbit: list[int], m: int) -&gt; np.ndarray</code>
+Returns the histogram of residues r = x mod m over the orbit.</p></li>
+<li><p>Add <code>newton_prefactor(k: np.ndarray, a_r: np.ndarray,
+m: int, c_r: np.ndarray) -&gt; float</code>
+Computes the multiplicative value-growth factor from Proposition 3.2 eq. (6):
+<code>prod_r (a_r / m^{c_r})^{k_r}</code>.</p></li>
+<li><p>Add <code>plot_simplex_position(orbits: list, m: int, output_path: Path)</code>
+For m=3, projects each orbit's residue-count vector onto the 2-simplex and plots
+a scatter of orbit positions. Orbits drifting toward the k_1-dominated face
+correspond to the expansion regime; those near the k_0 vertex are contracting.</p></li>
+<li><p>Extend <code>default_grid</code> with at least one m=3 synthetic case to exercise the new code.</p></li>
+</ul>
+<p><strong>Acceptance check:</strong> For classical m=2 Collatz, the Newton prefactor reduces to
+3^{k_1} / 2^k (Corollary 3.1 of <code>modular_pyramid.pdf</code>), which matches the existing
+M_max formula in <code>m_law_theory_geometric</code>.</p>
+<hr>
+<h4 id="plan-implementation-order">Implementation order</h4>
+<div class="table"><table>
+<thead><tr>
+<th>Priority</th>
+<th>Step</th>
+<th>Effort</th>
+<th>Answers</th>
+</tr></thead>
+<tbody>
+<tr><td>1</td><td>Step 1 – autocorrelation / mixing</td><td>Low</td><td>README item 1; lemma_B_bounded §1</td></tr>
+<tr><td>2</td><td>Step 3 – critical q* per gauge</td><td>Low</td><td>generalized_collatz Lemma 5</td></tr>
+<tr><td>3</td><td>Step 4 – inverse branches</td><td>Low–Medium</td><td>generalized_collatz Lemmas 6–7</td></tr>
+<tr><td>4</td><td>Step 2 – block-preserving null</td><td>Medium</td><td>README item 2</td></tr>
+<tr><td>5</td><td>Step 5 – threshold stability 5x+1</td><td>Low</td><td>README item 3</td></tr>
+<tr><td>6</td><td>Step 6 – modular pyramid</td><td>High</td><td>modular_pyramid + piecewise_endomorphisms</td></tr>
+</tbody></table></div>
+<p>Steps 1–5 all land inside the existing <code>rboi_kesten_scanner.py</code> with no new files.
+Step 6 is the largest scope extension and may warrant a separate module
+<code>modular_pyramid.py</code> once the core scanner enhancements are stable.</p>
+<hr>
+<h4 id="plan-files-affected">Files affected</h4>
+<div class="table"><table>
+<thead><tr>
+<th>File</th>
+<th>Change</th>
+</tr></thead>
+<tbody>
+<tr><td><code>rboi_kesten_scanner.py</code></td><td>All steps 1–5; step 6 core functions</td></tr>
+<tr><td><code>modular_pyramid.py</code> (new, step 6 only)</td><td>Residue-count, Newton prefactor, simplex plot</td></tr>
+<tr><td><code>scan_results.csv</code></td><td>New columns: <code>lambda_est</code>, <code>q_star</code>, <code>lemma7_pass</code></td></tr>
+<tr><td><code>plots/</code></td><td>New: <code>threshold_stability_5x1_ssi.png</code>, <code>dependence_block_shuffle.png</code>, <code>simplex_m3.png</code></td></tr>
+</tbody></table></div>
+</div>
+</section>
+</main>
+<footer class="foot">
+<p>Static copy generated by <code>tools/build_repo_mirror.py</code> from the public repositories of <a href="https://github.com/EncapsulatorP">github.com/EncapsulatorP</a>. The text of each file is the repository's own.</p>
+</footer>
+</body>
+</html>
