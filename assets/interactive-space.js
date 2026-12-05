@@ -37,7 +37,7 @@
     head.append(sourceTrail);
     const tabs = el('div', 'is-topics'); tabs.setAttribute('role', 'tablist'); tabs.setAttribute('aria-label', 'Interactive topics');
     const panel = el('section', 'is-selected'); panel.id = prefix + '-panel'; panel.setAttribute('role', 'tabpanel');
-    const picker = el('label', 'is-topic-picker', 'Choose a topic'), pickerSelect = el('select');
+    const picker = el('label', 'is-topic-picker', 'Switch exhibit'), pickerSelect = el('select');
     pickerSelect.setAttribute('aria-label', 'Interactive topic'); pickerSelect.setAttribute('aria-controls', panel.id);
     topics.forEach(topic => { const option = el('option', '', topic.title); option.value = topic.id; pickerSelect.append(option); });
     pickerSelect.addEventListener('change', () => { const topic = topics.find(item => item.id === pickerSelect.value); if (topic) choose(topic, true); });
@@ -48,14 +48,16 @@
     links.append(exhibitLink, roomLink, sourceLink);
     const frameHost = el('div', 'is-frame-host'), placeholder = el('p', 'is-placeholder', 'The selected exhibit loads when this room is visible.');
     // The exhibit comes first: its title, then the live view, then the claim boundary and links.
-    frameHost.append(placeholder); panel.append(overview, frameHost, boundary, links);
+    frameHost.append(placeholder); panel.append(overview, boundary, links, frameHost);
     const ledger = el('details', 'is-ledger'); ledger.append(el('summary', '', 'Source ledger · what was preserved, corrected and consolidated'));
     ledger.append(el('p', '', 'Fourteen supplied HTML exports contain eleven distinct source widgets, including the recovered standalone complex-tetration and Recamán-obstruction explorers. Nine sources are presented in ten views: the Poincaré cobweb and the compact threshold view share one source. Repeated torus and helix exports were consolidated.'));
     ledger.append(el('p', '', 'The visible concepts, original parameter ranges and topic logic remain Gemini’s contributions. The Atlas adaptation restores the red holes and energy readouts, adds explicit cobweb stepping, and strengthens the torus overlap. Numerical corrections are documented beside each exhibit. The coordinate-only twisted Recamán alternative remains in the inventory; the burst/Poisson widget remains withheld because its “High fit” label was not a valid fit test.'));
     const ledgerLinks = el('div', 'is-links'), notes = el('a', '', 'Adaptation notes ↗'), manifest = el('a', '', 'Complete source inventory ↗');
     notes.href = new URL('../atlas/gemini-interactive-notes.md', base).href; manifest.href = new URL('sources.json', base).href; ledgerLinks.append(notes, manifest); ledger.append(ledgerLinks);
-    // The topic menu sits under the live exhibit, so the first screen shows a moving view, not a list.
-    mount.replaceChildren(head, panel, picker, tabs, ledger);
+    // Keep discovery and mathematical context ahead of the live instrument.
+    const catalogue = el('details', 'is-catalogue');
+    catalogue.append(el('summary', '', 'Browse all ' + topics.length + ' exhibits'), tabs);
+    mount.replaceChildren(head, picker, catalogue, panel, ledger);
 
     function visible() { return inViewport && !document.hidden && mount.getClientRects().length > 0 && !document.querySelector('dialog[open]'); }
     function tellFrame(active) { if (frame?.contentWindow) frame.contentWindow.postMessage({ type: 'atlas-interactive-visibility', active }, location.origin); }
@@ -76,7 +78,7 @@
       button.setAttribute('role', 'tab'); button.setAttribute('aria-controls', panel.id);
       const glyph = el('span', 'is-glyph', topic.glyph); glyph.setAttribute('aria-hidden', 'true');
       button.append(glyph, el('strong', '', topic.title), el('small', '', topic.label));
-      button.addEventListener('click', () => choose(topic, true));
+      button.addEventListener('click', () => { choose(topic, true); catalogue.open = false; pickerSelect.focus({ preventScroll: true }); });
       button.addEventListener('keydown', event => {
         const next = event.key === 'ArrowRight' || event.key === 'ArrowDown' ? (index + 1) % topics.length : event.key === 'ArrowLeft' || event.key === 'ArrowUp' ? (index - 1 + topics.length) % topics.length : event.key === 'Home' ? 0 : event.key === 'End' ? topics.length - 1 : null;
         if (next === null) return; event.preventDefault(); choose(topics[next], true); buttons.get(topics[next].id).focus();
@@ -86,7 +88,7 @@
       const changed = selected.id !== topic.id; selected = topic;
       pickerSelect.value = topic.id;
       buttons.forEach((button, id) => { const current = id === topic.id; button.setAttribute('aria-selected', String(current)); button.tabIndex = current ? 0 : -1; });
-      panel.setAttribute('aria-labelledby', prefix + '-' + topic.id); title.textContent = topic.title; evidence.textContent = topic.label; description.textContent = topic.summary;
+      title.id = prefix + '-title'; panel.setAttribute('aria-labelledby', title.id); title.textContent = topic.title; evidence.textContent = topic.label; description.textContent = topic.summary;
       signature.replaceChildren(el('span', '', (topic.author || 'Gemini') + ' · ' + topic.title), el('small', '', 'Interactive concept · Atlas adaptation'));
       boundary.replaceChildren(el('strong', '', 'Claim boundary. '), document.createTextNode(topic.boundary));
       exhibitLink.href = new URL(topic.id + '.html', base).href;
