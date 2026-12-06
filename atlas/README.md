@@ -12,7 +12,7 @@ Research direction and original explorations: Zolton / EncapsulatorP. Recovery, 
 
 Exact entries contain an identity or a written argument under stated assumptions. Finite-depth observations concern the displayed construction and cutoff. Reported computations retain their original provenance and are not described as reruns. Exploratory constructions and conjectural directions include the next concrete question. Classical identities are credited as mathematical background; no priority claim follows from inclusion.
 
-Exact identity / written proof: 28 | Finite-depth observation: 4 | Reported computation: 1 | Conjectural direction: 2 | Exploratory construction: 9 | Research tooling: 2
+Exact identity / written proof: 29 | Finite-depth observation: 4 | Reported computation: 1 | Conjectural direction: 2 | Exploratory construction: 9 | Research tooling: 2
 
 ## Navigate
 
@@ -62,6 +62,7 @@ Exact identity / written proof: 28 | Finite-depth observation: 4 | Reported comp
 - [Does the arithmetic score survive its controls?](#prime-polarity)
 - [Give a promising statement a precise next proof](#validatron)
 - [Recamán · around the gaps](#recaman-finite-gaps)
+- [A shear changes the frame, not the Grassmannian shadow](#grassmannian-shear-invariance)
 
 <a id="omega-stability"></a>
 ## Omega Stability · the connected thread
@@ -250,7 +251,7 @@ Re s > 1/2 ⇔ |w| < 1
 
 Comparing |s−2|² and |s+1|² gives the half-plane/disk equivalence. The inverse sends w = 0 to s = 2, where beta takes Catalan’s constant G.
 
-Using beta’s functional equation and zero symmetry, zero-freeness of the open disk is equivalent to the critical-line assertion for beta’s nontrivial zeros. This is the Riemann hypothesis for L(s, χ₄), not a proof and not the ordinary zeta hypothesis.
+Using beta’s functional equation and zero symmetry, zero-freeness of the open disk is equivalent to the critical-line assertion for beta’s nontrivial zeros. This is the Riemann hypothesis for L(s, χ₄), still open, and distinct from the ordinary zeta hypothesis.
 
 A related weighted Gauss construction satisfies (L_t 1)(0) = β(2t) in its absolute-convergence domain. One vanishing evaluation is different from a vanishing operator determinant.
 
@@ -730,7 +731,7 @@ For positive real logarithms, subtract their arguments multiplicatively: log_b((
 
 The project applies it to the depth-three tower c^(c^(c^(2z))). Its recorded sweep at z = 1, 1.01 ≤ c ≤ 2.5, attained its smallest absolute remainder at the upper endpoint; this is a finite sweep result.
 
-The exact transport equation and the sweep observation are separate pieces of evidence. A selected endpoint does not establish a universal preferred constant.
+The exact transport equation and the sweep observation are separate pieces of evidence. A selected endpoint may hint at a universal preferred constant; showing one is still open.
 
 **Next experiment or question.** Compare exact transported perturbations against direct high-precision evaluation and the first-order product of derivatives.
 
@@ -949,7 +950,7 @@ For j<k, the displayed value is odd. Applying the shortcut odd branch gives 3^(j
 
 At k=5 the values are 31,47,71,107,161,242. At the end of the k-step flight the orbit reaches 3^k−1.
 
-These counts use the shortcut map, unlike the standard-map 111-update count for seed 27 elsewhere in the atlas. The formula says nothing by itself about the subsequent stopping time.
+These counts use the shortcut map, unlike the standard-map 111-update count for seed 27 elsewhere in the atlas. The subsequent stopping time is a separate question, still open to study.
 
 **Next experiment or question.** Formalize the finite-flight induction and compare the next valuation v₂(3^k−1) across k.
 
@@ -1085,7 +1086,7 @@ Under the chosen geometric comparison P(K = k) = 2^(−k), k ≥ 1, E log M = lo
 
 The saved empirical κ is computed from the sampled multipliers by solving mean(M_i^κ) = 1. It is different from a fitted tail exponent. For 7x+1 SSI, the geometric-law root, sample-moment root and top-5% tail fit are 0.3429, 0.3447 and 0.3417; for 5x+1 SSI they are 2.7635, 2.4342 and 2.2193. These original outputs were not rerun for this edition.
 
-The saved canonical raw-gauge dependence controls remain on a similar finite-horizon scale after shuffling or iid resampling of K. A stationary-law conclusion for deterministic Collatz dynamics still requires a justified probabilistic model and its hypotheses; the finite comparison alone does not establish them.
+The saved canonical raw-gauge dependence controls remain on a similar finite-horizon scale after shuffling or iid resampling of K. A stationary-law conclusion for deterministic Collatz dynamics still requires a justified probabilistic model and its hypotheses; the finite comparison may suggest them, and proving them is the open step.
 
 **Next experiment or question.** Preserve all three exponent diagnostics, compare thresholds and horizons, and test dependence and restart sensitivity while retaining the original trajectories.
 
@@ -1120,7 +1121,7 @@ Specify the support and the treatment of the filtering primes themselves. A prod
 
 Surviving numbers can still be composite. Even if R_k(N) is positive, the surviving pair must be shown to be prime; increasing the filter changes the quantity under study.
 
-The recovered thread proposed studying this leakage and the needed lower bound. No uniform Goldbach bound is established by the filter definition.
+The recovered thread proposed studying this leakage and the needed lower bound. A uniform Goldbach bound is still open beyond the filter definition.
 
 **Next experiment or question.** Measure survivor pairs and genuine prime pairs separately, then state a quantitative leakage bound that would be sufficient.
 
@@ -1151,7 +1152,7 @@ An inverse branch is allowed only when it produces a positive odd integer with t
 
 The recovered proposal organizes admissible branches modulo 2^a3^b and seeks weighted composition operators, nuclearity, trace expansions and compatible Fredholm determinants.
 
-The function space, weights and compatibility maps remain part of the proof task. A finite automaton or formal determinant notation does not establish the behavior of all integer orbits.
+The function space, weights and compatibility maps remain part of the proof task. A finite automaton or formal determinant notation may hint at the behavior of all integer orbits; proving it is still open.
 
 **Next experiment or question.** Start with one finite modulus and a specified function space; prove the operator and trace identities before taking a hierarchy limit.
 
@@ -1241,7 +1242,7 @@ C(z) = [2+7z−(2+5z)cos(πz)]/4
 
 The model file defines the effective base and its tanh phase and paired terms. The logarithm branch, reset rule, escape threshold and iteration count are part of an experiment’s definition.
 
-A point that survives N steps supplies finite-time evidence. It does not establish an infinitely bounded orbit. Escape sectors and phase fringes are useful numerical observables when settings remain attached.
+A point that survives N steps supplies finite-time evidence. It may suggest an infinitely bounded orbit; proving one is still open. Escape sectors and phase fringes are useful numerical observables when settings remain attached.
 
 The exact integer spine and the conjugate-pair cancellation provide two independent controls for interpreting changes in the image.
 
@@ -1540,6 +1541,42 @@ Bernardo Recamán Santos is credited for the sequence. Gemini is credited beside
 - [Visual provenance and independent checks](https://github.com/EncapsulatorP/EncapsulatorP.github.io/blob/main/atlas/recaman-visual-notes.md)
 
 **Related:** [representation-study](#representation-study)
+
+<a id="grassmannian-shear-invariance"></a>
+## A shear changes the frame, not the Grassmannian shadow
+
+**Exact identity / written proof · Dynamics & geometry**
+
+*Origin: Alpha-decoupling and prime towers · Gemini / EncapsulatorP · 1 December 2026*
+
+A determinant-one shear preserves the exterior product of two spanning vectors. For centered inverse arithmetic flights, the dyadic log correction supplies the geometric opening.
+
+```text
+u = Hk, v = H log n, H = I − 11ᵀ/4
+u ∧ (v + εu) = u ∧ v = Hk ∧ Hr
+p₁₂p₃₄ − p₁₃p₂₄ + p₁₄p₂₃ = 0
+r(k) = log(1 − 2^(−k)/137)
+```
+
+**Why follow it.** Separate intrinsic subspace geometry from affine and framed data, then explore genuinely nonlinear positional deformations.
+
+For independent vectors u,v in ℝ⁴ and any real ε, bilinearity and u ∧ u = 0 give the shear identity. The six Plücker coordinates are unchanged, so the projective plane is unchanged.
+
+For four distinct positive odd exponents, nₖ = (137·2ᵏ−1)/3 and log nₖ = log(137/3) + k log 2 + r(k). Mean-centering removes the constant and wedging with Hk removes the linear term. Strict concavity of r as a real function of k ensures independence for distinct exponents.
+
+Both centered vectors lie in the three-dimensional sum-zero hyperplane; the resulting plane lies in Gr(2,3) inside Gr(2,4). The affine lift retains the logarithmic anchor and frame slope separately.
+
+The exact convergent expansion is r(k) = −Σⱼ≥₁ 2^(−jk)/(j·137ʲ). The reciprocal alpha expansion is α = (1/137) Σⱼ≥₀(−ε)ʲ for ε=(α⁻¹−137)/137 and |ε|<1.
+
+**Next experiment or question.** Compare nonlinear dyadic and triadic perturbations, principal-angle trajectories and ranked geometric shadows; construct analogous observables for Newton triangulation.
+
+**Sources**
+
+- [Grassmannian research collection](https://encapsulatorp.github.io/atlas/grassmannian-moonshine.html)
+- [Alpha-decoupling and ranked prime towers](https://encapsulatorp.github.io/atlas/grassmannian-alpha.html)
+- [Four-dimensional inverse-flight laboratory](https://encapsulatorp.github.io/atlas/grassmannian-inverse-flights.html)
+
+**Related:** [logarithmic-transport](#logarithmic-transport) · [determinant-towers](#determinant-towers)
 
 ---
 

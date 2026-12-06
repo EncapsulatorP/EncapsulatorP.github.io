@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import datetime as dt
 import html
+import json
 import pathlib
 import re
 
@@ -19,7 +20,7 @@ EXCLUDE_FILES = {"404.html", "paper-atlas-preview.html", "reading-room-preview.h
 
 # Rooms that live on the home page as hash routes.
 HOME_ROOMS = [
-    ("Research atlas", "#atlas", "The orbital entrance to all 46 entries"),
+    ("Research atlas", "#atlas", "The orbital entrance to all {entries} entries"),
     ("Goldbach observatory", "#goldbach", "Every unordered prime pair for an even sum"),
     ("Collatz", "#collatz", "Integer flights and the complex Metamorphoses"),
     ("Towers", "#towers", "Sign-flipping power towers, two phase limits"),
@@ -82,10 +83,10 @@ def build():
                 grouped[name].append((url, title))
                 break
 
-    import json
+    entry_count = len(json.loads((ROOT / "atlas/catalog.json").read_text())["entries"])
     data = {
         "titles": {"/" + u: t for u, t in pages},
-        "rooms": [{"title": t, "path": "/" + h, "note": d} for t, h, d in HOME_ROOMS],
+        "rooms": [{"title": t, "path": "/" + h, "note": d.format(entries=entry_count)} for t, h, d in HOME_ROOMS],
         "groups": {name: ["/" + u for u, _ in items] for name, items in grouped.items() if items},
     }
     data["titles"]["/"] = "Home"

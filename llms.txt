@@ -6,7 +6,7 @@ The pages under /repos/ are static, JavaScript-free copies of the README.md, res
 
 ## Site
 
-- [Home](https://encapsulatorp.github.io/): Explore EncapsulatorP’s research atlas: Omega Stability, prime pairs, recursive towers, complex worlds and 45 source-linked mathematical threads.
+- [Home](https://encapsulatorp.github.io/): Explore EncapsulatorP’s research atlas: Omega Stability, prime pairs, recursive towers, complex worlds and 47 source-linked mathematical threads.
 - [Research atlas](https://encapsulatorp.github.io/atlas/README.html): The complete EncapsulatorP research atlas: all 47 entries, equations, evidence labels and sources, with Zyntalic reading and animated GIF export.
 - [Lemmas](https://encapsulatorp.github.io/lemmas/LEMMAS.md): Exact, elementary statements used on the site (Treasures 001–004). Notation: μ is the Möbius function; Ω(n) counts prime factors with multiplicity.
 - [Evidence index](https://encapsulatorp.github.io/evidence/): A compact evidence index: exact claims, asymptotics, counterexamples, finite computations and their verification boundaries.

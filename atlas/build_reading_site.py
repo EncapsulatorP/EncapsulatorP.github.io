@@ -22,6 +22,7 @@ def main():
     if args.runner:
         language.extend(["--runner", str(args.runner)])
     subprocess.run(language, cwd=ROOT, check=True)
+    subprocess.run([sys.executable, str(ROOT / "tools/build_ask_index.py")], cwd=ROOT, check=True)
     subprocess.run([sys.executable, str(ROOT / "atlas/verify_html_semantics.py")], cwd=ROOT, check=True)
 
 
