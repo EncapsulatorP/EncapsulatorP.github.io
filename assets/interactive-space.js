@@ -56,7 +56,7 @@
     previous.addEventListener('click', () => step(-1)); next.addEventListener('click', () => step(1));
 
     const overview = el('div', 'is-overview'), copy = el('div'), title = el('h3'), evidence = el('p', 'is-evidence'), description = el('p', 'is-description'), signature = el('p', 'is-signature');
-    copy.append(evidence, title, description); overview.append(copy, signature);
+    copy.append(evidence, title, description); overview.append(copy, signature); description.tabIndex = 0; description.setAttribute('role', 'button'); description.setAttribute('aria-expanded', 'false'); const toggleDescription = () => description.setAttribute('aria-expanded', String(description.classList.toggle('is-open'))); description.addEventListener('click', toggleDescription); description.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); toggleDescription(); } });
     const boundary = el('p', 'is-boundary'), links = el('div', 'is-links'), exhibitLink = el('a', '', 'Open this exhibit on its own ↗'), roomLink = el('a'), sourceLink = el('a', '', 'Gemini’s original topic script ↗');
     links.append(exhibitLink, roomLink, sourceLink);
     const frameHost = el('div', 'is-frame-host'), placeholder = el('p', 'is-placeholder', 'The selected exhibit loads when this room is visible.');

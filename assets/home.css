@@ -992,7 +992,7 @@ footer{background:var(--blk);color:var(--paper);padding:52px 0 60px}
 .is-overview h3{font-size:19px;margin:0;order:1}
 .is-evidence{margin:0;order:2}
 .is-description{order:3;flex:1 1 100%;font-size:12.5px;line-height:1.5;max-width:none;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
-.is-description:hover,.is-description:focus{-webkit-line-clamp:unset}
+.is-description{cursor:pointer}.is-description:hover,.is-description:focus,.is-description:focus-visible,.is-description.is-open{-webkit-line-clamp:unset}
 .is-signature{font-size:14px;white-space:nowrap}.is-signature small{display:none}
 .is-frame-host{margin-top:8px}
 .is-more{margin-top:26px;padding-top:18px;border-top:1px solid var(--is-line)}
