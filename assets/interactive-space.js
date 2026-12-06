@@ -35,11 +35,11 @@
     const head = el('header', 'is-heading'), kicker = el('p', 'is-kicker', 'Interactive · Gemini’s contributions');
     head.append(kicker, el('h2', '', 'One question. A world to move.'), el('p', 'is-intro', 'Fourteen interactive views: eleven recovered from Gemini’s supplied visualizations, plus the zeta branching kernel as a live iterated map, twin primes seated on a torus, and Goldbach involutions on a torus that becomes a Klein bottle. Move through complex towers, red Recamán holes, prime energies and visible iteration. Each topic keeps its original idea and a clear claim boundary.'));
     const featured = el('div', 'is-featured'); featured.setAttribute('aria-label', 'Start here');
-    featured.append(el('p', 'is-featured-title', 'Start here · the newest worlds'));
+    featured.append(el('p', 'is-featured-title', 'The newest worlds'));
     const featuredRow = el('div', 'is-featured-row'), featuredButtons = new Map();
     featuredPicks.forEach(([id, hook]) => { const topic = topics.find(item => item.id === id); if (!topic) return; const card = el('button', 'is-feature'); card.type = 'button'; card.append(el('span', 'is-feature-glyph', topic.glyph), el('strong', '', topic.title), el('small', '', hook)); card.addEventListener('click', () => choose(topic, true, true)); featuredButtons.set(id, card); featuredRow.append(card); });
     const duels = el('a', 'is-feature is-feature-link'); duels.href = new URL('../treasure-hunt/swallow-duels/', base).href; duels.append(el('span', 'is-feature-glyph', '(p, p+2) ⚔'), el('strong', '', 'The swallow duels ↗'), el('small', '', 'Treasure Hunt game: twin-prime swallows duel on the same surface')); featuredRow.append(duels);
-    featured.append(featuredRow); head.insertBefore(featured, head.lastChild);
+    featured.append(featuredRow); const intro = head.lastChild; intro.remove(); const more = el('div', 'is-more'); more.append(featured, intro);
     const panel = el('section', 'is-selected'); panel.id = prefix + '-panel'; panel.setAttribute('role', 'tabpanel');
 
     // The topic bar stays on screen: choosing a topic never needs a scroll.
@@ -72,7 +72,7 @@
     notes.href = new URL('../atlas/gemini-interactive-notes.md', base).href; manifest.href = new URL('sources.json', base).href; periodThree.href = new URL('logistic-period-three.html', base).href; ledgerLinks.append(notes, manifest, periodThree); ledger.append(ledgerLinks);
     // A full index of the views sits under the exhibit; picking one there returns to the view.
     const indexTitle = el('p', 'is-index-title', 'All ' + topics.length + ' views'), cards = el('div', 'is-topics');
-    mount.replaceChildren(head, bar, panel, indexTitle, cards, ledger);
+    mount.replaceChildren(head, bar, panel, more, indexTitle, cards, ledger);
 
     function visible() { return inViewport && !document.hidden && mount.getClientRects().length > 0 && !document.querySelector('dialog[open]'); }
     function tellFrame(active) { if (frame?.contentWindow) frame.contentWindow.postMessage({ type: 'atlas-interactive-visibility', active }, location.origin); }
