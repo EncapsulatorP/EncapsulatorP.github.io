@@ -101,6 +101,27 @@
   const tableHost = document.createElement('div'); tableHost.className = 'ix-table-host'; tableHost.tabIndex = 0;
   tableHost.setAttribute('role', 'region'); tableHost.setAttribute('aria-label', 'Finite orbit values and branch decisions');
   ledger.append(summary, tableHost); document.getElementById('widget').append(ledger);
+  const spots = document.getElementById('pc-sweet-spots');
+  const spotButtons = spots?.querySelectorAll('button[data-x0]') || [];
+  const seedSlider = document.getElementById('control-x0');
+  const seedMarks = document.getElementById('pc-seed-marks');
+  for (const button of spotButtons) {
+    const x0 = Number(button.dataset.x0);
+    seedMarks.append(new Option(button.textContent, String(x0)));
+    button.addEventListener('click', () => loadParams({ ...DEFAULTS, x0 }));
+  }
+  if (spots) spots.hidden = false;
+
+  function syncSweetSpots() {
+    if (!spots) return; // A cached exhibit can still use the original controls.
+    const baseline = state.mode === RAW && PARAM_KEYS.every(key => key === 'x0' || state[key] === DEFAULTS[key]);
+    if (baseline) seedSlider.setAttribute('list', seedMarks.id);
+    else seedSlider.removeAttribute('list');
+    for (const button of spotButtons) {
+      button.setAttribute('aria-pressed', String(baseline && state.x0 === Number(button.dataset.x0)));
+    }
+  }
+
   const format = value => Number.isFinite(value) ? Number(value.toPrecision(6)).toString() : String(value);
 
   function params() { return Object.fromEntries(PARAM_KEYS.map(key => [key, state[key]])); }
@@ -153,7 +174,7 @@
     modeNote.dataset.capped = String(state.mode === CAPPED);
     modeNote.textContent = state.mode === CAPPED ? `Original capped replay: xₙ₊₁ = min(F(xₙ), 100). ${run.cappedSteps} values are capped in this finite run; this changes the recurrence.` :
       'Raw recurrence: record the first x > 100, then stop. The cutoff is a viewing rule.';
-    updateLedger(); updateReadout();
+    syncSweetSpots(); updateLedger(); updateReadout();
   }
   state._subscribe(key => {
     if (applying) return;
@@ -268,5 +289,8 @@
     applying = true; state.position = next.position; state.play = next.playing; applying = false; updateReadout();
   });
   modeNote.textContent = 'Raw recurrence: record the first x > 100, then stop. The cutoff is a viewing rule.';
-  updateLedger(); updateReadout();
+  const requestedSpot = new URLSearchParams(location.search).get('spot');
+  const initialSpot = Array.from(spotButtons).find(button => button.dataset.x0 === requestedSpot);
+  if (initialSpot) loadParams({ ...DEFAULTS, x0: Number(initialSpot.dataset.x0) });
+  else { syncSweetSpots(); updateLedger(); updateReadout(); }
 }());
