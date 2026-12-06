@@ -7,6 +7,7 @@
   <title>Goldbach involutions · twin-prime origami swallows on T² → K² · EncapsulatorP</title>
   <meta name="description" content="The Goldbach involution p → 2N − p as the gluing that turns a torus into a Klein bottle: twin-prime origami swallows meet their partners as the shape morphs, with exact pattern checks for every even number to 5000.">
   <link rel="icon" href="../assets/favicon-32.png">
+  <script src="fit.js?v=fit-1" defer></script>
   <script src="goldbach-involutions.js?v=goldbach-1" defer></script>
   <style>
     /* =========================================================================
@@ -170,7 +171,7 @@
     .viewport-stage {
       position: relative;
       width: 100%;
-      height: clamp(390px, 58vh, 600px);
+      height: clamp(300px, calc(var(--ix-fit, 66vh) - 76px), 600px);
       background: radial-gradient(circle at 50% 45%, #ffffff 0%, #f4f5fa 100%);
       touch-action: none;
       cursor: grab;
