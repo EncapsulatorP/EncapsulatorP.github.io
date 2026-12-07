@@ -60,6 +60,7 @@
     const boundary = el('p', 'is-boundary'), links = el('div', 'is-links'), exhibitLink = el('a', '', 'Open this exhibit on its own ↗'), roomLink = el('a'), sourceLink = el('a', '', 'Gemini’s original topic script ↗');
     links.append(exhibitLink, roomLink, sourceLink);
     const frameHost = el('div', 'is-frame-host'), placeholder = el('p', 'is-placeholder', 'The selected exhibit loads when this room is visible.');
+    let frameUnavailable = false;
     frameHost.append(placeholder); panel.append(overview, frameHost, boundary, links);
     const ledger = el('details', 'is-ledger'); ledger.append(el('summary', '', 'Source ledger · what was preserved, corrected and consolidated'));
     ledger.append(el('p', '', 'Fourteen supplied HTML exports contain eleven distinct source widgets, including the recovered standalone complex-tetration and Recamán-obstruction explorers. Nine sources are presented in ten views: the Poincaré cobweb and the compact threshold view share one source. Repeated torus and helix exports were consolidated.'));
@@ -91,12 +92,45 @@
       mount.style.setProperty('--is-top', pinnedTop() + 'px');
       if (frame?.contentWindow) frame.contentWindow.postMessage({ type: 'atlas-interactive-viewport', height: fitHeight() }, location.origin);
     }
+    function resizeFrame(height) {
+      frame.style.height = Math.max(420, height) + 'px';
+      frameHost.style.minHeight = '';
+    }
     function ensureFrame() {
-      if (frame || !visible()) return;
-      frame = el('iframe', 'is-frame'); frame.title = (selected.author || 'Gemini') + ' · ' + selected.title;
-      frame.setAttribute('sandbox', 'allow-scripts allow-same-origin'); frame.setAttribute('loading', 'lazy');
-      frame.src = new URL(selected.id + '.html?v=fit-1', base).href;
-      frame.addEventListener('load', () => { tellViewport(); tellFrame(visible()); }); frameHost.replaceChildren(frame);
+      if (frame || frameUnavailable || !visible()) return;
+      const source = new URL(selected.id + '.html?v=fit-1', base);
+      const exhibit = el('iframe', 'is-frame');
+      exhibit.title = (selected.author || 'Gemini') + ' · ' + selected.title;
+      exhibit.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-top-navigation-by-user-activation');
+      exhibit.style.display = 'none';
+      exhibit.src = source.href;
+      exhibit.addEventListener('load', () => {
+        if (exhibit !== frame) return;
+        const exhibitDocument = exhibit.contentDocument;
+        if (exhibitDocument?.location.pathname !== source.pathname ||
+            !exhibitDocument.querySelector('main.ix-exhibit, .app-shell > .lab-header')) {
+          frameUnavailable = true;
+          frame = null;
+          const directLink = el('a', '', 'Open the exhibit on its own');
+          directLink.href = exhibitLink.href;
+          const notice = el('p', 'is-placeholder', 'The exhibit could not load here. ');
+          notice.append(directLink, '.');
+          frameHost.style.minHeight = '';
+          frameHost.replaceChildren(notice);
+          return;
+        }
+        // Keep site pages out of the exhibit frame. Local anchor jumps stay in the exhibit.
+        exhibitDocument.querySelectorAll('a[href]:not([target]):not([download])').forEach(link => {
+          if (!link.getAttribute('href').startsWith('#')) link.target = '_top';
+        });
+        placeholder.remove();
+        exhibit.style.display = '';
+        resizeFrame(Math.ceil(exhibitDocument.body.getBoundingClientRect().height) + 2);
+        tellViewport();
+        tellFrame(visible());
+      });
+      frame = exhibit;
+      frameHost.replaceChildren(placeholder, exhibit);
     }
     function syncVisibility() {
       const active = visible(); if (active) ensureFrame();
@@ -137,10 +171,10 @@
       exhibitLink.href = new URL(topic.id + '.html', base).href;
       roomLink.href = topic.roomHref || new URL('../index.html' + topic.room, base).href; roomLink.textContent = topic.roomLabel + ' ↗';
       sourceLink.href = topic.sourceHref || new URL('sources/gemini-' + topic.id + '-original.js.txt', base).href; sourceLink.textContent = topic.sourceLabel || 'Gemini’s original topic script ↗';
-      if (changed && frame) {
+      if (changed || (fromUser && frameUnavailable)) {
         // Hold the space while the next exhibit loads, so the page does not jump.
-        frameHost.style.minHeight = frame.offsetHeight + 'px';
-        frame.remove(); frame = null; frameHost.replaceChildren(placeholder); lastActive = null;
+        if (frame?.offsetHeight) frameHost.style.minHeight = frame.offsetHeight + 'px';
+        frame = null; frameUnavailable = false; frameHost.replaceChildren(placeholder); lastActive = null;
       }
       if (updateAddress) {
         const url = new URL(location.href);
@@ -153,7 +187,7 @@
     window.addEventListener('message', event => {
       if (!frame || event.source !== frame.contentWindow || event.origin !== location.origin) return;
       if (event.data?.type === 'atlas-interactive-ready') { tellViewport(); tellFrame(visible()); }
-      if (event.data?.type === 'atlas-interactive-size' && Number.isFinite(event.data.height)) { frame.style.height = Math.max(420, Math.min(2600, event.data.height)) + 'px'; frameHost.style.minHeight = ''; }
+      if (frame.style.display !== 'none' && event.data?.type === 'atlas-interactive-size' && Number.isFinite(event.data.height)) resizeFrame(event.data.height);
     });
     const observer = new MutationObserver(syncVisibility), page = mount.closest('.page');
     if (page) observer.observe(page, { attributes: true, attributeFilter: ['hidden', 'class', 'style'] });
