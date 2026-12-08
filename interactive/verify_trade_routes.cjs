@@ -2,7 +2,7 @@
 const assert = require('assert'), fs = require('fs'), path = require('path');
 const src = fs.readFileSync(path.join(__dirname, 'trade-routes.js'), 'utf8');
 const math = src.slice(src.indexOf('/*MATH-BEGIN*/'), src.indexOf('/*MATH-END*/')), M = {};
-new Function('M', math + ';Object.assign(M,{hilbertCell,FLIPS,route,PORTS,neighbours,closes,closingFlips,tessellation,place,routeMetrics,DINNER_RIM,DINNER_RIM13,dinnerGuests,ring,isLength,embed,normElement,candidates,ROUTE_LIBRARY,bestRoutes,KNOWN_MAX});')(M);
+new Function('M', math + ';Object.assign(M,{hilbertCell,FLIPS,route,PORTS,neighbours,closes,closingFlips,tessellation,place,routeMetrics,DINNER_RIM,DINNER_RIM13,dinnerGuests,ring,isLength,embed,normElement,candidates,ROUTE_LIBRARY,bestRoutes,KNOWN_MAX,skipChords,sailWindow,portsOnShape});')(M);
 const port = id => M.PORTS.find(p => p.id === id);
 // the route: every cell once, side-by-side moves, corner to corner along the bottom, for every flip
 for (let k = 1; k <= 6; k++) for (const fl of M.FLIPS) {
@@ -49,6 +49,14 @@ const U = n => Object.fromEntries(M.ROUTE_LIBRARY.map(e => { const r = M.bestRou
 for (let n = 3; n <= 21; n++) { const best = Math.max(...Object.values(U(n)).map(v => v[0])); assert.ok(best <= M.KNOWN_MAX[n - 1]); if (n <= 8) assert.strictEqual(best, M.KNOWN_MAX[n - 1]); if (n === 21) assert.strictEqual(best, 47); }
 { const a = U(30), b = U(50), c = U(100), d = U(150); assert.deepStrictEqual([a.triT, a.z12[0], a.gridT], [[81, 7], 81, [68, 5]]); assert.deepStrictEqual([b.z12[0], b.triT], [170, [168, 7]]);
   assert.deepStrictEqual([c.triT, c.z12[0], c.gridT, c.line[0]], [[413, 7], 344, [300, 5], 99]); assert.deepStrictEqual([d.triT, d.gridT], [[669, 7], [500, 25]]); }
+// routes from n − 1 to n + 2: skip chords and port windows
+{ const C = k => { const c = M.skipChords(port('fermat'), k, M.FLIPS[0], 2); assert.strictEqual(c.counts[1] + c.counts[5] + c.counts[9], c.total); return [c.counts[9], c.counts[5], c.counts[1], c.total]; };
+  assert.deepStrictEqual(C(4), [4, 168, 81, 253]); assert.deepStrictEqual(C(6), [68, 2728, 1297, 4093]);
+  for (const fl of M.FLIPS) assert.deepStrictEqual(Object.values(M.skipChords(port('torus'), 4, fl, 2).counts), [81, 168, 4]);   // flips keep the counts
+  const ratio = id => (100 * M.skipChords(port(id), 4, M.FLIPS[0], 2).ratio).toFixed(1);
+  assert.deepStrictEqual(['fermat', 'torus', 'klein', 'mobius', 'drum', 'top', 'dinner', 'dinner13', 'funnel'].map(ratio), ['60.2', '64.1', '61.3', '70.6', '67.8', '61.9', '61.9', '61.8', '61.5']);
+  const W = id => M.sailWindow(port(id), 4, M.FLIPS[0], 2, 24, 0.45).map(x => { assert.strictEqual(x.pts.length, x.m); for (const [i, j] of x.edges) assert.ok(Math.hypot(...x.pts[i].p.map((c, q) => c - x.pts[j].p[q])) <= 0.45); return x.routes; });
+  assert.deepStrictEqual(W('fermat'), [7, 26, 9, 6]); assert.deepStrictEqual(W('torus'), [17, 26, 17, 22]); assert.deepStrictEqual(W('klein'), [22, 42, 19, 34]); assert.deepStrictEqual(W('mobius'), [29, 45, 38, 41]); assert.deepStrictEqual(W('drum'), [21, 22, 23, 22]); }
 // lag 13: rim on the ring of five odd steps in thirteen
 assert.strictEqual(M.DINNER_RIM13.toFixed(3), '0.077'); assert.deepStrictEqual(T('dinner13'), T('top'));
 { const rim = M.place(port('dinner13'), 0.3, 0.5, 2); assert.ok(Math.abs(rim[1] - M.DINNER_RIM13) < 1e-12 && Math.abs(Math.hypot(rim[0], rim[1], rim[2]) - 1) < 1e-12);

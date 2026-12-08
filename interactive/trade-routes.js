@@ -148,6 +148,20 @@ function buildRoutes(entry, n, T) {
 function bestRoutes(entry, n) { let best = null; for (const T of entry.scales) { const r = buildRoutes(entry, n, T); if (!best || r.edges.length > best.edges.length) best = r; } return best; }
 // Exact maxima u(n) for n = 1..21 (Alexeev, Mixon and Parshall; OEIS A186705).
 const KNOWN_MAX = [0, 1, 3, 5, 7, 9, 12, 14, 18, 20, 23, 27, 30, 33, 37, 41, 43, 46, 50, 54, 57];
+// ---- Routes from n − 1 to n + 2, two readings.
+// (a) Skip chords: for every step n of the Hilbert route, the straight chord from cell n − 1 to cell n + 2 (three steps on).
+//     On the flat map its squared length is 1 (a U-turn), 5 (one corner) or 9 (straight on). On a shape the chord is taken in 3D.
+function skipChords(port, k, flip, n) {
+  const N = 1 << k, cells = route(k, flip), P = cells.map(c => place(port, (c[0] + 0.5) / N, (c[1] + 0.5) / N, n)), counts = { 1: 0, 5: 0, 9: 0 }; let chord = 0, path = 0;
+  const d = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+  for (let i = 0; i + 3 < cells.length; i++) { counts[(cells[i + 3][0] - cells[i][0]) ** 2 + (cells[i + 3][1] - cells[i][1]) ** 2]++; chord += d(P[i], P[i + 3]); path += d(P[i], P[i + 1]) + d(P[i + 1], P[i + 2]) + d(P[i + 2], P[i + 3]); }
+  return { counts, total: cells.length - 3, ratio: chord / path };
+}
+// (b) Port counts: m ports spaced evenly along the route on the shape, joined when their straight 3D distance is at most one
+//     day's sail d. Compared for m = n − 1, n, n + 1, n + 2.
+function portsOnShape(port, k, flip, n, m) { const N = 1 << k, cells = route(k, flip), L = cells.length, out = []; for (let j = 0; j < m; j++) { const c = cells[Math.min(L - 1, Math.floor((j + 0.5) * L / m))]; out.push({ uv: [(c[0] + 0.5) / N, (c[1] + 0.5) / N], p: place(port, (c[0] + 0.5) / N, (c[1] + 0.5) / N, n) }); } return out; }
+function sailRoutes(pts, d) { const E = []; for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) if (Math.hypot(pts[i].p[0] - pts[j].p[0], pts[i].p[1] - pts[j].p[1], pts[i].p[2] - pts[j].p[2]) <= d) E.push([i, j]); return E; }
+function sailWindow(port, k, flip, n, ports, d) { return [ports - 1, ports, ports + 1, ports + 2].map(m => { const pts = portsOnShape(port, k, flip, n, m), E = sailRoutes(pts, d), deg = pts.map(() => 0); for (const [i, j] of E) { deg[i]++; deg[j]++; } return { m, pts, edges: E, routes: E.length, lonely: deg.filter(v => v === 0).length }; }); }
 /*MATH-END*/
 
 const $ = id => document.getElementById(id), canvas = $('trCanvas'), ctx = canvas.getContext('2d'), stage = $('trStage'), lab = $('tr-lab');
@@ -156,7 +170,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const C = { blue: [40, 76, 173], violet: [108, 70, 196], pink: [224, 69, 127], amber: [238, 154, 18], sky: [47, 143, 216], ink: '#18243a', mut: '#525c74', line: '#dde2ef' }, RAMP = [C.blue, C.violet, C.pink, C.amber];
 const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`, hex = c => '#' + c.map(v => v.toString(16).padStart(2, '0')).join('');
 const ramp = f => { const g = Math.min(0.9999, Math.max(0, f)) * (RAMP.length - 1), i = Math.floor(g), u = g - i; return RAMP[i].map((v, j) => Math.round(v + u * (RAMP[i + 1][j] - v))); };
-const state = { port: PORTS[0], k: 4, flip: FLIPS[0], fold: 1, n: 2, playing: !reduceMotion, ports: true, grid: true, mode: 'hilbert', unitN: 30, unitRows: null, unitPick: null, unitJob: null, yaw: -0.6, pitch: 0.42, zoom: 1, dragging: false, last: 0, clock: 0, ship: 0, dirty: true, auto: !reduceMotion };
+const state = { port: PORTS[0], k: 4, flip: FLIPS[0], fold: 1, n: 2, playing: !reduceMotion, ports: true, grid: true, mode: 'hilbert', skip: false, p3: false, p3n: 24, p3d: 0.45, p3pick: 1, unitN: 30, unitRows: null, unitPick: null, unitJob: null, yaw: -0.6, pitch: 0.42, zoom: 1, dragging: false, last: 0, clock: 0, ship: 0, dirty: true, auto: !reduceMotion };
 const GUESTS = { dinner: dinnerGuests(160, 40, 5), dinner13: dinnerGuests(160, 40, 13) };
 const flat = (u, v) => [(2 * u - 1) * 1.05, (2 * v - 1) * 1.05, 0];
 const at = (u, v) => { const a = flat(u, v), b = place(state.port, u, v, state.n), f = state.fold * state.fold * (3 - 2 * state.fold); return [a[0] + f * (b[0] - a[0]), a[1] + f * (b[1] - a[1]), a[2] + f * (b[2] - a[2])]; };
@@ -167,6 +181,11 @@ function refresh() {
   $('statPorts').textContent = `4 corners → ${T.corners}`; $('statChi').textContent = `${T.V} − ${T.E} + ${T.F} = ${T.chi}`; $('valK').textContent = `${N} × ${N} = ${N * N} cells`; $('valN').textContent = state.n.toFixed(2); $('valFold').textContent = Math.round(100 * state.fold) + '%';
   $('wordBox').innerHTML = `<b>${p.name}</b>: ${p.word}.<br>Flips that close the route: <b>${closers.length} of 8</b>${closers.length ? '' : ' (the route always has two ends here)'}.<br>From: ${p.from.map(f => `<a href="${f[0]}" target="_top">${f[1]}</a>`).join(' · ')}`;
   document.querySelectorAll('[data-flip]').forEach(b => { b.classList.toggle('on', b.dataset.flip === state.flip.id); b.classList.toggle('closer', closers.includes(b.dataset.flip)); });
+  { const sk = skipChords(p, state.k, state.flip, state.n), win = sailWindow(p, state.k, state.flip, state.n, state.p3n, state.p3d);
+    $('skipInfo').innerHTML = `On the flat map the ${fmt(sk.total)} chords are <b>${sk.counts[9]}</b> straight (length 3), <b>${sk.counts[5]}</b> round one corner (√5) and <b>${sk.counts[1]}</b> across a U-turn (1). On this shape a chord is <b>${(100 * sk.ratio).toFixed(1)}%</b> as long as the three steps it replaces.`;
+    document.querySelectorAll('[data-p3]').forEach((b, i) => { b.textContent = win[i].m + ' ports'; b.classList.toggle('on', i === state.p3pick); });
+    $('sailBody').innerHTML = PORTS.map(q => { const w = sailWindow(q, state.k, FLIPS[0], 2, state.p3n, state.p3d), c = skipChords(q, state.k, FLIPS[0], 2); return `<tr class="${q === p ? 'cur' : ''}"><td>${q.name}</td><td>${(100 * c.ratio).toFixed(1)}%</td>` + w.map(x => `<td>${x.routes}</td>`).join('') + '</tr>'; }).join('');
+    $('valP3n').textContent = state.p3n; $('valP3d').textContent = state.p3d.toFixed(2); $('sailHead').innerHTML = '<th>shape</th><th>chord ÷ path</th>' + [-1, 0, 1, 2].map(o => `<th>${state.p3n + o}</th>`).join(''); }
   $('rowN').style.display = $('noteN').style.display = p.id === 'fermat' ? '' : 'none';
   $('portBody').innerHTML = PORTS.map(q => { const t = tessellation(q, 16), c = closingFlips(q, 4), mm = routeMetrics(q, 4, FLIPS.find(fl => fl.id === (c[0] || 'e')), 2); return `<tr class="${q === p ? 'cur' : ''}"><td>${q.name}</td><td>${q.word}</td><td>${c.length} of 8</td><td>${t.corners}</td><td>${t.chi}</td><td>${mm.length.toFixed(1)}</td></tr>`; }).join('');
   state.dirty = true;
@@ -209,8 +228,12 @@ function render() {
     for (let i = 0; i <= N; i++) for (const vertical of [true, false]) { ctx.beginPath(); for (let s = 0; s <= N * sub; s++) { const t = Math.min(0.99999, Math.max(0.00001, s / (N * sub))), e = Math.min(0.99999, Math.max(0.00001, i / N)), q = project(vertical ? at(e, t) : at(t, e)); if (s) ctx.lineTo(q[0], q[1]); else ctx.moveTo(q[0], q[1]); } ctx.stroke(); } }
   if (GUESTS[state.port.id] && state.fold > 0.6) { ctx.fillStyle = rgba(C.sky, 0.5 * (state.fold - 0.6) / 0.4); for (const g of GUESTS[state.port.id]) { const q = project(g); ctx.fillRect(q[0] - 0.9, q[1] - 0.9, 1.8, 1.8); } }
   const cells = route(state.k, state.flip), P = cells.map(c => project(at((c[0] + 0.5) / N, (c[1] + 0.5) / N)));
-  ctx.lineWidth = N <= 16 ? 2.4 : N <= 32 ? 1.5 : 1; ctx.lineJoin = 'round';
-  for (let i = 1; i < P.length; i++) { ctx.strokeStyle = rgba(ramp(i / P.length), 0.92); ctx.beginPath(); ctx.moveTo(P[i - 1][0], P[i - 1][1]); ctx.lineTo(P[i][0], P[i][1]); ctx.stroke(); }
+  ctx.lineWidth = N <= 16 ? 2.4 : N <= 32 ? 1.5 : 1; ctx.lineJoin = 'round'; const routeAlpha = state.p3 ? 0.25 : state.skip ? 0.6 : 0.92;
+  for (let i = 1; i < P.length; i++) { ctx.strokeStyle = rgba(ramp(i / P.length), routeAlpha); ctx.beginPath(); ctx.moveTo(P[i - 1][0], P[i - 1][1]); ctx.lineTo(P[i][0], P[i][1]); ctx.stroke(); }
+  if (state.skip) { ctx.strokeStyle = rgba(C.amber, 0.55); ctx.lineWidth = 1; ctx.beginPath(); for (let i = 0; i + 3 < P.length; i++) { ctx.moveTo(P[i][0], P[i][1]); ctx.lineTo(P[i + 3][0], P[i + 3][1]); } ctx.stroke(); }
+  if (state.p3) { const win = sailWindow(state.port, state.k, state.flip, state.n, state.p3n, state.p3d)[state.p3pick], Q = win.pts.map(q => project(at(q.uv[0], q.uv[1])));
+    ctx.strokeStyle = rgba(C.pink, 0.8); ctx.lineWidth = 1.6; ctx.beginPath(); for (const [i, j] of win.edges) { ctx.moveTo(Q[i][0], Q[i][1]); ctx.lineTo(Q[j][0], Q[j][1]); } ctx.stroke();
+    for (const q of Q) { ctx.fillStyle = '#fff'; ctx.strokeStyle = hex(C.pink); ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(q[0], q[1], 4.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); } }
   if (closes(state.port, state.k, state.flip) && state.fold > 0.98) { ctx.strokeStyle = hex(C.amber); ctx.setLineDash([4, 3]); ctx.beginPath(); ctx.moveTo(P[P.length - 1][0], P[P.length - 1][1]); ctx.lineTo(P[0][0], P[0][1]); ctx.stroke(); ctx.setLineDash([]); }
   for (const [i, col, label] of [[0, C.blue, 'start'], [P.length - 1, C.amber, 'end']]) { ctx.fillStyle = hex(col); ctx.beginPath(); ctx.arc(P[i][0], P[i][1], 5, 0, Math.PI * 2); ctx.fill(); ctx.font = '700 10px ui-monospace, monospace'; ctx.fillText(label, P[i][0] + 8, P[i][1] - 6); }
   if (state.ports) for (const [u, v] of [[0, 0], [1, 0], [0, 1], [1, 1]]) { const q = project(at(Math.min(0.99999, Math.max(0.00001, u)), Math.min(0.99999, Math.max(0.00001, v)))); ctx.strokeStyle = hex(C.pink); ctx.lineWidth = 2.2; ctx.beginPath(); ctx.arc(q[0], q[1], 8, 0, Math.PI * 2); ctx.stroke(); ctx.fillStyle = rgba(C.pink, 0.25); ctx.fill(); }
@@ -232,6 +255,12 @@ $('portPills').innerHTML = PORTS.map((p, i) => `<button type="button" class="pil
 $('flipChips').innerHTML = FLIPS.map((f, i) => `<button type="button" class="chip${i ? '' : ' on'}" data-flip="${f.id}" title="${f.name}">${f.name}</button>`).join('');
 document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => { document.querySelectorAll('[data-mode]').forEach(x => x.classList.toggle('on', x === b)); state.mode = b.dataset.mode; syncMode(); state.dirty = true; }));
 $('btnRoutes').addEventListener('click', startRouteSearch);
+const fmt = v => v.toLocaleString('en-US');
+$('btnSkip').addEventListener('click', e => { state.skip = !state.skip; e.target.classList.toggle('on', state.skip); state.dirty = true; });
+$('btnP3').addEventListener('click', e => { state.p3 = !state.p3; e.target.classList.toggle('on', state.p3); state.dirty = true; });
+document.querySelectorAll('[data-p3]').forEach((b, i) => b.addEventListener('click', () => { state.p3pick = i; state.p3 = true; $('btnP3').classList.add('on'); refresh(); }));
+$('sliderP3n').addEventListener('input', e => { state.p3n = +e.target.value; refresh(); });
+$('sliderP3d').addEventListener('input', e => { state.p3d = +e.target.value; refresh(); });
 $('sliderUnitN').addEventListener('input', e => { state.unitN = +e.target.value; $('valUnitN').textContent = state.unitN; });
 document.querySelectorAll('[data-port]').forEach(b => b.addEventListener('click', () => { state.mode = 'hilbert'; document.querySelectorAll('[data-mode]').forEach(x => x.classList.toggle('on', x.dataset.mode === 'hilbert')); syncMode(); document.querySelectorAll('[data-port]').forEach(x => x.classList.toggle('on', x === b)); state.port = PORTS.find(p => p.id === b.dataset.port); refresh(); }));
 document.querySelectorAll('[data-flip]').forEach(b => b.addEventListener('click', () => { state.flip = FLIPS.find(f => f.id === b.dataset.flip); refresh(); }));
