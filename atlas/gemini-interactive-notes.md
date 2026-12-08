@@ -273,3 +273,5 @@ The same change adds Interactive to the top menu beside Treasure Hunt and a star
 **View 16: dinner on a spinning top (8 December 2026, evening).** At Zolton’s request the dinner sphere has a second shape, the Spinning top of view 15 (Standard rule, Hopf view of the values five steps apart). The same guests reach the same tables; under the Standard rule the last of the first 1024 is still 871, now at step 176. The rim of the top is the ring of two odd steps in five, where 3² is close to 2³.
 
 **View 17: Collatz dinner top (8 December 2026, evening).** An eighth port in the trade routes: the spinning top of views 15 and 16 as a bicone with its rim on the parity ring at height −0.172 and its tips at the poles, with the orbit points of seeds 2..160 drawn faintly on it. Glued like the spinning top: 4 closing flips, 2 ports, V − E + F = 2.
+
+**Views 16 and 17: lag 13 (8 December 2026, evening).** Both now also carry the spinning top at lag 13, the one in view 15’s “Spinning top · lag 13” treasure: rim at +0.077, the ring of five odd steps in thirteen (3⁵ ≈ 2⁸), close to the equator.

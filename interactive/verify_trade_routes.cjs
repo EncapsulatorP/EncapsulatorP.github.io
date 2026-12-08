@@ -2,7 +2,7 @@
 const assert = require('assert'), fs = require('fs'), path = require('path');
 const src = fs.readFileSync(path.join(__dirname, 'trade-routes.js'), 'utf8');
 const math = src.slice(src.indexOf('/*MATH-BEGIN*/'), src.indexOf('/*MATH-END*/')), M = {};
-new Function('M', math + ';Object.assign(M,{hilbertCell,FLIPS,route,PORTS,neighbours,closes,closingFlips,tessellation,place,routeMetrics,DINNER_RIM,dinnerGuests});')(M);
+new Function('M', math + ';Object.assign(M,{hilbertCell,FLIPS,route,PORTS,neighbours,closes,closingFlips,tessellation,place,routeMetrics,DINNER_RIM,DINNER_RIM13,dinnerGuests});')(M);
 const port = id => M.PORTS.find(p => p.id === id);
 // the route: every cell once, side-by-side moves, corner to corner along the bottom, for every flip
 for (let k = 1; k <= 6; k++) for (const fl of M.FLIPS) {
@@ -17,7 +17,7 @@ for (let k = 1; k <= 5; k++) { const N = 1 << k, a = M.route(k, M.FLIPS[0]), b =
 // neighbours are mutual on every shape
 for (const p of M.PORTS) for (const N of [4, 8]) for (let x = 0; x < N; x++) for (let y = 0; y < N; y++) for (const c of M.neighbours(p, N, x, y)) assert.ok(M.neighbours(p, N, c[0], c[1]).some(d => d[0] === x && d[1] === y));
 // closing flips, the same for every order
-const expect = { fermat: 'e,h,v,r2,t,r1,r3,a', torus: 'e,h,v,r2,t,r1,r3,a', klein: 't,r1,r3,a', mobius: '', drum: 'e,h,v,r2', top: 'e,h,v,r2', dinner: 'e,h,v,r2', funnel: 'e,h,v,r2' };
+const expect = { fermat: 'e,h,v,r2,t,r1,r3,a', torus: 'e,h,v,r2,t,r1,r3,a', klein: 't,r1,r3,a', mobius: '', drum: 'e,h,v,r2', top: 'e,h,v,r2', dinner: 'e,h,v,r2', dinner13: 'e,h,v,r2', funnel: 'e,h,v,r2' };
 for (const p of M.PORTS) for (let k = 2; k <= 6; k++) assert.strictEqual(M.closingFlips(p, k).join(), expect[p.id]);
 // tilings: V, E, F, Euler characteristic and corner ports
 const T = id => { const t = M.tessellation(port(id), 16); return [t.V, t.E, t.F, t.chi, t.corners]; };
@@ -41,4 +41,10 @@ assert.strictEqual(M.DINNER_RIM.toFixed(3), '-0.172'); assert.deepStrictEqual(T(
   const G = M.dinnerGuests(160, 40), rings = [0, 1, 2, 3, 4, 5].map(j => Math.tanh(1.02 * ((5 - j) - j * Math.log2(3))));
   assert.strictEqual(G.length, 159 * 41); for (const g of G) assert.ok(Math.abs(Math.hypot(g[0], g[1], g[2]) - 1) < 1e-9);
   const near = G.filter(g => rings.some(h => Math.abs(g[1] - h) < 0.05)).length / G.length; assert.strictEqual(near.toFixed(2), '0.63'); }
+// lag 13: rim on the ring of five odd steps in thirteen
+assert.strictEqual(M.DINNER_RIM13.toFixed(3), '0.077'); assert.deepStrictEqual(T('dinner13'), T('top'));
+{ const rim = M.place(port('dinner13'), 0.3, 0.5, 2); assert.ok(Math.abs(rim[1] - M.DINNER_RIM13) < 1e-12 && Math.abs(Math.hypot(rim[0], rim[1], rim[2]) - 1) < 1e-12);
+  const G = M.dinnerGuests(160, 40, 13), rings = Array.from({ length: 14 }, (_, j) => Math.tanh(1.02 * ((13 - j) - j * Math.log2(3))));
+  assert.strictEqual((G.filter(g => rings.some(h => Math.abs(g[1] - h) < 0.05)).length / G.length).toFixed(2), '0.60');
+  assert.strictEqual((G.filter(g => Math.abs(g[1] - M.DINNER_RIM13) < 0.05).length / G.length).toFixed(2), '0.14'); }
 console.log('ALL OK');
