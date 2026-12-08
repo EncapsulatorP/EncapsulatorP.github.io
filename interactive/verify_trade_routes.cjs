@@ -1,0 +1,37 @@
+/* Checks for The Tessellated Trade Routes (view 17). Run: node interactive/verify_trade_routes.cjs */
+const assert = require('assert'), fs = require('fs'), path = require('path');
+const src = fs.readFileSync(path.join(__dirname, 'trade-routes.js'), 'utf8');
+const math = src.slice(src.indexOf('/*MATH-BEGIN*/'), src.indexOf('/*MATH-END*/')), M = {};
+new Function('M', math + ';Object.assign(M,{hilbertCell,FLIPS,route,PORTS,neighbours,closes,closingFlips,tessellation,place,routeMetrics});')(M);
+const port = id => M.PORTS.find(p => p.id === id);
+// the route: every cell once, side-by-side moves, corner to corner along the bottom, for every flip
+for (let k = 1; k <= 6; k++) for (const fl of M.FLIPS) {
+  const N = 1 << k, r = M.route(k, fl); assert.strictEqual(new Set(r.map(c => c[0] * N + c[1])).size, N * N);
+  for (let i = 1; i < r.length; i++) assert.strictEqual(Math.abs(r[i][0] - r[i - 1][0]) + Math.abs(r[i][1] - r[i - 1][1]), 1);
+  if (fl.id === 'e') assert.deepStrictEqual([r[0], r[r.length - 1]], [[0, 0], [N - 1, 0]]);
+  assert.ok(r[0][0] === r[r.length - 1][0] || r[0][1] === r[r.length - 1][1]);   // the two ends share a side of the map
+}
+// pattern and flip: order k + 1 is four copies of order k, the first and last transposed
+for (let k = 1; k <= 5; k++) { const N = 1 << k, a = M.route(k, M.FLIPS[0]), b = M.route(k + 1, M.FLIPS[0]), Q = N * N;
+  for (let d = 0; d < Q; d++) { assert.deepStrictEqual(b[d], [a[d][1], a[d][0]]); assert.deepStrictEqual(b[Q + d], [a[d][0], a[d][1] + N]); assert.deepStrictEqual(b[2 * Q + d], [a[d][0] + N, a[d][1] + N]); assert.deepStrictEqual(b[3 * Q + d], [2 * N - 1 - a[d][1], N - 1 - a[d][0]]); } }
+// neighbours are mutual on every shape
+for (const p of M.PORTS) for (const N of [4, 8]) for (let x = 0; x < N; x++) for (let y = 0; y < N; y++) for (const c of M.neighbours(p, N, x, y)) assert.ok(M.neighbours(p, N, c[0], c[1]).some(d => d[0] === x && d[1] === y));
+// closing flips, the same for every order
+const expect = { fermat: 'e,h,v,r2,t,r1,r3,a', torus: 'e,h,v,r2,t,r1,r3,a', klein: 't,r1,r3,a', mobius: '', drum: 'e,h,v,r2', top: 'e,h,v,r2', funnel: 'e,h,v,r2' };
+for (const p of M.PORTS) for (let k = 2; k <= 6; k++) assert.strictEqual(M.closingFlips(p, k).join(), expect[p.id]);
+// tilings: V, E, F, Euler characteristic and corner ports
+const T = id => { const t = M.tessellation(port(id), 16); return [t.V, t.E, t.F, t.chi, t.corners]; };
+assert.deepStrictEqual(T('fermat'), [258, 512, 256, 2, 1]); assert.deepStrictEqual(T('torus'), [256, 512, 256, 0, 1]); assert.deepStrictEqual(T('klein'), [256, 512, 256, 0, 1]);
+assert.deepStrictEqual(T('mobius'), [272, 528, 256, 0, 2]); assert.deepStrictEqual(T('drum'), [272, 528, 256, 0, 2]); assert.deepStrictEqual(T('top'), [242, 496, 256, 2, 2]); assert.deepStrictEqual(T('funnel'), [272, 528, 256, 0, 2]);
+for (const p of M.PORTS) for (const N of [4, 8, 32]) assert.strictEqual(M.tessellation(p, N).chi, M.tessellation(p, 16).chi);
+// placements respect the gluing, and the Fermat surface equation holds
+const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+for (const p of M.PORTS) for (let i = 0; i <= 40; i++) { const t = i / 40, P = (u, v) => M.place(p, u, v, 2);
+  if (p.lr === 'straight') assert.ok(dist(P(0, t), P(1, t)) < 1e-12); if (p.lr === 'flip') assert.ok(dist(P(0, t), P(1, 1 - t)) < 1e-12);
+  if (p.lr === 'fold') { assert.ok(dist(P(0, t), P(0, 1 - t)) < 1e-12); assert.ok(dist(P(1, t), P(1, 1 - t)) < 1e-12); }
+  if (p.bt === 'straight') assert.ok(dist(P(t, 0), P(t, 1)) < 1e-12); if (p.bt === 'fold') { assert.ok(dist(P(t, 0), P(1 - t, 0)) < 1e-12); assert.ok(dist(P(t, 1), P(1 - t, 1)) < 1e-12); }
+  if (p.bt === 'pinch') { assert.ok(dist(P(t, 0), P(0, 0)) < 1e-12); assert.ok(dist(P(t, 1), P(0, 1)) < 1e-12); } }
+for (const n of [1, 2, 4, 8]) for (let i = 0; i <= 30; i++) for (let j = 0; j <= 30; j++) { const q = M.place(port('fermat'), i / 30, j / 30, n); assert.ok(Math.abs(Math.abs(q[0]) ** n + Math.abs(q[1]) ** n + Math.abs(q[2]) ** n - 1) < 1e-12); }
+{ const q = M.place(port('funnel'), 0.3, 0.8, 2); assert.ok(Math.abs((q[0] * q[0] + q[2] * q[2]) * Math.abs(q[1]) - 0.07) < 1e-12); }
+assert.deepStrictEqual([1, 2, 4, 8].map(n => M.routeMetrics(port('fermat'), 4, M.FLIPS[0], n).length.toFixed(2)), ['45.05', '60.72', '70.34', '74.70']);
+console.log('ALL OK');

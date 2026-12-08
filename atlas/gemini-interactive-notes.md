@@ -251,3 +251,12 @@ The same change adds Interactive to the top menu beside Treasure Hunt and a star
 - **Chosen.** The side-by-side comparison, and the sphere embedding (σ, ω, μ, δ as in view 15). They share a shape; no map between the two problems is known.
 - **Checked.** `node interactive/verify_banquet_after_conquest.cjs`; derivations in section I of the deductions page.
 - **Still open.** Collatz; Navier–Stokes regularity; whether the outbound 5n + 1 orbits grow without bound.
+
+## 8 December 2026 · View 17 · The Tessellated Trade Routes (Zolton · Claude)
+
+[The Tessellated Trade Routes](../interactive/trade-routes.html) is Zolton’s concept: fold the treasure maps back, hide the ports, and find a Fermat-surface Hilbert pattern and a flip for each of the shapes met in the interactive views.
+
+- **Exact.** A Hilbert route tiles a square map; seven gluing patterns turn the map into a Fermat surface, torus, Klein bottle, Möbius band, drum, spinning top or Burgers funnel. Of the eight flips of the route, 8 close it on the Fermat surface and torus, 4 on the Klein bottle, drum, top and funnel, and 0 on the Möbius band. The four corner ports become 1, 1, 1, 2, 2, 2, 2 points. V − E + F of the glued tiling is 2, 0, 0, 0, 0, 2, 0.
+- **Chosen.** Sizes of the shapes and the straight-line fold; route lengths depend on them.
+- **Checked.** `node interactive/verify_trade_routes.cjs`; derivations in section J of the deductions page.
+- **Still open.** The shortest or most even route on each shape, the question the atlas entry on Fermat paths also asks.

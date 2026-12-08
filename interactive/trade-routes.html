@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <title>The Tessellated Trade Routes · folding the treasure maps · EncapsulatorP</title>
+  <meta name="description" content="Every shape met in the interactive views is a square treasure map with a gluing pattern. A Hilbert route tiles the map; fold it into a Fermat surface, torus, Klein bottle, Möbius band, drum, spinning top or Burgers funnel, and find which of the eight flips closes the route into a round trip.">
+  <link rel="icon" href="../assets/favicon-32.png">
+  <link rel="stylesheet" href="shared.css?v=fit-1">
+  <link rel="stylesheet" href="riemann-optative.css?v=oc-1">
+  <script src="trade-routes.js?v=tr-2" defer></script>
+</head>
+<body>
+<main class="ix-exhibit oc-exhibit">
+  <header class="ix-header"><div><p class="ix-kicker">Interactive · 17 · Hilbert routes × gluing patterns</p><h1>The Tessellated Trade Routes</h1><p>Each shape found in the interactive views is one square treasure map with a rule for how its edges meet. A Hilbert route visits every cell of the map once. Fold the map and the four corner ports slide together and hide; pick one of the eight flips of the route and see whether the ship comes home.</p></div><div class="ix-signature">Zolton · Claude<small>Concept by Zolton · ports from views 2 to 16<br>Exact tilings · chosen placements</small></div></header>
+  <div class="oc-lab" id="tr-lab">
+    <section class="oc-stage">
+      <div class="oc-toolbar">
+        <div class="oc-group" role="group" aria-label="Shape" id="portPills"></div>
+        <div class="oc-group" role="group" aria-label="View">
+          <button type="button" id="btnPlay" class="chip on">❚❚ Sailing</button><button type="button" id="btnAuto" class="chip on" title="Fold and unfold on a loop">Fold loop</button>
+          <button type="button" id="btnPorts" class="chip on" title="The four corners of the map">Ports</button><button type="button" id="btnGrid" class="chip on">Tiling</button>
+        </div>
+      </div>
+      <div id="trStage" style="position:relative;flex:1;min-height:0;overflow:hidden"><canvas id="trCanvas" style="position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none" aria-label="A Hilbert route on a folding map"></canvas></div>
+      <div class="oc-stats"><span>route <b id="statClosed">—</b></span><span>length <b id="statLen">—</b></span><span>longest ÷ shortest step <b id="statStretch">—</b></span><span>ports <b id="statPorts">—</b></span><span>V − E + F <b id="statChi">—</b></span></div>
+    </section>
+    <aside class="oc-rail">
+      <div class="card">
+        <div class="top"><span class="cap">1. Fold the map</span><span class="mono" id="valFold">100%</span></div>
+        <input id="sliderFold" type="range" min="0" max="1" step="0.01" value="1" aria-label="Fold">
+        <div id="wordBox" style="margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(47,143,216,.08);font-size:12px;line-height:1.55"></div>
+        <div class="oc-row" id="rowN"><label for="sliderN">Fermat exponent n</label><span class="mono" id="valN">2.00</span><input id="sliderN" type="range" min="1" max="8" step="0.05" value="2"></div>
+        <p id="noteN">|x|<sup>n</sup> + |y|<sup>n</sup> + |z|<sup>n</sup> = 1: n = 1 is the folded paper octahedron, n = 2 the sphere, large n a cube.</p>
+      </div>
+      <div class="card">
+        <div class="top"><span class="cap">2. Flip the route</span><button type="button" id="btnFind" class="chip">Next closing flip</button></div>
+        <div class="oc-row" id="flipChips"></div>
+        <p>The eight flips are the rotations and mirrors of the square. Outlined chips close the route on this shape.</p>
+        <div class="oc-row"><label for="sliderK">Order</label><span class="mono" id="valK"></span></div><input id="sliderK" type="range" min="2" max="6" step="1" value="4">
+      </div>
+      <div class="card">
+        <div class="top"><span class="cap">3. All seven ports</span><span class="oc-tag">exact</span></div>
+        <table><thead><tr><th>shape</th><th>edges</th><th>closing flips</th><th>ports</th><th style="text-transform:none">χ</th><th>length</th></tr></thead><tbody id="portBody"></tbody></table>
+        <p>Ports: how many points the four corners become. χ = V − E + F of the 16 × 16 tiling after gluing. Length: route of 256 cells with a closing flip where one exists.</p>
+      </div>
+    </aside>
+  </div>
+  <details class="ix-notes"><summary>What is exact, what is chosen &amp; sources</summary>
+    <ul>
+      <li><strong>The route (exact).</strong> The Hilbert route of order k visits each of the 4<sup>k</sup> cells of a 2<sup>k</sup> × 2<sup>k</sup> map once, moving between side-by-side cells, from the bottom-left corner cell to the bottom-right one. It is built by pattern and flip: each order is four copies of the previous one, two of them transposed. Checked for k = 1..6.</li>
+      <li><strong>Gluing patterns (exact).</strong> Torus: both pairs of edges meet straight. Klein bottle: one pair flipped. Möbius band: one pair flipped, the other free. Drum and Burgers funnel: one pair straight, the other free. Spinning top: one pair straight, the other two edges each pinched to a point. Fermat surface: each edge folded onto itself about its midpoint, which is how a paper square closes into an octahedron.</li>
+      <li><strong>Closing flips (exact).</strong> A flip closes the route when its last cell is a neighbour of its first across a seam. Of the eight flips: Fermat surface 8, torus 8, Klein bottle 4 (the transposed ones), drum, spinning top and funnel 4, Möbius band 0. The route’s two ends always share a side of the map, and the Möbius seam joins a corner cell to the diagonally opposite one, so no flip can close it. The counts are the same for every order 2..6.</li>
+      <li><strong>Hidden ports (exact).</strong> After gluing, the four corners of the map become 1 point on the Fermat surface, torus and Klein bottle, and 2 points on the Möbius band, drum, spinning top and funnel.</li>
+      <li><strong>Tiling count (exact).</strong> V − E + F for the 16 × 16 tiling after gluing is 2 for the Fermat surface (258 − 512 + 256) and the spinning top (242 − 496 + 256), and 0 for the torus and Klein bottle (256 − 512 + 256) and for the Möbius band, drum and funnel (272 − 528 + 256). The same values hold at 4 × 4, 8 × 8 and 32 × 32.</li>
+      <li><strong>Fermat surface (exact formula).</strong> The folded square is the octahedron |x| + |y| + |z| = 1; scaling each direction d by r = (|d<sub>x</sub>|<sup>n</sup> + |d<sub>y</sub>|<sup>n</sup> + |d<sub>z</sub>|<sup>n</sup>)<sup>−1/n</sup> puts it on |x|<sup>n</sup> + |y|<sup>n</sup> + |z|<sup>n</sup> = 1, the same projection as the atlas entry “Prime paths on a Fermat-shaped surface”. The route of 256 cells has length 45.05, 60.72, 70.34 and 74.70 for n = 1, 2, 4, 8.</li>
+      <li><strong>Placements (chosen).</strong> The radii, heights and widths of the torus, figure-8 Klein bottle, Möbius band, drum, spinning top and funnel (r²·|z| = 0.07) are choices of the picture, as is the straight-line motion of the fold. The route lengths and step ratios depend on them. The figure-8 Klein bottle passes through itself, as every Klein bottle in three dimensions must.</li>
+      <li><strong>Where each port comes from.</strong> Torus: Twin primes on a torus and Goldbach involutions. Klein bottle: Goldbach involutions and Logistic swallows. Möbius band: Recamán holes and the ribbons of view 15. Drum, spinning top and Riemann sphere: view 15. Burgers funnel: view 16.</li>
+      <li><strong>Still open here.</strong> Which route on each shape is shortest, or most even, for a given number of cells; the atlas entry asks the same of its Fibonacci, spiral and prime-gap paths.</li>
+    </ul>
+    <p>Sources: D. Hilbert, “Über die stetige Abbildung einer Linie auf ein Flächenstück”, <em>Mathematische Annalen</em> 38 (1891) · E. H. Moore, “On certain crinkly curves”, <em>Transactions of the AMS</em> 1 (1900), for the closed variant · J. Stillwell, <em>Classical Topology and Combinatorial Group Theory</em> (1993), for gluing patterns of the square · EncapsulatorP atlas, <a href="../atlas/entries/fermat-paths.html">Prime paths on a Fermat-shaped surface</a>.</p>
+    <p class="ix-source-code">Checks: <code>node interactive/verify_trade_routes.cjs</code>. Derivations are in section J of the <a href="riemann-hypersphere-deductions.html#j">deductions page</a>.</p>
+  </details>
+  <footer class="ix-footer"><a href="index.html?topic=trade-routes">All interactive contributions</a><a href="banquet-after-conquest.html">16 · The Banquet after Conquest</a><a href="riemann-hypersphere.html">15 · Riemann hypersphere</a><a href="riemann-hypersphere-deductions.html#j">Deductions &amp; checks</a></footer>
+</main>
+</body>
+</html>
