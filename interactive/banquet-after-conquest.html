@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <title>The Banquet after Conquest · dinner sphere and Burgers vortex · EncapsulatorP</title>
+  <meta name="description" content="Collatz orbits spiral down a Riemann sphere to their table while a Burgers vortex, an exact steady Navier–Stokes flow, spirals inward beside them. Arrival schedule for 3n + 1, 3n − 1 and 5n + 1, rates side by side, and where the two pictures balance.">
+  <link rel="icon" href="../assets/favicon-32.png">
+  <link rel="stylesheet" href="shared.css?v=fit-1">
+  <link rel="stylesheet" href="riemann-optative.css?v=oc-1">
+  <script src="banquet-after-conquest.js?v=bq-1" defer></script>
+</head>
+<body>
+<main class="ix-exhibit oc-exhibit">
+  <header class="ix-header"><div><p class="ix-kicker">Interactive · 16 · Collatz × Navier–Stokes</p><h1>The Banquet after Conquest</h1><p>On the left every seed walks its Collatz orbit on a Riemann sphere: halving spirals it down, each odd step throws it back up, and it sits down when it reaches its cycle. On the right a Burgers vortex, an exact steady solution of the Navier–Stokes equations, draws its fluid inward and stretches it along the axis. Run the clock and watch who arrives, and when.</p></div><div class="ix-signature">Zolton · Claude<small>Named by Zolton · companion to views 15 and 15b<br>Exact orbits · exact flow · chosen comparison</small></div></header>
+  <div class="oc-lab" id="bq-lab">
+    <section class="oc-stage">
+      <div class="oc-toolbar">
+        <div class="oc-group" role="group" aria-label="View">
+          <button type="button" data-view="both" class="pill on">Side by side</button>
+          <button type="button" data-view="sphere" class="pill">Dinner sphere</button>
+          <button type="button" data-view="vortex" class="pill">Burgers vortex</button>
+          <button type="button" data-view="schedule" class="pill">Arrival schedule</button>
+        </div>
+        <div class="oc-group" role="group" aria-label="Map"><span class="cap">Map</span>
+          <button type="button" data-map="3+1" class="chip on">3n + 1</button><button type="button" data-map="3-1" class="chip">3n − 1</button><button type="button" data-map="5+1" class="chip">5n + 1</button></div>
+        <div class="oc-group" role="group" aria-label="Guests"><span class="cap">Guests 2..</span>
+          <button type="button" data-n="256" class="chip">256</button><button type="button" data-n="512" class="chip on">512</button><button type="button" data-n="1024" class="chip">1024</button></div>
+        <div class="oc-group" role="group" aria-label="Clock"><button type="button" id="btnPlay" class="chip on">❚❚ Running</button><button type="button" id="btnReset" class="chip">Reset</button></div>
+      </div>
+      <div id="bqStage" style="position:relative;flex:1;min-height:0;overflow:hidden"><canvas id="bqCanvas" style="position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none" aria-label="Dinner sphere and Burgers vortex"></canvas></div>
+      <div class="oc-stats"><span>step <b id="valT">0</b></span><span>seated <b id="statSeated">—</b></span><span>last guest <b id="statLast">—</b></span><span>mean arrival <b id="statMean">—</b></span><span id="banner" style="color:#6c46c4;font-weight:700"></span>
+        <span class="oc-legend"><span><i style="background:#18243a"></i>travelling</span><span><i style="background:#2f8fd8"></i>seated</span><span><i style="background:#e0457f"></i>outbound</span><span><i style="background:#ee9a12"></i>vortex core</span></span></div>
+    </section>
+    <aside class="oc-rail">
+      <div class="card">
+        <div class="top"><span class="cap">1. Clock</span><span class="oc-tag">exact</span></div>
+        <input id="sliderT" type="range" min="0" max="120" step="1" value="0" aria-label="Step">
+        <p>All guests take one map step per tick. A guest is seated at the first step that stands on a cycle of the map.</p>
+        <table><thead><tr><th>table</th><th>cycle</th><th>guests</th></tr></thead><tbody id="guestBody"></tbody></table>
+      </div>
+      <div class="card">
+        <div class="top"><span class="cap">2. Burgers vortex</span><span class="oc-tag">exact flow</span></div>
+        <div class="oc-row"><label for="sliderAlpha">strain α</label><span class="mono" id="valAlpha">1.00</span></div><input id="sliderAlpha" type="range" min="0.4" max="2.5" step="0.05" value="1">
+        <div class="oc-row"><label for="sliderNu">viscosity ν</label><span class="mono" id="valNu">0.020</span></div><input id="sliderNu" type="range" min="0.004" max="0.08" step="0.002" value="0.02">
+        <div class="oc-row"><label for="sliderGamma">circulation Γ</label><span class="mono" id="valGamma">6.0</span></div><input id="sliderGamma" type="range" min="1" max="14" step="0.5" value="6">
+        <p>Core radius √(4ν/α) = <b class="mono" id="statCore"></b>. Largest residual of the steady vorticity equation at four radii: <b class="mono" id="statRes"></b>.</p>
+      </div>
+      <div class="card">
+        <div class="top"><span class="cap">3. Rates side by side</span><span class="oc-tag ch">chosen comparison</span></div>
+        <table><thead><tr><th></th><th>shrinks</th><th>stretches</th><th>net</th></tr></thead><tbody><tr id="rateFlow"></tr><tr id="rateMap"></tr></tbody></table>
+        <p>Flow rates are per unit time; map rates are bits per step, with the fair-coin mean in the last column.</p>
+      </div>
+    </aside>
+  </div>
+  <details class="ix-notes"><summary>What is exact, what is chosen &amp; sources</summary>
+    <ul>
+      <li><strong>Guests (exact).</strong> Maps x ↦ x/2 on even x and (q·x + c)/2 on odd x, for 3n + 1, 3n − 1 and 5n + 1. Each seed’s Collatz value also drives a Recamán walk as in view 15; the point sits at height tanh(σ(log₂x − μ)), longitude 2πω·r/B and shell 1 ± δ by the visit bit, with σ = 0.42, ω = 2, μ = 4.43, δ = 0.11.</li>
+      <li><strong>Why the path is an inward spiral (exact).</strong> A halving lowers log₂x by 1, which is the Möbius dilation w ↦ e<sup>−σ</sup>w of the sphere, while the Recamán phase turns the longitude. An odd step raises log₂x by log₂q − 1.</li>
+      <li><strong>Arrival, 3n + 1 (exact, finite).</strong> Every seed 2..1024 reaches the table {1, 2}. The last to arrive is 231 at step 80 (seeds to 256), 327 at step 90 (to 512) and 871 at step 112 (to 1024); the mean arrival is 29.3, 34.3 and 39.1 steps.</li>
+      <li><strong>Arrival, 3n − 1 (exact, finite).</strong> Three tables: the fixed point 1, the cycle 5 → 7 → 10 and an 11-step cycle through 17. For seeds 2..1024 they seat 356, 319 and 348 guests; the last is 903 at step 72 and the mean arrival is 18.3.</li>
+      <li><strong>Arrival, 5n + 1 (exact, finite).</strong> Three tables, through 1, 13 and 17, seat 81, 64 and 23 of the seeds 2..1024; the other 855 pass 10¹² first and are drawn in pink, climbing to the north pole. Whether they grow without bound is open.</li>
+      <li><strong>Burgers vortex (exact).</strong> u<sub>r</sub> = −αr/2, u<sub>z</sub> = αz, u<sub>θ</sub> = Γ/(2πr)·(1 − e<sup>−r²/r<sub>c</sub>²</sup>) with r<sub>c</sub>² = 4ν/α is a steady solution of the incompressible Navier–Stokes equations. Its vorticity ω = Γ/(πr<sub>c</sub>²)·e<sup>−r²/r<sub>c</sub>²</sup> satisfies ν(ω″ + ω′/r) + (α/2)·r·ω′ + α·ω = 0; the page evaluates that residual live. Paths are r = r₀e<sup>−αt/2</sup>, z = z₀e<sup>αt</sup>, so r²·z is constant along each one. The swirl is fastest at 1.12 core radii.</li>
+      <li><strong>Where each picture balances (exact on each side).</strong> In the vortex, inflow and diffusion cancel at the core radius √(4ν/α). In the Collatz windows, halving and tripling cancel on the neutral rims of view 15: lags 3, 8 and 19, with exponents +0.0566, −0.0094 and +0.0010 bits per step.</li>
+      <li><strong>The comparison (chosen).</strong> Putting the two side by side is a choice of this page. They share a shape: an inward spiral, a stretching direction and a set where the two cancel. In view 15 the Burgers stream surface r²·|z| = c is the closest of nine reference shapes to the Riemann-sphere bands (gap 0.263). The vortex is a smooth flow with viscosity; the map is a jump rule on integers. No map from one problem to the other is known.</li>
+      <li><strong>Hopf (exact, for context).</strong> On the 3-sphere the flow along the Hopf circles is a steady solution of the ideal-fluid (Euler) equations whose streamlines are linked pairwise. View 15 has the Hopf view of the Collatz bands.</li>
+      <li><strong>Still open.</strong> The Collatz conjecture; whether 3n − 1 has further cycles; whether the 5n + 1 orbits grow without bound; whether smooth solutions of the three-dimensional Navier–Stokes equations exist for all time.</li>
+    </ul>
+    <p>Sources: J. M. Burgers, “A mathematical model illustrating the theory of turbulence”, <em>Advances in Applied Mechanics</em> 1 (1948) · J. C. Lagarias, “The 3x + 1 problem and its generalizations”, <em>American Mathematical Monthly</em> 92 (1985) · V. I. Arnold and B. A. Khesin, <em>Topological Methods in Hydrodynamics</em> (1998), for the Hopf field · C. L. Fefferman, “Existence and smoothness of the Navier–Stokes equation”, Clay Mathematics Institute (2000).</p>
+    <p class="ix-source-code">Checks: <code>node interactive/verify_banquet_after_conquest.cjs</code>. Derivations are in section I of the <a href="riemann-hypersphere-deductions.html#i">deductions page</a>.</p>
+  </details>
+  <footer class="ix-footer"><a href="index.html?topic=banquet-after-conquest">All interactive contributions</a><a href="riemann-hypersphere.html">15 · Riemann hypersphere</a><a href="riemann-optative.html">15b · Repunit towers</a><a href="riemann-hypersphere-deductions.html#i">Deductions &amp; checks</a></footer>
+</main>
+</body>
+</html>

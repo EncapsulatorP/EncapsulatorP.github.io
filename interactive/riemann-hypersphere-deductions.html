@@ -101,11 +101,12 @@ X = (2 Re w₁, 2 Im w₁, 2 Re w₂, 2 Im w₂, |w|² − 1) / (1 + |w|²),   |
   <h3>D2. Ring lock <span class="st h">Chosen</span></h3>
   <p>Parity ring 0 has height tanh σ at τ = 1 (B5). Setting tanh σ = 0.403921, the height of the C₂ ring, gives σ = 0.42833. The match is obtained by tuning σ.</p>
   <h3>D3. Closest known shape <span class="st h">Chosen</span> method, <span class="st c">Finite computation</span> results</h3>
-  <p>Cloud: every drawn point and every chord midpoint, thinned evenly to 1,000. Library: the two shells, a sphere, a bicone (spinning top), a pile of cones on rings tanh(a(k − m)), a drum, a torus, a Möbius band, the Noperthedron. Score: mean distance from a cloud point to the nearest sampled shape point plus mean distance from a shape point to the nearest cloud point, in sphere radii. Search: Nelder–Mead from a start read off the cloud, at most 120 evaluations per shape.</p>
+  <p>Cloud: every drawn point and every chord midpoint, thinned evenly to 1,000. Library: the two shells, a sphere, a bicone (spinning top), a pile of cones on rings tanh(a(k − m)), a drum, a torus, a Möbius band, a Burgers vortex funnel (D3a), the Noperthedron. Score: mean distance from a cloud point to the nearest sampled shape point plus mean distance from a shape point to the nearest cloud point, in sphere radii. Search: Nelder–Mead from a start read off the cloud, at most 120 evaluations per shape.</p>
   <table><tr><th>Treasure</th><th>First</th><th>Gap</th><th>Second</th><th>Gap</th></tr>
     <tr><td>Spinning top (Hopf, Standard, τ = 5, σ = 1.02)</td><td>Spinning top</td><td>0.242</td><td>Pile of cones</td><td>0.263</td></tr>
-    <tr><td>Parity drum (Hopf, Shortcut, defaults)</td><td>Drum</td><td>0.249</td><td>Torus</td><td>0.272</td></tr>
-    <tr><td>Pile of cones (Riemann sphere, defaults)</td><td>Pile of cones</td><td>0.280</td><td>Single sphere</td><td>0.286</td></tr></table>
+    <tr><td>Parity drum (Hopf, Shortcut, defaults)</td><td>Drum</td><td>0.249</td><td>Burgers vortex funnel</td><td>0.258</td></tr>
+    <tr><td>Pile of cones (Riemann sphere, defaults)</td><td>Burgers vortex funnel</td><td>0.263</td><td>Pile of cones</td><td>0.280</td></tr></table>
+  <p><strong>D3a. Burgers vortex funnel</strong> <span class="st p">Proved here</span> surface, <span class="st h">Chosen</span> comparison. The strain flow (u<sub>r</sub>, u<sub>z</sub>) = (−αr/2, αz) gives r(t) = r₀e<sup>−αt/2</sup>, z(t) = z₀e<sup>αt</sup>, so r²z is constant on streamlines and r²|z| = c is a stream surface of the Burgers vortex. Added to the library on 8 December 2026 as the ninth shape, with four fitted parameters. It ranks first for the Riemann sphere view (0.263), second for the Parity drum (0.258 against the drum’s 0.249; before it the second was the torus at 0.272) and third for the two Spinning top treasures (0.288, 0.274). The match is of shape only: no map between Collatz orbits and Navier–Stokes flows is known or claimed.</p>
   <p>Shape samples are a few hundred points, so every gap carries a floor from the sampling; margins of a few thousandths (third row) are within what another sampling could reverse.</p>
 
   <h2>E. Erdős–Straus gate</h2>
@@ -122,7 +123,7 @@ X = (2 Re w₁, 2 Im w₁, 2 Re w₂, 2 Im w₂, |w|² − 1) / (1 + |w|²),   |
     <li>The S⁴ view (B6) is not conformal; shapes seen there, and the needle statistics C1–C2 for it, are properties of that picture.</li>
     <li>B5a: the shares are for seeds 2..1024 and the window; lag 31 (Standard) is beyond the slider and unchecked.</li>
     <li>C2 rests on five ensemble sizes and one dedupe rule.</li>
-    <li>D3 ranks a library of eight shapes with one distance and one sampling; D2 is a tuned coincidence.</li>
+    <li>D3 ranks a library of nine shapes with one distance and one sampling; D2 is a tuned coincidence.</li>
     <li>E covers one family of witnesses to depth 48.</li>
   </ul>
 
@@ -179,6 +180,23 @@ X = (2 Re w₁, 2 Im w₁, 2 Re w₂, 2 Im w₂, |w|² − 1) / (1 + |w|²),   |
   <p>The same 833 seeds pass 10¹⁵. Whether they grow without bound, and whether 3n − 1 has further cycles, are <span class="st o">Open</span>. Neutral ring for 5n + 1: τ = 7, j = 3, λ = −0.0049, 26.3% of windows.</p>
   <h3>H5. Three facts about six</h3>
   <p>No pair of orthogonal Latin squares of order 6 (Tarry 1900; quantum solution in arXiv:2104.05122). No sixth power is known as a sum of six sixth powers (<span class="st o">Open</span>). Gate k = 6 has 18 misses among primes to 50,000 against 0, 1, 8 for k = 4, 5, 7 (G8a). No link between the three is known or claimed.</p>
+
+  <h2 id="i">I. View 16: The Banquet after Conquest</h2>
+  <p>Exhibit: <a href="banquet-after-conquest.html">The Banquet after Conquest</a>. Check: <code>node interactive/verify_banquet_after_conquest.cjs</code>.</p>
+  <h3>I1. Arrival steps <span class="st c">Finite computation</span></h3>
+  <p>A guest is seated at the first step standing on a cycle of the map (cycles found from seeds 1..N, bound 10¹²).</p>
+  <table><tr><th>map</th><th>seeds</th><th>seated</th><th>outbound</th><th>last guest</th><th>mean arrival</th><th>tables (least member: guests)</th></tr>
+    <tr><td>3n + 1</td><td>2..256</td><td>255</td><td>0</td><td>231 at step 80</td><td>29.3</td><td>1: 255</td></tr>
+    <tr><td>3n + 1</td><td>2..512</td><td>511</td><td>0</td><td>327 at step 90</td><td>34.3</td><td>1: 511</td></tr>
+    <tr><td>3n + 1</td><td>2..1024</td><td>1023</td><td>0</td><td>871 at step 112</td><td>39.1</td><td>1: 1023</td></tr>
+    <tr><td>3n − 1</td><td>2..1024</td><td>1023</td><td>0</td><td>903 at step 72</td><td>18.3</td><td>1: 356 · 5: 319 · 17: 348</td></tr>
+    <tr><td>5n + 1</td><td>2..1024</td><td>168</td><td>855</td><td>881 at step 88</td><td>18.4</td><td>1: 81 · 13: 64 · 17: 23</td></tr></table>
+  <h3>I2. The path is a spiral <span class="st p">Proved here</span></h3>
+  <p>Height is tanh(σ(log₂x − μ)), so artanh(height) falls by exactly σ at each halving (checked on the orbit of 64), while the longitude 2πω·r/B turns with the Recamán walk. The embedding and its parameters are <span class="st h">Chosen</span>.</p>
+  <h3>I3. Burgers vortex <span class="st p">Proved here</span></h3>
+  <p>With r<sub>c</sub>² = 4ν/α and ω(r) = Γ/(πr<sub>c</sub>²)·e<sup>−r²/r<sub>c</sub>²</sup>: ω′ = −(2r/r<sub>c</sub>²)ω and ω″ = (−2/r<sub>c</sub>² + 4r²/r<sub>c</sub>⁴)ω, so ν(ω″ + ω′/r) = ν(−4/r<sub>c</sub>² + 4r²/r<sub>c</sub>⁴)ω = (−α + αr²/r<sub>c</sub>²)ω, and (α/2)rω′ + αω = (−αr²/r<sub>c</sub>² + α)ω. The sum is 0: the steady vorticity equation holds. ω = (1/r)·d(r·u<sub>θ</sub>)/dr for u<sub>θ</sub> = Γ/(2πr)(1 − e<sup>−r²/r<sub>c</sub>²</sup>). The strain rates −α/2, −α/2, α sum to 0. Paths: r = r₀e<sup>−αt/2</sup>, z = z₀e<sup>αt</sup>, r²z constant. The check script confirms each line numerically for three parameter sets, and that the swirl peaks at 1.12 r<sub>c</sub>.</p>
+  <h3>I4. The comparison <span class="st h">Chosen</span></h3>
+  <p>Shared shape: inward spiral, one stretching direction, a set where the two cancel (core radius; neutral rims of H1). D3a gives the fitted gap 0.263 for the stream surface against the Riemann-sphere bands. No map between the Collatz problem and the Navier–Stokes equations is known or claimed. <span class="st o">Open</span>: Collatz; Navier–Stokes regularity; the fate of the 855 outbound orbits.</p>
 
   <details class="ix-notes" open><summary>Sources</summary>
     <p>J. C. Lagarias, “The 3x + 1 problem and its generalizations”, <em>American Mathematical Monthly</em> 92 (1985) · R. Terras, “A stopping time problem on the positive integers”, <em>Acta Arithmetica</em> 30 (1976) · N. J. A. Sloane, OEIS A005132 · A. S. Besicovitch, “On Kakeya’s problem and a similar one”, <em>Mathematische Zeitschrift</em> 27 (1928) · Z. Dvir, “On the size of Kakeya sets in finite fields”, <em>Journal of the AMS</em> 22 (2009) · J. Steininger and S. Yurkevich, “A convex polyhedron without Rupert’s property”, arXiv:2508.18475 (2025) · J. A. Nelder and R. Mead, “A simplex method for function minimization”, <em>The Computer Journal</em> 7 (1965) · L. J. Mordell, <em>Diophantine Equations</em> (1969), ch. 30.</p>

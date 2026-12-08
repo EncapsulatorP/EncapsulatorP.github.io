@@ -102,7 +102,7 @@ assert.deepStrictEqual([A[22].x, A[22].r, A[22].B, A[22].nextR, B[16].x, B[16].r
   assert.deepStrictEqual([0, 30, 60].map(i => (Math.asin(N.verts[i][1] / norms[i]) * 180 / Math.PI).toFixed(2)), ['54.12', '23.82', '7.19']);
   assert.strictEqual(Math.atanh(N.verts[30][1] / norms[30]).toFixed(5), '0.42833'); }
 // closest known shape for three treasures
-for (const [id, first, gap, second] of [['top', 'top', '0.242', 'pile'], ['drum', 'drum', '0.249', 'torus'], ['pile', 'pile', '0.280', 'sphere']]) {
+for (const [id, first, gap, second] of [['top', 'top', '0.242', 'pile'], ['drum', 'drum', '0.249', 'burgers'], ['pile', 'burgers', '0.263', 'pile']]) {
   const c = M.TREASURES.find(t => t.id === id).set, set = ensemble(c.rule, c.N); let sum = 0, n = 0; for (const tr of set) for (const st of tr) { sum += st.log2x; n++; }
   const cloud = M.ensembleCloud(set, c.tau, { sigma: c.sigma, omega: c.omega, muX: sum / n, psi: c.psi, delta: c.delta, projMode: c.proj }, c.N <= 512 ? 2 : c.N <= 1024 ? 4 : 8, 1000);
   const ranked = M.fitShapes(cloud, { delta: c.delta }, 120);
