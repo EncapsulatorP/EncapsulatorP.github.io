@@ -1,0 +1,47 @@
+/* Riemann hypersphere 15b: repunit towers, quarter-witness chain, ternary digit map. */
+.oc-exhibit{--oc-fit:var(--ix-fit,min(calc(100vh - 84px),900px));--bg:#ffffff;--panel:#f6f7fb;--card:#ffffff;--line:#dde2ef;--ink:#18243a;--mut:#525c74;--blue:#284cad;--sky:#2f8fd8;--violet:#6c46c4;--amber:#ee9a12;--pink:#e0457f}
+.oc-lab{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:14px;height:clamp(560px,calc(var(--oc-fit) - 8px),860px);color:var(--ink);font:13px/1.5 system-ui,sans-serif}
+.oc-exhibit .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.oc-exhibit button,.oc-exhibit select,.oc-exhibit input{font:inherit;color:inherit}
+.oc-exhibit button{cursor:pointer}
+.oc-stage{display:flex;flex-direction:column;min-width:0;min-height:0;border:1px solid var(--line);border-radius:14px;background:var(--bg);overflow:hidden}
+.oc-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:8px 10px;border-bottom:1px solid var(--line);background:var(--panel)}
+.oc-group{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+.oc-exhibit .cap{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);line-height:1.3}
+.oc-exhibit .pill,.oc-exhibit .chip{border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:8px;font-size:11px;font-weight:500;padding:4px 9px;min-height:28px}
+.oc-exhibit .pill:hover,.oc-exhibit .chip:hover{color:var(--ink)}
+.oc-exhibit .pill.on,.oc-exhibit .chip.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+#ocStage{position:relative;flex:1;min-height:0;overflow:hidden;user-select:none;-webkit-user-select:none}
+#ocCanvas{position:absolute;inset:0;display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+.oc-stats{display:flex;flex-wrap:wrap;gap:4px 18px;padding:7px 12px;border-top:1px solid var(--line);background:var(--panel);font-size:11px;color:var(--mut)}
+.oc-stats b{color:var(--ink);font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.oc-legend{display:flex;flex-wrap:wrap;gap:3px 12px;margin-left:auto;font-size:10.5px}
+.oc-legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.oc-rail{display:flex;flex-direction:column;gap:10px;min-height:0;overflow-y:auto;padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.oc-exhibit .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}
+.oc-exhibit .card .top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.oc-exhibit .card p{margin:6px 0 0;font-size:11.5px;color:var(--mut)}
+.oc-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px}
+.oc-row label{font-size:11px;color:var(--mut)}
+.oc-exhibit input[type=number],.oc-exhibit select{border:1px solid var(--line);border-radius:8px;padding:4px 7px;background:#fff;min-height:28px}
+.oc-exhibit input[type=number]{width:92px}
+.oc-exhibit input[type=range]{width:100%;accent-color:var(--blue)}
+#witnessBox{margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(47,143,216,.08);font-size:12px;line-height:1.55}
+.oc-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.oc-tiles div{border:1px solid var(--line);border-radius:10px;padding:6px 8px;font-size:10.5px;color:var(--mut)}
+.oc-tiles b{display:block;font:600 13px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink)}
+.oc-exhibit table{width:100%;border-collapse:collapse;font-size:11px;font-variant-numeric:tabular-nums}
+.oc-exhibit th{text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);padding:4px 6px;border-bottom:1px solid var(--line)}
+.oc-exhibit td{padding:3px 6px;border-bottom:1px solid #eef1f7;overflow-wrap:anywhere}
+.oc-exhibit tr.cur td{background:rgba(108,70,196,.11);font-weight:600}
+.oc-exhibit tr.fam td{background:var(--panel);color:var(--ink);padding-top:6px}
+#chainLog{margin-top:8px;font-size:11px;color:var(--mut)}
+.oc-tables{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px;color:var(--ink);font:13px/1.5 system-ui,sans-serif}
+.oc-tables .card h3{margin:0 0 4px;font-size:14px}
+.oc-tables .wide{grid-column:1/-1}
+.oc-scroll{max-height:420px;overflow:auto}
+.oc-tag{display:inline-block;border-radius:6px;padding:0 6px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;background:rgba(40,76,173,.1);color:var(--blue)}
+.oc-tag.ch{background:rgba(238,154,18,.16);color:#8a5600}
+.oc-tag.op{background:rgba(108,70,196,.12);color:var(--violet)}
+@media (max-width:980px){.oc-lab{grid-template-columns:1fr;height:auto}.oc-stage{height:min(72vh,560px)}.oc-rail{overflow:visible}.oc-tables{grid-template-columns:1fr}}
+.oc-exhibit i.sw{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}

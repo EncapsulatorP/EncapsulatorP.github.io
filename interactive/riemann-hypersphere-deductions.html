@@ -126,6 +126,51 @@ X = (2 Re w₁, 2 Im w₁, 2 Re w₂, 2 Im w₂, |w|² − 1) / (1 + |w|²),   |
     <li>E covers one family of witnesses to depth 48.</li>
   </ul>
 
+  <h2 id="g">G. Companion 15b: repunits, quarter witness, digit map</h2>
+  <p>Exhibit: <a href="riemann-optative.html">Repunit towers &amp; the quarter-witness chain</a>. Check: <code>node interactive/verify_riemann_optative.cjs</code>. Supplied by Gemini: <a href="sources/gemini-optative-cantor-original.html.txt">workbench</a>, <a href="sources/gemini-repunit-identities-analysis.md.txt">repunit identities</a>, <a href="sources/gemini-quarter-witness-analysis.md.txt">quarter-witness analysis</a>.</p>
+  <h3>G1. Repunit identities <span class="st p">Proved here</span></h3>
+  <p>With R(k, b) = (b<sup>k</sup> − 1)/(b − 1): 3R(k − 1, 3) + 1 = (3<sup>k</sup> − 3)/2 + 1 = R(k, 3). 3R(m, 4) + 1 = 4<sup>m</sup>. 3·2R(m, 4) + 1 = 2·4<sup>m</sup> − 1 = R(2m + 1, 2). For x = (4<sup>m</sup>R(2j + 1, 2) − 1)/3 (an odd integer, since 4<sup>m</sup>R ≡ 1 mod 3), 3x + 1 = 4<sup>m</sup>R with R odd, so T(x) = R with v = 2m. 3·10(10<sup>3m</sup> − 1)/27 + 1 = (10<sup>3m+1</sup> − 1)/9 = R(3m + 1, 10). All 31 rows of the exhibit’s table are recomputed in BigInt.</p>
+  <h3>G2. One-step criterion <span class="st p">Proved here</span></h3>
+  <p>3n + 1 = R(k, b) ⇔ n = (b<sup>k</sup> − b)/(3(b − 1)), an integer exactly when b<sup>k</sup> ≡ b (mod 3(b − 1)). Since b − 1 always divides b<sup>k</sup> − b, only the factor 3 matters, and b<sup>k−1</sup> + … + b ≡ 0 (mod 3) has a solution k ≥ 2 for every b. <span class="st c">Finite computation</span>: checked for b = 2..60; least k for b = 2..10, 12, 16 is 3, 2, 4, 3, 2, 4, 3, 2, 4, 2, 4.</p>
+  <h3>G3. Two-step decimal family <span class="st c">Finite computation</span></h3>
+  <p>For k = 4, 13, 22 the seed (8R(k, 10) − 5)/9 is odd and reaches R(k, 10) in two Syracuse steps with valuations 1, 2 (987 → 1481 → 1111). The general statement for all k ≡ 4 (mod 9) follows from 9x = 8R − 5 by the same algebra and is checked for these three.</p>
+  <h3>G4. Quarter shares <span class="st p">Proved here</span></h3>
+  <p>Multiply 4/n = 1/a + 1/b + 1/c by n/4: n/4a + n/4b + n/4c = 1. With the gate a = n·m (E1) the first share is 1/(4m).</p>
+  <h3>G5. Depth-1 rule <span class="st p">Proved here</span> for the “if”, <span class="st c">Finite computation</span> for the “only if”</h3>
+  <p>At m = 1 the modulus is 3 and a = n, d ∈ {1, n}. If n ≡ 2 (mod 3), d = 1 works: b = (n + 1)/3, c = n(n + 1)/3. If n ≡ 0, d = n works: b = c = 2n/3. If n ≡ 1 neither d passes. Checked against the search for n = 2..3000 with no exception; the gate finds no witness with m ≤ 128 for 4, 16, 64, 256, 1024 only.</p>
+  <h3>G6. Mersenne gates <span class="st p">Proved here</span></h3>
+  <p>m = 2<sup>2j−1</sup> gives 4m − 1 = 2<sup>2j+1</sup> − 1. Since 4(4m − 1) ≡ 1 (mod 3), x = (4(4m − 1) − 1)/3 is an odd integer with (3x + 1)/4 = 4m − 1.</p>
+  <h3>G7. Ternary digit map <span class="st p">Proved here</span></h3>
+  <p>S(n) = ½ + ½ Σ (d<sub>j</sub> − 1)3<sup>−(j+1)</sup>. All digits 1 gives S = ½, so S(R(k, 3)) = ½ for every k. (S + (1 − S))/2 = ½ for every n, so that average carries no information about n. The map is <span class="st ch">Chosen</span>.</p>
+  <h3>G8. The two chains <span class="st ch">Chosen</span> rule, <span class="st c">Finite computation</span> of its consequences</h3>
+  <p>States 0..K. Plain: climb 2<sup>−σ</sup>(1 − 2<sup>−k</sup>), hold (1 − 2<sup>−σ</sup>)2<sup>−k</sup>, otherwise reset to 0. Quarter: climb 4<sup>−σ</sup>(1 − 4<sup>−k</sup>), hold (p<sub>b</sub> + (1 − 4<sup>−σ</sup>)p<sub>a</sub>)4<sup>−k</sup>, entry min(0.95, 4<sup>−σ</sup>(1 + p<sub>a</sub>)). The stationary vector satisfies π<sub>k+1</sub> = π<sub>k</sub>·climb<sub>k</sub>/(1 − hold<sub>k+1</sub>), so its tail ratio tends to the climb factor: that decay is built into the rule.</p>
+  <table><tr><th>n</th><th>gap 1 − |λ₂|</th><th>mean depth</th><th>π₀</th></tr>
+    <tr><td>237</td><td>0.5024</td><td>1.0181</td><td>0.4446</td></tr><tr><td>325</td><td>0.4936</td><td>1.0468</td><td>0.4344</td></tr><tr><td>73</td><td>0.4938</td><td>1.0459</td><td>0.4348</td></tr><tr><td>1009</td><td>0.4933</td><td>1.0332</td><td>0.4419</td></tr></table>
+  <p>Quarter chain, K = 10, σ = ½. For 237 the gap is 0.2914, 0.6446, 0.7425 at σ = ¼, ¾, 1. Plain chain, σ = ½: gap 0.3481 at K = 10 and 0.3337 at K = 12 (Gemini: 0.333694), π = 0.3764, 0.3119, 0.1190, 0.0655, tail ratio → 2<sup>−½</sup>. The gap depends on K; see H2.</p>
+  <h3>G8a. Gates k = 4..7 <span class="st c">Finite computation</span></h3>
+  <p>gateWitness(k, n) searches k/n = 1/a + 1/b + 1/c with a = n·m, modulus km − 1, and confirms in BigInt. Primes 7 ≤ p ≤ 50,000, m ≤ 128: no miss at k = 4; 12601 at k = 5; 18 primes at k = 6; 8 primes at k = 7 (lists on the exhibit, equal to Gemini’s). With m ≤ 1500: 12601 (k = 5) at m = 286; at k = 6 all but 1093 and 2521; at k = 7, 127 at 490, 463 at 860, 44101 at 195, and none for 7, 211, 421, 631, 12601. A gate miss is a statement about the form a = n·m only: 7/7 = 1/2 + 1/3 + 1/6. Share of depth 0 at σ = ½, K = 10: depth-1 witness 41.40, 47.86, 52.82, 56.73%; share b = 1: 45.77, 51.82, 56.29, 59.75%.</p>
+  <h3>G9. Where a reader can press</h3>
+  <ul>
+    <li>The chain rule in G8 is one of many; its gap is a property of that rule and of σ, and carries no statement about ζ.</li>
+    <li>D(s) = 3<sup>−s</sup>(1 − 2<sup>1−s</sup>)ζ(s), D(½) ≈ 0.3492, is a defined function; its role as a weight is a choice.</li>
+    <li>G5 “only if” and the coverage are finite (n ≤ 3000, m ≤ 128).</li>
+    <li>G3 is checked for three values of k.</li>
+    <li>The Mordell-840 fold assigns a phase by residue class, so the classes sit apart by construction.</li>
+    <li><span class="st o">Open</span>: Collatz, Erdős–Straus, the Riemann hypothesis; whether 6/1093, 6/2521, 7/211, 7/421, 7/631, 7/12601 have a witness of gate form at some m &gt; 1500.</li>
+  </ul>
+
+  <h2 id="h">H. Lyapunov connection search</h2>
+  <h3>H1. Parity rings are level sets of the finite-time Lyapunov exponent <span class="st p">Proved here</span></h3>
+  <p>The Shortcut map has derivative ½ on even x and 3/2 on odd x. Over a window of τ steps with j odd steps the derivative is 3<sup>j</sup>/2<sup>τ</sup>, so the finite-time exponent is λ = (j·log₂3 − τ)/τ bits per step. Since each odd step multiplies by (3 + 1/x)/2, log₂(x<sub>t+τ</sub>/x<sub>t</sub>) = τλ + Σ log₂(1 + 1/(3x)) ≥ τλ. The Hopf height of B4 is tanh(σ(log₂x<sub>t</sub> − log₂x<sub>t+τ</sub>)) ≤ tanh(−στλ): the ring bound of B5 is the exponent. The rims of B5a are the windows where λ is nearest 0: +0.0566 (τ = 3, j = 2), −0.0094 (8, 5), +0.0010 (19, 12).</p>
+  <h3>H1a. Measured exponents <span class="st c">Finite computation</span></h3>
+  <table><tr><th>τ</th><th>windows</th><th>mean λ</th><th>λ &gt; 0</th><th>share on the most neutral ring</th></tr>
+    <tr><td>1</td><td>31,325</td><td>−0.1598</td><td>52.7%</td><td>—</td></tr><tr><td>3</td><td>30,622</td><td>−0.1627</td><td>52.2%</td><td>37.8%</td></tr><tr><td>8</td><td>28,749</td><td>−0.1564</td><td>22.3%</td><td>20.9%</td></tr><tr><td>19</td><td>23,733</td><td>−0.1347</td><td>31.9%</td><td>8.5%</td></tr></table>
+  <p>Seeds 2..1024, windows starting above {1, 2}, 46 steps. The measured value exceeds the derivative value by at most 0.20. A fair coin gives (log₂3 − 2)/2 = −0.2075; whole orbits of seeds 3..100,000 have odd share 0.4959, hence −0.2140. (B5a counts windows differently, so its shares differ.)</p>
+  <h3>H2. The chain’s decay rate <span class="st c">Finite computation</span></h3>
+  <p>Gap of the plain chain at σ = ½ for K = 8, 10, 12, 16, 24, 40: 0.3702, 0.3481, 0.3337, 0.3172, 0.3035, 0.2962, against 1 − 2<sup>−½</sup> = 0.2929. Quarter chain for 237: 0.5041, 0.5024, 0.5015, 0.5007, 0.5003, against 0.5. So |λ₂| → k<sup>−σ</sup> and the decay rate is σ·ln k; the limit itself is not proved here. Drift: for V(d) = c<sup>d</sup>, PV(d) ≤ (k<sup>−σ</sup>c + k<sup>−d</sup>)V(d) + 1, a contraction for 1 &lt; c &lt; k<sup>σ</sup> and d large.</p>
+  <h3>H3. Gate depth against orbit exponent <span class="st c">Finite computation</span></h3>
+  <p>5,130 primes 7 ≤ p ≤ 50,000, k = 4. Correlation of m with the orbit’s odd share 0.0128; of log m, 0.0007; of m with (steps to 1)/log₂p, 0.0096. Noise band 2/√5130 = 0.028. Mean odd share: depth 1, 0.4730 (2,574 primes); deeper, 0.4724 (2,556); Mordell classes, 0.4711 (137); spread 0.074. Result: independent at this size. A link at larger size or for another statistic is <span class="st o">Open</span>.</p>
+
   <details class="ix-notes" open><summary>Sources</summary>
     <p>J. C. Lagarias, “The 3x + 1 problem and its generalizations”, <em>American Mathematical Monthly</em> 92 (1985) · R. Terras, “A stopping time problem on the positive integers”, <em>Acta Arithmetica</em> 30 (1976) · N. J. A. Sloane, OEIS A005132 · A. S. Besicovitch, “On Kakeya’s problem and a similar one”, <em>Mathematische Zeitschrift</em> 27 (1928) · Z. Dvir, “On the size of Kakeya sets in finite fields”, <em>Journal of the AMS</em> 22 (2009) · J. Steininger and S. Yurkevich, “A convex polyhedron without Rupert’s property”, arXiv:2508.18475 (2025) · J. A. Nelder and R. Mead, “A simplex method for function minimization”, <em>The Computer Journal</em> 7 (1965) · L. J. Mordell, <em>Diophantine Equations</em> (1969), ch. 30.</p>
   </details>

@@ -214,3 +214,21 @@ The same change adds Interactive to the top menu beside Treasure Hunt and a star
 - **Chosen.** The coupling of the Recamán walk to a Collatz orbit, the parameters σ, ω, τ, δ and the S⁴ display projection.
 - **Checked.** `node interactive/verify_riemann_hypersphere.cjs`.
 - **Still open.** The Collatz and Erdős–Straus conjectures.
+
+## 8 December 2026 · View 15b · Repunit towers & quarter witness (Zolton · Claude · Gemini)
+
+[Repunit towers & the quarter-witness chain](../interactive/riemann-optative.html) is the companion to the Riemann hypersphere, built from three files supplied by Gemini: the [workbench](../interactive/sources/gemini-optative-cantor-original.html.txt), the [repunit identities](../interactive/sources/gemini-repunit-identities-analysis.md.txt) and the [quarter-witness analysis](../interactive/sources/gemini-quarter-witness-analysis.md.txt).
+
+- **Exact.** 31 Collatz identities landing on repunits (base 3 tower, base 4 collapse, Mersenne targets, decimal repunits in one and two steps); the one-step criterion b^k ≡ b (mod 3(b − 1)), solvable in every base; witnesses for 237, 325, 73, 1009 and their shares summing to 1; depth 1 exactly when n ≢ 1 (mod 3), n ≤ 3000; Mersenne gates 2 → 7 → 9 to 512 → 2047 → 2729; base-3 repunits at exactly ½ under the digit map.
+- **Chosen.** The two chains (plain, base 2; quarter witness, base 4), the shells, σ and the digit map itself. Gap, mean depth and long-run shares are computed for that rule: 237 → 0.5024, 325 → 0.4936, 73 → 0.4938, 1009 → 0.4933 at K = 10, σ = ½; plain chain 0.3337 at K = 12.
+- **Adjusted from the supplied files.** One-step repunits exist in every base (the first table listed 3 ∤ b and b = 3). The depth-1 rule goes by n mod 3 (10 is even and has m = 2). 1009 is the Mordell-class preset (169 mod 840); 73 is outside those classes. The exhibit plots S itself, since the average of S and 1 − S is ½ for every number. A seed with no gate witness shows that in words. Site paper palette in place of the dark theme.
+- **Hub.** Listed as 15b after view 15; the main count stays 15.
+- **Checked.** `node interactive/verify_riemann_optative.cjs`; derivations in section G of the [deductions page](../interactive/riemann-hypersphere-deductions.html#g).
+- **Still open.** Collatz, Erdős–Straus, the Riemann hypothesis.
+
+**15b, later the same day: multi-k gates and a Lyapunov search.** Gemini’s [multi-k atlas](../interactive/sources/gemini-multi-k-witness-mordell-atlas-original.html.txt) and its [analysis](../interactive/sources/gemini-multi-k-witness-mordell-analysis.md.txt) are added to 15b: a k selector (4, 5, 6, 7), a cross-k table, the witness triangle, the share-at-depth-0 curve and the Mordell-840 fold.
+
+- **Exact, equal to Gemini’s runs.** Primes 7..50,000 at m ≤ 128: no gate miss at k = 4; 12601 at k = 5; 18 primes at k = 6; 8 at k = 7. Depth-1 share of depth 0 at σ = ½: 41.40, 47.86, 52.82, 56.73%; ceilings 45.77, 51.82, 56.29, 59.75%.
+- **His closing question, answered to m ≤ 1500.** 12601 (k = 5) appears at m = 286; at k = 6 all but 1093 and 2521 appear; at k = 7, 127 (m = 490), 463 (860) and 44101 (195) appear and 7, 211, 421, 631, 12601 do not. All have decompositions of other forms (7/7 = 1/2 + 1/3 + 1/6). 7, 127 and 1093 are repunits; the other primes on the lists are not.
+- **Chosen.** The fold’s spoke phase is assigned by residue class, so the classes sit apart by construction.
+- **Lyapunov search (Claude).** (1) Exact: the parity rings of view 15 are level sets of the finite-time Lyapunov exponent (j·log₂3 − τ)/τ, and the rims at lags 3, 8, 19 are its neutral windows (+0.0566, −0.0094, +0.0010). (2) The chain’s gap tends to 1 − k^(−σ) as the truncation depth grows (plain: 0.3481 at K = 10, 0.2962 at K = 40, limit 0.2929), so its decay rate is σ·ln k and the witness moves it by under 0.01. (3) Gate depth against Collatz odd share over 5,130 primes: correlation 0.013 inside a ±0.028 band; independent at this size.

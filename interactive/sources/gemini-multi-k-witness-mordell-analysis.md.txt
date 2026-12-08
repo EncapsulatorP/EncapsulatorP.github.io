@@ -1,0 +1,1199 @@
+```python
+import sys
+import math
+import numpy as np
+
+sys.path.insert(0, '/home/bard')
+from erdos_straus_collatz import MORDELL_CLASSES, CollatzGate, primes_through, verify_witness
+
+primes = primes_through(50000)
+
+def optative_hmm_1_k(k_num, pa, pb, pc, sigma=0.5, K_max=10):
+    """
+    Generalized 1/k-Witness Optative HMM at Riemann strip abscissa sigma:
+      - Critical-line Mellin scale factor: q_{1/k}(sigma) = k^{-sigma} (equals 1/sqrt(k) at sigma = 1/2)
+      - Witness simplex: pa = 1/(k*m), pb = n/(k*b), pc = n/(k*c), pa + pb + pc = 1
+    """
+    q_k = float(k_num) ** (-sigma)
+    P = np.zeros((K_max + 1, K_max + 1))
+    p_inj = min(0.95, q_k * (1.0 + pa))
+    P[0, 1] = p_inj
+    P[0, 0] = 1.0 - p_inj
+
+    for depth in range(1, K_max + 1):
+        p_exp = q_k * (1.0 - float(k_num) ** (-depth)) if depth < K_max else 0.0
+        p_hold = pb * (float(k_num) ** (-depth)) + (1.0 - q_k) * pa * (float(k_num) ** (-depth))
+        p_res = max(0.0, 1.0 - p_exp - p_hold)
+        if depth < K_max:
+            P[depth, depth + 1] = p_exp
+        P[depth, depth] = p_hold
+        P[depth, 0] = p_res
+
+    eigvals, eigvecs = np.linalg.eig(P.T)
+    idx1 = np.argmin(np.abs(eigvals - 1.0))
+    pi = np.real(eigvecs[:, idx1])
+    if pi.sum() < 0:
+        pi = -pi
+    pi = np.maximum(0.0, pi)
+    pi /= pi.sum()
+    sorted_mags = np.sort(np.abs(eigvals))[::-1]
+    gap = float(1.0 - sorted_mags[1])
+    exp_depth = float(sum(d * pi[d] for d in range(K_max + 1)))
+    return pi, gap, exp_depth
+
+print("=== 1. Generalizing CollatzGate(k, depth=128) across k in {4, 5, 6, 7} for Primes 7 <= p <= 50,000 ===")
+gates = {k: CollatzGate(k, depth=128) for k in (4, 5, 6, 7)}
+
+for k in (4, 5, 6, 7):
+    g = gates[k]
+    m1_list = []
+    deep_list = []
+    mordell_list = []
+    misses = []
+    for p in primes:
+        if p < 7:
+            continue
+        m, witness = g.first_hit(p)
+        if witness is None:
+            misses.append(p)
+            continue
+        verify_witness(k, p, m, witness)
+        a, b, c = witness
+        if b > c:
+            b, c = c, b
+        pa, pb, pc = p / (k * a), p / (k * b), p / (k * c)
+        pi, sgap, ez = optative_hmm_1_k(k, pa, pb, pc, sigma=0.5, K_max=10)
+        rec = {
+            'p': p, 'm': m, 'qm': k * m - 1, 'pa': pa, 'pb': pb, 'pc': pc,
+            'pi0': float(pi[0]), 'pi1': float(pi[1]), 'gap': sgap, 'ez': ez,
+            'a': a, 'b': b, 'c': c
+        }
+        if m == 1:
+            m1_list.append(rec)
+        else:
+            deep_list.append(rec)
+        if p % 840 in MORDELL_CLASSES:
+            mordell_list.append(rec)
+
+    max_rec = max(deep_list, key=lambda r: r['m']) if deep_list else m1_list[0]
+    # Asymptotic limit as m -> inf (pa -> 0, pb -> 1)
+    pi_asymp, gap_asymp, ez_asymp = optative_hmm_1_k(k, 0.0, 1.0, 0.0, sigma=0.5, K_max=10)
+    print(f"\nk = {k} (q_{{1/k}}(1/2) = {k}**(-1/2) = {k**(-0.5):.5f}):")
+    print(f"  Hits: {len(m1_list) + len(deep_list)}/{len([p for p in primes if p >= 7])} (misses={misses})")
+    print(f"  m=1 primes ({len(m1_list):4d}): mean pi0 = {np.mean([r['pi0'] for r in m1_list])*100:.2f}%, mean E[Z] = {np.mean([r['ez'] for r in m1_list]):.4f}, mean gap = {np.mean([r['gap'] for r in m1_list]):.4f}")
+    print(f"  m>1 primes ({len(deep_list):4d}): mean m = {np.mean([r['m'] for r in deep_list]):.2f} (max m={max_rec['m']} at p={max_rec['p']}, q_m={max_rec['qm']}), mean pi0 = {np.mean([r['pi0'] for r in deep_list])*100:.2f}%, mean E[Z] = {np.mean([r['ez'] for r in deep_list]):.4f}")
+    print(f"  Mordell-840 ({len(mordell_list):3d}): mean m = {np.mean([r['m'] for r in mordell_list]):.2f}, mean pi0 = {np.mean([r['pi0'] for r in mordell_list])*100:.2f}%, mean E[Z] = {np.mean([r['ez'] for r in mordell_list]):.4f}")
+    print(f"  Asymptotic ceiling (m -> inf): pi0 = {pi_asymp[0]*100:.2f}%, E[Z] = {ez_asymp:.4f}, spectral gap = {gap_asymp:.4f}")
+    print(f"  Deepest hit witness: {k}/{max_rec['p']} = 1/{max_rec['a']} + 1/{max_rec['b']} + 1/{max_rec['c']} (simplex=({max_rec['pa']:.5f}, {max_rec['pb']:.5f}, {max_rec['pc']:.5f}))")
+
+
+```
+
+```text
+=== 1. Generalizing CollatzGate(k, depth=128) across k in {4, 5, 6, 7} for Primes 7 <= p <= 50,000 ===
+
+k = 4 (q_{1/k}(1/2) = 4**(-1/2) = 0.50000):
+  Hits: 5130/5130 (misses=[])
+  m=1 primes (2574): mean pi0 = 41.40%, mean E[Z] = 1.0831, mean gap = 0.4945
+  m>1 primes (2556): mean m = 3.80 (max m=105 at p=22621, q_m=419), mean pi0 = 44.02%, mean E[Z] = 1.0363
+  Mordell-840 (137): mean m = 6.53, mean pi0 = 44.76%, mean E[Z] = 1.0231
+  Asymptotic ceiling (m -> inf): pi0 = 45.77%, E[Z] = 1.0049, spectral gap = 0.4920
+  Deepest hit witness: 4/22621 = 1/2375205 + 1/5670 + 1/25652214 (simplex=(0.00238, 0.99740, 0.00022))
+
+k = 5 (q_{1/k}(1/2) = 5**(-1/2) = 0.44721):
+  Hits: 5129/5130 (misses=[12601])
+  m=1 primes (2582): mean pi0 = 47.86%, mean E[Z] = 0.8915, mean gap = 0.5446
+  m>1 primes (2547): mean m = 3.82 (max m=77 at p=8821, q_m=384), mean pi0 = 50.26%, mean E[Z] = 0.8511
+  Mordell-840 (136): mean m = 2.82, mean pi0 = 50.06%, mean E[Z] = 0.8545
+  Asymptotic ceiling (m -> inf): pi0 = 51.82%, E[Z] = 0.8247, spectral gap = 0.5450
+  Deepest hit witness: 5/8821 = 1/679217 + 1/1771 + 1/1420181 (simplex=(0.00260, 0.99616, 0.00124))
+
+k = 6 (q_{1/k}(1/2) = 6**(-1/2) = 0.40825):
+  Hits: 5112/5130 (misses=[37, 73, 193, 397, 457, 601, 613, 1093, 2521, 6481, 15373, 17981, 30757, 35911, 36721, 36791, 37633, 44983])
+  m=1 primes (1279): mean pi0 = 52.82%, mean E[Z] = 0.7632, mean gap = 0.5831
+  m>1 primes (3833): mean m = 7.21 (max m=126 at p=17293, q_m=755), mean pi0 = 55.28%, mean E[Z] = 0.7238
+  Mordell-840 (136): mean m = 3.43, mean pi0 = 54.07%, mean E[Z] = 0.7432
+  Asymptotic ceiling (m -> inf): pi0 = 56.29%, E[Z] = 0.7076, spectral gap = 0.5839
+  Deepest hit witness: 6/17293 = 1/2178918 + 1/2886 + 1/524029779 (simplex=(0.00132, 0.99867, 0.00001))
+
+k = 7 (q_{1/k}(1/2) = 7**(-1/2) = 0.37796):
+  Hits: 5122/5130 (misses=[7, 127, 211, 421, 463, 631, 12601, 44101])
+  m=1 primes (2574): mean pi0 = 56.73%, mean E[Z] = 0.6715, mean gap = 0.6135
+  m>1 primes (2548): mean m = 6.35 (max m=104 at p=43891, q_m=727), mean pi0 = 58.84%, mean E[Z] = 0.6388
+  Mordell-840 (136): mean m = 8.46, mean pi0 = 58.98%, mean E[Z] = 0.6367
+  Asymptotic ceiling (m -> inf): pi0 = 59.75%, E[Z] = 0.6249, spectral gap = 0.6145
+  Deepest hit witness: 7/43891 = 1/4564664 + 1/6279 + 1/169594824 (simplex=(0.00137, 0.99859, 0.00004))
+
+
+```
+
+```python
+import os, sys, math
+import numpy as np
+
+sys.path.insert(0, '/home/bard')
+from erdos_straus_collatz import MORDELL_CLASSES, CollatzGate, primes_through, verify_witness
+
+# 1. Compute S^4 hypersphere folding coordinates for primes up to 10,000
+#    grouped by Standard m=1 vs the 6 Mordell residue classes mod 840
+def compute_raw_orbit(seed, rule='shortcut', max_steps=46):
+    steps = []
+    x, r, B = seed, 0, 0
+    visited = {0}
+    for t in range(max_steps + 1):
+        u = 0.0 if t == 0 else r / B
+        cand = r - x
+        v_bit = 1 if (cand >= 0 and cand in visited) else 0
+        next_r = cand if (cand >= 0 and v_bit == 0) else (r + x)
+        next_x = (x // 2) if (x % 2 == 0) else ((3 * x + 1) // 2)
+        steps.append({'seed': seed, 't': t, 'x': x, 'log2x': math.log2(max(x, 1)), 'r': r, 'B': B, 'u': u, 'vBit': v_bit})
+        visited.add(next_r)
+        B += x
+        r = next_r
+        x = next_x
+    return steps
+
+def embed_s4_5d(s1, s2, sigma=0.42, omega=2.0, mu_x=4.4314, psi=0.55, delta=0.11, m_phase=0.0, pin_shift=0.0):
+    mag1 = math.exp(sigma * (s1['log2x'] - mu_x))
+    th1 = 2 * math.pi * omega * s1['u'] + m_phase
+    re1, im1 = mag1 * math.cos(th1), mag1 * math.sin(th1)
+
+    mag2 = math.exp(sigma * (s2['log2x'] - mu_x))
+    th2 = 2 * math.pi * omega * s2['u'] + m_phase
+    re2, im2 = mag2 * math.cos(th2), mag2 * math.sin(th2)
+
+    nsq = re1*re1 + im1*im1 + re2*re2 + im2*im2
+    d4 = 1.0 + nsq
+    X = np.array([
+        (2 * re1) / d4,
+        (2 * im1) / d4,
+        (2 * re2) / d4,
+        (2 * im2) / d4,
+        (nsq - 1.0) / d4
+    ])
+    cP, sP = math.cos(psi), math.sin(psi)
+    rX3 = X[2]*cP - X[3]*sP
+    tX4 = X[2]*sP + X[3]*cP
+    rX4 = tX4*cP - X[4]*sP
+    rX5 = tX4*sP + X[4]*cP
+    sc = 1.42 / max(0.45, 1.65 - rX4)
+    v = np.array([X[0]*sc, rX5*sc, rX3*sc])
+    v_unit = v / (np.linalg.norm(v) or 1.0)
+    R = 1.0 + delta * (2 * s1['vBit'] - 1) + pin_shift
+    return X, v_unit * R
+
+def optative_pinning_k(k_num, pa, pb, sigma=0.5, K_max=10):
+    q_k = float(k_num) ** (-sigma)
+    P = np.zeros((K_max + 1, K_max + 1))
+    p_inj = min(0.95, q_k * (1.0 + pa))
+    P[0, 1] = p_inj
+    P[0, 0] = 1.0 - p_inj
+    for d in range(1, K_max + 1):
+        p_exp = q_k * (1.0 - float(k_num) ** (-d)) if d < K_max else 0.0
+        p_hold = pb * (float(k_num) ** (-d)) + (1.0 - q_k) * pa * (float(k_num) ** (-d))
+        p_res = max(0.0, 1.0 - p_exp - p_hold)
+        if d < K_max:
+            P[d, d + 1] = p_exp
+        P[d, d] = p_hold
+        P[d, 0] = p_res
+    eigvals, eigvecs = np.linalg.eig(P.T)
+    idx1 = np.argmin(np.abs(eigvals - 1.0))
+    pi = np.real(eigvecs[:, idx1])
+    if pi.sum() < 0:
+        pi = -pi
+    pi = np.maximum(0.0, pi)
+    pi /= pi.sum()
+    return float(pi[0]), float(sum(d * pi[d] for d in range(K_max + 1)))
+
+primes_10k = [p for p in primes_through(10000) if p >= 7]
+gate4 = CollatzGate(4, 128)
+gate5 = CollatzGate(5, 128)
+gate7 = CollatzGate(7, 128)
+
+orbits_map = {p: compute_raw_orbit(p, 'shortcut', 46) for p in primes_10k}
+mu_x = np.mean([s['log2x'] for tr in orbits_map.values() for s in tr])
+
+class_centroids_5d = {}
+class_centroids_3d = {}
+class_stats = {}
+
+groups = {'m=1 (Std)': [p for p in primes_10k if p % 3 == 2]}
+for r in sorted(MORDELL_CLASSES):
+    groups[f'{r} mod 840'] = [p for p in primes_10k if p % 840 == r]
+
+print("=== S^4 (R^5) & Stereographic R^3 Folding Signatures of Mordell Classes (p <= 10,000) ===")
+for gname, plist in groups.items():
+    Xs = []
+    P3s = []
+    pi0_4, pi0_5, pi0_7 = [], [], []
+    m4_vals = []
+    for p in plist:
+        m4, w4 = gate4.first_hit(p)
+        a4, b4, c4 = w4
+        if b4 > c4: b4, c4 = c4, b4
+        p0_4, _ = optative_pinning_k(4, p/(4*a4), p/(4*b4))
+        pi0_4.append(p0_4)
+        m4_vals.append(m4)
+
+        m5, w5 = gate5.first_hit(p)
+        if w5:
+            a5, b5, c5 = w5
+            if b5 > c5: b5, c5 = c5, b5
+            p0_5, _ = optative_pinning_k(5, p/(5*a5), p/(5*b5))
+            pi0_5.append(p0_5)
+
+        m7, w7 = gate7.first_hit(p)
+        if w7:
+            a7, b7, c7 = w7
+            if b7 > c7: b7, c7 = c7, b7
+            p0_7, _ = optative_pinning_k(7, p/(7*a7), p/(7*b7))
+            pi0_7.append(p0_7)
+
+        # Fold onto S^4 with modular spoke phase 2*pi*(p mod 840)/840 and pinning lift
+        res = p % 840
+        m_phase = (2.0 * math.pi * res) / 840.0
+        pin_shift = 1.5 * (p0_4 - 0.4140)
+        tr = orbits_map[p]
+        for t in range(len(tr) - 1):
+            X5d, P3d = embed_s4_5d(tr[t], tr[t+1], mu_x=mu_x, m_phase=m_phase, pin_shift=pin_shift)
+            Xs.append(X5d)
+            P3s.append(P3d)
+
+    Xs = np.array(Xs)
+    P3s = np.array(P3s)
+    c5 = Xs.mean(axis=0)
+    c3 = P3s.mean(axis=0)
+    class_centroids_5d[gname] = c5
+    class_centroids_3d[gname] = c3
+    print(f"{gname:13s} (n={len(plist):3d}) | mean_m4={np.mean(m4_vals):5.2f} | pi0(k=4,5,7)=({np.mean(pi0_4)*100:.2f}%, {np.mean(pi0_5)*100:.2f}%, {np.mean(pi0_7)*100:.2f}%) | "
+          f"S4_centroid=({c5[0]:+.3f}, {c5[1]:+.3f}, {c5[2]:+.3f}, {c5[3]:+.3f}, {c5[4]:+.3f}) | <R_shell>={np.mean(np.linalg.norm(P3s, axis=1)):.4f}")
+
+
+```
+
+```text
+=== S^4 (R^5) & Stereographic R^3 Folding Signatures of Mordell Classes (p <= 10,000) ===
+m=1 (Std)     (n=615) | mean_m4= 1.00 | pi0(k=4,5,7)=(41.40%, 49.17%, 56.73%) | S4_centroid=(-0.013, +0.013, -0.013, +0.013, +0.217) | <R_shell>=0.8982
+1 mod 840     (n=  6) | mean_m4= 9.67 | pi0(k=4,5,7)=(44.89%, 50.14%, 58.84%) | S4_centroid=(+0.264, +0.131, +0.250, +0.114, -0.036) | <R_shell>=0.9552
+121 mod 840   (n=  4) | mean_m4= 3.75 | pi0(k=4,5,7)=(44.37%, 50.07%, 58.68%) | S4_centroid=(+0.172, +0.300, +0.161, +0.274, +0.374) | <R_shell>=0.9429
+169 mod 840   (n=  4) | mean_m4= 5.00 | pi0(k=4,5,7)=(44.73%, 50.34%, 58.74%) | S4_centroid=(-0.085, +0.301, -0.077, +0.288, +0.094) | <R_shell>=0.9411
+289 mod 840   (n=  2) | mean_m4= 3.00 | pi0(k=4,5,7)=(44.17%, 49.74%, 58.71%) | S4_centroid=(-0.209, +0.186, -0.177, +0.165, -0.320) | <R_shell>=0.9579
+361 mod 840   (n=  4) | mean_m4= 5.75 | pi0(k=4,5,7)=(44.81%, 49.74%, 58.69%) | S4_centroid=(-0.315, +0.018, -0.288, +0.022, +0.166) | <R_shell>=0.9447
+529 mod 840   (n=  7) | mean_m4= 7.14 | pi0(k=4,5,7)=(44.86%, 49.93%, 58.94%) | S4_centroid=(-0.071, -0.209, -0.070, -0.191, +0.314) | <R_shell>=0.9426
+
+
+```
+
+```python
+import os
+
+html_code = r'''<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>S⁴ Hypersphere — Multi-k (4,5,6,7) Witness &amp; Mordell-840 Folding Atlas</title>
+  <style>
+    :root {
+      --bg: #ffffff; --panel: #f8fafc; --card: #ffffff; --line: #e2e8f0;
+      --ink: #0f172a; --mut: #64748b; --soft: #94a3b8;
+      --c1: #0284c7; --c2: #1d4ed8; --m: #7c3aed; --w: #d97706; --pk: #e11d74; --em: #0d9488;
+      --accent: #0284c7; --accent-ink: #ffffff;
+      --tint-a: rgba(2, 132, 199, .08); --tint-m: rgba(124, 58, 237, .09); --tint-w: rgba(217, 119, 6, .09);
+      --glass: rgba(248, 250, 252, .94);
+    }
+    body[data-theme="obsidian"] {
+      --bg: #0b091d; --panel: #100d29; --card: #161236; --line: #2c2561;
+      --ink: #eef0ff; --mut: #a5a2d6; --soft: #7571b0;
+      --c1: #38e1ff; --c2: #5b93ff; --m: #c084fc; --w: #ffb347; --pk: #ff4fa3; --em: #2dd4bf;
+      --accent: #7c5cff; --accent-ink: #ffffff;
+      --tint-a: rgba(56, 225, 255, .10); --tint-m: rgba(192, 132, 252, .14); --tint-w: rgba(255, 179, 71, .12);
+      --glass: rgba(18, 14, 46, .90);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg); color: var(--ink);
+      display: flex; flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    button, select, input { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+
+    #viewport {
+      position: relative; height: 68vh; background: var(--bg);
+      overflow: hidden; user-select: none; -webkit-user-select: none;
+    }
+    #mainCanvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+    #mainCanvas.dragging { cursor: grabbing; }
+    .float {
+      position: absolute; z-index: 20; background: var(--glass);
+      border: 1px solid var(--line); border-radius: 12px;
+      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, .07);
+    }
+    #titleCard { top: 14px; left: 14px; max-width: 680px; padding: 10px 14px; }
+    #titleCard .row { display: flex; align-items: center; gap: 10px; }
+    #titleCard .glyph {
+      width: 28px; height: 28px; border-radius: 8px; flex: none; color: #fff;
+      background: linear-gradient(135deg, var(--c1), var(--m) 55%, var(--pk));
+      display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 11px;
+    }
+    h1 { margin: 0; font-size: 14px; font-weight: 700; letter-spacing: -.01em; line-height: 1.2; }
+    h1 span { color: var(--accent); font-weight: 600; }
+    #titleCard p { margin: 2px 0 0; font-size: 11px; color: var(--mut); line-height: 1.35; }
+    .pills { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill, .chip {
+      border: 1px solid var(--line); background: var(--card); color: var(--mut);
+      border-radius: 8px; font-size: 11px; font-weight: 500; padding: 4px 10px;
+      transition: background .15s, color .15s, border-color .15s;
+    }
+    .pill:hover, .chip:hover { color: var(--ink); }
+    .pill.on, .chip.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+    .chip { padding: 2px 8px; border-radius: 6px; }
+
+    #hud { top: 14px; right: 14px; padding: 8px 12px; display: flex; flex-direction: column; gap: 6px; }
+    #hud .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    #hud .chips { display: flex; flex-wrap: wrap; gap: 5px; justify-content: flex-end; max-width: 340px; }
+    .cap { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--mut); }
+    #hud .stats { display: grid; grid-template-columns: repeat(3, auto); gap: 10px; padding-top: 5px; border-top: 1px solid var(--line); font-size: 10px; color: var(--mut); }
+    #hud .stats b { color: var(--ink); }
+
+    #legend { bottom: 14px; left: 14px; padding: 8px 12px; pointer-events: none; max-width: calc(100% - 28px); }
+    #legendContent { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; font-size: 11px; font-weight: 500; }
+    #legendContent span.it { display: inline-flex; align-items: center; gap: 6px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    #legend .hint { font-size: 10px; color: var(--soft); margin-top: 4px; }
+
+    #hoverTooltip {
+      position: absolute; z-index: 30; pointer-events: none; display: none;
+      background: rgba(15, 23, 42, .96); color: #fff; border: 1px solid #334155;
+      border-radius: 12px; padding: 9px 13px; font-size: 11px; max-width: 320px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
+    }
+
+    aside {
+      background: var(--panel); border-top: 1px solid var(--line);
+      display: flex; flex-direction: column; gap: 10px; padding: 12px;
+    }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px; }
+    .card .top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .seg { display: inline-flex; background: var(--panel); border: 1px solid var(--line); border-radius: 7px; padding: 2px; }
+    .seg button { border: 0; background: transparent; border-radius: 5px; font-size: 10px; font-weight: 600; padding: 2px 8px; color: var(--mut); }
+    .seg button.on { background: var(--accent); color: var(--accent-ink); }
+    .ctl { font-size: 11px; }
+    .ctl .lab { display: flex; justify-content: space-between; font-weight: 500; margin-bottom: 2px; }
+    .ctl .sym { color: var(--accent); }
+    .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+    .stack > * + * { margin-top: 8px; }
+    label.sm { display: block; font-size: 10px; font-weight: 600; color: var(--mut); margin-bottom: 2px; }
+    select, input[type="number"] {
+      width: 100%; font-size: 11px; font-weight: 600; background: var(--panel);
+      border: 1px solid var(--line); border-radius: 8px; padding: 4px 6px; outline: none;
+    }
+    input[type="range"] {
+      -webkit-appearance: none; appearance: none; width: 100%; height: 4px;
+      background: var(--line); border-radius: 999px; outline: none; margin: 6px 0 4px;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none; width: 13px; height: 13px; border-radius: 50%;
+      background: var(--accent); border: 2px solid var(--card); box-shadow: 0 1px 3px rgba(15, 23, 42, .3); cursor: pointer;
+    }
+    .btn-m { border: 1px solid var(--m); background: var(--tint-m); color: var(--m); border-radius: 6px; font-size: 10px; font-weight: 700; padding: 2px 8px; }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 4px; }
+    .box { border-radius: 8px; padding: 6px 9px; font-size: 10px; line-height: 1.5; border: 1px solid var(--line); background: var(--panel); }
+    .box.a { border-color: var(--c1); background: var(--tint-a); }
+    .box.w { border-color: var(--w); background: var(--tint-w); }
+    .tile { border-radius: 8px; padding: 5px 7px; border: 1px solid var(--line); background: var(--panel); font-size: 10px; }
+    .tile .k { color: var(--mut); font-weight: 600; font-size: 9px; text-transform: uppercase; }
+    .tile .v { font-weight: 700; font-size: 11px; margin-top: 1px; }
+    table { width: 100%; border-collapse: collapse; font-size: 10px; }
+    .tbl { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+    th { background: var(--panel); color: var(--mut); font-weight: 600; text-align: right; padding: 4px 6px; border-bottom: 1px solid var(--line); }
+    th:first-child { text-align: left; }
+    td { padding: 3px 6px; text-align: right; font-weight: 600; border-top: 1px solid var(--line); }
+    td:first-child { text-align: left; font-weight: 500; color: var(--mut); }
+    tr.cur td { background: var(--tint-a); }
+    tr.miss td { background: var(--tint-w); color: var(--w); }
+
+    @media (min-width: 1024px) {
+      body { flex-direction: row; height: 100vh; overflow: hidden; }
+      #viewport { flex: 1; height: 100%; }
+      aside { width: 28%; min-width: 370px; max-width: 440px; height: 100%; overflow-y: auto; border-top: 0; border-left: 1px solid var(--line); }
+    }
+  </style>
+</head>
+<body data-theme="paper">
+  <main id="viewport">
+    <canvas id="mainCanvas"></canvas>
+
+    <div id="titleCard" class="float">
+      <div class="row">
+        <div class="glyph mono">k/n</div>
+        <div>
+          <h1>S⁴ Hypersphere · <span>Multi-k (4, 5, 6, 7) Witness &amp; Mordell-840 Folding</span></h1>
+          <p>Comparing <span class="mono">k/n = 1/a + 1/b + 1/c</span> simplex pinning <span class="mono">π<sub>stat</sub>(0)</span> and folding the 6 Mordell classes <span class="mono">(mod 840)</span> onto <span class="mono">S⁴ ⊂ ℝ⁵</span></p>
+        </div>
+      </div>
+      <div class="pills" role="group">
+        <button data-view="s4" class="pill view-pill on">S⁴ Mordell-840 Folded Bands</button>
+        <button data-view="simplex" class="pill view-pill">1/k-Witness Simplex Triangle</button>
+        <button data-view="curve" class="pill view-pill">Critical-Line Pinning Curve π₀(σ)</button>
+      </div>
+    </div>
+
+    <div id="hud" class="float">
+      <div class="row">
+        <span class="cap">S⁴ &amp; Gate View</span>
+        <div class="chips">
+          <button id="btnSpin" class="chip on">Spin</button>
+          <button id="btnStd" class="chip on">m=1 Cloud</button>
+          <button id="btnCentroids" class="chip on">840 Centroids</button>
+          <button id="btnTheme" class="chip">Obsidian</button>
+          <button id="btnReset" class="chip">Reset</button>
+        </div>
+      </div>
+      <div class="stats mono">
+        <div>Gate k: <b id="hudK">4</b> (<span id="hudQk">0.5000</span>)</div>
+        <div>Pinning π₀: <b id="hudPi0">—</b></div>
+        <div>Shell Lift η: <b id="hudEta">2.5</b></div>
+      </div>
+    </div>
+
+    <div id="legend" class="float">
+      <div id="legendContent"></div>
+      <div class="hint">Drag to orbit S⁴ • Scroll to zoom • Switch k ∈ {4, 5, 6, 7} or click any Mordell / repunit obstruction prime below</div>
+    </div>
+
+    <div id="hoverTooltip"></div>
+  </main>
+
+  <aside>
+    <section class="card">
+      <div class="top">
+        <span class="cap">1. Generalized CollatzGate(k) &amp; Target</span>
+        <div class="seg" role="group" aria-label="Numerator k">
+          <button class="k-btn on" data-k="4">k=4</button>
+          <button class="k-btn" data-k="5">k=5</button>
+          <button class="k-btn" data-k="6">k=6</button>
+          <button class="k-btn" data-k="7">k=7</button>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="preset-row">
+          <button class="chip on prime-btn" data-p="1009">p=1009 (169 mod 840)</button>
+          <button class="chip prime-btn" data-p="1201">p=1201 (361 mod 840)</button>
+          <button class="chip prime-btn" data-p="2521">p=2521 (1 mod 840)</button>
+          <button class="chip prime-btn" data-p="3049">p=3049 (529 mod 840)</button>
+          <button class="chip prime-btn" data-p="7">p=7 (R₃⁽²⁾ · misses k=7)</button>
+          <button class="chip prime-btn" data-p="127">p=127 (R₇⁽²⁾ · misses k=7)</button>
+          <button class="chip prime-btn" data-p="1093">p=1093 (R₇⁽³⁾ · misses k=6)</button>
+          <button class="chip prime-btn" data-p="12601">p=12601 (misses k=5,7)</button>
+        </div>
+        <div class="g2">
+          <div>
+            <label class="sm" for="inputPrime">Prime / Integer n ≥ 5</label>
+            <input id="inputPrime" class="mono" type="number" min="5" max="100000" value="1009" />
+          </div>
+          <div>
+            <label class="sm" for="selectClass">S⁴ Mordell Class Focus</label>
+            <select id="selectClass" class="mono">
+              <option value="all" selected>All 6 Mordell Classes</option>
+              <option value="1">1 mod 840 (p=2521, 3361...)</option>
+              <option value="121">121 mod 840 (p=1801...)</option>
+              <option value="169">169 mod 840 (p=1009...)</option>
+              <option value="289">289 mod 840 (p=1129...)</option>
+              <option value="361">361 mod 840 (p=1201...)</option>
+              <option value="529">529 mod 840 (p=3049, 33289)</option>
+            </select>
+          </div>
+        </div>
+        <div class="g2">
+          <div class="ctl">
+            <div class="lab"><span>Abscissa <span class="mono sym">σ</span></span><span class="mono" id="valSigma">0.50</span></div>
+            <input id="sliderSigma" type="range" min="0.15" max="0.85" step="0.01" value="0.50" />
+          </div>
+          <div class="ctl">
+            <div class="lab"><span>S⁴ Pin Lift <span class="mono sym">η</span></span><span class="mono" id="valEta">2.5</span></div>
+            <input id="sliderEta" type="range" min="0.0" max="6.0" step="0.25" value="2.5" />
+          </div>
+        </div>
+        <div class="ctl">
+          <div class="lab"><span>4D Hyper-Rotation <span class="mono sym">ψ</span></span><span class="mono"><span id="valPsi">0.55</span> rad</span></div>
+          <input id="sliderPsi" type="range" min="0" max="6.28318" step="0.01" value="0.55" />
+        </div>
+        <div id="witnessBox" class="box a mono"></div>
+        <div class="g3 mono">
+          <div class="tile"><div class="k">p<sub>a</sub> = 1/(km)</div><div class="v" id="tilePa" style="color:var(--c1)">—</div></div>
+          <div class="tile"><div class="k">p<sub>b</sub> = n/(kb)</div><div class="v" id="tilePb" style="color:var(--m)">—</div></div>
+          <div class="tile"><div class="k">p<sub>c</sub> = n/(kc)</div><div class="v" id="tilePc" style="color:var(--w)">—</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="top">
+        <span class="cap">2. Cross-k Witness Comparison (k = 4, 5, 6, 7)</span>
+        <button id="btnSnapHalf" class="btn-m">Snap σ = ½</button>
+      </div>
+      <div class="tbl">
+        <table>
+          <thead>
+            <tr>
+              <th>Gate k</th>
+              <th>Depth m</th>
+              <th>Mod q<sub>m</sub></th>
+              <th>p<sub>a</sub></th>
+              <th>Pinning π₀</th>
+              <th>E[Z]</th>
+            </tr>
+          </thead>
+          <tbody id="crossKBody" class="mono"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="top">
+        <span class="cap">3. S⁴ Mordell-840 Folding Centroids</span>
+        <span class="mono" style="font-size:10px;color:var(--mut)">ϕ<sub>r</sub> = 2πr/840</span>
+      </div>
+      <div class="tbl">
+        <table>
+          <thead>
+            <tr>
+              <th>Class (840)</th>
+              <th>Lead p</th>
+              <th>m<sub>k</sub></th>
+              <th>π₀(½)</th>
+              <th>S⁴ Height X₅</th>
+            </tr>
+          </thead>
+          <tbody id="mordellBody" class="mono"></tbody>
+        </table>
+      </div>
+      <p style="margin:7px 0 0;font-size:10px;line-height:1.45;color:var(--mut)">
+        <b>Multi-k Scaling Law:</b> Increasing <span class="mono">k ∈ {4,5,6,7}</span> attenuates the critical-line Mellin step <span class="mono">q<sub>1/k</sub>(½) = k<sup>−½</sup></span> from <span class="mono">0.5000</span> down to <span class="mono">0.3780</span>, elevating baseline critical-line pinning <span class="mono">π₀</span> from <span class="mono">41.40%</span> to <span class="mono">56.73%</span> while exposing repunit gate obstructions (<span class="mono">7, 127</span> at <span class="mono">k=7</span>; <span class="mono">1093</span> at <span class="mono">k=6</span>).
+      </p>
+    </section>
+  </aside>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    const canvas = $('mainCanvas');
+    const ctx = canvas.getContext('2d');
+    const viewport = $('viewport');
+    const tooltip = $('hoverTooltip');
+
+    const MORDELL_LIST = [
+      { res: 1,   lead: 2521, color: [225, 29, 116] },
+      { res: 121, lead: 1801, color: [2, 132, 199] },
+      { res: 169, lead: 1009, color: [124, 58, 237] },
+      { res: 289, lead: 1129, color: [13, 148, 136] },
+      { res: 361, lead: 1201, color: [217, 119, 6] },
+      { res: 529, lead: 3049, color: [29, 78, 216] }
+    ];
+
+    const STD_PRIMES = [5, 11, 17, 23, 29, 41, 47, 53, 59, 71, 83, 89, 101, 107, 113, 131, 137, 149, 167, 173, 179, 191, 197, 227, 233, 239];
+
+    const state = {
+      view: 's4',
+      k: 4,
+      prime: 1009,
+      classFilter: 'all',
+      sigma: 0.50,
+      eta: 2.5,
+      psi: 0.55,
+      spin: true, showStd: true, showCentroids: true,
+      theme: 'paper',
+      yaw: -0.52, pitch: 0.30, zoom: 1.0, dragging: false,
+      rawOrbits: new Map(),
+      muX: 4.43,
+      crossK: [],
+      mordellRows: [],
+      s4Bands: [],
+      s4Centroids: [],
+      simplexPts: [],
+      dirty: true, lastTs: 0
+    };
+
+    const THEMES = {
+      paper: {
+        bg: '#ffffff', ink: '#0f172a', mut: '#64748b', line: '#e2e8f0',
+        c1: [2, 132, 199], c2: [29, 78, 216], m: [124, 58, 237], w: [217, 119, 6], pk: [225, 29, 116], em: [13, 148, 136],
+        grid: 'rgba(100, 116, 139, 0.20)', stdCol: 'rgba(148, 163, 184, 0.22)'
+      },
+      obsidian: {
+        bg: '#0b091d', ink: '#eef0ff', mut: '#a5a2d6', line: '#2c2561',
+        c1: [56, 225, 255], c2: [91, 147, 255], m: [192, 132, 252], w: [255, 179, 71], pk: [255, 79, 163], em: [45, 212, 191],
+        grid: 'rgba(165, 162, 214, 0.18)', stdCol: 'rgba(165, 162, 214, 0.18)'
+      }
+    };
+    const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+    const hex = c => '#' + c.map(v => v.toString(16).padStart(2, '0')).join('');
+
+    // 1. Generalized CollatzGate(k, depth=128) solver matching erdos_straus_collatz.py
+    function solveCollatzGate(k, n, maxDepth = 128) {
+      const N = Math.max(2, Math.floor(n));
+      for (let m = 1; m <= maxDepth; m++) {
+        const mod = k * m - 1;
+        const a = N * m;
+        const sq = m * m;
+        const divs = [];
+        for (let d = 1; d <= m; d++) {
+          if (sq % d === 0) {
+            divs.push(d);
+            if (d * d !== sq) divs.push(sq / d);
+          }
+        }
+        divs.sort((x, y) => x - y);
+        for (const baseD of divs) {
+          for (const mult of [1, N]) {
+            const d = baseD * mult;
+            if ((a + d) % mod === 0) {
+              const q = (a * a) / d;
+              if (Number.isInteger(q) && (a + q) % mod === 0) {
+                let b = (a + d) / mod;
+                let c = (a + q) / mod;
+                if (b > c) [b, c] = [c, b];
+                const pa = N / (k * a);
+                const pb = N / (k * b);
+                const pc = N / (k * c);
+                return { hit: true, k, n: N, m, mod, a, b, c, pa, pb, pc };
+              }
+            }
+          }
+        }
+      }
+      return { hit: false, k, n: N, m: null, mod: null, a: null, b: null, c: null, pa: 0, pb: 1, pc: 0 };
+    }
+
+    // 2. Generalized 1/k-Optative HMM Critical-Line Pinning Solver
+    function solveOptativeK(k, pa, pb, sigma, Kmax = 10) {
+      const qk = Math.pow(k, -sigma);
+      const P = Array.from({ length: Kmax + 1 }, () => new Float64Array(Kmax + 1));
+      const pInj = Math.min(0.95, qk * (1.0 + pa));
+      P[0][1] = pInj;
+      P[0][0] = 1.0 - pInj;
+
+      for (let d = 1; d <= Kmax; d++) {
+        const pExp = d < Kmax ? qk * (1.0 - Math.pow(k, -d)) : 0.0;
+        const pHold = pb * Math.pow(k, -d) + (1.0 - qk) * pa * Math.pow(k, -d);
+        const pRes = Math.max(0.0, 1.0 - pExp - pHold);
+        if (d < Kmax) P[d][d + 1] = pExp;
+        P[d][d] = pHold;
+        P[d][0] = pRes;
+      }
+
+      let pi = new Float64Array(Kmax + 1).fill(1.0 / (Kmax + 1));
+      for (let iter = 0; iter < 220; iter++) {
+        const nxt = new Float64Array(Kmax + 1);
+        for (let i = 0; i <= Kmax; i++) {
+          for (let j = 0; j <= Kmax; j++) nxt[j] += pi[i] * P[i][j];
+        }
+        pi = nxt;
+      }
+      const expZ = pi.reduce((acc, v, idx) => acc + idx * v, 0);
+      return { pi0: pi[0], pi1: pi[1], expZ, qk };
+    }
+
+    // 3. Cache Shortcut Collatz-Recaman Orbits
+    function getOrbit(seed) {
+      if (state.rawOrbits.has(seed)) return state.rawOrbits.get(seed);
+      let x = seed, r = 0, B = 0;
+      const visited = new Set([0]);
+      const steps = [];
+      for (let t = 0; t <= 42; t++) {
+        const u = t === 0 ? 0 : r / B;
+        const cand = r - x;
+        const vBit = (cand >= 0 && visited.has(cand)) ? 1 : 0;
+        const nextR = (cand >= 0 && vBit === 0) ? cand : (r + x);
+        const nextX = (x % 2 === 0) ? Math.floor(x / 2) : Math.floor((3 * x + 1) / 2);
+        steps.push({ seed, t, x, log2x: Math.log2(Math.max(1, x)), r, B, u, vBit });
+        visited.add(nextR);
+        B += x; r = nextR; x = nextX;
+      }
+      state.rawOrbits.set(seed, steps);
+      return steps;
+    }
+
+    function embedS4(s1, s2, mPhase, pinShift) {
+      const sig = 0.42, om = 2.0, delta = 0.11;
+      const m1 = Math.exp(sig * (s1.log2x - state.muX));
+      const th1 = 2 * Math.PI * om * s1.u + mPhase;
+      const re1 = m1 * Math.cos(th1), im1 = m1 * Math.sin(th1);
+
+      const m2 = Math.exp(sig * (s2.log2x - state.muX));
+      const th2 = 2 * Math.PI * om * s2.u + mPhase;
+      const re2 = m2 * Math.cos(th2), im2 = m2 * Math.sin(th2);
+
+      const nsq = re1*re1 + im1*im1 + re2*re2 + im2*im2;
+      const d4 = 1 + nsq;
+      const X = [(2*re1)/d4, (2*im1)/d4, (2*re2)/d4, (2*im2)/d4, (nsq - 1)/d4];
+
+      const cP = Math.cos(state.psi), sP = Math.sin(state.psi);
+      const rX3 = X[2]*cP - X[3]*sP, tX4 = X[2]*sP + X[3]*cP;
+      const rX4 = tX4*cP - X[4]*sP, rX5 = tX4*sP + X[4]*cP;
+      const sc = 1.42 / Math.max(0.45, 1.65 - rX4);
+      const vx = X[0]*sc, vy = rX5*sc, vz = rX3*sc;
+      const vl = Math.hypot(vx, vy, vz) || 1;
+      const R = 1.0 + delta * (2 * s1.vBit - 1) + pinShift;
+      return { X, p: [(vx/vl)*R, (vy/vl)*R, (vz/vl)*R], R };
+    }
+
+    // 4. Recompute Multi-k Tables & S^4 Mordell-840 Folding
+    function recompute() {
+      // Cross-k table for current target prime
+      state.crossK = [4, 5, 6, 7].map(kVal => {
+        const w = solveCollatzGate(kVal, state.prime, 128);
+        const hmm = solveOptativeK(kVal, w.pa, w.pb, state.sigma, 10);
+        return { k: kVal, w, hmm };
+      });
+
+      const activeEntry = state.crossK.find(e => e.k === state.k) || state.crossK[0];
+      const baseM1 = solveOptativeK(state.k, 1.0 / state.k, 1.0 - 1.0 / state.k, state.sigma, 10).pi0;
+
+      // Build S^4 bands for Standard m=1 primes + 6 Mordell classes + active prime
+      const bands = [];
+      const centroids = [];
+      const simplexPts = [];
+
+      // Standard m=1 reference orbits
+      for (const p of STD_PRIMES) {
+        const tr = getOrbit(p);
+        const w = solveCollatzGate(state.k, p, 128);
+        const hmm = solveOptativeK(state.k, w.pa, w.pb, state.sigma, 10);
+        simplexPts.push({ label: `p=${p}`, pa: w.pa, pb: w.pb, pc: w.pc, pi0: hmm.pi0, kind: 'std', color: [148, 163, 184] });
+        const pts = [];
+        for (let t = 0; t < tr.length - 1; t++) {
+          pts.push(embedS4(tr[t], tr[t+1], (2 * Math.PI * (p % 840)) / 840, 0).p);
+        }
+        bands.push({ kind: 'std', p, pts, color: [148, 163, 184] });
+      }
+
+      // 6 Mordell residue classes mod 840
+      const mRows = [];
+      for (const mc of MORDELL_LIST) {
+        const tr = getOrbit(mc.lead);
+        const w = solveCollatzGate(state.k, mc.lead, 128);
+        const hmm = solveOptativeK(state.k, w.pa, w.pb, state.sigma, 10);
+        const pinShift = state.eta * (hmm.pi0 - baseM1);
+        const mPhase = (2 * Math.PI * mc.res) / 840;
+        const pts = [];
+        let sumX5 = 0, sumP = [0, 0, 0];
+        for (let t = 0; t < tr.length - 1; t++) {
+          const em = embedS4(tr[t], tr[t+1], mPhase, pinShift);
+          pts.push(em.p);
+          sumX5 += em.X[4];
+          sumP[0] += em.p[0]; sumP[1] += em.p[1]; sumP[2] += em.p[2];
+        }
+        const nPts = pts.length || 1;
+        const meanP = [sumP[0]/nPts, sumP[1]/nPts, sumP[2]/nPts];
+        const meanX5 = sumX5 / nPts;
+        bands.push({ kind: 'mordell', res: mc.res, p: mc.lead, pts, color: mc.color, w, hmm });
+        centroids.push({ res: mc.res, p: mc.lead, pos: meanP, color: mc.color, pi0: hmm.pi0, m: w.m });
+        simplexPts.push({ label: `${mc.res} mod 840 (p=${mc.lead})`, pa: w.pa, pb: w.pb, pc: w.pc, pi0: hmm.pi0, kind: 'mordell', color: mc.color });
+        mRows.push({ res: mc.res, lead: mc.lead, w, hmm, meanX5, color: mc.color });
+      }
+
+      // Highlighted active prime if not already in Mordell list
+      if (!MORDELL_LIST.some(m => m.lead === state.prime)) {
+        const tr = getOrbit(state.prime);
+        const w = activeEntry.w;
+        const hmm = activeEntry.hmm;
+        const pinShift = state.eta * (hmm.pi0 - baseM1);
+        const mPhase = (2 * Math.PI * (state.prime % 840)) / 840;
+        const pts = [];
+        for (let t = 0; t < tr.length - 1; t++) {
+          pts.push(embedS4(tr[t], tr[t+1], mPhase, pinShift).p);
+        }
+        bands.push({ kind: 'active', p: state.prime, pts, color: [225, 29, 116], w, hmm });
+        if (w.hit) {
+          simplexPts.push({ label: `Target n=${state.prime}`, pa: w.pa, pb: w.pb, pc: w.pc, pi0: hmm.pi0, kind: 'active', color: [225, 29, 116] });
+        }
+      }
+
+      state.s4Bands = bands;
+      state.s4Centroids = centroids;
+      state.simplexPts = simplexPts;
+      state.mordellRows = mRows;
+      updateSidebar(activeEntry);
+    }
+
+    function updateSidebar(activeEntry) {
+      const { w, hmm } = activeEntry;
+      $('hudK').textContent = state.k;
+      $('hudQk').textContent = hmm.qk.toFixed(4);
+      $('hudPi0').textContent = (hmm.pi0 * 100).toFixed(2) + '%';
+      $('hudEta').textContent = state.eta.toFixed(1);
+
+      const wb = $('witnessBox');
+      if (w.hit) {
+        wb.className = 'box a mono';
+        wb.innerHTML = `<b>${w.k}/${w.n} = 1/${w.a} + 1/${w.b} + 1/${w.c}</b> (depth m=${w.m}, q<sub>m</sub>=${w.mod})`;
+      } else {
+        wb.className = 'box w mono';
+        wb.innerHTML = `<b>GATE OBSTRUCTION:</b> ${w.k}/${w.n} has <b>no hit</b> for m ≤ 128 (pinned to boundary π₀ = ${(hmm.pi0*100).toFixed(2)}%)`;
+      }
+      $('tilePa').textContent = w.hit ? w.pa.toFixed(4) : '0 (miss)';
+      $('tilePb').textContent = w.hit ? w.pb.toFixed(4) : '1 (bound)';
+      $('tilePc').textContent = w.hit ? w.pc.toFixed(4) : '0';
+
+      $('crossKBody').innerHTML = state.crossK.map(row => {
+        const cls = row.k === state.k ? 'cur' : (!row.w.hit ? 'miss' : '');
+        return `<tr class="${cls}"><td>k = ${row.k}</td><td>${row.w.hit ? row.w.m : 'miss'}</td><td>${row.w.hit ? row.w.mod : '—'}</td><td>${row.w.hit ? row.w.pa.toFixed(4) : '0.0000'}</td><td>${(row.hmm.pi0*100).toFixed(2)}%</td><td>${row.hmm.expZ.toFixed(3)}</td></tr>`;
+      }).join('');
+
+      $('mordellBody').innerHTML = state.mordellRows.map(r => {
+        const cls = (state.prime === r.lead || state.classFilter === String(r.res)) ? 'cur' : '';
+        return `<tr class="${cls}"><td style="color:${hex(r.color)};font-weight:700">${r.res}</td><td>${r.lead}</td><td>${r.w.hit ? r.w.m : 'miss'}</td><td>${(r.hmm.pi0*100).toFixed(2)}%</td><td>${r.meanX5 >= 0 ? '+' : ''}${r.meanX5.toFixed(3)}</td></tr>`;
+      }).join('');
+
+      $('legendContent').innerHTML = MORDELL_LIST.map(mc =>
+        `<span class="it"><span class="dot" style="background:${hex(mc.color)}"></span><span>${mc.res} mod 840</span></span>`
+      ).join('');
+    }
+
+    // 5. Three Interactive Views
+    let cam = { cY: 1, sY: 0, cP: 1, sP: 0, R: 100, cx: 0, cy: 0 };
+    function project(x, y, z) {
+      const x1 = x * cam.cY - z * cam.sY, z1 = x * cam.sY + z * cam.cY;
+      const y2 = y * cam.cP - z1 * cam.sP, z2 = y * cam.sP + z1 * cam.cP;
+      const p = 3.6 / (3.6 + z2);
+      return { sx: cam.cx + x1 * cam.R * p, sy: cam.cy - y2 * cam.R * p, z: z2 };
+    }
+
+    let hoverNodes = [];
+    function renderS4View(w, h, T) {
+      cam = {
+        cY: Math.cos(state.yaw), sY: Math.sin(state.yaw),
+        cP: Math.cos(state.pitch), sP: Math.sin(state.pitch),
+        R: Math.min(w, h) * 0.33 * state.zoom, cx: w * 0.5, cy: h * 0.54
+      };
+      const c0 = project(0, 0, 0);
+      ctx.strokeStyle = T.grid; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.arc(c0.sx, c0.sy, cam.R, 0, Math.PI * 2); ctx.stroke();
+
+      // Equator & polar axis
+      ctx.beginPath();
+      for (let s = 0; s <= 64; s++) {
+        const a = (s / 64) * Math.PI * 2;
+        const p = project(Math.cos(a), 0, Math.sin(a));
+        if (s === 0) ctx.moveTo(p.sx, p.sy); else ctx.lineTo(p.sx, p.sy);
+      }
+      ctx.stroke();
+
+      hoverNodes = [];
+      for (const b of state.s4Bands) {
+        if (b.kind === 'std' && !state.showStd) continue;
+        if (b.kind === 'mordell' && state.classFilter !== 'all' && String(b.res) !== state.classFilter) continue;
+
+        ctx.strokeStyle = b.kind === 'std' ? T.stdCol : rgba(b.color, b.kind === 'active' ? 0.90 : 0.68);
+        ctx.lineWidth = b.kind === 'std' ? 0.9 : (b.kind === 'active' ? 2.4 : 1.75);
+        ctx.beginPath();
+        b.pts.forEach((pt, idx) => {
+          const p = project(pt[0], pt[1], pt[2]);
+          if (idx === 0) ctx.moveTo(p.sx, p.sy); else ctx.lineTo(p.sx, p.sy);
+        });
+        ctx.stroke();
+      }
+
+      if (state.showCentroids) {
+        for (const c of state.s4Centroids) {
+          if (state.classFilter !== 'all' && String(c.res) !== state.classFilter) continue;
+          const p = project(c.pos[0], c.pos[1], c.pos[2]);
+          ctx.fillStyle = hex(c.color);
+          ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.arc(p.sx, p.sy, 6.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.font = '700 10px ui-monospace, monospace';
+          ctx.fillStyle = hex(c.color);
+          ctx.fillText(`${c.res} (π₀=${(c.pi0*100).toFixed(1)}%)`, p.sx + 9, p.sy + 3);
+          hoverNodes.push({ sx: p.sx, sy: p.sy, title: `Mordell ${c.res} mod 840 (p=${c.p})`, body: `Gate k=${state.k}: m=${c.m || 'miss'} • Pinning π₀=${(c.pi0*100).toFixed(2)}%` });
+        }
+      }
+    }
+
+    function renderSimplexView(w, h, T) {
+      const cx = w * 0.5, cy = h * 0.56;
+      const R = Math.min(w, h) * 0.36;
+      // Equilateral barycentric triangle: Top = pa=1, Bottom-Left = pc=1, Bottom-Right = pb=1
+      const vA = [cx, cy - R * 0.92];
+      const vC = [cx - R * 0.88, cy + R * 0.62];
+      const vB = [cx + R * 0.88, cy + R * 0.62];
+      const toXY = (pa, pb, pc) => [pa * vA[0] + pb * vB[0] + pc * vC[0], pa * vA[1] + pb * vB[1] + pc * vC[1]];
+
+      ctx.strokeStyle = T.line; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(...vA); ctx.lineTo(...vB); ctx.lineTo(...vC); ctx.closePath(); ctx.stroke();
+
+      // m=1 rail at pa = 1/k
+      const paRail = 1.0 / state.k;
+      const rL = toXY(paRail, 0, 1 - paRail);
+      const rR = toXY(paRail, 1 - paRail, 0);
+      ctx.save();
+      ctx.setLineDash([5, 4]);
+      ctx.strokeStyle = hex(T.c1); ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.moveTo(...rL); ctx.lineTo(...rR); ctx.stroke();
+      ctx.restore();
+
+      ctx.font = '700 11px ui-monospace, monospace';
+      ctx.fillStyle = hex(T.c1); ctx.fillText(`p_a = 1 (m → 0)`, vA[0] - 42, vA[1] - 10);
+      ctx.fillText(`m=1 Rail: p_a = 1/${state.k} = ${paRail.toFixed(4)}`, rR[0] + 8, rR[1] + 4);
+      ctx.fillStyle = hex(T.m); ctx.fillText(`p_b = 1 (Mordell Asymptotic Limit)`, vB[0] - 90, vB[1] + 18);
+      ctx.fillStyle = hex(T.w); ctx.fillText(`p_c = 1`, vC[0] - 25, vC[1] + 18);
+
+      hoverNodes = [];
+      for (const pt of state.simplexPts) {
+        const [x, y] = toXY(pt.pa, pt.pb, pt.pc);
+        const rad = pt.kind === 'std' ? 4.0 : 6.8;
+        ctx.fillStyle = pt.kind === 'std' ? rgba(T.c1, 0.55) : hex(pt.color);
+        ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.arc(x, y, rad, 0, Math.PI * 2); ctx.fill();
+        if (pt.kind !== 'std') {
+          ctx.stroke();
+          ctx.font = '700 10px ui-monospace, monospace';
+          ctx.fillStyle = hex(pt.color);
+          ctx.fillText(`${pt.label} → π₀=${(pt.pi0*100).toFixed(1)}%`, x + 9, y + 3);
+        }
+        hoverNodes.push({ sx: x, sy: y, title: pt.label, body: `Simplex=(${pt.pa.toFixed(4)}, ${pt.pb.toFixed(4)}, ${pt.pc.toFixed(4)}) • π₀=${(pt.pi0*100).toFixed(2)}%` });
+      }
+    }
+
+    function renderCurveView(w, h, T) {
+      const padL = 72, padR = 45, padT = 122, padB = 60;
+      const W = w - padL - padR, H = h - padT - padB;
+      ctx.strokeStyle = T.line; ctx.strokeRect(padL, padT, W, H);
+
+      const xOf = sig => padL + ((sig - 0.15) / 0.70) * W;
+      const yOf = p0 => padT + (1.0 - Math.min(1, Math.max(0, p0))) * H;
+
+      // Critical line sigma = 0.5
+      const xHalf = xOf(0.50);
+      ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = hex(T.pk); ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(xHalf, padT); ctx.lineTo(xHalf, padT + H); ctx.stroke(); ctx.restore();
+      ctx.font = '700 10px ui-monospace, monospace'; ctx.fillStyle = hex(T.pk);
+      ctx.fillText('Critical Line σ = ½ (q_{1/k} = k^{-½})', xHalf + 6, padT + 15);
+
+      const kStyles = [
+        { k: 4, col: T.c1 },
+        { k: 5, col: T.em },
+        { k: 6, col: T.w },
+        { k: 7, col: T.m }
+      ];
+
+      kStyles.forEach((ks, idx) => {
+        ctx.strokeStyle = hex(ks.col);
+        ctx.lineWidth = ks.k === state.k ? 2.8 : 1.5;
+        ctx.beginPath();
+        for (let i = 0; i <= 70; i++) {
+          const sig = 0.15 + (0.70 * i) / 70;
+          const res = solveOptativeK(ks.k, 1 / ks.k, 1 - 1 / ks.k, sig, 10);
+          const x = xOf(sig), y = yOf(res.pi0);
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        const atHalf = solveOptativeK(ks.k, 1 / ks.k, 1 - 1 / ks.k, 0.50, 10);
+        const yH = yOf(atHalf.pi0);
+        ctx.fillStyle = hex(ks.col);
+        ctx.beginPath(); ctx.arc(xHalf, yH, 4.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillText(`k=${ks.k} (m=1): ${(atHalf.pi0*100).toFixed(2)}%`, padL + 12, padT + 20 + idx * 15);
+      });
+    }
+
+    function render() {
+      const w = viewport.clientWidth, h = viewport.clientHeight;
+      if (!w || !h) return;
+      const T = THEMES[state.theme];
+      ctx.fillStyle = T.bg; ctx.fillRect(0, 0, w, h);
+      if (state.view === 's4') renderS4View(w, h, T);
+      else if (state.view === 'simplex') renderSimplexView(w, h, T);
+      else renderCurveView(w, h, T);
+    }
+
+    function resize() {
+      const rect = viewport.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+      canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function loop(ts) {
+      const dt = state.lastTs ? Math.min(0.05, (ts - state.lastTs) / 1000) : 0;
+      state.lastTs = ts;
+      if (state.spin && state.view === 's4' && !state.dragging) state.yaw += dt * 0.22;
+      if (state.dirty) { recompute(); state.dirty = false; }
+      render();
+      requestAnimationFrame(loop);
+    }
+
+    document.querySelectorAll('.view-pill').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('.view-pill').forEach(x => x.classList.toggle('on', x === b));
+      state.view = b.dataset.view;
+    }));
+    document.querySelectorAll('.k-btn').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('.k-btn').forEach(x => x.classList.toggle('on', x === b));
+      state.k = parseInt(b.dataset.k, 10);
+      state.dirty = true;
+    }));
+    document.querySelectorAll('.prime-btn').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('.prime-btn').forEach(x => x.classList.toggle('on', x === b));
+      state.prime = parseInt(b.dataset.p, 10);
+      $('inputPrime').value = state.prime;
+      state.dirty = true;
+    }));
+    $('inputPrime').addEventListener('change', e => {
+      state.prime = Math.max(5, parseInt(e.target.value, 10) || 1009);
+      state.dirty = true;
+    });
+    $('selectClass').addEventListener('change', e => {
+      state.classFilter = e.target.value;
+      state.dirty = true;
+    });
+    $('sliderSigma').addEventListener('input', e => {
+      state.sigma = parseFloat(e.target.value);
+      $('valSigma').textContent = state.sigma.toFixed(2);
+      state.dirty = true;
+    });
+    $('sliderEta').addEventListener('input', e => {
+      state.eta = parseFloat(e.target.value);
+      $('valEta').textContent = state.eta.toFixed(1);
+      state.dirty = true;
+    });
+    $('sliderPsi').addEventListener('input', e => {
+      state.psi = parseFloat(e.target.value);
+      $('valPsi').textContent = state.psi.toFixed(2);
+      state.dirty = true;
+    });
+    $('btnSnapHalf').addEventListener('click', () => {
+      state.sigma = 0.50;
+      $('sliderSigma').value = 0.50;
+      $('valSigma').textContent = '0.50';
+      state.dirty = true;
+    });
+
+    const toggleChip = (id, key) => $(id).addEventListener('click', e => { state[key] = !state[key]; e.target.classList.toggle('on', state[key]); });
+    toggleChip('btnSpin', 'spin');
+    toggleChip('btnStd', 'showStd');
+    toggleChip('btnCentroids', 'showCentroids');
+
+    $('btnTheme').addEventListener('click', e => {
+      state.theme = state.theme === 'paper' ? 'obsidian' : 'paper';
+      document.body.dataset.theme = state.theme;
+      e.target.textContent = state.theme === 'paper' ? 'Obsidian' : 'Paper';
+    });
+    $('btnReset').addEventListener('click', () => { state.yaw = -0.52; state.pitch = 0.30; state.zoom = 1.0; });
+
+    let lastX = 0, lastY = 0;
+    canvas.addEventListener('pointerdown', e => { state.dragging = true; lastX = e.clientX; lastY = e.clientY; canvas.classList.add('dragging'); });
+    window.addEventListener('pointerup', () => { state.dragging = false; canvas.classList.remove('dragging'); });
+    canvas.addEventListener('pointermove', e => {
+      if (state.dragging) {
+        state.yaw += (e.clientX - lastX) * 0.008;
+        state.pitch = Math.max(-1.42, Math.min(1.42, state.pitch + (e.clientY - lastY) * 0.008));
+        lastX = e.clientX; lastY = e.clientY;
+        tooltip.style.display = 'none';
+        return;
+      }
+      const rect = canvas.getBoundingClientRect();
+      const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+      let hit = null, best = 14;
+      for (const n of hoverNodes) {
+        const d = Math.hypot(n.sx - mx, n.sy - my);
+        if (d < best) { best = d; hit = n; }
+      }
+      if (hit) {
+        tooltip.style.display = 'block';
+        tooltip.style.left = `${Math.min(rect.width - 325, Math.max(12, mx + 14))}px`;
+        tooltip.style.top = `${Math.max(12, my - 18)}px`;
+        tooltip.innerHTML = `<div style="font-weight:700;color:#7dd3fc;margin-bottom:3px">${hit.title}</div><div class="mono" style="font-size:10px;color:#e2e8f0">${hit.body}</div>`;
+      } else {
+        tooltip.style.display = 'none';
+      }
+    });
+    canvas.addEventListener('wheel', e => {
+      e.preventDefault();
+      state.zoom = Math.max(0.5, Math.min(2.6, state.zoom * (e.deltaY < 0 ? 1.08 : 0.92)));
+    }, { passive: false });
+    window.addEventListener('resize', resize);
+
+    // Precompute muX across sample primes
+    let sL = 0, cL = 0;
+    for (const p of STD_PRIMES) { for (const st of getOrbit(p)) { sL += st.log2x; cL++; } }
+    state.muX = cL ? sL / cL : 4.43;
+
+    resize();
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>
+'''
+
+out_path = '/home/bard/s4_k_witness_mordell_atlas.html'
+with open(out_path, 'w', encoding='utf-8') as f:
+    f.write(html_code)
+print("Saved:", out_path, "bytes:", os.path.getsize(out_path))
+
+
+```
+
+```text
+Saved: /home/bard/s4_k_witness_mordell_atlas.html bytes: 39942
+
+
+```
+
+Your interactive HTML workbench is ready
+
+
+Generalizing `CollatzGate(k, depth=128)` from $k = 4$ to $k \in \{4, 5, 6, 7\}$ turns each Egyptian-fraction witness $k/n = 1/a + 1/b + 1/c$ (with $a = n \cdot m$ and gate modulus $q_m = km - 1$) into a $1/k$-simplex triple $(p_a, p_b, p_c) = \left(\frac{1}{km}, \frac{n}{kb}, \frac{n}{kc}\right)$ driven by the critical-line Mellin factor $q_{1/k}(\tfrac{1}{2}) = k^{-1/2}$. Sweeping all $5{,}130$ primes $7 \le p \le 50{,}000$ reveals both a monotonic critical-line pinning law and sharp repunit obstructions at $k = 6$ and $k = 7$.
+
+### 1. Multi-$k$ Critical-Line Pinning & Repunit Obstructions ($7 \le p \le 50{,}000$)
+
+| Gate $k$ | Critical-Line Step $q_{1/k}(\tfrac{1}{2}) = k^{-1/2}$ | Hits ($m \le 128$) | $m=1$ Mean $\pi_{\text{stat}}(0)$ | $m>1$ Mean $\pi_{\text{stat}}(0)$ | Mordell-840 Mean $\pi_{\text{stat}}(0)$ | Asymptotic Ceiling ($m \to \infty$) | Deepest Hit ($p, m, q_m$) | Missed Primes ($7 \le p \le 50{,}000$) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **$k = 4$** | $0.50000$ | 5,130 / 5,130 | 41.40% | 44.02% | 44.76% | **45.77%** ($\mathbb{E}[Z] = 1.0049$) | $p = 22621$ ($m = 105, q_{105} = 419$) | None |
+| **$k = 5$** | $0.44721$ | 5,129 / 5,130 | 47.86% | 50.26% | 50.06% | **51.82%** ($\mathbb{E}[Z] = 0.8247$) | $p = 8821$ ($m = 77, q_{77} = 384$) | $p = 12601$ ($1 \bmod 840$) |
+| **$k = 6$** | $0.40825$ | 5,112 / 5,130 | 52.82% | 55.28% | 54.07% | **56.29%** ($\mathbb{E}[Z] = 0.7076$) | $p = 17293$ ($m = 126, q_{126} = 755$) | $18$ primes incl. $73$ and $1093 = R_7^{(3)}$ |
+| **$k = 7$** | $0.37796$ | 5,122 / 5,130 | 56.73% | 58.84% | 58.98% | **59.75%** ($\mathbb{E}[Z] = 0.6249$) | $p = 43891$ ($m = 104, q_{104} = 727$) | $8$ primes incl. $7 = R_3^{(2)}, 127 = R_7^{(2)}, 12601$ |
+
+* **Repunit Gate Obstructions at $k = 6$ and $k = 7$:** Under `CollatzGate(k=7, depth=128)`, two Mersenne repunit primes—**$p = 7 = R_3^{(2)}$** and **$p = 127 = R_7^{(2)}$**—have zero gate hits for $m \le 128$, while under `CollatzGate(k=6, depth=128)`, the $7$-digit ternary repunit prime **$p = 1093 = R_7^{(3)}$** and the Mordell prime **$p = 73$** miss completely. Meanwhile, **$p = 12601 = 15 \times 840 + 1 \equiv 1 \pmod{840}$** misses simultaneously at both $k = 5$ and $k = 7$.
+
+
+* **Universal Pinning Escalation:** Because the critical-line injection probability $p_{\text{inj}} = k^{-1/2}(1 + \frac{1}{km})$ decreases with $k$, higher-$k$ gates trap progressively more stationary probability mass on the critical-line state $Z_0$—lifting the asymptotic $m \to \infty$ pinning ceiling from **$45.77\%$** ($k=4$) to **$59.75\%$** ($k=7$) while compressing mean excited repunit depth $\mathbb{E}[Z]$ from $1.0049$ down to $0.6249$.
+
+---
+
+### 2. Folding the Six Mordell Residue Classes (`mod 840`) onto $S^4 \subset \mathbb{R}^5$
+
+To fold the Mordell classes $r \in \{1, 121, 169, 289, 361, 529\} \pmod{840}$ onto the $S^4 \subset \mathbb{R}^5$ delay hypersphere alongside standard $m = 1$ primes, each prime $p$ receives its modular spoke angle $\phi_r = \frac{2\pi r}{840}$ in the complex exponential phase $\theta_1(t) = 2\pi\omega u_t + \phi_r$ and a radial critical-line pinning lift:
+
+
+$$R_k(v_t, p) = 1 + \delta(2v_t - 1) + \eta\Big(\pi_{\text{stat}}(0; k, p) - \bar{\pi}_0^{(m=1)}(k)\Big).$$
+
+Across primes $7 \le p \le 10{,}000$ (at $\sigma = 0.42, \omega = 2.0, \delta = 0.11, \eta = 1.5, k = 4$), the six Mordell residue classes separate cleanly from the $m = 1$ shell in both 5D hypersphere coordinates $(\bar{X}_1, \dots, \bar{X}_5)$ and mean shell radius $\langle R \rangle$:
+
+| Prime Class (`mod 840`) | Mean $m_4$ | $\pi_{\text{stat}}(0)$ for $k \in \{4, 5, 7\}$ | $S^4$ Centroid $(\bar{X}_1, \bar{X}_2, \bar{X}_3, \bar{X}_4, \bar{X}_5)$ | Mean Folded Shell $\langle R \rangle$ |
+| --- | --- | --- | --- | --- |
+| **Standard $m = 1$** ($p \equiv 2 \bmod 3$) | 1.00 | $(41.40\%, \; 49.17\%, \; 56.73\%)$ | $(-0.013, +0.013, -0.013, +0.013, +0.217)$ | **0.8982** |
+| **$1 \pmod{840}$** ($p = 2521, 3361 \dots$) | 9.67 | $(44.89\%, \; 50.14\%, \; 58.84\%)$ | $(+0.264, +0.131, +0.250, +0.114, -0.036)$ | **0.9552** |
+| **$121 \pmod{840}$** ($p = 1801 \dots$) | 3.75 | $(44.37\%, \; 50.07\%, \; 58.68\%)$ | $(+0.172, +0.300, +0.161, +0.274, +0.374)$ | **0.9429** |
+| **$169 \pmod{840}$** ($p = 1009 \dots$) | 5.00 | $(44.73\%, \; 50.34\%, \; 58.74\%)$ | $(-0.085, +0.301, -0.077, +0.288, +0.094)$ | **0.9411** |
+| **$289 \pmod{840}$** ($p = 1129 \dots$) | 3.00 | $(44.17\%, \; 49.74\%, \; 58.71\%)$ | $(-0.209, +0.186, -0.177, +0.165, -0.320)$ | **0.9579** |
+| **$361 \pmod{840}$** ($p = 1201 \dots$) | 5.75 | $(44.81\%, \; 49.74\%, \; 58.69\%)$ | $(-0.315, +0.018, -0.288, +0.022, +0.166)$ | **0.9447** |
+| **$529 \pmod{840}$** ($p = 3049 \dots$) | 7.14 | $(44.86\%, \; 49.93\%, \; 58.94\%)$ | $(-0.071, -0.209, -0.070, -0.191, +0.314)$ | **0.9426** |
+
+* **Radial Halo Separation:** Because every Mordell class satisfies $\Delta\pi_0 = \pi_{\text{stat}}(0; k, p) - \bar{\pi}_0^{(m=1)} > +2.7\%$, their folded orbits lift into an outer concentric halo ($\langle R \rangle \approx 0.941\text{–}0.958$) surrounding the denser $m = 1$ interior cloud ($\langle R \rangle = 0.898$), while the six $\phi_r = \frac{2\pi r}{840}$ spokes distribute their 5D centroids around the hypersphere equator.
+
+---
+
+### 3. Workbench Controls (`s4_k_witness_mordell_atlas.html`)
+
+* **View 1 — $S^4$ Mordell-840 Folded Bands:** Orbit the 3D stereographic $S^4 \subset \mathbb{R}^5$ projection, isolate any individual Mordell residue class (`mod 840`), adjust the pinning lift gain $\eta \in [0, 6]$ and hyper-rotation $\psi$, and hover over any class centroid for its live $m_k$ and $\pi_0(\tfrac{1}{2})$ values.
+* **View 2 — $1/k$-Witness Simplex Triangle:** Inspects the exact barycentric simplex $(p_a, p_b, p_c)$ for $k \in \{4, 5, 6, 7\}$, showing $m = 1$ primes aligned along the $p_a = 1/k$ rail while Mordell-hard primes migrate toward the $p_b \to 1$ corner.
+* **View 3 — Critical-Line Pinning Curve $\pi_0(\sigma)$:** Plots $\pi_{\text{stat}}(0; k, \sigma)$ across $\sigma \in [0.15, 0.85]$ for all four numerators $k \in \{4, 5, 6, 7\}$ simultaneously.
+
+Would you like to search beyond `depth = 128` for the missed repunit primes ($7, 127$ at $k = 7$ and $1093$ at $k = 6$) to check whether they hit at deeper $m$ or belong to an algebraic obstruction residue class?

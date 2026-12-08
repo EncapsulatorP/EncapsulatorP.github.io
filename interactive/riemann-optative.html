@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <title>Repunit towers, the quarter-witness chain and the ternary digit map · Riemann hypersphere 15b · EncapsulatorP</title>
+  <meta name="description" content="Companion to the Riemann hypersphere: exact Collatz identities that land on repunits, the Erdős–Straus quarter witness turned into three shares that sum to 1, a reset chain on repunit depths with its spectral gap, the ternary digit map that sends base-3 repunits to exactly ½, and the Mersenne gates.">
+  <link rel="icon" href="../assets/favicon-32.png">
+  <link rel="stylesheet" href="shared.css?v=fit-1">
+  <link rel="stylesheet" href="riemann-optative.css?v=oc-1">
+  <script src="riemann-optative.js?v=oc-2" defer></script>
+</head>
+<body>
+<main class="ix-exhibit oc-exhibit">
+  <header class="ix-header"><div><p class="ix-kicker">Interactive · 15b · Repunits × Collatz × Erdős–Straus</p><h1>Repunit towers &amp; the quarter-witness chain</h1><p>A companion to the Riemann hypersphere. Collatz steps that land exactly on repunits, a witness k/n = 1/a + 1/b + 1/c (k = 4, 5, 6, 7) read as three shares that sum to 1, a chain that climbs repunit depths and resets, the six Mordell classes mod 840, a ternary digit map that puts every base-3 repunit exactly at ½, and a Lyapunov reading of the Collatz windows. Pick a seed and a k, move σ, and watch the chain walk the shells.</p></div><div class="ix-signature">Zolton · Claude · Gemini<small>Riemann hypersphere · companion 15b<br>Exact identities · chosen chain</small></div></header>
+  <div class="oc-lab" id="oc-lab">
+    <section class="oc-stage">
+      <div class="oc-toolbar">
+        <div class="oc-group" role="group" aria-label="View">
+          <button type="button" data-view="tower" class="pill on">Repunit tower</button>
+          <button type="button" data-view="strip" class="pill">σ strip &amp; digit map</button>
+          <button type="button" data-view="gate" class="pill">Mersenne gates</button>
+          <button type="button" data-view="simplex" class="pill">Witness triangle</button>
+          <button type="button" data-view="curve" class="pill">Share at depth 0 vs σ</button>
+          <button type="button" data-view="fold" class="pill">Mordell-840 fold</button>
+        </div>
+        <div class="oc-group" role="group" aria-label="Chain">
+          <span class="cap">Chain</span>
+          <button type="button" data-policy="quarter" class="chip on" title="Base k, weighted by the witness shares">Witness</button>
+          <button type="button" data-policy="plain" class="chip" title="Base 2, no witness">Plain</button>
+        </div>
+        <div class="oc-group" role="group" aria-label="Numerator k">
+          <span class="cap">k/n</span>
+          <button type="button" data-k="4" class="chip on">4</button><button type="button" data-k="5" class="chip">5</button><button type="button" data-k="6" class="chip">6</button><button type="button" data-k="7" class="chip">7</button>
+        </div>
+        <div class="oc-group" role="group" aria-label="Clock">
+          <button type="button" id="btnPlay" class="chip on">❚❚ Running</button>
+          <button type="button" id="btnStep" class="chip">Step</button>
+          <button type="button" id="btnReset" class="chip">Reset</button>
+        </div>
+      </div>
+      <div id="ocStage"><canvas id="ocCanvas" aria-label="Repunit tower, σ strip, Mersenne gates, witness triangle, share curve or Mordell fold"></canvas></div>
+      <div class="oc-stats"><span>climb factor <b id="statQ">—</b></span><span>current depth <b id="statDepth">0</b></span><span>spectral gap 1 − |λ₂| <b id="statGap">—</b></span>
+        <span class="oc-legend"><span><i style="background:#6c46c4"></i>climb</span><span><i style="background:#ee9a12"></i>hold</span><span><i style="background:#e0457f"></i>reset</span><span><i style="background:#2f8fd8"></i>reservoir (depth 0)</span></span></div>
+    </section>
+    <aside class="oc-rail">
+      <div class="card">
+        <div class="top"><span class="cap">1. Seed n and its k/n witness</span><span class="oc-tag">exact</span></div>
+        <div class="oc-row"><button type="button" class="chip on" data-n="237">237</button><button type="button" class="chip" data-n="325">325</button><button type="button" class="chip" data-n="73">73</button><button type="button" class="chip" data-n="1009">1009</button><button type="button" class="chip" data-n="85">85</button><button type="button" class="chip" data-n="2521">2521</button><button type="button" class="chip" data-n="127">127</button><button type="button" class="chip" data-n="1093">1093</button><button type="button" class="chip" data-n="12601">12601</button>
+          <label for="inputSeed">n</label><input id="inputSeed" type="number" min="2" max="100000" value="237"></div>
+        <div id="witnessBox" class="mono"></div>
+        <div class="oc-tiles"><div>share n/ka<b id="tilePa">—</b></div><div>share n/kb<b id="tilePb">—</b></div><div>share n/kc<b id="tilePc">—</b></div></div>
+        <p>Multiplying k/n = 1/a + 1/b + 1/c by n/k gives three positive shares that sum to 1. With a = n·m the first share is 1/(km).</p>
+        <table><thead><tr><th>gate</th><th>m</th><th>km−1</th><th>share a</th><th>at 0</th><th>depth</th><th>gap</th></tr></thead><tbody id="crossBody"></tbody></table>
+      </div>
+      <div class="card">
+        <div class="top"><span class="cap">2. Parameter <span style="text-transform:none">σ</span></span><span class="mono" id="valSigma">0.500</span></div>
+        <input id="sliderSigma" type="range" min="0.1" max="0.9" step="0.005" value="0.5" aria-label="σ">
+        <div class="oc-row"><button type="button" id="btnHalf" class="chip">Set σ = ½</button><span class="mono" id="valQ"></span>
+          <label for="selectBase">repunit base</label><select id="selectBase"><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="10">10</option></select></div>
+        <p>σ sets the climb factor (2<sup>−σ</sup> plain, k<sup>−σ</sup> witness) and the shell heights tanh(σ(k − 2.5)). At σ = ½ and k = 4 the witness chain climbs with factor exactly ½.</p>
+      </div>
+      <div class="card">
+        <div class="top"><span class="cap">3. Chain on repunit depths</span><span>mean depth <b class="mono" id="valDepth">—</b></span></div>
+        <table><thead><tr><th>depth</th><th>repunit</th><th>climb</th><th>hold</th><th>reset</th><th>long-run</th></tr></thead><tbody id="chainBody"></tbody></table>
+        <div id="chainLog" class="mono"></div>
+        <p><span class="oc-tag ch">chosen</span> The transition rule is a construction of this page. Its long-run shares and gap are computed exactly for that rule.</p>
+      </div>
+    </aside>
+  </div>
+  <div class="oc-tables">
+    <div class="card"><h3>Six Mordell classes mod 840, gate k = <span id="mordellK">4</span> <span class="oc-tag">exact</span> <span class="oc-tag ch">chosen chain</span></h3>
+      <p>The least prime of each residue class that Mordell’s identities leave open for 4/n, its gate depth, its middle share and the chain’s long-run share of depth 0 at the current σ.</p>
+      <table><thead><tr><th>class</th><th>least prime</th><th>m</th><th>share b</th><th>at depth 0</th></tr></thead><tbody id="mordellBody"></tbody></table></div>
+    <div class="card"><h3>Lyapunov reading of the Collatz windows <span class="oc-tag">exact</span></h3>
+      <p>Finite-time Lyapunov exponent of the Shortcut map in bits per step, over all windows of length τ above the cycle, seeds 2..1024. The derivative value for j odd steps is (j·log₂3 − τ)/τ; the lags 3, 8, 19 are where it comes closest to 0.</p>
+      <table><thead><tr><th>τ</th><th>windows</th><th>mean</th><th>positive</th><th>most neutral ring</th><th>its share</th></tr></thead><tbody id="lyapBody"></tbody></table></div>
+    <div class="card"><h3>Ternary digit map <span class="oc-tag">exact</span></h3>
+      <p>For n = Σ d<sub>j</sub>3<sup>j</sup>, S(n) = ½ + ½ Σ (d<sub>j</sub> − 1)·3<sup>−(j+1)</sup>. A digit 1 adds nothing, so every base-3 repunit lands exactly on ½. Rows follow the repunit base chosen above.</p>
+      <table><thead><tr><th>name</th><th>value</th><th>base-3 digits</th><th>S</th></tr></thead><tbody id="digitBody"></tbody></table></div>
+    <div class="card"><h3>Which bases have a one-step repunit? <span class="oc-tag">exact</span></h3>
+      <p>3n + 1 = R(k, b) has a solution exactly when b<sup>k</sup> ≡ b (mod 3(b − 1)). Every base has one; the table gives the least k ≥ 2.</p>
+      <div class="oc-scroll"><table><thead><tr><th>base b</th><th>least k</th><th>n</th><th>3n + 1 = R(k, b)</th></tr></thead><tbody id="baseBody"></tbody></table></div></div>
+    <div class="card wide"><h3>Collatz identities that land on repunits <span class="oc-tag">exact</span></h3>
+      <p>C is one odd step n ↦ 3n + 1; T is one Syracuse step x ↦ (3x + 1)/2<sup>v</sup>. Each row is recomputed in exact integer arithmetic when the page loads.</p>
+      <div class="oc-scroll"><table><thead><tr><th>seed</th><th>steps</th><th>result</th><th>target</th></tr></thead><tbody id="identityBody"></tbody></table></div></div>
+  </div>
+  <details class="ix-notes"><summary>What is exact, what is chosen &amp; sources</summary>
+    <ul>
+      <li><strong>Repunits (exact).</strong> R(k, b) = (b<sup>k</sup> − 1)/(b − 1), the number written as k ones in base b. R(k, 2) are the Mersenne numbers 2<sup>k</sup> − 1.</li>
+      <li><strong>Base 3 tower (exact).</strong> 3·R(k − 1, 3) + 1 = R(k, 3): one odd Collatz step climbs the base-3 repunits 1, 4, 13, 40, 121, 364. Also ν₂(R(2m, 3)) = ν₂(m) + 2 (lifting the exponent), checked for m ≤ 40.</li>
+      <li><strong>Base 4 collapse (exact).</strong> 3·R(m, 4) + 1 = 4<sup>m</sup>: the seeds 1, 5, 21, 85, 341 reach a power of two in one odd step and then fall straight to 1.</li>
+      <li><strong>Mersenne targets (exact).</strong> 3·(2·R(m, 4)) + 1 = R(2m + 1, 2), and for the odd seed x = (4<sup>m</sup>·R(2j + 1, 2) − 1)/3 one Syracuse step with v = 2m gives T(x) = R(2j + 1, 2). Example: 9 → 7, 41 → 31, 169 → 127.</li>
+      <li><strong>Decimal repunits (exact).</strong> 3·(10(10<sup>3m</sup> − 1)/27) + 1 = R(3m + 1, 10), so 370 → 1111 and 370370 → 1111111. For k ≡ 4 (mod 9) the odd seed (8·R(k, 10) − 5)/9 reaches R(k, 10) in two Syracuse steps with valuations 1, 2: 987 → 1481 → 1111.</li>
+      <li><strong>Every base (exact).</strong> 3n + 1 = R(k, b) is solvable exactly when b<sup>k</sup> ≡ b (mod 3(b − 1)), and that holds for some k ≥ 2 in every base. Gemini’s first table listed only 3 ∤ b and b = 3; his own audit widened it, and the table above gives the least k for bases 2 to 16.</li>
+      <li><strong>Quarter witness (exact).</strong> The gate looks for 4/n = 1/a + 1/b + 1/c with a = n·m, m ≤ 128, and confirms it in exact integers: 237 → (237, 158, 158), 325 → (650, 93, 60450), 73 → (146, 21, 3066), 1009 → (3027, 276, 92828). The shares n/4a, n/4b, n/4c sum to 1.</li>
+      <li><strong>Depth 1 rule (exact, finite).</strong> The gate succeeds at m = 1 exactly when n ≢ 1 (mod 3), with no exception for n ≤ 3000. So the rule depends on n mod 3 and not on parity: 10 is even and needs m = 2. For n ≤ 3000 the gate finds a witness for every n except 4, 16, 64, 256 and 1024, which have decompositions of other forms.</li>
+      <li><strong>Mordell classes (exact).</strong> Of the presets, 1009 ≡ 169 (mod 840) lies in one of the six residue classes 1, 121, 169, 289, 361, 529 that Mordell’s identities leave open; 73 lies outside them.</li>
+      <li><strong>Mersenne gates (exact).</strong> For m = 2<sup>2j−1</sup> the gate modulus 4m − 1 is the Mersenne number 2<sup>2j+1</sup> − 1, and its odd Syracuse preimage with v = 2 is (4(4m − 1) − 1)/3: 2 → 7 → 9, 8 → 31 → 41, 32 → 127 → 169, 128 → 511 → 681, 512 → 2047 → 2729.</li>
+      <li><strong>Ternary digit map (exact formula, chosen map).</strong> S(n) = ½ + ½ Σ (d<sub>j</sub> − 1)·3<sup>−(j+1)</sup> is the formula in Gemini’s workbench and the one drawn here. Base-3 repunits give exactly ½; R(3, 2) = 7 gives 0.5556 and R(3, 10) = 111 gives 0.3148. The average of S and 1 − S is ½ for every number by arithmetic, so the exhibit plots S itself.</li>
+      <li><strong>Two chains (chosen rule, exact consequences).</strong> Depth 0 is the reservoir. From depth k the plain chain climbs with 2<sup>−σ</sup>(1 − 2<sup>−k</sup>) and holds with (1 − 2<sup>−σ</sup>)2<sup>−k</sup>; the quarter chain climbs with 4<sup>−σ</sup>(1 − 4<sup>−k</sup>) and holds with (p<sub>b</sub> + (1 − 4<sup>−σ</sup>)p<sub>a</sub>)4<sup>−k</sup>; the rest resets to 0. The long-run shares therefore fall off like the climb factor to the power k by construction.</li>
+      <li><strong>Chain numbers (exact for the rule, K = 10, σ = ½, k = 4).</strong> Spectral gap, mean depth and reservoir share: 237 → 0.5024, 1.0181, 0.4446; 325 → 0.4936, 1.0468, 0.4344; 73 → 0.4938, 1.0459, 0.4348; 1009 → 0.4933, 1.0332, 0.4419. For 237 the gap grows with σ: 0.2914 at ¼, 0.6446 at ¾, 0.7425 at 1. The plain chain has gap 0.3481 at K = 10 and 0.3337 at K = 12 (Gemini’s 0.333694), with shares 0.3764, 0.3119, 0.1190, 0.0655 at K = 12.</li>
+      <li><strong>Lyapunov reading of the chain (finite computation).</strong> The chain forgets its start at the rate of its climb factor. As the truncation depth K grows the gap tends to 1 − (climb factor): the plain chain gives 0.3702, 0.3481, 0.3337, 0.3172, 0.3035, 0.2962 at K = 8, 10, 12, 16, 24, 40 against 1 − 2<sup>−½</sup> = 0.2929, and the k = 4 chain for 237 gives 0.5003 at K = 24 against 1 − 4<sup>−½</sup> = 0.5. So the decay rate is σ·ln k per step, set by σ and k; the witness moves the gap by less than 0.01. V(d) = c<sup>d</sup> with 1 &lt; c &lt; k<sup>σ</sup> is a Lyapunov (drift) function for the rule.</li>
+      <li><strong>Gates k = 4, 5, 6, 7, from Gemini’s multi-k atlas (exact witnesses, chosen chain).</strong> k/n = 1/a + 1/b + 1/c with a = n·m and gate modulus km − 1; the shares are 1/(km), n/(kb), n/(kc). For a depth-1 witness the long-run share of depth 0 at σ = ½ is 41.40%, 47.86%, 52.82%, 56.73% for k = 4, 5, 6, 7, and with share b → 1 it is 45.77%, 51.82%, 56.29%, 59.75%: a larger k means a smaller climb factor k<sup>−½</sup>, so more time at depth 0. That ordering follows from the rule.</li>
+      <li><strong>Primes 7 ≤ p ≤ 50,000 at gate depth m ≤ 128 (exact, finite).</strong> k = 4: all 5,130 have a gate witness. k = 5: all but 12601. k = 6: all but 18 (37, 73, 193, 397, 457, 601, 613, 1093, 2521, 6481, 15373, 17981, 30757, 35911, 36721, 36791, 37633, 44983). k = 7: all but 8 (7, 127, 211, 421, 463, 631, 12601, 44101). These match Gemini’s lists.</li>
+      <li><strong>Deeper search, answering Gemini’s closing question (exact, finite).</strong> With m ≤ 1500: 12601 has a k = 5 witness at m = 286. At k = 6, sixteen of the eighteen appear (37 at m = 216, 73 at m = 1302, 193 at 161, …); 1093 and 2521 have none up to 1500. At k = 7, 127 appears at m = 490, 463 at 860 and 44101 at 195; 7, 211, 421, 631 and 12601 have none up to 1500. Every one of these primes up to 2600 has a decomposition of another form, for example 7/7 = 1/2 + 1/3 + 1/6, 7/127 = 1/20 + 1/196 + 1/62230 and 6/1093 = 1/183 + 1/40004 + 1/8001560076. Of the primes on the lists, 7, 127 and 1093 are repunits and the others are not; the lists fit no single residue class.</li>
+      <li><strong>Witness triangle (exact).</strong> The three shares are barycentric coordinates. Depth m puts a witness on the line share a = 1/(km), so depth-1 primes sit on one rail and deeper witnesses move toward the corner share b = 1.</li>
+      <li><strong>Mordell-840 fold (chosen picture).</strong> Gemini turns each prime’s delay band by the spoke phase 2π(p mod 840)/840 and lifts it by η times its extra share at depth 0. The six classes then sit apart on the sphere because the phase is assigned by class; the separation is a property of that assignment.</li>
+      <li><strong>Lyapunov reading of the Collatz windows (exact).</strong> For the Shortcut map the derivative over a window with j odd steps is 3<sup>j</sup>/2<sup>τ</sup>, so its finite-time Lyapunov exponent is (j·log₂3 − τ)/τ bits per step, and the measured log₂(x<sub>t+τ</sub>/x<sub>t</sub>)/τ lies between that and that plus 0.20. The Hopf height in view 15 is tanh(−σ·τ·λ): the parity rings are level sets of the finite-time exponent, and the rims at lags 3, 8, 19 are the neutral windows, with exponents +0.0566, −0.0094 and +0.0010. For seeds 2..1024 the mean exponent is −0.160, −0.163, −0.156, −0.135 at τ = 1, 3, 8, 19; a fair coin gives (log₂3 − 2)/2 = −0.2075, and whole orbits of seeds 3..100,000 have odd share 0.4959, hence −0.2140.</li>
+      <li><strong>Search for a link between gate depth and orbit exponent (finite computation).</strong> Over the 5,130 primes, the correlation between the k = 4 gate depth m and the odd share of the Collatz orbit is 0.013 (log m: 0.001; with stopping time over log₂p: 0.010), inside the ±0.028 band of 5,130 independent samples. The odd share is 0.4730 for depth-1 primes, 0.4724 for deeper ones and 0.4711 for the Mordell classes, against a spread of 0.074. At this size the Erdős–Straus depth and the Collatz exponent behave as independent.</li>
+      <li><strong>A zeta-shaped weight (exact function, chosen role).</strong> D(s) = 3<sup>−s</sup>(1 − 2<sup>1−s</sup>)ζ(s) is a defined Dirichlet series with D(½) ≈ 0.3492. Using it as a weight in the picture is a choice; the chain and the shells place no condition on the zeros of ζ.</li>
+      <li><strong>Picture (chosen).</strong> The shells at height tanh(σ(k − 2.5)), the pulses and the faint background bands (the Recamán–Collatz delay bands of view 15) are drawing choices. The supplied page’s dark theme is replaced by the site’s paper palette, and a seed with no gate witness shows “no witness for m ≤ 128” in place of a stand-in value.</li>
+      <li><strong>Still open.</strong> The Collatz conjecture, the Erdős–Straus conjecture and the Riemann hypothesis. Whether infinitely many Collatz orbits pass through repunits of a given base beyond the families above is open too.</li>
+    </ul>
+    <p>Sources: J. C. Lagarias, “The 3x + 1 problem and its generalizations”, <em>American Mathematical Monthly</em> 92 (1985) · R. Terras, “A stopping time problem on the positive integers”, <em>Acta Arithmetica</em> 30 (1976) · L. J. Mordell, <em>Diophantine Equations</em> (1969), ch. 30 · D. A. Levin, Y. Peres and E. L. Wilmer, <em>Markov Chains and Mixing Times</em> (2009), for spectral gaps.</p>
+    <p class="ix-source-code">Checks: <code>node interactive/verify_riemann_optative.cjs</code>. Gemini’s supplied workbench is kept as <a href="sources/gemini-optative-cantor-original.html.txt">sources/gemini-optative-cantor-original.html.txt</a>, his repunit identities as <a href="sources/gemini-repunit-identities-analysis.md.txt">sources/gemini-repunit-identities-analysis.md.txt</a> and his quarter-witness analysis as <a href="sources/gemini-quarter-witness-analysis.md.txt">sources/gemini-quarter-witness-analysis.md.txt</a>, his multi-k atlas as <a href="sources/gemini-multi-k-witness-mordell-atlas-original.html.txt">sources/gemini-multi-k-witness-mordell-atlas-original.html.txt</a> and its analysis as <a href="sources/gemini-multi-k-witness-mordell-analysis.md.txt">sources/gemini-multi-k-witness-mordell-analysis.md.txt</a>. Derivations and checks are in sections G and H of the <a href="riemann-hypersphere-deductions.html#g">deductions page</a>.</p>
+  </details>
+  <footer class="ix-footer"><a href="index.html?topic=riemann-optative">All interactive contributions</a><a href="riemann-hypersphere.html">15 · Riemann hypersphere</a><a href="riemann-hypersphere-deductions.html#g">Deductions &amp; checks</a></footer>
+</main>
+</body>
+</html>
