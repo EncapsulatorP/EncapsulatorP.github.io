@@ -32,7 +32,7 @@ from reader_navigation import ATLAS_CONTENTS, HOME, primary_navigation, relative
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SITE_HOSTS = {"encapsulatorp.github.io", "www.encapsulatorp.github.io"}
+SITE_HOSTS = {"encapsulatorp.github.io", "www.encapsulatorp.github.io", "encapsulatorp.com", "www.encapsulatorp.com"}
 BLOCK_TYPES = {"p", "h", "eq", "callout", "link", "image", "table", "matrix"}
 COLLECTION_EXACT_SECTIONS = {
     "logistic-proof-picture", "logistic-cycle", "logistic-vanishing", "six-maps",
@@ -500,7 +500,7 @@ def render_document(source: Path, output: Path, *, status: str | None = None,
     output.write_text(f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="{esc(description)}">
-<meta name="color-scheme" content="light"><link rel="canonical" href="https://encapsulatorp.github.io/{esc(output.relative_to(ROOT).as_posix())}">
+<meta name="color-scheme" content="light"><link rel="canonical" href="https://encapsulatorp.com/{esc(output.relative_to(ROOT).as_posix())}">
 <title>{html.escape(data['title'])} · EncapsulatorP</title>
 {REVEAL_PREPAINT}
 <link rel="stylesheet" href="{esc(css)}"><link rel="stylesheet" href="{esc(reveal_css)}">
