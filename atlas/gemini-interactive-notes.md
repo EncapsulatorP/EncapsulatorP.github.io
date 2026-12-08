@@ -196,3 +196,15 @@ Gemini's two-panel period-three window is unchanged at `interactive/logistic-per
 The same change adds Interactive to the top menu beside Treasure Hunt and a start-here row at the top of the Interactive page (Goldbach involutions, Twin primes on a torus, Zeta branching, Logistic swallows, and a link to the duels); Goldbach involutions opens by default.
 
 **Klein bottle slider (5 December 2026, later).** Logistic swallows has a "Donut → Klein bottle (figure-8)" slider for the Flight and Unfold acts. The tube's round section becomes a figure-8 in the frame that half-turns per lap; at 100% the surface is the figure-8 Klein bottle and one lap sends x to 1 − x. The surface is open along the seam between 0% and 100%. The fluid acts keep the donut.
+
+## 8 December 2026 · Riemann hypersphere (Zolton · Claude)
+
+[Riemann hypersphere](../interactive/riemann-hypersphere.html) is a new view, outside the Gemini inventory: the supplied Recamán–Collatz delay atlas, kept with its orbit, embedding and Erdős–Straus functions unchanged ([supplied page](../interactive/sources/riemann-hypersphere-original.html.txt)).
+
+- **Twin merge.** Seed 237 at step 23 and seed 325 at step 17 share (x, r, B) = (2, 10, 1656) and leave on different shells. The exhibit finds the shared state and shows seed 325 six steps behind, so the merge is on screen. Exact.
+- **Readouts.** ∑X² and the two direction entropies are computed: 97 two-way states and 0.0084 bits for seeds 2..512, 0 bits once the visit bit is given. Exact, finite.
+- **Möbius ribbon.** One half-twist per flip of the visit bit along each twin orbit. A drawing of an exact count.
+- **Cone ladder, parity rings, base band, isochrones.** Level sets and time slices pushed through the same embedding. The parity-ring bound is checked for seeds 2..2048.
+- **Chosen.** The coupling of the Recamán walk to a Collatz orbit, the parameters σ, ω, τ, δ and the S⁴ display projection.
+- **Checked.** `node interactive/verify_riemann_hypersphere.cjs`.
+- **Still open.** The Collatz and Erdős–Straus conjectures.
