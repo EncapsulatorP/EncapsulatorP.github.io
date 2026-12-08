@@ -101,11 +101,12 @@ X = (2 Re w₁, 2 Im w₁, 2 Re w₂, 2 Im w₂, |w|² − 1) / (1 + |w|²),   |
   <h3>D2. Ring lock <span class="st h">Chosen</span></h3>
   <p>Parity ring 0 has height tanh σ at τ = 1 (B5). Setting tanh σ = 0.403921, the height of the C₂ ring, gives σ = 0.42833. The match is obtained by tuning σ.</p>
   <h3>D3. Closest known shape <span class="st h">Chosen</span> method, <span class="st c">Finite computation</span> results</h3>
-  <p>Cloud: every drawn point and every chord midpoint, thinned evenly to 1,000. Library: the two shells, a sphere, a bicone (spinning top), a pile of cones on rings tanh(a(k − m)), a drum, a torus, a Möbius band, the Noperthedron. Score: mean distance from a cloud point to the nearest sampled shape point plus mean distance from a shape point to the nearest cloud point, in sphere radii. Search: Nelder–Mead from a start read off the cloud, at most 120 evaluations per shape.</p>
+  <p>Cloud: every drawn point and every chord midpoint, thinned evenly to 1,000. Library: the two shells, a sphere, a bicone (spinning top), a pile of cones on rings tanh(a(k − m)), a drum, a torus, a Möbius band, a Burgers vortex funnel (D3a), the Noperthedron. Score: mean distance from a cloud point to the nearest sampled shape point plus mean distance from a shape point to the nearest cloud point, in sphere radii. Search: Nelder–Mead from a start read off the cloud, at most 120 evaluations per shape.</p>
   <table><tr><th>Treasure</th><th>First</th><th>Gap</th><th>Second</th><th>Gap</th></tr>
     <tr><td>Spinning top (Hopf, Standard, τ = 5, σ = 1.02)</td><td>Spinning top</td><td>0.242</td><td>Pile of cones</td><td>0.263</td></tr>
-    <tr><td>Parity drum (Hopf, Shortcut, defaults)</td><td>Drum</td><td>0.249</td><td>Torus</td><td>0.272</td></tr>
-    <tr><td>Pile of cones (Riemann sphere, defaults)</td><td>Pile of cones</td><td>0.280</td><td>Single sphere</td><td>0.286</td></tr></table>
+    <tr><td>Parity drum (Hopf, Shortcut, defaults)</td><td>Drum</td><td>0.249</td><td>Burgers vortex funnel</td><td>0.258</td></tr>
+    <tr><td>Pile of cones (Riemann sphere, defaults)</td><td>Burgers vortex funnel</td><td>0.263</td><td>Pile of cones</td><td>0.280</td></tr></table>
+  <p><strong>D3a. Burgers vortex funnel</strong> <span class="st p">Proved here</span> surface, <span class="st h">Chosen</span> comparison. The strain flow (u<sub>r</sub>, u<sub>z</sub>) = (−αr/2, αz) gives r(t) = r₀e<sup>−αt/2</sup>, z(t) = z₀e<sup>αt</sup>, so r²z is constant on streamlines and r²|z| = c is a stream surface of the Burgers vortex. Added to the library on 8 December 2026 as the ninth shape, with four fitted parameters. It ranks first for the Riemann sphere view (0.263), second for the Parity drum (0.258 against the drum’s 0.249; before it the second was the torus at 0.272) and third for the two Spinning top treasures (0.288, 0.274). The match is of shape only: no map between Collatz orbits and Navier–Stokes flows is known or claimed.</p>
   <p>Shape samples are a few hundred points, so every gap carries a floor from the sampling; margins of a few thousandths (third row) are within what another sampling could reverse.</p>
 
   <h2>E. Erdős–Straus gate</h2>
@@ -122,7 +123,7 @@ X = (2 Re w₁, 2 Im w₁, 2 Re w₂, 2 Im w₂, |w|² − 1) / (1 + |w|²),   |
     <li>The S⁴ view (B6) is not conformal; shapes seen there, and the needle statistics C1–C2 for it, are properties of that picture.</li>
     <li>B5a: the shares are for seeds 2..1024 and the window; lag 31 (Standard) is beyond the slider and unchecked.</li>
     <li>C2 rests on five ensemble sizes and one dedupe rule.</li>
-    <li>D3 ranks a library of eight shapes with one distance and one sampling; D2 is a tuned coincidence.</li>
+    <li>D3 ranks a library of nine shapes with one distance and one sampling; D2 is a tuned coincidence.</li>
     <li>E covers one family of witnesses to depth 48.</li>
   </ul>
 

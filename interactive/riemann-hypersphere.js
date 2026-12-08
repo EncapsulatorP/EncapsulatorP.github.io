@@ -439,6 +439,11 @@ const SHAPE_LIBRARY = [
       for (let i = 0; i < 72; i++) { const a = p[3] + 2 * Math.PI * i / 72, b = p[3] + 2 * Math.PI * (i + 1) / 72; for (const s of [-1, 0, 1]) wire.push([at(a, s), at(b, s)]); if (i % 3 === 0) wire.push([at(a, -1), at(a, 1)]); }
       return { pts: new Float32Array(pts), wire };
     } },
+  { id: 'burgers', name: 'Burgers vortex funnel', note: 'stream surface r²·|z| = c of the inward-spiral, axially stretched vortex', names: ['inflow plane height', 'stream constant c', 'outer radius', 'reach along the axis'], x0: [0, 0.08, 1, 1], lo: [-0.9, 0.004, 0.4, 0.3], hi: [0.9, 0.6, 1.4, 1.5],
+    build: p => {
+      const half = sgn => { const prof = [], rMin = Math.sqrt(p[1] / p[3]), rMax = Math.max(p[2], rMin * 1.05); for (let i = 0; i <= 18; i++) { const r = rMax * Math.pow(rMin / rMax, i / 18); prof.push([r, p[0] + sgn * p[1] / (r * r)]); } return revolve(prof, 12, 26); };
+      return joinShapes(half(1), half(-1));
+    } },
   { id: 'noperthedron', name: 'Noperthedron', note: 'Steininger–Yurkevich, 90 vertices, 152 faces', names: ['scale', 'turn about the axis'], x0: [1, 0], lo: [0.4, -Math.PI / 15], hi: [1.4, Math.PI / 15],
     build: p => {
       const N = noperthedron(), c = Math.cos(p[1]), s = Math.sin(p[1]), V = N.verts.map(v => [p[0] * (v[0] * c - v[2] * s), p[0] * v[1], p[0] * (v[0] * s + v[2] * c)]), pts = [];
@@ -509,6 +514,7 @@ function shapeStart(shape, cloud) {
   if (shape.id === 'drum') { x[0] = rSum / n; x[1] = yMin; x[2] = yMax; }
   if (shape.id === 'torus') { x[0] = rSum / n; x[2] = ySum / n; }
   if (shape.id === 'mobius') { x[0] = rSum / n; x[1] = ySum / n; x[2] = Math.max(0.1, (yMax - yMin) / 2); }
+  if (shape.id === 'burgers') { x[0] = yAtMax; x[2] = rMax; x[3] = Math.max(0.3, Math.max(yMax - yAtMax, yAtMax - yMin)); }
   if (shape.id === 'noperthedron' || shape.id === 'pile') x[shape.id === 'pile' ? 2 : 0] = RSum / n;
   return x.map((v, i) => Math.min(shape.hi[i], Math.max(shape.lo[i], v)));
 }
@@ -1398,7 +1404,7 @@ function showNeedles(r) {
 // 6c. TREASURES AND THE CLOSEST-KNOWN-SHAPE SEARCH
 // ============================================================================
 let fitJob = null, fitRows = null, fitObjs = [], fitShown = null, fitPending = false;
-const FIT_COLORS = [[148, 163, 184], [100, 116, 139], [224, 69, 127], [108, 70, 196], [40, 76, 173], [47, 143, 216], [226, 92, 40], [176, 104, 0]];
+const FIT_COLORS = [[148, 163, 184], [100, 116, 139], [224, 69, 127], [108, 70, 196], [40, 76, 173], [47, 143, 216], [226, 92, 40], [24, 36, 58], [176, 104, 0]];
 const fitCtx = () => ({ delta: state.delta });
 
 function syncControls() {
