@@ -522,12 +522,31 @@ function fitShapes(cloud, ctx, maxEval) {
   }
   return out.sort((a, b) => a.gap - b.gap);
 }
+// The parity ring nearest the equator at lag tau, and the share of windows that belong to it among the
+// windows that have not yet reached the terminal cycle (x_{t+tau} > 4). The ring of j odd steps has
+// log-ratio bound tau - j log2(3) (Shortcut) or (tau - j) - j log2(3) (Standard); the bound is smallest in
+// size when halvings/triplings is close to log2(3), so the best lags come from its continued fraction:
+// 3/2, 8/5, 19/12 give lags 3, 8, 19 under Shortcut and 5, 13, 31 under Standard.
+function equatorRing(orbits, tau, rule) {
+  const L3 = Math.log2(3), jMax = rule === 'shortcut' ? tau : Math.ceil(tau / 2);
+  let j = 0, bound = Infinity;
+  for (let k = 0; k <= jMax; k++) { const d = rule === 'shortcut' ? tau - k * L3 : (tau - k) - k * L3; if (Math.abs(d) < Math.abs(bound)) { bound = d; j = k; } }
+  let total = 0, inClass = 0;
+  for (const traj of orbits) for (let t = 0; t + tau < traj.length; t++) {
+    if (traj[t + tau].x <= 4) continue;
+    let odd = 0; for (let i = t; i < t + tau; i++) if (traj[i].x % 2) odd++;
+    total++; if (odd === j) inClass++;
+  }
+  return { j, bound, share: total ? inClass / total : 0, total };
+}
 // Treasures: named configurations worth opening first. Each one is only a set of control values.
 const TREASURES = [
   { id: 'merge', name: 'Twin merge · 237 ⋈ 325', note: 'Two seeds in one state (2, 10, 1656), leaving on different shells.',
     set: { proj: 's4', rule: 'shortcut', psi: 0.55, sigma: 0.42, omega: 2, delta: 0.11, tau: 1, N: 512, color: 'visit', t: 23, ribbon: true, ladder: true, base: true, iso: true, cam: [-0.52, 0.34] } },
   { id: 'top', name: 'Spinning top', note: 'Hopf view, Standard rule, lag 5: the bands close into two cones on a shared rim.',
     set: { proj: 'hopf', rule: 'standard', psi: 4.58, sigma: 1.02, omega: 2, delta: 0.24, tau: 5, N: 1024, color: 'visit', t: 24, ribbon: false, ladder: true, base: true, iso: false, cam: [-0.5, 0.22] } },
+  { id: 'top13', name: 'Spinning top · lag 13', note: 'The next rim: 3⁵ ≈ 2⁸ puts the ring of five triplings and eight halvings almost on the equator.',
+    set: { proj: 'hopf', rule: 'standard', psi: 4.58, sigma: 1.02, omega: 2, delta: 0.24, tau: 13, N: 1024, color: 'visit', t: 24, ribbon: false, ladder: true, base: true, iso: false, cam: [-0.5, 0.22] } },
   { id: 'pile', name: 'Pile of cones', note: 'Riemann sphere view: the x = 2ᵏ rings and the cones between them, tips closing on both poles.',
     set: { proj: 's2', rule: 'shortcut', psi: 0.55, sigma: 0.42, omega: 2, delta: 0.11, tau: 1, N: 512, color: 'altitude', t: 23, ribbon: false, ladder: true, base: true, iso: false, cam: [-0.52, 0.18] } },
   { id: 'drum', name: 'Parity drum', note: 'Hopf view, Shortcut rule: every window lies on or just below one of two parity rings.',
@@ -806,6 +825,9 @@ function buildShapes() {
       info.push(`<p><span class="k" style="color:${hex(T.lad)}">Parity rings.</span> Hopf height = tanh(σ·(log₂x<sub>t</sub> − log₂x<sub>t+τ</sub>)). ` +
         `A window with <b>j</b> odd steps lies on or just below ring j; all-even windows lie exactly on j=0. ` +
         `Heights (${ruleName}, τ=${tau}): <b class="mono">${hs.join(', ')}</b>.</p>`);
+      const eq = equatorRing(state.rawOrbits, tau, state.rule);
+      info.push(`<p><span class="k" style="color:${hex(T.lad)}">Rim.</span> The ring nearest the equator is <b>j=${eq.j}</b> at height <b class="mono">${Math.tanh(state.sigma * eq.bound).toFixed(3)}</b>; ` +
+        `<b class="mono">${(100 * eq.share).toFixed(1)}%</b> of the windows still above the terminal cycle belong to it. Rims come closest to the equator at lags 3, 8, 19 (Shortcut) and 5, 13 (Standard), where a power of 3 is close to a power of 2.</p>`);
     } else {
       const K = Math.floor(state.maxLogX), kLo = -5, kHi = K + 5, rings = {}, tips = [];
       for (let k = kLo; k <= kHi; k++) {

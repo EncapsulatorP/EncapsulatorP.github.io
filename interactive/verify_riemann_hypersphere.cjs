@@ -3,7 +3,7 @@ const assert = require('assert'), fs = require('fs'), path = require('path');
 const src = fs.readFileSync(path.join(__dirname, 'riemann-hypersphere.js'), 'utf8');
 const math = src.slice(src.indexOf('/*MATH-BEGIN*/'), src.indexOf('/*MATH-END*/'));
 const M = {};
-new Function('M', math + ';Object.assign(M,{getErdosStrausWitness,verifyWitness,computeRawOrbit,embedPointOnHypersphere,findTwinMerge,ensembleStats,needleField,needleAngle,noperthedron,ensembleCloud,fitShapes,TREASURES});')(M);
+new Function('M', math + ';Object.assign(M,{getErdosStrausWitness,verifyWitness,computeRawOrbit,embedPointOnHypersphere,findTwinMerge,ensembleStats,needleField,needleAngle,noperthedron,ensembleCloud,fitShapes,TREASURES,equatorRing});')(M);
 const steps = rule => (rule === 'shortcut' ? 46 : 64), LOG2_3 = Math.log2(3);
 
 // twin merge: 237 at t = 23 and 325 at t = 17 share (x, r, B) = (2, 10, 1656) and leave on different shells
@@ -109,4 +109,17 @@ for (const [id, first, gap, second] of [['top', 'top', '0.242', 'pile'], ['drum'
   assert.deepStrictEqual([ranked[0].id, ranked[0].gap.toFixed(3), ranked[1].id], [first, gap, second], 'closest shape for ' + id);
 }
 
-console.log('merge 237@23 = 325@17 at (2, 10, 1656) | 97 two-way states, H = ' + stats.hBase.toFixed(4) + ' -> 0 | parity rings hold to N = 2048 | branches ' + counts.join(' ') + ' | ' + (2047 - noHit.length) + ' exact 4/n witnesses | ' + f.unique + ' needles, gap ratio ' + f.ratio.toFixed(3) + ', exponent ' + (sxy / sxx).toFixed(3) + ' | Noperthedron 90/240/152 | closest shapes: top, drum, pile\nALL OK');
+// rims at the convergents of log2(3): ring index, bound and share of the windows above the terminal cycle (N = 1024)
+for (const [rule, rows] of [['shortcut', [[3, 2, '-0.170', '41.5'], [8, 5, '0.075', '26.2'], [19, 12, '-0.020', '15.2']]], ['standard', [[5, 2, '-0.170', '59.9'], [13, 5, '0.075', '42.5']]]]) {
+  const set = ensemble(rule, 1024);
+  for (const [tau, j, bound, share] of rows) { const r = M.equatorRing(set, tau, rule); assert.deepStrictEqual([r.j, r.bound.toFixed(3), (100 * r.share).toFixed(1)], [j, bound, share], rule + ' lag ' + tau); }
+  if (rule === 'shortcut') for (const tau of [4, 6]) for (const tr of set) for (let t = 0; t + tau < tr.length; t++) if (tr[t + tau].x > 4) assert.ok(Math.abs(Math.tanh(1.02 * (tr[t].log2x - tr[t + tau].log2x))) >= 0.25);
+}
+// under the Standard rule the picture closes into a spinning top at lags 5 and 13, with the rim near the predicted ring
+for (const [id, rim] of [['top', '-0.175'], ['top13', '0.061']]) {
+  const c = M.TREASURES.find(t => t.id === id).set, set = ensemble(c.rule, c.N); let sum = 0, n = 0; for (const tr of set) for (const st of tr) { sum += st.log2x; n++; }
+  const ranked = M.fitShapes(M.ensembleCloud(set, c.tau, { sigma: c.sigma, omega: c.omega, muX: sum / n, psi: c.psi, delta: c.delta, projMode: c.proj }, 4, 1000), { delta: c.delta }, 120);
+  assert.deepStrictEqual([ranked[0].id, ranked[0].params[0].toFixed(3)], ['top', rim], 'rim of ' + id);
+}
+
+console.log('merge 237@23 = 325@17 at (2, 10, 1656) | 97 two-way states, H = ' + stats.hBase.toFixed(4) + ' -> 0 | parity rings hold to N = 2048 | branches ' + counts.join(' ') + ' | ' + (2047 - noHit.length) + ' exact 4/n witnesses | ' + f.unique + ' needles, gap ratio ' + f.ratio.toFixed(3) + ', exponent ' + (sxy / sxx).toFixed(3) + ' | Noperthedron 90/240/152 | closest shapes: top, drum, pile | rims at lags 3, 8, 19 and 5, 13\nALL OK');

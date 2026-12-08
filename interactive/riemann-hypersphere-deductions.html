@@ -65,6 +65,16 @@ X = (2 Re w₁, 2 Im w₁, 2 Re w₂, 2 Im w₂, |w|² − 1) / (1 + |w|²),   |
   <h3>B5. Parity rings <span class="st p">Proved here</span></h3>
   <p>Shortcut: a window of τ steps with j odd steps has x_{t+τ} ≥ 3<sup>j</sup>x_t/2<sup>τ</sup>, since (3x + 1)/2 &gt; 3x/2. So Δ ≤ τ − j·log₂3, with equality exactly when j = 0. Standard: τ − j halvings and j triplings give Δ ≤ (τ − j) − j·log₂3. Every sample therefore lies on or below its ring tanh(σ·bound), and all-even windows lie on ring 0. At τ = 1, σ = 0.42 the rings are at 0.3969 and −0.2409.</p>
   <p class="chk">Check: no sample above its ring for seeds 2..2048, τ = 1, 2, 3, 6, both rules.</p>
+  <h3>B5a. Rims at the convergents of log₂3 <span class="st p">Proved here</span> for the ring heights, <span class="st c">Finite computation</span> for the rest</h3>
+  <p>By B5 the ring of j odd steps sits at tanh(σ·d) with d = τ − j·log₂3 (Shortcut) or (τ − j) − j·log₂3 (Standard). |d| is small exactly when halvings/triplings approximates log₂3 = 1.58496…, whose continued-fraction convergents are 2/1, 3/2, 8/5, 19/12, 65/41. So a ring lies almost on the equator at Shortcut lags 3, 8, 19 (d = −0.170, 0.075, −0.020) and Standard lags 5, 13, 31 (the same d). The intermediate fractions 5/3 and 11/7 give weaker rims (d = 0.245, −0.095).</p>
+  <table><tr><th>Rule, lag</th><th>Ring j</th><th>d</th><th>Share of windows above the cycle</th><th>Closest shape (σ = 1.02, δ = 0.24, N = 1024)</th><th>Fitted rim / ring height</th></tr>
+    <tr><td>Shortcut, 3</td><td>2</td><td>−0.170</td><td>41.5%</td><td>Pile of cones 0.229 (top third)</td><td></td></tr>
+    <tr><td>Shortcut, 8</td><td>5</td><td>0.075</td><td>26.2%</td><td>Spinning top 0.242, pile of cones 0.243</td><td>0.027 / 0.077</td></tr>
+    <tr><td>Shortcut, 19</td><td>12</td><td>−0.020</td><td>15.2%</td><td>Pile of cones 0.182 (top third)</td><td></td></tr>
+    <tr><td>Standard, 5</td><td>2</td><td>−0.170</td><td>59.9%</td><td>Spinning top 0.242</td><td>−0.175 / −0.172</td></tr>
+    <tr><td>Standard, 13</td><td>5</td><td>0.075</td><td>42.5%</td><td>Spinning top 0.223</td><td>0.061 / 0.077</td></tr></table>
+  <p>At Shortcut lags 4 and 6 no window above the cycle has |height| &lt; 0.25. The share is counted over windows with x_{t+τ} &gt; 4. The ring is present at every predicted lag; the picture as a whole is closest to a spinning top under the Standard rule, where the ring holds the larger share.</p>
+  <p class="chk">Check: ring index, d and shares for the five rows; first-ranked shape and rim height for the two Standard rows.</p>
   <h3>B6. S⁴ view <span class="st h">Chosen</span></h3>
   <p>X is turned by ψ in the (X₃, X₄) and then the (X₄, X₅) plane, three coordinates are kept with a perspective factor, and the result is placed on the display sphere by its direction. Angles and distances are not preserved; it is a picture of a four-dimensional point set.</p>
   <h3>B7. Shells and the Möbius ribbon <span class="st h">Chosen</span></h3>
@@ -110,6 +120,7 @@ X = (2 Re w₁, 2 Im w₁, 2 Re w₂, 2 Im w₂, |w|² − 1) / (1 + |w|²),   |
     <li>μ is an ensemble mean, so heights in the Riemann sphere and S⁴ views move with N and the rule. The Hopf heights (B4) do not.</li>
     <li>The window (47 or 65 states) cuts long orbits; counts in A4, A6, C and D3 are for the window.</li>
     <li>The S⁴ view (B6) is not conformal; shapes seen there, and the needle statistics C1–C2 for it, are properties of that picture.</li>
+    <li>B5a: the shares are for seeds 2..1024 and the window; lag 31 (Standard) is beyond the slider and unchecked.</li>
     <li>C2 rests on five ensemble sizes and one dedupe rule.</li>
     <li>D3 ranks a library of eight shapes with one distance and one sampling; D2 is a tuned coincidence.</li>
     <li>E covers one family of witnesses to depth 48.</li>
