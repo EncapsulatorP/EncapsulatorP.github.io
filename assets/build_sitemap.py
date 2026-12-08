@@ -11,7 +11,7 @@ import pathlib
 import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-BASE = "https://encapsulatorp.github.io/"
+BASE = "https://encapsulatorp.com/"
 TODAY = dt.date.today().isoformat()
 
 EXCLUDE_PREFIX = ("qa/", ".git/", "node_modules/")

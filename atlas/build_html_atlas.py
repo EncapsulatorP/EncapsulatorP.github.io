@@ -52,7 +52,7 @@ def script_json(value):
 def html_link(url):
     """Change only this site's former delivery routes; preserve scholarly URLs."""
     parsed = urlsplit(url)
-    if parsed.hostname in ("encapsulatorp.github.io", None) and parsed.path.endswith(".pdf"):
+    if parsed.hostname in ("encapsulatorp.github.io", "encapsulatorp.com", "www.encapsulatorp.com", None) and parsed.path.endswith(".pdf"):
         url = url.replace(".pdf", ".html")
         if "logistic-collapse-vanishing.html#page=6" in url:
             url = url.replace("#page=6", "#coefficient-decay")
@@ -73,7 +73,7 @@ def shell(title, description, content, config, depth=1, canonical="README.html",
 <meta name="theme-color" content="#ffffff">
 <title>{esc(title)} · EncapsulatorP</title>
 {REVEAL_PREPAINT}
-<link rel="canonical" href="https://encapsulatorp.github.io/atlas/{esc(canonical)}">
+<link rel="canonical" href="https://encapsulatorp.com/atlas/{esc(canonical)}">
 <link rel="icon" href="{prefix}assets/favicon-32.png">
 <link rel="stylesheet" href="{prefix}assets/atlas-reader.css">
 <link rel="stylesheet" href="{prefix}assets/atlas-reveal.css">
@@ -217,7 +217,7 @@ def build_catalog_html():
     passages = [{"id": "atlas-reading-title", "english": "Research atlas.", "status": "exact"}, {"id": "atlas-reading-lead", "english": f"{total} entries. Every equation. Every source trail.", "status": "exact"}] + passages
     config = {"entryId": "research-atlas", "title": "Research atlas · complete reading edition", "status": "collection", "root": "#reader-content", "controls": "#reader-tools", "passages": passages, "gifBlocks": intro_blocks + blocks, "sourceLabel": "Zolton / EncapsulatorP · with ChatGPT", "sourceUrl": "https://encapsulatorp.github.io/atlas/README.html", "credit": data["attribution"]}
     (ATLAS / "README.html").write_text(shell("Research atlas", f"The complete EncapsulatorP research atlas: all {total} entries, equations, evidence labels and sources, with Zyntalic reading and animated GIF export.", intro + "\n".join(articles), config, source=data))
-    (ATLAS / "index.html").write_text('''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0;url=README.html"><link rel="canonical" href="https://encapsulatorp.github.io/atlas/README.html"><title>Research atlas · EncapsulatorP</title></head><body><p><a href="README.html">Open the complete research atlas</a></p><script>location.replace('README.html'+location.search+location.hash);</script></body></html>''')
+    (ATLAS / "index.html").write_text('''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0;url=README.html"><link rel="canonical" href="https://encapsulatorp.com/atlas/README.html"><title>Research atlas · EncapsulatorP</title></head><body><p><a href="README.html">Open the complete research atlas</a></p><script>location.replace('README.html'+location.search+location.hash);</script></body></html>''')
     print(f"HTML atlas: {len(entries)} complete entries, {sum(e['status']=='exact' for e in entries)} exact, {len(passages)} reveal passages")
 
 

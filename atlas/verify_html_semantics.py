@@ -167,7 +167,7 @@ KINDS = {
     "conjectural": "open-question", "exploratory": "exploration", "tooling": "tool",
 }
 EXPECTED_COUNTS = {"entries": 46, "exact": 28, "detail": 146, "sources": 96, "connections": 144}
-SITE_HOSTS = {"encapsulatorp.github.io", "www.encapsulatorp.github.io"}
+SITE_HOSTS = {"encapsulatorp.github.io", "www.encapsulatorp.github.io", "encapsulatorp.com", "www.encapsulatorp.com"}
 TRANSLATION_IDENTITY = {
     "engine": "core", "version": "0.4.0", "mirror_rate": 0.8,
     "wheel_sha256": "4389e91e55a97a977df4efc796a6e38706e3c15a323fb9d98dd2a58ef2696f0a",
