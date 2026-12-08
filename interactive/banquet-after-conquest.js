@@ -143,7 +143,7 @@ function render() {
   const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return; ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h);
   if (state.view === 'schedule') drawSchedule(w, h);
   else if (state.view === 'sphere') drawSphere(0, 0, w, h); else if (state.view === 'vortex') drawVortex(0, 0, w, h);
-  else if (w > h * 1.15) { drawSphere(0, 0, w / 2, h); drawVortex(w / 2, 0, w / 2, h); ctx.strokeStyle = C.line; ctx.beginPath(); ctx.moveTo(w / 2, 10); ctx.lineTo(w / 2, h - 10); ctx.stroke(); }
+  else if (w > h * 1.15) { for (const [fn, x0] of [[drawSphere, 0], [drawVortex, w / 2]]) { ctx.save(); ctx.beginPath(); ctx.rect(x0, 0, w / 2, h); ctx.clip(); fn(x0, 0, w / 2, h); ctx.restore(); } ctx.strokeStyle = C.line; ctx.beginPath(); ctx.moveTo(w / 2, 10); ctx.lineTo(w / 2, h - 10); ctx.stroke(); }
   else { drawSphere(0, 0, w, h / 2); drawVortex(0, h / 2, w, h / 2); }
 }
 function resize() { const r = stage.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2); canvas.width = Math.max(1, Math.floor(r.width * dpr)); canvas.height = Math.max(1, Math.floor(r.height * dpr)); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); state.dirty = true; }

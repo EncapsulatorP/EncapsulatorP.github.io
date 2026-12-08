@@ -271,3 +271,5 @@ The same change adds Interactive to the top menu beside Treasure Hunt and a star
 - **Still open.** Six sixth powers; a real orthogonal 2-unitary of order 36. No link between the two problems is claimed.
 
 **View 16: dinner on a spinning top (8 December 2026, evening).** At Zolton’s request the dinner sphere has a second shape, the Spinning top of view 15 (Standard rule, Hopf view of the values five steps apart). The same guests reach the same tables; under the Standard rule the last of the first 1024 is still 871, now at step 176. The rim of the top is the ring of two odd steps in five, where 3² is close to 2³.
+
+**View 17: Collatz dinner top (8 December 2026, evening).** An eighth port in the trade routes: the spinning top of views 15 and 16 as a bicone with its rim on the parity ring at height −0.172 and its tips at the poles, with the orbit points of seeds 2..160 drawn faintly on it. Glued like the spinning top: 4 closing flips, 2 ports, V − E + F = 2.

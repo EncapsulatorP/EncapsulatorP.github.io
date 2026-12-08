@@ -32,6 +32,7 @@ const PORTS = [
   { id: 'mobius', name: 'Möbius band', lr: 'flip', bt: 'free', word: 'one pair flipped, one free', from: [['recaman-obstructions.html', 'Recamán holes & Möbius'], ['riemann-hypersphere.html', '15 · Möbius ribbons']] },
   { id: 'drum', name: 'Drum', lr: 'straight', bt: 'free', word: 'one pair straight, one free', from: [['riemann-hypersphere.html', '15 · Parity drum']] },
   { id: 'top', name: 'Spinning top', lr: 'straight', bt: 'pinch', word: 'one pair straight, two edges pinched', from: [['riemann-hypersphere.html', '15 · Spinning top']] },
+  { id: 'dinner', name: 'Collatz dinner top', lr: 'straight', bt: 'pinch', word: 'one pair straight, two edges pinched', from: [['banquet-after-conquest.html', '16 · Dinner on a spinning top'], ['riemann-hypersphere.html', '15 · Spinning top']] },
   { id: 'funnel', name: 'Burgers funnel', lr: 'straight', bt: 'free', word: 'one pair straight, one free', from: [['banquet-after-conquest.html', '16 · The Banquet after Conquest']] }];
 // Neighbours of a cell across the map and across its seams.
 function neighbours(port, N, x, y) {
@@ -58,6 +59,19 @@ function tessellation(port, N) {
   for (let i = 0; i <= N; i++) for (let j = 0; j <= N; j++) { if (i < N) edge(id(i, j), id(i + 1, j)); if (j < N) edge(id(i, j), id(i, j + 1)); }
   return { V: V.size, E: E.size, F: N * N, chi: V.size - E.size + N * N, corners: new Set([id(0, 0), id(N, 0), id(0, N), id(N, N)].map(find)).size };
 }
+// The Collatz dinner top: the spinning top of views 15 and 16 (3n + 1, Standard rule, values five steps apart, σ = 1.02).
+// Its rim is the parity ring of two odd steps in five, at height tanh(σ(3 − 2·log2 3)); its tips are the poles.
+const DINNER_SIGMA = 1.02, DINNER_RIM = Math.tanh(DINNER_SIGMA * (3 - 2 * Math.log2(3)));
+// The orbit points that make that top: seeds 2..N, heights tanh(σ·log2(x_t / x_{t+5})), longitudes 4π(u_t − u_{t+5}).
+function dinnerGuests(N, steps) {
+  const out = [];
+  for (let seed = 2; seed <= N; seed++) {
+    let x = seed, r = 0, B = 0; const visited = new Set([0]), raw = [];
+    for (let t = 0; t <= steps + 5; t++) { const u = t === 0 ? 0 : r / B, cand = r - x, v = cand >= 0 && visited.has(cand), nextR = (cand >= 0 && !v) ? cand : r + x; raw.push([Math.log2(x), u]); visited.add(nextR); B += x; r = nextR; x = x % 2 ? 3 * x + 1 : x / 2; }
+    for (let t = 0; t <= steps; t++) { const h = Math.tanh(DINNER_SIGMA * (raw[t][0] - raw[t + 5][0])), w = Math.sqrt(1 - h * h), a = 4 * Math.PI * (raw[t][1] - raw[t + 5][1]); out.push([w * Math.cos(a), h, w * Math.sin(a)]); }
+  }
+  return out;
+}
 // Where a map point (u, v) in the unit square lands on each shape. n is the Fermat exponent.
 function place(port, u, v, n) {
   const a = 2 * Math.PI * u, b = 2 * Math.PI * v, s = 2 * v - 1;
@@ -69,6 +83,7 @@ function place(port, u, v, n) {
     case 'klein': { const w = 0.72 + 0.26 * (Math.cos(a / 2) * Math.sin(b) - Math.sin(a / 2) * Math.sin(2 * b)); return [w * Math.cos(a), 0.26 * (Math.sin(a / 2) * Math.sin(b) + Math.cos(a / 2) * Math.sin(2 * b)), w * Math.sin(a)]; }
     case 'mobius': { const w = 0.78 + 0.34 * s * Math.cos(a / 2); return [w * Math.cos(a), 0.34 * s * Math.sin(a / 2), w * Math.sin(a)]; }
     case 'drum': return [0.8 * Math.cos(a), 0.55 * s, 0.8 * Math.sin(a)];
+    case 'dinner': { const h = s < 0 ? -1 + (1 + DINNER_RIM) * (1 + s) : DINNER_RIM + (1 - DINNER_RIM) * s, w = Math.sqrt(1 - DINNER_RIM * DINNER_RIM) * (s < 0 ? 1 + s : 1 - s); return [w * Math.cos(a), h, w * Math.sin(a)]; }
     case 'top': { const w = 0.9 * (1 - Math.abs(s)); return [w * Math.cos(a), 0.95 * s, w * Math.sin(a)]; }
     default: { const z = Math.sign(s || 1) * 0.07 * Math.pow(1.1 / 0.07, Math.abs(s)), w = Math.sqrt(0.07 / Math.abs(z)); return [w * Math.cos(a), z, w * Math.sin(a)]; }   // Burgers funnel r²·|z| = 0.07
   }
@@ -89,6 +104,7 @@ const C = { blue: [40, 76, 173], violet: [108, 70, 196], pink: [224, 69, 127], a
 const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`, hex = c => '#' + c.map(v => v.toString(16).padStart(2, '0')).join('');
 const ramp = f => { const g = Math.min(0.9999, Math.max(0, f)) * (RAMP.length - 1), i = Math.floor(g), u = g - i; return RAMP[i].map((v, j) => Math.round(v + u * (RAMP[i + 1][j] - v))); };
 const state = { port: PORTS[0], k: 4, flip: FLIPS[0], fold: 1, n: 2, playing: !reduceMotion, ports: true, grid: true, yaw: -0.6, pitch: 0.42, zoom: 1, dragging: false, last: 0, clock: 0, ship: 0, dirty: true, auto: !reduceMotion };
+const GUESTS = dinnerGuests(160, 40);
 const flat = (u, v) => [(2 * u - 1) * 1.05, (2 * v - 1) * 1.05, 0];
 const at = (u, v) => { const a = flat(u, v), b = place(state.port, u, v, state.n), f = state.fold * state.fold * (3 - 2 * state.fold); return [a[0] + f * (b[0] - a[0]), a[1] + f * (b[1] - a[1]), a[2] + f * (b[2] - a[2])]; };
 
@@ -111,6 +127,7 @@ function render() {
   const N = 1 << state.k, sub = N <= 8 ? 4 : 2;
   if (state.grid && N <= 32) { ctx.strokeStyle = 'rgba(100,116,139,0.28)'; ctx.lineWidth = 0.7;
     for (let i = 0; i <= N; i++) for (const vertical of [true, false]) { ctx.beginPath(); for (let s = 0; s <= N * sub; s++) { const t = Math.min(0.99999, Math.max(0.00001, s / (N * sub))), e = Math.min(0.99999, Math.max(0.00001, i / N)), q = project(vertical ? at(e, t) : at(t, e)); if (s) ctx.lineTo(q[0], q[1]); else ctx.moveTo(q[0], q[1]); } ctx.stroke(); } }
+  if (state.port.id === 'dinner' && state.fold > 0.6) { ctx.fillStyle = rgba(C.sky, 0.5 * (state.fold - 0.6) / 0.4); for (const g of GUESTS) { const q = project(g); ctx.fillRect(q[0] - 0.9, q[1] - 0.9, 1.8, 1.8); } }
   const cells = route(state.k, state.flip), P = cells.map(c => project(at((c[0] + 0.5) / N, (c[1] + 0.5) / N)));
   ctx.lineWidth = N <= 16 ? 2.4 : N <= 32 ? 1.5 : 1; ctx.lineJoin = 'round';
   for (let i = 1; i < P.length; i++) { ctx.strokeStyle = rgba(ramp(i / P.length), 0.92); ctx.beginPath(); ctx.moveTo(P[i - 1][0], P[i - 1][1]); ctx.lineTo(P[i][0], P[i][1]); ctx.stroke(); }
