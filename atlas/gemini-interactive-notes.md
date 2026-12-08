@@ -275,3 +275,9 @@ The same change adds Interactive to the top menu beside Treasure Hunt and a star
 **View 17: Collatz dinner top (8 December 2026, evening).** An eighth port in the trade routes: the spinning top of views 15 and 16 as a bicone with its rim on the parity ring at height −0.172 and its tips at the poles, with the orbit points of seeds 2..160 drawn faintly on it. Glued like the spinning top: 4 closing flips, 2 ports, V − E + F = 2.
 
 **Views 16 and 17: lag 13 (8 December 2026, evening).** Both now also carry the spinning top at lag 13, the one in view 15’s “Spinning top · lag 13” treasure: rim at +0.077, the ring of five odd steps in thirteen (3⁵ ≈ 2⁸), close to the equator.
+
+**View 17: one day’s sail (8 December 2026, evening).** At Zolton’s request the trade routes gain a second mode built on the Erdős unit-distance problem: how many pairs of n ports can be exactly distance 1 apart. A search like the closest-shape search of view 15 ranks eight placements (line, square grid, triangular lattice, each lattice at its best scale, and the rings ℤ[ζ₅], ℤ[ζ₈], ℤ[ζ₁₂]) and draws the chosen one.
+
+- **Acknowledgements.** Paul Erdős (1946, the problem and conjecture); an OpenAI model (May 2026, the disproof) and the “Remarks” by Alon, Bloom, Gowers, Litt, Sawin, Shankar, Tsimerman, Wang and Wood; Will Sawin (arXiv:2605.20579, explicit exponent above 1.014, points from rings of integers of number fields); Spencer, Szemerédi and Trotter (upper bound); Alexeev, Mixon and Parshall (exact maxima to 21 points).
+- **Exact.** Every route is certified by integer arithmetic in the ring. The library reaches the proved maximum for 3 to 8 ports and never exceeds it; 81 routes for 30 ports, 170 for 50 (twelve-fold ring), 413 for 100 and 669 for 150 (triangular lattice at scale √7).
+- **Not shown.** The gain of the 2026 construction, which needs number fields of large degree and astronomically many points.

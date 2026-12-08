@@ -8,8 +8,8 @@
   <meta name="description" content="Every shape met in the interactive views is a square treasure map with a gluing pattern. A Hilbert route tiles the map; fold it into a Fermat surface, torus, Klein bottle, Möbius band, drum, spinning top, Collatz dinner top or Burgers funnel, and find which of the eight flips closes the route into a round trip.">
   <link rel="icon" href="../assets/favicon-32.png">
   <link rel="stylesheet" href="shared.css?v=fit-1">
-  <link rel="stylesheet" href="riemann-optative.css?v=oc-1">
-  <script src="trade-routes.js?v=tr-4" defer></script>
+  <link rel="stylesheet" href="riemann-optative.css?v=oc-2">
+  <script src="trade-routes.js?v=tr-5" defer></script>
 </head>
 <body>
 <main class="ix-exhibit oc-exhibit">
@@ -18,13 +18,16 @@
     <section class="oc-stage">
       <div class="oc-toolbar">
         <div class="oc-group" role="group" aria-label="Shape" id="portPills"></div>
+        <div class="oc-group" role="group" aria-label="Kind of route"><span class="cap">Routes</span>
+          <button type="button" data-mode="hilbert" class="chip on">Hilbert, on a shape</button><button type="button" data-mode="unit" class="chip" title="Erdős unit distances">One day’s sail</button></div>
         <div class="oc-group" role="group" aria-label="View">
           <button type="button" id="btnPlay" class="chip on">❚❚ Sailing</button><button type="button" id="btnAuto" class="chip on" title="Fold and unfold on a loop">Fold loop</button>
           <button type="button" id="btnPorts" class="chip on" title="The four corners of the map">Ports</button><button type="button" id="btnGrid" class="chip on">Tiling</button>
         </div>
       </div>
       <div id="trStage" style="position:relative;flex:1;min-height:0;overflow:hidden"><canvas id="trCanvas" style="position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none" aria-label="A Hilbert route on a folding map"></canvas></div>
-      <div class="oc-stats"><span>route <b id="statClosed">—</b></span><span>length <b id="statLen">—</b></span><span>longest ÷ shortest step <b id="statStretch">—</b></span><span>ports <b id="statPorts">—</b></span><span>V − E + F <b id="statChi">—</b></span></div>
+      <div class="oc-stats" id="unitStats" style="display:none"><span>Erdős unit-distance problem: how many pairs of n ports can be exactly one day’s sail apart?</span></div>
+      <div class="oc-stats" id="hilbertStats"><span>route <b id="statClosed">—</b></span><span>length <b id="statLen">—</b></span><span>longest ÷ shortest step <b id="statStretch">—</b></span><span>ports <b id="statPorts">—</b></span><span>V − E + F <b id="statChi">—</b></span></div>
     </section>
     <aside class="oc-rail">
       <div class="card">
@@ -39,6 +42,13 @@
         <div class="oc-row" id="flipChips"></div>
         <p>The eight flips are the rotations and mirrors of the square. Outlined chips close the route on this shape.</p>
         <div class="oc-row"><label for="sliderK">Order</label><span class="mono" id="valK"></span></div><input id="sliderK" type="range" min="2" max="6" step="1" value="4">
+      </div>
+      <div class="card">
+        <div class="top"><span class="cap">4. Most routes between n ports</span><button type="button" id="btnRoutes" class="chip">Find the best configuration</button></div>
+        <div class="oc-row"><label for="sliderUnitN">ports n</label><span class="mono" id="valUnitN">30</span></div><input id="sliderUnitN" type="range" min="3" max="150" step="1" value="30">
+        <p>A route joins two ports exactly one day’s sail apart (distance 1). Eight ways of placing n ports are searched and ranked by their number of routes. Tap a row to draw it.</p>
+        <div id="routeList"></div>
+        <div id="routeInfo" style="margin-top:8px;font-size:11.5px;line-height:1.55;color:#525c74"></div>
       </div>
       <div class="card">
         <div class="top"><span class="cap">3. All nine ports</span><span class="oc-tag">exact</span></div>
@@ -57,11 +67,15 @@
       <li><strong>Hidden ports (exact).</strong> After gluing, the four corners of the map become 1 point on the Fermat surface, torus and Klein bottle, and 2 points on the Möbius band, drum, spinning top and funnel.</li>
       <li><strong>Tiling count (exact).</strong> V − E + F for the 16 × 16 tiling after gluing is 2 for the Fermat surface (258 − 512 + 256) and the spinning top (242 − 496 + 256), and 0 for the torus and Klein bottle (256 − 512 + 256) and for the Möbius band, drum and funnel (272 − 528 + 256). The same values hold at 4 × 4, 8 × 8 and 32 × 32.</li>
       <li><strong>Fermat surface (exact formula).</strong> The folded square is the octahedron |x| + |y| + |z| = 1; scaling each direction d by r = (|d<sub>x</sub>|<sup>n</sup> + |d<sub>y</sub>|<sup>n</sup> + |d<sub>z</sub>|<sup>n</sup>)<sup>−1/n</sup> puts it on |x|<sup>n</sup> + |y|<sup>n</sup> + |z|<sup>n</sup> = 1, the same projection as the atlas entry “Prime paths on a Fermat-shaped surface”. The route of 256 cells has length 45.05, 60.72, 70.34 and 74.70 for n = 1, 2, 4, 8.</li>
+      <li><strong>One day’s sail: the Erdős unit-distance problem (acknowledgements).</strong> Paul Erdős asked in 1946 how many pairs among n points of the plane can be at distance exactly 1, showed that a rescaled square grid gives n<sup>1 + c/log log n</sup>, and conjectured that nothing does essentially better. In May 2026 an OpenAI model disproved the conjecture with a construction giving n<sup>1 + δ</sup> for a fixed δ &gt; 0; the proof was examined in “Remarks on the disproof of the unit distance conjecture” by Noga Alon, Thomas Bloom, Timothy Gowers, Daniel Litt, Will Sawin, Arul Shankar, Jacob Tsimerman, Victor Wang and Melanie Matchett Wood. Will Sawin then made the exponent explicit (arXiv:2605.20579), more than n<sup>1.014</sup>. The upper bound of order n<sup>4/3</sup> is by Spencer, Szemerédi and Trotter (1984). The exact maxima for up to 21 points are by Boris Alexeev, Dustin Mixon and Hans Parshall.</li>
+      <li><strong>The approach, in miniature (exact).</strong> In Sawin’s paper the points come from rings of integers of number fields, seen in the plane through an embedding, and the old grid is the case of the field ℚ(i). Card 4 runs the same recipe at pirate scale: ports are points of ℤ[i] (square grid), ℤ[ω] (triangular lattice), ℤ[ζ₅], ℤ[ζ₈] and ℤ[ζ₁₂], and a route joins two ports whose difference has squared length exactly T, tested in integer arithmetic inside the ring. For each ring the search starts from about 1.5·n candidate ports and removes the port with the fewest routes until n remain; for the two lattices it also tries every listed scale √T.</li>
+      <li><strong>What the search finds (exact counts, finite).</strong> For 3 to 8 ports the library reaches the proved maximum (3, 5, 7, 9, 12, 14). For 21 ports it finds 47 against the proved 57, so the library is not optimal there. For 30 ports the triangular lattice at scale √7 and the twelve-fold ring tie at 81; for 50 the twelve-fold ring leads with 170 against 168; for 100 and 150 the triangular lattice at scale √7 leads with 413 and 669. The exponent log u ÷ log n stays near 1.3 at these sizes. No count exceeds a proved maximum.</li>
+      <li><strong>What this does not show.</strong> The gain of the 2026 construction needs number fields of large degree and, as reported, point counts near 10<sup>2,000,000</sup>; no map of 150 ports can display it. The removal search is a simple downhill rule and other placements can do better, as the 21-port case shows.</li>
       <li><strong>Placements (chosen).</strong> The radii, heights and widths of the torus, figure-8 Klein bottle, Möbius band, drum, spinning top and funnel (r²·|z| = 0.07) are choices of the picture, as is the straight-line motion of the fold. The route lengths and step ratios depend on them. The figure-8 Klein bottle passes through itself, as every Klein bottle in three dimensions must.</li>
       <li><strong>Where each port comes from.</strong> Torus: Twin primes on a torus and Goldbach involutions. Klein bottle: Goldbach involutions and Logistic swallows. Möbius band: Recamán holes and the ribbons of view 15. Drum, spinning top and Riemann sphere: view 15. Collatz dinner top and Burgers funnel: view 16.</li>
       <li><strong>Still open here.</strong> Which route on each shape is shortest, or most even, for a given number of cells; the atlas entry asks the same of its Fibonacci, spiral and prime-gap paths.</li>
     </ul>
-    <p>Sources: D. Hilbert, “Über die stetige Abbildung einer Linie auf ein Flächenstück”, <em>Mathematische Annalen</em> 38 (1891) · E. H. Moore, “On certain crinkly curves”, <em>Transactions of the AMS</em> 1 (1900), for the closed variant · J. Stillwell, <em>Classical Topology and Combinatorial Group Theory</em> (1993), for gluing patterns of the square · EncapsulatorP atlas, <a href="../atlas/entries/fermat-paths.html">Prime paths on a Fermat-shaped surface</a>.</p>
+    <p>Sources: D. Hilbert, “Über die stetige Abbildung einer Linie auf ein Flächenstück”, <em>Mathematische Annalen</em> 38 (1891) · E. H. Moore, “On certain crinkly curves”, <em>Transactions of the AMS</em> 1 (1900), for the closed variant · J. Stillwell, <em>Classical Topology and Combinatorial Group Theory</em> (1993), for gluing patterns of the square · EncapsulatorP atlas, <a href="../atlas/entries/fermat-paths.html">Prime paths on a Fermat-shaped surface</a> · P. Erdős, “On sets of distances of n points”, <em>American Mathematical Monthly</em> 53 (1946) · J. Spencer, E. Szemerédi and W. T. Trotter, “Unit distances in the Euclidean plane” (1984) · N. Alon, T. F. Bloom, W. T. Gowers, D. Litt, W. Sawin, A. Shankar, J. Tsimerman, V. Wang and M. M. Wood, “Remarks on the disproof of the unit distance conjecture”, arXiv:2605.20695 (2026) · W. Sawin, “An explicit lower bound for the unit distance problem”, arXiv:2605.20579 (2026) · B. Alexeev, D. G. Mixon and H. Parshall, “The Erdős unit distance problem for small point sets”, arXiv:2412.11914 · OEIS A186705.</p>
     <p class="ix-source-code">Checks: <code>node interactive/verify_trade_routes.cjs</code>. Derivations are in section J of the <a href="riemann-hypersphere-deductions.html#j">deductions page</a>.</p>
   </details>
   <footer class="ix-footer"><a href="index.html?topic=trade-routes">All interactive contributions</a><a href="thirty-six-officers.html">18 · Thirty-six officers</a><a href="banquet-after-conquest.html">16 · The Banquet after Conquest</a><a href="riemann-hypersphere.html">15 · Riemann hypersphere</a><a href="riemann-hypersphere-deductions.html#j">Deductions &amp; checks</a></footer>
