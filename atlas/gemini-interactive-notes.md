@@ -242,3 +242,12 @@ The same change adds Interactive to the top menu beside Treasure Hunt and a star
 - **Still open.** Whether the 833 orbits of 5n + 1 grow without bound; whether 3n − 1 has further cycles.
 
 **View 15: Burgers vortex funnel (8 December 2026, evening).** A ninth reference shape joins the closest-shape library: the stream surface r²·|z| = c of the Burgers vortex, an exact steady Navier–Stokes solution with inward spiral and axial stretching (Zolton’s comparison). With it the Riemann sphere view at the defaults ranks the funnel first (0.263, pile of cones 0.280); the Parity drum keeps the drum first (0.249) with the funnel second (0.258); the Spinning top keeps the bicone first. The match is of shape; no map between the two problems is known. Quest name chosen by Zolton for this material: “The Banquet after Conquest”.
+
+## 8 December 2026 · View 16 · The Banquet after Conquest (Zolton · Claude)
+
+[The Banquet after Conquest](../interactive/banquet-after-conquest.html) is Zolton’s name and comparison: the dinner sphere of the Collatz orbits beside a Burgers vortex.
+
+- **Exact.** Arrival steps for seeds 2..1024: 3n + 1 seats all 1023, the last being 871 at step 112 (mean 39.1); 3n − 1 has three tables seating 356, 319 and 348; 5n + 1 seats 168 and 855 pass 10¹². The Burgers vortex is an exact steady Navier–Stokes solution; its vorticity equation is evaluated live.
+- **Chosen.** The side-by-side comparison, and the sphere embedding (σ, ω, μ, δ as in view 15). They share a shape; no map between the two problems is known.
+- **Checked.** `node interactive/verify_banquet_after_conquest.cjs`; derivations in section I of the deductions page.
+- **Still open.** Collatz; Navier–Stokes regularity; whether the outbound 5n + 1 orbits grow without bound.
