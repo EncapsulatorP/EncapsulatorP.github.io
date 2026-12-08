@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <title>Exponential Riemann hypersphere · Recamán–Collatz delay atlas · EncapsulatorP</title>
-  <meta name="description" content="Collatz orbits drive a Recamán walk; their delay vectors are lifted to the Riemann hypersphere. Möbius ribbons on the twin seeds 237 and 325, a cone ladder at the powers of two, parity rings in the Hopf view, the terminal-cycle base band and isochrones.">
+  <meta name="description" content="Collatz orbits drive a Recamán walk; their delay vectors are lifted to the Riemann hypersphere. Möbius ribbons on the twin seeds 237 and 325, a cone ladder at the powers of two, parity rings in the Hopf view, the terminal-cycle base band, isochrones and Neon’s Kakeya needle field.">
   <link rel="icon" href="../assets/favicon-32.png">
   <link rel="stylesheet" href="shared.css?v=fit-1">
-  <link rel="stylesheet" href="riemann-hypersphere.css?v=rh-1">
-  <script src="riemann-hypersphere.js?v=rh-1" defer></script>
+  <link rel="stylesheet" href="riemann-hypersphere.css?v=rh-2">
+  <script src="riemann-hypersphere.js?v=rh-2" defer></script>
 </head>
 <body>
 <main class="ix-exhibit rh-exhibit">
-  <header class="ix-header"><div><p class="ix-kicker">Interactive · Recamán × Collatz</p><h1>Exponential Riemann hypersphere</h1><p>Each Collatz orbit drives a Recamán walk whose step is the current Collatz value. The delay vector is lifted to ℂ² and wrapped onto a sphere, with the Recamán visit bit splitting it into an inner and an outer shell. Seeds 237 and 325 meet in the same state and leave on different shells. Drag to turn, scroll or pinch to zoom.</p></div><div class="ix-signature">Zolton · Claude<small>Recamán–Collatz delay atlas<br>Exact orbits · chosen embedding</small></div></header>
+  <header class="ix-header"><div><p class="ix-kicker">Interactive · Recamán × Collatz</p><h1>Exponential Riemann hypersphere</h1><p>Each Collatz orbit drives a Recamán walk whose step is the current Collatz value. The delay vector is lifted to ℂ² and wrapped onto a sphere, with the Recamán visit bit splitting it into an inner and an outer shell. Seeds 237 and 325 meet in the same state and leave on different shells. Drag to turn, scroll or pinch to zoom.</p></div><div class="ix-signature">Zolton · Claude · Neon<small>Recamán–Collatz delay atlas<br>Exact orbits · chosen embedding</small></div></header>
   <div class="rh-body rh-lab" id="rh-lab" data-theme="paper">
     <section class="rh-stage">
       <div class="rh-toolbar">
@@ -162,6 +162,13 @@
         <div class="top" style="margin-bottom:6px"><span class="cap">4. Extracted shapes</span></div>
         <div id="shapeInfo"></div>
       </section>
+
+      <section class="card">
+        <div class="top" style="margin-bottom:6px"><span class="cap">5. Neon’s Kakeya needles</span><span class="mono" id="needleStatus" style="font-size:10px;color:var(--mut)">measuring…</span></div>
+        <canvas id="needleMap" width="600" height="240" aria-label="Map of the direction sphere: longitude across, height up; pink cells hold no needle"></canvas>
+        <p class="needle-cap">The sphere of needle directions, longitude across and height up, in 1,000 equal-area cells. Deeper blue holds more needles; pink holds none.</p>
+        <div id="needleInfo"></div>
+      </section>
     </aside>
   </div>
   <noscript><p>The hypersphere needs JavaScript. The notes below remain readable.</p></noscript>
@@ -177,11 +184,13 @@
       <li><strong>Cone ladder (exact level sets).</strong> The rings x = 2<sup>k</sup> sit at height tanh(σ(k − μ)) on the Riemann sphere. Halving x is the Möbius dilation w ↦ e<sup>−σ</sup>w, so each cone between neighbouring rings is the image of the next, and the cone tips close on the poles by a factor tending to e<sup>−2σ</sup> per level. Dashed levels continue the dilation beyond the values the orbits visit. The ring law |w| = x<sup>σ/ln 2</sup> is the modulus law of n<sup>s</sup>; the zeros of ζ play no part here.</li>
       <li><strong>Parity rings (exact bound).</strong> The Hopf height is tanh(σ(log₂x<sub>t</sub> − log₂x<sub>t+τ</sub>)). A window with j odd steps lies on or just below the ring tanh(σ(τ − j·log₂3)) under the Shortcut rule, tanh(σ((τ − j) − j·log₂3)) under the Standard rule; all-even windows lie exactly on ring 0. Checked for seeds 2..2048 and τ = 1, 2, 3, 6.</li>
       <li><strong>Base band and isochrones (exact).</strong> The base band is the level set of the terminal cycle {1, 2} (Shortcut) or {1, 2, 4} (Standard). An isochrone joins all seeds at one step inside each branch of equal parity and direction history; on the Riemann sphere the branch counts for steps 0..7 are 1, 2, 5, 11, 22, 42, 78, 146 (Shortcut, N = 512).</li>
+      <li><strong>Neon’s Kakeya needles (exact finite statistics of the chosen picture).</strong> Each step of each orbit is a needle, and its direction is a point on the sphere of directions, or on ℝℙ² when d and −d are identified. Kakeya’s needle problem asks how small a set can be and still hold a unit segment in every direction; here the question is turned round: which directions do the orbit needles take? At the defaults (S⁴ view, Shortcut, N = 512, τ = 1) there are 22,862 distinct needles. Their mean gap to the nearest needle is 0.383°, which is 0.570 of the 0.672° gap of the same number scattered uniformly, and 12.9% of 1,000 equal-area cells are empty. The Hopf view gathers the needles around the parity rings (ratio 0.162, 55% empty); the Riemann sphere view spreads them most (ratio 0.615, 2.9% empty). From N = 256 to 4096 the mean gap falls as M<sup>−0.526</sup>, close to the −0.5 of directions that fill area, while the empty share falls from 19.6% to 0.3%. This is consistent with a two-dimensional set of directions; a proof is still open. At the twin merge the incoming needles meet at 34.66° and the outgoing needles differ by 0.53°, so the two shells do the separating.</li>
+      <li><strong>Slopes mod p (exact).</strong> The window slopes 3<sup>m</sup>/2<sup>k</sup> reduced mod 1009: the powers of 3/2 alone give 9 residues, and the whole family generated by 2 and 3 gives 504 of the 1008, exactly the quadratic residues.</li>
       <li><strong>Erdős–Straus gate (exact witnesses).</strong> The tooltip shows 4/n = 1/a + 1/b + 1/c with a = n·m for the first m ≤ 48 that works, and confirms it in exact integer arithmetic. For n up to 2048 the gate finds a witness of this form for all but 4, 16, 64, 256, 1024 and 1681, which have decompositions of other forms.</li>
       <li><strong>Still open.</strong> The Collatz conjecture and the Erdős–Straus conjecture. Coupling a Recamán walk to a Collatz orbit is a construction of this page; the pictures show finite computations for the seeds and steps on screen.</li>
     </ul>
-    <p>Sources: J. C. Lagarias, “The 3x + 1 problem and its generalizations”, <em>American Mathematical Monthly</em> 92 (1985) · R. Terras, “A stopping time problem on the positive integers”, <em>Acta Arithmetica</em> 30 (1976), for parity vectors · N. J. A. Sloane, OEIS A005132 (Recamán’s sequence) · L. J. Mordell, <em>Diophantine Equations</em> (1969), ch. 30, for 4/n.</p>
-    <p class="ix-source-code">Checks: <code>node interactive/verify_riemann_hypersphere.cjs</code>. The supplied page is kept as <a href="sources/riemann-hypersphere-original.html.txt">sources/riemann-hypersphere-original.html.txt</a>.</p>
+    <p>Sources: J. C. Lagarias, “The 3x + 1 problem and its generalizations”, <em>American Mathematical Monthly</em> 92 (1985) · R. Terras, “A stopping time problem on the positive integers”, <em>Acta Arithmetica</em> 30 (1976), for parity vectors · A. S. Besicovitch, “On Kakeya’s problem and a similar one”, <em>Mathematische Zeitschrift</em> 27 (1928) · Z. Dvir, “On the size of Kakeya sets in finite fields”, <em>Journal of the AMS</em> 22 (2009) · N. J. A. Sloane, OEIS A005132 (Recamán’s sequence) · L. J. Mordell, <em>Diophantine Equations</em> (1969), ch. 30, for 4/n.</p>
+    <p class="ix-source-code">Checks: <code>node interactive/verify_riemann_hypersphere.cjs</code>. The supplied page is kept as <a href="sources/riemann-hypersphere-original.html.txt">sources/riemann-hypersphere-original.html.txt</a>, and Neon’s needle analysis as <a href="sources/neon-kakeya-needles-analysis.md.txt">sources/neon-kakeya-needles-analysis.md.txt</a>.</p>
   </details>
   <footer class="ix-footer"><a href="index.html?topic=riemann-hypersphere">All interactive contributions</a><a href="recaman-obstructions.html">Recamán holes &amp; Möbius</a><a href="rg-lattice-hopf.html">RG lattice &amp; Hopf detector</a></footer>
 </main>

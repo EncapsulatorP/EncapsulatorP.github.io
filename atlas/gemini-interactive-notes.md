@@ -197,7 +197,7 @@ The same change adds Interactive to the top menu beside Treasure Hunt and a star
 
 **Klein bottle slider (5 December 2026, later).** Logistic swallows has a "Donut → Klein bottle (figure-8)" slider for the Flight and Unfold acts. The tube's round section becomes a figure-8 in the frame that half-turns per lap; at 100% the surface is the figure-8 Klein bottle and one lap sends x to 1 − x. The surface is open along the seam between 0% and 100%. The fluid acts keep the donut.
 
-## 8 December 2026 · Riemann hypersphere (Zolton · Claude)
+## 8 December 2026 · Riemann hypersphere (Zolton · Claude · Neon)
 
 [Riemann hypersphere](../interactive/riemann-hypersphere.html) is a new view, outside the Gemini inventory: the supplied Recamán–Collatz delay atlas, kept with its orbit, embedding and Erdős–Straus functions unchanged ([supplied page](../interactive/sources/riemann-hypersphere-original.html.txt)).
 
@@ -205,6 +205,7 @@ The same change adds Interactive to the top menu beside Treasure Hunt and a star
 - **Readouts.** ∑X² and the two direction entropies are computed: 97 two-way states and 0.0084 bits for seeds 2..512, 0 bits once the visit bit is given. Exact, finite.
 - **Möbius ribbon.** One half-twist per flip of the visit bit along each twin orbit. A drawing of an exact count.
 - **Cone ladder, parity rings, base band, isochrones.** Level sets and time slices pushed through the same embedding. The parity-ring bound is checked for seeds 2..2048.
+- **Neon’s Kakeya needles.** Each orbit step is a needle; Neon measured how the needle directions fill the sphere ([analysis](../interactive/sources/neon-kakeya-needles-analysis.md.txt)). The exhibit recomputes his figures live: 22,862 distinct needles at the defaults, mean nearest gap 0.383° against 0.672° for uniform scatter (ratio 0.570), 12.9% of 1,000 equal-area cells empty, and a gap that falls as M^−0.526 from N = 256 to 4096. Exact finite statistics of the chosen picture; consistent with a two-dimensional set of directions.
 - **Chosen.** The coupling of the Recamán walk to a Collatz orbit, the parameters σ, ω, τ, δ and the S⁴ display projection.
 - **Checked.** `node interactive/verify_riemann_hypersphere.cjs`.
 - **Still open.** The Collatz and Erdős–Straus conjectures.

@@ -8,7 +8,8 @@
    The functions between MATH-BEGIN and MATH-END are the supplied page's own (sources/
    riemann-hypersphere-original.html.txt) plus the exact checks; verify_riemann_hypersphere.cjs runs them.
    Section 4b extracts the shapes (cone ladder, parity rings, base band, isochrones) by pushing level
-   sets and time slices through the same embedding. Local sources only; pauses when hidden. */
+   sets and time slices through the same embedding. The needle-field statistics follow Neon's Kakeya
+   analysis (sources/neon-kakeya-needles-analysis.md.txt). Local sources only; pauses when hidden. */
 
 // ============================================================================
 // 1. MATH CORE  (functions between the MATH markers are the original ones)
@@ -245,6 +246,96 @@ function ensembleStats(orbits) {
   for (const [u, d] of base.values()) if (u && d) mergeCount++;
   return { mergeCount, hBase: H(base), hFiber: H(fib), total };
 }
+// Needle field (Neon's Kakeya reading). Every step of every orbit is a needle: the unit direction
+// d = (p_{t+1} - p_t)/|p_{t+1} - p_t| of its chord in the current view. Directions that agree to
+// 5 decimals count once. The statistics are the nearest-neighbour gaps among the directions on S^2
+// and on RP^2 (d and -d identified), the gap sqrt(pi/M) of M uniformly scattered directions, and
+// the share of a 20 x 50 equal-area grid of the direction sphere that holds no needle.
+function needleDirections(orbits, tau, params) {
+  const seen = new Set(), dirs = [];
+  let segments = 0, chord = 0;
+  for (const traj of orbits) {
+    const L = traj.length - tau;
+    let prev = null;
+    for (let t = 0; t < L; t++) {
+      const e = embedPointOnHypersphere(traj[t], traj[t + tau], params);
+      if (prev) {
+        const dx = e.px - prev.px, dy = e.py - prev.py, dz = e.pz - prev.pz, len = Math.hypot(dx, dy, dz);
+        if (len > 1e-9) {
+          segments++; chord += len;
+          const x = dx / len, y = dy / len, z = dz / len;
+          const k = x.toFixed(5) + ',' + y.toFixed(5) + ',' + z.toFixed(5);
+          if (!seen.has(k)) { seen.add(k); dirs.push(x, y, z); }
+        }
+      }
+      prev = e;
+    }
+  }
+  const M = dirs.length / 3, both = new Float64Array(M * 6);
+  for (let i = 0; i < M * 3; i++) { both[i] = dirs[i]; both[M * 3 + i] = -dirs[i]; }
+  return { segments, chord, M, both };
+}
+// Nested cubic grids for exact nearest neighbours: a hit closer than ring x cell cannot be beaten by
+// anything outside the searched block, so most needles settle on the finest grid.
+const needleKey = (i, j, k) => (i + 1024) * 4194304 + (j + 1024) * 2048 + (k + 1024);
+function needleGrid(pts, count) {
+  return [0.008, 0.04, 0.2].map(c => {
+    const grid = new Map();
+    for (let n = 0; n < count; n++) {
+      const kk = needleKey(Math.floor(pts[n * 3] / c), Math.floor(pts[n * 3 + 1] / c), Math.floor(pts[n * 3 + 2] / c));
+      const cell = grid.get(kk); if (cell) cell.push(n); else grid.set(kk, [n]);
+    }
+    return { c, grid };
+  });
+}
+function needleGaps(levels, pts, from, to, out) {
+  for (let n = from; n < to; n++) {
+    const x = pts[n * 3], y = pts[n * 3 + 1], z = pts[n * 3 + 2];
+    let best = Infinity, done = false;
+    for (let l = 0; l < levels.length && !done; l++) {
+      const { c, grid } = levels[l], last = l === levels.length - 1;
+      const ci = Math.floor(x / c), cj = Math.floor(y / c), ck = Math.floor(z / c);
+      for (let ring = 1; ring <= (last ? 12 : 2) && !done; ring++) {
+        for (let i = ci - ring; i <= ci + ring; i++) for (let j = cj - ring; j <= cj + ring; j++) for (let k = ck - ring; k <= ck + ring; k++) {
+          if (ring > 1 && Math.max(Math.abs(i - ci), Math.abs(j - cj), Math.abs(k - ck)) < ring) continue; // inner block already searched
+          const cell = grid.get(needleKey(i, j, k)); if (!cell) continue;
+          for (const m of cell) {
+            const d = Math.hypot(pts[m * 3] - x, pts[m * 3 + 1] - y, pts[m * 3 + 2] - z);
+            if (d > 1e-7 && d < best) best = d;
+          }
+        }
+        if (best <= ring * c) done = true;
+      }
+    }
+    out[n] = 2 * Math.asin(Math.min(1, best / 2));
+  }
+}
+function needleSummary(field, gS2, gRP2) {
+  const { M, both, segments, chord } = field, bins = new Uint16Array(1000);
+  for (let n = 0; n < M; n++) {
+    const zb = Math.min(19, Math.max(0, Math.floor((both[n * 3 + 1] + 1) * 10)));
+    const pb = Math.min(49, Math.max(0, Math.floor((Math.atan2(both[n * 3 + 2], both[n * 3]) + Math.PI) / (2 * Math.PI) * 50)));
+    bins[zb * 50 + pb]++;
+  }
+  const mean = a => { let t = 0; for (const v of a) t += v; return a.length ? t / a.length : 0; };
+  let empty = 0, maxGap = 0; for (const b of bins) if (!b) empty++; for (const g of gS2) if (g > maxGap) maxGap = g;
+  const deg = 180 / Math.PI, iso = Math.sqrt(Math.PI / M);
+  return { segments, unique: M, meanChord: segments ? chord / segments : 0, meanS2: mean(gS2) * deg, meanRP2: mean(gRP2) * deg, maxS2: maxGap * deg,
+    isoS2: iso * deg, isoRP2: Math.sqrt(Math.PI / (2 * M)) * deg, ratio: mean(gS2) / iso, emptyFraction: empty / 1000, bins };
+}
+function needleField(orbits, tau, params) {
+  const field = needleDirections(orbits, tau, params), M = field.M;
+  const gS2 = new Float64Array(M), gRP2 = new Float64Array(M);
+  needleGaps(needleGrid(field.both, M), field.both, 0, M, gS2);
+  needleGaps(needleGrid(field.both, M * 2), field.both, 0, M, gRP2);
+  return needleSummary(field, gS2, gRP2);
+}
+// Angle between two needles, in degrees.
+function needleAngle(a0, a1, b0, b1) {
+  const u = [a1.px - a0.px, a1.py - a0.py, a1.pz - a0.pz], v = [b1.px - b0.px, b1.py - b0.py, b1.pz - b0.pz];
+  const c = (u[0] * v[0] + u[1] * v[1] + u[2] * v[2]) / (Math.hypot(u[0], u[1], u[2]) * Math.hypot(v[0], v[1], v[2]));
+  return Math.acos(Math.max(-1, Math.min(1, c))) * 180 / Math.PI;
+}
 /*MATH-END*/
 
 // ============================================================================
@@ -463,6 +554,7 @@ function buildGeometry() {
   geo.pal = buildPalette();
   geo.twins = [buildTwin(state.orbitA, 'a'), buildTwin(state.orbitB, 'b')];
   buildShapes();
+  scheduleNeedles();
   $('twistInfo').innerHTML =
     `Möbius ribbon half-twists (visit-bit flips, t = 0..${geo.twins[0].n - 1}): ` +
     `<b style="color:var(--a)">237 × ${geo.twins[0].flips}</b> · <b style="color:var(--b)">325 × ${geo.twins[1].flips}</b>`;
@@ -1038,6 +1130,58 @@ function hoverAt(clientX, clientY, radius) {
 }
 
 // ============================================================================
+// 6b. NEEDLE FIELD CARD (Neon's Kakeya reading), measured in slices so the sphere keeps turning
+// ============================================================================
+let needleJob = null, needleTimer = 0;
+function scheduleNeedles() {
+  needleJob = null; clearTimeout(needleTimer);
+  $('needleStatus').textContent = 'measuring…';
+  needleTimer = setTimeout(() => {
+    const field = needleDirections(state.rawOrbits, state.tau, embedParams());
+    needleJob = { field, phase: 0, i: 0, gS2: new Float64Array(field.M), gRP2: new Float64Array(field.M), grid: needleGrid(field.both, field.M) };
+    wake();
+  }, 450);
+}
+function stepNeedles() {
+  const job = needleJob; if (!job) return;
+  const t0 = performance.now(), M = job.field.M;
+  while (performance.now() - t0 < 7) {
+    const to = Math.min(M, job.i + 400);
+    needleGaps(job.grid, job.field.both, job.i, to, job.phase === 0 ? job.gS2 : job.gRP2);
+    job.i = to;
+    if (job.i >= M) {
+      if (job.phase === 0) { job.phase = 1; job.i = 0; job.grid = needleGrid(job.field.both, M * 2); }
+      else { needleJob = null; showNeedles(needleSummary(job.field, job.gS2, job.gRP2)); return; }
+    }
+  }
+  $('needleStatus').textContent = 'measuring… ' + Math.round(50 * (job.phase + job.i / Math.max(1, M))) + '%';
+}
+function showNeedles(r) {
+  const T = THEMES[state.theme], cv = $('needleMap'), g = cv.getContext('2d');
+  const cw = cv.width / 50, ch = cv.height / 20;
+  let top = 1; for (const b of r.bins) if (b > top) top = b;
+  g.clearRect(0, 0, cv.width, cv.height);
+  for (let zb = 0; zb < 20; zb++) for (let pb = 0; pb < 50; pb++) {
+    const n = r.bins[zb * 50 + pb];
+    g.fillStyle = n ? rgba(T.v0, 0.18 + 0.82 * Math.log(1 + n) / Math.log(1 + top)) : rgba(T.v1, 0.55);
+    g.fillRect(pb * cw + 0.5, (19 - zb) * ch + 0.5, cw - 1, ch - 1);
+  }
+  $('needleStatus').textContent = `${r.unique.toLocaleString()} needles`;
+  let twins = '';
+  const sp = state.merge.split, tw = geo.twins;
+  if (sp && sp.tA >= 1 && sp.tB >= 1 && tw.length === 2 && sp.tA + 1 < tw[0].n && sp.tB + 1 < tw[1].n) {
+    const a = tw[0].embeds, b = tw[1].embeds;
+    twins = `<p><span class="k" style="color:${hex(T.m)}">At the twin merge.</span> The two incoming needles meet at <b class="mono">${needleAngle(a[sp.tA - 1], a[sp.tA], b[sp.tB - 1], b[sp.tB]).toFixed(2)}°</b>; ` +
+      `the two outgoing needles differ by <b class="mono">${needleAngle(a[sp.tA], a[sp.tA + 1], b[sp.tB], b[sp.tB + 1]).toFixed(2)}°</b>.</p>`;
+  }
+  $('needleInfo').innerHTML =
+    `<p><b class="mono">${r.unique.toLocaleString()}</b> distinct directions from <b class="mono">${r.segments.toLocaleString()}</b> steps (seeds 2..${state.ensembleN}). ` +
+    `Mean gap to the nearest needle: <b class="mono">${r.meanS2.toFixed(3)}°</b>, against <b class="mono">${r.isoS2.toFixed(3)}°</b> for the same number scattered uniformly: ratio <b class="mono">${r.ratio.toFixed(3)}</b>. ` +
+    `With d and −d identified (ℝℙ²): <b class="mono">${r.meanRP2.toFixed(3)}°</b> against <b class="mono">${r.isoRP2.toFixed(3)}°</b>.</p>` +
+    `<p>Empty cells of the direction sphere: <b class="mono">${(r.emptyFraction * 100).toFixed(1)}%</b> of 1,000 equal-area cells (pink in the map). Widest gap: <b class="mono">${r.maxS2.toFixed(2)}°</b>.</p>` + twins;
+}
+
+// ============================================================================
 // 7. LOOP & EVENTS
 // ============================================================================
 function setTwinStep(t, fromPlay) {
@@ -1084,6 +1228,7 @@ function frame(ts) {
   }
   if (state.geoDirty) { buildGeometry(); state.geoDirty = false; state.needsRender = true; }
   if (state.needsRender) { renderFrame(); state.needsRender = false; }
+  stepNeedles();
   raf = requestAnimationFrame(frame);
 }
 

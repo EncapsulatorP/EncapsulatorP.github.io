@@ -3,7 +3,7 @@ const assert = require('assert'), fs = require('fs'), path = require('path');
 const src = fs.readFileSync(path.join(__dirname, 'riemann-hypersphere.js'), 'utf8');
 const math = src.slice(src.indexOf('/*MATH-BEGIN*/'), src.indexOf('/*MATH-END*/'));
 const M = {};
-new Function('M', math + ';Object.assign(M,{getErdosStrausWitness,verifyWitness,computeRawOrbit,embedPointOnHypersphere,findTwinMerge,ensembleStats});')(M);
+new Function('M', math + ';Object.assign(M,{getErdosStrausWitness,verifyWitness,computeRawOrbit,embedPointOnHypersphere,findTwinMerge,ensembleStats,needleField,needleAngle});')(M);
 const steps = rule => (rule === 'shortcut' ? 46 : 64), LOG2_3 = Math.log2(3);
 
 // twin merge: 237 at t = 23 and 325 at t = 17 share (x, r, B) = (2, 10, 1656) and leave on different shells
@@ -55,4 +55,32 @@ const noHit = [];
 for (let n = 2; n <= 2048; n++) { const w = M.getErdosStrausWitness(n); if (!w) noHit.push(n); else assert.ok(M.verifyWitness(n, w), 'witness ' + n); }
 assert.deepStrictEqual(noHit, [4, 16, 64, 256, 1024, 1681]);
 
-console.log('merge 237@23 = 325@17 at (2, 10, 1656) | 97 two-way states, H = ' + stats.hBase.toFixed(4) + ' -> 0 | parity rings hold to N = 2048 | branches ' + counts.join(' ') + ' | ' + (2047 - noHit.length) + ' exact 4/n witnesses\nALL OK');
+// Neon's Kakeya needles: his figures at the defaults (Shortcut, tau = 1), recomputed from the exhibit's own functions
+const needles = (N, projMode) => {
+  const set = ensemble('shortcut', N); let sum = 0, n = 0; for (const tr of set) for (const st of tr) { sum += st.log2x; n++; }
+  const params = { sigma: 0.42, omega: 2, muX: sum / n, psi: 0.55, delta: 0.11, projMode };
+  return { field: M.needleField(set, 1, params), params };
+};
+const s4 = needles(512, 's4'), f = s4.field;
+assert.deepStrictEqual([f.segments, f.unique], [22995, 22862]);
+assert.deepStrictEqual([f.meanS2.toFixed(3), f.isoS2.toFixed(3), f.ratio.toFixed(3), f.meanRP2.toFixed(3), f.emptyFraction], ['0.383', '0.672', '0.570', '0.291', 0.129]);
+const hopf = needles(512, 'hopf').field, s2 = needles(512, 's2').field;
+assert.deepStrictEqual([hopf.ratio.toFixed(3), Math.round(hopf.emptyFraction * 100), s2.ratio.toFixed(3), s2.emptyFraction.toFixed(3)], ['0.162', 55, '0.615', '0.029']);
+// the gap falls as M^-0.526 from N = 256 to 4096, and the empty share from 19.6% to 0.3%
+const xs = [], ys = [], empties = [];
+for (const N of [256, 512, 1024, 2048, 4096]) { const r = N === 512 ? f : needles(N, 's4').field; xs.push(Math.log(r.unique)); ys.push(Math.log(r.meanS2)); empties.push(r.emptyFraction); }
+const mx = xs.reduce((p, q) => p + q) / 5, my = ys.reduce((p, q) => p + q) / 5;
+let sxy = 0, sxx = 0; xs.forEach((x, i) => { sxy += (x - mx) * (ys[i] - my); sxx += (x - mx) ** 2; });
+assert.strictEqual((sxy / sxx).toFixed(3), '-0.526'); assert.deepStrictEqual([empties[0], empties[4]], [0.196, 0.003]);
+// needles at the twin merge: incoming 34.66 degrees apart, outgoing 0.53
+const tp = (o, t) => M.embedPointOnHypersphere(o[t], o[t + 1], s4.params);
+assert.strictEqual(M.needleAngle(tp(A, 22), tp(A, 23), tp(B, 16), tp(B, 17)).toFixed(2), '34.66');
+assert.strictEqual(M.needleAngle(tp(A, 23), tp(A, 24), tp(B, 17), tp(B, 18)).toFixed(2), '0.53');
+// slopes mod 1009: the powers of 3/2 give 9 residues; 2 and 3 together generate the 504 quadratic residues
+{ const p = 1009, half = (p + 1) / 2; let v = 1, ord = 0; do { v = v * 3 * half % p; ord++; } while (v !== 1); assert.strictEqual(ord, 9);
+  const G = new Set([1]); let frontier = [1];
+  while (frontier.length) { const next = []; for (const g of frontier) for (const m of [2, 3]) { const w = g * m % p; if (!G.has(w)) { G.add(w); next.push(w); } } frontier = next; }
+  const squares = new Set(); for (let i = 1; i < p; i++) squares.add(i * i % p);
+  assert.strictEqual(G.size, 504); assert.ok([...G].every(g => squares.has(g))); }
+
+console.log('merge 237@23 = 325@17 at (2, 10, 1656) | 97 two-way states, H = ' + stats.hBase.toFixed(4) + ' -> 0 | parity rings hold to N = 2048 | branches ' + counts.join(' ') + ' | ' + (2047 - noHit.length) + ' exact 4/n witnesses | ' + f.unique + ' needles, gap ratio ' + f.ratio.toFixed(3) + ', exponent ' + (sxy / sxx).toFixed(3) + '\nALL OK');

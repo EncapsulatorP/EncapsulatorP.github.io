@@ -87,9 +87,11 @@
 .rh-lab .tile div:last-child{font-weight:700}
 .rh-lab .tile.ta div:last-child{color:var(--a)}.rh-lab .tile.tm div:last-child{color:var(--m)}
 .rh-lab .twist{font-size:10px;color:var(--mut);margin-top:6px}.rh-lab .twist b{color:var(--ink)}
-#shapeInfo{font-size:10.5px;line-height:1.5;color:var(--mut)}
-#shapeInfo p{margin:0 0 5px}#shapeInfo p:last-child{margin:0}
-#shapeInfo b{color:var(--ink)}#shapeInfo .k{font-weight:700}
+#needleMap{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.rh-lab .needle-cap{font-size:10px;color:var(--soft);margin:4px 0 6px;line-height:1.4}
+#shapeInfo,#needleInfo{font-size:10.5px;line-height:1.5;color:var(--mut)}
+#shapeInfo p,#needleInfo p{margin:0 0 5px}#shapeInfo p:last-child,#needleInfo p:last-child{margin:0}
+#shapeInfo b,#needleInfo b{color:var(--ink)}#shapeInfo .k,#needleInfo .k{font-weight:700}
 
 .rh-exhibit>.rh-body{order:1;margin-top:18px}
 .ix-embedded .rh-body{margin-top:0}
