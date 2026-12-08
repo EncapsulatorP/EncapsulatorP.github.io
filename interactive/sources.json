@@ -264,6 +264,18 @@
       "verification": "node interactive/verify_riemann_hypersphere.cjs"
     },
     {
+      "topic": "riemann-optative",
+      "route": "riemann-optative.html",
+      "number": "15b",
+      "companionOf": "riemann-hypersphere",
+      "authors": "Zolton · Claude · Gemini",
+      "relatedSources": ["sources/gemini-repunit-identities-analysis.md.txt", "sources/gemini-quarter-witness-analysis.md.txt", "sources/gemini-multi-k-witness-mordell-atlas-original.html.txt", "sources/gemini-multi-k-witness-mordell-analysis.md.txt"],
+      "deductions": "riemann-hypersphere-deductions.html#g",
+      "evidenceClass": "Exact identities · chosen chain",
+      "originalSource": "sources/gemini-optative-cantor-original.html.txt",
+      "verification": "node interactive/verify_riemann_optative.cjs"
+    },
+    {
       "topic": "twin-torus",
       "route": "twin-torus.html",
       "authors": "Zolton · Claude",

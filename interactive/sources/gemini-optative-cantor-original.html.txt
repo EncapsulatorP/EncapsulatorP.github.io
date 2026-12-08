@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Riemann Hypersphere — 1/4-Witness Optative HMM ↔ Cantor Repunit Collapse</title>
+  <style>
+    :root {
+      --bg: #ffffff; --panel: #f8fafc; --card: #ffffff; --line: #e2e8f0;
+      --ink: #0f172a; --mut: #64748b; --soft: #94a3b8;
+      --c1: #0284c7; --c2: #1d4ed8; --m: #7c3aed; --w: #d97706; --pk: #e11d74;
+      --accent: #0284c7; --accent-ink: #ffffff;
+      --tint-a: rgba(2, 132, 199, .08); --tint-m: rgba(124, 58, 237, .09); --tint-w: rgba(217, 119, 6, .09);
+      --glass: rgba(248, 250, 252, .94);
+    }
+    body[data-theme="obsidian"] {
+      --bg: #0b091d; --panel: #100d29; --card: #161236; --line: #2c2561;
+      --ink: #eef0ff; --mut: #a5a2d6; --soft: #7571b0;
+      --c1: #38e1ff; --c2: #5b93ff; --m: #c084fc; --w: #ffb347; --pk: #ff4fa3;
+      --accent: #7c5cff; --accent-ink: #ffffff;
+      --tint-a: rgba(56, 225, 255, .10); --tint-m: rgba(192, 132, 252, .14); --tint-w: rgba(255, 179, 71, .12);
+      --glass: rgba(18, 14, 46, .90);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg); color: var(--ink);
+      display: flex; flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    button, select, input { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+
+    #viewport {
+      position: relative; height: 68vh; background: var(--bg);
+      overflow: hidden; user-select: none; -webkit-user-select: none;
+    }
+    #mainCanvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+    #mainCanvas.dragging { cursor: grabbing; }
+    .float {
+      position: absolute; z-index: 20; background: var(--glass);
+      border: 1px solid var(--line); border-radius: 12px;
+      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, .07);
+    }
+    #titleCard { top: 14px; left: 14px; max-width: 670px; padding: 10px 14px; }
+    #titleCard .row { display: flex; align-items: center; gap: 10px; }
+    #titleCard .glyph {
+      width: 28px; height: 28px; border-radius: 8px; flex: none; color: #fff;
+      background: linear-gradient(135deg, var(--c1), var(--m) 55%, var(--pk));
+      display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px;
+    }
+    h1 { margin: 0; font-size: 14px; font-weight: 700; letter-spacing: -.01em; line-height: 1.2; }
+    h1 span { color: var(--accent); font-weight: 600; }
+    #titleCard p { margin: 2px 0 0; font-size: 11px; color: var(--mut); line-height: 1.35; }
+    .pills { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill, .chip {
+      border: 1px solid var(--line); background: var(--card); color: var(--mut);
+      border-radius: 8px; font-size: 11px; font-weight: 500; padding: 4px 10px;
+      transition: background .15s, color .15s, border-color .15s;
+    }
+    .pill:hover, .chip:hover { color: var(--ink); }
+    .pill.on, .chip.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+    .chip { padding: 2px 8px; border-radius: 6px; }
+
+    #hud { top: 14px; right: 14px; padding: 8px 12px; display: flex; flex-direction: column; gap: 6px; }
+    #hud .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    #hud .chips { display: flex; flex-wrap: wrap; gap: 5px; justify-content: flex-end; max-width: 340px; }
+    .cap { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--mut); }
+    #hud .stats { display: grid; grid-template-columns: repeat(3, auto); gap: 10px; padding-top: 5px; border-top: 1px solid var(--line); font-size: 10px; color: var(--mut); }
+    #hud .stats b { color: var(--ink); }
+
+    #legend { bottom: 14px; left: 14px; padding: 8px 12px; pointer-events: none; max-width: calc(100% - 28px); }
+    #legendContent { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; font-size: 11px; font-weight: 500; }
+    #legendContent span.it { display: inline-flex; align-items: center; gap: 6px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    #legend .hint { font-size: 10px; color: var(--soft); margin-top: 4px; }
+
+    aside {
+      background: var(--panel); border-top: 1px solid var(--line);
+      display: flex; flex-direction: column; gap: 10px; padding: 12px;
+    }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px; }
+    .card .top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .ctl { font-size: 11px; }
+    .ctl .lab { display: flex; justify-content: space-between; font-weight: 500; margin-bottom: 2px; }
+    .ctl .sym { color: var(--accent); }
+    .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+    .stack > * + * { margin-top: 8px; }
+    label.sm { display: block; font-size: 10px; font-weight: 600; color: var(--mut); margin-bottom: 2px; }
+    select, input[type="number"] {
+      width: 100%; font-size: 11px; font-weight: 600; background: var(--panel);
+      border: 1px solid var(--line); border-radius: 8px; padding: 4px 6px; outline: none;
+    }
+    input[type="range"] {
+      -webkit-appearance: none; appearance: none; width: 100%; height: 4px;
+      background: var(--line); border-radius: 999px; outline: none; margin: 6px 0 4px;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none; width: 13px; height: 13px; border-radius: 50%;
+      background: var(--accent); border: 2px solid var(--card); box-shadow: 0 1px 3px rgba(15, 23, 42, .3); cursor: pointer;
+    }
+    .btn-m { border: 1px solid var(--m); background: var(--tint-m); color: var(--m); border-radius: 6px; font-size: 10px; font-weight: 700; padding: 2px 8px; }
+    .btn-a { border: 1px solid var(--c1); background: var(--tint-a); color: var(--c1); border-radius: 6px; font-size: 10px; font-weight: 700; padding: 3px 8px; }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 4px; }
+    .box { border-radius: 8px; padding: 6px 9px; font-size: 10px; line-height: 1.5; border: 1px solid var(--line); background: var(--panel); }
+    .box.a { border-color: var(--c1); background: var(--tint-a); }
+    .box.m { border-color: var(--m); background: var(--tint-m); }
+    .box.w { border-color: var(--w); background: var(--tint-w); }
+    .tile { border-radius: 8px; padding: 5px 7px; border: 1px solid var(--line); background: var(--panel); font-size: 10px; }
+    .tile .k { color: var(--mut); font-weight: 600; font-size: 9px; text-transform: uppercase; }
+    .tile .v { font-weight: 700; font-size: 11px; margin-top: 1px; }
+    table { width: 100%; border-collapse: collapse; font-size: 10px; }
+    .tbl { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+    th { background: var(--panel); color: var(--mut); font-weight: 600; text-align: right; padding: 4px 6px; border-bottom: 1px solid var(--line); }
+    th:first-child { text-align: left; }
+    td { padding: 3px 6px; text-align: right; font-weight: 600; border-top: 1px solid var(--line); }
+    td:first-child { text-align: left; font-weight: 500; color: var(--mut); }
+    tr.cur td { background: var(--tint-a); }
+
+    @media (min-width: 1024px) {
+      body { flex-direction: row; height: 100vh; overflow: hidden; }
+      #viewport { flex: 1; height: 100%; }
+      aside { width: 27%; min-width: 360px; max-width: 430px; height: 100%; overflow-y: auto; border-top: 0; border-left: 1px solid var(--line); }
+    }
+  </style>
+</head>
+<body data-theme="paper">
+  <main id="viewport">
+    <canvas id="mainCanvas"></canvas>
+
+    <div id="titleCard" class="float">
+      <div class="row">
+        <div class="glyph mono">¼</div>
+        <div>
+          <h1>Riemann Hypersphere <span class="mono">(S⁴)</span> · <span>1/4-Witness Optative HMM ↔ Cantor Collapse</span></h1>
+          <p>Bridging Erdős–Straus <span class="mono">4/n = 1/a + 1/b + 1/c</span> simplex policies, Collatz repunit towers <span class="mono">R<sub>k</sub><sup>(b)</sup></span>, and critical-line <span class="mono">Re(s) = ½</span> contraction</p>
+        </div>
+      </div>
+      <div class="pills" role="group">
+        <button data-view="s4" class="pill view-pill on">S⁴ Hypersphere + Repunit Shells</button>
+        <button data-view="strip" class="pill view-pill">Critical Strip: Optative HMM ↔ Cantor IFS</button>
+        <button data-view="gate" class="pill view-pill">Dyadic Gate q<sub>m</sub> = 4m−1 = R<sub>2j+1</sub><sup>(2)</sup></button>
+      </div>
+    </div>
+
+    <div id="hud" class="float">
+      <div class="row">
+        <span class="cap">Simulation &amp; View</span>
+        <div class="chips">
+          <button id="btnPlay" class="chip on">❚❚ Live Pulses</button>
+          <button id="btnStep" class="chip">Step HMM</button>
+          <button id="btnSym" class="chip on" title="Apply functional-equation reflection J(σ) = 1 − σ">Π<sub>½</sub> Symmetrize</button>
+          <button id="btnTheme" class="chip">Obsidian</button>
+          <button id="btnReset" class="chip">Reset</button>
+        </div>
+      </div>
+      <div class="stats mono">
+        <div>(1/4)<sup>σ</sup>: <b id="hudQuarter">0.5000</b></div>
+        <div>HMM Depth Z<sub>t</sub>: <b id="hudState">0</b></div>
+        <div>Spectral Gap: <b id="hudGap">—</b></div>
+      </div>
+    </div>
+
+    <div id="legend" class="float">
+      <div id="legendContent"></div>
+      <div class="hint">Drag to orbit S⁴ • Scroll to zoom • Select any seed or Mordell hard prime to inspect its 1/4-witness simplex (p<sub>a</sub>, p<sub>b</sub>, p<sub>c</sub>)</div>
+    </div>
+  </main>
+
+  <aside>
+    <section class="card">
+      <div class="top">
+        <span class="cap">1. 1/4-Witness Seed &amp; Critical Abscissa</span>
+        <button id="btnSnapHalf" class="btn-m" title="Set σ = 1/2 so (1/4)^σ = 1/2">Snap σ = ½</button>
+      </div>
+      <div class="stack">
+        <div class="preset-row">
+          <button class="chip on seed-preset" data-n="237">n=237 (m=1, pₐ=¼)</button>
+          <button class="chip seed-preset" data-n="325">n=325 (m=2, q₂=R₃⁽²⁾)</button>
+          <button class="chip seed-preset" data-n="73">p=73 (Mordell m=2)</button>
+          <button class="chip seed-preset" data-n="1009">p=1009 (Mordell m=3)</button>
+          <button class="chip seed-preset" data-n="85">x=85 (Base-4 R₄⁽⁴⁾)</button>
+        </div>
+        <div class="g2">
+          <div>
+            <label class="sm" for="inputSeed">Target Integer n ≥ 2</label>
+            <input id="inputSeed" class="mono" type="number" min="2" max="100000" value="237" />
+          </div>
+          <div>
+            <label class="sm" for="selectBase">Repunit Base b</label>
+            <select id="selectBase" class="mono">
+              <option value="2" selected>b = 2 (Mersenne 2ᵏ−1)</option>
+              <option value="3">b = 3 (Horner 3x+1 Shift)</option>
+              <option value="4">b = 4 (Power Collapse 4ᵐ)</option>
+              <option value="10">b = 10 (Decimal 10ᵏ−1)/9</option>
+            </select>
+          </div>
+        </div>
+        <div class="ctl">
+          <div class="lab"><span>Riemann Strip Abscissa <span class="mono sym">σ = Re(s)</span></span><span class="mono"><span id="valSigma">0.500</span> · (1/4)<sup>σ</sup> = <span id="valQ">0.5000</span></span></div>
+          <input id="sliderSigma" type="range" min="0.10" max="0.90" step="0.005" value="0.50" />
+        </div>
+        <div id="witnessBox" class="box a mono"></div>
+        <div class="g3 mono">
+          <div class="tile"><div class="k">p<sub>a</sub> = 1/(4m)</div><div class="v" id="tilePa" style="color:var(--c1)">—</div></div>
+          <div class="tile"><div class="k">p<sub>b</sub> = n/(4b)</div><div class="v" id="tilePb" style="color:var(--m)">—</div></div>
+          <div class="tile"><div class="k">p<sub>c</sub> = n/(4c)</div><div class="v" id="tilePc" style="color:var(--w)">—</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="top">
+        <span class="cap">2. Optative HMM (Critical Line → Repunits)</span>
+        <span class="mono" style="font-size:10px;color:var(--mut)">E[Z] = <b id="valExpDepth">—</b></span>
+      </div>
+      <div class="tbl">
+        <table>
+          <thead>
+            <tr>
+              <th>State Z<sub>k</sub></th>
+              <th>Repunit R<sub>k</sub><sup>(b)</sup></th>
+              <th>Expand</th>
+              <th>Hold</th>
+              <th>π<sub>stat</sub></th>
+            </tr>
+          </thead>
+          <tbody id="hmmTableBody" class="mono"></tbody>
+        </table>
+      </div>
+      <div id="hmmLogBox" class="box m mono" style="margin-top:7px"></div>
+    </section>
+
+    <section class="card">
+      <div class="top">
+        <span class="cap">3. Reversed Ternary Cantor Collapse → ½</span>
+        <span class="mono" style="font-size:10px;color:var(--mut)">Lip(Φ<sub>d</sub>) = ⅓</span>
+      </div>
+      <div class="tbl">
+        <table>
+          <thead>
+            <tr>
+              <th>Identity</th>
+              <th>Value</th>
+              <th>Cantor Σ</th>
+              <th>Π<sub>½</sub> Sym</th>
+            </tr>
+          </thead>
+          <tbody id="cantorTableBody" class="mono"></tbody>
+        </table>
+      </div>
+      <p style="margin:7px 0 0;font-size:10px;line-height:1.45;color:var(--mut)">
+        <b>Bridge Theorem:</b> In <span class="mono">CollatzGate(k=4)</span>, gate modulus <span class="mono">q<sub>m</sub> = 4m − 1</span> equals an odd-length binary repunit <span class="mono">R<sub>2j+1</sub><sup>(2)</sup></span> whenever <span class="mono">m = 2<sup>2j−1</sup></span>, while <span class="mono">(1/4)<sup>σ</sup> = ½</span> at <span class="mono">σ = ½</span> matches the critical-line L² norm of <span class="mono">3R<sub>m</sub><sup>(4)</sup>+1 = 4<sup>m</sup></span>.
+      </p>
+    </section>
+  </aside>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    const canvas = $('mainCanvas');
+    const ctx = canvas.getContext('2d');
+    const viewport = $('viewport');
+
+    const state = {
+      view: 's4',
+      seed: 237,
+      base: 2,
+      sigma: 0.50,
+      symmetrize: true,
+      playing: true,
+      theme: 'paper',
+      yaw: -0.52, pitch: 0.30, zoom: 1.0, dragging: false,
+      witness: null,
+      hmm: null,
+      curZ: 0,
+      history: [0],
+      pulses: [],
+      orbits3D: [],
+      lastTs: 0, clockAcc: 0
+    };
+
+    const THEMES = {
+      paper: {
+        bg: '#ffffff', ink: '#0f172a', mut: '#64748b', line: '#e2e8f0',
+        c1: [2, 132, 199], c2: [29, 78, 216], m: [124, 58, 237], w: [217, 119, 6], pk: [225, 29, 116],
+        grid: 'rgba(100, 116, 139, 0.20)'
+      },
+      obsidian: {
+        bg: '#0b091d', ink: '#eef0ff', mut: '#a5a2d6', line: '#2c2561',
+        c1: [56, 225, 255], c2: [91, 147, 255], m: [192, 132, 252], w: [255, 179, 71], pk: [255, 79, 163],
+        grid: 'rgba(165, 162, 214, 0.18)'
+      }
+    };
+    const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+    const hex = c => '#' + c.map(v => v.toString(16).padStart(2, '0')).join('');
+
+    // 1. Exact Erdos-Straus 4/n = 1/a + 1/b + 1/c Witness Solver (from erdos_straus_collatz.py)
+    function solveErdosStraus(n, maxDepth = 128) {
+      const N = Math.max(2, Math.floor(n));
+      for (let m = 1; m <= maxDepth; m++) {
+        const mod = 4 * m - 1;
+        const a = N * m;
+        const sq = m * m;
+        const divs = [];
+        for (let d = 1; d <= m; d++) {
+          if (sq % d === 0) {
+            divs.push(d);
+            if (d * d !== sq) divs.push(sq / d);
+          }
+        }
+        divs.sort((x, y) => x - y);
+        for (const baseD of divs) {
+          for (const mult of [1, N]) {
+            const d = baseD * mult;
+            if ((a + d) % mod === 0) {
+              const q = (a * a) / d;
+              if (Number.isInteger(q) && (a + q) % mod === 0) {
+                let b = (a + d) / mod;
+                let c = (a + q) / mod;
+                if (b > c) [b, c] = [c, b];
+                const pa = N / (4 * a);
+                const pb = N / (4 * b);
+                const pc = N / (4 * c);
+                return { n: N, m, mod, a, b, c, pa, pb, pc };
+              }
+            }
+          }
+        }
+      }
+      return { n: N, m: 1, mod: 3, a: N, b: N, c: N, pa: 0.25, pb: 0.375, pc: 0.375, fallback: true };
+    }
+
+    // 2. Repunit & Ternary Cantor Collapse Math
+    function repunitVal(b, k) {
+      if (k <= 0) return 0;
+      let s = 0, p = 1;
+      for (let i = 0; i < k; i++) { s += p; p *= b; }
+      return s;
+    }
+
+    function cantorCollapse(val) {
+      let tmp = Math.max(1, Math.floor(val));
+      const digits = [];
+      while (tmp > 0) {
+        digits.push(tmp % 3);
+        tmp = Math.floor(tmp / 3);
+      }
+      let sum = 0;
+      for (let j = 0; j < digits.length; j++) {
+        sum += (digits[j] - 1) * Math.pow(3, -(j + 1));
+      }
+      const raw = 0.5 + 0.5 * sum;
+      const sym = 0.5 * (raw + (1.0 - raw));
+      return { raw, sym, digits };
+    }
+
+    // 3. 1/4-Witness Optative HMM Transition Matrix & Stationary Solver
+    function buildOptativeHMM(w, sigma, Kmax = 8) {
+      const qQuarter = Math.pow(4.0, -sigma); // = 2^{-2*sigma}; equals 1/2 at sigma = 1/2
+      const { pa, pb, pc } = w;
+      const P = Array.from({ length: Kmax + 1 }, () => new Float64Array(Kmax + 1));
+
+      const pInj = Math.min(0.95, qQuarter * (1.0 + pa));
+      P[0][1] = pInj;
+      P[0][0] = 1.0 - pInj;
+
+      const rows = [{ k: 0, exp: pInj, hold: 1.0 - pInj, res: 0.0 }];
+      for (let k = 1; k <= Kmax; k++) {
+        const pExp = k < Kmax ? qQuarter * (1.0 - Math.pow(4.0, -k)) : 0.0;
+        const pHold = pb * Math.pow(4.0, -k) + (1.0 - qQuarter) * pa * Math.pow(4.0, -k);
+        const pRes = Math.max(0.0, 1.0 - pExp - pHold);
+        if (k < Kmax) P[k][k + 1] = pExp;
+        P[k][k] = pHold;
+        P[k][0] = pRes;
+        rows.push({ k, exp: pExp, hold: pHold, res: pRes });
+      }
+
+      // Power iteration for stationary distribution pi
+      let pi = new Float64Array(Kmax + 1).fill(1.0 / (Kmax + 1));
+      for (let iter = 0; iter < 200; iter++) {
+        const next = new Float64Array(Kmax + 1);
+        for (let i = 0; i <= Kmax; i++) {
+          for (let j = 0; j <= Kmax; j++) next[j] += pi[i] * P[i][j];
+        }
+        pi = next;
+      }
+
+      // Estimate second eigenvalue magnitude (spectral gap) via deflated power iteration
+      let v = new Float64Array(Kmax + 1);
+      for (let i = 0; i <= Kmax; i++) v[i] = (i % 2 === 0 ? 1 : -1) * (i + 1);
+      let lam2 = 0.5;
+      for (let iter = 0; iter < 120; iter++) {
+        // Project orthogonal to stationary vector (in L1)
+        const dot1 = v.reduce((a, b) => a + b, 0);
+        for (let i = 0; i <= Kmax; i++) v[i] -= dot1 * pi[i];
+        const norm = Math.hypot(...v) || 1;
+        for (let i = 0; i <= Kmax; i++) v[i] /= norm;
+        const next = new Float64Array(Kmax + 1);
+        for (let i = 0; i <= Kmax; i++) {
+          for (let j = 0; j <= Kmax; j++) next[j] += v[i] * P[i][j];
+        }
+        lam2 = Math.hypot(...next);
+        v = next;
+      }
+      const gap = Math.max(0.01, 1.0 - lam2);
+      const expDepth = pi.reduce((acc, p, k) => acc + k * p, 0);
+      return { P, pi, rows, gap, expDepth, qQuarter, Kmax };
+    }
+
+    // 4. Build Background S^4 Recaman-Collatz Orbits
+    function buildBackgroundS4() {
+      const orbits = [];
+      const muX = 4.43;
+      for (let seed = 2; seed <= 96; seed += 3) {
+        let x = seed, r = 0, B = 0;
+        const visited = new Set([0]);
+        const pts = [];
+        for (let t = 0; t <= 22; t++) {
+          const u = t === 0 ? 0 : r / B;
+          const cand = r - x;
+          const vBit = (cand >= 0 && visited.has(cand)) ? 1 : 0;
+          const nextR = (cand >= 0 && vBit === 0) ? cand : (r + x);
+          const nextX = (x % 2 === 0) ? (x >> 1) : ((3 * x + 1) >> 1);
+          const lx1 = Math.log2(Math.max(1, x));
+          const lx2 = Math.log2(Math.max(1, nextX));
+          const m1 = Math.exp(0.42 * (lx1 - muX)), m2 = Math.exp(0.42 * (lx2 - muX));
+          const th1 = 4 * Math.PI * u, th2 = 4 * Math.PI * ((B + x) ? nextR / (B + x) : 0);
+          const w1r = m1 * Math.cos(th1), w1i = m1 * Math.sin(th1);
+          const w2r = m2 * Math.cos(th2), w2i = m2 * Math.sin(th2);
+          const nsq = w1r*w1r + w1i*w1i + w2r*w2r + w2i*w2i;
+          const d4 = 1 + nsq;
+          const X1 = (2 * w1r) / d4, X3 = (2 * w2r) / d4, X4 = (2 * w2i) / d4, X5 = (nsq - 1) / d4;
+          const cP = Math.cos(0.55), sP = Math.sin(0.55);
+          const rX3 = X3 * cP - X4 * sP, tX4 = X3 * sP + X4 * cP;
+          const rX4 = tX4 * cP - X5 * sP, rX5 = tX4 * sP + X5 * cP;
+          const sc = 1.42 / Math.max(0.45, 1.65 - rX4);
+          let vx = X1 * sc, vy = rX5 * sc, vz = rX3 * sc;
+          const vl = Math.hypot(vx, vy, vz) || 1;
+          const R = 1 + 0.11 * (2 * vBit - 1);
+          pts.push({ p: [(vx / vl) * R, (vy / vl) * R, (vz / vl) * R], vBit });
+          visited.add(nextR); B += x; r = nextR; x = nextX;
+        }
+        orbits.push(pts);
+      }
+      state.orbits3D = orbits;
+    }
+
+    function stepHMM() {
+      if (!state.hmm) return;
+      const row = state.hmm.P[state.curZ];
+      const u = Math.random();
+      let acc = 0, nextZ = 0;
+      for (let j = 0; j < row.length; j++) {
+        acc += row[j];
+        if (u <= acc) { nextZ = j; break; }
+      }
+      const mode = nextZ > state.curZ ? 'expand' : (nextZ === 0 && state.curZ > 0 ? 'cantor' : 'hold');
+      state.pulses.push({
+        fromZ: state.curZ, toZ: nextZ, mode,
+        az: Math.random() * Math.PI * 2,
+        t: 0
+      });
+      if (state.pulses.length > 28) state.pulses.shift();
+      state.curZ = nextZ;
+      state.history.push(nextZ);
+      if (state.history.length > 24) state.history.shift();
+      updateSidebar();
+    }
+
+    function recomputeAll() {
+      state.witness = solveErdosStraus(state.seed);
+      state.hmm = buildOptativeHMM(state.witness, state.sigma, 8);
+      if (state.curZ > 8) state.curZ = 0;
+      updateSidebar();
+    }
+
+    function updateSidebar() {
+      const w = state.witness, H = state.hmm;
+      if (!w || !H) return;
+      $('hudQuarter').textContent = H.qQuarter.toFixed(4);
+      $('hudState').textContent = `Z=${state.curZ}`;
+      $('hudGap').textContent = H.gap.toFixed(3);
+      $('valExpDepth').textContent = H.expDepth.toFixed(3);
+
+      const isRepMod = ((w.mod + 1) & w.mod) === 0;
+      $('witnessBox').innerHTML =
+        `<b>4/${w.n} = 1/${w.a} + 1/${w.b} + 1/${w.c}</b> (depth m=${w.m}, gate q<sub>m</sub>=${w.mod}${isRepMod ? ' = R<sub>' + Math.log2(w.mod + 1) + '</sub><sup>(2)</sup>' : ''})`;
+      $('tilePa').textContent = w.pa.toFixed(4);
+      $('tilePb').textContent = w.pb.toFixed(4);
+      $('tilePc').textContent = w.pc.toFixed(4);
+
+      $('hmmTableBody').innerHTML = H.rows.slice(0, 7).map(r => {
+        const rep = r.k === 0 ? 'Re(s)=½' : repunitVal(state.base, r.k).toLocaleString();
+        const cls = r.k === state.curZ ? 'cur' : '';
+        return `<tr class="${cls}"><td>${r.k === 0 ? 'Z₀ (Line)' : 'Z_' + r.k}</td><td>${rep}</td><td>${(r.exp * 100).toFixed(1)}%</td><td>${(r.hold * 100).toFixed(1)}%</td><td>${(H.pi[r.k] * 100).toFixed(1)}%</td></tr>`;
+      }).join('');
+
+      const lastAction = state.history.length >= 2
+        ? (state.history[state.history.length - 1] > state.history[state.history.length - 2] ? 'EXPAND (Critical Line → Repunit)'
+          : state.history[state.history.length - 1] === 0 && state.history[state.history.length - 2] > 0 ? 'CANTOR COLLAPSE (→ σ=½)'
+          : 'HOLD (Shell Resonance)')
+        : 'INITIALIZED AT σ = Re(s)';
+      $('hmmLogBox').innerHTML =
+        `<div>Last Transition: <b>${lastAction}</b></div>` +
+        `<div>Walk: ${state.history.slice(-12).map(z => 'Z' + z).join(' → ')}</div>`;
+
+      // Cantor collapse table across canonical repunit identities
+      const samples = [
+        { name: 'R₃⁽²⁾ (Mersenne)', val: 7 },
+        { name: 'R₅⁽²⁾ (Mersenne)', val: 31 },
+        { name: 'R₃⁽³⁾ (Horner 3x+1)', val: 13 },
+        { name: 'R₅⁽³⁾ (Horner 3x+1)', val: 121 },
+        { name: 'R₃⁽⁴⁾ (Power 4³)', val: 21 },
+        { name: 'R₄⁽¹⁰⁾ (Decimal)', val: 1111 }
+      ];
+      $('cantorTableBody').innerHTML = samples.map(s => {
+        const c = cantorCollapse(s.val);
+        return `<tr><td>${s.name}</td><td>${s.val}</td><td>${c.raw.toFixed(5)}</td><td style="color:var(--c1)">${c.sym.toFixed(1)}</td></tr>`;
+      }).join('');
+
+      const T = THEMES[state.theme];
+      $('legendContent').innerHTML =
+        `<span class="it"><span class="dot" style="background:${hex(T.c1)}"></span><span>Critical Line σ = ½ ((1/4)<sup>σ</sup> = ½)</span></span>` +
+        `<span class="it"><span class="dot" style="background:${hex(T.m)}"></span><span>Optative HMM Expansion Pulse</span></span>` +
+        `<span class="it"><span class="dot" style="background:${hex(T.pk)}"></span><span>Ternary Cantor Contraction → ½</span></span>`;
+    }
+
+    // 5. Three Interactive Views
+    let cam = { cY: 1, sY: 0, cP: 1, sP: 0, R: 100, cx: 0, cy: 0 };
+    function project(x, y, z) {
+      const x1 = x * cam.cY - z * cam.sY, z1 = x * cam.sY + z * cam.cY;
+      const y2 = y * cam.cP - z1 * cam.sP, z2 = y * cam.sP + z1 * cam.cP;
+      const p = 3.6 / (3.6 + z2);
+      return { sx: cam.cx + x1 * cam.R * p, sy: cam.cy - y2 * cam.R * p, z: z2 };
+    }
+
+    function renderS4View(w, h, T) {
+      cam = {
+        cY: Math.cos(state.yaw), sY: Math.sin(state.yaw),
+        cP: Math.cos(state.pitch), sP: Math.sin(state.pitch),
+        R: Math.min(w, h) * 0.34 * state.zoom, cx: w * 0.5, cy: h * 0.54
+      };
+      const c0 = project(0, 0, 0);
+      ctx.strokeStyle = T.grid; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.arc(c0.sx, c0.sy, cam.R, 0, Math.PI * 2); ctx.stroke();
+
+      // Background S^4 delay bands
+      for (const orb of state.orbits3D) {
+        ctx.strokeStyle = rgba(T.c2, 0.14);
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        orb.forEach((pt, idx) => {
+          const p = project(pt.p[0], pt.p[1], pt.p[2]);
+          if (idx === 0) ctx.moveTo(p.sx, p.sy); else ctx.lineTo(p.sx, p.sy);
+        });
+        ctx.stroke();
+      }
+
+      // Repunit latitude shells k = 1..7 on S^4
+      for (let k = 1; k <= 7; k++) {
+        const yLat = Math.tanh(state.sigma * (k - 2.5));
+        const rRing = Math.sqrt(Math.max(0, 1 - yLat * yLat));
+        ctx.strokeStyle = k === state.curZ ? hex(T.m) : rgba(T.m, 0.28);
+        ctx.lineWidth = k === state.curZ ? 2.2 : 1.0;
+        ctx.beginPath();
+        for (let s = 0; s <= 64; s++) {
+          const a = (s / 64) * Math.PI * 2;
+          const p = project(rRing * Math.cos(a), yLat, rRing * Math.sin(a));
+          if (s === 0) ctx.moveTo(p.sx, p.sy); else ctx.lineTo(p.sx, p.sy);
+        }
+        ctx.stroke();
+      }
+
+      // Critical Line Equatorial Ring (sigma = 1/2 -> y = 0)
+      ctx.strokeStyle = hex(T.c1);
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      for (let s = 0; s <= 72; s++) {
+        const a = (s / 72) * Math.PI * 2;
+        const p = project(Math.cos(a), 0, Math.sin(a));
+        if (s === 0) ctx.moveTo(p.sx, p.sy); else ctx.lineTo(p.sx, p.sy);
+      }
+      ctx.stroke();
+
+      // Animated Optative HMM Pulses (Expansion & Cantor Collapse)
+      for (const pulse of state.pulses) {
+        const y0 = pulse.fromZ === 0 ? 0 : Math.tanh(state.sigma * (pulse.fromZ - 2.5));
+        const y1 = pulse.toZ === 0 ? 0 : Math.tanh(state.sigma * (pulse.toZ - 2.5));
+        const yCur = y0 + (y1 - y0) * pulse.t;
+        const rCur = Math.sqrt(Math.max(0, 1 - yCur * yCur));
+        const p0 = project(Math.sqrt(Math.max(0, 1 - y0*y0)) * Math.cos(pulse.az), y0, Math.sqrt(Math.max(0, 1 - y0*y0)) * Math.sin(pulse.az));
+        const pc = project(rCur * Math.cos(pulse.az), yCur, rCur * Math.sin(pulse.az));
+        const col = pulse.mode === 'cantor' ? T.pk : (pulse.mode === 'expand' ? T.m : T.w);
+        ctx.strokeStyle = rgba(col, 1 - pulse.t * 0.7);
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(p0.sx, p0.sy); ctx.lineTo(pc.sx, pc.sy); ctx.stroke();
+        ctx.fillStyle = hex(col);
+        ctx.beginPath(); ctx.arc(pc.sx, pc.sy, 4.2, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+
+    function renderStripView(w, h, T) {
+      const padL = 70, padR = 50, padT = 115, padB = 75;
+      const W = w - padL - padR, H = h - padT - padB;
+      const xOf = sig => padL + sig * W;
+      const yOf = k => padT + H * (1 - k / 8);
+
+      // Strip frame [0, 1] x [0, 8]
+      ctx.strokeStyle = T.line; ctx.lineWidth = 1;
+      ctx.strokeRect(padL, padT, W, H);
+
+      // Quarter-witness rails (1/4, 3/4) & Critical Line (1/2)
+      for (const [sig, col, dash, lbl] of [
+        [0.25, T.w, [4, 4], 'σ = ¼ (1/4-Witness Rail)'],
+        [0.50, T.c1, [], 'σ = ½ (Riemann Critical Line)'],
+        [0.75, T.w, [4, 4], 'σ = ¾ (Functional Reflection)']
+      ]) {
+        ctx.save();
+        ctx.setLineDash(dash);
+        ctx.strokeStyle = hex(col);
+        ctx.lineWidth = sig === 0.5 ? 2.6 : 1.4;
+        ctx.beginPath(); ctx.moveTo(xOf(sig), padT); ctx.lineTo(xOf(sig), padT + H); ctx.stroke();
+        ctx.restore();
+        ctx.font = '700 10px ui-monospace, monospace';
+        ctx.fillStyle = hex(col);
+        ctx.fillText(lbl, xOf(sig) + 6, padT + (sig === 0.5 ? 16 : 32));
+      }
+
+      // Middle-thirds Cantor Set fractal bars along bottom axis (levels 1..5)
+      let segs = [[0, 1]];
+      for (let lvl = 1; lvl <= 5; lvl++) {
+        const next = [];
+        const yBar = padT + H + 10 + (lvl - 1) * 8;
+        ctx.fillStyle = rgba(T.pk, 0.25 + lvl * 0.14);
+        for (const [a, b] of segs) {
+          const l1 = a + (b - a) / 3, r1 = a + 2 * (b - a) / 3;
+          next.push([a, l1], [r1, b]);
+          ctx.fillRect(xOf(a), yBar, Math.max(1, (l1 - a) * W), 4);
+          ctx.fillRect(xOf(r1), yBar, Math.max(1, (b - r1) * W), 4);
+        }
+        segs = next;
+      }
+      ctx.font = '600 10px ui-monospace, monospace';
+      ctx.fillStyle = hex(T.pk);
+      ctx.fillText('Middle-Thirds Cantor Attractor C_{1/3} (Lip = 1/3)', padL, padT + H + 58);
+
+      // Repunit levels k = 1..8 & Cantor Collapse curves
+      for (let k = 1; k <= 8; k++) {
+        const y = yOf(k);
+        ctx.strokeStyle = T.grid; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(padL + W, y); ctx.stroke();
+        const rep = repunitVal(state.base, k);
+        const c = cantorCollapse(rep);
+        const sigPt = state.symmetrize ? c.sym : c.raw;
+
+        ctx.font = '600 10px ui-monospace, monospace';
+        ctx.fillStyle = T.mut;
+        ctx.fillText(`k=${k}: ${rep}`, 12, y + 3);
+
+        // Contraction trajectory from raw Cantor fiber -> symmetrized critical line
+        ctx.strokeStyle = rgba(T.pk, 0.65);
+        ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(xOf(c.raw), y); ctx.lineTo(xOf(0.5), y); ctx.stroke();
+
+        ctx.fillStyle = hex(T.pk);
+        ctx.beginPath(); ctx.arc(xOf(c.raw), y, 4.2, 0, Math.PI * 2); ctx.fill();
+
+        if (state.symmetrize) {
+          ctx.fillStyle = hex(T.c1);
+          ctx.beginPath(); ctx.arc(xOf(sigPt), y, 5.0, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+
+      // Live Optative HMM active state marker
+      const yCur = yOf(state.curZ);
+      ctx.fillStyle = hex(T.m);
+      ctx.beginPath(); ctx.arc(xOf(state.sigma), yCur, 7.5, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2; ctx.stroke();
+    }
+
+    function renderGateView(w, h, T) {
+      const padL = 75, padR = 45, padT = 120, padB = 65;
+      const W = w - padL - padR, H = h - padT - padB;
+      ctx.strokeStyle = T.line;
+      ctx.strokeRect(padL, padT, W, H);
+
+      const rows = [
+        { j: 1, m: 2, qm: 7, rep: 'R₃⁽²⁾ = 7', pre: 9 },
+        { j: 2, m: 8, qm: 31, rep: 'R₅⁽²⁾ = 31', pre: 41 },
+        { j: 3, m: 32, qm: 127, rep: 'R₇⁽²⁾ = 127', pre: 169 },
+        { j: 4, m: 128, qm: 511, rep: 'R₉⁽²⁾ = 511', pre: 681 },
+        { j: 5, m: 512, qm: 2047, rep: 'R₁₁⁽²⁾ = 2047', pre: 2729 }
+      ];
+
+      ctx.font = '700 11px ui-monospace, monospace';
+      ctx.fillStyle = T.ink;
+      ctx.fillText('Exact Dyadic Isomorphism: Erdos-Straus Gate q_m = 4m - 1  <==>  Mersenne Repunit R_{2j+1}^{(2)}  <==>  Syracuse (3x+1)/4 Preimage', padL, padT - 14);
+
+      rows.forEach((r, idx) => {
+        const y = padT + ((idx + 0.6) / rows.length) * H;
+        const x1 = padL + 0.14 * W;
+        const x2 = padL + 0.50 * W;
+        const x3 = padL + 0.84 * W;
+
+        ctx.strokeStyle = rgba(T.c1, 0.55); ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(x1, y); ctx.lineTo(x3, y); ctx.stroke();
+
+        for (const [x, col, topTxt, botTxt] of [
+          [x1, T.w, `m = 2^${2*r.j-1} = ${r.m}`, `simplex p_a = 1/${4*r.m}`],
+          [x2, T.c1, `q_m = 4m - 1 = ${r.qm}`, r.rep],
+          [x3, T.m, `odd seed x = ${r.pre}`, `(3x+1)/4 = ${r.qm}`]
+        ]) {
+          ctx.fillStyle = hex(col);
+          ctx.beginPath(); ctx.arc(x, y, 6.5, 0, Math.PI * 2); ctx.fill();
+          ctx.font = '700 10px ui-monospace, monospace';
+          ctx.fillText(topTxt, x - 48, y - 12);
+          ctx.fillStyle = T.mut;
+          ctx.fillText(botTxt, x - 48, y + 18);
+        }
+      });
+    }
+
+    function render() {
+      const w = viewport.clientWidth, h = viewport.clientHeight;
+      if (!w || !h) return;
+      const T = THEMES[state.theme];
+      ctx.fillStyle = T.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      if (state.view === 's4') renderS4View(w, h, T);
+      else if (state.view === 'strip') renderStripView(w, h, T);
+      else renderGateView(w, h, T);
+    }
+
+    function resize() {
+      const rect = viewport.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+      canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function loop(ts) {
+      const dt = state.lastTs ? Math.min(0.05, (ts - state.lastTs) / 1000) : 0;
+      state.lastTs = ts;
+      if (state.view === 's4' && !state.dragging) state.yaw += dt * 0.22;
+      if (state.playing) {
+        state.clockAcc += dt;
+        if (state.clockAcc > 0.55) {
+          state.clockAcc = 0;
+          stepHMM();
+        }
+      }
+      for (let i = state.pulses.length - 1; i >= 0; i--) {
+        state.pulses[i].t += dt * 1.4;
+        if (state.pulses[i].t >= 1) state.pulses.splice(i, 1);
+      }
+      render();
+      requestAnimationFrame(loop);
+    }
+
+    // Event wiring
+    document.querySelectorAll('.view-pill').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('.view-pill').forEach(x => x.classList.toggle('on', x === b));
+      state.view = b.dataset.view;
+    }));
+    document.querySelectorAll('.seed-preset').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('.seed-preset').forEach(x => x.classList.toggle('on', x === b));
+      state.seed = parseInt(b.dataset.n, 10);
+      $('inputSeed').value = state.seed;
+      recomputeAll();
+    }));
+    $('inputSeed').addEventListener('change', e => {
+      state.seed = Math.max(2, parseInt(e.target.value, 10) || 237);
+      recomputeAll();
+    });
+    $('selectBase').addEventListener('change', e => {
+      state.base = parseInt(e.target.value, 10);
+      updateSidebar();
+    });
+    $('sliderSigma').addEventListener('input', e => {
+      state.sigma = parseFloat(e.target.value);
+      $('valSigma').textContent = state.sigma.toFixed(3);
+      $('valQ').textContent = Math.pow(4, -state.sigma).toFixed(4);
+      recomputeAll();
+    });
+    $('btnSnapHalf').addEventListener('click', () => {
+      state.sigma = 0.50;
+      $('sliderSigma').value = 0.50;
+      $('valSigma').textContent = '0.500';
+      $('valQ').textContent = '0.5000';
+      recomputeAll();
+    });
+    $('btnPlay').addEventListener('click', e => {
+      state.playing = !state.playing;
+      e.target.classList.toggle('on', state.playing);
+      e.target.textContent = state.playing ? '❚❚ Live Pulses' : '▶ Play Pulses';
+    });
+    $('btnStep').addEventListener('click', () => stepHMM());
+    $('btnSym').addEventListener('click', e => {
+      state.symmetrize = !state.symmetrize;
+      e.target.classList.toggle('on', state.symmetrize);
+      updateSidebar();
+    });
+    $('btnTheme').addEventListener('click', e => {
+      state.theme = state.theme === 'paper' ? 'obsidian' : 'paper';
+      document.body.dataset.theme = state.theme;
+      e.target.textContent = state.theme === 'paper' ? 'Obsidian' : 'Paper';
+      updateSidebar();
+    });
+    $('btnReset').addEventListener('click', () => {
+      state.yaw = -0.52; state.pitch = 0.30; state.zoom = 1.0;
+    });
+
+    let lastX = 0, lastY = 0;
+    canvas.addEventListener('pointerdown', e => { state.dragging = true; lastX = e.clientX; lastY = e.clientY; canvas.classList.add('dragging'); });
+    window.addEventListener('pointerup', () => { state.dragging = false; canvas.classList.remove('dragging'); });
+    canvas.addEventListener('pointermove', e => {
+      if (!state.dragging) return;
+      state.yaw += (e.clientX - lastX) * 0.008;
+      state.pitch = Math.max(-1.42, Math.min(1.42, state.pitch + (e.clientY - lastY) * 0.008));
+      lastX = e.clientX; lastY = e.clientY;
+    });
+    canvas.addEventListener('wheel', e => {
+      e.preventDefault();
+      state.zoom = Math.max(0.5, Math.min(2.6, state.zoom * (e.deltaY < 0 ? 1.08 : 0.92)));
+    }, { passive: false });
+    window.addEventListener('resize', resize);
+
+    buildBackgroundS4();
+    recomputeAll();
+    resize();
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>

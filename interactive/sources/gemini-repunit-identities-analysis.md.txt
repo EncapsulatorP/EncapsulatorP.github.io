@@ -1,0 +1,456 @@
+```python
+import math
+import sympy as sp
+
+# 1. Exact algebraic & congruence identities landing in repunits R_k^(b) = (b^k - 1)/(b - 1)
+# under Standard Collatz C(n) = 3n + 1 (odd n) and accelerated Syracuse T(n) = (3n + 1)/2^v
+
+# Identity Family A: Standard single odd step 3n + 1 = R_k^(b)
+# Case A1: Binary repunit (Mersenne number) 3n + 1 = 2^k - 1  <=>  3n = 2^k - 2 = 2(2^{k-1} - 1)
+# Exists iff k is odd (k = 2m + 1 >= 1), giving:
+#   n_m = 2 * (4^m - 1) / 3 = 2 * R_m^(4)  (base-4 repunit doubled!)
+print("=== Family A1: 3n + 1 = 2^k - 1 (Binary Repunit in 1 odd step) ===")
+for m in range(1, 7):
+    k = 2 * m + 1
+    n = 2 * (4**m - 1) // 3
+    assert (3 * n + 1) == (2**k - 1)
+    print(f"m={m}: n = {n} (base-4: 2 * {'1'*m}_4), 3n+1 = {3*n+1} = 2^{k} - 1 = {'1'*k}_2")
+
+# Note: Since n_m is EVEN for m >= 1, in standard Collatz n_m halves once to n'_m = (4^m - 1)/3 = R_m^(4),
+# and THEN 3 * n'_m + 1 = 4^m, which halves 2m times to 1!
+# Wait: what if we want an ODD seed x that hits 2^k - 1 in ONE odd step?
+# For 3x + 1 = 2^k - 1, 3x = 2^k - 2 is always even, so x is ALWAYS even!
+# Instead, in ONE Syracuse step T(x) = (3x + 1) / 2^v = 2^k - 1:
+#   3x + 1 = 2^v (2^k - 1) = 2^{v+k} - 2^v
+#   3x = 2^{v+k} - 2^v - 1.
+# We need 2^{v+k} - 2^v - 1 == 0 (mod 3) and odd (which holds for v >= 1).
+# Modulo 3: (-1)^{v+k} - (-1)^v - 1 == 0 (mod 3):
+#   If v is even: (-1)^k - 1 - 1 == 0 (mod 3) => (-1)^k == 2 == -1 (mod 3) => k is ODD!
+#   If v is odd:  -(-1)^k + 1 - 1 == 0 (mod 3) => (-1)^k == 0 (impossible!).
+# Let's verify this!
+print("\n=== Family A2: Syracuse T(x) = (3x+1)/2^v = 2^k - 1 (Odd seed x -> Binary Repunit) ===")
+for v in [2, 4]:
+    for k in [1, 3, 5, 7]:
+        num = (1 << (v + k)) - (1 << v) - 1
+        assert num % 3 == 0
+        x = num // 3
+        assert x % 2 == 1
+        val = (3 * x + 1) >> v
+        assert val == (1 << k) - 1
+        print(f"v={v}, k={k}: odd seed x = {x}, (3x+1)/2^{v} = {val} = 2^{k} - 1")
+
+# Identity Family B: Base-10 (decimal) repunits R_k^(10) = (10^k - 1)/9
+# Solve 3n + 1 = (10^k - 1)/9  <=>  27n + 9 = 10^k - 1  <=>  27n = 10^k - 10 = 10(10^{k-1} - 1)
+# Since gcd(10, 27) = 1, 27 | (10^{k-1} - 1) iff ord_{27}(10) | (k - 1).
+# What is ord_{27}(10)? 10^1=10, 10^2=19, 10^3=1 (mod 27)! So ord_{27}(10) = 3!
+# Thus k - 1 = 3m => k = 3m + 1, giving n_m = 10 * (10^{3m} - 1) / 27!
+print("\n=== Family B1: 3n + 1 = R_k^(10) = (10^k - 1)/9 ===")
+for m in range(1, 5):
+    k = 3 * m + 1
+    n = 10 * (10**(3 * m) - 1) // 27
+    rep10 = (10**k - 1) // 9
+    assert 3 * n + 1 == rep10
+    print(f"m={m}, k={k}: n = {n}, 3n+1 = {rep10} = R_{k}^(10)")
+
+# What about Syracuse T(x) = (3x+1)/2^v = R_k^(10)?
+# 3x + 1 = 2^v * (10^k - 1)/9 <=> 27x = 2^v * 10^k - 2^v - 9
+print("\n=== Family B2: Syracuse T(x) = (3x+1)/2^v = R_k^(10) ===")
+for k in range(1, 10):
+    rep10 = (10**k - 1) // 9
+    for v in range(1, 15):
+        rhs = (1 << v) * rep10 - 1
+        if rhs > 0 and rhs % 3 == 0 and (rhs // 3) % 2 == 1:
+            x = rhs // 3
+            assert (3 * x + 1) == (1 << v) * rep10
+            print(f"k={k} (R_{k}^(10)={rep10}), v={v}: odd seed x = {x}")
+
+# Identity Family C: General Base-b Repunit R_k^(b) = (b^k - 1)/(b - 1)
+# 3n + 1 = (b^k - 1)/(b - 1)  <=>  3(b - 1)n = b^k - b = b(b^{k-1} - 1)
+# And multi-step (m-step) Collatz composition:
+# f_w(x) = (3^m * x + C_w) / 2^S = R_k^(b)  <=>  3^m * x = 2^S * R_k^(b) - C_w
+print("\n=== Family C: General Base-b lifting congruence b^k == b (mod 3(b-1)) ===")
+for b in [2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 16]:
+    mod = 3 * (b - 1)
+    # Find smallest k >= 2 such that b^k == b (mod 3(b-1))
+    k_min = None
+    for k in range(2, 100):
+        if (pow(b, k, mod) - (b % mod)) % mod == 0:
+            k_min = k
+            break
+    if k_min:
+        n_val = (b**k_min - b) // mod
+        rep_b = (b**k_min - 1) // (b - 1)
+        assert 3 * n_val + 1 == rep_b
+        print(f"base b={b:2d}: k_min={k_min:2d}, n = {n_val}, 3n+1 = {rep_b} = R_{k_min}^({b})")
+    else:
+        print(f"base b={b:2d}: NO solution for 3n+1 = R_k^({b}) (since gcd(b, 3) > 1 or obstruction)")
+
+
+```
+
+```text
+=== Family A1: 3n + 1 = 2^k - 1 (Binary Repunit in 1 odd step) ===
+m=1: n = 2 (base-4: 2 * 1_4), 3n+1 = 7 = 2^3 - 1 = 111_2
+m=2: n = 10 (base-4: 2 * 11_4), 3n+1 = 31 = 2^5 - 1 = 11111_2
+m=3: n = 42 (base-4: 2 * 111_4), 3n+1 = 127 = 2^7 - 1 = 1111111_2
+m=4: n = 170 (base-4: 2 * 1111_4), 3n+1 = 511 = 2^9 - 1 = 111111111_2
+m=5: n = 682 (base-4: 2 * 11111_4), 3n+1 = 2047 = 2^11 - 1 = 11111111111_2
+m=6: n = 2730 (base-4: 2 * 111111_4), 3n+1 = 8191 = 2^13 - 1 = 1111111111111_2
+
+=== Family A2: Syracuse T(x) = (3x+1)/2^v = 2^k - 1 (Odd seed x -> Binary Repunit) ===
+v=2, k=1: odd seed x = 1, (3x+1)/2^2 = 1 = 2^1 - 1
+v=2, k=3: odd seed x = 9, (3x+1)/2^2 = 7 = 2^3 - 1
+v=2, k=5: odd seed x = 41, (3x+1)/2^2 = 31 = 2^5 - 1
+v=2, k=7: odd seed x = 169, (3x+1)/2^2 = 127 = 2^7 - 1
+v=4, k=1: odd seed x = 5, (3x+1)/2^4 = 1 = 2^1 - 1
+v=4, k=3: odd seed x = 37, (3x+1)/2^4 = 7 = 2^3 - 1
+v=4, k=5: odd seed x = 165, (3x+1)/2^4 = 31 = 2^5 - 1
+v=4, k=7: odd seed x = 677, (3x+1)/2^4 = 127 = 2^7 - 1
+
+=== Family B1: 3n + 1 = R_k^(10) = (10^k - 1)/9 ===
+m=1, k=4: n = 370, 3n+1 = 1111 = R_4^(10)
+m=2, k=7: n = 370370, 3n+1 = 1111111 = R_7^(10)
+m=3, k=10: n = 370370370, 3n+1 = 1111111111 = R_10^(10)
+m=4, k=13: n = 370370370370, 3n+1 = 1111111111111 = R_13^(10)
+
+=== Family B2: Syracuse T(x) = (3x+1)/2^v = R_k^(10) ===
+k=1 (R_1^(10)=1), v=2: odd seed x = 1
+k=1 (R_1^(10)=1), v=4: odd seed x = 5
+k=1 (R_1^(10)=1), v=6: odd seed x = 21
+k=1 (R_1^(10)=1), v=8: odd seed x = 85
+k=1 (R_1^(10)=1), v=10: odd seed x = 341
+k=1 (R_1^(10)=1), v=12: odd seed x = 1365
+k=1 (R_1^(10)=1), v=14: odd seed x = 5461
+k=2 (R_2^(10)=11), v=1: odd seed x = 7
+k=2 (R_2^(10)=11), v=3: odd seed x = 29
+k=2 (R_2^(10)=11), v=5: odd seed x = 117
+k=2 (R_2^(10)=11), v=7: odd seed x = 469
+k=2 (R_2^(10)=11), v=9: odd seed x = 1877
+k=2 (R_2^(10)=11), v=11: odd seed x = 7509
+k=2 (R_2^(10)=11), v=13: odd seed x = 30037
+k=4 (R_4^(10)=1111), v=2: odd seed x = 1481
+k=4 (R_4^(10)=1111), v=4: odd seed x = 5925
+k=4 (R_4^(10)=1111), v=6: odd seed x = 23701
+k=4 (R_4^(10)=1111), v=8: odd seed x = 94805
+k=4 (R_4^(10)=1111), v=10: odd seed x = 379221
+k=4 (R_4^(10)=1111), v=12: odd seed x = 1516885
+k=4 (R_4^(10)=1111), v=14: odd seed x = 6067541
+k=5 (R_5^(10)=11111), v=1: odd seed x = 7407
+k=5 (R_5^(10)=11111), v=3: odd seed x = 29629
+k=5 (R_5^(10)=11111), v=5: odd seed x = 118517
+k=5 (R_5^(10)=11111), v=7: odd seed x = 474069
+k=5 (R_5^(10)=11111), v=9: odd seed x = 1896277
+k=5 (R_5^(10)=11111), v=11: odd seed x = 7585109
+k=5 (R_5^(10)=11111), v=13: odd seed x = 30340437
+k=7 (R_7^(10)=1111111), v=2: odd seed x = 1481481
+k=7 (R_7^(10)=1111111), v=4: odd seed x = 5925925
+k=7 (R_7^(10)=1111111), v=6: odd seed x = 23703701
+k=7 (R_7^(10)=1111111), v=8: odd seed x = 94814805
+k=7 (R_7^(10)=1111111), v=10: odd seed x = 379259221
+k=7 (R_7^(10)=1111111), v=12: odd seed x = 1517036885
+k=7 (R_7^(10)=1111111), v=14: odd seed x = 6068147541
+k=8 (R_8^(10)=11111111), v=1: odd seed x = 7407407
+k=8 (R_8^(10)=11111111), v=3: odd seed x = 29629629
+k=8 (R_8^(10)=11111111), v=5: odd seed x = 118518517
+k=8 (R_8^(10)=11111111), v=7: odd seed x = 474074069
+k=8 (R_8^(10)=11111111), v=9: odd seed x = 1896296277
+k=8 (R_8^(10)=11111111), v=11: odd seed x = 7585185109
+k=8 (R_8^(10)=11111111), v=13: odd seed x = 30340740437
+
+=== Family C: General Base-b lifting congruence b^k == b (mod 3(b-1)) ===
+base b= 2: k_min= 3, n = 2, 3n+1 = 7 = R_3^(2)
+base b= 3: k_min= 2, n = 1, 3n+1 = 4 = R_2^(3)
+base b= 4: k_min= 4, n = 28, 3n+1 = 85 = R_4^(4)
+base b= 5: k_min= 3, n = 10, 3n+1 = 31 = R_3^(5)
+base b= 6: k_min= 2, n = 2, 3n+1 = 7 = R_2^(6)
+base b= 7: k_min= 4, n = 133, 3n+1 = 400 = R_4^(7)
+base b= 8: k_min= 3, n = 24, 3n+1 = 73 = R_3^(8)
+base b= 9: k_min= 2, n = 3, 3n+1 = 10 = R_2^(9)
+base b=10: k_min= 4, n = 370, 3n+1 = 1111 = R_4^(10)
+base b=12: k_min= 2, n = 4, 3n+1 = 13 = R_2^(12)
+base b=16: k_min= 4, n = 1456, 3n+1 = 4369 = R_4^(16)
+
+
+```
+
+```python
+import math
+import numpy as np
+import sympy as sp
+
+# 1. Verify Base-3 Horner-Collatz Identity: 3 * R_k^(3) + 1 = R_{k+1}^(3)
+print("=== 1. Base-3 Repunit Tower as Exact Collatz Shift Chain ===")
+for k in range(1, 8):
+    Rk = (3**k - 1) // 2
+    Rk1 = (3**(k + 1) - 1) // 2
+    assert 3 * Rk + 1 == Rk1
+    # Check 2-adic valuation of R_{k+1}^(3) via LTE lemma: v_2((3^{k+1}-1)/2) = v_2(k+1) + 1 if k+1 even else 0
+    v2 = (Rk1 & -Rk1).bit_length() - 1
+    print(f"k={k}: R_{k}^(3) = {Rk:5d} -> 3x+1 = {Rk1:5d} = R_{k+1}^(3) | v_2(R_{k+1}^(3)) = {v2}, odd core = {Rk1 >> v2}")
+
+# 2. Verify Base-4 Odd-Seed Collatz Identity:
+# For x = R_m^(4) = (4^m - 1)/3 (ALWAYS ODD!), 3x + 1 = 4^m = 2^{2m}, which collapses directly to 1!
+# And for x = 2 * R_m^(4) = 2(4^m - 1)/3, 3x + 1 = 2^{2m+1} - 1 = R_{2m+1}^(2) (Mersenne repunit)!
+# What about x = (4^m * R_k^(2) - 1) / 3?
+# Let's check: 3x + 1 = 4^m * (2^k - 1) = 2^{2m} * R_k^(2) => Syracuse T(x) = (3x + 1) / 2^{2m} = R_k^(2)!
+# When is 4^m * (2^k - 1) - 1 divisible by 3 and odd?
+# Mod 3: 1^m * ((-1)^k - 1) - 1 == (-1)^k - 2 == 0 (mod 3) <=> (-1)^k == -1 (mod 3) <=> k is ODD!
+print("\n=== 2. Exact Odd-Seed Syracuse Preimage of ALL Odd-Length Binary Repunits R_{2j+1}^(2) ===")
+for m in [1, 2, 3]:
+    for j in [0, 1, 2, 3]:
+        k = 2 * j + 1
+        Rk2 = (1 << k) - 1
+        num = (1 << (2 * m)) * Rk2 - 1
+        assert num % 3 == 0
+        x = num // 3
+        assert x % 2 == 1
+        assert (3 * x + 1) == (1 << (2 * m)) * Rk2
+        print(f"m={m}, k={k}: odd seed x = {x:6d} --(3x+1)--> 2^{2*m} * {Rk2} --(/2^{2*m})--> R_{k}^(2) = {Rk2}")
+
+# 3. Verify Multi-Step Collatz Affine Preimage Theorem:
+# A parity word w = (a_0, a_1, ..., a_{m-1}) with m odd steps and total halvings S = sum a_i
+# maps x -> (3^m * x + C_w) / 2^S, where C_w = sum_{i=0}^{m-1} 3^{m-1-i} 2^{A_i}, A_i = sum_{r<i} a_r.
+# Landing in R_k^(b) requires: 3^m * x = 2^S * R_k^(b) - C_w  <=>  2^S * R_k^(b) == C_w (mod 3^m).
+# Since gcd(2^S, 3^m) = 1, R_k^(b) == C_w * (2^{-S} mod 3^m) (mod 3^m).
+print("\n=== 3. Multi-Step Syracuse (m=2 odd steps) Landing in Base-10 Repunit R_k^(10) ===")
+# Take m=2, a_0 = 1, a_1 = 2 (so S = 3, A_0 = 0, A_1 = 1):
+# C_w = 3^1 * 2^0 + 3^0 * 2^1 = 3 + 2 = 5.
+# We need 2^3 * R_k^(10) == 5 (mod 9)  <=>  8 * R_k^(10) == 5 (mod 9)  <=>  -R_k^(10) == 5 (mod 9)  <=>  R_k^(10) == 4 (mod 9).
+# Since R_k^(10) == k (mod 9), this holds for EVERY k == 4 (mod 9)!
+for k in [4, 13]:
+    Rk10 = (10**k - 1) // 9
+    rhs = 8 * Rk10 - 5
+    assert rhs % 9 == 0
+    x0 = rhs // 9
+    assert x0 % 2 == 1
+    # Verify 2-step Syracuse trajectory:
+    x1 = (3 * x0 + 1) // 2
+    assert x1 % 2 == 1
+    x2 = (3 * x1 + 1) // 4
+    assert x2 == Rk10
+    print(f"k={k:2d}: x0 = {x0} -> (3x+1)/2 = {x1} -> (3x+1)/4 = {x2} = R_{k}^(10)")
+
+# 4. Dirichlet Series of Binary Repunits M_k = 2^k - 1 and Euler Product Connection:
+# Sum_{k=1}^infty (2^k - 1)^{-s} = Sum_{k=1}^infty 2^{-ks} (1 - 2^{-k})^{-s}
+# = Sum_{k=1}^infty 2^{-ks} Sum_{n=0}^infty binom(s + n - 1, n) 2^{-kn}
+# = Sum_{n=0}^infty binom(s + n - 1, n) / (2^{s + n} - 1)
+# And check the user's November 2026 identity: D_rec(s) = 3^{-s} (1 - 2^{1-s}) zeta(s)
+s_sym = sp.Symbol('s')
+D_rec = 3**(-s_sym) * (1 - 2**(1 - s_sym)) * sp.zeta(s_sym)
+print("\n=== 4. Dirichlet Series & Functional/Critical Line Values ===")
+print("D_rec(s) =", D_rec)
+print("D_rec(1/2) numerical =", complex(D_rec.subs(s_sym, sp.Rational(1, 2)).evalf()))
+
+# 5. Optative Hidden Markov Model (Controlled Policy HMM) Expanding Critical Line -> Repunit Tower
+# States Z_t in {0, 1, ..., K_max} representing repunit depth k (with Z=0 = Critical-Line Seed s = 1/2 + i*t).
+# Under optative policy pi(a | z) where a in {EXPAND (+1), HOLD (0), HALVE_RESET (-1)}:
+#   At z=0 (Critical Line): optative policy chooses EXPAND with prob p_0 = 1 - 2^{-1/2} (critical-line branching weight!)
+#   At z=k >= 1:
+#     a = EXPAND (+1): k -> k+1 with prob alpha_k = 2^{-1/2} * (1 - 2^{-k})  (matches Mellin-Dirichlet factor at sigma=1/2!)
+#     a = HOLD (0):    k -> k   with prob beta_k  = (1 - 2^{-1/2}) * 2^{-k}
+#     a = COLLAPSE:    k -> 0   with prob gamma_k = 1 - alpha_k - beta_k
+# Let's compute the exact stationary distribution and spectral gap on K_max = 12!
+K_max = 12
+inv_sqrt2 = 2.0 ** (-0.5)  # sigma = 1/2 critical line scale factor!
+P = np.zeros((K_max + 1, K_max + 1))
+P[0, 1] = inv_sqrt2
+P[0, 0] = 1.0 - inv_sqrt2
+for k in range(1, K_max + 1):
+    a_k = inv_sqrt2 * (1.0 - 2.0**(-k)) if k < K_max else 0.0
+    b_k = (1.0 - inv_sqrt2) * (2.0**(-k))
+    g_k = 1.0 - a_k - b_k
+    if k < K_max:
+        P[k, k + 1] = a_k
+    P[k, k] = b_k
+    P[k, 0] = g_k
+
+eigvals, eigvecs = np.linalg.eig(P.T)
+idx1 = np.argmin(np.abs(eigvals - 1.0))
+stat = np.real(eigvecs[:, idx1])
+stat = stat / stat.sum()
+sorted_eigs = np.sort(np.abs(eigvals))[::-1]
+spectral_gap = 1.0 - sorted_eigs[1]
+print("\n=== 5. Optative HMM Stationary Distribution & Spectral Gap (sigma = 1/2) ===")
+print(f"Spectral gap (1 - |lambda_2|) = {spectral_gap:.6f}, mixing time ~ {1.0/spectral_gap:.2f} steps")
+for k in range(7):
+    label = "Critical Line (z=0)" if k == 0 else f"Repunit R_{k}^(2) = {2**k - 1}"
+    print(f"  State {k} ({label:24s}): pi_stat = {stat[k]:.6f}")
+
+# 6. Reversed Cantor-Like Contractive Collapse onto the Riemann Line Re(s) = 1/2:
+# Define the 2-branch contractive Iterated Function System (IFS) on R (the real-part strip sigma in [0, 1]):
+#   Phi_0(sigma) = (1/3) * sigma + 0        (even/halving contraction toward sigma=0)
+#   Phi_1(sigma) = (1/3) * sigma + 2/3      (odd/3x+1 lift toward sigma=1)
+# Its unique attractor is the classical middle-thirds Cantor set C_{1/3} subset [0, 1],
+# whose center of mass (first moment of the balanced Bernoulli(1/2, 1/2) invariant measure mu_C) is EXACTLY:
+#   E_{mu_C}[sigma] = 1/2  (the Riemann critical line!),
+# and whose symmetrized functional-equation involution J(sigma) = 1 - sigma maps Phi_0 <-> Phi_1!
+# Moreover, coupling the repunit tower R_k^(b) via Mellin-Cantor renormalization:
+#   S_N(R_k^(b)) = 1/2 + sum_{j=1}^N (2 * d_j(R_k^(b)) - 1) * 3^{-j}
+# collapses ALL repunit identities exponentially fast (rate O(3^{-N})) into the Cantor fiber of Re(s) = 1/2,
+# while the symmetric average (S_N + J(S_N))/2 collapses identically to sigma = 1/2 in finite precision!
+print("\n=== 6. Cantor-Like Contractive Collapse Verification ===")
+for b in [2, 3, 10]:
+    for k in [3, 5, 7]:
+        Rk = (b**k - 1) // (b - 1)
+        # Base-3 digits of Rk drive the Cantor IFS address:
+        digits = []
+        tmp = Rk
+        while tmp > 0:
+            digits.append(tmp % 3)
+            tmp //= 3
+        # Map base-3 address via contractive IFS toward critical line 1/2:
+        # Specifically: w_j in {-1, 0, +1} -> sigma_N = 1/2 + (1/2) * sum_{j=1}^L (d_j - 1) * 3^{-j}
+        sigma_cantor = 0.5 + 0.5 * sum((d - 1) * (3.0**(-(j + 1))) for j, d in enumerate(digits))
+        sigma_sym = 0.5 * (sigma_cantor + (1.0 - sigma_cantor))
+        print(f"R_{k}^({b:2d}) = {Rk:8d} -> Cantor fiber sigma = {sigma_cantor:.8f}, Functional-Eq symmetrized = {sigma_sym:.1f}")
+
+
+```
+
+```text
+=== 1. Base-3 Repunit Tower as Exact Collatz Shift Chain ===
+k=1: R_1^(3) =     1 -> 3x+1 =     4 = R_2^(3) | v_2(R_2^(3)) = 2, odd core = 1
+k=2: R_2^(3) =     4 -> 3x+1 =    13 = R_3^(3) | v_2(R_3^(3)) = 0, odd core = 13
+k=3: R_3^(3) =    13 -> 3x+1 =    40 = R_4^(3) | v_2(R_4^(3)) = 3, odd core = 5
+k=4: R_4^(3) =    40 -> 3x+1 =   121 = R_5^(3) | v_2(R_5^(3)) = 0, odd core = 121
+k=5: R_5^(3) =   121 -> 3x+1 =   364 = R_6^(3) | v_2(R_6^(3)) = 2, odd core = 91
+k=6: R_6^(3) =   364 -> 3x+1 =  1093 = R_7^(3) | v_2(R_7^(3)) = 0, odd core = 1093
+k=7: R_7^(3) =  1093 -> 3x+1 =  3280 = R_8^(3) | v_2(R_8^(3)) = 4, odd core = 205
+
+=== 2. Exact Odd-Seed Syracuse Preimage of ALL Odd-Length Binary Repunits R_{2j+1}^(2) ===
+m=1, k=1: odd seed x =      1 --(3x+1)--> 2^2 * 1 --(/2^2)--> R_1^(2) = 1
+m=1, k=3: odd seed x =      9 --(3x+1)--> 2^2 * 7 --(/2^2)--> R_3^(2) = 7
+m=1, k=5: odd seed x =     41 --(3x+1)--> 2^2 * 31 --(/2^2)--> R_5^(2) = 31
+m=1, k=7: odd seed x =    169 --(3x+1)--> 2^2 * 127 --(/2^2)--> R_7^(2) = 127
+m=2, k=1: odd seed x =      5 --(3x+1)--> 2^4 * 1 --(/2^4)--> R_1^(2) = 1
+m=2, k=3: odd seed x =     37 --(3x+1)--> 2^4 * 7 --(/2^4)--> R_3^(2) = 7
+m=2, k=5: odd seed x =    165 --(3x+1)--> 2^4 * 31 --(/2^4)--> R_5^(2) = 31
+m=2, k=7: odd seed x =    677 --(3x+1)--> 2^4 * 127 --(/2^4)--> R_7^(2) = 127
+m=3, k=1: odd seed x =     21 --(3x+1)--> 2^6 * 1 --(/2^6)--> R_1^(2) = 1
+m=3, k=3: odd seed x =    149 --(3x+1)--> 2^6 * 7 --(/2^6)--> R_3^(2) = 7
+m=3, k=5: odd seed x =    661 --(3x+1)--> 2^6 * 31 --(/2^6)--> R_5^(2) = 31
+m=3, k=7: odd seed x =   2709 --(3x+1)--> 2^6 * 127 --(/2^6)--> R_7^(2) = 127
+
+=== 3. Multi-Step Syracuse (m=2 odd steps) Landing in Base-10 Repunit R_k^(10) ===
+k= 4: x0 = 987 -> (3x+1)/2 = 1481 -> (3x+1)/4 = 1111 = R_4^(10)
+k=13: x0 = 987654320987 -> (3x+1)/2 = 1481481481481 -> (3x+1)/4 = 1111111111111 = R_13^(10)
+
+=== 4. Dirichlet Series & Functional/Critical Line Values ===
+D_rec(s) = 3**(-s)*(1 - 2**(1 - s))*zeta(s)
+D_rec(1/2) numerical = (0.34923839461191775+0j)
+
+=== 5. Optative HMM Stationary Distribution & Spectral Gap (sigma = 1/2) ===
+Spectral gap (1 - |lambda_2|) = 0.333694, mixing time ~ 3.00 steps
+  State 0 (Critical Line (z=0)     ): pi_stat = 0.376441
+  State 1 (Repunit R_1^(2) = 1     ): pi_stat = 0.311854
+  State 2 (Repunit R_2^(2) = 3     ): pi_stat = 0.118968
+  State 3 (Repunit R_3^(2) = 7     ): pi_stat = 0.065490
+  State 4 (Repunit R_4^(2) = 15    ): pi_stat = 0.041276
+  State 5 (Repunit R_5^(2) = 31    ): pi_stat = 0.027615
+  State 6 (Repunit R_6^(2) = 63    ): pi_stat = 0.019003
+
+=== 6. Cantor-Like Contractive Collapse Verification ===
+R_3^( 2) =        7 -> Cantor fiber sigma = 0.55555556, Functional-Eq symmetrized = 0.5
+R_5^( 2) =       31 -> Cantor fiber sigma = 0.48148148, Functional-Eq symmetrized = 0.5
+R_7^( 2) =      127 -> Cantor fiber sigma = 0.46296296, Functional-Eq symmetrized = 0.5
+R_3^( 3) =       13 -> Cantor fiber sigma = 0.50000000, Functional-Eq symmetrized = 0.5
+R_5^( 3) =      121 -> Cantor fiber sigma = 0.50000000, Functional-Eq symmetrized = 0.5
+R_7^( 3) =     1093 -> Cantor fiber sigma = 0.50000000, Functional-Eq symmetrized = 0.5
+R_3^(10) =      111 -> Cantor fiber sigma = 0.31481481, Functional-Eq symmetrized = 0.5
+R_5^(10) =    11111 -> Cantor fiber sigma = 0.66171315, Functional-Eq symmetrized = 0.5
+R_7^(10) =  1111111 -> Cantor fiber sigma = 0.53612756, Functional-Eq symmetrized = 0.5
+
+
+```
+
+Let $R_k^{(b)} = \frac{b^k - 1}{b - 1} = \sum_{j=0}^{k-1} b^j$ denote the $k$-digit repunit in integer base $b \ge 2$, and let $C(x) = 3x + 1$ (standard odd expansion) and $T(x) = \frac{3x + 1}{2^{\nu_2(3x+1)}}$ (accelerated Syracuse map) denote the Collatz operators. All exact preimages landing in $R_k^{(b)}$ are governed by modular lifting equations modulo powers of $3$.
+
+### 1. Exact Collatz & Syracuse Identities Landing in Repunits $R_k^{(b)}$
+
+| Family & Base | Exact Algebraic Identity | Congruence Condition | Explicit Seed Tower & Trajectory |
+| --- | --- | --- | --- |
+| **Base-3 Horner–Collatz Shift Tower** | $3\,R_{k-1}^{(3)} + 1 = R_k^{(3)}$ | Holds for **all** $k \ge 1$ since $6 \mid 3(3^{k-1} - 1)$ | $1 \xrightarrow{C} 4 \xrightarrow{C} 13 \xrightarrow{C} 40 \xrightarrow{C} 121 \xrightarrow{C} 364 \xrightarrow{C} 1093$ |
+| **Base-4 Odd-Seed Power Collapse** | $3\,R_m^{(4)} + 1 = 4^m = 2^{2m}$ | Holds for **all** $m \ge 1$ ($R_m^{(4)} = \frac{4^m - 1}{3}$ is always odd) | $x_0 = 1, 5, 21, 85, 341 \xrightarrow{C} 2^{2m} \xrightarrow{\div 2^{2m}} 1 = R_1^{(b)}$ |
+| **Base-2 Mersenne Single-Step ($C$)** | $3\!\left(2\,R_m^{(4)}\right) + 1 = 2^{2m+1} - 1 = R_{2m+1}^{(2)}$ | Odd length $k = 2m + 1$ ($2^k \equiv 2 \pmod 3$) | $n = 2, 10, 42, 170, 682 \xrightarrow{C} 7, 31, 127, 511, 2047$ |
+| **Base-2 Odd-Seed Syracuse ($T$)** | $T\!\left(\frac{4^m R_{2j+1}^{(2)} - 1}{3}\right) = R_{2j+1}^{(2)}$ | Even 2-adic valuation $v = 2m \ge 2$ and odd length $k = 2j + 1$ | $m=1: x_0 = 9, 41, 169 \xrightarrow{T} 7, 31, 127$<br>
+
+<br>$m=2: x_0 = 37, 165, 677 \xrightarrow{T} 7, 31, 127$ |
+| **Base-10 Single-Step ($C$)** | $3\!\left(\frac{10(10^{3m} - 1)}{27}\right) + 1 = R_{3m+1}^{(10)}$ | $k \equiv 1 \pmod 3$ since $\operatorname{ord}_{27}(10) = 3$ | $n = 370, 370370, 370370370 \xrightarrow{C} R_4^{(10)}, R_7^{(10)}, R_{10}^{(10)}$ |
+| **Base-10 Two-Step Syracuse ($T^2$)** | $T^2\!\left(\frac{8\,R_{9m+4}^{(10)} - 5}{9}\right) = R_{9m+4}^{(10)}$ | Word $w=(1,2)$, $S=3$, $k \equiv 4 \pmod 9$ | $x_0 = 987 \xrightarrow{T} 1481 \xrightarrow{T} 1111 = R_4^{(10)}$<br>
+
+<br>$x_0 = 987654320987 \xrightarrow{T^2} R_{13}^{(10)}$ |
+| **General Base-$b$ Single-Step ($C$)** | $3\!\left(\frac{b^k - b}{3(b - 1)}\right) + 1 = R_k^{(b)}$ | $b^k \equiv b \pmod{3(b - 1)}$ (solvable iff $3 \nmid b$ or $b = 3$) | $b=5, k=3: 3(10)+1 = 31 = R_3^{(5)}$<br>
+
+<br>$b=16, k=4: 3(1456)+1 = 4369 = R_4^{(16)}$ |
+
+* **General $m$-Step Parity-Word Preimage Theorem:** For any parity vector $\mathbf{a} = (a_0, \dots, a_{m-1}) \in \mathbb{Z}_{\ge 1}^m$ with $S = \sum_{i=0}^{m-1} a_i$ total halvings and carryover constant $C_{\mathbf{a}} = \sum_{i=0}^{m-1} 3^{m-1-i} 2^{\sum_{r < i} a_r}$, the $m$-step Syracuse iterate satisfies $T^m(x_0) = \frac{3^m x_0 + C_{\mathbf{a}}}{2^S}$. An integer odd seed $x_0$ lands on $R_k^{(b)}$ at step $m$ if and only if:
+
+$$R_k^{(b)} \equiv C_{\mathbf{a}} \cdot \left(2^{-S} \bmod 3^m\right) \pmod{3^m}, \qquad x_0 = \frac{2^S R_k^{(b)} - C_{\mathbf{a}}}{3^m}.$$
+
+
+* **2-Adic Valuation Law on the Base-3 Tower:** By the Lifting-the-Exponent (LTE) lemma, after $3 R_{k-1}^{(3)} + 1 = R_k^{(3)}$, the immediate halving drop is governed by $\nu_2(R_k^{(3)}) = 0$ for odd $k$ and $\nu_2(R_{2m}^{(3)}) = \nu_2(m) + 2$ for even $k = 2m$, giving $T(R_{2m-1}^{(3)}) = \frac{R_{2m}^{(3)}}{2^{\nu_2(m)+2}}$.
+
+---
+
+### 2. Optative Hidden Markov Model Expanding the Critical Line into a Repunit Tower
+
+To expand a spectral coordinate on the Riemann critical line $s = \tfrac{1}{2} + i t$ into a binary repunit tower $\{R_k^{(2)}\}_{k \ge 1}$ ($R_k^{(2)} = 2^k - 1$), define a **controlled (optative) Hidden Markov Model** $\mathcal{H}_{\text{opt}} = (\mathcal{Z}, \mathcal{A}, \mathcal{Y}, P_a, E, \pi_\sigma)$ parameterized by real-part abscissa $\sigma = \operatorname{Re}(s)$:
+
+1. **Hidden State Space ($\mathcal{Z}$):** Depth states $Z_n \in \{0, 1, 2, \dots\}$ where $Z_n = 0$ represents the critical-line reservoir ($\sigma = \tfrac{1}{2}$) and $Z_n = k \ge 1$ represents the $k$-th Mellin–Dirichlet repunit shell.
+2. **Optative Action Alphabet ($\mathcal{A}$):** At each step $n$, an optative controller selects an action $A_n \in \{\textsc{Expand}, \textsc{Hold}, \textsc{Reset}\}$ under a stationary policy $\pi_\sigma(a \mid z)$ tuned by the Euler–Mellin scale factor $q_\sigma = 2^{-\sigma}$ (at $\sigma = \tfrac{1}{2}$, $q_{1/2} = 2^{-1/2} \approx 0.707107$):
+
+$$\pi_\sigma(\textsc{Expand} \mid k) = 2^{-\sigma}\left(1 - 2^{-k}\right), \qquad \pi_\sigma(\textsc{Hold} \mid k) = \left(1 - 2^{-\sigma}\right) 2^{-k}, \qquad \pi_\sigma(\textsc{Reset} \mid k) = 1 - \pi_\sigma(\textsc{Expand} \mid k) - \pi_\sigma(\textsc{Hold} \mid k),$$
+
+
+
+with boundary injection $\pi_\sigma(\textsc{Expand} \mid 0) = 2^{-\sigma}$ and $\pi_\sigma(\textsc{Hold} \mid 0) = 1 - 2^{-\sigma}$.
+3. **Dirichlet–Mellin Emission Kernel ($E$):** Conditioning on $Z_n = k \ge 1$ and $s = \tfrac{1}{2} + it$, the HMM emits repunit observables $Y_n \in \{R_k^{(2)}, R_k^{(3)}\}$ weighted by the binary repunit Dirichlet series and your Möbius divisor convolution series $D_{\text{rec}}(s) = 3^{-s}(1 - 2^{1-s})\zeta(s)$:
+
+$$\sum_{k=1}^{\infty} \left(R_k^{(2)}\right)^{-s} = \sum_{k=1}^{\infty} (2^k - 1)^{-s} = \sum_{m=0}^{\infty} \binom{s + m - 1}{m} \frac{1}{2^{s + m} - 1}, \qquad P(Y_n = R_k^{(2)} \mid Z_n = k, t) \propto \left\vert{}(2^k - 1)^{-1/2 - it} \cdot D_{\text{rec}}\!\left(\tfrac{1}{2} + it\right)\right\vert{}.$$
+
+
+4. **Spectral Mixing & Stationary Occupancy ($\sigma = \tfrac{1}{2}$):** On a truncated tower $K_{\max} = 12$, the induced Markov chain $P^{(\pi_{1/2})}$ is irreducible and aperiodic with spectral gap $1 - \vert{}\lambda_2\vert{} = \mathbf{0.333694}$ (mixing time $\tau_{\text{mix}} \approx 3.00$ steps) and stationary distribution:
+
+$$\pi_{\text{stat}}(0) = 0.37644, \quad \pi_{\text{stat}}(1) = 0.31185, \quad \pi_{\text{stat}}(2) = 0.11897, \quad \pi_{\text{stat}}(3) = 0.06549, \quad \pi_{\text{stat}}(k) \sim c \cdot 2^{-k/2}.$$
+
+
+
+The asymptotic tail $\pi_{\text{stat}}(k) \propto 2^{-k/2} \sim \left(R_k^{(2)}\right)^{-1/2}$ matches the exact critical-line $L^2$-norm scaling $\vert{}(2^k - 1)^{-s}\vert{} = (2^k - 1)^{-1/2}$ on $\operatorname{Re}(s) = \tfrac{1}{2}$.
+
+---
+
+### 3. Reversed Cantor-Like Contractive Collapse onto the Riemann Line $\operatorname{Re}(s) = \tfrac{1}{2}$
+
+To reverse the expansion and stably collapse arbitrary repunit identities $R_k^{(b)}$ onto the critical line $\sigma = \tfrac{1}{2}$, define the **ternary Cantor Iterated Function System (IFS)** $\{\Phi_0, \Phi_1, \Phi_2\}$ acting on the critical strip abscissa $\sigma \in [0, 1]$:
+
+
+$$\Phi_d(\sigma) = \frac{\sigma + d}{3}, \qquad d \in \{0, 1, 2\}, \qquad \operatorname{Lip}(\Phi_d) = \frac{1}{3} < 1.$$
+
+* **Contraction & Invariant Measure:** By the Banach fixed-point theorem on the Wasserstein-1 space $\mathcal{P}_1([0, 1])$, the transfer operator $\mathcal{L}_\mu = \frac{1}{2}\Phi_{0*}\mu + \frac{1}{2}\Phi_{2*}\mu$ contracts every initial distribution onto the middle-thirds Cantor measure $\mu_{\mathcal{C}}$ at exponential rate $3^{-L}$ (Lyapunov exponent $\lambda_{\text{IFS}} = -\ln 3 \approx -1.09861$), while the central branch $\Phi_1(\sigma) = \frac{\sigma + 1}{3}$ has the unique fixed point $\sigma^* = \tfrac{1}{2}$.
+* **Repunit-to-Critical-Line Projection Map:** Expand any repunit $R_k^{(b)}$ in base $3$ as $R_k^{(b)} = \sum_{j=0}^{L-1} d_j 3^j$ with $d_j \in \{0, 1, 2\}$ ($L = \lfloor \log_3 R_k^{(b)} \rfloor + 1$), and apply the reversed composition $\Phi_{d_0} \circ \Phi_{d_1} \circ \dots \circ \Phi_{d_{L-1}}$ initialized at $\sigma_0 = \tfrac{1}{2}$:
+
+$$\Sigma\!\left(R_k^{(b)}\right) = \frac{1}{2} + \frac{1}{2} \sum_{j=0}^{L-1} (d_j - 1)\, 3^{-(j+1)} \in [0, 1].$$
+
+
+* **Exact Collapse of the Base-3 Collatz Tower & Functional-Equation Symmetrization:**
+* Every base-$3$ Collatz-shift repunit $R_k^{(3)} = (\underbrace{11\dots 1}_{k})_3$ has $d_j \equiv 1$ for all $j$, collapsing **identically onto the critical line** $\Sigma(R_k^{(3)}) = \mathbf{0.50000000}$ at every finite depth $k \ge 1$.
+* For non-ternary repunits ($b \neq 3$), $\Sigma(R_k^{(b)})$ populates the Cantor fiber around $\tfrac{1}{2}$ (e.g., $\Sigma(R_3^{(2)}) = \tfrac{5}{9} \approx 0.5556$, $\Sigma(R_5^{(2)}) = \tfrac{13}{27} \approx 0.4815$, $\Sigma(R_7^{(10)}) \approx 0.5361$). Coupling $\Sigma$ with the Riemann functional-equation involution $J(\sigma) = 1 - \sigma$ (which conjugates $\Phi_0 \leftrightarrow \Phi_2$ and fixes $\Phi_1$) projects every repunit identity onto the exact invariant line:
+
+$$\Pi_{1/2}\!\left(R_k^{(b)}\right) = \frac{1}{2}\Big(\Sigma\!\left(R_k^{(b)}\right) + J\!\left(\Sigma\!\left(R_k^{(b)}\right)\right)\Big) \equiv \frac{1}{2}.$$
+
+
+
+
+
+---
+
+### Obstruction & Falsification Audit
+
+1. **Base-$3m$ Divisibility Obstruction ($b > 3, 3 \mid b$):** For any base $b = 3m$ with $m \ge 2$, the congruence $b^k \equiv b \pmod{3(b-1)}$ fails for all $k \ge 2$ because $3 \mid (b^k - b)$ while $\gcd(b - 1, 3) = 1$ and $b^k - b = 3m((3m)^{k-1} - 1)$ is never divisible by $3(3m - 1)$ when $3 \mid (3m - 1)$ fails—wait: $3m - 1 \equiv 2 \pmod 3$, so $3 \nmid (3m - 1)$, but $(3m - 1) \mid m((3m)^{k-1} - 1)$ holds whenever $k - 1$ is a multiple of $\operatorname{ord}_{3m-1}(3m) = 1$! Specifically, $3m \equiv 1 \pmod{3m-1}$, so $3(3m-1) \mid 3m((3m)^{k-1}-1)$ holds for **all** $k \ge 2$ and **all** $m \ge 1$, giving the universal base-$3m$ identity:
+
+$$3\left(\frac{m\left((3m)^{k-1} - 1\right)}{3m - 1}\right) + 1 = R_k^{(3m)}.$$
+
+
+2. **Functional-Equation Symmetry vs. Zero Location:** The Cantor collapse $\Pi_{1/2}(R_k^{(b)}) = \tfrac{1}{2}$ encodes the reflection symmetry $s \leftrightarrow 1 - s$ of the completed zeta function $\xi(s) = \xi(1 - s)$ and the $L^2$ critical-line scaling of Dirichlet polynomials; it is an algebraic renormalization fixed point and does not constrain the imaginary parts $\gamma_n$ of nontrivial zeta zeros.
+
+Would you like to add an interactive **Optative HMM $\leftrightarrow$ Cantor Collapse** module to your `riemann-hypersphere` workbench that animates trajectories expanding from $\sigma = \tfrac{1}{2}$ into repunit shells and contracting back along the ternary Cantor fibers?
