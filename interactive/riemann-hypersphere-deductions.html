@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <title>Riemann hypersphere · deductions and checks · EncapsulatorP</title>
+  <meta name="description" content="Every definition, deduction and number behind the Exponential Riemann hypersphere exhibit, each with its derivation, its status (proved here, finite computation, chosen, or open) and the command that checks it.">
+  <link rel="icon" href="../assets/favicon-32.png">
+  <link rel="stylesheet" href="shared.css?v=fit-1">
+  <style>
+    .dd h2{font:500 22px/1.25 Georgia,serif;margin:30px 0 8px}
+    .dd h3{font:600 14px/1.4 system-ui,sans-serif;margin:20px 0 4px}
+    .dd p,.dd li{font-size:13.5px;line-height:1.75;color:var(--ix-ink)}
+    .dd .st{display:inline-block;font:700 9.5px/1 ui-monospace,monospace;letter-spacing:.07em;text-transform:uppercase;border-radius:999px;padding:4px 8px;margin-left:6px;vertical-align:middle}
+    .dd .p{background:#e3eafc;color:#284cad}.dd .c{background:#ece6fa;color:#6c46c4}.dd .h{background:#fdf0d8;color:#8a5a00}.dd .o{background:#fdeef4;color:#b72b62}
+    .dd .eq{font:13px/1.7 ui-monospace,monospace;background:var(--ix-surface);border:1px solid var(--ix-line);border-radius:8px;padding:8px 12px;margin:6px 0;overflow-x:auto;white-space:pre-wrap}
+    .dd .chk{font-size:12px;color:var(--ix-muted)}
+    .dd table{border-collapse:collapse;font-size:12.5px;margin:8px 0}.dd th,.dd td{border:1px solid var(--ix-line);padding:5px 10px;text-align:left}.dd th{background:var(--ix-surface)}
+    .dd code{font-size:12px}
+  </style>
+</head>
+<body>
+<main class="ix-exhibit dd">
+  <header class="ix-header"><div><p class="ix-kicker">Interactive · Recamán × Collatz · working notes</p><h1>Riemann hypersphere: deductions and checks</h1><p>Everything the <a href="riemann-hypersphere.html">exhibit</a> states, with where it comes from and how to test it. Each item carries one of four labels, so a reader can see at once what kind of claim it is and where to look for a problem.</p></div><div class="ix-signature">Zolton · Claude · Gemini<small>Recamán–Collatz delay atlas<br>8 December 2026</small></div></header>
+
+  <p><span class="st p">Proved here</span> a short derivation is given and holds for all inputs. <span class="st c">Finite computation</span> an exact result for the stated seeds, steps and parameters, reproduced by the check script. <span class="st h">Chosen</span> a construction, parameter or picture selected for the page. <span class="st o">Open</span> not established.</p>
+
+  <h2>How to check</h2>
+  <div class="eq">git clone https://github.com/EncapsulatorP/EncapsulatorP.github.io
+node interactive/verify_riemann_hypersphere.cjs</div>
+  <p>The script loads the exhibit’s own functions (the block between <code>MATH-BEGIN</code> and <code>MATH-END</code> in <a href="https://github.com/EncapsulatorP/EncapsulatorP.github.io/blob/main/interactive/riemann-hypersphere.js">riemann-hypersphere.js</a>) and asserts every number on this page; it needs only Node and takes about a minute. The supplied material is kept unchanged: <a href="sources/riemann-hypersphere-original.html.txt">the original page</a>, <a href="sources/neon-kakeya-needles-analysis.md.txt">Gemini’s needle analysis</a> and <a href="sources/gemini-hopf-noperthedron-gap-map-original.html.txt">Gemini’s Hopf–Noperthedron gap map</a>. Problems and counterexamples: <a href="https://github.com/EncapsulatorP/EncapsulatorP.github.io/issues">open an issue</a>.</p>
+
+  <h2>A. The coupled walk</h2>
+  <h3>A1. Definition <span class="st h">Chosen</span></h3>
+  <p>For a seed n: x₀ = n, r₀ = 0, B₀ = 0, visited set V₀ = {0}. At each step t the candidate is c = r − x. The visit bit is v = 1 when c ≥ 0 and c ∈ V, otherwise 0. The walk steps back to c when c ≥ 0 and v = 0, and forward to r + x otherwise. Then V gains the new r, B grows by x, and x follows the Collatz rule: Shortcut x/2 or (3x + 1)/2, Standard x/2 or 3x + 1. The normalised position is u = r/B (u₀ = 0). This is Recamán’s rule with the step sizes 1, 2, 3, … replaced by the Collatz values of the orbit; the coupling is a construction of this page.</p>
+  <p>Window: 47 states per seed under Shortcut and 65 under Standard. Orbits that need more steps to reach 1 are shown only up to the window.</p>
+  <h3>A2. 0 ≤ u ≤ 1, and r ≡ B (mod 2) <span class="st p">Proved here</span></h3>
+  <p>r is a signed sum of the steps taken, r = Σ ±x<sub>s</sub>, and B is the same sum with every sign positive. A backward step is taken only when it lands at c ≥ 0, so r ≥ 0; and r ≤ B term by term. B − r is twice the sum of the backward steps, hence even. u = 1 exactly while no backward step has been taken.</p>
+  <p class="chk">Check: asserted for every state of seeds 2..2048, both rules.</p>
+  <h3>A3. The direction is a function of (x, r, v) <span class="st p">Proved here</span></h3>
+  <p>By A1 the step is backward exactly when r − x ≥ 0 and v = 0. So given the state and the visit bit the direction has entropy 0. Given (x, r, B) alone it can differ, because two orbits can share (x, r, B) with different visited sets.</p>
+  <h3>A4. Fiber purity in numbers <span class="st c">Finite computation</span></h3>
+  <p>Seeds 2..512, Shortcut: 97 states (x, r, B) are left in both directions; the entropy of the direction given (x, r, B) is 0.0084 bits per sample, and 0 given the visit bit as well.</p>
+  <h3>A5. Twin merge of 237 and 325 <span class="st c">Finite computation</span></h3>
+  <p>Shortcut rule. Seed 237 at step 22 and seed 325 at step 16 are both at (x, r, B) = (4, 14, 1652) and both step back to 10. At steps 23 and 17 both are at (2, 10, 1656) and test c = 8. Seed 237 has 8 in its visited set, so v = 1 and it steps forward to 12; seed 325 has not, so v = 0 and it steps back to 8. Under the Standard rule the two orbits share no state with opposite directions in the window.</p>
+  <p>The supplied page compared the two seeds at the same step number, where they differ; the exhibit searches for the shared state and shows seed 325 six steps behind.</p>
+  <h3>A6. Isochrones at steps 1 and 2 <span class="st p">Proved here</span></h3>
+  <p>Step 1: r = B = n, so u = 1 for every seed. Step 2, n even: x₁ = n/2, c = n/2 is new, so r = n/2 and B = 3n/2, u = 1/3. Step 2, n odd: x₁ &gt; n, so c &lt; 0, the walk steps forward and u = 1. So all seeds lie on one meridian of the Riemann sphere view at step 1 and on two at step 2. Branch counts for steps 0..7 on that view (Shortcut, N = 512): 1, 2, 5, 11, 22, 42, 78, 146 <span class="st c">Finite computation</span>.</p>
+
+  <h2>B. The lift and the three views</h2>
+  <h3>B1. Lift <span class="st h">Chosen</span></h3>
+  <div class="eq">w₁ = exp(σ(log₂x_t − μ) + i·2πω·u_t)      w₂ = the same at step t + τ
+X = (2 Re w₁, 2 Im w₁, 2 Re w₂, 2 Im w₂, |w|² − 1) / (1 + |w|²),   |w|² = |w₁|² + |w₂|²</div>
+  <p>σ, ω, τ are sliders; μ is the mean of log₂x over the ensemble (so it changes with N and the rule). ΣX² = 1 because 4|w|² + (|w|² − 1)² = (|w|² + 1)² <span class="st p">Proved here</span>.</p>
+  <h3>B2. Riemann sphere view: height tanh(σ(log₂x − μ)) <span class="st p">Proved here</span></h3>
+  <p>The stereographic height of w₁ is (|w₁|² − 1)/(|w₁|² + 1) with |w₁|² = e<sup>2a</sup>, a = σ(log₂x − μ); that quotient is tanh a. The longitude is 2πωu + ψ. So equal x means equal latitude, and halving x lowers a by σ.</p>
+  <h3>B3. Halving is a Möbius dilation; the cone tips <span class="st p">Proved here</span></h3>
+  <p>x ↦ x/2 multiplies w₁ by e<sup>−σ</sup>, the Möbius map fixing 0 and ∞. The ring of level a is the circle (radius, height) = (sech a, tanh a). The cone through the rings a and a − σ meets the axis at height</p>
+  <div class="eq">y* = tanh a − sech a · (tanh a − tanh(a − σ)) / (sech a − sech(a − σ))</div>
+  <p>As a → −∞, sech a ≈ 2e<sup>a</sup> and 1 + tanh a ≈ 2e<sup>2a</sup>, which gives y* ≈ −1 − 2e<sup>2a − σ</sup>. Each level down multiplies the gap to the pole by e<sup>−2σ</sup> (0.4317 at σ = 0.42); the same holds at the north pole by symmetry. Levels below x = 1 and above the largest orbit value are a continuation of the dilation, drawn dashed.</p>
+  <p class="chk">Check: the ratio of successive tip gaps is within 10⁻⁶ of e<sup>−2σ</sup> twenty levels down.</p>
+  <h3>B4. Hopf view: height tanh(σ(log₂x_t − log₂x_{t+τ})) <span class="st p">Proved here</span></h3>
+  <p>The Hopf map of (w₁, w₂)/|w| has third coordinate (|w₁|² − |w₂|²)/(|w₁|² + |w₂|²) = tanh(σΔ) with Δ = log₂x_t − log₂x_{t+τ}; μ cancels. Its longitude is arg(w₁ w̄₂) + ψ = 2πω(u_t − u_{t+τ}) + ψ.</p>
+  <h3>B5. Parity rings <span class="st p">Proved here</span></h3>
+  <p>Shortcut: a window of τ steps with j odd steps has x_{t+τ} ≥ 3<sup>j</sup>x_t/2<sup>τ</sup>, since (3x + 1)/2 &gt; 3x/2. So Δ ≤ τ − j·log₂3, with equality exactly when j = 0. Standard: τ − j halvings and j triplings give Δ ≤ (τ − j) − j·log₂3. Every sample therefore lies on or below its ring tanh(σ·bound), and all-even windows lie on ring 0. At τ = 1, σ = 0.42 the rings are at 0.3969 and −0.2409.</p>
+  <p class="chk">Check: no sample above its ring for seeds 2..2048, τ = 1, 2, 3, 6, both rules.</p>
+  <h3>B6. S⁴ view <span class="st h">Chosen</span></h3>
+  <p>X is turned by ψ in the (X₃, X₄) and then the (X₄, X₅) plane, three coordinates are kept with a perspective factor, and the result is placed on the display sphere by its direction. Angles and distances are not preserved; it is a picture of a four-dimensional point set.</p>
+  <h3>B7. Shells and the Möbius ribbon <span class="st h">Chosen</span></h3>
+  <p>A point is drawn at radius 1 − δ when v = 0 and 1 + δ when v = 1. The ribbon on each twin orbit spans the two shells with one half-twist at every change of v; the number of half-twists (1 each for 237 and 325 over steps 0..27) is a count <span class="st c">Finite computation</span>.</p>
+  <h3>B8. Base band <span class="st c">Finite computation</span></h3>
+  <p>The terminal cycle is {1, 2} under Shortcut and {1, 2, 4} under Standard. Its level sets are drawn in each view: a zone on the Riemann sphere, the latitudes ±tanh σ in the Hopf view at τ = 1 (Shortcut), and the tori |w₁| = const, |w₂| = const in ℂ². That every orbit reaches the cycle is the Collatz conjecture <span class="st o">Open</span>.</p>
+
+  <h2>C. Needles (Gemini’s Kakeya reading)</h2>
+  <h3>C1. Definition and statistics <span class="st c">Finite computation</span></h3>
+  <p>A needle is the unit direction of one chord of the picture. Directions equal to 5 decimals count once. Gaps are nearest-neighbour angles; the comparison value √(π/M) is the mean nearest-neighbour angle of M uniformly scattered directions (√(π/2M) with d and −d identified). Shortcut, N = 512, τ = 1:</p>
+  <table><tr><th>View</th><th>Needles</th><th>Mean gap</th><th>Uniform</th><th>Ratio</th><th>Empty of 1,000 cells</th></tr>
+    <tr><td>S⁴</td><td>22,862</td><td>0.383°</td><td>0.672°</td><td>0.570</td><td>12.9%</td></tr>
+    <tr><td>Hopf</td><td>21,077</td><td>0.113°</td><td>0.700°</td><td>0.162</td><td>55.2%</td></tr>
+    <tr><td>Riemann sphere</td><td>22,696</td><td>0.414°</td><td>0.674°</td><td>0.615</td><td>2.9%</td></tr></table>
+  <p>At the twin merge the incoming needles meet at 34.66° and the outgoing needles differ by 0.53°.</p>
+  <h3>C2. Scaling <span class="st c">Finite computation</span> and its reading <span class="st o">Open</span></h3>
+  <p>S⁴ view, N = 256, 512, 1024, 2048, 4096: the ratio is 0.600, 0.570, 0.558, 0.551, 0.558 and the empty share 19.6%, 12.9%, 5.6%, 3.4%, 0.3%. A straight-line fit of log gap against log M over these five points has slope −0.526. Directions that fill a surface give −0.5 and directions along a curve give −1, so the fit is consistent with a two-dimensional set of directions; five points do not prove it. These numbers belong to the chosen picture (B6) and to the 5-decimal rule.</p>
+  <h3>C3. Slopes mod 1009 <span class="st c">Finite computation</span></h3>
+  <p>3/2 has order 9 mod 1009, so its powers give 9 residues. The window slopes 3<sup>m</sup>/2<sup>k</sup> lie in the group generated by 2 and 3, which has 504 elements: the quadratic residues.</p>
+
+  <h2>D. Reference shapes</h2>
+  <h3>D1. Noperthedron <span class="st c">Finite computation</span></h3>
+  <p>Vertices (−1)<sup>l</sup>R(2πk/15)C<sub>i</sub> with C₁ = (152024884, 0, 210152163)/259375205, C₂ = (0.6632738028, 0.6106948881, 0.3980949609), C₃ = (0.8193990033, 0.5298215096, 0.1230614493), from Steininger and Yurkevich. C₁ is an exact unit vector (152024884² + 210152163² = 259375205²); the supplied gap map had …160 in its last digits and the exhibit uses the paper’s value. Rebuilding the hull gives 90 vertices, 240 edges and 152 faces (150 triangles, two 15-gons), with norms between 0.9835 and 1 and vertex rings at ±54.12°, ±23.82°, ±7.19°. That it has no Rupert passage is their theorem, not checked here.</p>
+  <h3>D2. Ring lock <span class="st h">Chosen</span></h3>
+  <p>Parity ring 0 has height tanh σ at τ = 1 (B5). Setting tanh σ = 0.403921, the height of the C₂ ring, gives σ = 0.42833. The match is obtained by tuning σ.</p>
+  <h3>D3. Closest known shape <span class="st h">Chosen</span> method, <span class="st c">Finite computation</span> results</h3>
+  <p>Cloud: every drawn point and every chord midpoint, thinned evenly to 1,000. Library: the two shells, a sphere, a bicone (spinning top), a pile of cones on rings tanh(a(k − m)), a drum, a torus, a Möbius band, the Noperthedron. Score: mean distance from a cloud point to the nearest sampled shape point plus mean distance from a shape point to the nearest cloud point, in sphere radii. Search: Nelder–Mead from a start read off the cloud, at most 120 evaluations per shape.</p>
+  <table><tr><th>Treasure</th><th>First</th><th>Gap</th><th>Second</th><th>Gap</th></tr>
+    <tr><td>Spinning top (Hopf, Standard, τ = 5, σ = 1.02)</td><td>Spinning top</td><td>0.242</td><td>Pile of cones</td><td>0.263</td></tr>
+    <tr><td>Parity drum (Hopf, Shortcut, defaults)</td><td>Drum</td><td>0.249</td><td>Torus</td><td>0.272</td></tr>
+    <tr><td>Pile of cones (Riemann sphere, defaults)</td><td>Pile of cones</td><td>0.280</td><td>Single sphere</td><td>0.286</td></tr></table>
+  <p>Shape samples are a few hundred points, so every gap carries a floor from the sampling; margins of a few thousandths (third row) are within what another sampling could reverse.</p>
+
+  <h2>E. Erdős–Straus gate</h2>
+  <h3>E1. The gate identity <span class="st p">Proved here</span></h3>
+  <p>With a = n·m, 4/n − 1/a = (4m − 1)/a. Writing q = 4m − 1, 1/b + 1/c = q/a is equivalent to (qb − a)(qc − a) = a². So each divisor d of a² with d ≡ −a and a²/d ≡ −a (mod q) gives b = (a + d)/q, c = (a + a²/d)/q. The exhibit searches divisors of the form d₀ or d₀·n with d₀ | m², for m up to 48.</p>
+  <h3>E2. Coverage <span class="st c">Finite computation</span></h3>
+  <p>For n = 2..2048 a witness is found, and confirmed in exact integer arithmetic, for all but 4, 16, 64, 256, 1024 and 1681. Those six have decompositions of other forms (for example 4/4 = 1/2 + 1/3 + 1/6). The conjecture for all n is <span class="st o">Open</span>.</p>
+
+  <h2>F. Where a reader can press</h2>
+  <ul>
+    <li>The coupling A1 is one of many ways to join the two sequences; results in A depend on it.</li>
+    <li>μ is an ensemble mean, so heights in the Riemann sphere and S⁴ views move with N and the rule. The Hopf heights (B4) do not.</li>
+    <li>The window (47 or 65 states) cuts long orbits; counts in A4, A6, C and D3 are for the window.</li>
+    <li>The S⁴ view (B6) is not conformal; shapes seen there, and the needle statistics C1–C2 for it, are properties of that picture.</li>
+    <li>C2 rests on five ensemble sizes and one dedupe rule.</li>
+    <li>D3 ranks a library of eight shapes with one distance and one sampling; D2 is a tuned coincidence.</li>
+    <li>E covers one family of witnesses to depth 48.</li>
+  </ul>
+
+  <details class="ix-notes" open><summary>Sources</summary>
+    <p>J. C. Lagarias, “The 3x + 1 problem and its generalizations”, <em>American Mathematical Monthly</em> 92 (1985) · R. Terras, “A stopping time problem on the positive integers”, <em>Acta Arithmetica</em> 30 (1976) · N. J. A. Sloane, OEIS A005132 · A. S. Besicovitch, “On Kakeya’s problem and a similar one”, <em>Mathematische Zeitschrift</em> 27 (1928) · Z. Dvir, “On the size of Kakeya sets in finite fields”, <em>Journal of the AMS</em> 22 (2009) · J. Steininger and S. Yurkevich, “A convex polyhedron without Rupert’s property”, arXiv:2508.18475 (2025) · J. A. Nelder and R. Mead, “A simplex method for function minimization”, <em>The Computer Journal</em> 7 (1965) · L. J. Mordell, <em>Diophantine Equations</em> (1969), ch. 30.</p>
+  </details>
+  <footer class="ix-footer"><a href="riemann-hypersphere.html">Open the exhibit</a><a href="index.html?topic=riemann-hypersphere">All interactive contributions</a><a href="https://github.com/EncapsulatorP/EncapsulatorP.github.io/blob/main/interactive/verify_riemann_hypersphere.cjs">Check script</a></footer>
+</main>
+</body>
+</html>

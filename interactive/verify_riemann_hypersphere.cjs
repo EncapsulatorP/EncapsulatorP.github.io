@@ -3,7 +3,7 @@ const assert = require('assert'), fs = require('fs'), path = require('path');
 const src = fs.readFileSync(path.join(__dirname, 'riemann-hypersphere.js'), 'utf8');
 const math = src.slice(src.indexOf('/*MATH-BEGIN*/'), src.indexOf('/*MATH-END*/'));
 const M = {};
-new Function('M', math + ';Object.assign(M,{getErdosStrausWitness,verifyWitness,computeRawOrbit,embedPointOnHypersphere,findTwinMerge,ensembleStats,needleField,needleAngle});')(M);
+new Function('M', math + ';Object.assign(M,{getErdosStrausWitness,verifyWitness,computeRawOrbit,embedPointOnHypersphere,findTwinMerge,ensembleStats,needleField,needleAngle,noperthedron,ensembleCloud,fitShapes,TREASURES});')(M);
 const steps = rule => (rule === 'shortcut' ? 46 : 64), LOG2_3 = Math.log2(3);
 
 // twin merge: 237 at t = 23 and 325 at t = 17 share (x, r, B) = (2, 10, 1656) and leave on different shells
@@ -83,4 +83,30 @@ assert.strictEqual(M.needleAngle(tp(A, 23), tp(A, 24), tp(B, 17), tp(B, 18)).toF
   const squares = new Set(); for (let i = 1; i < p; i++) squares.add(i * i % p);
   assert.strictEqual(G.size, 504); assert.ok([...G].every(g => squares.has(g))); }
 
-console.log('merge 237@23 = 325@17 at (2, 10, 1656) | 97 two-way states, H = ' + stats.hBase.toFixed(4) + ' -> 0 | parity rings hold to N = 2048 | branches ' + counts.join(' ') + ' | ' + (2047 - noHit.length) + ' exact 4/n witnesses | ' + f.unique + ' needles, gap ratio ' + f.ratio.toFixed(3) + ', exponent ' + (sxy / sxx).toFixed(3) + '\nALL OK');
+// walk invariants: 0 <= r <= B and r = B (mod 2); u = 1 at step 1; at step 2, u = 1/3 for even seeds and 1 for odd seeds
+for (const rule of ['shortcut', 'standard']) for (const tr of ensemble(rule, 2048)) {
+  for (const st of tr) assert.ok(st.r >= 0 && st.r <= st.B && (st.B - st.r) % 2 === 0);
+  assert.strictEqual(tr[1].u, 1); assert.ok(Math.abs(tr[2].u - (tr[0].x % 2 ? 1 : 1 / 3)) < 1e-12);
+}
+// 237 and 325 also share (4, 14, 1652) one step before the merge, leaving the same way
+assert.deepStrictEqual([A[22].x, A[22].r, A[22].B, A[22].nextR, B[16].x, B[16].r, B[16].B, B[16].nextR], [4, 14, 1652, 10, 4, 14, 1652, 10]);
+// cone tips close on the pole by e^(-2 sigma) per level
+{ const sg = 0.42, tip = a => Math.tanh(a) - (Math.tanh(a) - Math.tanh(a - sg)) / (1 / Math.cosh(a) - 1 / Math.cosh(a - sg)) / Math.cosh(a);
+  const gap = a => -1 - tip(a); assert.ok(Math.abs(gap(-20 * sg - sg) / gap(-20 * sg) - Math.exp(-2 * sg)) < 1e-6); }
+// Noperthedron rebuilt from the paper's coordinates
+{ const N = M.noperthedron(), sizes = {}; N.faces.forEach(face => { sizes[face.length] = (sizes[face.length] || 0) + 1; });
+  assert.strictEqual(152024884n ** 2n + 210152163n ** 2n, 259375205n ** 2n);
+  assert.deepStrictEqual([N.verts.length, N.edges.length, N.faces.length, sizes[3], sizes[15]], [90, 240, 152, 150, 2]);
+  const norms = N.verts.map(v => Math.hypot(v[0], v[1], v[2]));
+  assert.deepStrictEqual([Math.min(...norms).toFixed(4), Math.max(...norms).toFixed(4)], ['0.9835', '1.0000']);
+  assert.deepStrictEqual([0, 30, 60].map(i => (Math.asin(N.verts[i][1] / norms[i]) * 180 / Math.PI).toFixed(2)), ['54.12', '23.82', '7.19']);
+  assert.strictEqual(Math.atanh(N.verts[30][1] / norms[30]).toFixed(5), '0.42833'); }
+// closest known shape for three treasures
+for (const [id, first, gap, second] of [['top', 'top', '0.242', 'pile'], ['drum', 'drum', '0.249', 'torus'], ['pile', 'pile', '0.280', 'sphere']]) {
+  const c = M.TREASURES.find(t => t.id === id).set, set = ensemble(c.rule, c.N); let sum = 0, n = 0; for (const tr of set) for (const st of tr) { sum += st.log2x; n++; }
+  const cloud = M.ensembleCloud(set, c.tau, { sigma: c.sigma, omega: c.omega, muX: sum / n, psi: c.psi, delta: c.delta, projMode: c.proj }, c.N <= 512 ? 2 : c.N <= 1024 ? 4 : 8, 1000);
+  const ranked = M.fitShapes(cloud, { delta: c.delta }, 120);
+  assert.deepStrictEqual([ranked[0].id, ranked[0].gap.toFixed(3), ranked[1].id], [first, gap, second], 'closest shape for ' + id);
+}
+
+console.log('merge 237@23 = 325@17 at (2, 10, 1656) | 97 two-way states, H = ' + stats.hBase.toFixed(4) + ' -> 0 | parity rings hold to N = 2048 | branches ' + counts.join(' ') + ' | ' + (2047 - noHit.length) + ' exact 4/n witnesses | ' + f.unique + ' needles, gap ratio ' + f.ratio.toFixed(3) + ', exponent ' + (sxy / sxx).toFixed(3) + ' | Noperthedron 90/240/152 | closest shapes: top, drum, pile\nALL OK');

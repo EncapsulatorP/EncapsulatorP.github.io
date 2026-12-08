@@ -9,7 +9,10 @@
    riemann-hypersphere-original.html.txt) plus the exact checks; verify_riemann_hypersphere.cjs runs them.
    Section 4b extracts the shapes (cone ladder, parity rings, base band, isochrones) by pushing level
    sets and time slices through the same embedding. The needle-field statistics follow Neon's Kakeya
-   analysis (sources/neon-kakeya-needles-analysis.md.txt). Local sources only; pauses when hidden. */
+   analysis (sources/neon-kakeya-needles-analysis.md.txt). The reference-shape library, the closest-shape
+   search and the treasures follow; the Noperthedron comes from Steininger and Yurkevich, arXiv:2508.18475,
+   and Gemini's gap map (sources/gemini-hopf-noperthedron-gap-map-original.html.txt).
+   Derivations and checks: riemann-hypersphere-deductions.html. Local sources only; pauses when hidden. */
 
 // ============================================================================
 // 1. MATH CORE  (functions between the MATH markers are the original ones)
@@ -336,6 +339,206 @@ function needleAngle(a0, a1, b0, b1) {
   const c = (u[0] * v[0] + u[1] * v[1] + u[2] * v[2]) / (Math.hypot(u[0], u[1], u[2]) * Math.hypot(v[0], v[1], v[2]));
   return Math.acos(Math.max(-1, Math.min(1, c))) * 180 / Math.PI;
 }
+// Reference shapes and the closest-shape search.
+// The Noperthedron of Steininger and Yurkevich (arXiv:2508.18475): the convex hull of the 90 points
+// (-1)^l R_z(2 pi k/15) C_i, i = 1..3, k = 0..14, l = 0, 1. Its axis is drawn along the polar (y) axis.
+const NOP_SEEDS = [
+  [152024884 / 259375205, 0, 210152163 / 259375205],
+  [0.6632738028, 0.6106948881, 0.3980949609],
+  [0.8193990033, 0.5298215096, 0.1230614493]
+];
+let nopCache = null;
+function noperthedron() {
+  if (nopCache) return nopCache;
+  const verts = [];
+  for (const c of NOP_SEEDS) for (let l = 0; l < 2; l++) for (let k = 0; k < 15; k++) {
+    const a = 2 * Math.PI * k / 15, s = l ? -1 : 1, ca = Math.cos(a), sa = Math.sin(a);
+    verts.push([s * (ca * c[0] - sa * c[1]), s * c[2], s * (sa * c[0] + ca * c[1])]);
+  }
+  // Faces by direct search: a plane through three vertices is a face plane when no vertex lies beyond it.
+  const n = verts.length, eps = 1e-9, planes = new Map();
+  for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) for (let k = j + 1; k < n; k++) {
+    const A = verts[i], B = verts[j], C = verts[k];
+    const ux = B[0] - A[0], uy = B[1] - A[1], uz = B[2] - A[2], vx = C[0] - A[0], vy = C[1] - A[1], vz = C[2] - A[2];
+    let nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
+    const len = Math.hypot(nx, ny, nz); if (len < 1e-12) continue;
+    nx /= len; ny /= len; nz /= len;
+    let d = nx * A[0] + ny * A[1] + nz * A[2];
+    if (d < 0) { nx = -nx; ny = -ny; nz = -nz; d = -d; }          // the origin is inside, so outward normals have d > 0
+    let face = true; const on = [];
+    for (let m = 0; m < n && face; m++) {
+      const s = nx * verts[m][0] + ny * verts[m][1] + nz * verts[m][2] - d;
+      if (s > eps) face = false; else if (s > -eps) on.push(m);
+    }
+    if (!face) continue;
+    const key = nx.toFixed(7) + ',' + ny.toFixed(7) + ',' + nz.toFixed(7);
+    if (!planes.has(key)) planes.set(key, { normal: [nx, ny, nz], on });
+  }
+  const faces = [], tris = [], edgeSet = new Set(), edges = [];
+  for (const { normal, on } of planes.values()) {
+    const c = [0, 0, 0]; for (const m of on) for (let q = 0; q < 3; q++) c[q] += verts[m][q] / on.length;
+    const e1 = [verts[on[0]][0] - c[0], verts[on[0]][1] - c[1], verts[on[0]][2] - c[2]];
+    const e2 = [normal[1] * e1[2] - normal[2] * e1[1], normal[2] * e1[0] - normal[0] * e1[2], normal[0] * e1[1] - normal[1] * e1[0]];
+    const ang = m => { const p = verts[m]; const w = [p[0] - c[0], p[1] - c[1], p[2] - c[2]]; return Math.atan2(w[0] * e2[0] + w[1] * e2[1] + w[2] * e2[2], w[0] * e1[0] + w[1] * e1[1] + w[2] * e1[2]); };
+    const poly = on.slice().sort((p, q) => ang(p) - ang(q));
+    faces.push(poly);
+    for (let q = 0; q < poly.length; q++) {
+      const a = poly[q], b = poly[(q + 1) % poly.length], key = a < b ? a + '_' + b : b + '_' + a;
+      if (!edgeSet.has(key)) { edgeSet.add(key); edges.push([a, b]); }
+      if (q >= 1 && q + 1 < poly.length) tris.push([poly[0], poly[q], poly[q + 1]]);
+    }
+  }
+  nopCache = { verts, faces, tris, edges };
+  return nopCache;
+}
+
+// A surface of revolution about the polar axis from its profile polyline [[r, y], ...].
+function revolve(profile, nProf, nAz, closedProfile) {
+  const cum = [0];
+  for (let i = 1; i < profile.length; i++) cum.push(cum[i - 1] + Math.hypot(profile[i][0] - profile[i - 1][0], profile[i][1] - profile[i - 1][1]));
+  const total = cum[cum.length - 1] || 1, pts = [], wire = [];
+  const at = s => { let i = 1; while (i < cum.length - 1 && cum[i] < s) i++; const u = (s - cum[i - 1]) / Math.max(1e-12, cum[i] - cum[i - 1]); return [profile[i - 1][0] + u * (profile[i][0] - profile[i - 1][0]), profile[i - 1][1] + u * (profile[i][1] - profile[i - 1][1])]; };
+  for (let i = 0; i < nProf; i++) {
+    const [r, y] = at(total * (i + 0.5) / nProf);
+    for (let j = 0; j < nAz; j++) { const a = 2 * Math.PI * (j + (i % 2) * 0.5) / nAz; pts.push(r * Math.cos(a), y, r * Math.sin(a)); }
+  }
+  const ringAt = (r, y) => { for (let j = 0; j < 48; j++) { const a = 2 * Math.PI * j / 48, b = 2 * Math.PI * (j + 1) / 48; wire.push([[r * Math.cos(a), y, r * Math.sin(a)], [r * Math.cos(b), y, r * Math.sin(b)]]); } };
+  const rings = closedProfile ? 8 : profile.length;
+  for (let i = 0; i < rings; i++) { const [r, y] = closedProfile ? at(total * i / rings) : profile[i]; if (r > 1e-6) ringAt(r, y); }
+  for (let j = 0; j < 12; j++) {
+    const a = 2 * Math.PI * j / 12, steps = closedProfile ? 32 : profile.length - 1;
+    for (let i = 0; i < steps; i++) {
+      const p = closedProfile ? at(total * i / steps) : profile[i], q = closedProfile ? at(total * (i + 1) / steps) : profile[i + 1];
+      wire.push([[p[0] * Math.cos(a), p[1], p[0] * Math.sin(a)], [q[0] * Math.cos(a), q[1], q[0] * Math.sin(a)]]);
+    }
+  }
+  return { pts: new Float32Array(pts), wire };
+}
+const arc = (R, n) => { const out = []; for (let i = 0; i <= n; i++) { const t = -Math.PI / 2 + Math.PI * i / n; out.push([R * Math.cos(t), R * Math.sin(t)]); } return out; };
+function joinShapes(a, b) { const pts = new Float32Array(a.pts.length + b.pts.length); pts.set(a.pts); pts.set(b.pts, a.pts.length); return { pts, wire: a.wire.concat(b.wire) }; }
+
+// The library. Each shape has a starting point, bounds and a builder returning sample points and a wireframe.
+// Lengths are in radii of the display sphere; angles in radians.
+const SHAPE_LIBRARY = [
+  { id: 'shells', name: 'ℤ₂ double shell', note: 'the two spheres every point lies on', names: [], x0: [], lo: [], hi: [],
+    build: (p, ctx) => joinShapes(revolve(arc(1 - ctx.delta, 24), 14, 22), revolve(arc(1 + ctx.delta, 24), 14, 22)) },
+  { id: 'sphere', name: 'Single sphere', note: 'one sphere of fitted radius', names: ['radius'], x0: [1], lo: [0.3], hi: [1.4],
+    build: p => revolve(arc(p[0], 24), 20, 32) },
+  { id: 'top', name: 'Spinning top (bicone)', note: 'two cones sharing a rim: the totem', names: ['rim height', 'rim radius', 'upper tip', 'lower tip'], x0: [0, 0.8, 0.8, -0.8], lo: [-0.9, 0.2, -0.2, -1.4], hi: [0.9, 1.3, 1.4, 0.2],
+    build: p => revolve([[0, p[2]], [p[1], p[0]], [0, p[3]]], 22, 28) },
+  { id: 'pile', name: 'Pile of cones', note: 'cones stacked on rings at heights tanh(a(k − m))', names: ['spacing a', 'offset m', 'radius'], x0: [0.5, 0, 1], lo: [0.15, -3, 0.5], hi: [1.6, 3, 1.4],
+    build: p => { const prof = []; for (let k = -5; k <= 5; k++) { const t = p[0] * (k - p[1]); prof.push([p[2] / Math.cosh(t), p[2] * Math.tanh(t)]); } return revolve(prof, 22, 28); } },
+  { id: 'drum', name: 'Drum (cylinder band)', note: 'a band between two parallel rings', names: ['radius', 'lower rim', 'upper rim'], x0: [0.85, -0.3, 0.3], lo: [0.2, -1.2, -1.2], hi: [1.3, 1.2, 1.2],
+    build: p => revolve([[p[0], Math.min(p[1], p[2])], [p[0], Math.max(p[1], p[2])]], 16, 40) },
+  { id: 'torus', name: 'Torus', note: 'a ring of circles about the polar axis', names: ['ring radius', 'tube radius', 'height'], x0: [0.6, 0.3, 0], lo: [0.2, 0.05, -1], hi: [1.2, 0.7, 1],
+    build: p => { const prof = []; for (let i = 0; i <= 32; i++) { const t = 2 * Math.PI * i / 32; prof.push([Math.max(0, p[0] + p[1] * Math.cos(t)), p[2] + p[1] * Math.sin(t)]); } return revolve(prof, 20, 32, true); } },
+  { id: 'mobius', name: 'Möbius band', note: 'a strip around the axis with one half-twist', names: ['ring radius', 'height', 'half-width', 'phase'], x0: [0.8, 0, 0.3, 0], lo: [0.2, -1, 0.05, -Math.PI], hi: [1.3, 1, 0.8, Math.PI],
+    build: p => {
+      const pts = [], wire = [], at = (th, s) => { const c = Math.cos(th), sn = Math.sin(th), h = (th - p[3]) / 2, w = s * p[2]; return [(p[0] + w * Math.cos(h)) * c, p[1] + w * Math.sin(h), (p[0] + w * Math.cos(h)) * sn]; };
+      for (let i = 0; i < 72; i++) for (let j = 0; j < 9; j++) pts.push(...at(p[3] + 2 * Math.PI * i / 72, -1 + j / 4));
+      for (let i = 0; i < 72; i++) { const a = p[3] + 2 * Math.PI * i / 72, b = p[3] + 2 * Math.PI * (i + 1) / 72; for (const s of [-1, 0, 1]) wire.push([at(a, s), at(b, s)]); if (i % 3 === 0) wire.push([at(a, -1), at(a, 1)]); }
+      return { pts: new Float32Array(pts), wire };
+    } },
+  { id: 'noperthedron', name: 'Noperthedron', note: 'Steininger–Yurkevich, 90 vertices, 152 faces', names: ['scale', 'turn about the axis'], x0: [1, 0], lo: [0.4, -Math.PI / 15], hi: [1.4, Math.PI / 15],
+    build: p => {
+      const N = noperthedron(), c = Math.cos(p[1]), s = Math.sin(p[1]), V = N.verts.map(v => [p[0] * (v[0] * c - v[2] * s), p[0] * v[1], p[0] * (v[0] * s + v[2] * c)]), pts = [];
+      for (const [a, b, d] of N.tris) for (const w of [[1 / 3, 1 / 3, 1 / 3], [2 / 3, 1 / 6, 1 / 6], [1 / 6, 2 / 3, 1 / 6], [1 / 6, 1 / 6, 2 / 3]]) for (let q = 0; q < 3; q++) pts.push(w[0] * V[a][q] + w[1] * V[b][q] + w[2] * V[d][q]);
+      return { pts: new Float32Array(pts), wire: N.edges.map(([a, b]) => [V[a], V[b]]) };
+    } }
+];
+
+// The point cloud of a view: every drawn orbit point and the midpoint of every chord, thinned evenly to maxPts.
+function ensembleCloud(orbits, tau, params, stride, maxPts) {
+  const all = [];
+  for (let idx = 0; idx < orbits.length; idx += stride) {
+    const traj = orbits[idx], L = traj.length - tau;
+    let prev = null;
+    for (let t = 0; t < L; t++) {
+      const e = embedPointOnHypersphere(traj[t], traj[t + tau], params);
+      all.push(e.px, e.py, e.pz);
+      if (prev) all.push((e.px + prev.px) / 2, (e.py + prev.py) / 2, (e.pz + prev.pz) / 2);
+      prev = e;
+    }
+  }
+  const n = all.length / 3, keep = Math.min(n, maxPts), out = new Float32Array(keep * 3);
+  for (let i = 0; i < keep; i++) { const j = Math.floor(i * n / keep); out[i * 3] = all[j * 3]; out[i * 3 + 1] = all[j * 3 + 1]; out[i * 3 + 2] = all[j * 3 + 2]; }
+  return out;
+}
+// Two-way mean gap (Chamfer distance): the mean distance from a cloud point to its nearest shape point,
+// plus the mean distance from a shape point to its nearest cloud point.
+function chamferGap(A, B) {
+  const nA = A.length / 3, nB = B.length / 3, minA = new Float32Array(nA).fill(Infinity), minB = new Float32Array(nB).fill(Infinity);
+  for (let i = 0; i < nA; i++) {
+    const x = A[i * 3], y = A[i * 3 + 1], z = A[i * 3 + 2]; let best = Infinity;
+    for (let j = 0; j < nB; j++) { const dx = B[j * 3] - x, dy = B[j * 3 + 1] - y, dz = B[j * 3 + 2] - z, d = dx * dx + dy * dy + dz * dz; if (d < best) best = d; if (d < minB[j]) minB[j] = d; }
+    minA[i] = best;
+  }
+  let a = 0, b = 0; for (let i = 0; i < nA; i++) a += Math.sqrt(minA[i]); for (let j = 0; j < nB; j++) b += Math.sqrt(minB[j]);
+  return { toShape: a / nA, toCloud: b / nB, gap: a / nA + b / nB };
+}
+// Nelder–Mead downhill simplex, one evaluation per step so a caller can draw every improvement.
+function* nelderMead(f, x0, lo, hi, maxEval) {
+  const n = x0.length, clamp = x => x.map((v, i) => Math.min(hi[i], Math.max(lo[i], v)));
+  let evals = 0; const F = x => { evals++; return f(x); };
+  if (!n) { yield { x: [], fx: F([]), evals }; return; }
+  let S = [clamp(x0)]; for (let i = 0; i < n; i++) { const v = x0.slice(); v[i] += 0.18 * (hi[i] - lo[i]) * (v[i] + 0.18 * (hi[i] - lo[i]) > hi[i] ? -1 : 1); S.push(clamp(v)); }
+  let fs = []; for (const s of S) { fs.push(F(s)); yield { x: S[fs.indexOf(Math.min(...fs))], fx: Math.min(...fs), evals }; }
+  while (evals < maxEval) {
+    const order = fs.map((v, i) => i).sort((p, q) => fs[p] - fs[q]); S = order.map(i => S[i]); fs = order.map(i => fs[i]);
+    if (fs[n] - fs[0] < 1e-5) break;
+    const c = new Array(n).fill(0); for (let i = 0; i < n; i++) for (let q = 0; q < n; q++) c[q] += S[i][q] / n;
+    const along = t => clamp(c.map((v, q) => v + t * (S[n][q] - v)));
+    const xr = along(-1), fr = F(xr);
+    if (fr < fs[0]) { const xe = along(-2), fe = F(xe); if (fe < fr) { S[n] = xe; fs[n] = fe; } else { S[n] = xr; fs[n] = fr; } }
+    else if (fr < fs[n - 1]) { S[n] = xr; fs[n] = fr; }
+    else {
+      const xc = along(fr < fs[n] ? -0.5 : 0.5), fc = F(xc);
+      if (fc < Math.min(fr, fs[n])) { S[n] = xc; fs[n] = fc; }
+      else for (let i = 1; i <= n; i++) { S[i] = clamp(S[i].map((v, q) => S[0][q] + 0.5 * (v - S[0][q]))); fs[i] = F(S[i]); }
+    }
+    const b = fs.indexOf(Math.min(...fs)); yield { x: S[b], fx: fs[b], evals };
+  }
+}
+// Starting values taken from the cloud, so each search begins near the data.
+function shapeStart(shape, cloud) {
+  const n = cloud.length / 3; let yMin = Infinity, yMax = -Infinity, rSum = 0, ySum = 0, rMax = 0, yAtMax = 0, RSum = 0;
+  for (let i = 0; i < n; i++) { const y = cloud[i * 3 + 1], r = Math.hypot(cloud[i * 3], cloud[i * 3 + 2]); yMin = Math.min(yMin, y); yMax = Math.max(yMax, y); rSum += r; ySum += y; RSum += Math.hypot(r, y); if (r > rMax) { rMax = r; yAtMax = y; } }
+  const x = shape.x0.slice();
+  if (shape.id === 'sphere') x[0] = RSum / n;
+  if (shape.id === 'top') { x[0] = yAtMax; x[1] = rMax; x[2] = yMax; x[3] = yMin; }
+  if (shape.id === 'drum') { x[0] = rSum / n; x[1] = yMin; x[2] = yMax; }
+  if (shape.id === 'torus') { x[0] = rSum / n; x[2] = ySum / n; }
+  if (shape.id === 'mobius') { x[0] = rSum / n; x[1] = ySum / n; x[2] = Math.max(0.1, (yMax - yMin) / 2); }
+  if (shape.id === 'noperthedron' || shape.id === 'pile') x[shape.id === 'pile' ? 2 : 0] = RSum / n;
+  return x.map((v, i) => Math.min(shape.hi[i], Math.max(shape.lo[i], v)));
+}
+// Fit every shape of the library to a cloud and rank them by their two-way mean gap.
+function fitShapes(cloud, ctx, maxEval) {
+  const out = [];
+  for (const shape of SHAPE_LIBRARY) {
+    let last = null;
+    for (const step of nelderMead(p => chamferGap(cloud, shape.build(p, ctx).pts).gap, shapeStart(shape, cloud), shape.lo, shape.hi, maxEval)) last = step;
+    out.push({ id: shape.id, name: shape.name, params: last.x, gap: last.fx, evals: last.evals });
+  }
+  return out.sort((a, b) => a.gap - b.gap);
+}
+// Treasures: named configurations worth opening first. Each one is only a set of control values.
+const TREASURES = [
+  { id: 'merge', name: 'Twin merge · 237 ⋈ 325', note: 'Two seeds in one state (2, 10, 1656), leaving on different shells.',
+    set: { proj: 's4', rule: 'shortcut', psi: 0.55, sigma: 0.42, omega: 2, delta: 0.11, tau: 1, N: 512, color: 'visit', t: 23, ribbon: true, ladder: true, base: true, iso: true, cam: [-0.52, 0.34] } },
+  { id: 'top', name: 'Spinning top', note: 'Hopf view, Standard rule, lag 5: the bands close into two cones on a shared rim.',
+    set: { proj: 'hopf', rule: 'standard', psi: 4.58, sigma: 1.02, omega: 2, delta: 0.24, tau: 5, N: 1024, color: 'visit', t: 24, ribbon: false, ladder: true, base: true, iso: false, cam: [-0.5, 0.22] } },
+  { id: 'pile', name: 'Pile of cones', note: 'Riemann sphere view: the x = 2ᵏ rings and the cones between them, tips closing on both poles.',
+    set: { proj: 's2', rule: 'shortcut', psi: 0.55, sigma: 0.42, omega: 2, delta: 0.11, tau: 1, N: 512, color: 'altitude', t: 23, ribbon: false, ladder: true, base: true, iso: false, cam: [-0.52, 0.18] } },
+  { id: 'drum', name: 'Parity drum', note: 'Hopf view, Shortcut rule: every window lies on or just below one of two parity rings.',
+    set: { proj: 'hopf', rule: 'shortcut', psi: 0.55, sigma: 0.42, omega: 2, delta: 0.11, tau: 1, N: 512, color: 'visit', t: 23, ribbon: false, ladder: true, base: true, iso: false, cam: [-0.52, 0.34] } },
+  { id: 'borealis', name: 'Borealis ribbons', note: 'The twin orbits as Möbius ribbons across wide shells, with the isochrone curtains of steps 0..7.',
+    set: { proj: 's4', rule: 'shortcut', psi: 2.2, sigma: 0.42, omega: 3, delta: 0.28, tau: 2, N: 512, color: 'twin', t: 23, ribbon: true, ladder: false, base: false, iso: true, cam: [-0.2, 0.5] } },
+  { id: 'nopert', name: 'Noperthedron ring lock', note: 'Hopf view with σ = artanh(0.403921) = 0.4283: parity ring 0 sits at the latitude of a Noperthedron vertex ring.',
+    set: { proj: 'hopf', rule: 'shortcut', psi: 0.55, sigma: 0.42833, omega: 2, delta: 0, tau: 1, N: 512, color: 'visit', t: 23, ribbon: false, ladder: true, base: false, iso: false, cam: [-0.52, 0.3], show: 'noperthedron' } },
+  { id: 'fan', name: 'Seed-meridian fan', note: 'Riemann sphere view: all seeds start on one meridian and split by parity, step by step.',
+    set: { proj: 's2', rule: 'shortcut', psi: 0.55, sigma: 0.6, omega: 1, delta: 0.11, tau: 1, N: 1024, color: 'altitude', t: 3, ribbon: false, ladder: false, base: false, iso: true, cam: [0.4, 0.3] } }
+];
 /*MATH-END*/
 
 // ============================================================================
@@ -365,19 +568,10 @@ const THEMES = {
     bg: '#ffffff', ink: '#18243a',
     v0: [40, 76, 173], v1: [224, 69, 127], a: [47, 143, 216], b: [238, 154, 18], m: [108, 70, 196],
     none: [148, 163, 184], mute: [148, 163, 184],
-    lad: [74, 48, 140], base: [226, 92, 40], iso: [24, 36, 58],
+    lad: [74, 48, 140], base: [226, 92, 40], iso: [24, 36, 58], fit: [176, 104, 0],
     ramp: [[40, 76, 173], [108, 70, 196], [224, 69, 127], [238, 154, 18]],
     aFront: 0.30, aBack: 0.10, grid: 'rgba(100,116,139,0.22)', gridEq: 'rgba(40,76,173,0.30)',
     glass: ['rgba(255,255,255,0.90)', 'rgba(243,244,255,0.72)', 'rgba(224,231,255,0.58)'], rim: 'rgba(108,70,196,0.20)'
-  },
-  neon: {
-    bg: '#0c0822', ink: '#eef0ff',
-    v0: [91, 147, 255], v1: [255, 79, 163], a: [56, 225, 255], b: [255, 179, 71], m: [192, 132, 252],
-    none: [125, 121, 184], mute: [110, 104, 170],
-    lad: [216, 200, 255], base: [255, 122, 69], iso: [255, 255, 255],
-    ramp: [[91, 147, 255], [167, 110, 255], [255, 79, 163], [255, 179, 71]],
-    aFront: 0.46, aBack: 0.14, grid: 'rgba(167,139,250,0.20)', gridEq: 'rgba(56,225,255,0.34)',
-    glass: ['rgba(124,92,255,0.16)', 'rgba(40,24,110,0.42)', 'rgba(14,8,44,0.62)'], rim: 'rgba(192,132,252,0.55)'
   }
 };
 const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
@@ -555,6 +749,8 @@ function buildGeometry() {
   geo.twins = [buildTwin(state.orbitA, 'a'), buildTwin(state.orbitB, 'b')];
   buildShapes();
   scheduleNeedles();
+  if (fitPending) { const show = fitPending; fitPending = false; startShapeFit(show); }
+  else if (fitRows || fitJob) clearFit('<p>The settings changed. Run the search again for this configuration.</p>');
   $('twistInfo').innerHTML =
     `Möbius ribbon half-twists (visit-bit flips, t = 0..${geo.twins[0].n - 1}): ` +
     `<b style="color:var(--a)">237 × ${geo.twins[0].flips}</b> · <b style="color:var(--b)">325 × ${geo.twins[1].flips}</b>`;
@@ -740,7 +936,7 @@ function drawShapes() {
       ctx.beginPath(); ctx.moveTo(a.sx, a.sy); ctx.lineTo(b.sx, b.sy); ctx.lineTo(c.sx, c.sy); ctx.lineTo(d.sx, d.sy); ctx.closePath(); ctx.fill();
     }
   }
-  for (const o of shapeObjs) {
+  for (const o of shapeObjs.concat(fitObjs)) {
     projectArray(o.segs, o.m * 2, o.sx, o.sy, o.sz);
     const bold = o.step !== undefined && o.step === state.twinStep;
     ctx.lineWidth = bold ? 2 : o.width;
@@ -898,7 +1094,7 @@ function drawSwarm() {
   const tf = Math.max(0, state.tHead), t0 = Math.floor(tf), u = tf - t0;
   const { sx, sy, sz, col } = geo;
   for (let k = 0; k < geo.pal.length; k++) {
-    ctx.fillStyle = rgba(state.colorMode === 'twin' ? T.m : geo.pal[k], state.theme === 'neon' ? 0.95 : 0.85);
+    ctx.fillStyle = rgba(state.colorMode === 'twin' ? T.m : geo.pal[k], 0.85);
     ctx.beginPath();
     for (let o = 0; o < geo.start.length; o++) {
       if (t0 >= geo.len[o] - 1) continue;
@@ -914,7 +1110,7 @@ function drawSwarm() {
 }
 
 function drawTwin(tw, selected) {
-  const T = THEMES[state.theme], C = T[tw.colorKey], neon = state.theme === 'neon';
+  const T = THEMES[state.theme], C = T[tw.colorKey];
   if (tw.n < 2) return [];
   projectArray(tw.A, tw.m, tw.sA, tw.sA.subarray(tw.m), tw.sA.subarray(tw.m * 2));
   projectArray(tw.B, tw.m, tw.sB, tw.sB.subarray(tw.m), tw.sB.subarray(tw.m * 2));
@@ -925,7 +1121,7 @@ function drawTwin(tw, selected) {
   if (state.ribbon && state.delta > 0.005) {
     for (let i = 0; i < tw.m - 1; i++) {
       const f = fade((az[i] + bz[i]) * 0.5);
-      ctx.fillStyle = rgba(C, (neon ? 0.20 : 0.12) * f);
+      ctx.fillStyle = rgba(C, 0.12 * f);
       ctx.beginPath();
       ctx.moveTo(ax[i], ay[i]); ctx.lineTo(ax[i + 1], ay[i + 1]);
       ctx.lineTo(bx[i + 1], by[i + 1]); ctx.lineTo(bx[i], by[i]);
@@ -941,7 +1137,7 @@ function drawTwin(tw, selected) {
   // Track: edge A of the ribbon, or straight chords between nodes when the ribbon is off.
   ctx.save();
   ctx.lineWidth = 2.6; ctx.lineCap = 'round';
-  ctx.shadowColor = rgba(C, neon ? 0.9 : 0.45); ctx.shadowBlur = neon ? 12 : 5;
+  ctx.shadowColor = rgba(C, 0.45); ctx.shadowBlur = 5;
   const step = (state.ribbon && state.delta > 0.005) ? 1 : SUB;
   for (let i = 0; i + step < tw.m; i += step) {
     ctx.strokeStyle = rgba(C, fade(az[i]));
@@ -969,11 +1165,6 @@ function renderFrame() {
   setCamera(width, height);
 
   ctx.fillStyle = T.bg; ctx.fillRect(0, 0, width, height);
-  if (state.theme === 'neon') {
-    const g = ctx.createRadialGradient(cam.cx, cam.cy, cam.R * 0.4, cam.cx, cam.cy, Math.max(width, height) * 0.75);
-    g.addColorStop(0, 'rgba(90,60,220,0.20)'); g.addColorStop(1, 'rgba(12,8,34,0)');
-    ctx.fillStyle = g; ctx.fillRect(0, 0, width, height);
-  }
 
   projectArray(geo.pos, geo.count, geo.sx, geo.sy, geo.sz);
 
@@ -1182,6 +1373,114 @@ function showNeedles(r) {
 }
 
 // ============================================================================
+// 6c. TREASURES AND THE CLOSEST-KNOWN-SHAPE SEARCH
+// ============================================================================
+let fitJob = null, fitRows = null, fitObjs = [], fitShown = null, fitPending = false;
+const FIT_COLORS = [[148, 163, 184], [100, 116, 139], [224, 69, 127], [108, 70, 196], [40, 76, 173], [47, 143, 216], [226, 92, 40], [176, 104, 0]];
+const fitCtx = () => ({ delta: state.delta });
+
+function syncControls() {
+  const set = (id, v) => { $(id).value = v; };
+  set('sliderPsi', state.psi); set('sliderSigma', state.sigma); set('sliderOmega', state.omega); set('sliderDelta', state.delta); set('sliderTau', state.tau);
+  set('selectN', state.ensembleN); set('selectColorMode', state.colorMode);
+  $('valPsi').textContent = state.psi.toFixed(2); $('valPsiDeg').textContent = Math.round(state.psi * 180 / Math.PI); $('hudPsi').textContent = state.psi.toFixed(2);
+  $('valSigma').textContent = String(+state.sigma.toFixed(4)); $('valOmega').textContent = state.omega.toFixed(1);
+  $('valDelta').textContent = state.delta.toFixed(2); $('hudDelta').textContent = state.delta.toFixed(2); $('valTau').textContent = state.tau;
+  document.querySelectorAll('.pill').forEach(b => b.classList.toggle('on', b.dataset.proj === state.projMode));
+  document.querySelectorAll('.rule-btn').forEach(b => b.classList.toggle('on', b.dataset.rule === state.rule));
+  document.querySelectorAll('[data-shape]').forEach(b => b.classList.toggle('on', state.shapes[b.dataset.shape]));
+  $('btnRibbon').classList.toggle('on', state.ribbon);
+}
+function applyTreasure(id) {
+  const tr = TREASURES.find(t => t.id === id); if (!tr) return;
+  const c = tr.set; setPlaying(false);
+  Object.assign(state, { projMode: c.proj, rule: c.rule, psi: c.psi, sigma: c.sigma, omega: c.omega, delta: c.delta, tau: c.tau, ensembleN: c.N, colorMode: c.color, ribbon: c.ribbon,
+    yaw: c.cam[0], pitch: c.cam[1], zoom: 1, vYaw: 0, vPitch: 0, align: true });
+  state.shapes = { ladder: c.ladder, base: c.base, iso: c.iso };
+  syncControls();
+  rebuildEnsembleData();
+  setTwinStep(Math.min(c.t, state.twinMax));
+  updateLegend();
+  $('treasureNote').textContent = tr.note;
+  fitPending = c.show || true;
+}
+
+function fitWire(shape, params) {
+  const T = THEMES[state.theme];
+  fitObjs = [makeObj(shape.build(params, fitCtx()).wire, { color: T.fit, alpha: 0.9, width: 1.3 })];
+  state.needsRender = true;
+}
+function clearFit(message) {
+  fitJob = null; fitRows = null; fitObjs = []; fitShown = null;
+  $('fitList').innerHTML = ''; $('fitInfo').innerHTML = message || '';
+  const cv = $('fitTrace'); cv.getContext('2d').clearRect(0, 0, cv.width, cv.height);
+  $('btnFit').textContent = 'Find closest shape';
+}
+function startShapeFit(showId) {
+  const stride = state.ensembleN <= 512 ? 2 : state.ensembleN <= 1024 ? 4 : 8;
+  const cloud = ensembleCloud(state.rawOrbits, state.tau, embedParams(), stride, 1000);
+  fitRows = SHAPE_LIBRARY.map((sh, i) => ({ i, id: sh.id, name: sh.name, note: sh.note, gap: null, params: null, trace: [] }));
+  fitJob = { cloud, i: 0, gen: null, showId: typeof showId === 'string' ? showId : null };
+  fitShown = null; $('btnFit').textContent = 'Searching…'; $('fitInfo').innerHTML = '';
+  wake();
+}
+function stepShapeFit() {
+  const job = fitJob; if (!job) return;
+  const t0 = performance.now(); let row = fitRows[job.i];
+  while (performance.now() - t0 < 9) {
+    const shape = SHAPE_LIBRARY[job.i]; row = fitRows[job.i];
+    if (!job.gen) job.gen = nelderMead(p => chamferGap(job.cloud, shape.build(p, fitCtx()).pts).gap, shapeStart(shape, job.cloud), shape.lo, shape.hi, 120);
+    const r = job.gen.next();
+    if (r.done) {
+      job.i++; job.gen = null;
+      if (job.i >= SHAPE_LIBRARY.length) { finishShapeFit(); return; }
+    } else { row.gap = r.value.fx; row.params = r.value.x; row.trace.push(r.value.fx); }
+  }
+  if (row.params) fitWire(SHAPE_LIBRARY[row.i], row.params);
+  drawFitPanel(row.id);
+}
+function finishShapeFit() {
+  const showId = fitJob.showId; fitJob = null;
+  const ranked = fitRows.slice().sort((a, b) => a.gap - b.gap);
+  $('btnFit').textContent = 'Search again';
+  showFit(showId || ranked[0].id);
+}
+function showFit(id) {
+  const row = fitRows.find(r => r.id === id); if (!row || !row.params) return;
+  fitShown = id;
+  const shape = SHAPE_LIBRARY[row.i], ranked = fitRows.slice().sort((a, b) => a.gap - b.gap), best = ranked[0];
+  fitWire(shape, row.params);
+  drawFitPanel(id);
+  const pars = shape.names.map((n, k) => `${n} <b class="mono">${row.params[k].toFixed(3)}</b>`).join(' · ');
+  $('fitInfo').innerHTML =
+    `<p>Closest of the ${SHAPE_LIBRARY.length} reference shapes: <b>${best.name}</b>, two-way mean gap <b class="mono">${best.gap.toFixed(3)}</b> sphere radii; next is ${ranked[1].name} at <b class="mono">${ranked[1].gap.toFixed(3)}</b>.</p>` +
+    `<p>Drawn in gold: <b>${row.name}</b> (${row.note})${pars ? '. Fitted: ' + pars : ''}.</p>`;
+}
+function drawFitPanel(activeId) {
+  const done = fitRows.filter(r => r.gap !== null), top = Math.max(0.001, ...done.map(r => r.gap));
+  const ranked = fitRows.slice().sort((a, b) => (a.gap === null) - (b.gap === null) || a.gap - b.gap);
+  $('fitList').innerHTML = ranked.map((r, k) => {
+    const c = FIT_COLORS[r.i], w = r.gap === null ? 0 : Math.round(100 * r.gap / top);
+    return `<button type="button" class="fit-row${r.id === activeId ? ' on' : ''}" data-fit="${r.id}"${r.gap === null ? ' disabled' : ''}>` +
+      `<span class="fit-name"><i style="background:${hex(c)}"></i>${r.gap === null ? '' : (k + 1) + '. '}${r.name}</span>` +
+      `<span class="fit-bar"><span style="width:${w}%;background:${hex(c)}"></span></span><span class="mono fit-gap">${r.gap === null ? '…' : r.gap.toFixed(3)}</span></button>`;
+  }).join('');
+  // Search trace: best gap so far against evaluations, one line per shape
+  const cv = $('fitTrace'), g = cv.getContext('2d'), W = cv.width, H = cv.height;
+  g.clearRect(0, 0, W, H);
+  let lo = Infinity, hi = 0; for (const r of fitRows) for (const v of r.trace) { if (v < lo) lo = v; if (v > hi) hi = v; }
+  if (!(hi > lo)) return;
+  for (const r of fitRows) {
+    if (r.trace.length < 2) continue;
+    g.strokeStyle = hex(FIT_COLORS[r.i]); g.lineWidth = r.id === activeId ? 3.2 : 1.4; g.globalAlpha = r.id === activeId ? 1 : 0.7;
+    g.beginPath(); let best = Infinity;
+    r.trace.forEach((v, k) => { best = Math.min(best, v); const x = 6 + (W - 12) * k / 120, y = H - 8 - (H - 16) * (best - lo) / (hi - lo); if (k) g.lineTo(x, y); else g.moveTo(x, y); });
+    g.stroke();
+  }
+  g.globalAlpha = 1;
+}
+
+// ============================================================================
 // 7. LOOP & EVENTS
 // ============================================================================
 function setTwinStep(t, fromPlay) {
@@ -1229,10 +1528,12 @@ function frame(ts) {
   if (state.geoDirty) { buildGeometry(); state.geoDirty = false; state.needsRender = true; }
   if (state.needsRender) { renderFrame(); state.needsRender = false; }
   stepNeedles();
+  stepShapeFit();
   raf = requestAnimationFrame(frame);
 }
 
 const geomChanged = () => { state.geoDirty = true; updateTwinInspectorUI(); };
+const leaveTreasure = () => { $('selectTreasure').value = ''; $('treasureNote').textContent = ''; };
 
 document.querySelectorAll('.pill').forEach(btn => btn.addEventListener('click', () => {
   document.querySelectorAll('.pill').forEach(b => b.classList.toggle('on', b === btn));
@@ -1252,7 +1553,7 @@ $('sliderPsi').addEventListener('input', e => {
   $('hudPsi').textContent = state.psi.toFixed(2);
   geomChanged();
 });
-$('sliderSigma').addEventListener('input', e => { state.sigma = parseFloat(e.target.value); $('valSigma').textContent = state.sigma.toFixed(2); geomChanged(); });
+$('sliderSigma').addEventListener('input', e => { state.sigma = parseFloat(e.target.value); $('valSigma').textContent = String(+state.sigma.toFixed(4)); geomChanged(); });
 $('sliderOmega').addEventListener('input', e => { state.omega = parseFloat(e.target.value); $('valOmega').textContent = state.omega.toFixed(1); geomChanged(); });
 $('sliderDelta').addEventListener('input', e => {
   state.delta = parseFloat(e.target.value);
@@ -1284,12 +1585,14 @@ document.querySelectorAll('[data-shape]').forEach(btn => btn.addEventListener('c
   btn.classList.toggle('on', state.shapes[k]);
   state.geoDirty = true; updateLegend();
 }));
-$('btnTheme').addEventListener('click', e => {
-  state.theme = state.theme === 'paper' ? 'neon' : 'paper';
-  lab.dataset.theme = state.theme;
-  e.target.textContent = state.theme === 'paper' ? 'Neon' : 'Paper';
-  state.geoDirty = true; updateLegend();
-});
+const controlsCard = document.querySelector('.rh-rail .card');
+controlsCard.addEventListener('input', leaveTreasure); controlsCard.addEventListener('change', leaveTreasure);
+document.querySelectorAll('.pill, .rule-btn').forEach(b => b.addEventListener('click', leaveTreasure));
+const treasureSelect = $('selectTreasure');
+TREASURES.forEach(t => { const o = document.createElement('option'); o.value = t.id; o.textContent = t.name; treasureSelect.append(o); });
+treasureSelect.addEventListener('change', () => { if (treasureSelect.value) applyTreasure(treasureSelect.value); });
+$('btnFit').addEventListener('click', () => startShapeFit());
+$('fitList').addEventListener('click', e => { const b = e.target.closest('[data-fit]'); if (b && !fitJob) showFit(b.dataset.fit); });
 $('btnResetCamera').addEventListener('click', () => {
   state.yaw = -0.52; state.pitch = 0.34; state.zoom = 1.0; state.vYaw = state.vPitch = 0; state.needsRender = true;
 });

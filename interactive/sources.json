@@ -256,8 +256,9 @@
     {
       "topic": "riemann-hypersphere",
       "route": "riemann-hypersphere.html",
-      "authors": "Zolton · Claude · Neon",
-      "relatedSource": "sources/neon-kakeya-needles-analysis.md.txt",
+      "authors": "Zolton · Claude · Gemini",
+      "relatedSources": ["sources/neon-kakeya-needles-analysis.md.txt", "sources/gemini-hopf-noperthedron-gap-map-original.html.txt"],
+      "deductions": "riemann-hypersphere-deductions.html",
       "evidenceClass": "Exact orbits · chosen embedding",
       "originalSource": "sources/riemann-hypersphere-original.html.txt",
       "verification": "node interactive/verify_riemann_hypersphere.cjs"
