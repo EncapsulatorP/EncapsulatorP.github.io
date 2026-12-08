@@ -1,0 +1,244 @@
+#include <algorithm>
+#include <array>
+#include <cassert>
+#include <cstdint>
+#include <iostream>
+#include <numeric>
+#include <stdexcept>
+#include <string>
+#include <utility>
+#include <vector>
+
+using Integer = __int128_t;
+using Count = std::uint64_t;
+constexpr int mod7six = 117649;
+constexpr std::array<int, 3> primes{2, 3, 7};
+constexpr std::array<int, 3> lifts{64, 729, mod7six};
+constexpr std::array<std::array<int, 3>, 5> partitions{{
+    {7, 0, 0}, {3, 4, 0}, {5, 2, 0}, {6, 1, 0}, {4, 2, 1},
+}};
+
+Integer sixth(int base) {
+    const Integer cube = Integer(base) * base * base;
+    return cube * cube;
+}
+
+std::vector<int> roots(int modulus) {
+    std::vector<int> result;
+    for (int x = 1; x < modulus; ++x) {
+        if (sixth(x) % modulus == 1) result.push_back(x);
+    }
+    return result;
+}
+
+// For each mask, express a/b by CRT. A set bit means a is the unique
+// p-unit summand. A clear bit means a is divisible by p.
+struct Classes {
+    std::int64_t modulus = 1;
+    std::vector<std::int64_t> values{0};
+};
+
+std::array<Classes, 8> build_classes() {
+    std::array<std::vector<int>, 3> unit_roots;
+    for (int i = 0; i < 3; ++i) unit_roots[i] = roots(lifts[i]);
+
+    std::array<Classes, 8> classes;
+    for (int mask = 1; mask < 8; ++mask) {
+        auto& current = classes[mask];
+        for (int i = 0; i < 3; ++i) {
+            const bool is_unit = (mask & (1 << i)) != 0;
+            const int modulus = is_unit ? lifts[i] : primes[i];
+            const std::vector<int> remainders = is_unit ?
+                unit_roots[i] : std::vector<int>{0};
+            int inverse = 1;
+            while (std::int64_t(current.modulus) * inverse % modulus != 1) ++inverse;
+
+            std::vector<std::int64_t> combined;
+            for (std::int64_t old : current.values) {
+                for (int remainder : remainders) {
+                    const auto delta = (remainder - old % modulus + modulus) % modulus;
+                    const auto step = std::int64_t(delta) * inverse % modulus;
+                    combined.push_back(old + current.modulus * step);
+                }
+            }
+            current.modulus *= modulus;
+            current.values = std::move(combined);
+        }
+    }
+    return classes;
+}
+
+struct RemainderTable {
+    int modulus;
+    std::array<std::vector<bool>, 6> possible;
+
+    explicit RemainderTable(int m) : modulus(m) {
+        std::vector<int> powers;
+        for (int a = 0; a < m; ++a) powers.push_back(int(sixth(a) % m));
+        std::sort(powers.begin(), powers.end());
+        powers.erase(std::unique(powers.begin(), powers.end()), powers.end());
+
+        for (auto& level : possible) level.resize(m);
+        possible[0][0] = true;
+        for (int k = 1; k <= 5; ++k) {
+            for (int r = 0; r < m; ++r) {
+                if (!possible[k - 1][r]) continue;
+                for (int p : powers) possible[k][(r + p) % m] = true;
+            }
+        }
+    }
+};
+
+struct Search {
+    std::vector<Integer> powers;
+    std::array<RemainderTable, 3> tables{
+        RemainderTable(504), RemainderTable(247), RemainderTable(37)};
+    std::array<int, 6> used{};
+    Count positive_remainders = 0;
+    Count rejected_by_next_7_lift = 0;
+    Count rejected_by_zero_digit = 0;
+    Count solutions = 0;
+    Count denominators = 0;
+
+    explicit Search(int limit) : powers(limit + 1) {
+        for (int a = 1; a <= limit; ++a) powers[a] = sixth(a);
+    }
+
+    template<class Emit>
+    void finish(Integer target, int terms, int max_base, Emit& emit) {
+        if (max_base < 1 || target < terms || target > terms * powers[max_base]) return;
+        for (const auto& table : tables) {
+            if (!table.possible[terms][int(target % table.modulus)]) return;
+        }
+        auto end = powers.begin() + max_base + 1;
+        if (terms == 1) {
+            const auto match = std::lower_bound(powers.begin() + 1, end, target);
+            if (match != end && *match == target) {
+                used[5] = 42 * int(match - powers.begin());
+                emit(used);
+            }
+            return;
+        }
+        int a = int(std::upper_bound(powers.begin() + 1, end, target - terms + 1)
+                    - powers.begin() - 1);
+        for (; a > 0 && terms * powers[a] >= target; --a) {
+            used[6 - terms] = 42 * a;
+            finish(target - powers[a], terms - 1, a, emit);
+        }
+    }
+
+    void run(int limit) {
+        const auto classes = build_classes();
+        for (int b = 1; b <= limit; ++b) {
+            if (std::gcd(b, 42) != 1) continue;
+            ++denominators;
+            std::array<std::vector<int>, 8> bases;
+            for (int mask = 1; mask < 8; ++mask) {
+                const auto& group = classes[mask];
+                for (std::int64_t x : group.values) {
+                    const auto start = x * b % group.modulus;
+                    for (auto a = start; a < b; a += group.modulus) {
+                        if (a > 0) bases[mask].push_back(int(a));
+                    }
+                }
+            }
+            for (const auto& partition : partitions) {
+                visit(b, partition, bases, 0, powers[b]);
+            }
+        }
+    }
+
+    void visit(int b, const std::array<int, 3>& partition,
+               const std::array<std::vector<int>, 8>& bases, int depth, Integer delta) {
+        if (delta <= 0) return;
+        if (depth < 3 && partition[depth] != 0) {
+            for (int a : bases[partition[depth]]) {
+                used[depth] = a;
+                visit(b, partition, bases, depth + 1, delta - powers[a]);
+            }
+            return;
+        }
+
+        if (depth == 0) throw std::logic_error("partition has no groups");
+        const Integer scale = powers[42];
+        assert(delta % scale == 0);
+        const Integer remainder = delta / scale;
+        const int terms = 6 - depth;
+        if (remainder < terms) return;
+        ++positive_remainders;
+        // 6^6 is 1 mod 7. After removing the represented bases, the
+        // next 7-adic digit equals the number of unrepresented 7-units.
+        if (remainder % 7 > terms) {
+            ++rejected_by_next_7_lift;
+            return;
+        }
+
+        // A zero digit forces each remaining normalized base to be a
+        // multiple of 7, so their sum of sixth powers is divisible by 7^6.
+        if (remainder % 7 == 0 && remainder % mod7six != 0) {
+            ++rejected_by_zero_digit;
+            return;
+        }
+
+        auto emit = [&](auto witness) {
+            Integer sum = 0;
+            for (int a : witness) sum += sixth(a);
+            if (sum != powers[b]) throw std::logic_error("invalid witness");
+            ++solutions;
+            std::sort(witness.begin(), witness.end());
+            std::cout << "solution b=" << b;
+            for (int a : witness) std::cout << ' ' << a;
+            std::cout << '\n';
+        };
+        finish(remainder, terms, (b - 1) / 42, emit);
+    }
+};
+
+void measure_seven_adic_filter(int limit) {
+    const auto unit_roots = roots(mod7six);
+    Count denominators = 0, modulo_7 = 0, modulo_7six = 0;
+    std::array<Count, 7> next_digit{};
+    Count zero_digit_pass = 0;
+    for (int b = 1; b <= limit; ++b) {
+        if (std::gcd(b, 42) != 1) continue;
+        ++denominators;
+        modulo_7 += (b - 1) - (b - 1) / 7;
+        for (int root : unit_roots) {
+            const auto start = std::int64_t(root) * b % mod7six;
+            for (auto a = start; a < b; a += mod7six) {
+                ++modulo_7six;
+                const auto difference = sixth(b) - sixth(int(a));
+                assert(difference % mod7six == 0);
+                const auto quotient = difference / mod7six;
+                ++next_digit[int(quotient % 7)];
+                if (quotient % mod7six == 0) ++zero_digit_pass;
+            }
+        }
+    }
+    std::cout << "filter_limit=" << limit << " denominators=" << denominators
+              << " mod_7_pairs=" << modulo_7 << " mod_7^6_pairs=" << modulo_7six
+              << " mod_7^7_pairs=" << modulo_7six - next_digit[6]
+              << " mod_7^12_zero_digit_pairs=" << zero_digit_pass
+              << " after_zero_digit_rule_pairs="
+              << modulo_7six - next_digit[6] - next_digit[0] + zero_digit_pass
+              << " next_digit_counts=";
+    for (Count count : next_digit) std::cout << ' ' << count;
+    std::cout << '\n';
+}
+
+int main(int argc, char** argv) {
+    const int limit = argc > 1 ? std::stoi(argv[1]) : 50000;
+    const int filter_limit = argc > 2 ? std::stoi(argv[2]) : 730000;
+    if (limit < 42 || limit > 1000000 || filter_limit < 1 || filter_limit > 1000000) {
+        std::cerr << "usage: t66_search [exact_bound 42..1000000] [filter_bound 1..1000000]\n";
+        return 2;
+    }
+    measure_seven_adic_filter(filter_limit);
+    Search search(limit);
+    search.run(limit);
+    std::cout << "exact_limit=" << limit << " denominators=" << search.denominators
+              << " positive_prefix_remainders=" << search.positive_remainders
+              << " rejected_by_mod_7^7=" << search.rejected_by_next_7_lift
+              << " rejected_by_zero_digit_rule=" << search.rejected_by_zero_digit
+              << " solutions=" << search.solutions << '\n';
+}
