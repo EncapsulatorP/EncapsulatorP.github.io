@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <title>Exponential Riemann hypersphere · Recamán–Collatz delay atlas · EncapsulatorP</title>
+  <meta name="description" content="Collatz orbits drive a Recamán walk; their delay vectors are lifted to the Riemann hypersphere. Möbius ribbons on the twin seeds 237 and 325, a cone ladder at the powers of two, parity rings in the Hopf view, the terminal-cycle base band and isochrones.">
+  <link rel="icon" href="../assets/favicon-32.png">
+  <link rel="stylesheet" href="shared.css?v=fit-1">
+  <link rel="stylesheet" href="riemann-hypersphere.css?v=rh-1">
+  <script src="riemann-hypersphere.js?v=rh-1" defer></script>
+</head>
+<body>
+<main class="ix-exhibit rh-exhibit">
+  <header class="ix-header"><div><p class="ix-kicker">Interactive · Recamán × Collatz</p><h1>Exponential Riemann hypersphere</h1><p>Each Collatz orbit drives a Recamán walk whose step is the current Collatz value. The delay vector is lifted to ℂ² and wrapped onto a sphere, with the Recamán visit bit splitting it into an inner and an outer shell. Seeds 237 and 325 meet in the same state and leave on different shells. Drag to turn, scroll or pinch to zoom.</p></div><div class="ix-signature">Zolton · Claude<small>Recamán–Collatz delay atlas<br>Exact orbits · chosen embedding</small></div></header>
+  <div class="rh-body rh-lab" id="rh-lab" data-theme="paper">
+    <section class="rh-stage">
+      <div class="rh-toolbar">
+        <div class="rh-group" role="group" aria-label="Projection">
+          <button type="button" data-proj="s4" class="pill on">S⁴ hypersphere (ℂ² ∪ {∞})</button>
+          <button type="button" data-proj="hopf" class="pill">Hopf (S³ → S²)</button>
+          <button type="button" data-proj="s2" class="pill">Riemann sphere (S²)</button>
+        </div>
+        <div class="rh-group" role="group" aria-label="View">
+          <button type="button" id="btnPlay" class="chip" title="Play the orbit clock (Space)">▶ Play</button>
+          <button type="button" id="btnAutoSpin" class="chip on">Spin</button>
+          <button type="button" id="btnRibbon" class="chip on" title="Möbius ribbon: one half-twist per visit-bit flip">Ribbon</button>
+          <button type="button" id="btnSwarm" class="chip on" title="Every seed's position at the current step t">Swarm</button>
+          <button type="button" id="btnTheme" class="chip" title="Switch Paper / Neon">Neon</button>
+          <button type="button" id="btnResetCamera" class="chip">Reset</button>
+        </div>
+        <div class="rh-group" role="group" aria-label="Extracted shapes">
+          <span class="cap">Shapes</span>
+          <button type="button" id="btnLadder" class="chip on" data-shape="ladder" title="Level sets x = 2^k and the cones ruled between them (Hopf: parity rings)">Cones</button>
+          <button type="button" id="btnBase" class="chip on" data-shape="base" title="Where the terminal Collatz cycle lives">Base band</button>
+          <button type="button" id="btnIso" class="chip on" data-shape="iso" title="All seeds 2..N at the same step, joined branch by branch (steps 0..7)">Isochrones</button>
+        </div>
+      </div>
+      <div id="viewport">
+        <canvas id="hypersphereCanvas" aria-label="Rotating sphere with Recamán–Collatz delay bands"></canvas>
+        <div id="rh-formula" class="float"><span class="mono">w<sub>k</sub> = exp(σ(log₂x − μ) + i·2πωu)</span> · ℤ₂ visit-memory shells</div>
+        <div id="rh-stats" class="float mono"><span>ψ <b id="hudPsi">0.55</b></span><span>δ <b id="hudDelta">0.11</b></span><span>pts <b id="hudPoints">—</b></span></div>
+        <div id="legend" class="float">
+          <div id="legendContent"></div>
+          <div class="hint">Hover or tap a node for (w₁, w₂, X₁..X₅) and its Erdős–Straus witness · ←/→ step · Space play</div>
+        </div>
+        <div id="hoverTooltip"></div>
+      </div>
+    </section>
+
+    <aside class="rh-rail">
+      <section class="card">
+        <div class="top">
+          <span class="cap">1. Hypersphere &amp; delay map</span>
+          <div class="seg">
+            <button type="button" data-rule="shortcut" class="rule-btn on">Shortcut</button>
+            <button type="button" data-rule="standard" class="rule-btn">Standard</button>
+          </div>
+        </div>
+        <div class="stack">
+          <div class="ctl">
+            <div class="lab"><label for="sliderPsi">4D hyper-rotation <span class="mono sym">ψ</span></label><span class="mono"><span id="valPsi">0.55</span> rad (<span id="valPsiDeg">32</span>°)</span></div>
+            <input id="sliderPsi" type="range" min="0" max="6.28318" step="0.01" value="0.55">
+          </div>
+          <div class="g2">
+            <div class="ctl">
+              <div class="lab"><label for="sliderSigma">Exp gain <span class="mono sym">σ</span></label><span id="valSigma" class="mono">0.42</span></div>
+              <input id="sliderSigma" type="range" min="0.12" max="1.10" step="0.02" value="0.42">
+            </div>
+            <div class="ctl">
+              <div class="lab"><label for="sliderOmega">Winding <span class="mono sym">ω</span></label><span id="valOmega" class="mono">2.0</span></div>
+              <input id="sliderOmega" type="range" min="0.5" max="6.0" step="0.5" value="2.0">
+            </div>
+          </div>
+          <div class="g2">
+            <div class="ctl">
+              <div class="lab"><label for="sliderDelta">ℤ₂ shell <span class="mono" style="color:var(--m)">δ</span></label><span id="valDelta" class="mono">0.11</span></div>
+              <input id="sliderDelta" type="range" min="0.00" max="0.28" step="0.01" value="0.11">
+            </div>
+            <div class="ctl">
+              <div class="lab"><label for="sliderTau">Delay lag <span class="mono sym">τ</span></label><span id="valTau" class="mono">1</span></div>
+              <input id="sliderTau" type="range" min="1" max="6" step="1" value="1">
+            </div>
+          </div>
+          <div class="g2">
+            <div>
+              <label class="sm" for="selectN">Ensemble seeds (2..N)</label>
+              <select id="selectN" class="mono">
+                <option value="256">N = 256</option>
+                <option value="512" selected>N = 512</option>
+                <option value="1024">N = 1024</option>
+                <option value="2048">N = 2048</option>
+              </select>
+            </div>
+            <div>
+              <label class="sm" for="selectColorMode">Band colour</label>
+              <select id="selectColorMode">
+                <option value="visit" selected>Visit bit v_t (ℤ₂)</option>
+                <option value="altitude">log₂(x_t) altitude</option>
+                <option value="erdos">Erdős–Straus gate m</option>
+                <option value="twin">Twin merge focus</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="top">
+          <span class="cap">2. Twin merge (237 vs 325)</span>
+          <button type="button" id="btnJumpMerge" class="btn-m">Jump to merge</button>
+        </div>
+        <div class="scrub">
+          <div class="lab">
+            <label for="sliderTwinStep">Step <b class="mono">t = <span id="twinStepVal">23</span></b> <span style="font-size:10px">/ <span id="twinMaxVal">26</span></span></label>
+            <span class="st">
+              <button type="button" id="btnAlign" class="chip on" title="Show seed 325 at t − lag so the two orbits are compared at their shared state">Align</button>
+              <button type="button" id="btnTwinPrev" class="mono stp" aria-label="Previous step">−</button>
+              <button type="button" id="btnTwinNext" class="mono stp" aria-label="Next step">+</button>
+            </span>
+          </div>
+          <input id="sliderTwinStep" type="range" min="0" max="26" step="1" value="23">
+        </div>
+        <div id="mergeBanner"></div>
+        <div class="tbl">
+          <table>
+            <thead><tr><th>Coordinate</th><th style="color:var(--a)">237 <span id="hdA" class="mono"></span></th><th style="color:var(--b)">325 <span id="hdB" class="mono"></span></th></tr></thead>
+            <tbody id="twinTableBody" class="mono"></tbody>
+          </table>
+        </div>
+        <div class="strips">
+          <div class="lab">
+            <span>Visited set <span class="mono">V<sub>t</sub></span> (<span id="stripRange">0..18</span>)</span>
+            <span class="mono" style="color:var(--m)" id="twinCandVal"></span>
+          </div>
+          <div class="strip-row"><span class="mono" style="color:var(--a)">237:</span><div id="strip237" class="strip mono"></div></div>
+          <div class="strip-row"><span class="mono" style="color:var(--b)">325:</span><div id="strip325" class="strip mono"></div></div>
+          <div class="twist" id="twistInfo"></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="top" style="margin-bottom:6px">
+          <span class="cap">3. S⁴ &amp; fiber purity</span>
+          <span class="mono" style="font-size:10px;font-weight:700;color:var(--a)">∑X<sub>k</sub>² = <span id="normCheckVal">—</span></span>
+        </div>
+        <div id="s4ReadoutBox" class="mono"></div>
+        <div class="tiles">
+          <div class="tile ta">
+            <div>With 1-bit fiber <span class="mono">v<sub>t</sub></span></div>
+            <div class="mono" id="fiberEntropyBadge">—</div>
+          </div>
+          <div class="tile tm">
+            <div>Base <span class="mono">(x, r, B)</span>: <span id="mergeCountVal">—</span> merges</div>
+            <div class="mono" id="baseEntropyBadge">—</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="top" style="margin-bottom:6px"><span class="cap">4. Extracted shapes</span></div>
+        <div id="shapeInfo"></div>
+      </section>
+    </aside>
+  </div>
+  <noscript><p>The hypersphere needs JavaScript. The notes below remain readable.</p></noscript>
+
+  <details class="ix-notes"><summary>What is exact, what is chosen &amp; sources</summary>
+    <ul>
+      <li><strong>Orbits (exact).</strong> Collatz values x<sub>t</sub> under the Shortcut rule (x/2 or (3x+1)/2) or the Standard rule (x/2 or 3x+1). The Recamán walk starts at r = 0 and steps by the current x: back to r − x when that is non-negative and new, forward to r + x otherwise. B<sub>t</sub> is the sum of the steps taken so far, u<sub>t</sub> = r<sub>t</sub>/B<sub>t</sub>, and the visit bit v<sub>t</sub> is 1 when r − x was already visited.</li>
+      <li><strong>Twin merge (exact).</strong> Under the Shortcut rule seed 237 at step 23 and seed 325 at step 17 are both in the state x = 2, r = 10, B = 1656 and both test the candidate 8. Seed 237 has visited 8 and steps out to 12; seed 325 has not and steps back to 8. The same (x, r, B) with two futures: the visit bit is the one extra bit that separates them. Under the Standard rule the two seeds share no such state in the window.</li>
+      <li><strong>Fiber purity (exact, finite).</strong> For seeds 2..512 under the Shortcut rule, 97 states (x, r, B) are left in both directions and the direction carries 0.0084 bits of entropy given (x, r, B); given the visit bit as well it carries 0.</li>
+      <li><strong>Lift and S⁴ (exact formulas, chosen parameters).</strong> w = exp(σ(log₂x − μ) + i·2πωu) for the two delay coordinates, then the inverse stereographic map onto S⁴; ∑X² = 1 is checked live. σ, ω, the lag τ, the centring μ (the ensemble mean of log₂x) and the shell split δ are choices of the picture.</li>
+      <li><strong>Three views (one exact, one exact quotient, one chosen picture).</strong> The Riemann sphere view is the stereographic image of w₁. The Hopf view is the Hopf map of (w₁, w₂) normalised to S³. The S⁴ view turns the hypersphere by ψ and then places each point on the display sphere by its direction: a chosen picture of a four-dimensional object.</li>
+      <li><strong>Möbius ribbon (a drawing of the visit bit).</strong> The ribbon spans the two shells along each twin orbit, with one half-twist at every flip of v<sub>t</sub>; the count of half-twists is exact.</li>
+      <li><strong>Cone ladder (exact level sets).</strong> The rings x = 2<sup>k</sup> sit at height tanh(σ(k − μ)) on the Riemann sphere. Halving x is the Möbius dilation w ↦ e<sup>−σ</sup>w, so each cone between neighbouring rings is the image of the next, and the cone tips close on the poles by a factor tending to e<sup>−2σ</sup> per level. Dashed levels continue the dilation beyond the values the orbits visit. The ring law |w| = x<sup>σ/ln 2</sup> is the modulus law of n<sup>s</sup>; the zeros of ζ play no part here.</li>
+      <li><strong>Parity rings (exact bound).</strong> The Hopf height is tanh(σ(log₂x<sub>t</sub> − log₂x<sub>t+τ</sub>)). A window with j odd steps lies on or just below the ring tanh(σ(τ − j·log₂3)) under the Shortcut rule, tanh(σ((τ − j) − j·log₂3)) under the Standard rule; all-even windows lie exactly on ring 0. Checked for seeds 2..2048 and τ = 1, 2, 3, 6.</li>
+      <li><strong>Base band and isochrones (exact).</strong> The base band is the level set of the terminal cycle {1, 2} (Shortcut) or {1, 2, 4} (Standard). An isochrone joins all seeds at one step inside each branch of equal parity and direction history; on the Riemann sphere the branch counts for steps 0..7 are 1, 2, 5, 11, 22, 42, 78, 146 (Shortcut, N = 512).</li>
+      <li><strong>Erdős–Straus gate (exact witnesses).</strong> The tooltip shows 4/n = 1/a + 1/b + 1/c with a = n·m for the first m ≤ 48 that works, and confirms it in exact integer arithmetic. For n up to 2048 the gate finds a witness of this form for all but 4, 16, 64, 256, 1024 and 1681, which have decompositions of other forms.</li>
+      <li><strong>Still open.</strong> The Collatz conjecture and the Erdős–Straus conjecture. Coupling a Recamán walk to a Collatz orbit is a construction of this page; the pictures show finite computations for the seeds and steps on screen.</li>
+    </ul>
+    <p>Sources: J. C. Lagarias, “The 3x + 1 problem and its generalizations”, <em>American Mathematical Monthly</em> 92 (1985) · R. Terras, “A stopping time problem on the positive integers”, <em>Acta Arithmetica</em> 30 (1976), for parity vectors · N. J. A. Sloane, OEIS A005132 (Recamán’s sequence) · L. J. Mordell, <em>Diophantine Equations</em> (1969), ch. 30, for 4/n.</p>
+    <p class="ix-source-code">Checks: <code>node interactive/verify_riemann_hypersphere.cjs</code>. The supplied page is kept as <a href="sources/riemann-hypersphere-original.html.txt">sources/riemann-hypersphere-original.html.txt</a>.</p>
+  </details>
+  <footer class="ix-footer"><a href="index.html?topic=riemann-hypersphere">All interactive contributions</a><a href="recaman-obstructions.html">Recamán holes &amp; Möbius</a><a href="rg-lattice-hopf.html">RG lattice &amp; Hopf detector</a></footer>
+</main>
+</body>
+</html>

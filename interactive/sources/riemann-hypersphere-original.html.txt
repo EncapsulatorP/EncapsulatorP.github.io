@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exponential Riemann Hypersphere — Recamán–Collatz Delay Atlas</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #ffffff;
+      color: #0f172a;
+      margin: 0;
+      padding: 0;
+    }
+
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Ultra-clean slate scrollbar for compact inspector sections */
+    .thin-scroll::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+    .thin-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .thin-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: #e2e8f0;
+      height: 4px;
+      border-radius: 9999px;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: #0284c7;
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25);
+      cursor: pointer;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: #0284c7;
+      border: 2px solid #ffffff;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25);
+      cursor: pointer;
+    }
+
+    @media (min-width: 1024px) {
+      .desktop-viewport-lock {
+        height: 100vh;
+        overflow: hidden;
+      }
+    }
+  </style>
+</head>
+<body class="desktop-viewport-lock flex flex-col lg:flex-row bg-[#ffffff] text-[#0f172a] antialiased selection:bg-sky-100 selection:text-sky-900">
+
+  <!-- MAIN 3D VIEWPORT (>= 76% WIDTH ON DESKTOP, PURE WHITE BACKGROUND) -->
+  <main id="viewportWrapper" class="relative flex-1 lg:w-[77%] h-[68vh] lg:h-full bg-[#ffffff] overflow-hidden select-none cursor-grab active:cursor-grabbing">
+    <canvas id="hypersphereCanvas" class="block w-full h-full"></canvas>
+
+    <!-- TOP-LEFT FLOATING ARCHITECTURAL TITLE & PROJECTION MODE BAR -->
+    <div class="absolute top-3.5 left-3.5 right-3.5 sm:right-auto z-20 flex flex-col gap-2 pointer-events-none">
+      <div class="bg-[#f8fafc]/95 backdrop-blur-xs border border-[#e2e8f0] rounded-xl px-3.5 py-2.5 shadow-xs pointer-events-auto max-w-xl">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <div class="w-7 h-7 rounded-lg bg-gradient-to-br from-[#0284c7] to-[#1d4ed8] flex items-center justify-center text-white shadow-xs shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+                <circle cx="12" cy="12" r="9"/>
+                <ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(-24 12 12)"/>
+                <circle cx="15.5" cy="9.2" r="1.8" fill="#d97706" stroke="none"/>
+              </svg>
+            </div>
+            <div>
+              <h1 class="text-xs sm:text-sm font-bold tracking-tight text-[#0f172a] leading-tight">
+                Exponential Riemann Hypersphere <span class="font-mono-code font-semibold text-[#0284c7]">(S⁴ ⊂ ℝ⁵)</span>
+              </h1>
+              <p class="text-[11px] text-slate-500 leading-tight mt-0.5">
+                Recamán–Collatz delay bands <span class="font-mono-code text-slate-700">w<sub>k</sub> = exp(σ(log₂x − μ) + i·2πωu)</span> with ℤ₂ visit-memory shells
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Projection Mode Switcher Pills -->
+        <div class="mt-2.5 pt-2 border-t border-[#e2e8f0] flex flex-wrap items-center gap-1.5" role="group" aria-label="Spherical Projection Mode">
+          <button data-proj="s4" class="proj-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-all bg-[#0284c7] text-white shadow-xs cursor-pointer">
+            S⁴ Riemann Hypersphere (ℂ² ∪ {∞})
+          </button>
+          <button data-proj="hopf" class="proj-pill px-2.5 py-1 rounded-lg text-[11px] font-medium transition-all bg-white text-slate-600 border border-[#e2e8f0] hover:text-[#0f172a] cursor-pointer">
+            Hopf Fibration (S³ → S²)
+          </button>
+          <button data-proj="s2" class="proj-pill px-2.5 py-1 rounded-lg text-[11px] font-medium transition-all bg-white text-slate-600 border border-[#e2e8f0] hover:text-[#0f172a] cursor-pointer">
+            Exponential Riemann Sphere (S²)
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOP-RIGHT FLOATING CAMERA & 4D HYPER-ROTATION HUD -->
+    <div class="hidden sm:flex flex-col gap-1.5 absolute top-3.5 right-3.5 z-20 bg-[#f8fafc]/95 backdrop-blur-xs border border-[#e2e8f0] rounded-xl px-3 py-2 shadow-xs">
+      <div class="flex items-center justify-between gap-3">
+        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Camera &amp; S⁴ View</span>
+        <div class="flex items-center gap-1.5">
+          <button id="btnAutoSpin" class="px-2 py-0.5 rounded-md text-[11px] font-semibold border transition-colors bg-[#0284c7] text-white border-[#0284c7] cursor-pointer">
+            Auto-Spin: ON
+          </button>
+          <button id="btnResetCamera" class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-white text-slate-700 border border-[#e2e8f0] hover:bg-slate-100 transition-colors cursor-pointer">
+            Reset
+          </button>
+        </div>
+      </div>
+      <div class="grid grid-cols-3 gap-2 pt-1 border-t border-[#e2e8f0] font-mono-code text-[10px] text-slate-600">
+        <div>ψ<sub>4D</sub>: <span id="hudPsi" class="font-bold text-[#0284c7]">0.55</span> rad</div>
+        <div>Shell δ: <span id="hudDelta" class="font-bold text-[#d97706]">0.11</span></div>
+        <div>Pts: <span id="hudPoints" class="font-bold text-[#0f172a]">—</span></div>
+      </div>
+    </div>
+
+    <!-- BOTTOM-LEFT FLOATING LEGEND & POLE KEY -->
+    <div class="absolute bottom-3.5 left-3.5 z-20 bg-[#f8fafc]/95 backdrop-blur-xs border border-[#e2e8f0] rounded-xl px-3 py-2 shadow-xs pointer-events-none">
+      <div id="legendContent" class="flex flex-wrap items-center gap-x-3.5 gap-y-1 text-[11px] font-medium text-slate-700">
+        <span class="inline-flex items-center gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#1d4ed8]"></span>
+          <span>v<sub>t</sub>=0 Inner Shell (New)</span>
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#dc2626]"></span>
+          <span>v<sub>t</sub>=1 Outer Shell (Visited)</span>
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#0284c7] ring-2 ring-sky-200"></span>
+          <span>Seed 237</span>
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-[#d97706] ring-2 ring-amber-200"></span>
+          <span>Seed 325</span>
+        </span>
+      </div>
+      <div class="text-[10px] text-slate-400 mt-1">
+        Drag to orbit 3D sphere • Scroll to zoom • Hover any trajectory node for <span class="font-mono-code">(w₁, w₂, X₁..X₅)</span> &amp; Erdős–Straus witness
+      </div>
+    </div>
+
+    <!-- HOVER TELEMETRY TOOLTIP -->
+    <div id="hoverTooltip" class="hidden absolute z-30 pointer-events-none bg-[#0f172a]/95 text-white rounded-xl px-3.5 py-2.5 text-[11px] shadow-xl border border-slate-700 max-w-xs">
+    </div>
+  </main>
+
+  <!-- RIGHT-HAND NON-SCROLLING ARCHITECTURAL INSPECTOR SIDEBAR -->
+  <aside class="lg:w-[23%] lg:min-w-[330px] lg:max-w-[390px] bg-[#f8fafc] border-t lg:border-t-0 lg:border-l border-[#e2e8f0] flex flex-col justify-between p-3 gap-2.5 lg:h-full overflow-y-auto lg:overflow-hidden">
+
+    <!-- SECTION 1: DYNAMICS & HYPERSPHERE PARAMETERS -->
+    <section class="bg-white border border-[#e2e8f0] rounded-xl p-2.5 shadow-2xs shrink-0">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">1. Hypersphere &amp; Delay Map</span>
+        <div class="inline-flex rounded-md bg-[#f8fafc] p-0.5 border border-[#e2e8f0]">
+          <button data-rule="shortcut" class="rule-btn px-2 py-0.5 text-[10px] font-semibold rounded bg-[#0284c7] text-white cursor-pointer">
+            Shortcut
+          </button>
+          <button data-rule="standard" class="rule-btn px-2 py-0.5 text-[10px] font-medium rounded text-slate-600 hover:text-[#0f172a] cursor-pointer">
+            Standard
+          </button>
+        </div>
+      </div>
+
+      <div class="space-y-2 text-[11px]">
+        <!-- 4D Hyper-Rotation psi -->
+        <div>
+          <div class="flex justify-between font-medium text-slate-700 mb-0.5">
+            <span>4D Hyper-Rotation <span class="font-mono-code text-[#0284c7]">ψ</span></span>
+            <span class="font-mono-code font-semibold text-[#0f172a]"><span id="valPsi">0.55</span> rad (<span id="valPsiDeg">32</span>°)</span>
+          </div>
+          <input id="sliderPsi" type="range" min="0" max="6.28318" step="0.01" value="0.55" class="w-full" />
+        </div>
+
+        <!-- Exponential Gain sigma & Band Winding omega -->
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <div class="flex justify-between font-medium text-slate-700 mb-0.5">
+              <span>Exp Gain <span class="font-mono-code text-[#0284c7]">σ</span></span>
+              <span id="valSigma" class="font-mono-code font-semibold">0.42</span>
+            </div>
+            <input id="sliderSigma" type="range" min="0.12" max="1.10" step="0.02" value="0.42" class="w-full" />
+          </div>
+          <div>
+            <div class="flex justify-between font-medium text-slate-700 mb-0.5">
+              <span>Winding <span class="font-mono-code text-[#0284c7]">ω</span></span>
+              <span id="valOmega" class="font-mono-code font-semibold">2.0</span>
+            </div>
+            <input id="sliderOmega" type="range" min="0.5" max="6.0" step="0.5" value="2.0" class="w-full" />
+          </div>
+        </div>
+
+        <!-- Visit-Memory Shell Split delta & Delay Lag tau -->
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <div class="flex justify-between font-medium text-slate-700 mb-0.5">
+              <span>ℤ₂ Shell <span class="font-mono-code text-[#d97706]">δ</span></span>
+              <span id="valDelta" class="font-mono-code font-semibold">0.11</span>
+            </div>
+            <input id="sliderDelta" type="range" min="0.00" max="0.28" step="0.01" value="0.11" class="w-full" />
+          </div>
+          <div>
+            <div class="flex justify-between font-medium text-slate-700 mb-0.5">
+              <span>Delay Lag <span class="font-mono-code text-[#0284c7]">τ</span></span>
+              <span id="valTau" class="font-mono-code font-semibold">1</span>
+            </div>
+            <input id="sliderTau" type="range" min="1" max="6" step="1" value="1" class="w-full" />
+          </div>
+        </div>
+
+        <!-- Ensemble Seeds N & Band Color Mode -->
+        <div class="grid grid-cols-2 gap-2 pt-0.5">
+          <div>
+            <label for="selectN" class="block text-[10px] font-semibold text-slate-500 mb-0.5">Ensemble Seeds (2..N)</label>
+            <select id="selectN" class="w-full font-mono-code text-[11px] font-semibold bg-[#f8fafc] border border-[#e2e8f0] rounded-lg px-2 py-1 text-[#0f172a] focus:outline-none focus:border-[#0284c7]">
+              <option value="256">N = 256</option>
+              <option value="512" selected>N = 512</option>
+              <option value="1024">N = 1024</option>
+              <option value="2048">N = 2048</option>
+            </select>
+          </div>
+          <div>
+            <label for="selectColorMode" class="block text-[10px] font-semibold text-slate-500 mb-0.5">Band Color Fiber</label>
+            <select id="selectColorMode" class="w-full text-[11px] font-semibold bg-[#f8fafc] border border-[#e2e8f0] rounded-lg px-2 py-1 text-[#0f172a] focus:outline-none focus:border-[#0284c7]">
+              <option value="visit" selected>Visit Bit v_t (ℤ₂)</option>
+              <option value="altitude">Log₂(x_t) Altitude</option>
+              <option value="erdos">Erdős–Straus Gate m</option>
+              <option value="twin">Twin Merge Focus</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: TWIN-ORBIT EXACT MERGE SPOTLIGHT (SEEDS 237 & 325) -->
+    <section class="bg-white border border-[#e2e8f0] rounded-xl p-2.5 shadow-2xs flex-1 flex flex-col justify-between min-h-0">
+      <div>
+        <div class="flex items-center justify-between mb-1.5">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">2. Twin-Orbit Merge (237 vs 325)</span>
+          </div>
+          <button id="btnJumpMerge" class="px-2 py-0.5 rounded-md bg-amber-50 hover:bg-amber-100 text-[#d97706] border border-amber-200 text-[10px] font-bold transition-colors cursor-pointer">
+            Jump Merge t=23
+          </button>
+        </div>
+
+        <!-- Step Scrubber t = 0..26 -->
+        <div class="bg-[#f8fafc] border border-[#e2e8f0] rounded-lg px-2.5 py-1.5 mb-2">
+          <div class="flex items-center justify-between text-[11px] mb-1">
+            <span class="font-medium text-slate-600">Step <span class="font-mono-code font-bold text-[#0f172a]">t = <span id="twinStepVal">23</span></span> <span class="text-[10px] text-slate-400">/ 26</span></span>
+            <div class="flex items-center gap-1">
+              <button id="btnTwinPrev" class="px-1.5 py-0 bg-white border border-[#e2e8f0] rounded hover:bg-slate-100 font-mono-code text-xs leading-tight cursor-pointer">−</button>
+              <button id="btnTwinNext" class="px-1.5 py-0 bg-white border border-[#e2e8f0] rounded hover:bg-slate-100 font-mono-code text-xs leading-tight cursor-pointer">+</button>
+            </div>
+          </div>
+          <input id="sliderTwinStep" type="range" min="0" max="26" step="1" value="23" class="w-full" />
+        </div>
+
+        <!-- Exact Merge Callout Pill -->
+        <div id="mergeBanner" class="rounded-lg bg-amber-50/90 border border-amber-200 px-2.5 py-1.5 mb-2 text-[10px] text-amber-950 leading-snug">
+          <span class="font-bold text-[#d97706]">EXACT MERGE AT t=23:</span> Both hit <span class="font-mono-code font-semibold">x=2, r=10, B=1656</span> &amp; test <span class="font-mono-code font-semibold">c=8</span>. Seed 237 has <span class="font-mono-code font-bold text-[#dc2626]">v=1 → r₂₄=12</span> (Outer Shell); Seed 325 has <span class="font-mono-code font-bold text-[#1d4ed8]">v=0 → r₂₄=8</span> (Inner Shell).
+        </div>
+
+        <!-- Compact Side-by-Side State Table -->
+        <div class="border border-[#e2e8f0] rounded-lg overflow-hidden">
+          <table class="w-full text-[10px]">
+            <thead class="bg-[#f8fafc] border-b border-[#e2e8f0] text-slate-500">
+              <tr>
+                <th class="py-1 px-2 text-left font-semibold">Coordinate</th>
+                <th class="py-1 px-2 text-right font-bold text-[#0284c7]">Seed 237</th>
+                <th class="py-1 px-2 text-right font-bold text-[#d97706]">Seed 325</th>
+              </tr>
+            </thead>
+            <tbody id="twinTableBody" class="divide-y divide-slate-100 font-mono-code text-[10px]">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Visited Set Strip for Candidate c_t = r_t - x_t -->
+      <div class="mt-2 pt-1.5 border-t border-slate-100">
+        <div class="flex items-center justify-between text-[10px] mb-1">
+          <span class="font-semibold text-slate-600">Visited Set <span class="font-mono-code">V<sub>t</sub></span> (0..18)</span>
+          <span class="font-mono-code text-[#d97706] font-bold">cand c<sub>t</sub> = <span id="twinCandVal">8</span></span>
+        </div>
+        <div class="space-y-1">
+          <div class="flex items-center gap-1.5">
+            <span class="font-mono-code text-[9px] font-bold text-[#0284c7] w-7">237:</span>
+            <div id="strip237" class="flex-1 grid grid-cols-19 gap-0.5"></div>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="font-mono-code text-[9px] font-bold text-[#d97706] w-7">325:</span>
+            <div id="strip325" class="flex-1 grid grid-cols-19 gap-0.5"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: COMPLEMENTARY FIBER ENTROPY & S⁴ COORDINATE READOUT -->
+    <section class="bg-white border border-[#e2e8f0] rounded-xl p-2.5 shadow-2xs shrink-0">
+      <div class="flex items-center justify-between mb-1.5">
+        <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">3. S⁴ Stereographic &amp; Fiber Purity</span>
+        <span class="font-mono-code text-[10px] font-bold text-[#0284c7]">∑X<sub>k</sub>² = 1.000</span>
+      </div>
+      <div id="s4ReadoutBox" class="font-mono-code text-[10px] bg-[#f8fafc] border border-[#e2e8f0] rounded-lg px-2 py-1.5 text-slate-700 leading-relaxed mb-1.5">
+        <!-- Populated dynamically with X1..X5 & |w|^2 -->
+      </div>
+      <div class="grid grid-cols-2 gap-1.5 text-[10px]">
+        <div class="bg-sky-50/70 border border-sky-200 rounded-lg px-2 py-1">
+          <div class="text-slate-500 font-medium">1-Bit Fiber <span class="font-mono-code">v<sub>t</sub></span></div>
+          <div class="font-mono-code font-bold text-[#0284c7]">H = 0.000 bits (100%)</div>
+        </div>
+        <div class="bg-amber-50/70 border border-amber-200 rounded-lg px-2 py-1">
+          <div class="text-slate-500 font-medium">Base Delay <span class="font-mono-code">Φ<sub>τ</sub></span></div>
+          <div id="baseEntropyBadge" class="font-mono-code font-bold text-[#d97706]">Ambiguous Merges</div>
+        </div>
+      </div>
+    </section>
+  </aside>
+
+  <script>
+    /**
+     * ============================================================================
+     * EXPONENTIAL RIEMANN HYPERSPHERE (S^4 \subset R^5) & HOPF FIBRATION ATLAS
+     * ============================================================================
+     * Complete mathematical pipeline:
+     * 1. Collatz orbits (Shortcut & Standard) for n = 2..N plus Erdős–Straus 4/n gate witnesses
+     * 2. Coupled Recamán walk with cumulative budget B_t and normalized u_t = r_t / B_t
+     * 3. 4D delay vector Phi_tau(t) = (log2(x_t), log2(x_{t+tau}), u_t, u_{t+tau})
+     * 4. Complex Exponential Cylinder Lift (R^4 -> C^2):
+     *      w_1(t) = exp(sigma * (log2(x_t) - mu_x) + i * 2*pi * omega * u_t)
+     *      w_2(t) = exp(sigma * (log2(x_{t+tau}) - mu_x) + i * 2*pi * omega * u_{t+tau})
+     * 5. Inverse Stereographic Compactification C^2 \cup {\infty} \cong S^4 \subset R^5:
+     *      X_1 = 2 Re(w_1)/(1+||w||^2), X_2 = 2 Im(w_1)/(1+||w||^2),
+     *      X_3 = 2 Re(w_2)/(1+||w||^2), X_4 = 2 Im(w_2)/(1+||w||^2),
+     *      X_5 = (||w||^2 - 1)/(||w||^2 + 1)
+     * 6. Three Spherical Projections:
+     *      - S^4 Riemann Hypersphere with 4D hyper-rotation psi in (X_3,X_4) and (X_4,X_5)
+     *      - Hopf Fibration (S^3 -> S^2) via z = w_1 / w_2
+     *      - Exponential Riemann Sphere (S^2) via w_1(t)
+     * 7. Visit-Memory Z_2 Shell Lifting R(v_t) = 1 + delta * (2*v_t - 1)
+     */
+
+    // ----------------------------------------------------------------------------
+    // 1. ERDŐS–STRAUS EGYPTIAN FRACTION GATE WITNESS SOLVER (4/n = 1/a + 1/b + 1/c)
+    // ----------------------------------------------------------------------------
+    const erdosWitnessCache = new Map();
+
+    function getErdosStrausWitness(n, maxDepth = 48) {
+      if (n < 2) return null;
+      if (erdosWitnessCache.has(n)) return erdosWitnessCache.get(n);
+
+      const k = 4;
+      for (let m = 1; m <= maxDepth; m++) {
+        const mod = k * m - 1;
+        const a = n * m;
+        // Enumerate divisors of m^2 and (n*m)^2 fast via factors of m
+        const sq = m * m;
+        const divs = [];
+        for (let d = 1; d <= m; d++) {
+          if (sq % d === 0) {
+            divs.push(d);
+            if (d * d !== sq) divs.push(sq / d);
+          }
+        }
+        for (const baseD of divs) {
+          for (const mult of [1, n]) {
+            const d = baseD * mult;
+            if ((a + d) % mod === 0) {
+              const q = (a * a) / d;
+              if (Number.isInteger(q) && (a + q) % mod === 0) {
+                const b = (a + d) / mod;
+                const c = (a + q) / mod;
+                const res = { m, a, b, c };
+                erdosWitnessCache.set(n, res);
+                return res;
+              }
+            }
+          }
+        }
+      }
+      erdosWitnessCache.set(n, null);
+      return null;
+    }
+
+    // ----------------------------------------------------------------------------
+    // 2. RECAMÁN–COLLATZ TRAJECTORY & COMPLEX HYPERSPHERE EMBEDDING
+    // ----------------------------------------------------------------------------
+    function computeRawOrbit(seed, rule, maxSteps = 56) {
+      const steps = [];
+      let x = seed;
+      let r = 0;
+      let B = 0;
+      const visited = new Set([0]);
+      const witness = getErdosStrausWitness(seed);
+
+      for (let t = 0; t <= maxSteps; t++) {
+        const u = t === 0 ? 0 : r / B;
+        const candidate = r - x;
+        const vBit = (candidate >= 0 && visited.has(candidate)) ? 1 : 0;
+        const nextR = (candidate >= 0 && vBit === 0) ? candidate : (r + x);
+        const dir = nextR > r ? 1 : -1;
+
+        let nextX;
+        if (rule === 'shortcut') {
+          nextX = (x % 2 === 0) ? Math.floor(x / 2) : Math.floor((3 * x + 1) / 2);
+        } else {
+          nextX = (x % 2 === 0) ? Math.floor(x / 2) : (3 * x + 1);
+        }
+
+        steps.push({
+          seed,
+          t,
+          x,
+          log2x: Math.log2(Math.max(x, 1)),
+          r,
+          B,
+          u,
+          candidate,
+          vBit,
+          nextR,
+          dir,
+          visitedSnapshot: t <= 28 ? new Set(visited) : null,
+          witness
+        });
+
+        visited.add(nextR);
+        B += x;
+        r = nextR;
+        x = nextX;
+      }
+      return steps;
+    }
+
+    function embedPointOnHypersphere(step, futureStep, params) {
+      const { sigma, omega, muX, psi, delta, projMode } = params;
+
+      const logX1 = step.log2x;
+      const logX2 = futureStep.log2x;
+      const u1 = step.u;
+      const u2 = futureStep.u;
+
+      // Complex Exponential Cylinder Lift (R^4 -> C^2)
+      const mag1 = Math.exp(sigma * (logX1 - muX));
+      const theta1 = 2 * Math.PI * omega * u1;
+      const reW1 = mag1 * Math.cos(theta1);
+      const imW1 = mag1 * Math.sin(theta1);
+
+      const mag2 = Math.exp(sigma * (logX2 - muX));
+      const theta2 = 2 * Math.PI * omega * u2;
+      const reW2 = mag2 * Math.cos(theta2);
+      const imW2 = mag2 * Math.sin(theta2);
+
+      const normSq1 = reW1 * reW1 + imW1 * imW1;
+      const normSq2 = reW2 * reW2 + imW2 * imW2;
+      const normSqTotal = normSq1 + normSq2;
+
+      // Exact Inverse Stereographic Coordinates on S^4 \subset R^5
+      const denom4 = 1 + normSqTotal;
+      const X1 = (2 * reW1) / denom4;
+      const X2 = (2 * imW1) / denom4;
+      const X3 = (2 * reW2) / denom4;
+      const X4 = (2 * imW2) / denom4;
+      const X5 = (normSqTotal - 1) / denom4; // X5 = -1 at South Pole (0), +1 at North Pole (\infty)
+
+      // Z_2 Visit-Memory Radial Shell Lift: R(v_t) = 1 + delta * (2 * v_t - 1)
+      const shellRadius = 1 + delta * (2 * step.vBit - 1);
+
+      let px = 0, py = 0, pz = 0, fiberPhase = 0;
+
+      if (projMode === 's4') {
+        // 4D Hyper-Rotation by angle psi in (X3, X4) and (X4, X5) planes
+        const cPsi = Math.cos(psi);
+        const sPsi = Math.sin(psi);
+
+        // Plane 1: (X3, X4)
+        const rX3 = X3 * cPsi - X4 * sPsi;
+        const tX4 = X3 * sPsi + X4 * cPsi;
+
+        // Plane 2: (tX4, X5)
+        const rX4 = tX4 * cPsi - X5 * sPsi;
+        const rX5 = tX4 * sPsi + X5 * cPsi;
+
+        // Stereographic / Orthographic 4D -> 3D projection from hyper-pole X4 = +1.65
+        const w4Denom = Math.max(0.45, 1.65 - rX4);
+        const s4Scale = 1.42 / w4Denom;
+        let vx = X1 * s4Scale;
+        let vy = rX5 * s4Scale; // Vertical North-South axis aligned with X5
+        let vz = rX3 * s4Scale;
+
+        // Normalize onto S^2 surface and apply Z_2 shell radius R(v_t)
+        const vLen = Math.hypot(vx, vy, vz) || 1;
+        px = (vx / vLen) * shellRadius;
+        py = (vy / vLen) * shellRadius;
+        pz = (vz / vLen) * shellRadius;
+        fiberPhase = Math.atan2(imW2, reW2);
+      } else if (projMode === 'hopf') {
+        // Hopf Fibration S^3 -> S^2:
+        // Normalize (w1, w2) onto unit S^3, then map z = w1 / w2 \in \hat{C} -> S^2
+        const s3Norm = Math.sqrt(normSqTotal) || 1;
+        const z1r = reW1 / s3Norm, z1i = imW1 / s3Norm;
+        const z2r = reW2 / s3Norm, z2i = imW2 / s3Norm;
+
+        // Direct Hopf map S^3 -> S^2 \subset R^3:
+        // h1 = 2 Re(z1 \bar{z2}), h2 = 2 Im(z1 \bar{z2}), h3 = |z1|^2 - |z2|^2
+        const h1 = 2 * (z1r * z2r + z1i * z2i);
+        const h2 = 2 * (z1i * z2r - z1r * z2i);
+        const h3 = (z1r * z1r + z1i * z1i) - (z2r * z2r + z2i * z2i);
+
+        // Apply psi phase twist along Hopf S^1 fiber
+        const cP = Math.cos(psi), sP = Math.sin(psi);
+        const rotH1 = h1 * cP - h2 * sP;
+        const rotH2 = h1 * sP + h2 * cP;
+
+        px = rotH1 * shellRadius;
+        py = h3 * shellRadius;
+        pz = rotH2 * shellRadius;
+        fiberPhase = Math.atan2(z2i, z2r);
+      } else {
+        // Exponential Riemann Sphere (S^2): Direct stereographic compactification of w1(t)
+        const denom2 = 1 + normSq1;
+        const sx = (2 * reW1) / denom2;
+        const sy = (normSq1 - 1) / denom2; // South Pole -1 (x_t=1), North Pole +1 (x_t -> \infty)
+        const sz = (2 * imW1) / denom2;
+
+        // Rotate azimuth by psi
+        const cP = Math.cos(psi), sP = Math.sin(psi);
+        const rx = sx * cP - sz * sP;
+        const rz = sx * sP + sz * cP;
+
+        px = rx * shellRadius;
+        py = sy * shellRadius;
+        pz = rz * shellRadius;
+        fiberPhase = theta1;
+      }
+
+      return {
+        px, py, pz,
+        reW1, imW1, reW2, imW2,
+        normSqTotal,
+        X1, X2, X3, X4, X5,
+        shellRadius,
+        fiberPhase
+      };
+    }
+
+    // ----------------------------------------------------------------------------
+    // 3. APPLICATION STATE & ENSEMBLE CACHE
+    // ----------------------------------------------------------------------------
+    const state = {
+      projMode: 's4', // 's4' | 'hopf' | 's2'
+      rule: 'shortcut', // 'shortcut' | 'standard'
+      psi: 0.55,
+      sigma: 0.42,
+      omega: 2.0,
+      delta: 0.11,
+      tau: 1,
+      ensembleN: 512,
+      colorMode: 'visit', // 'visit' | 'altitude' | 'erdos' | 'twin'
+      twinStep: 23,
+      autoSpin: true,
+      yaw: -0.52,
+      pitch: 0.34,
+      zoom: 1.0,
+      isDragging: false,
+      lastMouseX: 0,
+      lastMouseY: 0,
+      // Computed dataset
+      rawOrbits: [],
+      orbit237: [],
+      orbit325: [],
+      muX: 4.5,
+      maxLogX: 12,
+      mergeCount: 0,
+      renderedNodes: [],
+      lastFrameTime: 0
+    };
+
+    const canvas = document.getElementById('hypersphereCanvas');
+    const ctx = canvas.getContext('2d');
+    const viewportWrapper = document.getElementById('viewportWrapper');
+
+    function rebuildEnsembleData() {
+      const maxSteps = state.rule === 'shortcut' ? 46 : 64;
+      const orbits = [];
+      let sumLogX = 0;
+      let countLogX = 0;
+      let maxLogX = 8;
+
+      // Exact phase collision tracker for (x_t, r_t, B_t)
+      const exactBuckets = new Map();
+
+      for (let n = 2; n <= state.ensembleN; n++) {
+        const traj = computeRawOrbit(n, state.rule, maxSteps);
+        orbits.push(traj);
+        for (let t = 0; t < traj.length; t++) {
+          const s = traj[t];
+          sumLogX += s.log2x;
+          countLogX++;
+          if (s.log2x > maxLogX) maxLogX = s.log2x;
+
+          const key = `${s.x}|${s.r}|${s.B}`;
+          let mask = exactBuckets.get(key) || 0;
+          mask |= (s.dir > 0 ? 1 : 2);
+          exactBuckets.set(key, mask);
+        }
+      }
+
+      let mergeCount = 0;
+      for (const mask of exactBuckets.values()) {
+        if (mask === 3) mergeCount++;
+      }
+
+      state.rawOrbits = orbits;
+      state.muX = countLogX > 0 ? sumLogX / countLogX : 4.5;
+      state.maxLogX = maxLogX;
+      state.mergeCount = mergeCount;
+
+      // Dedicated Twin Orbits (237 & 325)
+      state.orbit237 = orbits[237 - 2] || computeRawOrbit(237, state.rule, maxSteps);
+      state.orbit325 = orbits[325 - 2] || computeRawOrbit(325, state.rule, maxSteps);
+
+      document.getElementById('baseEntropyBadge').textContent = `${mergeCount} Exact Merges`;
+      updateTwinInspectorUI();
+    }
+
+    // ----------------------------------------------------------------------------
+    // 4. COLOR PALETTE ENGINE (STRICTLY ZERO GREEN: COBALT/CERULEAN + AMBER/VERMILION)
+    // ----------------------------------------------------------------------------
+    function getBandColor(step, embed, isTwinHighlight = false) {
+      if (state.colorMode === 'visit') {
+        // Cobalt blue (#1d4ed8 / #0284c7) for v_t = 0 vs Vermilion/Amber (#dc2626 / #d97706) for v_t = 1
+        return step.vBit === 1
+          ? { stroke: 'rgba(220, 38, 38, 0.34)', fill: '#dc2626' }
+          : { stroke: 'rgba(29, 78, 216, 0.28)', fill: '#1d4ed8' };
+      }
+
+      if (state.colorMode === 'altitude') {
+        // Interpolate from Deep Sapphire (#0369a1) at South Pole (x=1) -> Sky (#38bdf8) -> Amber (#d97706) -> Vermilion (#dc2626) at North Pole
+        const t = Math.max(0, Math.min(1, step.log2x / Math.max(1, state.maxLogX)));
+        if (t < 0.5) {
+          const k = t * 2;
+          const r = Math.round(3 + k * (56 - 3));
+          const g = Math.round(105 + k * (189 - 105));
+          const b = Math.round(161 + k * (248 - 161));
+          return { stroke: `rgba(${r},${g},${b},0.32)`, fill: `rgb(${r},${g},${b})` };
+        } else {
+          const k = (t - 0.5) * 2;
+          const r = Math.round(56 + k * (220 - 56));
+          const g = Math.round(189 + k * (38 - 189));
+          const b = Math.round(248 + k * (38 - 248));
+          return { stroke: `rgba(${r},${g},${b},0.36)`, fill: `rgb(${r},${g},${b})` };
+        }
+      }
+
+      if (state.colorMode === 'erdos') {
+        // Color by Erdős–Straus Gate hit layer m (m=1 fast hit in Cerulean/Cobalt vs deeper m in Amber/Vermilion)
+        const w = step.witness;
+        if (!w) return { stroke: 'rgba(148, 163, 184, 0.20)', fill: '#94a3b8' };
+        if (w.m === 1) return { stroke: 'rgba(2, 132, 199, 0.28)', fill: '#0284c7' };
+        if (w.m <= 3) return { stroke: 'rgba(29, 78, 216, 0.30)', fill: '#1d4ed8' };
+        return { stroke: 'rgba(217, 119, 6, 0.38)', fill: '#d97706' };
+      }
+
+      // 'twin' mode: mute background ensemble into pale slate-sky so Seeds 237 & 325 pop dramatically
+      return isTwinHighlight
+        ? (step.seed === 237
+          ? { stroke: 'rgba(2, 132, 199, 0.92)', fill: '#0284c7' }
+          : { stroke: 'rgba(217, 119, 6, 0.92)', fill: '#d97706' })
+        : { stroke: 'rgba(148, 163, 184, 0.14)', fill: '#cbd5e1' };
+    }
+
+    // ----------------------------------------------------------------------------
+    // 5. 3D SPHERICAL CAMERA PROJECTION & RENDERER
+    // ----------------------------------------------------------------------------
+    function resizeCanvas() {
+      const rect = viewportWrapper.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+      canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      renderFrame();
+    }
+
+    function project3DToScreen(x, y, z, width, height) {
+      const cosY = Math.cos(state.yaw);
+      const sinY = Math.sin(state.yaw);
+      const cosP = Math.cos(state.pitch);
+      const sinP = Math.sin(state.pitch);
+
+      // Yaw rotation around Y-axis
+      const x1 = x * cosY - z * sinY;
+      const z1 = x * sinY + z * cosY;
+
+      // Pitch rotation around X-axis
+      const y2 = y * cosP - z1 * sinP;
+      const z2 = y * sinP + z1 * cosP;
+
+      const fov = 3.6;
+      const radiusPx = Math.min(width, height) * 0.34 * state.zoom;
+      const persp = fov / (fov + z2);
+      return {
+        sx: width * 0.5 + x1 * radiusPx * persp,
+        sy: height * 0.51 - y2 * radiusPx * persp,
+        zDepth: z2,
+        persp
+      };
+    }
+
+    function drawHypersphereShellsAndGraticule(width, height) {
+      const center = project3DToScreen(0, 0, 0, width, height);
+      const baseR = Math.min(width, height) * 0.34 * state.zoom;
+
+      // Subtle radial alabaster-to-sky translucent sphere body shading
+      const grad = ctx.createRadialGradient(
+        center.sx - baseR * 0.28,
+        center.sy - baseR * 0.28,
+        baseR * 0.08,
+        center.sx,
+        center.sy,
+        baseR * (1 + state.delta)
+      );
+      grad.addColorStop(0, 'rgba(248, 250, 252, 0.95)');
+      grad.addColorStop(0.65, 'rgba(241, 245, 249, 0.65)');
+      grad.addColorStop(1, 'rgba(224, 242, 254, 0.45)');
+
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(center.sx, center.sy, baseR * (1 + state.delta), 0, Math.PI * 2);
+      ctx.fill();
+
+      // Inner (v_t = 0) and Outer (v_t = 1) Z_2 shell silhouettes
+      if (state.delta > 0.005) {
+        ctx.save();
+        ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = 'rgba(29, 78, 216, 0.24)';
+        ctx.lineWidth = 1.1;
+        ctx.beginPath();
+        ctx.arc(center.sx, center.sy, baseR * (1 - state.delta), 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.strokeStyle = 'rgba(220, 38, 38, 0.24)';
+        ctx.beginPath();
+        ctx.arc(center.sx, center.sy, baseR * (1 + state.delta), 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      } else {
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.arc(center.sx, center.sy, baseR, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      // Spherical Latitude Circles (constant log2(x_t) bands)
+      const latitudes = [-0.75, -0.4, 0, 0.4, 0.75];
+      for (const yLat of latitudes) {
+        const ringR = Math.sqrt(Math.max(0, 1 - yLat * yLat));
+        ctx.strokeStyle = yLat === 0 ? 'rgba(2, 132, 199, 0.25)' : 'rgba(148, 163, 184, 0.22)';
+        ctx.lineWidth = yLat === 0 ? 1.2 : 0.85;
+        ctx.beginPath();
+        const segs = 64;
+        for (let i = 0; i <= segs; i++) {
+          const a = (i / segs) * Math.PI * 2;
+          const p = project3DToScreen(ringR * Math.cos(a), yLat, ringR * Math.sin(a), width, height);
+          if (i === 0) ctx.moveTo(p.sx, p.sy);
+          else ctx.lineTo(p.sx, p.sy);
+        }
+        ctx.stroke();
+      }
+
+      // Spherical Longitude Meridians (constant Recamán phase u_t)
+      const meridians = 6;
+      for (let m = 0; m < meridians; m++) {
+        const phi = (m / meridians) * Math.PI;
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.18)';
+        ctx.lineWidth = 0.85;
+        ctx.beginPath();
+        const segs = 64;
+        for (let i = 0; i <= segs; i++) {
+          const theta = (i / segs) * Math.PI * 2;
+          const x = Math.cos(theta) * Math.cos(phi);
+          const y = Math.sin(theta);
+          const z = Math.cos(theta) * Math.sin(phi);
+          const p = project3DToScreen(x, y, z, width, height);
+          if (i === 0) ctx.moveTo(p.sx, p.sy);
+          else ctx.lineTo(p.sx, p.sy);
+        }
+        ctx.stroke();
+      }
+
+      // Polar Axis Line & North Pole (\infty) / South Pole (0) Markers
+      const northPole = project3DToScreen(0, 1 + state.delta + 0.08, 0, width, height);
+      const southPole = project3DToScreen(0, -(1 + state.delta + 0.08), 0, width, height);
+
+      ctx.save();
+      ctx.setLineDash([3, 3]);
+      ctx.strokeStyle = 'rgba(100, 116, 139, 0.35)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(southPole.sx, southPole.sy);
+      ctx.lineTo(northPole.sx, northPole.sy);
+      ctx.stroke();
+      ctx.restore();
+
+      // North Pole Badge (Peak Collatz -> \infty)
+      ctx.fillStyle = '#dc2626';
+      ctx.beginPath();
+      ctx.arc(northPole.sx, northPole.sy, 3.8, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.font = '700 10px "JetBrains Mono", monospace';
+      ctx.fillStyle = '#0f172a';
+      ctx.fillText('North Pole (∞)', northPole.sx + 7, northPole.sy + 3);
+
+      // South Pole Badge (Collatz Ground x=1 -> 0)
+      ctx.fillStyle = '#0284c7';
+      ctx.beginPath();
+      ctx.arc(southPole.sx, southPole.sy, 3.8, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#0f172a';
+      ctx.fillText('South Pole (0)', southPole.sx + 7, southPole.sy + 3);
+    }
+
+    function renderFrame() {
+      const width = viewportWrapper.clientWidth;
+      const height = viewportWrapper.clientHeight;
+      if (width === 0 || height === 0) return;
+
+      ctx.clearRect(0, 0, width, height);
+      drawHypersphereShellsAndGraticule(width, height);
+
+      const embedParams = {
+        sigma: state.sigma,
+        omega: state.omega,
+        muX: state.muX,
+        psi: state.psi,
+        delta: state.delta,
+        projMode: state.projMode
+      };
+
+      const interactiveNodes = [];
+      let totalPlotted = 0;
+
+      // Determine stride so high N (up to 2048) renders crisply at 60 FPS
+      const orbitStride = state.ensembleN <= 512 ? 2 : state.ensembleN <= 1024 ? 4 : 8;
+
+      // 1. Splash Ensemble Delay Bands across the Hypersphere
+      for (let idx = 0; idx < state.rawOrbits.length; idx += orbitStride) {
+        const traj = state.rawOrbits[idx];
+        if (traj[0].seed === 237 || traj[0].seed === 325) continue; // Drawn separately in high-contrast foreground
+
+        const limit = traj.length - state.tau;
+        for (let t = 0; t < limit - 1; t++) {
+          const s0 = traj[t];
+          const f0 = traj[t + state.tau];
+          const s1 = traj[t + 1];
+          const f1 = traj[t + 1 + state.tau];
+
+          const e0 = embedPointOnHypersphere(s0, f0, embedParams);
+          const e1 = embedPointOnHypersphere(s1, f1, embedParams);
+
+          const p0 = project3DToScreen(e0.px, e0.py, e0.pz, width, height);
+          const p1 = project3DToScreen(e1.px, e1.py, e1.pz, width, height);
+
+          // Depth-attenuated stroke so front hemisphere bands pop over back hemisphere
+          const isFront = p0.zDepth < 0.15;
+          const colors = getBandColor(s0, e0, false);
+
+          ctx.strokeStyle = isFront ? colors.stroke : colors.stroke.replace(/0\.\d+\)/, '0.10)');
+          ctx.lineWidth = isFront ? 1.25 : 0.75;
+          ctx.beginPath();
+          ctx.moveTo(p0.sx, p0.sy);
+          ctx.lineTo(p1.sx, p1.sy);
+          ctx.stroke();
+
+          totalPlotted++;
+          if (isFront && t % 2 === 0 && idx % (orbitStride * 2) === 0) {
+            interactiveNodes.push({
+              sx: p0.sx,
+              sy: p0.sy,
+              step: s0,
+              embed: e0
+            });
+          }
+        }
+      }
+
+      // 2. Render Twin-Orbit Spotlight Trajectories (Seed 237 in Cerulean #0284c7, Seed 325 in Amber #d97706)
+      const drawTwinCurve = (orbit, primaryHex, badgeBg) => {
+        const limit = Math.min(orbit.length - state.tau, 28);
+        if (limit <= 1) return [];
+
+        const pts = [];
+        for (let t = 0; t < limit; t++) {
+          const s = orbit[t];
+          const f = orbit[t + state.tau];
+          const e = embedPointOnHypersphere(s, f, embedParams);
+          const p = project3DToScreen(e.px, e.py, e.pz, width, height);
+          pts.push({ sx: p.sx, sy: p.sy, step: s, embed: e });
+          interactiveNodes.push({ sx: p.sx, sy: p.sy, step: s, embed: e });
+          totalPlotted++;
+        }
+
+        // Smooth thick curve
+        ctx.strokeStyle = primaryHex;
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        pts.forEach((pt, i) => (i === 0 ? ctx.moveTo(pt.sx, pt.sy) : ctx.lineTo(pt.sx, pt.sy)));
+        ctx.stroke();
+
+        // Step nodes
+        pts.forEach((pt, t) => {
+          const isSelectedStep = (t === state.twinStep);
+          ctx.fillStyle = isSelectedStep ? '#ffffff' : primaryHex;
+          ctx.strokeStyle = primaryHex;
+          ctx.lineWidth = isSelectedStep ? 2.8 : 1.2;
+          ctx.beginPath();
+          ctx.arc(pt.sx, pt.sy, isSelectedStep ? 5.6 : 2.7, 0, Math.PI * 2);
+          ctx.fill();
+          if (isSelectedStep) ctx.stroke();
+        });
+
+        return pts;
+      };
+
+      const pts237 = drawTwinCurve(state.orbit237, '#0284c7', '#e0f2fe');
+      const pts325 = drawTwinCurve(state.orbit325, '#d97706', '#fef3c7');
+
+      // 3. Draw Bifurcation Bridge between Seed 237 and Seed 325 at current scrubber step t
+      const tSel = Math.min(state.twinStep, pts237.length - 1, pts325.length - 1);
+      if (tSel >= 0) {
+        const a = pts237[tSel];
+        const b = pts325[tSel];
+
+        // Dashed Z_2 shell separation vector connecting the twin states
+        ctx.save();
+        ctx.setLineDash([4, 3]);
+        ctx.strokeStyle = '#dc2626';
+        ctx.lineWidth = 2.0;
+        ctx.beginPath();
+        ctx.moveTo(a.sx, a.sy);
+        ctx.lineTo(b.sx, b.sy);
+        ctx.stroke();
+        ctx.restore();
+
+        // Halo rings on current twin positions
+        [
+          { pt: a, label: `237 (v=${a.step.vBit})`, color: '#0284c7' },
+          { pt: b, label: `325 (v=${b.step.vBit})`, color: '#d97706' }
+        ].forEach(({ pt, label, color }) => {
+          ctx.fillStyle = 'rgba(220, 38, 38, 0.14)';
+          ctx.beginPath();
+          ctx.arc(pt.sx, pt.sy, 11, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.font = '700 10px "JetBrains Mono", monospace';
+          ctx.fillStyle = color;
+          ctx.fillText(label, pt.sx + 8, pt.sy - 6);
+        });
+      }
+
+      state.renderedNodes = interactiveNodes;
+      document.getElementById('hudPoints').textContent = totalPlotted.toLocaleString();
+    }
+
+    // ----------------------------------------------------------------------------
+    // 6. SIDEBAR INSPECTOR & S^4 COORDINATE UI UPDATES
+    // ----------------------------------------------------------------------------
+    function updateTwinInspectorUI() {
+      const t = state.twinStep;
+      document.getElementById('twinStepVal').textContent = t;
+
+      const s237 = state.orbit237[t] || state.orbit237[0];
+      const s325 = state.orbit325[t] || state.orbit325[0];
+      const f237 = state.orbit237[Math.min(t + state.tau, state.orbit237.length - 1)];
+      const f325 = state.orbit325[Math.min(t + state.tau, state.orbit325.length - 1)];
+
+      const e237 = embedPointOnHypersphere(s237, f237, {
+        sigma: state.sigma,
+        omega: state.omega,
+        muX: state.muX,
+        psi: state.psi,
+        delta: state.delta,
+        projMode: state.projMode
+      });
+
+      const isMerge = (s237.x === s325.x && s237.r === s325.r && s237.B === s325.B && s237.dir !== s325.dir);
+      const banner = document.getElementById('mergeBanner');
+      if (isMerge) {
+        banner.className = 'rounded-lg bg-amber-50 border border-amber-300 px-2.5 py-1.5 mb-2 text-[10px] text-amber-950 leading-snug';
+        banner.innerHTML = `<span class="font-bold text-[#dc2626]">EXACT MERGE AT t=${t}:</span> Both hit <span class="font-mono-code font-semibold">x=${s237.x}, r=${s237.r}, B=${s237.B}</span> &amp; test <span class="font-mono-code font-semibold">c=${s237.candidate}</span>. Seed 237 has <span class="font-mono-code font-bold text-[#dc2626]">v=1 → r=${s237.nextR}</span> (Outer Shell); Seed 325 has <span class="font-mono-code font-bold text-[#1d4ed8]">v=0 → r=${s325.nextR}</span> (Inner Shell).`;
+      } else {
+        banner.className = 'rounded-lg bg-[#f8fafc] border border-[#e2e8f0] px-2.5 py-1.5 mb-2 text-[10px] text-slate-600 leading-snug';
+        banner.innerHTML = `Scrubbing step <span class="font-mono-code font-bold text-[#0f172a]">t=${t}</span>. Under Shortcut Collatz, both orbits converge onto <span class="font-mono-code font-semibold text-[#d97706]">t=23</span> with identical <span class="font-mono-code">(x, r, B)</span> before splitting shells.`;
+      }
+
+      const rows = [
+        { k: 'Collatz x_t', a: s237.x, b: s325.x, eq: s237.x === s325.x },
+        { k: 'Recamán r_t', a: s237.r, b: s325.r, eq: s237.r === s325.r },
+        { k: 'Budget B_t', a: s237.B, b: s325.B, eq: s237.B === s325.B },
+        { k: 'Norm u_t', a: s237.u.toFixed(4), b: s325.u.toFixed(4), eq: Math.abs(s237.u - s325.u) < 1e-6 },
+        {
+          k: 'Visit Bit v_t',
+          a: `${s237.vBit} (${s237.vBit ? 'Outer' : 'Inner'})`,
+          b: `${s325.vBit} (${s325.vBit ? 'Outer' : 'Inner'})`,
+          diff: s237.vBit !== s325.vBit
+        },
+        {
+          k: 'Next r_{t+1}',
+          a: `${s237.nextR} (${s237.dir > 0 ? '+x' : '−x'})`,
+          b: `${s325.nextR} (${s325.dir > 0 ? '+x' : '−x'})`,
+          diff: s237.dir !== s325.dir
+        }
+      ];
+
+      document.getElementById('twinTableBody').innerHTML = rows.map(r => {
+        const bg = r.diff ? 'bg-amber-50/90' : (r.eq ? 'bg-sky-50/50' : '');
+        return `
+          <tr class="${bg}">
+            <td class="py-1 px-2 font-sans font-medium text-slate-600">${r.k}</td>
+            <td class="py-1 px-2 text-right font-semibold text-[#0f172a]">${r.a}</td>
+            <td class="py-1 px-2 text-right font-semibold text-[#0f172a]">${r.b}</td>
+          </tr>
+        `;
+      }).join('');
+
+      // Visited set bitstrips (0..18)
+      document.getElementById('twinCandVal').textContent = s237.candidate;
+      renderBitstrip('strip237', s237.visitedSnapshot, s237.candidate, '#0284c7');
+      renderBitstrip('strip325', s325.visitedSnapshot, s325.candidate, '#d97706');
+
+      // S^4 Stereographic coordinate readout for Seed 237 at step t
+      const normCheck = (
+        e237.X1 ** 2 + e237.X2 ** 2 + e237.X3 ** 2 + e237.X4 ** 2 + e237.X5 ** 2
+      ).toFixed(4);
+      document.getElementById('s4ReadoutBox').innerHTML = `
+        <div class="flex justify-between text-slate-500">
+          <span>Seed 237 @ t=${t}:</span>
+          <span>||w||² = <strong class="text-[#0f172a]">${e237.normSqTotal.toFixed(3)}</strong></span>
+        </div>
+        <div class="text-[#0284c7] font-semibold mt-0.5">
+          X = (${e237.X1.toFixed(2)}, ${e237.X2.toFixed(2)}, ${e237.X3.toFixed(2)}, ${e237.X4.toFixed(2)}, ${e237.X5.toFixed(2)})
+        </div>
+      `;
+    }
+
+    function renderBitstrip(elId, visitedSet, cand, colorHex) {
+      const container = document.getElementById(elId);
+      container.style.gridTemplateColumns = 'repeat(19, minmax(0, 1fr))';
+      let html = '';
+      for (let i = 0; i <= 18; i++) {
+        const has = visitedSet ? visitedSet.has(i) : false;
+        const isCand = i === cand;
+        let style = '';
+        let cls = 'h-4 rounded-[3px] text-[8px] font-mono-code flex items-center justify-center border ';
+        if (isCand) {
+          cls += 'font-bold ring-1 ring-[#dc2626] border-[#dc2626] ';
+          style = has ? `background:${colorHex};color:#fff;` : 'background:#fef3c7;color:#92400e;';
+        } else if (has) {
+          cls += 'text-white border-transparent ';
+          style = `background:${colorHex};opacity:0.85;`;
+        } else {
+          cls += 'bg-white text-slate-400 border-[#e2e8f0]';
+        }
+        html += `<div class="${cls}" style="${style}">${i}</div>`;
+      }
+      container.innerHTML = html;
+    }
+
+    // ----------------------------------------------------------------------------
+    // 7. ANIMATION LOOP & INTERACTIVE EVENT BINDINGS
+    // ----------------------------------------------------------------------------
+    function animationLoop(ts) {
+      if (!state.lastFrameTime) state.lastFrameTime = ts;
+      const dt = Math.min(0.05, (ts - state.lastFrameTime) / 1000);
+      state.lastFrameTime = ts;
+
+      if (state.autoSpin && !state.isDragging) {
+        state.yaw += dt * 0.24;
+        renderFrame();
+      }
+      requestAnimationFrame(animationLoop);
+    }
+
+    // Projection Mode Buttons
+    document.querySelectorAll('.proj-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.proj-pill').forEach(b => {
+          b.className = 'proj-pill px-2.5 py-1 rounded-lg text-[11px] font-medium transition-all bg-white text-slate-600 border border-[#e2e8f0] hover:text-[#0f172a] cursor-pointer';
+        });
+        btn.className = 'proj-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-all bg-[#0284c7] text-white shadow-xs cursor-pointer';
+        state.projMode = btn.dataset.proj;
+        renderFrame();
+      });
+    });
+
+    // Collatz Rule Buttons
+    document.querySelectorAll('.rule-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.rule-btn').forEach(b => {
+          b.className = 'rule-btn px-2 py-0.5 text-[10px] font-medium rounded text-slate-600 hover:text-[#0f172a] cursor-pointer';
+        });
+        btn.className = 'rule-btn px-2 py-0.5 text-[10px] font-semibold rounded bg-[#0284c7] text-white cursor-pointer';
+        state.rule = btn.dataset.rule;
+        rebuildEnsembleData();
+        renderFrame();
+      });
+    });
+
+    // Parameter Sliders
+    document.getElementById('sliderPsi').addEventListener('input', e => {
+      state.psi = parseFloat(e.target.value);
+      document.getElementById('valPsi').textContent = state.psi.toFixed(2);
+      document.getElementById('valPsiDeg').textContent = Math.round((state.psi * 180) / Math.PI);
+      document.getElementById('hudPsi').textContent = state.psi.toFixed(2);
+      updateTwinInspectorUI();
+      renderFrame();
+    });
+
+    document.getElementById('sliderSigma').addEventListener('input', e => {
+      state.sigma = parseFloat(e.target.value);
+      document.getElementById('valSigma').textContent = state.sigma.toFixed(2);
+      updateTwinInspectorUI();
+      renderFrame();
+    });
+
+    document.getElementById('sliderOmega').addEventListener('input', e => {
+      state.omega = parseFloat(e.target.value);
+      document.getElementById('valOmega').textContent = state.omega.toFixed(1);
+      updateTwinInspectorUI();
+      renderFrame();
+    });
+
+    document.getElementById('sliderDelta').addEventListener('input', e => {
+      state.delta = parseFloat(e.target.value);
+      document.getElementById('valDelta').textContent = state.delta.toFixed(2);
+      document.getElementById('hudDelta').textContent = state.delta.toFixed(2);
+      updateTwinInspectorUI();
+      renderFrame();
+    });
+
+    document.getElementById('sliderTau').addEventListener('input', e => {
+      state.tau = parseInt(e.target.value, 10);
+      document.getElementById('valTau').textContent = state.tau;
+      updateTwinInspectorUI();
+      renderFrame();
+    });
+
+    document.getElementById('selectN').addEventListener('change', e => {
+      state.ensembleN = parseInt(e.target.value, 10);
+      rebuildEnsembleData();
+      renderFrame();
+    });
+
+    document.getElementById('selectColorMode').addEventListener('change', e => {
+      state.colorMode = e.target.value;
+      renderFrame();
+    });
+
+    // Twin-Orbit Scrubber Controls
+    document.getElementById('sliderTwinStep').addEventListener('input', e => {
+      state.twinStep = parseInt(e.target.value, 10);
+      updateTwinInspectorUI();
+      renderFrame();
+    });
+
+    document.getElementById('btnTwinPrev').addEventListener('click', () => {
+      if (state.twinStep > 0) {
+        state.twinStep--;
+        document.getElementById('sliderTwinStep').value = state.twinStep;
+        updateTwinInspectorUI();
+        renderFrame();
+      }
+    });
+
+    document.getElementById('btnTwinNext').addEventListener('click', () => {
+      if (state.twinStep < 26) {
+        state.twinStep++;
+        document.getElementById('sliderTwinStep').value = state.twinStep;
+        updateTwinInspectorUI();
+        renderFrame();
+      }
+    });
+
+    document.getElementById('btnJumpMerge').addEventListener('click', () => {
+      state.rule = 'shortcut';
+      document.querySelectorAll('.rule-btn').forEach(b => {
+        b.className = b.dataset.rule === 'shortcut'
+          ? 'rule-btn px-2 py-0.5 text-[10px] font-semibold rounded bg-[#0284c7] text-white cursor-pointer'
+          : 'rule-btn px-2 py-0.5 text-[10px] font-medium rounded text-slate-600 hover:text-[#0f172a] cursor-pointer';
+      });
+      state.twinStep = 23;
+      document.getElementById('sliderTwinStep').value = 23;
+      rebuildEnsembleData();
+      renderFrame();
+    });
+
+    // Camera Controls
+    document.getElementById('btnAutoSpin').addEventListener('click', e => {
+      state.autoSpin = !state.autoSpin;
+      e.target.textContent = state.autoSpin ? 'Auto-Spin: ON' : 'Auto-Spin: OFF';
+      e.target.className = state.autoSpin
+        ? 'px-2 py-0.5 rounded-md text-[11px] font-semibold border transition-colors bg-[#0284c7] text-white border-[#0284c7] cursor-pointer'
+        : 'px-2 py-0.5 rounded-md text-[11px] font-medium border transition-colors bg-white text-slate-700 border-[#e2e8f0] cursor-pointer';
+    });
+
+    document.getElementById('btnResetCamera').addEventListener('click', () => {
+      state.yaw = -0.52;
+      state.pitch = 0.34;
+      state.zoom = 1.0;
+      renderFrame();
+    });
+
+    // Mouse & Touch 3D Orbit + Hover Telemetry Tooltip
+    canvas.addEventListener('mousedown', e => {
+      state.isDragging = true;
+      state.lastMouseX = e.clientX;
+      state.lastMouseY = e.clientY;
+    });
+
+    window.addEventListener('mouseup', () => {
+      state.isDragging = false;
+    });
+
+    window.addEventListener('mousemove', e => {
+      if (state.isDragging) {
+        const dx = e.clientX - state.lastMouseX;
+        const dy = e.clientY - state.lastMouseY;
+        state.yaw += dx * 0.008;
+        state.pitch = Math.max(-1.42, Math.min(1.42, state.pitch + dy * 0.008));
+        state.lastMouseX = e.clientX;
+        state.lastMouseY = e.clientY;
+        renderFrame();
+        return;
+      }
+
+      const rect = canvas.getBoundingClientRect();
+      const mx = e.clientX - rect.left;
+      const my = e.clientY - rect.top;
+      const tooltip = document.getElementById('hoverTooltip');
+
+      if (mx < 0 || my < 0 || mx > rect.width || my > rect.height) {
+        tooltip.classList.add('hidden');
+        return;
+      }
+
+      let nearest = null;
+      let bestDist = 11;
+      for (const node of state.renderedNodes) {
+        const d = Math.hypot(node.sx - mx, node.sy - my);
+        if (d < bestDist) {
+          bestDist = d;
+          nearest = node;
+        }
+      }
+
+      if (nearest) {
+        const s = nearest.step;
+        const em = nearest.embed;
+        const wStr = s.witness
+          ? `4/${s.seed} = 1/${s.witness.a} + 1/${s.witness.b} + 1/${s.witness.c} (m=${s.witness.m})`
+          : `4/${s.seed}: scanning m > 48`;
+
+        tooltip.classList.remove('hidden');
+        tooltip.style.left = `${Math.min(rect.width - 285, Math.max(12, mx + 14))}px`;
+        tooltip.style.top = `${Math.max(12, my - 20)}px`;
+        tooltip.innerHTML = `
+          <div class="flex items-center justify-between gap-3 border-b border-slate-700 pb-1 mb-1">
+            <span class="font-bold text-sky-300">Seed n=${s.seed} • step t=${s.t}</span>
+            <span class="font-mono-code px-1.5 py-0.2 rounded text-[10px] ${s.vBit ? 'bg-red-500/25 text-amber-300' : 'bg-sky-500/25 text-sky-300'}">
+              v_t=${s.vBit} (${s.vBit ? 'Outer' : 'Inner'})
+            </span>
+          </div>
+          <div class="font-mono-code text-[10px] space-y-0.5 text-slate-200">
+            <div>x_t=${s.x}, r_t=${s.r}, B_t=${s.B}, u_t=${s.u.toFixed(4)}</div>
+            <div class="text-sky-200">w₁=${em.reW1.toFixed(2)}${em.imW1 >= 0 ? '+' : ''}${em.imW1.toFixed(2)}i, w₂=${em.reW2.toFixed(2)}${em.imW2 >= 0 ? '+' : ''}${em.imW2.toFixed(2)}i</div>
+            <div class="text-slate-300">S⁴=(${em.X1.toFixed(2)}, ${em.X2.toFixed(2)}, ${em.X3.toFixed(2)}, ${em.X4.toFixed(2)}, ${em.X5.toFixed(2)})</div>
+            <div class="text-amber-300 pt-0.5 border-t border-slate-800 mt-0.5">${wStr}</div>
+          </div>
+        `;
+      } else {
+        tooltip.classList.add('hidden');
+      }
+    });
+
+    canvas.addEventListener('touchstart', e => {
+      if (e.touches.length === 1) {
+        state.isDragging = true;
+        state.lastMouseX = e.touches[0].clientX;
+        state.lastMouseY = e.touches[0].clientY;
+      }
+    }, { passive: true });
+
+    canvas.addEventListener('touchmove', e => {
+      if (state.isDragging && e.touches.length === 1) {
+        const dx = e.touches[0].clientX - state.lastMouseX;
+        const dy = e.touches[0].clientY - state.lastMouseY;
+        state.yaw += dx * 0.009;
+        state.pitch = Math.max(-1.42, Math.min(1.42, state.pitch + dy * 0.009));
+        state.lastMouseX = e.touches[0].clientX;
+        state.lastMouseY = e.touches[0].clientY;
+        renderFrame();
+      }
+    }, { passive: true });
+
+    canvas.addEventListener('touchend', () => {
+      state.isDragging = false;
+    });
+
+    canvas.addEventListener('wheel', e => {
+      e.preventDefault();
+      const factor = e.deltaY < 0 ? 1.08 : 0.92;
+      state.zoom = Math.max(0.5, Math.min(2.8, state.zoom * factor));
+      renderFrame();
+    }, { passive: false });
+
+    window.addEventListener('resize', resizeCanvas);
+
+    // Boot Application
+    window.onload = function () {
+      rebuildEnsembleData();
+      resizeCanvas();
+      requestAnimationFrame(animationLoop);
+    };
+  </script>
+</body>
+</html>
