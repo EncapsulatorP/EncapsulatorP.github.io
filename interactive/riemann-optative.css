@@ -45,3 +45,4 @@
 .oc-tag.op{background:rgba(108,70,196,.12);color:var(--violet)}
 @media (max-width:980px){.oc-lab{grid-template-columns:1fr;height:auto}.oc-stage{height:min(72vh,560px)}.oc-rail{overflow:visible}.oc-tables{grid-template-columns:1fr}}
 .oc-exhibit i.sw{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.oc-exhibit .chip.closer{box-shadow:0 0 0 2px #ee9a12 inset}

@@ -244,7 +244,7 @@
     "requestPolicy": "No runtime network calls; exhibit CSP connect-src none.",
     "originalSourcePolicy": "Only original topic scripts are published as text; the remote scaffold is retained in the supplied uploads, not executed here."
   },
-  "publicViews": 16,
+  "publicViews": 18,
   "additionalViews": [
     {
       "topic": "goldbach-involutions",
@@ -262,6 +262,26 @@
       "evidenceClass": "Exact orbits · chosen embedding",
       "originalSource": "sources/riemann-hypersphere-original.html.txt",
       "verification": "node interactive/verify_riemann_hypersphere.cjs"
+    },
+    {
+      "topic": "thirty-six-officers",
+      "route": "thirty-six-officers.html",
+      "number": "18",
+      "authors": "S. A. Rather, A. Burchardt, W. Bruzda, G. Rajchel-Mieldzioć, A. Lakshminarayan, K. Życzkowski (matrix) · Zolton · Claude (exhibit and checks)",
+      "license": "Matrix data: MIT License, Copyright (c) 2021 matrix-toolbox",
+      "relatedSources": ["sources/golden-ame46-matrix.json", "sources/t66-rational-cube-search/t66_search.cpp.txt", "sources/t66-rational-cube-search/t66-method.md.txt", "sources/t66-rational-cube-search/t66-final-results.txt.txt", "sources/t66-rational-cube-search/claude-independent-mitm.cpp.txt"],
+      "deductions": "riemann-hypersphere-deductions.html#k",
+      "evidenceClass": "Exact matrix · open search",
+      "verification": "node interactive/verify_thirty_six_officers.cjs"
+    },
+    {
+      "topic": "trade-routes",
+      "route": "trade-routes.html",
+      "number": "17",
+      "authors": "Zolton · Claude",
+      "deductions": "riemann-hypersphere-deductions.html#j",
+      "evidenceClass": "Exact tilings · chosen placements",
+      "verification": "node interactive/verify_trade_routes.cjs"
     },
     {
       "topic": "banquet-after-conquest",

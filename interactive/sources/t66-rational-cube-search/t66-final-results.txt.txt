@@ -1,0 +1,2 @@
+filter_limit=730000 denominators=208571 mod_7_pairs=65252688775 mod_7^6_pairs=3780228 mod_7^7_pairs=3226951 mod_7^12_zero_digit_pairs=22 after_zero_digit_rule_pairs=2766295 next_digit_counts= 460678 553251 553253 553263 553254 553252 553277
+exact_limit=60000 denominators=17143 positive_prefix_remainders=8755091 rejected_by_mod_7^7=3701138 rejected_by_zero_digit_rule=1235678 solutions=0

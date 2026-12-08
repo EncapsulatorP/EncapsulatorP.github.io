@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <title>Thirty-six officers, six sixth powers · EncapsulatorP</title>
+  <meta name="description" content="Two problems about six. Euler’s 36 officers have no classical arrangement, yet the golden AME(4,6) matrix of Rather, Burchardt, Bruzda, Rajchel-Mieldzioć, Lakshminarayan and Życzkowski solves the quantum version: its three rearrangements are unitary, checked here. And no sixth power is known to be a sum of six sixth powers: a 7-adic search through 60,000 finds none.">
+  <link rel="icon" href="../assets/favicon-32.png">
+  <link rel="stylesheet" href="shared.css?v=fit-1">
+  <link rel="stylesheet" href="riemann-optative.css?v=oc-1">
+  <script src="officers-data.js?v=of-1" defer></script>
+  <script src="thirty-six-officers.js?v=of-1" defer></script>
+</head>
+<body>
+<main class="ix-exhibit oc-exhibit">
+  <header class="ix-header"><div><p class="ix-kicker">Interactive · 18 · Two problems about six</p><h1>Thirty-six officers, six sixth powers</h1><p>Euler asked for 36 officers, six ranks from six regiments, in a square with every rank and regiment once per row and column. No such square exists. Let the officers be entangled and one does: the matrix below, whose three rearrangements are all unitary. Beside it sits a second question about six that is still open: is any sixth power a sum of six sixth powers?</p></div><div class="ix-signature">Rather et al. · Zolton · Claude<small>Matrix: Rather, Burchardt, Bruzda, Rajchel-Mieldzioć,<br>Lakshminarayan, Życzkowski · MIT licence, matrix-toolbox<br>Exhibit and checks: Zolton · Claude</small></div></header>
+  <div class="oc-lab" id="of-lab">
+    <section class="oc-stage">
+      <div class="oc-toolbar">
+        <div class="oc-group" role="group" aria-label="View">
+          <button type="button" data-view="matrix" class="pill on">The matrix</button><button type="button" data-view="officers" class="pill">The 36 officers</button><button type="button" data-view="search" class="pill">Six sixth powers</button>
+        </div>
+        <div class="oc-group" role="group" aria-label="Rearrangement" id="kindGroup"><span class="cap">Arrange</span>
+          <button type="button" data-kind="U" class="chip on">U</button><button type="button" data-kind="reshuffle" class="chip">Reshuffle</button><button type="button" data-kind="transpose" class="chip">Partial transpose</button></div>
+      </div>
+      <div id="ofStage" style="position:relative;flex:1;min-height:0;overflow:hidden"><canvas id="ofCanvas" style="position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer" aria-label="The golden AME(4,6) matrix, its officers, or the sixth-power search"></canvas></div>
+      <div class="oc-stats"><span>non-zero entries <b id="statEntries"></b> of 1,296</span><span>b ÷ a <b id="statPhi"></b> (golden ratio)</span><span>a² + b² <b id="statHalf"></b> = c²</span><span>officers <b id="statOfficer"></b></span></div>
+    </section>
+    <aside class="oc-rail">
+      <div class="card">
+        <div class="top"><span class="cap">1. Three unitaries</span><span class="oc-tag">exact</span></div>
+        <table><thead><tr><th>arrangement</th><th>largest entry of |M·M† − 1|</th></tr></thead><tbody id="errBody"></tbody></table>
+        <p>Computed in your browser in floating point. The check script confirms all three exactly, in the field of 20th roots of unity.</p>
+      </div>
+      <div class="card">
+        <div class="top"><span class="cap">2. One officer</span><span class="oc-tag">exact</span></div>
+        <div id="pickBox" class="mono" style="padding:8px 10px;border-radius:10px;background:rgba(47,143,216,.08);font-size:12px;line-height:1.6"></div>
+        <p>Click a row of U or a cell of the officers’ square. ω = e<sup>2πi/20</sup>; a = √(1 − 1/√5)/2, b = √(1 + 1/√5)/2, c = 1/√2.</p>
+      </div>
+      <div class="card">
+        <div class="top"><span class="cap">3. Six sixth powers</span><span class="oc-tag op">open</span></div>
+        <table><tbody id="t66Body"></tbody></table>
+        <p>Figures of the supplied search program, rerun here on 8 December 2026 with identical output.</p>
+      </div>
+    </aside>
+  </div>
+  <details class="ix-notes" open><summary>Acknowledgements, what is exact, what is open &amp; sources</summary>
+    <ul>
+      <li><strong>Acknowledgements.</strong> The matrix is the golden AME(4,6) state of Suhail Ahmad Rather, Adam Burchardt, Wojciech Bruzda, Grzegorz Rajchel-Mieldzioć, Arul Lakshminarayan and Karol Życzkowski, in the representation of their AME46.m generator (github.com/matrix-toolbox/AME_4_6, MIT License, Copyright © 2021 matrix-toolbox; the licence text is kept with the data). The problem is Leonhard Euler’s (1782) and its classical impossibility is Gaston Tarry’s (1900). The sixth-power question is surveyed by L. J. Lander, T. R. Parkin and J. L. Selfridge (1967); the search to 730,000 is by Giovanni Resta and Jean-Charles Meyrignac (2003); the seven-term identity at 1141 was found by Edward Brisse and by Giovanni Resta (1999). The search program and method note were supplied by Zolton.</li>
+      <li><strong>Three unitaries (exact).</strong> Writing U[6i + j][6k + l] = T[i, j, k, l], the reshuffle puts T[i, k, j, l] and the partial transpose T[i, l, k, j] in the same place. U, its reshuffle and its partial transpose are all unitary. That is what makes the four-party state with coefficients T/6 maximally entangled across every split into two pairs: the 36 entangled officers. The check script proves M·M† = 1 for all three in exact arithmetic in ℚ(ζ₂₀), using a = 1/(√2(ω + ω⁻¹)) and b = 1/(√2(ω³ + ω⁻³)).</li>
+      <li><strong>Golden ratio (exact).</strong> b/a = (1 + √5)/2 and a² + b² = c² = ½. Every non-zero entry is a, b or c times a 20th root of unity. There are 112 of them: 32 officers carry 3 cards and 4 carry 4.</li>
+      <li><strong>Representation.</strong> The supplied file notes that the AME46.m generator uses a different sparsity pattern from Figure 3 of the paper, where officers carry 2 or 4 cards. Every check on this page is for the representation shown here.</li>
+      <li><strong>Why six is special for the officers (theorem).</strong> Pairs of orthogonal Latin squares exist for every order except 2 and 6 (Bose, Shrikhande and Parker, 1960, for the general case).</li>
+      <li><strong>Six sixth powers: the local conditions (proved here).</strong> A sixth power is 0 or 1 modulo 8, 9 and 7 according to whether 2, 3, 7 divides its base. With six summands and a primitive solution, exactly one summand is odd, exactly one is prime to 3, exactly one is prime to 7, and the total b is prime to 42. All other bases are multiples of 42. For the base a prime to 7, b⁶ ≡ a⁶ (mod 7⁶), and the next 7-adic digit of (b⁶ − a⁶)/7⁶ counts the remaining bases divisible by 7 only once, so it cannot be 6; if it is 0, then b⁶ ≡ a⁶ (mod 7¹²).</li>
+      <li><strong>Six sixth powers: the search (exact, finite).</strong> Through b = 60,000 the exhaustive search finds no solution: 17,143 denominators, 8,755,091 partial assignments, of which 3,701,138 fail the next-digit test and 1,235,678 the zero-digit rule. For pairs (b, a) with b ≤ 730,000: 3,780,228 pass modulo 7⁶, 3,226,951 after excluding digit 6, and 2,766,295 after the zero-digit rule; of the 460,678 with zero next digit, 22 pass modulo 7¹², the smallest being (128231, 25271). Those 22 pass local tests only.</li>
+      <li><strong>Independent checks by Claude.</strong> The supplied program was recompiled and rerun with identical output (44 seconds). A separate meet-in-the-middle search with no modular filters finds no solution through b = 260. A separate lift of the sixth roots of unity to 7¹² recounts the 22 pairs and the smallest one. 74⁶ + 234⁶ + 402⁶ + 474⁶ + 702⁶ + 894⁶ + 1077⁶ = 1141⁶ holds exactly.</li>
+      <li><strong>The two sixes side by side.</strong> One is settled with a twist (no classical square, a quantum one exists); the other is open. Both single out the number six among its neighbours. No link between them is known, and none is claimed here.</li>
+      <li><strong>Still open.</strong> Whether any sixth power is a sum of six positive sixth powers (none with b ≤ 730,000). Whether a real, orthogonal matrix with the same three properties exists; the paper conjectures that none does.</li>
+    </ul>
+    <p>Sources: S. A. Rather, A. Burchardt, W. Bruzda, G. Rajchel-Mieldzioć, A. Lakshminarayan and K. Życzkowski, “Thirty-six entangled officers of Euler: quantum solution to a classically impossible problem”, <em>Physical Review Letters</em> 128, 080507 (2022), arXiv:2104.05122 · G. Tarry, “Le problème des 36 officiers” (1900) · R. C. Bose, S. S. Shrikhande and E. T. Parker, <em>Canadian Journal of Mathematics</em> 12 (1960) · L. J. Lander, T. R. Parkin and J. L. Selfridge, “A survey of equal sums of like powers”, <em>Mathematics of Computation</em> 21 (1967) · G. Resta and J.-C. Meyrignac, “The smallest solutions to the diophantine equation x⁶ + y⁶ = a⁶ + b⁶ + c⁶ + d⁶ + e⁶”, <em>Mathematics of Computation</em> 72 (2003) · OEIS A007666.</p>
+    <p class="ix-source-code">Checks: <code>node interactive/verify_thirty_six_officers.cjs</code>. Data: <a href="sources/golden-ame46-matrix.json">sources/golden-ame46-matrix.json</a>. Search program, method and results as supplied: <a href="sources/t66-rational-cube-search/t66_search.cpp.txt">t66_search.cpp</a>, <a href="sources/t66-rational-cube-search/t66-method.md.txt">t66-method.md</a>, <a href="sources/t66-rational-cube-search/t66-final-results.txt.txt">t66-final-results.txt</a>; Claude’s independent check: <a href="sources/t66-rational-cube-search/claude-independent-mitm.cpp.txt">claude-independent-mitm.cpp</a>. Derivations are in section K of the <a href="riemann-hypersphere-deductions.html#k">deductions page</a>.</p>
+  </details>
+  <footer class="ix-footer"><a href="index.html?topic=thirty-six-officers">All interactive contributions</a><a href="riemann-optative.html">15b · Repunit towers (three facts about six)</a><a href="trade-routes.html">17 · The Tessellated Trade Routes</a><a href="riemann-hypersphere-deductions.html#k">Deductions &amp; checks</a></footer>
+</main>
+</body>
+</html>

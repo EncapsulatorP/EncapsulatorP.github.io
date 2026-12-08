@@ -251,3 +251,21 @@ The same change adds Interactive to the top menu beside Treasure Hunt and a star
 - **Chosen.** The side-by-side comparison, and the sphere embedding (σ, ω, μ, δ as in view 15). They share a shape; no map between the two problems is known.
 - **Checked.** `node interactive/verify_banquet_after_conquest.cjs`; derivations in section I of the deductions page.
 - **Still open.** Collatz; Navier–Stokes regularity; whether the outbound 5n + 1 orbits grow without bound.
+
+## 8 December 2026 · View 17 · The Tessellated Trade Routes (Zolton · Claude)
+
+[The Tessellated Trade Routes](../interactive/trade-routes.html) is Zolton’s concept: fold the treasure maps back, hide the ports, and find a Fermat-surface Hilbert pattern and a flip for each of the shapes met in the interactive views.
+
+- **Exact.** A Hilbert route tiles a square map; seven gluing patterns turn the map into a Fermat surface, torus, Klein bottle, Möbius band, drum, spinning top or Burgers funnel. Of the eight flips of the route, 8 close it on the Fermat surface and torus, 4 on the Klein bottle, drum, top and funnel, and 0 on the Möbius band. The four corner ports become 1, 1, 1, 2, 2, 2, 2 points. V − E + F of the glued tiling is 2, 0, 0, 0, 0, 2, 0.
+- **Chosen.** Sizes of the shapes and the straight-line fold; route lengths depend on them.
+- **Checked.** `node interactive/verify_trade_routes.cjs`; derivations in section J of the deductions page.
+- **Still open.** The shortest or most even route on each shape, the question the atlas entry on Fermat paths also asks.
+
+## 8 December 2026 · View 18 · Thirty-six officers, six sixth powers
+
+[Thirty-six officers, six sixth powers](../interactive/thirty-six-officers.html) sets two problems about six side by side.
+
+- **Acknowledgements.** The golden AME(4,6) matrix is by Suhail Ahmad Rather, Adam Burchardt, Wojciech Bruzda, Grzegorz Rajchel-Mieldzioć, Arul Lakshminarayan and Karol Życzkowski (*Physical Review Letters* 128, 080507; data from github.com/matrix-toolbox/AME_4_6, MIT License, kept with its licence text in `interactive/sources/golden-ame46-matrix.json`). Euler posed the officers problem and Tarry settled the classical case. Lander, Parkin and Selfridge surveyed the sixth-power question; Resta and Meyrignac searched it to 730,000; Brisse and Resta found the seven-term identity at 1141. The search program, method note and results were supplied by Zolton; exhibit and checks by Zolton and Claude.
+- **Exact.** U, its reshuffle and its partial transpose are unitary, proved in exact arithmetic in ℚ(ζ₂₀); b/a is the golden ratio and a² + b² = ½; 112 non-zero entries.
+- **Finite computation.** No sixth power up to 60,000⁶ is a sum of six sixth powers; the 7-adic filters leave 22 pairs to 730,000, smallest (128231, 25271). Rerun with identical output and cross-checked three ways.
+- **Still open.** Six sixth powers; a real orthogonal 2-unitary of order 36. No link between the two problems is claimed.

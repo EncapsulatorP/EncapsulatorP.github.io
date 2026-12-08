@@ -1,0 +1,33 @@
+# Exact rational-cube amplitudes for T(6,6)
+
+Write each amplitude as `(a_i/b)^3` with integer `0 < a_i < b` and take a common denominator for the rational cube roots. Norm one is equivalent to `sum(a_i^6) = b^6`. Divide out the common gcd to obtain a primitive tuple. The search uses exact signed 128-bit integer arithmetic.
+
+## Reproduce
+
+```sh
+g++ -std=c++17 -O3 -Wall -Wextra -Wconversion -Werror t66_search.cpp -o t66_search
+./t66_search 60000 730000
+```
+
+The first argument caps the exhaustive denominator search. The second caps the ablation of possible pairs `(b,a)`, where `a` is the unique base coprime to 7, `0 < a < b`, and `gcd(b,42)=1`. The two bounds cover different computations.
+
+## Why the enumeration is exhaustive at its bound
+
+1. Sixth powers are 0 or 1 modulo 8, 9 and 7, according to divisibility by 2, 3 and 7, respectively. With six summands, each of these primes has exactly one unit summand in a primitive solution and cannot divide the denominator.
+2. For each of the three primes `p`, the unique unit summand satisfies `(a/b)^6 = 1 mod p^6`; the other summands vanish modulo `p^6`. The code generates every root and combines the constraints by the Chinese remainder theorem. The five partitions cover every way the three unit roles can coincide.
+3. Once the distinguished bases are fixed, all remaining bases are positive multiples of 42. Divide the remaining target by `42^6`. Modular feasibility and size bounds reject impossible tails. The remaining tails are searched in nonincreasing order, allowing repeats. The terminal term must be an exact positive sixth power.
+4. For the pair experiment, define `q = (b^6-a^6)/7^6`. Its remainder modulo 7 equals the number of the other five bases divisible by 7 exactly once. A remainder of 6 is impossible. A remainder of zero forces all five to be multiples of 49, hence `q = 0 mod 7^6`, equivalently `b^6 = a^6 mod 7^12`. The exact search applies the same two conditions to the unassigned terms of the normalized tail.
+
+## Results and cross-checks
+
+No primitive solution was found through 60,000. The historically reported complete search is larger. The new measurements here quantify the filters. At the positive remainder stage of the exact search, 8,755,091 assignments of distinguished bases reached the filter. Of those, 3,701,138 failed the next-digit check and a further 1,235,678 failed its zero-digit condition.
+
+The pair sweep through 730,000 reports 3,780,228 pairs after the mod 7^6 lift, 3,226,951 after excluding next digit 6 and 2,766,295 after applying the zero-digit condition. Of 460,678 pairs with zero next digit, 22 survive the additional mod 7^12 requirement. An independent lift of the roots to mod 7^12 reproduced those 22 pairs. The smallest denominator among them is 128,231, with a = 25,271. These pairs pass only the indicated local tests.
+
+An independent meet-in-the-middle search reproduced the zero solution count through 85. Direct pair enumeration reproduced the filter counts through 800. The search with the zero-digit condition disabled also returned zero through 60,000. The known seven-term identity at 1141 was checked separately.
+
+## References
+
+- Lander, Parkin and Selfridge, *A Survey of Equal Sums of Like Powers*, case (6.1.6). https://doi.org/10.1090/S0025-5718-1967-0222008-0
+- Resta and Meyrignac, historical distributed search, §4. https://doi.org/10.1090/S0025-5718-02-01445-X
+- https://oeis.org/A007666

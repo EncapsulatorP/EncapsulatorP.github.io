@@ -1,0 +1,16 @@
+// Independent check: is b^6 a sum of six positive sixth powers, for b <= B? Meet in the middle on 3 + 3, no modular filters.
+#include <cstdint>
+#include <cstdio>
+#include <unordered_set>
+#include <cstdlib>
+typedef unsigned __int128 u128;
+int main(int argc,char**argv){int B=argc>1?atoi(argv[1]):200;static uint64_t p[1024];for(int i=0;i<=B;i++){uint64_t c=(uint64_t)i*i*i;p[i]=c*c;}
+ std::unordered_set<uint64_t> S;S.reserve(4000000);
+ for(int x=1;x<B;x++)for(int y=1;y<=x;y++)for(int z=1;z<=y;z++)S.insert(p[x]+p[y]+p[z]);
+ long sols=0;for(int b=2;b<=B;b++){for(int x=1;x<b;x++)for(int y=1;y<=x;y++)for(int z=1;z<=y;z++){uint64_t s=p[x]+p[y]+p[z];if(s>=p[b])continue;if(S.count(p[b]-s)){ // confirm halves are valid (<b automatically since sum < b^6)
+   sols++;printf("hit b=%d %d %d %d\n",b,x,y,z);}}}
+ printf("B=%d triples=%zu solutions=%ld\n",B,S.size(),sols);
+ // seven-term identity at 1141 (Lander-Parkin-Selfridge)
+ auto s6=[](u128 a){u128 c=a*a*a;return c*c;};u128 lhs=s6(1141),rhs=s6(74)+s6(234)+s6(402)+s6(474)+s6(702)+s6(894)+s6(1077);printf("1141^6 = seven sixth powers: %s\n",lhs==rhs?"true":"false");
+ // seven-term sanity for the MITM itself: does it detect a known 6-power identity with more terms? check 3+3 detection on a planted sum
+ return 0;}
