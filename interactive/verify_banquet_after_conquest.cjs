@@ -29,6 +29,11 @@ assert.deepStrictEqual(AS('5+1', 1024), [168, 855, 881, 124, '23.9', [[1, 7, 81]
       const h = p[1] / R; assert.ok(Math.abs(h - Math.tanh(T.sigma * Math.log2(xs[t] / xs[t + 5]))) < 1e-9);
       let j = 0; for (let i = t; i < t + 5; i++) if (xs[i] % 2) j++; total++; if (h > rings[j] + 1e-12) below = false; if (rings[j] - h < 0.02) onRing++; } }
   assert.ok(below); assert.ok(onRing / total > 0.5); }
+// lag 13: rim on the ring of five odd steps in thirteen; heights follow the delay pair (t, t + 13)
+{ const T = M.SHAPES.top13, L3 = Math.log2(3); assert.strictEqual(Math.tanh(T.sigma * (8 - 5 * L3)).toFixed(3), '0.077');
+  assert.deepStrictEqual(M.tableHeights([1, 4, 2], T).map(v => v.toFixed(4)), ['-0.9667', '0.7699', '0.7699']);
+  const g3 = M.guestPath(871, 3, 1, 190, T); let x = 871; const xs = [x]; for (let t = 0; t < 204; t++) { x = x % 2 ? 3 * x + 1 : x / 2; xs.push(x); }
+  let below = true; for (let t = 0; t <= 190; t++) { const p = g3[t], h = p[1] / Math.hypot(p[0], p[1], p[2]); assert.ok(Math.abs(h - Math.tanh(T.sigma * Math.log2(xs[t] / xs[t + 13]))) < 1e-9); let j = 0; for (let i = t; i < t + 13; i++) if (xs[i] % 2) j++; if (h > Math.tanh(T.sigma * ((13 - j) - j * L3)) + 1e-12) below = false; } assert.ok(below); }
 // Burgers vortex: steady vorticity equation, invariant r^2 z, core radius, swirl peak, incompressible strain
 for (const [al, nu, ga] of [[1, 0.02, 6], [2.5, 0.004, 14], [0.4, 0.08, 1]]) {
   const F = M.burgers(al, nu, ga);

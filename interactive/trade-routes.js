@@ -32,6 +32,8 @@ const PORTS = [
   { id: 'mobius', name: 'Möbius band', lr: 'flip', bt: 'free', word: 'one pair flipped, one free', from: [['recaman-obstructions.html', 'Recamán holes & Möbius'], ['riemann-hypersphere.html', '15 · Möbius ribbons']] },
   { id: 'drum', name: 'Drum', lr: 'straight', bt: 'free', word: 'one pair straight, one free', from: [['riemann-hypersphere.html', '15 · Parity drum']] },
   { id: 'top', name: 'Spinning top', lr: 'straight', bt: 'pinch', word: 'one pair straight, two edges pinched', from: [['riemann-hypersphere.html', '15 · Spinning top']] },
+  { id: 'dinner', name: 'Collatz dinner top', lr: 'straight', bt: 'pinch', word: 'one pair straight, two edges pinched', from: [['banquet-after-conquest.html', '16 · Dinner on a spinning top'], ['riemann-hypersphere.html', '15 · Spinning top']] },
+  { id: 'dinner13', name: 'Collatz dinner top · lag 13', lr: 'straight', bt: 'pinch', word: 'one pair straight, two edges pinched', from: [['banquet-after-conquest.html', '16 · Dinner on a spinning top'], ['riemann-hypersphere.html', '15 · Spinning top · lag 13']] },
   { id: 'funnel', name: 'Burgers funnel', lr: 'straight', bt: 'free', word: 'one pair straight, one free', from: [['banquet-after-conquest.html', '16 · The Banquet after Conquest']] }];
 // Neighbours of a cell across the map and across its seams.
 function neighbours(port, N, x, y) {
@@ -58,6 +60,21 @@ function tessellation(port, N) {
   for (let i = 0; i <= N; i++) for (let j = 0; j <= N; j++) { if (i < N) edge(id(i, j), id(i + 1, j)); if (j < N) edge(id(i, j), id(i, j + 1)); }
   return { V: V.size, E: E.size, F: N * N, chi: V.size - E.size + N * N, corners: new Set([id(0, 0), id(N, 0), id(0, N), id(N, N)].map(find)).size };
 }
+// The Collatz dinner top: the spinning top of views 15 and 16 (3n + 1, Standard rule, values five steps apart, σ = 1.02).
+// Its rim is the parity ring of two odd steps in five, at height tanh(σ(3 − 2·log2 3)); its tips are the poles.
+const DINNER_SIGMA = 1.02, DINNER_RIM = Math.tanh(DINNER_SIGMA * (3 - 2 * Math.log2(3)));
+// Lag 13: the rim is the ring of five odd steps in thirteen, at height tanh(σ(8 − 5·log2 3)).
+const DINNER_RIM13 = Math.tanh(DINNER_SIGMA * (8 - 5 * Math.log2(3)));
+// The orbit points that make that top: seeds 2..N, heights tanh(σ·log2(x_t / x_{t+5})), longitudes 4π(u_t − u_{t+5}).
+function dinnerGuests(N, steps, tau = 5) {
+  const out = [];
+  for (let seed = 2; seed <= N; seed++) {
+    let x = seed, r = 0, B = 0; const visited = new Set([0]), raw = [];
+    for (let t = 0; t <= steps + tau; t++) { const u = t === 0 ? 0 : r / B, cand = r - x, v = cand >= 0 && visited.has(cand), nextR = (cand >= 0 && !v) ? cand : r + x; raw.push([Math.log2(x), u]); visited.add(nextR); B += x; r = nextR; x = x % 2 ? 3 * x + 1 : x / 2; }
+    for (let t = 0; t <= steps; t++) { const h = Math.tanh(DINNER_SIGMA * (raw[t][0] - raw[t + tau][0])), w = Math.sqrt(1 - h * h), a = 4 * Math.PI * (raw[t][1] - raw[t + tau][1]); out.push([w * Math.cos(a), h, w * Math.sin(a)]); }
+  }
+  return out;
+}
 // Where a map point (u, v) in the unit square lands on each shape. n is the Fermat exponent.
 function place(port, u, v, n) {
   const a = 2 * Math.PI * u, b = 2 * Math.PI * v, s = 2 * v - 1;
@@ -69,6 +86,7 @@ function place(port, u, v, n) {
     case 'klein': { const w = 0.72 + 0.26 * (Math.cos(a / 2) * Math.sin(b) - Math.sin(a / 2) * Math.sin(2 * b)); return [w * Math.cos(a), 0.26 * (Math.sin(a / 2) * Math.sin(b) + Math.cos(a / 2) * Math.sin(2 * b)), w * Math.sin(a)]; }
     case 'mobius': { const w = 0.78 + 0.34 * s * Math.cos(a / 2); return [w * Math.cos(a), 0.34 * s * Math.sin(a / 2), w * Math.sin(a)]; }
     case 'drum': return [0.8 * Math.cos(a), 0.55 * s, 0.8 * Math.sin(a)];
+    case 'dinner': case 'dinner13': { const rim = port.id === 'dinner' ? DINNER_RIM : DINNER_RIM13, h = s < 0 ? -1 + (1 + rim) * (1 + s) : rim + (1 - rim) * s, w = Math.sqrt(1 - rim * rim) * (s < 0 ? 1 + s : 1 - s); return [w * Math.cos(a), h, w * Math.sin(a)]; }
     case 'top': { const w = 0.9 * (1 - Math.abs(s)); return [w * Math.cos(a), 0.95 * s, w * Math.sin(a)]; }
     default: { const z = Math.sign(s || 1) * 0.07 * Math.pow(1.1 / 0.07, Math.abs(s)), w = Math.sqrt(0.07 / Math.abs(z)); return [w * Math.cos(a), z, w * Math.sin(a)]; }   // Burgers funnel r²·|z| = 0.07
   }
@@ -80,6 +98,56 @@ function routeMetrics(port, k, flip, n) {
   const closed = closes(port, k, flip), back = Math.hypot(P[0][0] - P[P.length - 1][0], P[0][1] - P[P.length - 1][1], P[0][2] - P[P.length - 1][2]);
   return { length: len + (closed ? back : 0), closed, back, stretch: hi / lo };
 }
+// ---- Unit-distance routes (Erdős 1946; disproof of his conjecture and Sawin's explicit bound, 2026). Ports are points of a ring
+// Z[ζ_m] seen in the plane through ζ_m = e^(2πi/m); a route joins two ports whose difference has squared length exactly T.
+// All tests are exact integer arithmetic in the ring.
+const RINGS = { 4: { name: 'ℤ[i], square grid', red: [-1, 0] }, 6: { name: 'ℤ[ω], triangular lattice', red: [-1, 1] }, 5: { name: 'ℤ[ζ₅]', red: [-1, -1, -1, -1] }, 8: { name: 'ℤ[ζ₈]', red: [-1, 0, 0, 0] }, 12: { name: 'ℤ[ζ₁₂]', red: [-1, 0, 1, 0] } };
+function ring(m) {
+  const R = RINGS[m]; if (R.pow) return R; const d = R.red.length, pow = [Array.from({ length: d }, (_, i) => (i ? 0 : 1))];
+  for (let k = 1; k < m; k++) { const p = pow[k - 1], top = p[d - 1], q = [0].concat(p.slice(0, d - 1)); for (let i = 0; i < d; i++) q[i] += top * R.red[i]; pow.push(q); }
+  R.d = d; R.pow = pow; R.cos = pow.map((_, k) => Math.cos(2 * Math.PI * k / m)); R.sin = pow.map((_, k) => Math.sin(2 * Math.PI * k / m));
+  const seen = new Set(); R.steps = []; for (const p of pow) for (const s of [1, -1]) { const v = p.map(c => s * c), key = v.join(); if (!seen.has(key)) { seen.add(key); R.steps.push(v); } }
+  return R;
+}
+// z·conj(z) as an element of the ring; the squared length is the integer T exactly when this equals [T, 0, ..., 0].
+function normElement(m, z) { const R = ring(m), out = new Array(R.d).fill(0); for (let i = 0; i < R.d; i++) if (z[i]) for (let j = 0; j < R.d; j++) if (z[j]) { const p = R.pow[((i - j) % m + m) % m], c = z[i] * z[j]; for (let k = 0; k < R.d; k++) out[k] += c * p[k]; } return out; }
+function isLength(m, z, T) { const v = normElement(m, z); if (v[0] !== T) return false; for (let k = 1; k < v.length; k++) if (v[k] !== 0) return false; return true; }
+function embed(m, z) { const R = ring(m); let x = 0, y = 0; for (let k = 0; k < R.d; k++) { x += z[k] * R.cos[k]; y += z[k] * R.sin[k]; } return [x, y]; }
+// Candidate ports: for the two lattices, the points nearest the origin; for the richer rings, the points reached from the
+// origin by the fewest unit steps (ties broken by distance from the origin).
+function candidates(m, count) {
+  const R = ring(m);
+  if (R.d === 2) { const out = [], r = Math.ceil(Math.sqrt(count)) + 2; for (let a = -r; a <= r; a++) for (let b = -r; b <= r; b++) { const z = [a, b], e = embed(m, z); out.push({ z, e, key: e[0] * e[0] + e[1] * e[1] + 1e-9 * Math.atan2(e[1], e[0]) }); } return out.sort((p, q) => p.key - q.key).slice(0, count); }
+  const start = new Array(R.d).fill(0), seen = new Map([[start.join(), 0]]), out = []; let layer = [start], depth = 0;
+  while (out.length < count && layer.length) { const pts = layer.map(z => { const e = embed(m, z); return { z, e, key: depth * 1e6 + e[0] * e[0] + e[1] * e[1] }; }).sort((p, q) => p.key - q.key); out.push(...pts); const next = []; depth++;
+    for (const z of layer) for (const s of R.steps) { const w = z.map((c, i) => c + s[i]), key = w.join(); if (!seen.has(key)) { seen.set(key, depth); next.push(w); } } layer = next; }
+  return out.slice(0, count);
+}
+// Routes among a set of ports for a target squared length T, then peeling: drop the port with the fewest routes until n remain.
+function routesAmong(m, pts, T) { const E = []; for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) { const a = pts[i].z, b = pts[j].z, d = a.map((c, k) => c - b[k]); if (isLength(m, d, T)) E.push([i, j]); } return E; }
+function peel(m, pts, T, n) {
+  let E = routesAmong(m, pts, T); const alive = pts.map(() => true), deg = pts.map(() => 0), adj = pts.map(() => []); for (const [i, j] of E) { deg[i]++; deg[j]++; adj[i].push(j); adj[j].push(i); }
+  for (let left = pts.length; left > n; left--) { let worst = -1; for (let i = 0; i < pts.length; i++) if (alive[i] && (worst < 0 || deg[i] < deg[worst] || (deg[i] === deg[worst] && pts[i].key > pts[worst].key))) worst = i; alive[worst] = false; for (const j of adj[worst]) if (alive[j]) deg[j]--; }
+  const index = new Map(); const kept = pts.filter((p, i) => { if (alive[i]) index.set(i, index.size); return alive[i]; });
+  return { pts: kept, edges: E.filter(([i, j]) => alive[i] && alive[j]).map(([i, j]) => [index.get(i), index.get(j)]) };
+}
+// The library of route configurations for n ports. Each entry lists the squared lengths T it tries; the best T is kept.
+const ROUTE_LIBRARY = [
+  { id: 'line', name: 'Ports in a line', m: 4, note: 'n − 1 routes', scales: [1], line: true },
+  { id: 'grid', name: 'Square grid', m: 4, note: 'ℤ[i], routes of length 1', scales: [1] },
+  { id: 'gridT', name: 'Square grid, best scale', m: 4, note: 'ℤ[i], Erdős 1946: routes of length √T', scales: [1, 2, 4, 5, 8, 9, 10, 13, 16, 17, 18, 20, 25, 26, 29, 32, 34, 36, 37, 40, 41, 45, 50, 65, 85] },
+  { id: 'tri', name: 'Triangular lattice', m: 6, note: 'ℤ[ω], routes of length 1', scales: [1] },
+  { id: 'triT', name: 'Triangular lattice, best scale', m: 6, note: 'ℤ[ω], routes of length √T', scales: [1, 3, 4, 7, 9, 12, 13, 16, 19, 21, 25, 27, 28, 31, 36, 37, 39, 43, 48, 49, 91] },
+  { id: 'z5', name: 'Five-fold ring', m: 5, note: 'ℤ[ζ₅], ten unit directions', scales: [1] },
+  { id: 'z8', name: 'Eight-fold ring', m: 8, note: 'ℤ[ζ₈], eight unit directions', scales: [1] },
+  { id: 'z12', name: 'Twelve-fold ring', m: 12, note: 'ℤ[ζ₁₂], twelve unit directions', scales: [1] }];
+function buildRoutes(entry, n, T) {
+  if (entry.line) { const pts = Array.from({ length: n }, (_, i) => ({ z: [i, 0], e: [i - (n - 1) / 2, 0], key: i })); return { T: 1, pts, edges: pts.slice(1).map((_, i) => [i, i + 1]) }; }
+  const r = peel(entry.m, candidates(entry.m, Math.ceil(1.5 * n) + 8), T, n); return { T, pts: r.pts, edges: r.edges };
+}
+function bestRoutes(entry, n) { let best = null; for (const T of entry.scales) { const r = buildRoutes(entry, n, T); if (!best || r.edges.length > best.edges.length) best = r; } return best; }
+// Exact maxima u(n) for n = 1..21 (Alexeev, Mixon and Parshall; OEIS A186705).
+const KNOWN_MAX = [0, 1, 3, 5, 7, 9, 12, 14, 18, 20, 23, 27, 30, 33, 37, 41, 43, 46, 50, 54, 57];
 /*MATH-END*/
 
 const $ = id => document.getElementById(id), canvas = $('trCanvas'), ctx = canvas.getContext('2d'), stage = $('trStage'), lab = $('tr-lab');
@@ -88,7 +156,8 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const C = { blue: [40, 76, 173], violet: [108, 70, 196], pink: [224, 69, 127], amber: [238, 154, 18], sky: [47, 143, 216], ink: '#18243a', mut: '#525c74', line: '#dde2ef' }, RAMP = [C.blue, C.violet, C.pink, C.amber];
 const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`, hex = c => '#' + c.map(v => v.toString(16).padStart(2, '0')).join('');
 const ramp = f => { const g = Math.min(0.9999, Math.max(0, f)) * (RAMP.length - 1), i = Math.floor(g), u = g - i; return RAMP[i].map((v, j) => Math.round(v + u * (RAMP[i + 1][j] - v))); };
-const state = { port: PORTS[0], k: 4, flip: FLIPS[0], fold: 1, n: 2, playing: !reduceMotion, ports: true, grid: true, yaw: -0.6, pitch: 0.42, zoom: 1, dragging: false, last: 0, clock: 0, ship: 0, dirty: true, auto: !reduceMotion };
+const state = { port: PORTS[0], k: 4, flip: FLIPS[0], fold: 1, n: 2, playing: !reduceMotion, ports: true, grid: true, mode: 'hilbert', unitN: 30, unitRows: null, unitPick: null, unitJob: null, yaw: -0.6, pitch: 0.42, zoom: 1, dragging: false, last: 0, clock: 0, ship: 0, dirty: true, auto: !reduceMotion };
+const GUESTS = { dinner: dinnerGuests(160, 40, 5), dinner13: dinnerGuests(160, 40, 13) };
 const flat = (u, v) => [(2 * u - 1) * 1.05, (2 * v - 1) * 1.05, 0];
 const at = (u, v) => { const a = flat(u, v), b = place(state.port, u, v, state.n), f = state.fold * state.fold * (3 - 2 * state.fold); return [a[0] + f * (b[0] - a[0]), a[1] + f * (b[1] - a[1]), a[2] + f * (b[2] - a[2])]; };
 
@@ -104,13 +173,41 @@ function refresh() {
 }
 let cam = null;
 const project = q => { const x1 = q[0] * cam.cY - q[2] * cam.sY, z1 = q[0] * cam.sY + q[2] * cam.cY, y2 = q[1] * cam.cP - z1 * cam.sP, z2 = q[1] * cam.sP + z1 * cam.cP, p = 3.6 / (3.6 + z2); return [cam.cx + x1 * cam.R * p, cam.cy - y2 * cam.R * p]; };
+// ---- unit-length routes: search the library, rank it, draw the chosen configuration
+function startRouteSearch() {
+  state.mode = 'unit'; document.querySelectorAll('[data-mode]').forEach(x => x.classList.toggle('on', x.dataset.mode === 'unit')); syncMode();
+  state.unitRows = ROUTE_LIBRARY.map(e => ({ entry: e, best: null, tried: 0 })); state.unitPick = null; $('btnRoutes').textContent = 'Searching…';
+  state.unitJob = (function* () { for (const row of state.unitRows) for (const T of row.entry.scales) { const r = buildRoutes(row.entry, state.unitN, T); row.tried++; if (!row.best || r.edges.length > row.best.edges.length) row.best = r; state.unitPick = row; yield; } })();
+  state.dirty = true; wake();
+}
+function stepRouteSearch() { const t0 = performance.now(); while (state.unitJob && performance.now() - t0 < 10) { if (state.unitJob.next().done) { state.unitJob = null; $('btnRoutes').textContent = 'Search again'; state.unitPick = state.unitRows.slice().sort((a, b) => b.best.edges.length - a.best.edges.length)[0]; } } drawRouteList(); state.dirty = true; }
+function drawRouteList() {
+  const rows = state.unitRows; if (!rows) return; const n = state.unitN, ranked = rows.filter(r => r.best).sort((a, b) => b.best.edges.length - a.best.edges.length), top = ranked.length ? ranked[0].best.edges.length : 1, known = KNOWN_MAX[n - 1];
+  $('routeList').innerHTML = ranked.map((r, i) => `<button type="button" class="route-row${r === state.unitPick ? ' on' : ''}" data-route="${r.entry.id}"><span>${i + 1}. ${r.entry.name}${r.best.T > 1 ? ' · √' + r.best.T : ''}</span><i style="width:${Math.round(60 * r.best.edges.length / top)}px"></i><b>${r.best.edges.length}</b></button>`).join('');
+  document.querySelectorAll('[data-route]').forEach(b => b.addEventListener('click', () => { state.unitPick = rows.find(r => r.entry.id === b.dataset.route); drawRouteList(); state.dirty = true; }));
+  const p = state.unitPick; if (!p || !p.best) return; const u = p.best.edges.length;
+  $('routeInfo').innerHTML = `<b>${p.entry.name}</b> (${p.entry.note}): <b>${u}</b> routes between ${n} ports, ${(2 * u / n).toFixed(2)} per port, exponent log u ÷ log n = <b>${(Math.log(u) / Math.log(n)).toFixed(3)}</b>.` + (known !== undefined ? `<br>Proved maximum for ${n} ports: <b>${known}</b> (Alexeev, Mixon and Parshall).` : '') + (state.unitJob ? '' : `<br>Best of the library: <b>${ranked[0].entry.name}</b> with ${top}.`);
+}
+function drawUnit(w, h) {
+  const p = state.unitPick; ctx.font = '700 11px ui-monospace, monospace'; ctx.fillStyle = C.ink;
+  if (!p || !p.best) { ctx.fillText('Press “Find the best configuration” to place the ports.', 24, 34); return; }
+  const sc = 1 / Math.sqrt(p.best.T), P = p.best.pts.map(q => [q.e[0] * sc, q.e[1] * sc]); let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity; for (const q of P) { x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); y0 = Math.min(y0, q[1]); y1 = Math.max(y1, q[1]); }
+  const k = Math.min((w - 80) / Math.max(1, x1 - x0), (h - 110) / Math.max(1, y1 - y0)), X = q => w / 2 + (q[0] - (x0 + x1) / 2) * k, Y = q => h / 2 + 12 - (q[1] - (y0 + y1) / 2) * k;
+  ctx.lineWidth = P.length > 80 ? 0.9 : 1.5; for (const [i, j] of p.best.edges) { const a = Math.atan2(P[j][1] - P[i][1], P[j][0] - P[i][0]); ctx.strokeStyle = rgba(ramp(((a / Math.PI) % 1 + 1) % 1), 0.8); ctx.beginPath(); ctx.moveTo(X(P[i]), Y(P[i])); ctx.lineTo(X(P[j]), Y(P[j])); ctx.stroke(); }
+  for (const q of P) { ctx.fillStyle = '#fff'; ctx.strokeStyle = hex(C.pink); ctx.lineWidth = 1.8; ctx.beginPath(); ctx.arc(X(q), Y(q), P.length > 80 ? 3 : 4.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); }
+  ctx.fillStyle = C.ink; ctx.fillText(`${p.entry.name}: ${P.length} ports, ${p.best.edges.length} routes of exactly one day’s sail` + (p.best.T > 1 ? ` (lattice step 1/√${p.best.T})` : ''), 24, 28);
+  ctx.fillStyle = C.mut; ctx.font = '600 10px ui-monospace, monospace'; ctx.fillText('every line has length exactly 1 · colour shows its direction', 24, 44);
+}
+function syncMode() { const unit = state.mode === 'unit'; $('hilbertStats').style.display = unit ? 'none' : ''; $('unitStats').style.display = unit ? '' : 'none'; $('portPills').style.opacity = unit ? 0.45 : 1; }
 function render() {
   const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return; ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h);
+  if (state.mode === 'unit') { drawUnit(w, h); return; }
   const turn = state.fold, yaw = state.yaw * turn, pitch = state.pitch * turn;
   cam = { cY: Math.cos(yaw), sY: Math.sin(yaw), cP: Math.cos(pitch), sP: Math.sin(pitch), R: Math.min(w, h) * 0.36 * state.zoom, cx: w / 2, cy: h / 2 };
   const N = 1 << state.k, sub = N <= 8 ? 4 : 2;
   if (state.grid && N <= 32) { ctx.strokeStyle = 'rgba(100,116,139,0.28)'; ctx.lineWidth = 0.7;
     for (let i = 0; i <= N; i++) for (const vertical of [true, false]) { ctx.beginPath(); for (let s = 0; s <= N * sub; s++) { const t = Math.min(0.99999, Math.max(0.00001, s / (N * sub))), e = Math.min(0.99999, Math.max(0.00001, i / N)), q = project(vertical ? at(e, t) : at(t, e)); if (s) ctx.lineTo(q[0], q[1]); else ctx.moveTo(q[0], q[1]); } ctx.stroke(); } }
+  if (GUESTS[state.port.id] && state.fold > 0.6) { ctx.fillStyle = rgba(C.sky, 0.5 * (state.fold - 0.6) / 0.4); for (const g of GUESTS[state.port.id]) { const q = project(g); ctx.fillRect(q[0] - 0.9, q[1] - 0.9, 1.8, 1.8); } }
   const cells = route(state.k, state.flip), P = cells.map(c => project(at((c[0] + 0.5) / N, (c[1] + 0.5) / N)));
   ctx.lineWidth = N <= 16 ? 2.4 : N <= 32 ? 1.5 : 1; ctx.lineJoin = 'round';
   for (let i = 1; i < P.length; i++) { ctx.strokeStyle = rgba(ramp(i / P.length), 0.92); ctx.beginPath(); ctx.moveTo(P[i - 1][0], P[i - 1][1]); ctx.lineTo(P[i][0], P[i][1]); ctx.stroke(); }
@@ -125,6 +222,7 @@ let remoteActive = !embedded, inView = true, raf = 0; const active = () => remot
 function wake() { if (active() && !raf) { state.last = 0; raf = requestAnimationFrame(frame); } }
 function frame(ts) {
   raf = 0; if (!active()) return; const dt = state.last ? Math.min(0.05, (ts - state.last) / 1000) : 0; state.last = ts;
+  if (state.unitJob) stepRouteSearch();
   if (state.playing) { state.ship = (state.ship + dt * 0.06) % 1; if (!state.dragging && state.fold > 0.5) state.yaw += dt * 0.2;
     if (state.auto) { state.clock += dt; const c = state.clock % 14; state.fold = c < 3 ? 0 : c < 6 ? (c - 3) / 3 : c < 12 ? 1 : 1 - (c - 12) / 2; $('sliderFold').value = state.fold; $('valFold').textContent = Math.round(100 * state.fold) + '%'; }
     state.dirty = true; }
@@ -132,7 +230,10 @@ function frame(ts) {
 }
 $('portPills').innerHTML = PORTS.map((p, i) => `<button type="button" class="pill${i ? '' : ' on'}" data-port="${p.id}">${p.name}</button>`).join('');
 $('flipChips').innerHTML = FLIPS.map((f, i) => `<button type="button" class="chip${i ? '' : ' on'}" data-flip="${f.id}" title="${f.name}">${f.name}</button>`).join('');
-document.querySelectorAll('[data-port]').forEach(b => b.addEventListener('click', () => { document.querySelectorAll('[data-port]').forEach(x => x.classList.toggle('on', x === b)); state.port = PORTS.find(p => p.id === b.dataset.port); refresh(); }));
+document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => { document.querySelectorAll('[data-mode]').forEach(x => x.classList.toggle('on', x === b)); state.mode = b.dataset.mode; syncMode(); state.dirty = true; }));
+$('btnRoutes').addEventListener('click', startRouteSearch);
+$('sliderUnitN').addEventListener('input', e => { state.unitN = +e.target.value; $('valUnitN').textContent = state.unitN; });
+document.querySelectorAll('[data-port]').forEach(b => b.addEventListener('click', () => { state.mode = 'hilbert'; document.querySelectorAll('[data-mode]').forEach(x => x.classList.toggle('on', x.dataset.mode === 'hilbert')); syncMode(); document.querySelectorAll('[data-port]').forEach(x => x.classList.toggle('on', x === b)); state.port = PORTS.find(p => p.id === b.dataset.port); refresh(); }));
 document.querySelectorAll('[data-flip]').forEach(b => b.addEventListener('click', () => { state.flip = FLIPS.find(f => f.id === b.dataset.flip); refresh(); }));
 $('btnFind').addEventListener('click', () => { const c = closingFlips(state.port, state.k); if (c.length) state.flip = FLIPS.find(f => f.id === c[(c.indexOf(state.flip.id) + 1) % c.length]); refresh(); });
 $('sliderK').addEventListener('input', e => { state.k = +e.target.value; refresh(); }); $('sliderN').addEventListener('input', e => { state.n = +e.target.value; refresh(); });
@@ -156,5 +257,5 @@ window.addEventListener('message', event => {
 if (embedded) { const announce = () => window.parent.postMessage({ type: 'atlas-interactive-size', height: Math.ceil(document.body.getBoundingClientRect().height) + 2 }, location.origin); new ResizeObserver(announce).observe(document.body); window.addEventListener('load', announce); window.parent.postMessage({ type: 'atlas-interactive-ready' }, location.origin); }
 window.addEventListener('pageshow', () => { if (!embedded) { remoteActive = true; wake(); } else window.parent.postMessage({ type: 'atlas-interactive-ready' }, location.origin); });
 $('btnPlay').classList.toggle('on', state.playing); $('btnPlay').textContent = state.playing ? '❚❚ Sailing' : '▶ Sail'; $('btnAuto').classList.toggle('on', state.auto);
-refresh(); resize(); wake();
+syncMode(); refresh(); resize(); wake();
 }());

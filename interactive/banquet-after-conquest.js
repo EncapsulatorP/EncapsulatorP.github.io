@@ -34,7 +34,7 @@ function arrivals(q, c, N, rule) {
 //  sphere: Riemann sphere, height tanh(σ(log2 x − μ)), longitude 2πω·u, with u = r/B;
 //  top:    Hopf view of the delay pair (t, t + τ): height tanh(σ(log2 x_t − log2 x_{t+τ})), longitude 2πω(u_t − u_{t+τ}).
 // Shell radius 1 ± δ by the visit bit in both.
-const SHAPES = { sphere: { rule: 'shortcut', sigma: 0.42, omega: 2, mu: 4.43, delta: 0.11, tau: 0, steps: 120 }, top: { rule: 'standard', sigma: 1.02, omega: 2, mu: 0, delta: 0.24, tau: 5, steps: 190 } };
+const SHAPES = { sphere: { rule: 'shortcut', sigma: 0.42, omega: 2, mu: 4.43, delta: 0.11, tau: 0, steps: 120 }, top: { rule: 'standard', sigma: 1.02, omega: 2, mu: 0, delta: 0.24, tau: 5, steps: 190 }, top13: { rule: 'standard', sigma: 1.02, omega: 2, mu: 0, delta: 0.24, tau: 13, steps: 190 } };
 function guestPath(seed, q, c, steps, P) {
   let x = seed, r = 0, B = 0; const visited = new Set([0]), raw = [];
   for (let t = 0; t <= steps + P.tau; t++) {
@@ -112,8 +112,8 @@ function drawSphere(x0, y0, w, h) {
     const seated = r.step !== null && r.step <= t; ctx.fillStyle = seated ? rgba(TABLE_COLORS[r.table % 3], 0.85) : r.step === null ? rgba(C.pink, 0.8) : rgba(C.navy, 0.55);
     ctx.fillRect(p.sx - 1.3, p.sy - 1.3, 2.6, 2.6);
   });
-  ctx.font = '700 11px ui-monospace, monospace'; ctx.fillStyle = C.ink; ctx.fillText((P.tau ? 'Dinner spinning top · ' : 'Dinner sphere · ') + MAPS[state.map].name + (P.tau ? ', Standard rule, lag 5' : ''), x0 + 12, y0 + 18);
-  ctx.font = '600 10px ui-monospace, monospace'; ctx.fillStyle = C.mut; ctx.fillText(P.tau ? 'height tanh(σ(log₂x(t) − log₂x(t+5))) · two cones on a shared rim' : 'height tanh(σ(log₂x − μ)) · halving spirals down, odd steps jump up', x0 + 12, y0 + 33);
+  ctx.font = '700 11px ui-monospace, monospace'; ctx.fillStyle = C.ink; ctx.fillText((P.tau ? 'Dinner spinning top · ' : 'Dinner sphere · ') + MAPS[state.map].name + (P.tau ? ', Standard rule, lag ' + P.tau : ''), x0 + 12, y0 + 18);
+  ctx.font = '600 10px ui-monospace, monospace'; ctx.fillStyle = C.mut; ctx.fillText(P.tau ? `height tanh(σ(log₂x(t) − log₂x(t+${P.tau}))) · two cones on a shared rim` : 'height tanh(σ(log₂x − μ)) · halving spirals down, odd steps jump up', x0 + 12, y0 + 33);
 }
 function drawVortex(x0, y0, w, h) {
   setCam(x0 + w / 2, y0 + h * 0.52, Math.min(w, h) * 0.3);
@@ -143,7 +143,7 @@ function render() {
   const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return; ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h);
   if (state.view === 'schedule') drawSchedule(w, h);
   else if (state.view === 'sphere') drawSphere(0, 0, w, h); else if (state.view === 'vortex') drawVortex(0, 0, w, h);
-  else if (w > h * 1.15) { drawSphere(0, 0, w / 2, h); drawVortex(w / 2, 0, w / 2, h); ctx.strokeStyle = C.line; ctx.beginPath(); ctx.moveTo(w / 2, 10); ctx.lineTo(w / 2, h - 10); ctx.stroke(); }
+  else if (w > h * 1.15) { for (const [fn, x0] of [[drawSphere, 0], [drawVortex, w / 2]]) { ctx.save(); ctx.beginPath(); ctx.rect(x0, 0, w / 2, h); ctx.clip(); fn(x0, 0, w / 2, h); ctx.restore(); } ctx.strokeStyle = C.line; ctx.beginPath(); ctx.moveTo(w / 2, 10); ctx.lineTo(w / 2, h - 10); ctx.stroke(); }
   else { drawSphere(0, 0, w, h / 2); drawVortex(0, h / 2, w, h / 2); }
 }
 function resize() { const r = stage.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2); canvas.width = Math.max(1, Math.floor(r.width * dpr)); canvas.height = Math.max(1, Math.floor(r.height * dpr)); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); state.dirty = true; }

@@ -9,7 +9,7 @@
   <link rel="icon" href="../assets/favicon-32.png">
   <link rel="stylesheet" href="shared.css?v=fit-1">
   <link rel="stylesheet" href="riemann-optative.css?v=oc-1">
-  <script src="banquet-after-conquest.js?v=bq-2" defer></script>
+  <script src="banquet-after-conquest.js?v=bq-4" defer></script>
 </head>
 <body>
 <main class="ix-exhibit oc-exhibit">
@@ -24,7 +24,7 @@
           <button type="button" data-view="schedule" class="pill">Arrival schedule</button>
         </div>
         <div class="oc-group" role="group" aria-label="Shape of the dinner"><span class="cap">Dinner on a</span>
-          <button type="button" data-shape="sphere" class="chip on" title="Riemann sphere, Shortcut rule">Sphere</button><button type="button" data-shape="top" class="chip" title="Hopf view, Standard rule, lag 5">Spinning top</button></div>
+          <button type="button" data-shape="sphere" class="chip on" title="Riemann sphere, Shortcut rule">Sphere</button><button type="button" data-shape="top" class="chip" title="Hopf view, Standard rule, lag 5">Spinning top · lag 5</button><button type="button" data-shape="top13" class="chip" title="Hopf view, Standard rule, lag 13">Spinning top · lag 13</button></div>
         <div class="oc-group" role="group" aria-label="Map"><span class="cap">Map</span>
           <button type="button" data-map="3+1" class="chip on">3n + 1</button><button type="button" data-map="3-1" class="chip">3n − 1</button><button type="button" data-map="5+1" class="chip">5n + 1</button></div>
         <div class="oc-group" role="group" aria-label="Guests"><span class="cap">Guests 2..</span>
@@ -64,6 +64,7 @@
       <li><strong>Arrival, 3n − 1 (exact, finite).</strong> Three tables: the fixed point 1, the cycle 5 → 7 → 10 and an 11-step cycle through 17. For seeds 2..1024 they seat 356, 319 and 348 guests; the last is 903 at step 72 and the mean arrival is 18.3.</li>
       <li><strong>Arrival, 5n + 1 (exact, finite).</strong> Three tables, through 1, 13 and 17, seat 81, 64 and 23 of the seeds 2..1024; the other 855 pass 10¹² first and are drawn in pink, climbing to the north pole. Whether they grow without bound is open.</li>
       <li><strong>Dinner on a spinning top (exact orbits, chosen view).</strong> The second shape is the Spinning top of view 15: Standard rule (an odd x goes to q·x + c, not halved in the same step), and each guest placed by the pair of values five steps apart, at height tanh(σ(log₂x<sub>t</sub> − log₂x<sub>t+5</sub>)) and longitude 2πω(u<sub>t</sub> − u<sub>t+5</sub>), with σ = 1.02 and δ = 0.24. A window with j odd steps lies on or just below the ring tanh(σ((5 − j) − j·log₂3)): 0.986 for j = 1, −0.172 for j = 2, −0.993 for j = 3. The j = 2 ring is the shared rim of the two cones, because 3² is close to 2³. Seated guests of 3n + 1 circle the table 1 → 4 → 2 between heights 0.967 and −0.770.</li>
+      <li><strong>Lag 13 (exact).</strong> The same top with values thirteen steps apart, the “Spinning top · lag 13” of view 15. Its rim is the ring of five odd steps in thirteen, at height tanh(1.02·(8 − 5·log₂3)) = +0.077, because 3⁵ = 243 is close to 2⁸ = 256. That puts the rim almost on the equator, so the top is nearly a symmetric diamond. Arrival steps are those of the Standard rule, the same as for lag 5.</li>
       <li><strong>Arrival under the Standard rule (exact, finite).</strong> Seeds 2..1024: 3n + 1 seats all 1023, the last being 871 at step 176 (mean 57.9); 3n − 1 seats 356, 319 and 348 at its three tables, the last being 903 at step 114; 5n + 1 seats 168 and the other 855 pass 10¹². The same guests reach the same tables as under the Shortcut rule; only the step counts change.</li>
       <li><strong>Burgers vortex (exact).</strong> u<sub>r</sub> = −αr/2, u<sub>z</sub> = αz, u<sub>θ</sub> = Γ/(2πr)·(1 − e<sup>−r²/r<sub>c</sub>²</sup>) with r<sub>c</sub>² = 4ν/α is a steady solution of the incompressible Navier–Stokes equations. Its vorticity ω = Γ/(πr<sub>c</sub>²)·e<sup>−r²/r<sub>c</sub>²</sup> satisfies ν(ω″ + ω′/r) + (α/2)·r·ω′ + α·ω = 0; the page evaluates that residual live. Paths are r = r₀e<sup>−αt/2</sup>, z = z₀e<sup>αt</sup>, so r²·z is constant along each one. The swirl is fastest at 1.12 core radii.</li>
       <li><strong>Where each picture balances (exact on each side).</strong> In the vortex, inflow and diffusion cancel at the core radius √(4ν/α). In the Collatz windows, halving and tripling cancel on the neutral rims of view 15: lags 3, 8 and 19, with exponents +0.0566, −0.0094 and +0.0010 bits per step.</li>
