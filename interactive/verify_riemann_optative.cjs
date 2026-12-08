@@ -4,7 +4,7 @@ const assert = require('assert'), fs = require('fs'), path = require('path');
 const src = fs.readFileSync(path.join(__dirname, 'riemann-optative.js'), 'utf8');
 const math = src.slice(src.indexOf('/*MATH-BEGIN*/'), src.indexOf('/*MATH-END*/'));
 const M = {};
-new Function('M', math + ';Object.assign(M,{repunit,syracuse,repunitIdentities,leastRepunitStep,quarterWitness,gateWitness,lyapunovWindows,MORDELL,buildChain,digitMap,dyadicGates});')(M);
+new Function('M', math + ';Object.assign(M,{repunit,syracuse,repunitIdentities,leastRepunitStep,quarterWitness,gateWitness,lyapunovWindows,MORDELL,MAPS,collapseSeeds,jacobsthal,findCycles,buildChain,digitMap,dyadicGates});')(M);
 
 // identities: every row lands on its repunit; odd seeds are odd; valuations as stated
 const rows = M.repunitIdentities();
@@ -80,6 +80,22 @@ assert.deepStrictEqual(LY.slice(1).map(L => [L.jStar, L.neutral.toFixed(4), (100
 assert.ok(LY.every(L => L.minExcess >= 0 && L.maxExcess < 0.2));
 assert.deepStrictEqual([8, 10, 12, 16, 24, 40].map(K => f(M.buildChain('plain', null, 0.5, K).gap)), ['0.3702', '0.3481', '0.3337', '0.3172', '0.3035', '0.2962']);
 assert.ok(Math.abs(M.buildChain('quarter', M.quarterWitness(237), 0.5, 24).gap - 0.5) < 0.001);
+
+// three maps: straight falls, Jacobsthal numbers, cycles, exponents
+assert.deepStrictEqual(M.collapseSeeds(3, 1, 5).map(r => r.n), [1, 5, 21, 85, 341]); assert.deepStrictEqual(M.collapseSeeds(3, -1, 5).map(r => r.n), [1, 3, 11, 43, 171]);
+assert.deepStrictEqual(M.collapseSeeds(5, 1, 4).map(r => r.n), [3, 51, 819, 13107]);
+for (let k = 1; k <= 20; k++) { assert.strictEqual(3 * M.jacobsthal(k) + (k % 2 ? -1 : 1), 2 ** k); if (k % 2) { let alt = 0; for (let i = 0; i < k; i++) alt += (-2) ** i; assert.strictEqual(alt, M.jacobsthal(k)); } else assert.strictEqual(BigInt(M.jacobsthal(k)), M.repunit(4, k / 2)); }
+for (let m = 1; m <= 5; m++) assert.strictEqual(BigInt(M.collapseSeeds(5, 1, 5)[m - 1].n), 3n * M.repunit(16, m));
+const cyc = (q, c) => { const r = M.findCycles(q, c, 1000); return [r.cycles.map(x => [x.min, x.members.length, x.seeds]), r.escaped, r.firstEscape]; };
+assert.deepStrictEqual(cyc(3, 1), [[[1, 2, 1000]], 0, null]);
+assert.deepStrictEqual(cyc(3, -1), [[[1, 1, 349], [5, 3, 306], [17, 11, 345]], 0, null]);
+assert.deepStrictEqual(cyc(5, 1), [[[1, 5, 81], [13, 7, 63], [17, 7, 23]], 833, 7]);
+assert.strictEqual(M.findCycles(5, 1, 1000, 1e15, 20000).escaped, 833);
+const LM = M.MAPS['3-1'].taus.map(t => M.lyapunovWindows(1024, t, 46, 3, -1));
+assert.deepStrictEqual(LM.map(L => L.mean.toFixed(4)), ['-0.3187', '-0.3050', '-0.2771', '-0.2129']); assert.ok(LM.every(L => L.maxExcess <= 1e-12));
+const L5 = M.MAPS['5+1'].taus.map(t => M.lyapunovWindows(1024, t, 46, 5, 1));
+assert.ok(L5.every(L => L.mean > 0.19 && L.mean < 0.2 && L.minExcess >= 0 && L.coin.toFixed(4) === '0.1610'));
+assert.deepStrictEqual([L5[1].jStar, L5[1].neutral.toFixed(4), (100 * L5[1].neutralShare).toFixed(1)], [3, '-0.0049', '26.3']);
 const ms = [], share = []; for (const p of primes) { let x = p, t = 0, j = 0; while (x !== 1) { if (x % 2) { x = (3 * x + 1) / 2; j++; } else x /= 2; t++; } ms.push(M.gateWitness(4, p).m); share.push(j / t); }
 const mean = a => a.reduce((s, x) => s + x, 0) / a.length, ma = mean(ms), mb = mean(share);
 const corr = ms.reduce((s, x, i) => s + (x - ma) * (share[i] - mb), 0) / Math.sqrt(ms.reduce((s, x) => s + (x - ma) ** 2, 0) * share.reduce((s, x) => s + (x - mb) ** 2, 0));

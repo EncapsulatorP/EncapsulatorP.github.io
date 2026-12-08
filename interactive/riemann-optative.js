@@ -96,20 +96,40 @@ function dyadicGates(count) { const out = []; for (let j = 1; j <= count; j++) {
 // The six residue classes mod 840 left open by Mordell's identities, each with its least prime.
 const MORDELL = [{ res: 1, lead: 2521 }, { res: 121, lead: 1801 }, { res: 169, lead: 1009 }, { res: 289, lead: 1129 }, { res: 361, lead: 1201 }, { res: 529, lead: 3049 }];
 const REF_PRIMES = [5, 11, 17, 23, 29, 41, 47, 53, 59, 71, 83, 89, 101, 107, 113, 131, 137, 149, 167, 173, 179, 191, 197, 227, 233, 239];
-// Finite-time Lyapunov exponent of the Shortcut map, in bits per step, over every window of length tau that starts above
-// the cycle {1, 2}: measured log2(x_{t+tau}/x_t)/tau, and the derivative value (j log2 3 - tau)/tau for j odd steps.
-function lyapunovWindows(N, tau, steps = 46) {
-  const L3 = Math.log2(3); let sum = 0, count = 0, positive = 0, maxExcess = 0, minExcess = Infinity; const byJ = new Map();
+// Three maps of the same shape: x/2 on even x, (q·x + c)/2 on odd x.
+const MAPS = { '3+1': { q: 3, c: 1, name: '3n + 1', taus: [1, 3, 8, 19] }, '3-1': { q: 3, c: -1, name: '3n − 1', taus: [1, 3, 8, 19] }, '5+1': { q: 5, c: 1, name: '5n + 1', taus: [2, 7, 14, 28] } };
+const mapStep = (x, q, c) => (x % 2 ? (q * x + c) / 2 : x / 2);
+// Odd seeds that reach a power of two in one odd step: q·n + c = 2^k.
+function collapseSeeds(q, c, count) { const out = []; for (let k = 1; out.length < count && k < 50; k++) { const v = 2 ** k - c; if (v % q === 0 && (v / q) % 2 === 1) out.push({ n: v / q, k }); } return out; }
+const jacobsthal = k => (2 ** k - (k % 2 ? -1 : 1)) / 3;
+// Cycles met by seeds 1..N, and the seeds that pass `bound` first.
+function findCycles(q, c, N, bound = 1e12, maxSteps = 5000) {
+  const cycles = new Map(); let escaped = 0, firstEscape = null;
+  for (let n = 1; n <= N; n++) {
+    let x = n; const seen = new Map(); let t = 0;
+    while (!seen.has(x) && x <= bound && t < maxSteps) { seen.set(x, t++); x = mapStep(x, q, c); }
+    if (!seen.has(x)) { escaped++; if (firstEscape === null) firstEscape = n; continue; }
+    const cyc = [x]; for (let y = mapStep(x, q, c); y !== x; y = mapStep(y, q, c)) cyc.push(y);
+    const min = Math.min(...cyc); if (!cycles.has(min)) { const at = cyc.indexOf(min); cycles.set(min, { min, members: cyc.slice(at).concat(cyc.slice(0, at)), seeds: 0 }); }
+    cycles.get(min).seeds++;
+  }
+  return { cycles: [...cycles.values()].sort((a, b) => a.min - b.min), escaped, firstEscape };
+}
+// Finite-time Lyapunov exponent in bits per step over every window of length tau that starts off the cycles:
+// measured log2(x_{t+tau}/x_t)/tau, and the derivative value (j log2 q - tau)/tau for j odd steps.
+function lyapunovWindows(N, tau, steps = 46, q = 3, c = 1) {
+  const Lq = Math.log2(q), onCycle = new Set(findCycles(q, c, N).cycles.flatMap(cy => cy.members));
+  let sum = 0, count = 0, positive = 0, maxExcess = -Infinity, minExcess = Infinity; const byJ = new Map();
   for (let n = 2; n <= N; n++) {
-    const xs = [n]; for (let t = 0, x = n; t < steps; t++) { x = x % 2 ? (3 * x + 1) / 2 : x / 2; xs.push(x); }
-    for (let t = 0; t + tau <= steps && xs[t] > 2; t++) {
+    const xs = [n]; for (let t = 0, x = n; t < steps && x < 2 ** 50; t++) { x = mapStep(x, q, c); xs.push(x); }
+    for (let t = 0; t + tau < xs.length && !onCycle.has(xs[t]); t++) {
       let j = 0; for (let i = t; i < t + tau; i++) if (xs[i] % 2) j++;
-      const lam = Math.log2(xs[t + tau] / xs[t]) / tau, excess = lam - (j * L3 - tau) / tau;
+      const lam = Math.log2(xs[t + tau] / xs[t]) / tau, excess = lam - (j * Lq - tau) / tau;
       sum += lam; count++; if (lam > 0) positive++; maxExcess = Math.max(maxExcess, excess); minExcess = Math.min(minExcess, excess); byJ.set(j, (byJ.get(j) || 0) + 1);
     }
   }
-  let jStar = 0, best = Infinity; for (let j = 0; j <= tau; j++) { const v = Math.abs(j * L3 - tau); if (v < best) { best = v; jStar = j; } }
-  return { tau, count, mean: sum / count, positive: positive / count, maxExcess, minExcess, jStar, neutral: (jStar * L3 - tau) / tau, neutralShare: (byJ.get(jStar) || 0) / count };
+  let jStar = 0, best = Infinity; for (let j = 0; j <= tau; j++) { const v = Math.abs(j * Lq - tau); if (v < best) { best = v; jStar = j; } }
+  return { tau, count, mean: sum / count, positive: positive / count, maxExcess, minExcess, jStar, neutral: (jStar * Lq - tau) / tau, neutralShare: (byJ.get(jStar) || 0) / count, coin: (Lq - 2) / 2 };
 }
 /*MATH-END*/
 
@@ -122,7 +142,7 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const C = { blue: [40, 76, 173], sky: [47, 143, 216], violet: [108, 70, 196], amber: [238, 154, 18], pink: [224, 69, 127], ink: '#18243a', mut: '#525c74', line: '#dde2ef', grid: 'rgba(100,116,139,0.22)' };
 const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`, hex = c => '#' + c.map(v => v.toString(16).padStart(2, '0')).join('');
 const K = 10, CLASS_COLORS = [C.pink, C.sky, C.violet, C.blue, C.amber, [24, 36, 58]], K_COLORS = { 4: C.sky, 5: C.blue, 6: C.amber, 7: C.violet };
-const state = { view: 'tower', seed: 237, base: 2, sigma: 0.5, policy: 'quarter', k: 4, playing: !reduceMotion, yaw: -0.52, pitch: 0.3, zoom: 1, dragging: false,
+const state = { view: 'tower', seed: 237, base: 2, sigma: 0.5, policy: 'quarter', k: 4, map: '3+1', playing: !reduceMotion, yaw: -0.52, pitch: 0.3, zoom: 1, dragging: false,
   witness: null, chain: null, depth: 0, history: [0], pulses: [], bands: [], clock: 0, last: 0, dirty: true };
 
 // Background: the same Recamán–Collatz delay bands as view 15 (Shortcut rule, seeds 2, 5, ..., 95, default settings).
@@ -131,8 +151,8 @@ function bandFor(seed, phase, lift, steps) {
     let x = seed, r = 0, B = 0; const visited = new Set([0]), pts = [];
     for (let t = 0; t <= steps; t++) {
       const u = t === 0 ? 0 : r / B, cand = r - x, v = (cand >= 0 && visited.has(cand)) ? 1 : 0, nextR = (cand >= 0 && !v) ? cand : r + x;
-      const nextX = x % 2 === 0 ? x / 2 : (3 * x + 1) / 2;
-      const m1 = Math.exp(0.42 * (Math.log2(x) - mu)), m2 = Math.exp(0.42 * (Math.log2(nextX) - mu)), t1 = 4 * Math.PI * u + phase, t2 = 4 * Math.PI * nextR / (B + x) + phase;
+      const nextX = mapStep(x, MAPS[state.map].q, MAPS[state.map].c);
+      const m1 = Math.exp(0.42 * (Math.log2(Math.max(1, x)) - mu)), m2 = Math.exp(0.42 * (Math.log2(Math.max(1, nextX)) - mu)), t1 = 4 * Math.PI * u + phase, t2 = 4 * Math.PI * nextR / (B + x) + phase;
       const a = m1 * Math.cos(t1), b = m1 * Math.sin(t1), c = m2 * Math.cos(t2), d = m2 * Math.sin(t2), n = a * a + b * b + c * c + d * d, den = 1 + n;
       const X1 = 2 * a / den, X3 = 2 * c / den, X4 = 2 * d / den, X5 = (n - 1) / den, cP = Math.cos(0.55), sP = Math.sin(0.55);
       const r3 = X3 * cP - X4 * sP, t4 = X3 * sP + X4 * cP, r4 = t4 * cP - X5 * sP, r5 = t4 * sP + X5 * cP, sc = 1.42 / Math.max(0.45, 1.65 - r4);
@@ -207,8 +227,20 @@ function buildIdentityTable() {
     html += `<tr><td>${fmt(r.seed)}</td><td>${r.steps}</td><td>${fmt(r.result)}</td><td>${r.result === r.target ? '✓ ' + r.label : '✗'}</td></tr>`;
   }
   $('identityBody').innerHTML = html;
-  $('lyapBody').innerHTML = [1, 3, 8, 19].map(tau => { const L = lyapunovWindows(1024, tau); return `<tr><td>${tau}</td><td>${fmt(L.count)}</td><td>${L.mean.toFixed(4)}</td><td>${(100 * L.positive).toFixed(1)}%</td><td>j = ${L.jStar}: ${(L.neutral >= 0 ? '+' : '') + L.neutral.toFixed(4)}</td><td>${(100 * L.neutralShare).toFixed(1)}%</td></tr>`; }).join('');
+  buildMapTables();
   $('baseBody').innerHTML = [2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 16].map(b => { const s = leastRepunitStep(b); return `<tr><td>${b}</td><td>${s.k}</td><td>${fmt(s.n)}</td><td>${fmt(s.target)}</td></tr>`; }).join('');
+}
+
+function buildMapTables() {
+  const M = MAPS[state.map], sign = M.c > 0 ? '+ 1' : '− 1';
+  $('lyapMap').textContent = M.name; $('mapName').textContent = M.name;
+  const rows = M.taus.map(tau => lyapunovWindows(1024, tau, 46, M.q, M.c));
+  $('lyapBody').innerHTML = rows.map(L => `<tr><td>${L.tau}</td><td>${fmt(L.count)}</td><td>${(L.mean >= 0 ? '+' : '') + L.mean.toFixed(4)}</td><td>${(100 * L.positive).toFixed(1)}%</td><td>j = ${L.jStar}: ${(L.neutral >= 0 ? '+' : '') + L.neutral.toFixed(4)}</td><td>${(100 * L.neutralShare).toFixed(1)}%</td></tr>`).join('');
+  $('lyapCoin').textContent = (rows[0].coin >= 0 ? '+' : '') + rows[0].coin.toFixed(4);
+  const col = collapseSeeds(M.q, M.c, 5), cy = findCycles(M.q, M.c, 1000);
+  $('mapBody').innerHTML = `<tr class="fam"><td colspan="3"><b>Straight to a power of two.</b> <span class="mono">${M.q}·n ${sign} = 2^k</span></td></tr>` + col.map(r => `<tr><td>${fmt(r.n)}</td><td>${M.q}·${fmt(r.n)} ${sign}</td><td>= 2^${r.k} = ${fmt(2 ** r.k)}</td></tr>`).join('')
+    + `<tr class="fam"><td colspan="3"><b>Cycles met by seeds 1..1000</b> (x/2 on even x, (${M.q}x ${sign})/2 on odd x)</td></tr>` + cy.cycles.map(r => `<tr><td>least member ${r.min}</td><td>${r.members.length} steps: ${r.members.slice(0, 8).join(' → ')}${r.members.length > 8 ? ' → …' : ''}</td><td>${r.seeds} seeds</td></tr>`).join('')
+    + `<tr><td>past 10¹²</td><td>${cy.escaped ? 'first seed ' + cy.firstEscape : '—'}</td><td>${cy.escaped} seeds</td></tr>`;
 }
 
 // ============================================================================ drawing
@@ -329,6 +361,7 @@ function frame(ts) {
 }
 document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => { document.querySelectorAll('[data-view]').forEach(x => x.classList.toggle('on', x === b)); state.view = b.dataset.view; state.dirty = true; }));
 document.querySelectorAll('[data-policy]').forEach(b => b.addEventListener('click', () => { document.querySelectorAll('[data-policy]').forEach(x => x.classList.toggle('on', x === b)); state.policy = b.dataset.policy; state.depth = 0; state.history = [0]; recompute(); }));
+document.querySelectorAll('[data-map]').forEach(b => b.addEventListener('click', () => { document.querySelectorAll('[data-map]').forEach(x => x.classList.toggle('on', x === b)); state.map = b.dataset.map; buildBands(); buildMapTables(); recompute(); }));
 document.querySelectorAll('[data-k]').forEach(b => b.addEventListener('click', () => { document.querySelectorAll('[data-k]').forEach(x => x.classList.toggle('on', x === b)); state.k = +b.dataset.k; state.depth = 0; state.history = [0]; recompute(); }));
 document.querySelectorAll('[data-n]').forEach(b => b.addEventListener('click', () => { state.seed = +b.dataset.n; $('inputSeed').value = state.seed; syncSeeds(); recompute(); }));
 const syncSeeds = () => document.querySelectorAll('[data-n]').forEach(x => x.classList.toggle('on', +x.dataset.n === state.seed));
