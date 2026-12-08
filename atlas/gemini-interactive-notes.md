@@ -232,3 +232,11 @@ The same change adds Interactive to the top menu beside Treasure Hunt and a star
 - **His closing question, answered to m ≤ 1500.** 12601 (k = 5) appears at m = 286; at k = 6 all but 1093 and 2521 appear; at k = 7, 127 (m = 490), 463 (860) and 44101 (195) appear and 7, 211, 421, 631, 12601 do not. All have decompositions of other forms (7/7 = 1/2 + 1/3 + 1/6). 7, 127 and 1093 are repunits; the other primes on the lists are not.
 - **Chosen.** The fold’s spoke phase is assigned by residue class, so the classes sit apart by construction.
 - **Lyapunov search (Claude).** (1) Exact: the parity rings of view 15 are level sets of the finite-time Lyapunov exponent (j·log₂3 − τ)/τ, and the rims at lags 3, 8, 19 are its neutral windows (+0.0566, −0.0094, +0.0010). (2) The chain’s gap tends to 1 − k^(−σ) as the truncation depth grows (plain: 0.3481 at K = 10, 0.2962 at K = 40, limit 0.2929), so its decay rate is σ·ln k and the witness moves it by under 0.01. (3) Gate depth against Collatz odd share over 5,130 primes: correlation 0.013 inside a ±0.028 band; independent at this size.
+
+**15b map selector (8 December 2026, later).** A Map control switches 15b between 3n + 1, 3n − 1 and 5n + 1 (Zolton’s request).
+
+- **Exact.** Straight falls to a power of two: 1, 5, 21, 85, 341 (3n + 1) and 1, 3, 11, 43, 171 (3n − 1), together the Jacobsthal numbers; 3, 51, 819, 13107 for 5n + 1.
+- **Exact, finite (seeds 1..1000).** 3n − 1 has three cycles (1; 5 → 7 → 10; an 11-step cycle through 17) holding 349, 306 and 345 seeds. 5n + 1 has three cycles (through 1, 13, 17) holding 81, 63 and 23 seeds; the other 833 pass 10¹², the least being 7.
+- **Lyapunov.** Fair-coin exponent −0.2075 for 3n ± 1 and +0.1610 for 5n + 1; measured means about −0.16, −0.32 to −0.21, and +0.194. The 5n + 1 neutral ring is at lag 7 (5³ ≈ 2⁷).
+- **Three facts about six**, listed side by side with no link claimed: Euler’s 36 officers (Tarry 1900; quantum solution arXiv:2104.05122), no known sixth power that is a sum of six sixth powers, and the k = 6 gate’s 18 misses.
+- **Still open.** Whether the 833 orbits of 5n + 1 grow without bound; whether 3n − 1 has further cycles.
