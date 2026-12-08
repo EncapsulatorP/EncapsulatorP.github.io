@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hopf Fibration ↔ Noperthedron 3D Gap Map</title>
+  <style>
+    :root {
+      --bg: #ffffff; --panel: #f8fafc; --card: #ffffff; --line: #e2e8f0;
+      --ink: #0f172a; --mut: #64748b; --soft: #94a3b8;
+      --v0: #1d4ed8; --v1: #e11d74; --a: #0284c7; --b: #d97706; --m: #7c3aed;
+      --close: #0284c7; --far: #e11d74;
+      --accent: #0284c7; --accent-ink: #ffffff;
+      --tint-a: rgba(2, 132, 199, .08); --tint-m: rgba(124, 58, 237, .09);
+      --tint-far: rgba(225, 29, 116, .08);
+      --glass: rgba(248, 250, 252, .94);
+    }
+    body[data-theme="obsidian"] {
+      --bg: #0b091d; --panel: #100d29; --card: #161236; --line: #2c2561;
+      --ink: #eef0ff; --mut: #a5a2d6; --soft: #7571b0;
+      --v0: #5b93ff; --v1: #ff4fa3; --a: #38e1ff; --b: #ffb347; --m: #c084fc;
+      --close: #38e1ff; --far: #ff4fa3;
+      --accent: #7c5cff; --accent-ink: #ffffff;
+      --tint-a: rgba(56, 225, 255, .10); --tint-m: rgba(192, 132, 252, .14);
+      --tint-far: rgba(255, 79, 163, .12);
+      --glass: rgba(18, 14, 46, .90);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg); color: var(--ink);
+      display: flex; flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    button, select, input { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+
+    #viewport {
+      position: relative; height: 68vh; background: var(--bg);
+      overflow: hidden; user-select: none; -webkit-user-select: none;
+    }
+    #gapCanvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+    #gapCanvas.dragging { cursor: grabbing; }
+    .float {
+      position: absolute; z-index: 20; background: var(--glass);
+      border: 1px solid var(--line); border-radius: 12px;
+      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, .07);
+    }
+    #titleCard { top: 14px; left: 14px; max-width: 620px; padding: 10px 14px; }
+    #titleCard .row { display: flex; align-items: center; gap: 10px; }
+    #titleCard .glyph {
+      width: 28px; height: 28px; border-radius: 8px; flex: none; color: #fff;
+      background: linear-gradient(135deg, var(--a), var(--m) 55%, var(--v1));
+      display: flex; align-items: center; justify-content: center;
+    }
+    h1 { margin: 0; font-size: 14px; font-weight: 700; letter-spacing: -.01em; line-height: 1.2; }
+    h1 span { color: var(--accent); font-weight: 600; }
+    #titleCard p { margin: 2px 0 0; font-size: 11px; color: var(--mut); line-height: 1.35; }
+    .pills { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill, .chip {
+      border: 1px solid var(--line); background: var(--card); color: var(--mut);
+      border-radius: 8px; font-size: 11px; font-weight: 500; padding: 4px 10px;
+      transition: background .15s, color .15s, border-color .15s;
+    }
+    .pill:hover, .chip:hover { color: var(--ink); }
+    .pill.on, .chip.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+    .chip { padding: 2px 8px; border-radius: 6px; }
+
+    #hud { top: 14px; right: 14px; padding: 8px 12px; display: flex; flex-direction: column; gap: 6px; }
+    #hud .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    #hud .chips { display: flex; flex-wrap: wrap; gap: 5px; justify-content: flex-end; max-width: 340px; }
+    .cap { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--mut); }
+    #hud .stats { display: grid; grid-template-columns: repeat(3, auto); gap: 10px; padding-top: 5px; border-top: 1px solid var(--line); font-size: 10px; color: var(--mut); }
+    #hud .stats b { color: var(--ink); }
+
+    #legend { bottom: 14px; left: 14px; padding: 8px 12px; pointer-events: none; max-width: calc(100% - 28px); }
+    #legendContent { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; font-size: 11px; font-weight: 500; }
+    #legendContent span.it { display: inline-flex; align-items: center; gap: 6px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .ramp { width: 76px; height: 8px; border-radius: 4px; display: inline-block; }
+    #legend .hint { font-size: 10px; color: var(--soft); margin-top: 4px; }
+
+    #hoverTooltip {
+      position: absolute; z-index: 30; pointer-events: none; display: none;
+      background: rgba(15, 23, 42, .96); color: #fff; border: 1px solid #334155;
+      border-radius: 12px; padding: 9px 13px; font-size: 11px; max-width: 310px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
+    }
+    #hoverTooltip .hd { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid #334155; padding-bottom: 4px; margin-bottom: 4px; }
+    #hoverTooltip .hd b { color: #7dd3fc; }
+    #hoverTooltip .tag { border-radius: 4px; padding: 0 6px; font-size: 10px; }
+    #hoverTooltip .ln { font-size: 10px; line-height: 1.55; color: #e2e8f0; }
+
+    aside {
+      background: var(--panel); border-top: 1px solid var(--line);
+      display: flex; flex-direction: column; gap: 10px; padding: 12px;
+    }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px; }
+    .card .top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .seg { display: inline-flex; background: var(--panel); border: 1px solid var(--line); border-radius: 7px; padding: 2px; }
+    .seg button { border: 0; background: transparent; border-radius: 5px; font-size: 10px; font-weight: 500; padding: 2px 8px; color: var(--mut); }
+    .seg button.on { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+    .ctl { font-size: 11px; }
+    .ctl .lab { display: flex; justify-content: space-between; font-weight: 500; margin-bottom: 2px; }
+    .ctl .sym { color: var(--accent); }
+    .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .stack > * + * { margin-top: 8px; }
+    label.sm { display: block; font-size: 10px; font-weight: 600; color: var(--mut); margin-bottom: 2px; }
+    select {
+      width: 100%; font-size: 11px; font-weight: 600; background: var(--panel);
+      border: 1px solid var(--line); border-radius: 8px; padding: 4px 6px; outline: none;
+    }
+    input[type="range"] {
+      -webkit-appearance: none; appearance: none; width: 100%; height: 4px;
+      background: var(--line); border-radius: 999px; outline: none; margin: 6px 0 4px;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none; width: 13px; height: 13px; border-radius: 50%;
+      background: var(--accent); border: 2px solid var(--card); box-shadow: 0 1px 3px rgba(15, 23, 42, .3); cursor: pointer;
+    }
+    .btn-m { border: 1px solid var(--m); background: var(--tint-m); color: var(--m); border-radius: 6px; font-size: 10px; font-weight: 700; padding: 2px 8px; }
+    .ext-box { border-radius: 9px; padding: 7px 9px; font-size: 10px; line-height: 1.48; border: 1px solid var(--line); margin-bottom: 7px; }
+    .ext-box.close { border-color: var(--close); background: var(--tint-a); }
+    .ext-box.far { border-color: var(--far); background: var(--tint-far); }
+    .ext-box .hd { display: flex; justify-content: space-between; align-items: center; font-weight: 700; margin-bottom: 3px; }
+    .ext-box.close .hd { color: var(--close); }
+    .ext-box.far .hd { color: var(--far); }
+    table { width: 100%; border-collapse: collapse; font-size: 10px; }
+    .tbl { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+    th { background: var(--panel); color: var(--mut); font-weight: 600; text-align: right; padding: 4px 7px; border-bottom: 1px solid var(--line); }
+    th:first-child { text-align: left; }
+    td { padding: 4px 7px; text-align: right; font-weight: 600; border-top: 1px solid var(--line); }
+    td:first-child { text-align: left; font-weight: 500; color: var(--mut); }
+    tr.hi td { background: var(--tint-a); }
+    tr.lo td { background: var(--tint-far); }
+    .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 10px; margin-top: 6px; }
+    .tile { border-radius: 8px; padding: 5px 8px; border: 1px solid var(--line); }
+    .tile.ta { background: var(--tint-a); } .tile.tm { background: var(--tint-far); }
+    .tile div:first-child { color: var(--mut); font-weight: 500; }
+    .tile div:last-child { font-weight: 700; font-size: 11px; margin-top: 1px; }
+    .tile.ta div:last-child { color: var(--close); } .tile.tm div:last-child { color: var(--far); }
+
+    @media (min-width: 1024px) {
+      body { flex-direction: row; height: 100vh; overflow: hidden; }
+      #viewport { flex: 1; height: 100%; }
+      aside { width: 25%; min-width: 345px; max-width: 410px; height: 100%; overflow-y: auto; border-top: 0; border-left: 1px solid var(--line); }
+    }
+  </style>
+</head>
+<body data-theme="paper">
+  <main id="viewport">
+    <canvas id="gapCanvas"></canvas>
+
+    <div id="titleCard" class="float">
+      <div class="row">
+        <div class="glyph">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+            <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"/>
+            <circle cx="12" cy="12" r="4"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Hopf Fibration ↔ Noperthedron <span>3D Gap Map</span></h1>
+          <p>Geodesic &amp; ℝ³ distance field between Recamán–Collatz Hopf bands <span class="mono">(S³ → S²)</span> and the 90-vertex Steininger–Yurkevich Noperthedron</p>
+        </div>
+      </div>
+      <div class="pills" role="group">
+        <button data-metric="s2" class="pill on">S² Angular Gap (°)</button>
+        <button data-metric="r3" class="pill">ℝ³ Shell Gap (Z₂ vs rᵢ)</button>
+        <button data-metric="lat" class="pill">Latitude Resonance (h₃ vs yᵢ)</button>
+      </div>
+    </div>
+
+    <div id="hud" class="float">
+      <div class="row">
+        <span class="cap">Layers &amp; View</span>
+        <div class="chips">
+          <button id="btnSpin" class="chip on">Spin</button>
+          <button id="btnNopert" class="chip on">Noperthedron</button>
+          <button id="btnHopf" class="chip on">Hopf Bands</button>
+          <button id="btnRings" class="chip on">Parity Rings</button>
+          <button id="btnBridges" class="chip on">Extremal Bridges</button>
+          <button id="btnTheme" class="chip">Obsidian</button>
+          <button id="btnReset" class="chip">Reset</button>
+        </div>
+      </div>
+      <div class="stats mono">
+        <div>Min Gap: <b id="hudMin">—</b></div>
+        <div>Max N→H: <b id="hudMaxN">—</b></div>
+        <div>Max H→N: <b id="hudMaxH">—</b></div>
+      </div>
+    </div>
+
+    <div id="legend" class="float">
+      <div id="legendContent"></div>
+      <div class="hint">Drag to orbit • Scroll to zoom • Hover any Noperthedron vertex or Hopf node for exact gap coordinates</div>
+    </div>
+
+    <div id="hoverTooltip"></div>
+  </main>
+
+  <aside>
+    <section class="card">
+      <div class="top">
+        <span class="cap">1. Hopf &amp; Resonance Controls</span>
+        <button id="btnResonance" class="btn-m" title="Set σ = artanh(0.403921) = 0.4283 so Hopf j=0 ring locks onto Noperthedron P2+">Snap σ* = 0.4283</button>
+      </div>
+      <div class="stack">
+        <div class="ctl">
+          <div class="lab"><span>4D / Azimuthal Phase <span class="mono sym">ψ</span></span><span class="mono"><span id="valPsi">0.55</span> rad (<span id="valPsiDeg">32</span>°)</span></div>
+          <input id="sliderPsi" type="range" min="0" max="6.28318" step="0.01" value="0.55" />
+        </div>
+        <div class="g2">
+          <div class="ctl">
+            <div class="lab"><span>Exp Gain <span class="mono sym">σ</span></span><span class="mono" id="valSigma">0.420</span></div>
+            <input id="sliderSigma" type="range" min="0.15" max="0.95" step="0.005" value="0.42" />
+          </div>
+          <div class="ctl">
+            <div class="lab"><span>Winding <span class="mono sym">ω</span></span><span class="mono" id="valOmega">2.0</span></div>
+            <input id="sliderOmega" type="range" min="0.5" max="6.0" step="0.5" value="2.0" />
+          </div>
+        </div>
+        <div class="g2">
+          <div class="ctl">
+            <div class="lab"><span>Z₂ Shell <span class="mono" style="color:var(--m)">δ</span></span><span class="mono" id="valDelta">0.11</span></div>
+            <input id="sliderDelta" type="range" min="0.00" max="0.25" step="0.01" value="0.11" />
+          </div>
+          <div class="ctl">
+            <div class="lab"><span>Delay Lag <span class="mono sym">τ</span></span><span class="mono" id="valTau">1</span></div>
+            <input id="sliderTau" type="range" min="1" max="6" step="1" value="1" />
+          </div>
+        </div>
+        <div class="g2">
+          <div>
+            <label class="sm" for="selectN">Collatz Seeds (2..N)</label>
+            <select id="selectN" class="mono">
+              <option value="256">N = 256</option>
+              <option value="512" selected>N = 512</option>
+              <option value="1024">N = 1024</option>
+            </select>
+          </div>
+          <div>
+            <label class="sm" for="selectRule">Collatz Rule</label>
+            <select id="selectRule">
+              <option value="shortcut" selected>Shortcut (3x+1)/2</option>
+              <option value="standard">Standard 3x+1</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="top">
+        <span class="cap">2. Closest Match &amp; Farthest Gap</span>
+        <button id="btnFocusExtremes" class="btn-m">Align Min ψ*</button>
+      </div>
+      <div id="closestBox" class="ext-box close"></div>
+      <div id="farthestNBox" class="ext-box far"></div>
+      <div id="farthestHBox" class="ext-box"></div>
+      <div class="tiles">
+        <div class="tile ta">
+          <div>Mean Hopf → Nopert</div>
+          <div class="mono" id="meanH2N">—</div>
+        </div>
+        <div class="tile tm">
+          <div>Mean Nopert → Hopf</div>
+          <div class="mono" id="meanN2H">—</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="top">
+        <span class="cap">3. Noperthedron Latitude Orbits (90 Verts)</span>
+        <span class="mono" style="font-size:10px;color:var(--mut)">C₁₅ × C₂</span>
+      </div>
+      <div class="tbl">
+        <table>
+          <thead>
+            <tr>
+              <th>Orbit (15v)</th>
+              <th>Lat (°)</th>
+              <th>Radius</th>
+              <th>Mean Gap</th>
+              <th>Min / Max</th>
+            </tr>
+          </thead>
+          <tbody id="orbitTableBody" class="mono"></tbody>
+        </table>
+      </div>
+      <p style="margin:8px 0 0;font-size:10px;line-height:1.45;color:var(--mut)">
+        <b>Structural Contrast:</b> The Noperthedron (Steininger &amp; Yurkevich 2025) has 90 vertices across 6 latitude rings and 176 triangular facets with <b>no Rupert passage</b>. At τ=1, Hopf orbits live in |h₃| ≤ tanh(σ) = <span class="mono" id="capLatVal">23.39°</span>, locking tightly onto <b>P₂⁺ (±23.82°)</b> while leaving the polar caps <b>P₁± (±54.12°)</b> isolated.
+      </p>
+    </section>
+  </aside>
+
+  <script>
+    const LOG2_3 = Math.log2(3);
+    const $ = id => document.getElementById(id);
+    const canvas = $('gapCanvas');
+    const ctx = canvas.getContext('2d');
+    const viewport = $('viewport');
+    const tooltip = $('hoverTooltip');
+
+    const state = {
+      metric: 's2', rule: 'shortcut',
+      psi: 0.55, sigma: 0.42, omega: 2.0, delta: 0.11, tau: 1, ensembleN: 512,
+      spin: true, showNopert: true, showHopf: true, showRings: true, showBridges: true,
+      theme: 'paper',
+      yaw: -0.55, pitch: 0.32, zoom: 1.0, dragging: false,
+      orbits: [], muX: 4.4314,
+      nopertVerts: [], nopertUnit: [], nopertMeta: [], nopertEdges: [], nopertFaces: [],
+      hopfUnit: [], hopfShell: [], hopfMeta: [],
+      summary: null,
+      dirty: true, needsRender: true, lastTs: 0
+    };
+
+    const THEMES = {
+      paper: {
+        bg: '#ffffff', ink: '#0f172a', grid: 'rgba(100,116,139,0.18)',
+        close: [2, 132, 199], mid: [124, 58, 237], far: [225, 29, 116], warn: [217, 119, 6],
+        v0: [29, 78, 216], v1: [225, 29, 116],
+        edge: 'rgba(15, 23, 42, 0.24)', glass: 'rgba(248, 250, 252, 0.55)'
+      },
+      obsidian: {
+        bg: '#0b091d', ink: '#eef0ff', grid: 'rgba(165,162,214,0.16)',
+        close: [56, 225, 255], mid: [192, 132, 252], far: [255, 79, 163], warn: [255, 179, 71],
+        v0: [91, 147, 255], v1: [255, 79, 163],
+        edge: 'rgba(238, 240, 255, 0.26)', glass: 'rgba(22, 18, 54, 0.45)'
+      }
+    };
+    const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+    const hex = c => '#' + c.map(v => v.toString(16).padStart(2, '0')).join('');
+    function lerpColor(c1, c2, t) {
+      const u = Math.max(0, Math.min(1, t));
+      return [Math.round(c1[0] + (c2[0] - c1[0]) * u), Math.round(c1[1] + (c2[1] - c1[1]) * u), Math.round(c1[2] + (c2[2] - c1[2]) * u)];
+    }
+    function gapColor(normT) {
+      const T = THEMES[state.theme];
+      return normT < 0.5 ? lerpColor(T.close, T.mid, normT * 2) : lerpColor(T.mid, T.far, (normT - 0.5) * 2);
+    }
+
+    // 1. Build exact 90-vertex Noperthedron (Steininger & Yurkevich 2025) + 176 convex hull facets
+    function buildNoperthedron() {
+      const P1 = [152024884 / 259375205, 0, 210152160 / 259375205];
+      const P2 = [6632738028 / 1e10, 6106948881 / 1e10, 3980949609 / 1e10];
+      const P3 = [8193990033 / 1e10, 5298215096 / 1e10, 1230614493 / 1e10];
+      const bases = [['P1', P1], ['P2', P2], ['P3', P3]];
+      const verts = [], units = [], meta = [];
+
+      for (const [name, b] of bases) {
+        for (let l = 0; l < 2; l++) {
+          const sgn = l === 0 ? 1 : -1;
+          for (let k = 0; k < 15; k++) {
+            const ang = (2 * Math.PI * k) / 15;
+            const ca = Math.cos(ang), sa = Math.sin(ang);
+            const xsy = sgn * (ca * b[0] - sa * b[1]);
+            const ysy = sgn * (sa * b[0] + ca * b[1]);
+            const zsy = sgn * b[2];
+            // Map Z_sy -> Y_viewport so polar axis is vertical Y
+            const v = [xsy, zsy, ysy];
+            const r = Math.hypot(v[0], v[1], v[2]);
+            const u = [v[0] / r, v[1] / r, v[2] / r];
+            verts.push(v);
+            units.push(u);
+            meta.push({
+              id: `${name}${l === 0 ? '+' : '-'}[${k}]`,
+              orbit: name, hemi: l === 0 ? '+' : '-', k,
+              radius: r, yUnit: u[1],
+              latDeg: (Math.asin(u[1]) * 180) / Math.PI,
+              azDeg: (((Math.atan2(u[2], u[0]) * 180) / Math.PI) + 360) % 360
+            });
+          }
+        }
+      }
+
+      // Compute exact 3D Convex Hull (90 vertices, 176 triangular faces) via incremental gift-wrapping / beneath-beyond
+      const faces = computeConvexHull3D(verts);
+      const edgeSet = new Set();
+      const edges = [];
+      for (const [a, b, c] of faces) {
+        for (const [u, v] of [[a, b], [b, c], [c, a]]) {
+          const key = u < v ? `${u}_${v}` : `${v}_${u}`;
+          if (!edgeSet.has(key)) { edgeSet.add(key); edges.push([u, v]); }
+        }
+      }
+      state.nopertVerts = verts;
+      state.nopertUnit = units;
+      state.nopertMeta = meta;
+      state.nopertFaces = faces;
+      state.nopertEdges = edges;
+    }
+
+    function computeConvexHull3D(pts) {
+      const n = pts.length;
+      const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+      const cross = (a, b) => [a[1]*b[2] - a[2]*b[1], a[2]*b[0] - a[0]*b[2], a[0]*b[1] - a[1]*b[0]];
+      const dot = (a, b) => a[0]*b[0] + a[1]*b[1] + a[2]*b[2];
+
+      // Find initial tetrahedron
+      let i0 = 0, i1 = 1;
+      for (let i = 1; i < n; i++) if (pts[i][0] < pts[i0][0]) i0 = i;
+      let maxD = -1;
+      for (let i = 0; i < n; i++) {
+        const d = Math.hypot(...sub(pts[i], pts[i0]));
+        if (d > maxD) { maxD = d; i1 = i; }
+      }
+      let i2 = -1, maxA = -1;
+      const e01 = sub(pts[i1], pts[i0]);
+      for (let i = 0; i < n; i++) {
+        const a = Math.hypot(...cross(e01, sub(pts[i], pts[i0])));
+        if (a > maxA) { maxA = a; i2 = i; }
+      }
+      let i3 = -1, maxV = -1;
+      const n012 = cross(e01, sub(pts[i2], pts[i0]));
+      for (let i = 0; i < n; i++) {
+        const v = Math.abs(dot(n012, sub(pts[i], pts[i0])));
+        if (v > maxV) { maxV = v; i3 = i; }
+      }
+
+      const makeFace = (a, b, c, ref) => {
+        let cr = cross(sub(pts[b], pts[a]), sub(pts[c], pts[a]));
+        if (dot(cr, sub(pts[ref], pts[a])) > 0) { const tmp = b; b = c; c = tmp; cr = [-cr[0], -cr[1], -cr[2]]; }
+        const len = Math.hypot(...cr) || 1;
+        return { v: [a, b, c], n: [cr[0]/len, cr[1]/len, cr[2]/len], d: dot([cr[0]/len, cr[1]/len, cr[2]/len], pts[a]) };
+      };
+
+      let faces = [
+        makeFace(i0, i1, i2, i3),
+        makeFace(i0, i1, i3, i2),
+        makeFace(i0, i2, i3, i1),
+        makeFace(i1, i2, i3, i0)
+      ];
+
+      for (let p = 0; p < n; p++) {
+        if (p === i0 || p === i1 || p === i2 || p === i3) continue;
+        const vis = [];
+        const keep = [];
+        for (const f of faces) {
+          if (dot(f.n, pts[p]) - f.d > 1e-9) vis.push(f);
+          else keep.push(f);
+        }
+        if (!vis.length) continue;
+        const edgeCount = new Map();
+        for (const f of vis) {
+          const [a, b, c] = f.v;
+          for (const [u, v] of [[a, b], [b, c], [c, a]]) {
+            const key = u < v ? `${u}_${v}` : `${v}_${u}`;
+            edgeCount.set(key, (edgeCount.get(key) || 0) + 1);
+          }
+        }
+        const center = [0, 0, 0];
+        for (const idx of [i0, i1, i2, i3]) { center[0] += pts[idx][0]/4; center[1] += pts[idx][1]/4; center[2] += pts[idx][2]/4; }
+        for (const f of vis) {
+          const [a, b, c] = f.v;
+          for (const [u, v] of [[a, b], [b, c], [c, a]]) {
+            const key = u < v ? `${u}_${v}` : `${v}_${u}`;
+            if (edgeCount.get(key) === 1) keep.push(makeFace(u, v, p, i0 === u || i0 === v ? i1 : i0));
+          }
+        }
+        faces = keep;
+      }
+      return faces.map(f => f.v);
+    }
+
+    // 2. Collatz-Recamán Orbits & Hopf Fibration Embedding
+    function rebuildOrbits() {
+      const maxSteps = state.rule === 'shortcut' ? 46 : 64;
+      const orbits = [];
+      let sumL = 0, cntL = 0;
+      for (let n = 2; n <= state.ensembleN; n++) {
+        const steps = [];
+        let x = n, r = 0, B = 0;
+        const visited = new Set([0]);
+        for (let t = 0; t <= maxSteps; t++) {
+          const u = t === 0 ? 0 : r / B;
+          const cand = r - x;
+          const vBit = (cand >= 0 && visited.has(cand)) ? 1 : 0;
+          const nextR = (cand >= 0 && vBit === 0) ? cand : (r + x);
+          const nextX = (x % 2 === 0) ? Math.floor(x / 2) : (state.rule === 'shortcut' ? Math.floor((3 * x + 1) / 2) : (3 * x + 1));
+          const log2x = Math.log2(Math.max(x, 1));
+          steps.push({ seed: n, t, x, log2x, r, B, u, vBit });
+          sumL += log2x; cntL++;
+          visited.add(nextR);
+          B += x; r = nextR; x = nextX;
+        }
+        orbits.push(steps);
+      }
+      state.orbits = orbits;
+      state.muX = cntL ? sumL / cntL : 4.4314;
+      state.dirty = true;
+    }
+
+    function embedHopf(s1, s2) {
+      const mag1 = Math.exp(state.sigma * (s1.log2x - state.muX));
+      const th1 = 2 * Math.PI * state.omega * s1.u;
+      const re1 = mag1 * Math.cos(th1), im1 = mag1 * Math.sin(th1);
+
+      const mag2 = Math.exp(state.sigma * (s2.log2x - state.muX));
+      const th2 = 2 * Math.PI * state.omega * s2.u;
+      const re2 = mag2 * Math.cos(th2), im2 = mag2 * Math.sin(th2);
+
+      const nsq = re1*re1 + im1*im1 + re2*re2 + im2*im2;
+      const norm = Math.sqrt(nsq) || 1;
+      const z1r = re1 / norm, z1i = im1 / norm, z2r = re2 / norm, z2i = im2 / norm;
+      const h1 = 2 * (z1r * z2r + z1i * z2i);
+      const h2 = 2 * (z1i * z2r - z1r * z2i);
+      const h3 = (z1r * z1r + z1i * z1i) - (z2r * z2r + z2i * z2i);
+      const cP = Math.cos(state.psi), sP = Math.sin(state.psi);
+      const ux = h1 * cP - h2 * sP;
+      const uy = h3;
+      const uz = h1 * sP + h2 * cP;
+      const R = 1 + state.delta * (2 * s1.vBit - 1);
+      return { u: [ux, uy, uz], p: [ux * R, uy * R, uz * R], R };
+    }
+
+    // 3. Recompute Full Gap Map (Hopf <-> Noperthedron)
+    function recomputeGapMap() {
+      const hUnit = [], hShell = [], hMeta = [];
+      const stride = state.ensembleN > 512 ? 2 : 1;
+      for (let idx = 0; idx < state.orbits.length; idx += stride) {
+        const tr = state.orbits[idx];
+        for (let t = 0; t < tr.length - state.tau; t++) {
+          const em = embedHopf(tr[t], tr[t + state.tau]);
+          hUnit.push(em.u);
+          hShell.push(em.p);
+          hMeta.push({ ...tr[t], R: em.R, idx: hUnit.length - 1 });
+        }
+      }
+
+      const nvCount = state.nopertVerts.length;
+      const hCount = hUnit.length;
+      const h2nGap = new Float32Array(hCount);
+      const h2nNearest = new Int16Array(hCount);
+
+      let minGap = Infinity, minHIdx = 0, minNIdx = 0;
+      let maxH2N = -1, maxH2NIdx = 0, maxH2NNIdx = 0;
+      let sumH2N = 0;
+
+      for (let i = 0; i < hCount; i++) {
+        let bestD = Infinity, bestJ = 0;
+        const hu = hUnit[i], hs = hShell[i];
+        for (let j = 0; j < nvCount; j++) {
+          let d;
+          if (state.metric === 's2') {
+            const nu = state.nopertUnit[j];
+            const dot = Math.max(-1, Math.min(1, hu[0]*nu[0] + hu[1]*nu[1] + hu[2]*nu[2]));
+            d = (Math.acos(dot) * 180) / Math.PI;
+          } else if (state.metric === 'r3') {
+            const nv = state.nopertVerts[j];
+            d = Math.hypot(hs[0] - nv[0], hs[1] - nv[1], hs[2] - nv[2]);
+          } else {
+            const nu = state.nopertUnit[j];
+            d = (Math.abs(Math.asin(hu[1]) - Math.asin(nu[1])) * 180) / Math.PI;
+          }
+          if (d < bestD) { bestD = d; bestJ = j; }
+        }
+        h2nGap[i] = bestD;
+        h2nNearest[i] = bestJ;
+        sumH2N += bestD;
+        if (bestD < minGap) { minGap = bestD; minHIdx = i; minNIdx = bestJ; }
+        if (bestD > maxH2N) { maxH2N = bestD; maxH2NIdx = i; maxH2NNIdx = bestJ; }
+      }
+
+      // Reverse: Noperthedron vertex -> nearest Hopf point
+      const n2hGap = new Float32Array(nvCount);
+      const n2hNearest = new Int32Array(nvCount);
+      let maxN2H = -1, maxN2HIdx = 0, maxN2HHIdx = 0;
+      let sumN2H = 0;
+
+      for (let j = 0; j < nvCount; j++) {
+        let bestD = Infinity, bestI = 0;
+        const nu = state.nopertUnit[j], nv = state.nopertVerts[j];
+        for (let i = 0; i < hCount; i++) {
+          let d;
+          if (state.metric === 's2') {
+            const hu = hUnit[i];
+            const dot = Math.max(-1, Math.min(1, hu[0]*nu[0] + hu[1]*nu[1] + hu[2]*nu[2]));
+            d = (Math.acos(dot) * 180) / Math.PI;
+          } else if (state.metric === 'r3') {
+            const hs = hShell[i];
+            d = Math.hypot(hs[0] - nv[0], hs[1] - nv[1], hs[2] - nv[2]);
+          } else {
+            const hu = hUnit[i];
+            d = (Math.abs(Math.asin(hu[1]) - Math.asin(nu[1])) * 180) / Math.PI;
+          }
+          if (d < bestD) { bestD = d; bestI = i; }
+        }
+        n2hGap[j] = bestD;
+        n2hNearest[j] = bestI;
+        sumN2H += bestD;
+        if (bestD > maxN2H) { maxN2H = bestD; maxN2HIdx = j; maxN2HHIdx = bestI; }
+      }
+
+      state.hopfUnit = hUnit;
+      state.hopfShell = hShell;
+      state.hopfMeta = hMeta;
+      state.summary = {
+        h2nGap, h2nNearest, n2hGap, n2hNearest,
+        minGap, minHIdx, minNIdx,
+        maxH2N, maxH2NIdx, maxH2NNIdx,
+        maxN2H, maxN2HIdx, maxN2HHIdx,
+        meanH2N: sumH2N / hCount,
+        meanN2H: sumN2H / nvCount
+      };
+      updateSidebar();
+    }
+
+    function fmtGap(v) {
+      return state.metric === 'r3' ? v.toFixed(4) : v.toFixed(2) + '°';
+    }
+
+    function updateSidebar() {
+      const S = state.summary;
+      if (!S) return;
+      $('hudMin').textContent = fmtGap(S.minGap);
+      $('hudMaxN').textContent = fmtGap(S.maxN2H);
+      $('hudMaxH').textContent = fmtGap(S.maxH2N);
+      $('meanH2N').textContent = fmtGap(S.meanH2N);
+      $('meanN2H').textContent = fmtGap(S.meanN2H);
+
+      const hMin = state.hopfMeta[S.minHIdx], nMin = state.nopertMeta[S.minNIdx];
+      $('closestBox').innerHTML =
+        `<div class="hd"><span>CLOSEST MATCH</span><span class="mono">${fmtGap(S.minGap)}</span></div>` +
+        `<div>Hopf <b class="mono">n=${hMin.seed}, t=${hMin.t}</b> (<span class="mono">x=${hMin.x}, v=${hMin.vBit}</span>) ↔ Nopert <b class="mono">${nMin.id}</b> (lat <span class="mono">${nMin.latDeg.toFixed(2)}°</span>)</div>`;
+
+      const nMax = state.nopertMeta[S.maxN2HIdx], hNearN = state.hopfMeta[S.maxN2HHIdx];
+      $('farthestNBox').innerHTML =
+        `<div class="hd"><span>FARTHEST NOPERT VERTEX (POLAR VOID)</span><span class="mono">${fmtGap(S.maxN2H)}</span></div>` +
+        `<div>Nopert <b class="mono">${nMax.id}</b> (lat <span class="mono">${nMax.latDeg.toFixed(2)}°</span>) → nearest Hopf <b class="mono">n=${hNearN.seed}, t=${hNearN.t}</b></div>`;
+
+      const hMax = state.hopfMeta[S.maxH2NIdx], nNearH = state.nopertMeta[S.maxH2NNIdx];
+      $('farthestHBox').innerHTML =
+        `<div class="hd" style="color:var(--b)"><span>FARTHEST HOPF NODE (VORONOI POCKET)</span><span class="mono">${fmtGap(S.maxH2N)}</span></div>` +
+        `<div>Hopf <b class="mono">n=${hMax.seed}, t=${hMax.t}</b> (<span class="mono">x=${hMax.x}, v=${hMax.vBit}</span>) → nearest Nopert <b class="mono">${nNearH.id}</b></div>`;
+
+      const capDeg = (Math.asin(Math.tanh(state.sigma)) * 180) / Math.PI;
+      $('capLatVal').textContent = capDeg.toFixed(2) + '°';
+
+      const groups = [['P1', '+'], ['P1', '-'], ['P2', '+'], ['P2', '-'], ['P3', '+'], ['P3', '-']];
+      $('orbitTableBody').innerHTML = groups.map(([orb, hm]) => {
+        const idxs = state.nopertMeta.map((m, i) => (m.orbit === orb && m.hemi === hm) ? i : -1).filter(i => i >= 0);
+        const vals = idxs.map(i => S.n2hGap[i]);
+        const mean = vals.reduce((a, b) => a + b, 0) / vals.length;
+        const mn = Math.min(...vals), mx = Math.max(...vals);
+        const m0 = state.nopertMeta[idxs[0]];
+        const cls = orb === 'P2' && hm === '+' ? 'hi' : (orb === 'P1' ? 'lo' : '');
+        return `<tr class="${cls}"><td>${orb}${hm}</td><td>${m0.latDeg >= 0 ? '+' : ''}${m0.latDeg.toFixed(1)}°</td><td>${m0.radius.toFixed(3)}</td><td>${fmtGap(mean)}</td><td>${fmtGap(mn)} / ${fmtGap(mx)}</td></tr>`;
+      }).join('');
+
+      const T = THEMES[state.theme];
+      $('legendContent').innerHTML =
+        `<span class="it"><span>Closest (${fmtGap(S.minGap)})</span><span class="ramp" style="background:linear-gradient(90deg,${hex(T.close)},${hex(T.mid)},${hex(T.far)})"></span><span>Farthest (${fmtGap(S.maxN2H)})</span></span>` +
+        `<span class="it"><span class="dot" style="background:${hex(T.close)}"></span><span>Closest Bridge</span></span>` +
+        `<span class="it"><span class="dot" style="background:${hex(T.far)}"></span><span>Farthest Polar Void</span></span>`;
+    }
+
+    // 4. 3D Rendering
+    let cam = { cY: 1, sY: 0, cP: 1, sP: 0, R: 100, cx: 0, cy: 0 };
+    const FOV = 3.6;
+    function project(x, y, z) {
+      const x1 = x * cam.cY - z * cam.sY, z1 = x * cam.sY + z * cam.cY;
+      const y2 = y * cam.cP - z1 * cam.sP, z2 = y * cam.sP + z1 * cam.cP;
+      const p = FOV / (FOV + z2);
+      return { sx: cam.cx + x1 * cam.R * p, sy: cam.cy - y2 * cam.R * p, z: z2 };
+    }
+
+    let hoverTargets = [];
+    function render() {
+      const w = viewport.clientWidth, h = viewport.clientHeight;
+      if (!w || !h || !state.summary) return;
+      const T = THEMES[state.theme];
+      const S = state.summary;
+      cam = {
+        cY: Math.cos(state.yaw), sY: Math.sin(state.yaw),
+        cP: Math.cos(state.pitch), sP: Math.sin(state.pitch),
+        R: Math.min(w, h) * 0.34 * state.zoom, cx: w * 0.5, cy: h * 0.54
+      };
+
+      ctx.fillStyle = T.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      // Sphere graticule
+      const c0 = project(0, 0, 0);
+      ctx.strokeStyle = T.grid; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.arc(c0.sx, c0.sy, cam.R, 0, Math.PI * 2); ctx.stroke();
+
+      // Hopf points projected
+      const projH = state.hopfShell.map(p => project(p[0], p[1], p[2]));
+      const hSpan = Math.max(1e-6, S.maxH2N - S.minGap);
+
+      if (state.showHopf) {
+        for (let i = 0; i < projH.length; i++) {
+          const p = projH[i];
+          const tNorm = (S.h2nGap[i] - S.minGap) / hSpan;
+          const col = gapColor(tNorm);
+          ctx.fillStyle = rgba(col, p.z < 0.15 ? 0.62 : 0.16);
+          ctx.beginPath();
+          ctx.arc(p.sx, p.sy, p.z < 0.15 ? 2.1 : 1.3, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // Hopf parity rings
+      if (state.showRings) {
+        const jMax = state.rule === 'shortcut' ? state.tau : Math.ceil(state.tau / 2);
+        ctx.setLineDash([4, 3]);
+        ctx.lineWidth = 1.3;
+        for (let j = 0; j <= jMax; j++) {
+          const d = state.rule === 'shortcut' ? state.tau - j * LOG2_3 : (state.tau - j) - j * LOG2_3;
+          const yH = Math.tanh(state.sigma * d);
+          const rRing = Math.sqrt(Math.max(0, 1 - yH * yH));
+          ctx.strokeStyle = j === 0 ? rgba(T.close, 0.75) : rgba(T.mid, 0.45);
+          ctx.beginPath();
+          for (let s = 0; s <= 64; s++) {
+            const a = (s / 64) * Math.PI * 2;
+            const p = project(rRing * Math.cos(a), yH, rRing * Math.sin(a));
+            if (s === 0) ctx.moveTo(p.sx, p.sy); else ctx.lineTo(p.sx, p.sy);
+          }
+          ctx.stroke();
+        }
+        ctx.setLineDash([]);
+      }
+
+      // Noperthedron 176 facets & 90 vertices colored by Nopert -> Hopf gap
+      const projN = state.nopertVerts.map(v => project(v[0], v[1], v[2]));
+      const nSpan = Math.max(1e-6, S.maxN2H - S.minGap);
+      if (state.showNopert) {
+        const sortedFaces = state.nopertFaces.map((f, idx) => ({
+          f, idx, z: (projN[f[0]].z + projN[f[1]].z + projN[f[2]].z) / 3
+        })).sort((a, b) => b.z - a.z);
+
+        for (const { f } of sortedFaces) {
+          const a = projN[f[0]], b = projN[f[1]], c = projN[f[2]];
+          const avgGap = (S.n2hGap[f[0]] + S.n2hGap[f[1]] + S.n2hGap[f[2]]) / 3;
+          const col = gapColor((avgGap - S.minGap) / nSpan);
+          ctx.fillStyle = rgba(col, a.z < 0.2 ? 0.24 : 0.08);
+          ctx.strokeStyle = T.edge;
+          ctx.lineWidth = 0.85;
+          ctx.beginPath();
+          ctx.moveTo(a.sx, a.sy); ctx.lineTo(b.sx, b.sy); ctx.lineTo(c.sx, c.sy); ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+        }
+
+        for (let j = 0; j < projN.length; j++) {
+          const p = projN[j];
+          const col = gapColor((S.n2hGap[j] - S.minGap) / nSpan);
+          ctx.fillStyle = rgba(col, p.z < 0.2 ? 0.95 : 0.35);
+          ctx.beginPath();
+          ctx.arc(p.sx, p.sy, p.z < 0.2 ? 3.5 : 2.1, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // Extremal Bridges (Closest Match & Farthest Gaps)
+      if (state.showBridges) {
+        const drawBridge = (p1, p2, col, label, dy) => {
+          ctx.save();
+          ctx.strokeStyle = hex(col);
+          ctx.lineWidth = 2.6;
+          ctx.beginPath(); ctx.moveTo(p1.sx, p1.sy); ctx.lineTo(p2.sx, p2.sy); ctx.stroke();
+          for (const pt of [p1, p2]) {
+            ctx.fillStyle = '#ffffff'; ctx.strokeStyle = hex(col); ctx.lineWidth = 2.5;
+            ctx.beginPath(); ctx.arc(pt.sx, pt.sy, 5.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          }
+          ctx.font = '700 10px ui-monospace, monospace';
+          ctx.fillStyle = hex(col);
+          ctx.fillText(label, p2.sx + 8, p2.sy + dy);
+          ctx.restore();
+        };
+        drawBridge(projH[S.minHIdx], projN[S.minNIdx], T.close, `MIN ${fmtGap(S.minGap)}`, -6);
+        drawBridge(projH[S.maxN2HHIdx], projN[S.maxN2HIdx], T.far, `MAX N→H ${fmtGap(S.maxN2H)}`, 12);
+        drawBridge(projN[S.maxH2NNIdx], projH[S.maxH2NIdx], T.warn, `MAX H→N ${fmtGap(S.maxH2N)}`, -6);
+      }
+
+      hoverTargets = [];
+      for (let j = 0; j < projN.length; j++) {
+        hoverTargets.push({ kind: 'nopert', sx: projN[j].sx, sy: projN[j].sy, meta: state.nopertMeta[j], gap: S.n2hGap[j], peer: state.hopfMeta[S.n2hNearest[j]] });
+      }
+      for (let i = 0; i < projH.length; i += 3) {
+        if (projH[i].z < 0.15) {
+          hoverTargets.push({ kind: 'hopf', sx: projH[i].sx, sy: projH[i].sy, meta: state.hopfMeta[i], gap: S.h2nGap[i], peer: state.nopertMeta[S.h2nNearest[i]] });
+        }
+      }
+    }
+
+    function resize() {
+      const rect = viewport.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+      canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      state.needsRender = true;
+    }
+
+    function loop(ts) {
+      const dt = state.lastTs ? Math.min(0.05, (ts - state.lastTs) / 1000) : 0;
+      state.lastTs = ts;
+      if (state.spin && !state.dragging) { state.yaw += dt * 0.22; state.needsRender = true; }
+      if (state.dirty) { recomputeGapMap(); state.dirty = false; state.needsRender = true; }
+      if (state.needsRender) { render(); state.needsRender = false; }
+      requestAnimationFrame(loop);
+    }
+
+    // Controls
+    document.querySelectorAll('.pill').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('.pill').forEach(x => x.classList.toggle('on', x === b));
+      state.metric = b.dataset.metric; state.dirty = true;
+    }));
+    $('sliderPsi').addEventListener('input', e => {
+      state.psi = parseFloat(e.target.value);
+      $('valPsi').textContent = state.psi.toFixed(2);
+      $('valPsiDeg').textContent = Math.round((state.psi * 180) / Math.PI);
+      state.dirty = true;
+    });
+    $('sliderSigma').addEventListener('input', e => {
+      state.sigma = parseFloat(e.target.value);
+      $('valSigma').textContent = state.sigma.toFixed(3);
+      state.dirty = true;
+    });
+    $('sliderOmega').addEventListener('input', e => {
+      state.omega = parseFloat(e.target.value);
+      $('valOmega').textContent = state.omega.toFixed(1);
+      state.dirty = true;
+    });
+    $('sliderDelta').addEventListener('input', e => {
+      state.delta = parseFloat(e.target.value);
+      $('valDelta').textContent = state.delta.toFixed(2);
+      state.dirty = true;
+    });
+    $('sliderTau').addEventListener('input', e => {
+      state.tau = parseInt(e.target.value, 10);
+      $('valTau').textContent = state.tau;
+      state.dirty = true;
+    });
+    $('selectN').addEventListener('change', e => { state.ensembleN = parseInt(e.target.value, 10); rebuildOrbits(); });
+    $('selectRule').addEventListener('change', e => { state.rule = e.target.value; rebuildOrbits(); });
+
+    $('btnResonance').addEventListener('click', () => {
+      state.sigma = 0.428326;
+      $('sliderSigma').value = state.sigma;
+      $('valSigma').textContent = state.sigma.toFixed(3);
+      state.dirty = true;
+    });
+    $('btnFocusExtremes').addEventListener('click', () => {
+      // Sweep 120 azimuths to find psi minimizing global gap
+      let bestPsi = state.psi, bestVal = Infinity;
+      for (let k = 0; k < 120; k++) {
+        state.psi = (2 * Math.PI * k) / 120;
+        recomputeGapMap();
+        if (state.summary.minGap < bestVal) { bestVal = state.summary.minGap; bestPsi = state.psi; }
+      }
+      state.psi = bestPsi;
+      $('sliderPsi').value = bestPsi;
+      $('valPsi').textContent = bestPsi.toFixed(2);
+      $('valPsiDeg').textContent = Math.round((bestPsi * 180) / Math.PI);
+      state.dirty = true;
+    });
+
+    const toggleChip = (id, key) => $(id).addEventListener('click', e => { state[key] = !state[key]; e.target.classList.toggle('on', state[key]); state.needsRender = true; });
+    toggleChip('btnSpin', 'spin');
+    toggleChip('btnNopert', 'showNopert');
+    toggleChip('btnHopf', 'showHopf');
+    toggleChip('btnRings', 'showRings');
+    toggleChip('btnBridges', 'showBridges');
+
+    $('btnTheme').addEventListener('click', e => {
+      state.theme = state.theme === 'paper' ? 'obsidian' : 'paper';
+      document.body.dataset.theme = state.theme;
+      e.target.textContent = state.theme === 'paper' ? 'Obsidian' : 'Paper';
+      updateSidebar();
+      state.needsRender = true;
+    });
+    $('btnReset').addEventListener('click', () => { state.yaw = -0.55; state.pitch = 0.32; state.zoom = 1.0; state.needsRender = true; });
+
+    let lastX = 0, lastY = 0;
+    canvas.addEventListener('pointerdown', e => { state.dragging = true; lastX = e.clientX; lastY = e.clientY; canvas.classList.add('dragging'); });
+    window.addEventListener('pointerup', () => { state.dragging = false; canvas.classList.remove('dragging'); });
+    canvas.addEventListener('pointermove', e => {
+      if (state.dragging) {
+        state.yaw += (e.clientX - lastX) * 0.008;
+        state.pitch = Math.max(-1.42, Math.min(1.42, state.pitch + (e.clientY - lastY) * 0.008));
+        lastX = e.clientX; lastY = e.clientY;
+        tooltip.style.display = 'none';
+        state.needsRender = true;
+        return;
+      }
+      const rect = canvas.getBoundingClientRect();
+      const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+      let hit = null, best = 12;
+      for (const t of hoverTargets) {
+        const d = Math.hypot(t.sx - mx, t.sy - my);
+        if (d < best) { best = d; hit = t; }
+      }
+      if (hit) {
+        tooltip.style.display = 'block';
+        tooltip.style.left = `${Math.min(rect.width - 315, Math.max(12, mx + 14))}px`;
+        tooltip.style.top = `${Math.max(12, my - 18)}px`;
+        if (hit.kind === 'nopert') {
+          tooltip.innerHTML =
+            `<div class="hd"><b>Noperthedron ${hit.meta.id}</b><span class="tag mono" style="background:rgba(124,58,237,.3);color:#ddd6fe">gap ${fmtGap(hit.gap)}</span></div>` +
+            `<div class="ln mono">Lat: ${hit.meta.latDeg.toFixed(2)}° • Az: ${hit.meta.azDeg.toFixed(2)}° • R: ${hit.meta.radius.toFixed(5)}<br>Nearest Hopf: seed n=${hit.peer.seed}, t=${hit.peer.t} (x=${hit.peer.x}, v=${hit.peer.vBit})</div>`;
+        } else {
+          tooltip.innerHTML =
+            `<div class="hd"><b>Hopf n=${hit.meta.seed}, t=${hit.meta.t}</b><span class="tag mono" style="background:rgba(56,189,248,.25);color:#7dd3fc">gap ${fmtGap(hit.gap)}</span></div>` +
+            `<div class="ln mono">x_t=${hit.meta.x}, r_t=${hit.meta.r}, B_t=${hit.meta.B}, v_t=${hit.meta.vBit} (R=${hit.meta.R.toFixed(2)})<br>Nearest Nopert: ${hit.peer.id} (lat ${hit.peer.latDeg.toFixed(2)}°)</div>`;
+        }
+      } else {
+        tooltip.style.display = 'none';
+      }
+    });
+    canvas.addEventListener('wheel', e => {
+      e.preventDefault();
+      state.zoom = Math.max(0.5, Math.min(2.8, state.zoom * (e.deltaY < 0 ? 1.08 : 0.92)));
+      state.needsRender = true;
+    }, { passive: false });
+    window.addEventListener('resize', resize);
+
+    buildNoperthedron();
+    rebuildOrbits();
+    resize();
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>

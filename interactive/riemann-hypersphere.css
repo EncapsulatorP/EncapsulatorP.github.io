@@ -1,8 +1,7 @@
-/* Exponential Riemann hypersphere: one stage with a toolbar, one inspector rail. Paper theme by default, Neon on request. */
+/* Exponential Riemann hypersphere: one stage with a toolbar, one inspector rail. */
 .rh-exhibit{--rh-fit:var(--ix-fit,min(calc(100vh - 84px),900px))}
 .rh-lab{--bg:#ffffff;--panel:#f6f7fb;--card:#ffffff;--line:#dde2ef;--ink:#18243a;--mut:#525c74;--soft:#8a93a8;--v0:#284cad;--v1:#e0457f;--a:#2f8fd8;--b:#ee9a12;--m:#6c46c4;--accent:#284cad;--accent-ink:#ffffff;--tint-a:rgba(47,143,216,.08);--tint-m:rgba(108,70,196,.09);--glass:rgba(250,251,253,.93);
   display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px;height:clamp(560px,calc(var(--rh-fit) - 8px),880px);color:var(--ink);font:13px/1.5 system-ui,sans-serif}
-.rh-lab[data-theme=neon]{--bg:#0c0822;--panel:#110b2b;--card:#17103a;--line:#2e2566;--ink:#eef0ff;--mut:#aaa7dc;--soft:#7d79b8;--v0:#5b93ff;--v1:#ff4fa3;--a:#38e1ff;--b:#ffb347;--m:#c084fc;--accent:#7c5cff;--tint-a:rgba(56,225,255,.09);--tint-m:rgba(192,132,252,.14);--glass:rgba(20,14,52,.88)}
 .rh-lab .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 .rh-lab button,.rh-lab select,.rh-lab input{font:inherit;color:inherit}
 .rh-lab button{cursor:pointer}
@@ -93,6 +92,20 @@
 #shapeInfo p,#needleInfo p{margin:0 0 5px}#shapeInfo p:last-child,#needleInfo p:last-child{margin:0}
 #shapeInfo b,#needleInfo b{color:var(--ink)}#shapeInfo .k,#needleInfo .k{font-weight:700}
 
+.rh-treasure select{width:auto;min-width:190px;font-size:11.5px;font-weight:600;border-color:var(--m);color:var(--m);background:var(--tint-m);padding:5px 8px;min-height:28px}
+.rh-lab .rh-note{margin:0;padding:5px 12px;font-size:11px;color:var(--mut);border-bottom:1px solid var(--line);background:var(--card)}
+.rh-lab .rh-note:empty{display:none}
+#fitList{display:grid;gap:3px;margin:6px 0}
+.rh-lab .fit-row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) 42px;align-items:center;gap:6px;border:1px solid transparent;background:transparent;border-radius:6px;padding:3px 5px;font-size:10.5px;text-align:left}
+.rh-lab .fit-row.on{border-color:var(--line);background:var(--panel)}
+.rh-lab .fit-row:disabled{opacity:.5;cursor:default}
+.rh-lab .fit-name{display:flex;align-items:center;gap:6px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rh-lab .fit-name i{width:8px;height:8px;border-radius:50%;flex:none}
+.rh-lab .fit-bar{height:6px;border-radius:3px;background:var(--panel);overflow:hidden}
+.rh-lab .fit-bar span{display:block;height:100%;border-radius:3px}
+.rh-lab .fit-gap{text-align:right;font-weight:700}
+#fitTrace{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:var(--card);margin-bottom:6px}
+#fitInfo{font-size:10.5px;line-height:1.5;color:var(--mut)}#fitInfo p{margin:0 0 5px}#fitInfo p:last-child{margin:0}#fitInfo b{color:var(--ink)}
 .rh-exhibit>.rh-body{order:1;margin-top:18px}
 .ix-embedded .rh-body{margin-top:0}
 @media(max-width:980px){
