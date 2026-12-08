@@ -269,3 +269,5 @@ The same change adds Interactive to the top menu beside Treasure Hunt and a star
 - **Exact.** U, its reshuffle and its partial transpose are unitary, proved in exact arithmetic in ℚ(ζ₂₀); b/a is the golden ratio and a² + b² = ½; 112 non-zero entries.
 - **Finite computation.** No sixth power up to 60,000⁶ is a sum of six sixth powers; the 7-adic filters leave 22 pairs to 730,000, smallest (128231, 25271). Rerun with identical output and cross-checked three ways.
 - **Still open.** Six sixth powers; a real orthogonal 2-unitary of order 36. No link between the two problems is claimed.
+
+**View 16: dinner on a spinning top (8 December 2026, evening).** At Zolton’s request the dinner sphere has a second shape, the Spinning top of view 15 (Standard rule, Hopf view of the values five steps apart). The same guests reach the same tables; under the Standard rule the last of the first 1024 is still 871, now at step 176. The rim of the top is the ring of two odd steps in five, where 3² is close to 2³.
