@@ -31,4 +31,6 @@ $('rails').onclick=()=>preset(0,4,0);$('donut').onclick=()=>preset(1,1,1);$('oni
 $('play').onclick=()=>{running=!running;$('play').textContent=running?'Pause':'Play';$('play').setAttribute('aria-pressed',String(running))};document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',()=>dirty=true));
 let down=null;C.addEventListener('pointerdown',e=>{down={x:e.clientX,a:val('camera'),m:false};C.setPointerCapture(e.pointerId)});C.addEventListener('pointermove',e=>{if(!down)return;let dx=e.clientX-down.x;if(Math.abs(dx)>4)down.m=true;if(down.m){$('camera').value=((down.a+dx*.01)%T+T)%T;dirty=true}});C.addEventListener('pointerup',e=>{if(down&&!down.m){let r=C.getBoundingClientRect(),x=(e.clientX-r.left)*960/r.width,y=(e.clientY-r.top)*650/r.height;let a=[...hit].reverse().find(a=>Math.hypot(a.r[0]-x,a.r[1]-y)<12);if(a)$('inspect').textContent=a.n+' → '+a.m+' · shell '+(a.j+1)+' · φ='+a.phi.toFixed(3)+' · remainder mod 7 = '+a.n%7}down=null});C.addEventListener('pointercancel',()=>down=null);
 requestAnimationFrame(frame);
-</script></html>
+</script>
+<script type="module" src="../assets/web-analytics.js"></script>
+</html>
