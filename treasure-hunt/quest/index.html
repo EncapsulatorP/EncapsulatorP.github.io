@@ -459,5 +459,6 @@ function setMode(m){try{localStorage.setItem('pc-mode',m);}catch(e){}$('pick').s
 $('pk').onclick=()=>setMode('kid');$('pt').onclick=()=>setMode('teen');$('mode').onclick=()=>{$('pick').style.display='grid';};
 const m0=getMode();if(m0==='kid'||m0==='teen'){$('pick').style.display='none';start(m0);}else start('kid');
 </script>
+<script type="module" src="../../assets/web-analytics.js"></script>
 </body>
 </html>

@@ -59,6 +59,8 @@ function linkTo(root, [id, label, path]) {
 export async function mountSiteShell(assets) {
   if (window.top !== window) return null;
 
+  import('./web-analytics.js').catch(() => undefined);
+
   const stylesheet = document.createElement('link');
   stylesheet.rel = 'stylesheet';
   stylesheet.href = new URL('site-shell.css?v=interactive-tab-1', assets);
