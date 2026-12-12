@@ -12,6 +12,7 @@
 }
 
 .home-treasures {
+  position: relative;
   display: block;
   margin: 0 0 clamp(18px, 2.6vw, 30px);
   overflow: hidden;
@@ -28,9 +29,24 @@
   height: auto;
 }
 
-.home-treasures:focus-visible {
+.home-treasures-art { display: block; }
+
+.home-treasures-art:focus-visible {
   outline: 2px solid var(--atlas-accent);
-  outline-offset: 2px;
+  outline-offset: -3px;
+}
+
+/* Real links over the poster's drawn buttons; positions follow the SVG's 1280 × 984 layout. */
+.home-treasures-hit {
+  position: absolute;
+  border-radius: 999px;
+}
+
+.home-treasures-hit:hover { background: rgba(40, 76, 173, .10); }
+
+.home-treasures-hit:focus-visible {
+  outline: 2px solid var(--atlas-accent);
+  outline-offset: 1px;
 }
 
 .home-films-grid {
