@@ -499,7 +499,6 @@
     if (!doc.querySelector('.page[data-page="atlas"]') || doc.documentElement.dataset.vfReady) return;
     doc.documentElement.dataset.vfReady = 'true';
     initHome(); initValidatron(); attachReading();
-    compactHeader('home', doc.querySelector('[data-page="home"] .hero > .wrap'), false, null, '#vf-home-model');
     compactHeader('goldbach', doc.querySelector('#goldbach-lab .gb-intro'), false, null, '#goldbach-lab .gb-bench');
     compactHeader('lemmas', doc.querySelector('#lemmas > .wrap'), false, '#tr-lemma-lab', '#tr-lemma-lab');
     compactHeader('collatz', doc.querySelector('[data-page="collatz"] .tr-hero-grid'), true, null, '#tr-collatz-flight');

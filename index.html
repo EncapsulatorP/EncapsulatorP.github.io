@@ -13,6 +13,7 @@
 <script>document.documentElement.classList.add("js")</script>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><meta property="og:image" content="https://encapsulatorp.com/assets/logo-encapsulatorp-512.png">
 <link rel="stylesheet" href="assets/home.css?v=featured-1">
+<link rel="stylesheet" href="assets/home-films.css">
 <meta name="description" content="Explore EncapsulatorP’s research atlas: Omega Stability, prime pairs, recursive towers, complex worlds and 45 source-linked mathematical threads.">
 <script src="assets/pq-wordmark.js?v=violet-unify-1" defer></script>
 <link rel="stylesheet" href="assets/site-directory.css?v=titles-1">
@@ -28,12 +29,49 @@
 
 <main id="main-content" tabindex="-1">
 <div class="page" data-page="home">
-<header class="hero"><div class="bars"></div><div class="wrap">
+<header class="hero home-research-lead"><div class="bars"></div><div class="wrap">
 <p class="ky">computational mathematics · a shared cabinet of curiosities</p>
-<h1>There is a thread<br><em>worth pulling.</em></h1>
-<p>An open research project exploring prime pairs, Collatz dynamics, recursive towers and mathematical intelligence. Ideas grow through exact arguments, computational experiments and connections across fields.</p>
-<p><a class="site-home-search" href="#exact-results">See the exact results ↓</a> <a href="#site-map" style="margin-left:14px;white-space:nowrap">Search the site ↓</a></p>
+<h1>There is a thread <em>worth pulling.</em></h1>
+<p>An open research project in computational number theory and dynamical systems.</p>
+<p class="home-hero-links"><a class="site-home-search" href="#exact-results">See the exact results</a> <a href="#site-map">Search the site</a> <a href="#paper-table">Open the pirate map</a></p>
 </div></header>
+<section class="home-films" id="research-films" aria-labelledby="research-films-title">
+  <div class="wrap">
+    <h2 class="t" id="research-films-title">From idea to interactive</h2>
+    <div class="home-films-grid">
+      <article class="home-film" aria-labelledby="home-film-branching">
+        <h3 id="home-film-branching">Zeta branching</h3>
+        <a class="home-film-art" href="interactive/?topic=zeta-branching" aria-label="Open the Zeta branching interactive">
+          <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/home-zeta-branching.svg">
+          <img src="assets/home-zeta-branching.svg#play" width="657" height="210" alt="The same seed selects different square roots as the cut turns, three complex terms make one update, and the sampled orbit approaches z* ≈ 0.08548.">
+          </picture>
+        </a>
+        <div class="home-film-body">
+          <p>Turn the cut, then iterate the XO₂ kernel. The finite sum is exact. The orbit preview shows a sampled trajectory.</p>
+          <div class="home-film-links">
+            <a href="atlas/entries/zeta-branching.html">Read the kernel and its checks</a>
+            <a class="home-film-open" href="interactive/?topic=zeta-branching">Open Zeta branching</a>
+          </div>
+        </div>
+      </article>
+      <article class="home-film" aria-labelledby="home-film-catalan">
+        <h3 id="home-film-catalan">Catalan and Hurwitz zeta</h3>
+        <a class="home-film-art" href="#catalan-disk" aria-label="Open the Catalan critical disk interactive">
+          <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/home-catalan-zeta.svg">
+          <img src="assets/home-catalan-zeta.svg#play" width="657" height="210" alt="The odd signs split the series into quarters and three-quarters. The critical line maps to a circle with Catalan’s constant at its centre.">
+          </picture>
+        </a>
+        <div class="home-film-body">
+          <p>Split the odd terms into two Hurwitz zeta series. At <var>s</var> = 2 their scaled difference gives Catalan’s constant <var>G</var>.</p>
+          <div class="home-film-links">
+            <a href="#catalan-hurwitz-proof">Read the Catalan–zeta derivation</a>
+            <a class="home-film-open" href="#catalan-disk">Open the critical disk</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
 <section class="sec xr" id="exact-results" aria-labelledby="exact-results-title"><style>
 .xr .xr-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 32px;margin-bottom:26px}
 .xr h2{margin:6px 0 0}
@@ -88,10 +126,6 @@
     <noscript><p><a href="sitemap.xml">Open the XML sitemap</a></p></noscript>
   </div>
 </section>
-
-<div class="site-home-feature"><div class="wrap">
-<a class="atlas-home-launch" href="#atlas"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/omega-stability-thread-cover.png"><img src="assets/omega-stability-kitesurf.svg" width="1280" height="560" alt="Omega Stability: animated three-layer power tower and inverse logarithmic descent with the zebracorn"></picture><span><small>THE RESEARCH ATLAS</small><strong>Follow a spark.<br>Open a whole thread.</strong><span>46 entries · working exhibits · proofs and next questions</span><b>Enter the atlas →</b></span></a>
-</div></div>
 
 <section class="sec"><div class="wrap"><p class="kick">Choose the view that catches you</p><div class="tr-route-grid">
 <a href="#goldbach"><small>01 / Prime pairs</small><strong>Goldbach’s constellation</strong><svg class="tr-mini-art" viewBox="0 0 280 95" aria-hidden="true"><path d="M20 80H260M140 5V85" fill="none" stroke="#54738a"/><path d="M25 80A115 72 0 0 1 255 80M57 80A83 58 0 0 1 223 80M101 80A39 36 0 0 1 179 80" fill="none" stroke="#8be0d9" stroke-width="2"/><circle cx="101" cy="80" r="4" fill="#d3ef9b"/><circle cx="179" cy="80" r="4" fill="#d3ef9b"/></svg><p>Move between prime pairs. See one sum unfold into exact centres, gaps and products.</p><b>Open the observatory →</b></a>
@@ -439,7 +473,14 @@
       </div>
       <div class="cc-below-grid">
         <div class="cc-why"><h4>Why follow this?</h4><p>A long vertical line becomes a compact boundary. The same view connects a familiar constant to the geometry of an L-function, while keeping the coordinate identity and the numerical observations distinct.</p><a href="#atlas?entry=beta-catalan-disk">Open the Beta–Catalan thread <span aria-hidden="true">↗</span></a></div>
-        <details class="cc-details"><summary>The rule, the evidence, the next question</summary><div><p class="cc-equation">s = (2 + w)/(1 − w)<br>F(w) = β((2 + w)/(1 − w))<br>F(0) = β(2) = G ≈ 0.9159655942</p><p>The map and the boundary relation are exact. The five displayed heights were numerically reproduced with 45-digit arithmetic; the browser plots rounded values. This finite sample does not settle the location of every beta zero.</p><p><strong>Possible next use.</strong> Compare different L-functions in the same coordinates, with reproducible zero data and error bounds. The transfer-operator comparison in the source image remains a separate reported computation.</p><p class="cc-source-links"><a href="https://dlmf.nist.gov/25.15" target="_blank" rel="noopener noreferrer">DLMF · Dirichlet L-functions</a><a href="atlas/cabinet-notes.md">Computation and provenance</a></p></div></details>
+        <details class="cc-details"><summary>The rule, the evidence, the next question</summary><div><p class="cc-equation">s = (2 + w)/(1 − w)<br>F(w) = β((2 + w)/(1 − w))<br>F(0) = β(2) = G ≈ 0.9159655942</p><p>The map and the boundary relation are exact. The five displayed heights were numerically reproduced with 45-digit arithmetic; the browser plots rounded values. This finite sample does not settle the location of every beta zero.</p><section id="catalan-hurwitz-proof" class="cc-hurwitz-proof" aria-labelledby="catalan-hurwitz-title">
+  <h4 id="catalan-hurwitz-title">The exact Catalan–zeta connection</h4>
+  <p>For Re <var>s</var> &gt; 1, the beta series is absolutely convergent. Its positive terms have denominators 4<var>n</var> + 1 and its negative terms have denominators 4<var>n</var> + 3, for <var>n</var> ≥ 0. Factor 4 out of each denominator and apply the defining series of Hurwitz zeta to each sum.</p>
+  <p class="cc-equation">β(s) = 4<sup>−s</sup>[ζ(s, ¼) − ζ(s, ¾)].<br>G = β(2) = [ζ(2, ¼) − ζ(2, ¾)]/16.</p>
+  <p>In the disk, <var>s</var> = 2 maps to <var>w</var> = 0. The value there is therefore <var>G</var>.</p>
+  <p><a href="https://dlmf.nist.gov/25.11.E1">Hurwitz zeta series, NIST DLMF</a> · <a href="atlas/entries/beta-catalan-disk.html">Proof of the boundary map</a></p>
+</section>
+<p><strong>Possible next use.</strong> Compare different L-functions in the same coordinates, with reproducible zero data and error bounds. The transfer-operator comparison in the source image remains a separate reported computation.</p><p class="cc-source-links"><a href="https://dlmf.nist.gov/25.15" target="_blank" rel="noopener noreferrer">DLMF · Dirichlet L-functions</a><a href="atlas/cabinet-notes.md">Computation and provenance</a></p></div></details>
       </div>
     </section>
 
@@ -1426,7 +1467,7 @@ new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&auto&&!playing&
 </script>
 <script>
 (function(){
-var alias={'exact-results':'home','site-map':'home','pirates-plan':'pirates-plan','plan-timeline':'pirates-plan','plan-routes':'pirates-plan','repo-interlinks':'pirates-plan','repo-register':'pirates-plan','decision-targets':'pirates-plan','plan-bridges':'pirates-plan','paper-atlas':'atlas','paper-table':'atlas','kesten-goldie':'collatz','atlas-kesten-goldie':'atlas','map-credits':'map-credits',recaman:'recaman',interactive:'interactive','evidence-start':'home','evidence-comparison':'home','coordinate-primer':'home','disappointment-islands':'home',cabinet:'cabinet','catalan-disk':'cabinet','hopf-onion':'cabinet','mirror-dynamics':'cabinet','goldbach-lab':'goldbach','tr-lemma-lab':'lemmas','tr-collatz-flight':'collatz','shapiro-view':'buried-chat-stories','physics-explorations':'archive',home:'home',atlas:'atlas','atlas-credits':'atlas','research-paths':'home','home-mathematics':'home',lemmas:'lemmas','positive-results':'lemmas',roadmap:'roadmap',goldbach:'goldbach',collatz:'collatz',embed:'collatz',scape:'collatz',towers:'towers',tetra:'towers',validatron:'validatron',archive:'archive','pirate-chest':'buried-chat-stories','buried-chat-stories':'buried-chat-stories'};
+var alias={'research-films':'home','exact-results':'home','site-map':'home','pirates-plan':'pirates-plan','plan-timeline':'pirates-plan','plan-routes':'pirates-plan','repo-interlinks':'pirates-plan','repo-register':'pirates-plan','decision-targets':'pirates-plan','plan-bridges':'pirates-plan','paper-atlas':'atlas','paper-table':'atlas','kesten-goldie':'collatz','atlas-kesten-goldie':'atlas','map-credits':'map-credits',recaman:'recaman',interactive:'interactive','evidence-start':'home','evidence-comparison':'home','coordinate-primer':'home','disappointment-islands':'home',cabinet:'cabinet','catalan-disk':'cabinet','catalan-hurwitz-proof':'cabinet','hopf-onion':'cabinet','mirror-dynamics':'cabinet','goldbach-lab':'goldbach','tr-lemma-lab':'lemmas','tr-collatz-flight':'collatz','shapiro-view':'buried-chat-stories','physics-explorations':'archive',home:'home',atlas:'atlas','atlas-credits':'atlas','research-paths':'home','home-mathematics':'home',lemmas:'lemmas','positive-results':'lemmas',roadmap:'roadmap',goldbach:'goldbach',collatz:'collatz',embed:'collatz',scape:'collatz',towers:'towers',tetra:'towers',validatron:'validatron',archive:'archive','pirate-chest':'buried-chat-stories','buried-chat-stories':'buried-chat-stories'};
 var stories=Array.from(document.querySelectorAll('.story[id]'));
 stories.forEach(function(story){alias[story.id]='buried-chat-stories';});
 alias['early-birds']='buried-chat-stories';
@@ -1535,11 +1576,11 @@ window.addEventListener('hashchange',show);show();
 <script src="assets/goldbach-lab.js"></script>
 <script src="assets/curious-cabinet.js"></script>
 <script src="assets/kesten-goldie.js?v=visual-20261121-r2"></script>
-<script src="assets/visual-first.js?v=open-wording-20261204"></script>
+<script src="assets/visual-first.js?v=home-films-1"></script>
 <script src="assets/pirate-map-data.js?v=open-wording-20261204"></script>
 <script src="assets/paper-shape-lab.js?v=unfold-20261121-r3"></script>
 <script src="assets/paper-map-engine.js?v=unfold-20261121-r3"></script>
-<script src="assets/paper-atlas.js?v=map-layout-1"></script>
+<script src="assets/paper-atlas.js?v=home-films-1"></script>
 <script src="assets/stress-test-data.js?v=evidence-20261121-r1"></script>
 <script src="assets/evidence-board.js?v=open-wording-20261204"></script>
 <script src="assets/atlas-study-analytics.js?v=study-20261121-r1"></script>
