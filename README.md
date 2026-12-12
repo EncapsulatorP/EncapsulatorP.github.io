@@ -233,3 +233,13 @@ not replace the earlier signatures or alter their attribution.
 Each research entry keeps its evidence level and original source trail.
 Classical identities retain their literature context; inclusion does not claim priority.
 
+
+## License
+
+Code is released under the [MIT License](LICENSE). Research notes, proofs and
+figures are released under [CC BY 4.0](LICENSE-CONTENT.md), which lists the
+few files it does not cover.
+
+<img src="assets/onionline.svg" width="420" alt="Onionline: a wireframe torus turns into an onion and then into a Klein bottle. Free the onions from the torus.">
+
+<sub>The “onionline” mark is decorative project artwork and does not modify or restrict either licence.</sub>
