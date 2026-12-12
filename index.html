@@ -13,8 +13,7 @@
 <script>document.documentElement.classList.add("js")</script>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><meta property="og:image" content="https://encapsulatorp.com/assets/logo-encapsulatorp-512.png">
 <link rel="stylesheet" href="assets/home.css?v=featured-1">
-<link rel="stylesheet" href="assets/treasure-showcase.css">
-<meta name="description" content="Explore interactive mathematics, exact identities and finite computations from EncapsulatorP’s 47-entry research atlas.">
+<meta name="description" content="Explore EncapsulatorP’s research atlas: Omega Stability, prime pairs, recursive towers, complex worlds and 45 source-linked mathematical threads.">
 <script src="assets/pq-wordmark.js?v=violet-unify-1" defer></script>
 <link rel="stylesheet" href="assets/site-directory.css?v=titles-1">
 <link rel="stylesheet" href="assets/plan-colour.css?v=1">
@@ -29,73 +28,12 @@
 
 <main id="main-content" tabindex="-1">
 <div class="page" data-page="home">
-<section class="treasure-showcase" id="treasure-showcase" aria-labelledby="treasure-showcase-title">
-  <div class="wrap">
-    <div class="treasure-showcase-head">
-      <div>
-        <h1 id="treasure-showcase-title">Mathematical treasures</h1>
-        <p>Open an interactive, then follow the result to its proof or computation.</p>
-      </div>
-      <a class="treasure-showcase-poster" href="assets/treasure-showcase.svg">View the SVG poster</a>
-    </div>
-    <div class="treasure-showcase-grid">
-      <article class="treasure-exhibit">
-        <a class="treasure-exhibit-main" href="interactive/?topic=logistic" aria-labelledby="showcase-title-logistic">
-          <div class="treasure-exhibit-art"><span>8</span><svg viewBox="0 0 464 176" aria-hidden="true"><use href="assets/treasure-showcase.svg#showcase-logistic"></use></svg></div>
-          <h2 id="showcase-title-logistic">Logistic swallows</h2>
-          <span class="treasure-exhibit-open">Open exhibit</span>
-        </a>
-        <div class="treasure-exhibit-result">
-          <span class="treasure-exhibit-evidence">Exact local result</span>
-          <p>At <var>r</var> = 1 + √6, the two-cycle response satisfies C² = −I.</p>
-          <a href="atlas/proofs/logistic-quarter-turn.html">Read the quarter-turn proof</a>
-        </div>
-      </article>
-      <article class="treasure-exhibit">
-        <a class="treasure-exhibit-main" href="interactive/?topic=twin-torus" aria-labelledby="showcase-title-twin">
-          <div class="treasure-exhibit-art"><span>10</span><svg viewBox="0 0 464 176" aria-hidden="true"><use href="assets/treasure-showcase.svg#showcase-twin"></use></svg></div>
-          <h2 id="showcase-title-twin">Twin primes on a torus</h2>
-          <span class="treasure-exhibit-open">Open exhibit</span>
-        </a>
-        <div class="treasure-exhibit-result">
-          <span class="treasure-exhibit-evidence">Exact candidate count</span>
-          <p>Above 7, the lower twin has 15 possible remainders modulo 210.</p>
-          <a href="interactive/twin-torus.html#tw-lanes">See how the lanes are counted</a>
-        </div>
-      </article>
-      <article class="treasure-exhibit">
-        <a class="treasure-exhibit-main" href="interactive/?topic=riemann-hypersphere" aria-labelledby="showcase-title-hypersphere">
-          <div class="treasure-exhibit-art"><span>15</span><svg viewBox="0 0 464 176" aria-hidden="true"><use href="assets/treasure-showcase.svg#showcase-hypersphere"></use></svg></div>
-          <h2 id="showcase-title-hypersphere">Riemann hypersphere</h2>
-          <span class="treasure-exhibit-open">Open exhibit</span>
-        </a>
-        <div class="treasure-exhibit-result">
-          <span class="treasure-exhibit-evidence">Finite computation</span>
-          <p>In the coupled walk, seeds 237 and 325 share the state (2, 10, 1656) before splitting.</p>
-          <a href="interactive/riemann-hypersphere-deductions.html">Inspect the merge and split</a>
-        </div>
-      </article>
-      <article class="treasure-exhibit">
-        <a class="treasure-exhibit-main" href="interactive/?topic=riemann-optative" aria-labelledby="showcase-title-repunit">
-          <div class="treasure-exhibit-art"><span>15b</span><svg viewBox="0 0 464 176" aria-hidden="true"><use href="assets/treasure-showcase.svg#showcase-repunit"></use></svg></div>
-          <h2 id="showcase-title-repunit">Repunit towers</h2>
-          <span class="treasure-exhibit-open">Open exhibit</span>
-        </a>
-        <div class="treasure-exhibit-result">
-          <span class="treasure-exhibit-evidence">Exact identity</span>
-          <p>A binary repunit’s first <var>k</var> shortcut Collatz steps have a closed form.</p>
-          <a href="atlas/entries/binary-repunit-flight.html">Read the binary-flight proof</a>
-        </div>
-      </article>
-    </div>
-    <div class="treasure-showcase-links">
-      <a class="treasure-showcase-primary" href="interactive/">All interactives</a>
-      <a href="#exact-results">Exact results</a>
-      <a href="#paper-atlas">Open the pirate map</a>
-      <a href="#site-map">Search the site</a>
-    </div>
-  </div>
-</section>
+<header class="hero"><div class="bars"></div><div class="wrap">
+<p class="ky">computational mathematics · a shared cabinet of curiosities</p>
+<h1>There is a thread<br><em>worth pulling.</em></h1>
+<p>An open research project exploring prime pairs, Collatz dynamics, recursive towers and mathematical intelligence. Ideas grow through exact arguments, computational experiments and connections across fields.</p>
+<p><a class="site-home-search" href="#exact-results">See the exact results ↓</a> <a href="#site-map" style="margin-left:14px;white-space:nowrap">Search the site ↓</a></p>
+</div></header>
 <section class="sec xr" id="exact-results" aria-labelledby="exact-results-title"><style>
 .xr .xr-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 32px;margin-bottom:26px}
 .xr h2{margin:6px 0 0}
@@ -1488,7 +1426,7 @@ new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&auto&&!playing&
 </script>
 <script>
 (function(){
-var alias={'treasure-showcase':'home','exact-results':'home','site-map':'home','pirates-plan':'pirates-plan','plan-timeline':'pirates-plan','plan-routes':'pirates-plan','repo-interlinks':'pirates-plan','repo-register':'pirates-plan','decision-targets':'pirates-plan','plan-bridges':'pirates-plan','paper-atlas':'atlas','paper-table':'atlas','kesten-goldie':'collatz','atlas-kesten-goldie':'atlas','map-credits':'map-credits',recaman:'recaman',interactive:'interactive','evidence-start':'home','evidence-comparison':'home','coordinate-primer':'home','disappointment-islands':'home',cabinet:'cabinet','catalan-disk':'cabinet','hopf-onion':'cabinet','mirror-dynamics':'cabinet','goldbach-lab':'goldbach','tr-lemma-lab':'lemmas','tr-collatz-flight':'collatz','shapiro-view':'buried-chat-stories','physics-explorations':'archive',home:'home',atlas:'atlas','atlas-credits':'atlas','research-paths':'home','home-mathematics':'home',lemmas:'lemmas','positive-results':'lemmas',roadmap:'roadmap',goldbach:'goldbach',collatz:'collatz',embed:'collatz',scape:'collatz',towers:'towers',tetra:'towers',validatron:'validatron',archive:'archive','pirate-chest':'buried-chat-stories','buried-chat-stories':'buried-chat-stories'};
+var alias={'exact-results':'home','site-map':'home','pirates-plan':'pirates-plan','plan-timeline':'pirates-plan','plan-routes':'pirates-plan','repo-interlinks':'pirates-plan','repo-register':'pirates-plan','decision-targets':'pirates-plan','plan-bridges':'pirates-plan','paper-atlas':'atlas','paper-table':'atlas','kesten-goldie':'collatz','atlas-kesten-goldie':'atlas','map-credits':'map-credits',recaman:'recaman',interactive:'interactive','evidence-start':'home','evidence-comparison':'home','coordinate-primer':'home','disappointment-islands':'home',cabinet:'cabinet','catalan-disk':'cabinet','hopf-onion':'cabinet','mirror-dynamics':'cabinet','goldbach-lab':'goldbach','tr-lemma-lab':'lemmas','tr-collatz-flight':'collatz','shapiro-view':'buried-chat-stories','physics-explorations':'archive',home:'home',atlas:'atlas','atlas-credits':'atlas','research-paths':'home','home-mathematics':'home',lemmas:'lemmas','positive-results':'lemmas',roadmap:'roadmap',goldbach:'goldbach',collatz:'collatz',embed:'collatz',scape:'collatz',towers:'towers',tetra:'towers',validatron:'validatron',archive:'archive','pirate-chest':'buried-chat-stories','buried-chat-stories':'buried-chat-stories'};
 var stories=Array.from(document.querySelectorAll('.story[id]'));
 stories.forEach(function(story){alias[story.id]='buried-chat-stories';});
 alias['early-birds']='buried-chat-stories';
@@ -1601,7 +1539,7 @@ window.addEventListener('hashchange',show);show();
 <script src="assets/pirate-map-data.js?v=open-wording-20261204"></script>
 <script src="assets/paper-shape-lab.js?v=unfold-20261121-r3"></script>
 <script src="assets/paper-map-engine.js?v=unfold-20261121-r3"></script>
-<script src="assets/paper-atlas.js?v=showcase-1"></script>
+<script src="assets/paper-atlas.js?v=map-layout-1"></script>
 <script src="assets/stress-test-data.js?v=evidence-20261121-r1"></script>
 <script src="assets/evidence-board.js?v=open-wording-20261204"></script>
 <script src="assets/atlas-study-analytics.js?v=study-20261121-r1"></script>
