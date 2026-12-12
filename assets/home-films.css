@@ -11,6 +11,28 @@
   font-size: clamp(1.48rem, 3vw, 2.2rem);
 }
 
+.home-treasures {
+  display: block;
+  margin: 0 0 clamp(18px, 2.6vw, 30px);
+  overflow: hidden;
+  border: 1px solid var(--atlas-line);
+  border-radius: 12px;
+  background: var(--atlas-paper);
+}
+
+.home-treasures picture { display: block; }
+
+.home-treasures img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.home-treasures:focus-visible {
+  outline: 2px solid var(--atlas-accent);
+  outline-offset: 2px;
+}
+
 .home-films-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
