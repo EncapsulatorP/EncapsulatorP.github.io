@@ -166,7 +166,12 @@ KINDS = {
     "exact": "treasure", "finite": "observation", "reported": "reported",
     "conjectural": "open-question", "exploratory": "exploration", "tooling": "tool",
 }
-EXPECTED_COUNTS = {"entries": 46, "exact": 28, "detail": 146, "sources": 96, "connections": 144}
+# Entry 47 was reviewed in #68. The original inventory still defines historical PDF destinations.
+REVIEWED_ADDITIONS = {
+    "grassmannian-shear-invariance": "c78e172f36ef1706001f363d119c94f292bd51d41940672a7454faf6fbb94860",
+}
+EXPECTED_COUNTS = {"entries": 47, "exact": 29, "detail": 150, "sources": 99, "connections": 146}
+EXPECTED_STATUS_COUNTS = {**BASELINE_DATA["status_counts"], "exact": 29}
 SITE_HOSTS = {"encapsulatorp.github.io", "www.encapsulatorp.github.io", "encapsulatorp.com", "www.encapsulatorp.com"}
 TRANSLATION_IDENTITY = {
     "engine": "core", "version": "0.4.0", "mirror_rate": 0.8,
@@ -369,12 +374,16 @@ class Verifier:
             return None
         entries = catalog.get("entries", [])
         expected = BASELINE_DATA["entries"]
-        self.check([entry.get("id") for entry in entries] == list(expected),
-                   "catalog.json: original 46 records changed order, disappeared, or gained replacements")
+        self.check([entry.get("id") for entry in entries] == [*expected, *REVIEWED_ADDITIONS],
+                   "catalog.json: reviewed entry IDs or order changed")
         self.check(digest({k: v for k, v in catalog.items() if k != "entries"}) == BASELINE_DATA["catalog_metadata"],
                    "catalog.json: edition, coverage, attribution, or other metadata changed")
         for entry in entries:
             eid = entry.get("id")
+            if eid in REVIEWED_ADDITIONS:
+                self.check(digest(normalized_entry(entry)) == REVIEWED_ADDITIONS[eid],
+                           f"catalog.json / {eid}: reviewed source record changed")
+                continue
             baseline = expected.get(eid)
             if not self.check(baseline is not None, f"catalog.json: unknown entry {eid}"):
                 continue
@@ -384,7 +393,7 @@ class Verifier:
         counts.update({key: sum(len(e.get(key, [])) for e in entries) for key in ("detail", "sources", "connections")})
         self.counts["catalog"] = counts
         self.check(counts == EXPECTED_COUNTS, f"catalog.json: incorrect preservation totals: {counts}")
-        self.check(dict(Counter(e.get("status") for e in entries)) == BASELINE_DATA["status_counts"],
+        self.check(dict(Counter(e.get("status") for e in entries)) == EXPECTED_STATUS_COUNTS,
                    "catalog.json: evidence distribution changed")
         for relative, expected_hash in BASELINE_DATA["structured_sources"].items():
             path = self.root / relative
@@ -438,7 +447,18 @@ class Verifier:
                                f"{label}: connection target changed")
 
     def catalog_html(self, catalog):
+        relative = "assets/research-atlas-data.js"
+        try:
+            script = (self.root / relative).read_text(encoding="utf-8")
+            _, marker, payload = script.partition("window.ENCAPSULATOR_ATLAS = ")
+            if self.check(bool(marker), f"{relative}: catalogue assignment missing"):
+                browser_catalog = json.loads(payload.rstrip().removesuffix(";"))
+                self.check(browser_catalog == catalog, f"{relative}: browser catalogue differs from its canonical source")
+        except (OSError, ValueError) as error:
+            self.check(False, f"{relative}: cannot read browser catalogue: {error}")
+
         entries = catalog["entries"]
+        positions = {entry["id"]: index for index, entry in enumerate(entries, start=1)}
         outputs = [("atlas/README.html", entries, catalog)]
         outputs.extend((f"atlas/entries/{entry['id']}.html", [entry], entry) for entry in entries)
         for relative, expected_entries, expected_source in outputs:
@@ -453,6 +473,11 @@ class Verifier:
             self.check([a.attrs["data-entry-id"] for a in articles] == [e["id"] for e in expected_entries],
                        f"{relative}: missing, repeated, or reordered complete entries")
             for article, entry in zip(articles, expected_entries):
+                position = f"{positions[entry['id']]:02d} / {len(entries)} · {entry['family']}"
+                heading = article.find(attr="class", value="reader-kicker")
+                context = f"{relative} / {entry['id']}"
+                if self.check(len(heading) == 1, f"{context}: reader position heading missing or repeated"):
+                    self.text_contains(heading[0], position, f"{context} / position")
                 self.catalogue_article(article, entry, relative)
             self.no_false_route(doc, relative)
             config = self.embedded(doc, "reader-config", relative)
@@ -939,6 +964,13 @@ class Verifier:
             ("Treasure Hunt", ("treasure-hunt/index.html", "")),
             ("Evidence", ("evidence/index.html", "")),
         ]
+        home_routes = [
+            *routes[:3],
+            ("Grassmannian Moonshine", ("atlas/grassmannian-moonshine.html", "")),
+            routes[3],
+            ("Interactive", ("interactive/index.html", "")),
+            routes[4],
+        ]
         atlas_contents = ("atlas/README.html", "contents")
         proof_board = ("treasure-hunt/index.html", "proof-board")
         proof_topics = {
@@ -965,16 +997,16 @@ class Verifier:
 
         desktop = home.find(attr="class", value="tr-nav-primary")
         mobile = home.find(tag="select", attr="id", value="tr-all-rooms")
-        self.check(len(desktop) == 1 and links("index.html", desktop[0]) == routes,
+        self.check(len(desktop) == 1 and links("index.html", desktop[0]) == home_routes,
                    "Homepage primary links changed")
-        self.check(len(mobile) == 1 and links("index.html", mobile[0], "option", "value") == routes,
+        self.check(len(mobile) == 1 and links("index.html", mobile[0], "option", "value") == home_routes,
                    "Homepage mobile navigation differs from primary links")
 
         for page, config in self.configs.items():
             doc = self.documents[page]
             primary = doc.find(tag="nav", attr="aria-label", value="Primary")
             self.check(len(primary) == 1 and links(page, primary[0]) == routes,
-                       f"{page}: primary navigation differs from the homepage")
+                       f"{page}: primary navigation differs from the reading edition")
             brand = doc.find(tag="a", attr="class", value="reader-brand")
             self.check(len(brand) == 1 and destination(page, brand[0].attrs.get("href", "")) == routes[0][1],
                        f"{page}: brand must link to Home")

@@ -12,7 +12,7 @@ Research direction and original explorations: Zolton / EncapsulatorP. Recovery, 
 
 Exact entries contain an identity or a written argument under stated assumptions. Finite-depth observations concern the displayed construction and cutoff. Reported computations retain their original provenance and are not described as reruns. Exploratory constructions and conjectural directions include the next concrete question. Classical identities are credited as mathematical background; no priority claim follows from inclusion.
 
-Exact identity / written proof: 28 | Finite-depth observation: 4 | Reported computation: 1 | Conjectural direction: 2 | Exploratory construction: 9 | Research tooling: 2
+Exact identity / written proof: 29 | Finite-depth observation: 4 | Reported computation: 1 | Conjectural direction: 2 | Exploratory construction: 9 | Research tooling: 2
 
 ## Navigate
 
@@ -62,6 +62,7 @@ Exact identity / written proof: 28 | Finite-depth observation: 4 | Reported comp
 - [Does the arithmetic score survive its controls?](#prime-polarity)
 - [Give a promising statement a precise next proof](#validatron)
 - [Recamán · around the gaps](#recaman-finite-gaps)
+- [A shear changes the frame, not the Grassmannian shadow](#grassmannian-shear-invariance)
 
 <a id="omega-stability"></a>
 ## Omega Stability · the connected thread
@@ -1540,6 +1541,42 @@ Bernardo Recamán Santos is credited for the sequence. Gemini is credited beside
 - [Visual provenance and independent checks](https://github.com/EncapsulatorP/EncapsulatorP.github.io/blob/main/atlas/recaman-visual-notes.md)
 
 **Related:** [representation-study](#representation-study)
+
+<a id="grassmannian-shear-invariance"></a>
+## A shear changes the frame, not the Grassmannian shadow
+
+**Exact identity / written proof · Dynamics & geometry**
+
+*Origin: Alpha-decoupling and prime towers · Gemini / EncapsulatorP · 1 December 2026*
+
+A determinant-one shear preserves the exterior product of two spanning vectors. For centered inverse arithmetic flights, the dyadic log correction supplies the geometric opening.
+
+```text
+u = Hk, v = H log n, H = I − 11ᵀ/4
+u ∧ (v + εu) = u ∧ v = Hk ∧ Hr
+p₁₂p₃₄ − p₁₃p₂₄ + p₁₄p₂₃ = 0
+r(k) = log(1 − 2^(−k)/137)
+```
+
+**Why follow it.** Separate intrinsic subspace geometry from affine and framed data, then explore genuinely nonlinear positional deformations.
+
+For independent vectors u,v in ℝ⁴ and any real ε, bilinearity and u ∧ u = 0 give the shear identity. The six Plücker coordinates are unchanged, so the projective plane is unchanged.
+
+For four distinct positive odd exponents, nₖ = (137·2ᵏ−1)/3 and log nₖ = log(137/3) + k log 2 + r(k). Mean-centering removes the constant and wedging with Hk removes the linear term. Strict concavity of r as a real function of k ensures independence for distinct exponents.
+
+Both centered vectors lie in the three-dimensional sum-zero hyperplane; the resulting plane lies in Gr(2,3) inside Gr(2,4). The affine lift retains the logarithmic anchor and frame slope separately.
+
+The exact convergent expansion is r(k) = −Σⱼ≥₁ 2^(−jk)/(j·137ʲ). The reciprocal alpha expansion is α = (1/137) Σⱼ≥₀(−ε)ʲ for ε=(α⁻¹−137)/137 and |ε|<1.
+
+**Next experiment or question.** Compare nonlinear dyadic and triadic perturbations, principal-angle trajectories and ranked geometric shadows; construct analogous observables for Newton triangulation.
+
+**Sources**
+
+- [Grassmannian research collection](https://encapsulatorp.github.io/atlas/grassmannian-moonshine.html)
+- [Alpha-decoupling and ranked prime towers](https://encapsulatorp.github.io/atlas/grassmannian-alpha.html)
+- [Four-dimensional inverse-flight laboratory](https://encapsulatorp.github.io/atlas/grassmannian-inverse-flights.html)
+
+**Related:** [logarithmic-transport](#logarithmic-transport) · [determinant-towers](#determinant-towers)
 
 ---
 
