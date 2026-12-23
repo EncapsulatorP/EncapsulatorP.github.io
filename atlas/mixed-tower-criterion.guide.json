@@ -1,0 +1,49 @@
+{
+  "heading": "What does each part say?",
+  "label": "Written proof · outside review pending",
+  "intro": "Stack powers that alternate a base above one with a base below one, changing the pair at every level. One computable sum decides whether every such tower under given caps settles on a value.",
+  "sections": {
+    "mixed-towers-orientation": {
+      "question": "What is being asked?",
+      "answer": "Each pair of levels has a ratio p, the log of its upper base over minus the log of its lower base. Cap that ratio at every level and let everything else vary. Do all such towers converge, and how far apart can two towers be that agree on their first n pairs?",
+      "limit": "The answer covers every choice under the caps at once. A particular tower can converge even when some other choice does not."
+    },
+    "mixed-towers-threshold": {
+      "question": "What happens when every level has the same cap?",
+      "answer": "There is a critical cap, about 2.9028. Below it every tower contracts. At it the worst disagreement after n pairs shrinks like 0.98907 divided by the square root of n. Above it a repeating pair keeps two values apart.",
+      "limit": "The critical number follows from the classical theory of a repeating pair. The new part is the bound for pairs that change at every level."
+    },
+    "mixed-towers-criterion": {
+      "question": "What is the test for caps that change?",
+      "answer": "Minimize one convex function of n unknowns to get R<sub>n</sub>, the largest slope n pairs can produce. Add up the reciprocal squares of these slopes. All towers converge exactly when that sum grows without bound, and the worst disagreement is one over its square root, up to fixed constants.",
+      "open": "The proof has had no reader outside the project, and priority has not been established."
+    },
+    "mixed-towers-proof": {
+      "question": "Why does the test work?",
+      "answer": "The minimizer describes one orbit on which every pair is at its most sensitive point together. No other choice beats it, every interval loses a definite cubic amount at each step, and the constructed tower loses no more than that.",
+      "open": "Estimate (8) and the passage from finite words to a single infinite tower are the steps to press hardest."
+    },
+    "mixed-towers-oscillation": {
+      "question": "Can wobbling caps help?",
+      "answer": "Yes. Caps of size 1/i above the critical cap allow a divergent tower. Add an alternating wobble of size one over the square root of i, which spends the same total excess, and every tower converges. A single number γ marks the transition, and it happens at γ = 1."
+    },
+    "mixed-towers-frequency": {
+      "question": "Does the speed of the wobble matter?",
+      "answer": "It does. A wobble that turns by an angle θ per level is damped by h(θ) = 8 − 2√2 + 2√2 cos θ. Strict alternation has the smallest h and buys the most convergence for its energy, about 3.4 times more than a slow wobble.",
+      "limit": "Proposed in this edition and tested numerically across a sixty-four-fold range of n."
+    },
+    "mixed-towers-checks": {
+      "question": "How can I check the numbers?",
+      "answer": "Run python3 atlas/verify_mixed_towers.py. It rebuilds every table here in about half a minute with the standard library, and searches short towers directly for a slope above the formula.",
+      "limit": "Double precision, no interval certificates. The runs can expose an error in a formula; the general statements rest on the written argument."
+    },
+    "mixed-towers-fixed-pair": {
+      "question": "What does failure look like?",
+      "answer": "The pair F(x) = exp(e² · exp(−2x/e)) fixes e with slope −2. Started from 1, its iterates hop between about 34.48 and 1.00 for good."
+    },
+    "mixed-towers-early-birds": {
+      "question": "Who was here first, and what comes next?",
+      "answer": "Baker and Rippon, Bachman, Lorentzen, Pemantle and Peres and others mapped the fixed pair, nonconstant bases, nonexpansive compositions and the comparison series. The next step is one outside reader for the six-step argument."
+    }
+  }
+}
