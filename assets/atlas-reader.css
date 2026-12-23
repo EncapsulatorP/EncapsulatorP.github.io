@@ -102,3 +102,41 @@ body.atlas-reader .reader-guide + main .reader-math-svg { max-width: 100%; }
   .reader-tools[data-reading-mode] button { min-height: 44px; padding-inline: .5rem; }
 }
 @media print { .reader-back { display: none; } }
+
+/* Plain-language introductions stay readable throughout playback. */
+.entry-guide {
+  margin: 1.5rem 0 2rem; padding: .1rem 0 .1rem 1.2rem;
+  border-left: 3px solid var(--atlas-accent);
+  max-width: 68ch; line-height: 1.65;
+}
+.reader-document .entry-guide :is(h2,h3) {
+  margin: 0; font: 600 1.15rem/1.4 var(--reader-sans,system-ui);
+  letter-spacing: normal; max-width: none; color: inherit;
+}
+.entry-guide p, .reader-guide p.guide-limit { margin: .65rem 0 0; }
+.guide-limit { font-size: .94em; color: var(--reader-muted); }
+.entry-guide, .reader-guide, .reader-key-formula, .document-heading, .reader-section p { overflow-wrap: anywhere; }
+#exact-filter {
+  background: var(--reader-paper); color: var(--reader-blue); border: 1px solid currentColor;
+  border-radius: .55rem; min-height: 44px; font: inherit; font-weight: 600;
+  padding: .55rem .85rem; cursor: pointer; scroll-margin-top: 1rem;
+}
+#exact-filter[aria-pressed="true"] { background: var(--atlas-accent); color: white; }
+.atlas-contents [data-contents-item][hidden] { display: none; }
+@media (max-width: 740px) {
+  .entry-guide { padding-left: .85rem; }
+  .catalog-entry.reader-document { padding-block: 1.6rem; }
+  .catalog-entry .reader-kicker { flex-wrap: wrap; }
+}
+
+/* Let the caption wrap before it pushes the letter control off a narrow phone. */
+.reader-header .pq-lockup > a.pq-brand { flex-shrink: 1; min-width: 0; }
+.reader-header .reader-brand > span { min-width: 0; overflow-wrap: anywhere; }
+.reader-header .reader-nav { max-width: 100%; }
+@media (max-width: 360px) {
+  .reader-header .reader-brand small { letter-spacing: .04em; }
+  .reader-header .reader-brand { max-width: 100%; }
+  .reader-header .reader-brand:not(.pq-brand) img { width: 42px; }
+  .reader-header .reader-nav { gap: 4px; }
+  .reader-shell { padding-inline: 16px; }
+}

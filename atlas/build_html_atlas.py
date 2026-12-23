@@ -72,15 +72,15 @@ def shell(title, description, content, config, depth=1, canonical="README.html",
 <meta name="description" content="{esc(description)}">
 <meta name="theme-color" content="#ffffff">
 <title>{esc(title)} · EncapsulatorP</title>
-{REVEAL_PREPAINT}
+{"" if config.get("startPlain") else REVEAL_PREPAINT}
 <link rel="canonical" href="https://encapsulatorp.com/atlas/{esc(canonical)}">
 <link rel="icon" href="{prefix}assets/favicon-32.png">
-<link rel="stylesheet" href="{prefix}assets/atlas-reader.css">
+<link rel="stylesheet" href="{prefix}assets/atlas-reader.css?v=reading-2">
 <link rel="stylesheet" href="{prefix}assets/atlas-reveal.css">
 <script src="{prefix}assets/atlas-gif.js" defer></script>
 <script src="{prefix}assets/pq-wordmark.js?v=violet-unify-1" defer></script>
-<script src="{prefix}assets/atlas-reveal.js?v=unify-1" defer></script>
-<script src="{prefix}assets/atlas-reader-init.js" defer></script>
+<script src="{prefix}assets/atlas-reveal.js?v=reading-2" defer></script>
+<script src="{prefix}assets/atlas-reader-init.js?v=reading-2" defer></script>
 </head>
 <body data-reader-status="{esc(config.get('status', 'collection'))}">
 <a class="reader-skip" data-reader-chrome href="#reader-content">Skip to the document</a>
@@ -101,11 +101,17 @@ def shell(title, description, content, config, depth=1, canonical="README.html",
 '''
 
 
-def entry_markup(entry, index, by_id, *, standalone=False):
+def explanation(guide, level="h3"):
+    return (f'<section class="entry-guide" data-reader-chrome>'
+            f'<{level}>{esc(guide["question"])}</{level}>'
+            f'<p>{esc(guide["answer"])}</p>'
+            f'<p class="guide-limit">{esc(guide["limit"])}</p></section>')
+
+
+def entry_markup(entry, index, by_id, guide, *, standalone=False):
     """Return complete HTML, exact prose passages, and lossless GIF text blocks."""
     eid, status = entry["id"], entry["status"]
     passages, blocks = [], []
-    exact = status == "exact"
     rel = "" if standalone else "entries/"
     heading = "h1" if standalone else "h2"
 
@@ -113,27 +119,29 @@ def entry_markup(entry, index, by_id, *, standalone=False):
         pid = f"{eid}-{field}" + (f"-{detail_index}" if detail_index is not None else "")
         marker = f'data-detail-index="{detail_index}"' if detail_index is not None else f'data-catalog-field="{field}"'
         # Origin, source labels and declared next questions are never obscured.
-        animate = exact and field in ("title", "summary", "why", "detail")
+        animate = field in ("title", "summary", "why", "detail")
         attr = f' data-passage-id="{esc(pid)}" data-zyntalic' if animate else ""
         if animate:
-            passages.append({"id": pid, "selector": f'[data-passage-id="{pid}"]', "english": value, "status": "exact"})
+            passages.append({"id": pid, "selector": f'[data-passage-id="{pid}"]', "english": value, "status": status})
         blocks.append({"type": "heading" if tag.startswith("h") else "paragraph", "text": value, **({"passageId": pid} if animate else {}), "status": status})
         return f'<{tag} class="{cls}" {marker}{attr}>{esc(value)}</{tag}>'
 
     blocks.append({"type": "caption", "text": f"{index + 1:02d} / {len(by_id)} · {LABELS[status]} · {entry['family']}", "status": status})
     parts = [f'<article id="{esc(eid)}" class="reader-document catalog-entry" data-entry-id="{esc(eid)}" data-source-status="{status}" data-reader-kind="{KINDS[status]}">',
-             f'<header class="document-heading"><div class="reader-kicker"><span>{index + 1:02d} / {len(by_id)} · {esc(entry["family"])}</span><span class="reader-evidence" data-evidence="{status}">{esc(LABELS[status])}</span></div>']
+             f'<header class="document-heading"><div data-reader-chrome class="reader-kicker"><span>{index + 1:02d} / {len(by_id)} · {esc(entry["family"])}</span><span class="reader-evidence" data-evidence="{status}">{esc(LABELS[status])}</span></div>']
     if entry.get("promoted"):
         parts.append(f'<p class="reader-promotion">{esc(entry["promoted"])}</p>')
         blocks.append({"type": "caption", "text": entry["promoted"]})
     parts.append(prose("title", entry["title"], tag=heading))
+    if guide:
+        parts.append(explanation(guide, "h2" if standalone else "h3"))
     parts.append(prose("summary", entry["summary"], cls="reader-lead"))
     parts.append(prose("origin", entry["origin"], cls="reader-origin"))
     parts.append("</header>")
     parts.append(f'<pre class="reader-equation catalog-formula" data-catalog-field="formula">{esc(entry["formula"])}</pre>')
     blocks.extend({"type": "math", "text": line, "status": status} for line in entry["formula"].splitlines() if line.strip())
     if entry.get("keyFormula"):
-        parts.append(f'<details class="reader-key-formula"><summary>Key formula</summary><p data-catalog-field="keyFormula">{esc(entry["keyFormula"])}</p></details>')
+        parts.append(f'<details class="reader-key-formula"{" open" if guide else ""}><summary>Key formula</summary><p data-catalog-field="keyFormula">{esc(entry["keyFormula"])}</p></details>')
         blocks.append({"type": "caption", "text": "Key formula"})
         blocks.append({"type": "math", "text": entry["keyFormula"]})
     parts.append('<div class="reader-prose">')
@@ -170,6 +178,14 @@ def build_catalog_html():
     data = json.loads((ATLAS / "catalog.json").read_text())
     entries = data["entries"]
     by_id = {e["id"]: e for e in entries}
+    guides = json.loads((ATLAS / "entry-guides.json").read_text(encoding="utf-8"))
+    exact_ids = {entry["id"] for entry in entries if entry["status"] == "exact"}
+    if not exact_ids <= set(guides) <= set(by_id):
+        raise ValueError("An exact entry is missing a guide or a guide has no matching entry")
+    # The interactive directory shares the same copy as the static readers.
+    (ROOT / "assets/atlas-guides.js").write_text(
+        "/* Generated from atlas/entry-guides.json. */\nwindow.ATLAS_GUIDES = "
+        + script_json(guides) + ";\n", encoding="utf-8")
     total = len(entries)
     exact_count = sum(e["status"] == "exact" for e in entries)
     family_count = len({e["family"] for e in entries})
@@ -186,12 +202,16 @@ def build_catalog_html():
     ]
     for index, entry in enumerate(entries):
         eid = entry["id"]
-        toc.append(f'<li data-contents-item data-search="{esc((entry["title"] + " " + entry["family"] + " " + LABELS[entry["status"]]).lower())}"><a href="#{esc(eid)}"><span class="contents-number">{index + 1:02d}</span><span>{esc(entry["title"])}<small>{esc(LABELS[entry["status"]])}</small></span><span aria-hidden="true">↓</span></a></li>')
-        article, ps, bs = entry_markup(entry, index, by_id)
+        guide = guides.get(eid)
+        keywords = " ".join([entry["title"], entry["family"], LABELS[entry["status"]], *list((guide or {}).values())])
+        toc.append(f'<li data-contents-item data-status="{esc(entry["status"])}" data-search="{esc(keywords.lower())}"><a href="#{esc(eid)}"><span class="contents-number">{index + 1:02d}</span><span>{esc(entry["title"])}<small>{esc(LABELS[entry["status"]])}</small></span><span aria-hidden="true">↓</span></a></li>')
+        article, ps, bs = entry_markup(entry, index, by_id, guide)
         articles.append(article); passages.extend(ps); blocks.extend(bs)
-        single, single_ps, single_bs = entry_markup(entry, index, by_id, standalone=True)
+        single, single_ps, single_bs = entry_markup(entry, index, by_id, guide, standalone=True)
         single_bs.append({"type": "caption", "text": data["attribution"], "status": entry["status"]})
         config = {"entryId": eid, "title": entry["title"], "status": entry["status"], "root": "#reader-content", "controls": "#reader-tools", "passages": single_ps, "gifBlocks": single_bs, "sourceLabel": "Zolton / EncapsulatorP · with ChatGPT", "sourceUrl": f"https://encapsulatorp.github.io/atlas/entries/{eid}.html", "credit": data["attribution"]}
+        if guide:
+            config["startPlain"] = True
         single += f'<p class="reader-document-end"><a href="../README.html#{esc(eid)}">← Back to the complete atlas</a></p>'
         (ATLAS / "entries" / f"{eid}.html").write_text(shell(entry["title"], entry["summary"], single, config, 2, f"entries/{eid}.html", entry))
     intro = f'''<section class="atlas-introduction">
@@ -199,10 +219,11 @@ def build_catalog_html():
 <h1 class="atlas-title" data-zyntalic data-passage-id="atlas-reading-title">Research atlas.</h1>
 <p class="reader-lead" data-zyntalic data-passage-id="atlas-reading-lead">{total} entries. Every equation. Every source trail.</p>
 <p>{esc(data['coverage'])}</p>
-<div class="atlas-stats" aria-label="Atlas evidence counts"><span><b>{exact_count}</b> exact results</span><span><b>{family_count}</b> research families</span><span><b>{total}</b> connected entries</span></div>
+<p data-reader-chrome class="reader-entry-action"><a href="#contents">Search all {total} entries ↓</a><a href="proof-review-board.html">Read the proof guides →</a></p>
+<div data-reader-chrome class="atlas-stats" aria-label="Atlas evidence counts"><span><b>{exact_count}</b> exact results</span><span><b>{family_count}</b> research families</span><span><b>{total}</b> connected entries</span></div>
 <details class="reader-evidence-guide"><summary>Evidence and credits</summary><p>{esc(READ_EVIDENCE)}</p><p>{esc(data['attribution'])}</p></details>
 </section>
-<section id="grassmannian-collection" class="atlas-contents" aria-labelledby="grassmannian-collection-title">
+<section data-reader-chrome id="grassmannian-collection" class="atlas-contents" aria-labelledby="grassmannian-collection-title">
 <div class="contents-heading"><h2 id="grassmannian-collection-title">Grassmannian research collection</h2></div>
 <p><a href="grassmannian.html">Open the Grassmannian room ↗</a> · <a href="#grassmannian-shear-invariance">Read the exact identity ↓</a></p>
 <ol class="contents-list">
@@ -215,8 +236,9 @@ def build_catalog_html():
 <li><a href="grassmannian.html#recaman"><span class="contents-number">07</span><span>Recamán shadows</span><span aria-hidden="true">↗</span></a></li>
 </ol>
 </section>
-<section id="contents" class="atlas-contents" aria-labelledby="contents-title">
+<section data-reader-chrome id="contents" class="atlas-contents" aria-labelledby="contents-title">
 <div class="contents-heading"><h2 id="contents-title">Choose a thread</h2><label class="contents-search" hidden>Find an entry<input id="contents-filter" type="search" placeholder="Title, subject or evidence" autocomplete="off"></label></div>
+<p class="reader-entry-action"><button id="exact-filter" type="button" hidden aria-pressed="false">Show {exact_count} exact results</button><span id="contents-count" role="status"></span></p>
 <div class="atlas-route-grid" aria-label="Research routes">
 <a href="#prime-pair-coordinates"><small>Prime pairs &amp; arithmetic</small><strong>p + q · p·q · centres and gaps</strong><span>Start with the arithmetic route →</span></a>
 <a href="#omega-stability"><small>Towers &amp; constants</small><strong>recursive layers · fixed points · remainders</strong><span>Start with the tower route →</span></a>
@@ -227,7 +249,7 @@ def build_catalog_html():
 <details class="atlas-full-index"><summary>Browse all {total} entries</summary><ol class="contents-list">{''.join(toc)}</ol></details><p id="contents-empty" hidden>No matching entries. Clear the search to see all {total}.</p>
 </section>'''
     passages = [{"id": "atlas-reading-title", "english": "Research atlas.", "status": "exact"}, {"id": "atlas-reading-lead", "english": f"{total} entries. Every equation. Every source trail.", "status": "exact"}] + passages
-    config = {"entryId": "research-atlas", "title": "Research atlas · complete reading edition", "status": "collection", "root": "#reader-content", "controls": "#reader-tools", "passages": passages, "gifBlocks": intro_blocks + blocks, "sourceLabel": "Zolton / EncapsulatorP · with ChatGPT", "sourceUrl": "https://encapsulatorp.github.io/atlas/README.html", "credit": data["attribution"]}
+    config = {"entryId": "research-atlas", "startPlain": True, "title": "Research atlas · complete reading edition", "status": "collection", "root": "#reader-content", "controls": "#reader-tools", "passages": passages, "gifBlocks": intro_blocks + blocks, "sourceLabel": "Zolton / EncapsulatorP · with ChatGPT", "sourceUrl": "https://encapsulatorp.github.io/atlas/README.html", "credit": data["attribution"]}
     (ATLAS / "README.html").write_text(shell("Research atlas", f"The complete EncapsulatorP research atlas: all {total} entries, equations, evidence labels and sources, with Zyntalic reading and animated GIF export.", intro + "\n".join(articles), config, source=data))
     (ATLAS / "index.html").write_text('''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0;url=README.html"><link rel="canonical" href="https://encapsulatorp.com/atlas/README.html"><title>Research atlas · EncapsulatorP</title></head><body><p><a href="README.html">Open the complete research atlas</a></p><script>location.replace('README.html'+location.search+location.hash);</script></body></html>''')
     print(f"HTML atlas: {len(entries)} complete entries, {sum(e['status']=='exact' for e in entries)} exact, {len(passages)} reveal passages")
@@ -239,6 +261,18 @@ def build_traps():
         return
     source = json.loads(path.read_text())
     (ATLAS / "traps").mkdir(exist_ok=True)
+    guides = {
+        "logistic-global-identity": {
+            "question": "What happens if we start at one half?",
+            "answer": "Four steps take us from 0.5 to about 0.4774. That single example rules out a four-step return for every starting number.",
+            "limit": "The graph of the change still has a flat tangent at each of the two cycle points.",
+        },
+        "tower-two-bases-at-ceiling": {
+            "question": "How many times can a horizontal line meet the curve?",
+            "answer": "Draw a line at height 1.1. It crosses the curve on the way up and again on the way down. Slide the line up to the peak and the two crossings merge.",
+            "limit": "Only one base gives the maximum height.",
+        },
+    }
     for entry in source["entries"]:
         eid = entry["id"]
         ps = [{"id": f"{eid}-claim", "selector": f'[data-passage-id="{eid}-claim"]', "english": entry["claim"], "status": "false"}]
@@ -257,8 +291,8 @@ def build_traps():
             block["status"] = "exact"
         output = ATLAS / "traps" / f"{eid}.html"
         back = site_href(ATLAS_CONTENTS, output)
-        content = f'''<article id="{esc(eid)}" class="reader-document trap-document" data-trap-id="{esc(eid)}" data-reader-kind="trap" data-source-status="refuted"><header class="document-heading"><p class="reader-kicker">REJECTED CLAIM</p><h1>{esc(entry['title'])}</h1><p class="reader-origin">This sentence is false. Its precise correction remains available below.</p></header><section id="trap-claim" aria-label="False claim"><p class="trap-claim" data-passage-id="{eid}-claim">{esc(entry['claim'])}</p></section><p class="reader-entry-action"><a href="{esc(back)}">Back to the Atlas contents →</a></p><details id="trap-correction" data-trap-correction class="reader-correction"><summary>Read the correction</summary><h2>The correction</h2><p>{esc(entry['correction'])}</p>{proof}{eqs}<h3>What remains true</h3><ul>{facts}</ul><h3>Sources</h3><ul>{sources}</ul></details></article>'''
-        config = {"entryId": eid, "title": entry["title"], "status": "false", "root": "#reader-content", "controls": "#reader-tools", "passages": ps, "gifBlocks": blocks, "trapSelector": "#trap-claim", "correctionSelector": "#trap-correction", "menuHref": back, "credit": "Zolton / EncapsulatorP · exact corrections retained"}
+        content = f'''<article id="{esc(eid)}" class="reader-document trap-document" data-trap-id="{esc(eid)}" data-reader-kind="trap" data-source-status="refuted"><header class="document-heading"><p class="reader-kicker">REJECTED CLAIM</p><h1>{esc(entry['title'])}</h1><p class="reader-origin">This sentence is false. Its precise correction remains available below.</p></header><section id="trap-claim" aria-label="False claim"><p class="trap-claim" data-passage-id="{eid}-claim">{esc(entry['claim'])}</p></section><p class="reader-entry-action"><a href="{esc(back)}">Back to the Atlas contents →</a></p><details open id="trap-correction" data-trap-correction class="reader-correction"><summary>Read the correction</summary><h2>The correction</h2>{explanation(guides[eid])}<p>{esc(entry['correction'])}</p>{proof}{eqs}<h3>What remains true</h3><ul>{facts}</ul><h3>Sources</h3><ul>{sources}</ul></details></article>'''
+        config = {"entryId": eid, "startPlain": True, "title": entry["title"], "status": "false", "root": "#reader-content", "controls": "#reader-tools", "passages": ps, "gifBlocks": blocks, "trapSelector": "#trap-claim", "correctionSelector": "#trap-correction", "menuHref": back, "credit": "Zolton / EncapsulatorP · exact corrections retained"}
         output.write_text(shell(entry["title"], entry["correction"], content, config, 2, f"traps/{eid}.html"))
     print(f"Separate rejected-claim readers: {len(source['entries'])}")
 

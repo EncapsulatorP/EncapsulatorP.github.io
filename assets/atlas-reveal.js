@@ -267,12 +267,18 @@
       if(el!==root&&el.matches(atomic)&&!el.querySelector('[data-reader-chrome]')){candidates.push(el);return}
       for(const child of Array.from(el.childNodes||[])){if(child.nodeType===1)collect(child);else if(child.nodeType===3&&normalize(child.nodeValue)){const span=doc.createElement('span');child.parentNode.replaceChild(span,child);span.append(child);candidates.push(span)}}
     }
-    collect(root);
-    if(singleKind!=='trap')for(const el of Array.from(doc.querySelectorAll?.('[data-reader-reveal]')||[]))if(!root.contains(el)&&!candidates.some(c=>c.contains(el)))collect(el);
+    // In an interactive room, animate only the marked examples. Calculators,
+    // live outputs and their event handlers stay outside presentation wrappers.
+    if(spec.passagesOnly)candidates.push(...translated.keys());
+    else collect(root);
+    if(!spec.passagesOnly && singleKind!=='trap')for(const el of Array.from(doc.querySelectorAll?.('[data-reader-reveal]')||[]))if(!root.contains(el)&&!candidates.some(c=>c.contains(el)))collect(el);
     const order=new Map();let ordinal=0;function sequence(el){if(el.nodeType===1){order.set(el,ordinal++);for(const child of Array.from(el.childNodes||[]))sequence(child)}}sequence(doc.body||root);
     candidates.sort((a,b)=>(order.get(a)||0)-(order.get(b)||0));
+    const selectedElements=new Set(candidates);
     for(const el of candidates){
-      if(candidates.some(other=>other!==el&&other.contains(el)))continue;
+      let parent=el.parentNode;
+      while(parent&&!selectedElements.has(parent))parent=parent.parentNode;
+      if(parent)continue;
       const p=translated.get(el),status=p?.status||el.dataset?.evidence||el.dataset?.sourceStatus||el.closest?.('[data-evidence]')?.dataset.evidence||el.closest?.('[data-source-status]')?.dataset.sourceStatus||spec.status;
       // Zyntalic reveal restored for every status (exact and proved included), as before 1cb7a4e. Traps are still folded by the reader.
       const target=el.textContent||semanticText(el),seed=seedFor(entryId+'|'+(p?.id||records.length));
@@ -280,7 +286,7 @@
       const authentic=Boolean(p?.zyntalic)&&!isImage,source=authentic?String(p.zyntalic):visualMask(target||semanticText(el)||'visual equation mask',seed);
       const r={id:p?.id||'visual-'+records.length,el,status,kind:evidenceKind(status),source,target,isImage,authentic,prepared:false,done:plainMode,elapsed:0,seed,index:records.length,originalOpacity:el.style.opacity||'',originalClip:el.style.clipPath||'',shell:null,mask:null,glyphs:[]};records.push(r);byElement.set(el,r);
     }
-    const lazy=singleKind!=='trap'&&(collection||records.length>24),stagger=records.length>1?Math.min(180,4800/(records.length-1)):0,hold=singleKind==='trap'?1800:850,changeMs=2100;
+    const lazy=singleKind!=='trap'&&(collection||spec.passagesOnly||records.length>24),stagger=records.length>1?Math.min(180,4800/(records.length-1)):0,hold=singleKind==='trap'?1800:850,changeMs=2100;
     const transitionEnd=hold+Math.max(0,records.length-1)*stagger+changeMs,durationMs=records.length?(transitionEnd+(singleKind==='trap'?1300:700)):0;
     function fitMask(r){
       if(!r.mask||r.isImage)return;const mask=r.mask,height=r.el.offsetHeight||r.el.getBoundingClientRect?.().height||0;if(!height)return;
@@ -296,11 +302,10 @@
       r.el.dataset.arOriginal='';r.el.dataset.arOriginalOpacity=r.originalOpacity;r.el.dataset.arOriginalClip=r.originalClip;
       // A fully clipped equation has no intersection area. Watch its stable
       // wrapper from the first requested reveal, including on later replays.
-      if(startPlain&&r.isImage&&observer){
-        observer.unobserve(r.el);
+      if(r.isImage){
         byElement.delete(r.el);
         byElement.set(shell,r);
-        observer.observe(shell);
+        if(observer){observer.unobserve(r.el);observer.observe(shell)}
       }
       syncMask(r);
       if(r.isImage){const height=r.el.offsetHeight||800,width=r.el.offsetWidth||650,columns=Math.max(15,Math.floor(width/11)),rows=Math.max(5,Math.ceil(height/28));mask.textContent=Array.from({length:rows},(_,j)=>Array.from({length:columns},(_,i)=>i%7===6?' ':MASK_ALPHABET[hash(r.seed+j*7919+i*113)%MASK_ALPHABET.length]).join('')).join('\n')}
@@ -324,7 +329,7 @@
     const controls=typeof spec.controls==='string'?doc.querySelector(spec.controls):spec.controls||doc.querySelector('#reader-tools');
     let tools=controls,createdTools=false;if(!tools){tools=doc.createElement('div');root.parentNode.insertBefore(tools,root);createdTools=true}tools.classList.add('ar-controls');
     const addButton=(action,label)=>{const b=doc.createElement('button');b.type='button';b.dataset.readerAction=action;b.textContent=label;tools.append(b);return b};
-    if(!tools.querySelector('[data-reader-action]')){if(records.length){addButton('play','Pause');addButton('replay','Replay');addButton('plain','Read English')}addButton('gif','Export this entry as GIF');const cancel=addButton('cancel-gif','Cancel export');cancel.hidden=true}
+    if(!tools.querySelector('[data-reader-action]')){if(records.length){addButton('play','Pause');addButton('replay','Replay');addButton('plain','Read English')}addButton('gif',spec.passagesOnly?'Export examples as GIF':'Export this entry as GIF');const cancel=addButton('cancel-gif','Cancel export');cancel.hidden=true}
     if(!tools.querySelector('[data-reader-gif-pace]')){
       const label=doc.createElement('label');label.className='ar-gif-pace';label.append(doc.createTextNode('GIF pace '));
       const select=doc.createElement('select');select.dataset.readerGifPace='';select.setAttribute('aria-label','GIF pace');
@@ -354,7 +359,16 @@
       else{renderSingle(elapsed+dt);if(elapsed>=durationMs){stop();return}}schedule();
     }
     function plain(){stop();plainMode=true;for(const r of records){englishRecord(r);r.done=true}running.clear();trapState(0,true);setStateLabel();return snapshot()}
-    function replay(){stop();if(media.matches)return plain();plainMode=false;elapsed=0;running.clear();for(const r of records){r.done=false;r.seen=false;r.elapsed=0;renderRecord(r,0,0)}if(lazy){let offset=0;for(const r of [...visible].sort((a,b)=>a.index-b.index)){r.elapsed=-offset;offset+=120;r.seen=true;running.add(r)}}else renderSingle(0);playing=Boolean(records.length);setStateLabel();schedule();return snapshot()}
+    function replay(){
+      stop();
+      if(media.matches)return plain();
+      if(singleKind==='trap'){
+        for(const el of trapTargets){
+          const fold=el.closest?.('.trap-fold');
+          if(fold)fold.open=true;
+        }
+      }
+      plainMode=false;elapsed=0;running.clear();for(const r of records){r.done=false;r.seen=false;r.elapsed=0;renderRecord(r,0,0)}if(lazy){let offset=0;for(const r of [...visible].sort((a,b)=>a.index-b.index)){r.elapsed=-offset;offset+=120;r.seen=true;running.add(r)}}else renderSingle(0);playing=Boolean(records.length);setStateLabel();schedule();return snapshot()}
     function play(){if(media.matches)return plain();if(plainMode||(!lazy&&elapsed>=durationMs))return replay();playing=Boolean(records.length);if(lazy)for(const r of visible)if(!r.done)running.add(r);setStateLabel();schedule();return snapshot()}
     function renderAt(ms){if(!Number.isFinite(Number(ms)))throw new TypeError('renderAt(ms) requires a finite value.');if(media.matches)return plain();stop();plainMode=false;if(lazy){for(const r of records){r.elapsed=Math.max(0,Number(ms))-Math.min(4800,r.index*120);renderRecord(r,smooth((r.elapsed-850)/2100),Math.floor(r.elapsed/45));r.done=r.elapsed>=2950}}else renderSingle(Number(ms));return snapshot()}
     function snapshot(){return {entryId,status:spec.status,playing,plain:plainMode,elapsed,durationMs,passages:records.length,masked:records.filter(r=>r.shell&&r.el.dataset.arPhase!=='english').length,prepared:records.filter(r=>r.prepared).length,visible:visible.size,exporting:Boolean(exportController),warnings:[...warnings]}}
@@ -385,14 +399,14 @@
     doc.documentElement?.classList.remove('ar-reveal-pending');if(win.__atlasRevealWatchdog)win.clearTimeout?.(win.__atlasRevealWatchdog);
     if(lazy&&typeof win.IntersectionObserver==='function'){
       observer=new win.IntersectionObserver(entries=>{let offset=0;for(const entry of [...entries].sort((a,b)=>(byElement.get(a.target)?.index||0)-(byElement.get(b.target)?.index||0))){const r=byElement.get(entry.target);if(!r)continue;if(entry.isIntersecting){visible.add(r);if(!plainMode&&!r.done){if(r.elapsed===0){r.elapsed=-offset;offset+=120}r.seen=true;renderRecord(r,smooth((r.elapsed-850)/2100),Math.floor(r.elapsed/45));running.add(r)}}else{visible.delete(r);running.delete(r);/* A passage the reader has already met is never left encrypted or half-decoded behind them: it settles to English as it leaves the screen. Passages not yet reached stay masked. */if(r.seen&&!r.done&&!plainMode){englishRecord(r);r.done=true}}}if(!running.size){if(raf)win.cancelAnimationFrame(raf);raf=0;lastClock=null}else schedule()},{rootMargin:'0px 0px 70px 0px',threshold:.02});
-      records.forEach(r=>observer.observe(r.el));playing=!plainMode&&Boolean(records.length);
+      records.forEach(r=>observer.observe(r.isImage && r.shell || r.el));playing=!plainMode&&Boolean(records.length);
     }else if(records.length){if(lazy)records.forEach(r=>visible.add(r));if(plainMode)plain();else replay()}
     let printState=null;const beforePrint=()=>{printState={playing,elapsed,plain:plainMode};plain()},afterPrint=()=>{if(!printState)return;const s=printState;printState=null;if(s.plain)return;if(lazy){replay();if(!s.playing)stop()}else{renderAt(s.elapsed);if(s.playing)play()}};
     win.addEventListener('beforeprint',beforePrint);win.addEventListener('afterprint',afterPrint);media.addEventListener?.('change',()=>{if(media.matches)plain();else if(startPlain)setStateLabel()});
     const showSource=()=>{if(!destroyed&&!plainMode)plain()};
-    if(startPlain)win.addEventListener('hashchange',showSource);
-    doc.addEventListener('visibilitychange',()=>{if(doc.hidden&&!destroyed){if(startPlain)showSource();else stop()}});setStateLabel();
-    const instance={config:spec,play,pause:stop,replay,plain,renderAt,snapshot,exportGif:exportCurrent,cancelExport,get durationMs(){return durationMs},destroy(){plain();cancelExport();observer?.disconnect();destroyed=true;if(startPlain)win.removeEventListener('hashchange',showSource);win.removeEventListener('beforeprint',beforePrint);win.removeEventListener('afterprint',afterPrint);for(const r of records)if(r.shell?.parentNode){r.shell.parentNode.insertBefore(r.el,r.shell);r.shell.remove()}if(createdTools)tools.remove();delete root.__atlasReveal}};
+    win.addEventListener('hashchange',showSource);
+    doc.addEventListener('visibilitychange',()=>{if(doc.hidden)showSource()});setStateLabel();
+    const instance={config:spec,play,pause:stop,replay,plain,renderAt,snapshot,exportGif:exportCurrent,cancelExport,get durationMs(){return durationMs},destroy(){plain();cancelExport();observer?.disconnect();destroyed=true;win.removeEventListener('hashchange',showSource);win.removeEventListener('beforeprint',beforePrint);win.removeEventListener('afterprint',afterPrint);for(const r of records)if(r.shell?.parentNode){r.shell.parentNode.insertBefore(r.el,r.shell);r.shell.remove()}if(createdTools)tools.remove();delete root.__atlasReveal}};
     root.__atlasReveal=instance;return instance;
   };
   if(typeof document!=='undefined'){

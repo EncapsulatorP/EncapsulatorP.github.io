@@ -747,6 +747,21 @@ class Verifier:
                                                  for source in entry["sources"])], relative)
         self.counts["separate_false_claims"] = len(entries)
 
+    def interactive_examples(self):
+        relative = "atlas/grassmannian.html"
+        doc = self.document(relative, verify=True)
+        if doc is None:
+            return
+        config = self.embedded(doc, "reader-config", relative)
+        if isinstance(config, dict):
+            self.passages(doc, config, relative)
+            self.check(config.get("passagesOnly") is True and config.get("status") == "reference",
+                       f"{relative}: only worked examples should animate in this mixed room")
+            for key in ("foundations", "inverse-flights", "alpha", "finite-fields"):
+                sections = doc.find(tag="section", attr="id", value=key)
+                self.check(len(sections) == 1 and sections[0].find(attr="data-zyntalic"),
+                           f"{relative}: {key} has no guided example")
+
     def translations(self):
         cache_path = "atlas/zyntalic-passages.json.gz" if (self.root / "atlas/zyntalic-passages.json.gz").is_file() else "atlas/zyntalic-passages.json"
         cache = self.read_json(cache_path)
@@ -882,10 +897,15 @@ class Verifier:
 
     def full_reveal_contract(self):
         """Check boot/provenance inputs; runtime tests verify timing and pixels."""
-        plain_readers = {
-            "atlas/logistic-collapse-vanishing.html",
-            "atlas/proofs/logistic-collapse-vanishing.html",
-        }
+        entries = self.read_json("atlas/catalog.json")["entries"]
+        guides = self.read_json("atlas/entry-guides.json")
+        exact = {e["id"] for e in entries if e["status"] == "exact"}
+        self.check(exact <= set(guides) <= {e["id"] for e in entries}, "Missing or unknown entry guide")
+        plain_readers = set(BASELINE_DATA["structured_outputs"]) | {"atlas/README.html", "atlas/grassmannian.html"}
+        plain_readers.update("atlas/entries/" + key + ".html" for key in guides)
+        plain_readers.update("atlas/traps/" + e["id"] + ".html" for e in self.read_json("atlas/traps.json")["entries"])
+        self.counts["exact_entry_guides"] = len(exact)
+        self.counts["mixed_entry_guides"] = len(guides) - len(exact)
         logo = self.root / APPROVED_LOGO
         self.check(logo.is_file() and hashlib.sha256(logo.read_bytes()).hexdigest() == APPROVED_LOGO_SHA256,
                    "The approved EncapsulatorP logo was changed or removed")
@@ -893,6 +913,7 @@ class Verifier:
             target, _ = self.local_target(relative, config.get("logoSrc", ""))
             self.check(target == APPROVED_LOGO, f"{relative}: GIF export lacks the approved actual logo")
             doc = self.documents[relative]
+            self.check(bool(config.get("passages")), f"{relative}: no authentic Zyntalic passages")
             heads = doc.find(tag="head")
             if not self.check(len(heads) == 1, f"{relative}: missing head for pre-paint masking"):
                 continue
@@ -901,19 +922,38 @@ class Verifier:
             if relative in plain_readers:
                 self.check(config.get("startPlain") is True and "ar-reveal-pending" not in boot + styles,
                            f"{relative}: English must be visible before and after reader startup")
+                if relative not in BASELINE_DATA["structured_outputs"]:
+                    for entry in doc.find(tag="article", attr="data-entry-id"):
+                        key = entry.attrs["data-entry-id"]
+                        if key not in guides:
+                            continue
+                        panels = entry.find(tag="section", attr="class", value="entry-guide")
+                        if self.check(len(panels) == 1 and "data-reader-chrome" in panels[0].attrs,
+                                      f"{relative} / {key}: missing always-readable explanation"):
+                            for field in ("question", "answer", "limit"):
+                                self.text_contains(panels[0], guides[key][field], f"{relative} / {key} / {field}")
+                        formulas = entry.find(tag="details", attr="class", value="reader-key-formula")
+                        self.check(all("open" in el.attrs for el in formulas), f"{relative} / {key}: formula is folded")
+                    if config.get("status") == "false":
+                        correction = doc.find(attr="data-trap-correction")
+                        self.check(len(correction) == 1 and "open" in correction[0].attrs,
+                                   f"{relative}: the correction must open without scripting")
+                    continue
                 headers = doc.find(tag="header", attr="class", value="reader-header")
                 self.check(len(headers) == 1 and any(
                     isinstance(child, Node) and {"data-reader-reveal", "data-ar-ignore"} <= child.attrs.keys()
                     for child in headers[0].children
                 ), f"{relative}: playback must keep the header landmark and reading controls visible")
-                guides = doc.find(tag="section", attr="id", value="results")
-                if self.check(len(guides) == 1, f"{relative}: missing visible results guide"):
-                    links = [a.attrs["href"] for a in guides[0].find(tag="a", attr="href")]
+                results = doc.find(tag="section", attr="id", value="results")
+                if self.check(len(results) == 1 and "data-reader-chrome" in results[0].attrs,
+                              f"{relative}: missing visible results guide"):
+                    links = [a.attrs["href"] for a in results[0].find(tag="a", attr="href")]
                     sections = doc.find(tag="section", attr="data-source-page")
                     self.check(links == ["#" + section.attrs["id"] for section in sections],
                                f"{relative}: expected a direct link to every proof section in order")
-                    self.check(bool(guides[0].find(attr="data-status", value="open")),
-                               f"{relative}: the proposed geometric interpretation must remain open")
+                    if relative.endswith("/logistic-collapse-vanishing.html"):
+                        self.check(bool(results[0].find(attr="data-status", value="open")),
+                                   f"{relative}: the proposed geometric interpretation must remain open")
                 continue
             self.check("startPlain" not in config, f"{relative}: unexpected change to automatic playback")
             self.check("ar-reveal-pending" in boot and "ar-reveal-pending" in styles,
@@ -1062,6 +1102,7 @@ class Verifier:
         if not sources_only and catalog:
             self.catalog_html(catalog)
             self.structured_html()
+            self.interactive_examples()
             self.translations()
             self.live_pdf_routes()
             self.legacy_pdf_routes()

@@ -86,6 +86,26 @@ function runDomChecks(A,treasurePassages,trapPassage){
   assert.equal(a.snapshot().masked,0);assert.equal(d.pending(),0);a.destroy();
  }
  record('English proofs unveil on demand, pause, resume and replay, then restore on navigation or tab change');
+ d=makeDom();d.install();d.doc.addEventListener=d.win.addEventListener;
+ const worked=d.paragraph(selected[0].id,selected[0].english);
+ const lab=d.doc.createElement('div'),control=d.doc.createElement('button');
+ let clicks=0;control.addEventListener('click',()=>clicks++);lab.append(control);d.root.append(lab);
+ const other=d.paragraph('other','Measured result');
+ a=A.mount({...cfg,status:'reference',startPlain:true,passagesOnly:true,passages:[selected[0]]});
+ assert.equal(a.snapshot().passages,1);d.intersect(worked);a.play();
+ assert.equal(d.visibleBlock(worked),selected[0].zyntalic);
+ control.click();assert.equal(clicks,1);assert.strictEqual(control.parentNode,lab);
+ assert.equal(d.visibleBlock(other),'Measured result');assert.strictEqual(other.parentNode,d.root);
+ d.advance(4200);assert.equal(d.visibleBlock(worked),selected[0].english);a.destroy();
+ record('Interactive examples animate independently of live controls and measured results');
+ d=makeDom();d.install();d.doc.addEventListener=d.win.addEventListener;
+ const autoEquation=d.doc.createElement('figure');autoEquation.append(d.doc.createElement('svg'));d.root.append(autoEquation);
+ a=A.mount({...cfg,passages:[],status:'collection'});
+ d.intersect(autoEquation.parentNode);d.advance(4500);
+ assert.equal(autoEquation.style.opacity,'');assert.equal(autoEquation.style.clipPath,'');
+ a.replay();d.doc.hidden=true;d.fire('visibilitychange');assert(a.snapshot().plain);
+ assert.equal(a.snapshot().masked,0);a.destroy();
+ record('Automatic readers observe the equation wrapper and restore English when leaving the tab');
  delete global.document;delete global.window;return checks;
 }
 module.exports={runDomChecks};

@@ -351,6 +351,8 @@ def reading_guide(guide: dict, ids: list[str]) -> str:
         item = guide["sections"][key]
         question = esc(item["question"])
         answer = inline(item["answer"])[0]
+        if item.get("limit"):
+            answer += f'<p class="guide-limit">{esc(item["limit"])}</p>'
         if item.get("open"):
             answer += f'<p data-status="open"><strong>Still open</strong> · {esc(item["open"])}</p>'
         rows.append(
@@ -358,7 +360,7 @@ def reading_guide(guide: dict, ids: list[str]) -> str:
             f'<div>{answer}</div></li>'
         )
     return ('<section id="results" class="reader-guide" data-reader-chrome aria-labelledby="results-title">'
-            '<h2 id="results-title">What disappears?</h2><ol>' + "\n".join(rows) + '</ol></section>')
+            f'<h2 id="results-title">{esc(guide.get("heading", "What disappears?"))}</h2><ol>' + "\n".join(rows) + '</ol></section>')
 
 
 def render_document(source: Path, output: Path, *, status: str | None = None,
@@ -376,8 +378,12 @@ def render_document(source: Path, output: Path, *, status: str | None = None,
 
     document = document_id or output.stem
     # Both URLs share a guide. Keep editorial copy out of the preserved source and translation cache.
-    guide_path = ROOT / "atlas" / f"{document}.guide.json"
-    guide = json.loads(guide_path.read_text(encoding="utf-8")) if guide_path.exists() else None
+    guide_path = ROOT / "atlas" / f"{source.stem}.guide.json"
+    if guide_path.exists():
+        guide = json.loads(guide_path.read_text(encoding="utf-8"))
+    else:
+        guides = json.loads((ROOT / "atlas/proof-guides.json").read_text(encoding="utf-8"))
+        guide = guides.get(source.stem)
     status = status or data.get("status", "reference")
     passages, gif_blocks = [], []
     source_rel = source.relative_to(ROOT).as_posix()
@@ -387,8 +393,8 @@ def render_document(source: Path, output: Path, *, status: str | None = None,
     def prose(text, passage_id, *, allowed, current_status, tag="p", classes="", attrs="", gif_type="paragraph"):
         content, english = inline(text)
         marker = ""
-        gif = {"type": gif_type, "text": gif_plain(text)}
-        if allowed and current_status == "exact" and english.strip():
+        gif = {"type": gif_type, "text": gif_plain(text), "status": current_status}
+        if allowed and english.strip():
             marker = f' data-zyntalic data-passage-id="{esc(passage_id)}"'
             passages.append({"id": passage_id, "english": english, "status": current_status})
             gif["passageId"] = passage_id
@@ -531,9 +537,9 @@ def render_document(source: Path, output: Path, *, status: str | None = None,
         # The shared site header checks for a direct child with data-reader-reveal.
         # Keep that landmark in place even when the reader plays the animation.
         heading_attrs += " data-ar-ignore"
-        reveal_js = relative_url(ROOT / "assets/atlas-reveal.js", output) + "?v=plain-1"
-        css += "?v=guide-1"
-        status_label = guide["label"]
+        reveal_js = relative_url(ROOT / "assets/atlas-reveal.js", output) + "?v=reading-2"
+        css += "?v=reading-2"
+        status_label = guide.get("label", status_label)
         subtitle = description = guide["intro"]
         # Keep playback controls outside the header so they can follow long proofs.
         reader_top = "\n".join(("</header>", toolbar, fallback, reading_guide(guide, ids)))
