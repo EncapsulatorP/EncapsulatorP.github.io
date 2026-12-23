@@ -76,7 +76,7 @@
   </section>
   <noscript><p>The plane and the diagram need JavaScript. The rule and the notes below remain readable.</p></noscript>
 
-  <details class="ix-notes"><summary>The rule, what is exact &amp; sources</summary>
+  <details class="ix-notes" open><summary>The rule, what is exact &amp; sources</summary>
     <p class="ix-equation">s = (z − a)<sup>α</sup> + b · w = ζ(s) · r = λ / (1 + e<sup>w</sup>) · f(z) = r + r² + … + r<sup>N</sup> · z → f(z) → f(f(z)) → …</p>
     <ul>
       <li><strong>The kernel.</strong> This is <code>xo2_kernel</code> and <code>xo2_recursion</code> from the repository, with its defaults a = 0, b = 1.25, α = ½, N = 3, λ = 1. The power uses the repository’s rule for the cut: the phase jumps on the ray arg(z − a) = cut + π, drawn dashed. Turning the cut by 2π at α = ½ carries every point from the sheet +√z to the sheet −√z.</li>

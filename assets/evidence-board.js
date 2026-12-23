@@ -18,9 +18,11 @@
   }
   function rail(entry) {
     var detail = el('details', 'ev-rail'); detail.dataset.stressTest = entry.id;
-    detail.append(el('summary', '', 'Stress-test · breakdown & next-order term'));
-    var fields = el('dl', 'ev-fields');
+    detail.append(el('summary', '', 'Stress-test and sources'));
+    // Show the formula and its hypotheses before the optional verification tools.
+    var claim = el('dl', 'ev-fields ev-rail'), checks = el('dl', 'ev-fields');
     [['Claim class', entry.claimClass], ['Next-order obstruction / boundary', entry.obstruction], ['Falsification / verification hook', entry.hook]].forEach(function (field, index) {
+      var fields = index === 2 ? checks : claim;
       fields.append(el('dt', '', field[0])); var dd = el('dd', '', field[1]);
       if (index === 1) dd.append(el('span', 'ev-formula', entry.formula));
       if (index === 2) {
@@ -36,10 +38,10 @@
       }
       fields.append(dd);
     });
-    fields.append(el('dt', '', 'Review contribution'), el('dd', 'ev-credit', data.credit)); detail.append(fields);
-    return detail;
+    checks.append(el('dt', '', 'Review contribution'), el('dd', 'ev-credit', data.credit)); detail.append(checks);
+    return [claim, detail];
   }
-  function mount(host, entry) { if (host && !host.querySelector('[data-stress-test="' + entry.id + '"]')) host.append(rail(entry)); }
+  function mount(host, entry) { if (host && !host.querySelector('[data-stress-test="' + entry.id + '"]')) host.append(...rail(entry)); }
   document.querySelectorAll('[data-evidence-entry]').forEach(function (host) { var entry = entries.get(host.dataset.evidenceEntry); if (entry) mount(host, entry); });
   data.entries.forEach(function (entry) {
     entry.storyIds.forEach(function (id) { var host = document.getElementById(id); if (host) mount(host.querySelector('.story-body') || host, entry); });

@@ -41,7 +41,7 @@ Use `<main id="reader-content">` and an optional empty `<div id="reader-tools"><
 
 Prose nodes retain complete ordinary English in the HTML. The selector defaults to the matching `data-passage-id`. Authentic Zyntalic is used only when its source matches. Other content uses a deterministic visual cipher mask, recorded separately from translation provenance. A visual mask is never described as a translation or proof. Use `window.atlasReader` in catalogue entries and the interactive room, or `window.atlasReveal` in proof documents. Repeated mounting on the same root returns the existing instance.
 
-Exact/proved prose reveals from authentic Zyntalic to its preserved English. Dedicated false pages reverse the direction and dissolve only the configured claim. Exploratory, conjectural, conditional and numerical material retains its neutral evidence classification while unveiling. The reveal effect never changes a status. A `collection` masks all content synchronously, then starts the moving cascade as passages enter the viewport and pauses them offscreen.
+Exact/proved prose reveals from authentic Zyntalic to its preserved English. Dedicated false pages reverse the direction and dissolve only the configured claim. Exploratory, conjectural, conditional and numerical material retains its neutral evidence classification while unveiling. The reveal effect never changes a status. During playback a `collection` masks eligible content and unveils each passage as it comes into view. A passage settles to English as it leaves the viewport. The animation waits for unseen passages and finishes once all have appeared.
 
 ## Before the first paint
 
@@ -49,7 +49,7 @@ The full Atlas, all exact entries, entries with a local calculation, proof and r
 
 The catalogue and both interactive directories share the questions, examples and limits in `atlas/entry-guides.json`. Edit this source and run `python3 atlas/build_catalog.py` to regenerate the cards and readers. Every exact entry needs a guide. An example on a mixed page leaves the page’s original evidence label in place. Proof guides in `atlas/proof-guides.json` and `atlas/logistic-collapse-vanishing.guide.json` use source section IDs, including for pages with multiple URLs. The guide text stays visible during playback.
 
-The Grassmannian room sets `passagesOnly` to keep the working calculators, measurements and navigation outside the animation. Its ten worked paragraphs match the English and GIF text in its embedded configuration. Keep the text in sync if editing an example. After changing any translated source, rebuild with `python3 atlas/build_zyntalic.py --translate` using the pinned wheel, then run the semantic and playback tests. The browser never needs the translation engine.
+The Grassmannian room sets `passagesOnly` to keep the working calculators, measurements and navigation outside the animation. Its worked paragraphs match the English and GIF text in its embedded configuration. Keep the text in sync if editing an example. After changing any translated source, rebuild with `python3 atlas/build_zyntalic.py --translate` using the pinned wheel, then run the semantic and playback tests. The browser never needs the translation engine.
 
 Readers with automatic playback add an immediate head script that sets `ar-reveal-pending`, except for reduced-motion readers. Inline head CSS hides `#reader-content` and `[data-reader-reveal]` until the runtime has installed every initial mask. The runtime then removes that class. A bounded watchdog restores the complete source if enhancement cannot initialize. Without JavaScript the English source remains visible.
 
@@ -61,7 +61,7 @@ False pages can set `trapSelector` and `correctionSelector`; the correction rema
 
 An empty controls container gets Play/Pause, Replay, Read English, GIF pace, Export and Cancel controls. Existing controls can instead provide `data-reader-action="play|pause|replay|plain|gif|cancel-gif"`. An existing `[data-reader-export-status]` receives progress.
 
-The instance exposes `play()`, `pause()`, `replay()`, `plain()`, `renderAt(ms)`, `snapshot()`, `exportGif(options)`, `cancelExport()` and `destroy()`. Reduced motion keeps HTML readable and disables playback. Printing switches to the complete English source.
+The instance exposes `play()`, `pause()`, `replay()`, `plain()`, `renderAt(ms)`, `snapshot()`, `exportGif(options)`, `cancelExport()` and `destroy()`. Reduced motion keeps HTML readable and disables playback. Printing or starting a GIF export restores English immediately. Closing the print dialog, cancelling the export or losing an image during export leaves the page readable.
 
 GIF pace defaults to **Preview**, with a 3.5-second readable hold on every page. **Reading** uses longer holds proportional to page content. Both export every supplied block. The UI reports expected pages and playback duration before encoding, then page/frame progress; cancel aborts without downloading a partial file.
 
@@ -102,8 +102,16 @@ const result = await AtlasReveal.exportGifData(config, {
 
 These imports use neutral source/evidence labels unless an explicit reviewed classification is supplied. Their page masks are visual ciphers, not purported translations of unreviewed source mathematics. Pages with no encoded text retain their exact artwork and an explicit extraction record. A pinned source revision can reproduce an edition after the former PDF leaves the current repository tree.
 
+## Mobile reading
+
+Keep `summary` directly inside its `details`. A wrapper around the summary breaks the native toggle. Proofs and their conditions start open in the directory, related exhibits and Treasure Hunt. Visitors can still close them.
+
+The renderer derives a minimum width in rem from each equation’s SVG view box. A wide formula scrolls inside its own frame. Only overflowing frames get a keyboard stop and scroll instructions. Printing lets the artwork fit the paper.
+
+At 320 and 390 CSS pixels, check the collection, an exact entry and a long proof. Confirm that the explanation is visible before playback. Play, pause and replay the unveiling. Check that **Read English** is reachable after scrolling, the formula can be read to its last term and tapping its heading still closes and reopens it. Repeat after changing orientation. Test with reduced motion enabled as well.
+
 ## Verification
 
-Run `node atlas/verify_reader.cjs`. It requires `@napi-rs/canvas` and verifies the actual 46 reader entry pages and complete README, full initial concealment, downward cascade order, logo pixels, exact original endpoints, controlled DOM playback, reduced motion, lazy collection behavior, traps, cancellation, and independent GIF decoding. It does not launch a browser or claim browser rendering has been observed.
+Run `python3 atlas/verify_html_semantics.py` for source preservation, evidence labels, equation dimensions and proof disclosure defaults. Run `node atlas/verify_reader.cjs` with `@napi-rs/canvas` for catalogue coverage, playback, print and export interruptions, reduced motion, corrections and GIF decoding. Browser layout and touch interaction need separate checks.
 
-For this build, actual-source coverage, Canvas rendering, controlled DOM tests and Pillow decoding of every generated QA GIF frame are also recorded in `qa-actual-atlas.json`, `qa-core.json`, `qa-dom.json` and `qa-gif-decode.json`.
+Earlier coverage reports for Canvas rendering, controlled DOM tests and Pillow decoding are in `qa-actual-atlas.json`, `qa-core.json`, `qa-dom.json` and `qa-gif-decode.json`.

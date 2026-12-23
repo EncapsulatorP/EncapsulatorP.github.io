@@ -95,7 +95,7 @@
   function detailedContent(id) {
     return `
       <div class="kg-levels">
-        <details><summary>01 · Exact lemmas and the established theorem</summary><div class="kg-level-body">
+        <details open><summary>01 · Exact lemmas and the established theorem</summary><div class="kg-level-body">
           <h4>Every affine path has an exact expansion.</h4>
           <p>Multiplication passes earlier contributions forward; each new addition starts its own chain of multipliers. This identity works for deterministic sequences as well as random ones.</p>
           <div class="kg-equation">X<sub>n</sub> = (∏<sub>i=1</sub><sup>n</sup> M<sub>i</sub>)X<sub>0</sub> + Σ<sub>j=1</sub><sup>n</sup> Q<sub>j</sub>∏<sub>i=j+1</sub><sup>n</sup> M<sub>i</sub></div>
@@ -132,7 +132,7 @@
           <p>“Reported computation” describes the saved application results. The classical theorem and the algebra above have their own exact status. Threshold stability, dependence, restart sensitivity, and the chosen additive driver are the next questions for this particular application.</p>
           <p><a href="${sourceFile('rboi_kesten_scanner.py')}" target="_blank" rel="noopener noreferrer">Inspect the recurrence and sampling code</a> · <a href="${sourceFile('scan_results.txt')}" target="_blank" rel="noopener noreferrer">Read the saved output</a> · <a href="${sourceFile('results.md')}" target="_blank" rel="noopener noreferrer">Recovered interpretation and open questions</a>.</p>
         </div></details>
-        <details><summary>03 · Proofs, the renewal argument, and original sources</summary><div class="kg-level-body">
+        <details open><summary>03 · Proofs, the renewal argument, and original sources</summary><div class="kg-level-body">
           <h4>Proof of the finite expansion</h4>
           <p>For n = 1 the formula is X₁ = M₁X₀ + Q₁. Multiply the n-step expression by Mₙ₊₁ and add Qₙ₊₁. Each existing product gains the same last factor, and the new term is the empty product times Qₙ₊₁. This proves the identity by induction.</p>
           <h4>Why the stationary series exists</h4>

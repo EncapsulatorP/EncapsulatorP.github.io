@@ -226,6 +226,10 @@
       title.textContent = topic.title;
       evidence.textContent = topic.label;
       description.textContent = topic.summary;
+      // Show the existing exact statements in full, including on touch screens.
+      const showSummary = /\bexact\b/i.test(topic.label);
+      description.classList.toggle('is-open', showSummary);
+      description.setAttribute('aria-expanded', String(showSummary));
       signature.replaceChildren(el('span', '', (topic.author || 'Gemini') + ' · ' + topic.title), el('small', '', 'Interactive concept · Atlas adaptation'));
       boundary.replaceChildren(el('strong', '', 'Claim boundary. '), document.createTextNode(topic.boundary));
       exhibitLink.href = new URL(topic.id + '.html', base).href;

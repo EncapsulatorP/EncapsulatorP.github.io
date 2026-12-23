@@ -80,7 +80,11 @@
     var keyFormula = typeof entry.keyFormula === 'string' ? entry.keyFormula : fullFormula.split('\n')[0];
     if (keyFormula) body.append(node('div', 'at-formula', keyFormula));
     var detail = node('details', 'at-entry-detail');
-    var summary = node('summary', '', 'Open thread');
+    // Keep proofs and the worked calculations in mixed entries visible.
+    // Readers can still collapse a thread to shorten the directory.
+    detail.open = entry.status === 'exact' || Boolean(guide);
+    article.classList.toggle('at-open', detail.open);
+    var summary = node('summary', '', detail.open ? 'Close thread' : 'Open thread');
     detail.append(summary);
     if (entry.summary) detail.append(node('p', 'at-entry-summary', entry.summary));
     if (fullFormula && fullFormula !== keyFormula) detail.append(node('div', 'at-formula', fullFormula));
