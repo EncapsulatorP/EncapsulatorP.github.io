@@ -128,3 +128,15 @@ body.atlas-reader .reader-guide + main .reader-math-svg { max-width: 100%; }
   .catalog-entry.reader-document { padding-block: 1.6rem; }
   .catalog-entry .reader-kicker { flex-wrap: wrap; }
 }
+
+/* Let the caption wrap before it pushes the letter control off a narrow phone. */
+.reader-header .pq-lockup > a.pq-brand { flex-shrink: 1; min-width: 0; }
+.reader-header .reader-brand > span { min-width: 0; overflow-wrap: anywhere; }
+.reader-header .reader-nav { max-width: 100%; }
+@media (max-width: 360px) {
+  .reader-header .reader-brand small { letter-spacing: .04em; }
+  .reader-header .reader-brand { max-width: 100%; }
+  .reader-header .reader-brand:not(.pq-brand) img { width: 42px; }
+  .reader-header .reader-nav { gap: 4px; }
+  .reader-shell { padding-inline: 16px; }
+}
