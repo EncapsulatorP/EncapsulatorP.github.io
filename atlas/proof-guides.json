@@ -1,0 +1,317 @@
+{
+  "logistic-vanishing-terms": {
+    "intro": "What disappears when the logistic rule takes four steps? Follow a pair of numbers and a turning arrow, then explore separate proofs about growth, limits and counting.",
+    "sections": {
+      "opening": {
+        "question": "What goes to zero at the two cycle points?",
+        "answer": "At the chosen setting, a number moves to its partner and back. After four steps, the graph of the change in the number has a horizontal tangent at each partner. The cycle’s average logarithmic growth rate is also zero.",
+        "limit": "A later proof checks whether nearby numbers move closer to the cycle."
+      },
+      "logistic-proof-picture": {
+        "question": "Why does the picture show both two steps and four?",
+        "answer": "Follow the dots first. A becomes B and B becomes A, so two moves complete the cycle. The arrow tracks the two slopes together in rescaled coordinates and needs four clockwise quarter-turns to point the same way again.",
+        "limit": "The last panel plots the change after four steps. Its tangent is flat at the marked point."
+      },
+      "reading-map": {
+        "question": "How do I tell which claims are proved?",
+        "answer": "Read each row with its conditions. For example, an average over three steps uses positions 0, 1 and 2, and an exact formula for those three steps says nothing by itself about an infinite run. The claim about independence of the Z values relies on a conjecture called complex Schanuel."
+      },
+      "logistic-cycle": {
+        "question": "Where do the two numbers come from?",
+        "answer": "Apply the rule twice and ask which numbers return to their starting value. For r above 3, removing the numbers that already stay put leaves two partners, about 0.440 and 0.850 when r is 1 + √6. At that setting their slopes multiply to −1, so a tiny offset reverses direction after two steps to first order.",
+        "limit": "The usual setting that keeps the whole unit interval inside itself also requires r at most 4."
+      },
+      "logistic-vanishing": {
+        "question": "Is the four-step slope zero or one?",
+        "answer": "At either cycle point the two-step slope is −1, so repeating those two steps gives a slope of +1. To measure the change, subtract the starting value, which also has slope +1. The slope of the change is therefore zero.",
+        "limit": "The paired matrix returns every vector after four applications. The nonlinear rule has no such general identity."
+      },
+      "six-maps": {
+        "question": "Can two ways of making six give different answers?",
+        "answer": "Try the input one half and keep only the part after the decimal point. Twice the square root of 3 gives about 0.464 after removing 3, while the square root of 6 gives about 0.449 after removing 2. Both rules stretch small distances on every smooth piece.",
+        "limit": "Where a rule jumps, an ordinary derivative fails. Any calculation there has to specify which side it uses."
+      },
+      "lyapunov-comparison": {
+        "question": "How do we measure the stretching over many steps?",
+        "answer": "Take the logarithm of the slope at each step and average those numbers. For each rule the logarithm is a straight-line function of the input on its smooth pieces, so its average depends only on that rule’s own average input. Both rates are positive.",
+        "limit": "The long-run comparison requires the two input averages to settle down. Using one half for both remains unjustified."
+      },
+      "dimensions-fragments": {
+        "question": "How can three and two give either five or six dimensions?",
+        "answer": "Listing three coordinates beside two more gives five slots. Pairing each of three basis vectors with each of two others gives six basis elements in a tensor product. Three complex coordinates also take six real numbers to describe, since each has a real and an imaginary part.",
+        "limit": "Equal sizes of infinite sets do not fix dimension. The four T labels and the proposed link between the cubic equation, Collatz steps and logistic cycle remain undefined."
+      },
+      "zeta-family": {
+        "question": "Why does a fraction appear in the exponent?",
+        "answer": "For any odd integer p of at least 3, subtracting one gives an even number, so Euler’s formula applies. At p = 3 the zeta value is π² divided by 6, and multiplying by π and dividing by 3 gives π³ divided by 18. The same method works for composite odd indices such as 9.",
+        "limit": "At p = 2 the formula calls for the divergent zeta series at 1. The further independence claim assumes complex Schanuel."
+      },
+      "schanuel-proof": {
+        "question": "Where does the conjecture enter?",
+        "answer": "Only the input iπ has an imaginary part, and the remaining inputs use distinct powers of π. Since π is transcendental, no nontrivial rational linear combination of these inputs is zero. Complex Schanuel would then force enough independent quantities to rule out every nonzero rational polynomial relation among π and the chosen Z values.",
+        "limit": "This conclusion is conditional. The input iπ is why the argument needs the complex version."
+      },
+      "mahler-remainder": {
+        "question": "How small is the leftover part?",
+        "answer": "The powers in the series go 1, 2, 4, 8 and keep doubling, so squaring the input shifts the list by one place. On the chosen sequence toward 1, subtract the step number and a fixed constant from the sum. The positive remainder is at most 1 divided by 1,024 at step 10, and its upper bound halves at each further step.",
+        "limit": "The constant belongs to this sequence. Whether the series at 1 divided by e is algebraic or transcendental remains open here."
+      },
+      "palindromes": {
+        "question": "How rare is a 40-symbol string that reads the same backwards?",
+        "answer": "Choose each symbol independently with four equally likely choices. The first 20 choices force the last 20 in reverse order, so the chance of matching is exactly 1 in 1,099,511,627,776. For an odd length the middle symbol can be anything.",
+        "limit": "If matching requires a complementary symbol and no symbol pairs with itself, an odd length becomes impossible. These counts give no chemical stability threshold."
+      },
+      "tower-convergence": {
+        "question": "Why do different starting heights settle on the same answer?",
+        "answer": "Choose any real base above 1 and start at a height of at least 1. With base 2 and starting height 1, the lower value is one half and the next upper value is the square root of 2. For any fixed allowed base, each complete round shrinks the gap between two upper values to at most 78.3% of its previous size.",
+        "limit": "All upper values enter the same bounded interval after one round, so this shrinking gives one limiting pair for each base."
+      },
+      "tower-envelope": {
+        "question": "Can two different bases give the same final height?",
+        "answer": "Yes. The key expression multiplies t by e raised to minus t, so it rises to a single peak at t = 1 and then falls toward zero. Every height strictly between 1 and the maximum, about 1.32110, occurs at exactly two bases, one on each side of the peak.",
+        "limit": "Only the base near 2.13175 attains the maximum. No finite base above 1 gives height 1 or exceeds the maximum."
+      },
+      "prime-polynomials": {
+        "question": "Why are there three ways to count 10 and then only two?",
+        "answer": "Multiplying the two prime lists adds their exponents, so the coefficient for 10 counts 3 + 7, 7 + 3 and 5 + 5. Ignoring order combines the first two and leaves 5 + 5 alone, giving two pairs. Negating the exponents in one list instead measures differences and lets us count gaps of two.",
+        "limit": "These finite counts leave the general Goldbach and twin-prime questions open."
+      },
+      "review-finding": {
+        "question": "What did the earlier review establish?",
+        "answer": "It checked the logistic slopes and paired matrix, convergence of the alternating tower, the maximum height and number of bases for each height, and the prime-pair counts. For example, the tower argument bounds how much two starting values move closer in every round, so it covers every allowed starting value.",
+        "limit": "The argument for attraction near the logistic cycle came later."
+      },
+      "sources": {
+        "question": "Which reference supports which step?",
+        "answer": "S1 supplies the logistic calculation, and S2 gives the tower and prime-counting arguments. S3 supplies Euler’s formula for the even zeta values. S4 states the complex Schanuel conjecture assumed in the independence argument.",
+        "limit": "The cited conjecture remains an assumption even though the steps that follow from it are written out."
+      }
+    },
+    "heading": "What does each argument establish?"
+  },
+  "proof-review-board": {
+    "intro": "The board checks the printed notation, states the assumptions behind 14 claims and points to their proofs. Its final two sections cover results added after the original review.",
+    "sections": {
+      "orientation": {
+        "question": "Where should I start?",
+        "answer": "For a symbol that looks wrong, start with the edition checks in A. For a mathematical claim, find its number in B and check the conditions before following the proof link in C. The later sections explain how the logistic attraction argument goes beyond the original slope calculation.",
+        "limit": "The review compared two complete editions. The exact excerpt seen by the earlier reviewer is unknown."
+      },
+      "audit-notation": {
+        "question": "Can copying a formula change its meaning?",
+        "answer": "Yes. The printed exponent is 2 raised to n, which gives 16 when n is 4. Copying the text can turn that into 2 times n, which gives 8 instead.",
+        "limit": "The derivative mark, the last index of each sum and the rounding symbols in the palindrome count were correct in the inspected editions."
+      },
+      "audit-source": {
+        "question": "Which other details survived the edition check?",
+        "answer": "Both complete editions show π, the complex input iπ, the lowercase coefficient c and the infinity symbol aleph-zero in the exponent. The prime-counting proof appears on page 14 in the earlier edition and page 15 in the illustrated edition.",
+        "limit": "The review could verify those pages without knowing which excerpt the earlier reader received."
+      },
+      "statements-1-4": {
+        "question": "How do four logistic claims follow from two slopes?",
+        "answer": "At r = 1 + √6 the two slopes on the cycle multiply to −1. That makes the average logarithmic growth rate zero, gives a four-step slope of +1 and leaves zero slope after subtracting the input. The same product makes the paired matrix reverse every vector after two applications and restore it after four.",
+        "limit": "The rescaled matrix acts as a quarter-turn. Attraction of nearby points needs the later cubic calculation."
+      },
+      "statements-5-8": {
+        "question": "Why do the definitions matter so much here?",
+        "answer": "Each fractional rule uses its own sequence of inputs, and three directions paired with two give six possible pairs while listing them side by side gives five coordinates. Even the odd Collatz step from 5 can end at 16, 8 or 1 depending on how many divisions by two are included. In the zeta calculation the crucial condition is an odd index of at least 3, so 9 works too.",
+        "limit": "Infinite-time averages require convergence. The proposed connections involving the T labels remain open."
+      },
+      "statements-9-11": {
+        "question": "Which of these three claims needs a conjecture?",
+        "answer": "Ruling out polynomial relations among π and the selected Z values assumes complex Schanuel. The series remainder follows from bounding a sum whose terms shrink, and the palindrome probability comes from counting forced matches. With five independent, equally likely binary symbols, two matches are forced, so the probability is one in four.",
+        "limit": "The remainder bound uses the specified sequence of inputs. The probability here uses ordinary reversal."
+      },
+      "statements-12-14": {
+        "question": "Can every base have one answer while a height has two bases?",
+        "answer": "Yes. Fix a real base above 1 and every allowed starting height converges to one upper value. Reverse the question and a target such as 1.2 occurs on both sides of the peak, while the maximum occurs only once.",
+        "limit": "The separate prime result counts pairs in finite lists by adding or subtracting exponents."
+      },
+      "final-board": {
+        "question": "How should I read the verdicts?",
+        "answer": "Follow the link for a claim back to its precise statement. For example, the prime calculation counts pairs up to a cutoff, and the fractional rules give exact averages for a specified number of steps. A universal statement about primes or a limit over infinitely many steps needs more evidence.",
+        "limit": "The verdict on Z values preserves the assumption of complex Schanuel."
+      },
+      "later-cubic": {
+        "question": "Why do nearby points move closer even with a four-step slope of one?",
+        "answer": "For a sufficiently small offset, the first correction after four steps is a negative constant times the cube of the offset. It pushes a positive offset down and a negative one up without crossing the cycle point. Far into the run, quadrupling the number of four-step rounds roughly halves the remaining distance.",
+        "limit": "This is a local result at either cycle point for r = 1 + √6."
+      },
+      "later-connections": {
+        "question": "Which connections have actually been proved?",
+        "answer": "The series remainder and the zeta tail shrink at the same leading rate, meaning their ratio tends to one. In a separate model on a cylinder, a point near the central circle rotates by the prescribed angle while its distance from the circle tends to zero.",
+        "limit": "A shared dynamical rule for the two tails, a full equivalence with the Hopf model and a physical brane interpretation remain open."
+      }
+    },
+    "heading": "Which claims hold, and when?"
+  },
+  "alternating-towers": {
+    "intro": "Two values take turns setting each other’s exponent. Every real base above 1 produces one limiting pair, and distinct bases can produce the same upper value.",
+    "sections": {
+      "alternating-towers-orientation": {
+        "question": "What counts as a round of this tower?",
+        "answer": "Begin with an upper value of at least 1. Raise the base to the negative of that value, then use the result as the next positive exponent of the same base. The first output is below 1 and the second is above 1.",
+        "limit": "The proof covers this particular alternating rule."
+      },
+      "tower-convergence": {
+        "question": "Why do different starting heights settle on the same answer?",
+        "answer": "Choose any real base above 1 and start at a height of at least 1. With base 2 and starting height 1, the lower value is one half and the next upper value is the square root of 2. For any fixed allowed base, each complete round shrinks the gap between two upper values to at most 78.3% of its previous size.",
+        "limit": "All upper values enter the same bounded interval after one round, so this shrinking gives one limiting pair for each base."
+      },
+      "tower-envelope": {
+        "question": "Can two different bases give the same final height?",
+        "answer": "Yes. The key expression multiplies t by e raised to minus t, so it rises to a single peak at t = 1 and then falls toward zero. Every height strictly between 1 and the maximum, about 1.32110, occurs at exactly two bases, one on each side of the peak.",
+        "limit": "Only the base near 2.13175 attains the maximum. No finite base above 1 gives height 1 or exceeds the maximum."
+      }
+    },
+    "heading": "The argument in plain English"
+  },
+  "dimensions-and-fragments": {
+    "intro": "Count coordinates, pairs of directions or elements of a set and you get answers to different questions. The recovered notes also contain several expressions whose intended connection remains open.",
+    "sections": {
+      "dimensions-and-fragments-orientation": {
+        "question": "Why does the choice of a Collatz step matter?",
+        "answer": "Start with 5. Multiplying by 3 and adding 1 gives 16, dividing once gives 8, and removing every factor of 2 from 16 gives 1. All three results describe familiar stopping points in the same calculation.",
+        "limit": "The notes give no rule connecting these steps to the three cube roots of 1 or to the four T labels."
+      },
+      "dimensions-fragments": {
+        "question": "How can three and two give either five or six dimensions?",
+        "answer": "Listing three coordinates beside two more gives five slots. Pairing each of three basis vectors with each of two others gives six basis elements in a tensor product. Three complex coordinates also take six real numbers to describe, since each has a real and an imaginary part.",
+        "limit": "Equal sizes of infinite sets do not fix dimension. The four T labels and the proposed link between the cubic equation, Collatz steps and logistic cycle remain undefined."
+      }
+    },
+    "heading": "The argument in plain English"
+  },
+  "dyadic-remainder": {
+    "intro": "A series with powers that double at each step grows as the input approaches 1. Along one chosen sequence, the error after removing its main growth has a simple upper bound.",
+    "sections": {
+      "dyadic-remainder-orientation": {
+        "question": "Why choose this route toward 1?",
+        "answer": "Begin at 1 divided by e and take a square root at every step. Squaring the new input takes you back one step, exactly the operation that shifts the series by one term. That match lets us isolate and bound what remains.",
+        "limit": "A later proof shows that the ratio of this remainder to the zeta tail tends to one. A common underlying rule remains unproved."
+      },
+      "mahler-remainder": {
+        "question": "How small is the leftover part?",
+        "answer": "The powers in the series go 1, 2, 4, 8 and keep doubling, so squaring the input shifts the list by one place. On the chosen sequence toward 1, subtract the step number and a fixed constant from the sum. The positive remainder is at most 1 divided by 1,024 at step 10, and its upper bound halves at each further step.",
+        "limit": "The constant belongs to this sequence. Whether the series at 1 divided by e is algebraic or transcendental remains open here."
+      }
+    },
+    "heading": "The argument in plain English"
+  },
+  "fractional-exponential-maps": {
+    "intro": "Two formulas that both give six at exponent 1 behave differently for smaller exponents. Keeping just the fractional part makes the difference easy to see.",
+    "sections": {
+      "fractional-exponential-maps-orientation": {
+        "question": "What happens when the output becomes the next input?",
+        "answer": "Start with a number from zero up to, but excluding, one. Apply each rule separately, drop the whole-number part and feed the remainder back into the same rule. As the two lists develop, each one supplies its own average for measuring expansion.",
+        "limit": "A comparison over infinitely many steps needs a separate argument that the averages converge."
+      },
+      "six-maps": {
+        "question": "Can two ways of making six give different answers?",
+        "answer": "Try the input one half and keep only the part after the decimal point. Twice the square root of 3 gives about 0.464 after removing 3, while the square root of 6 gives about 0.449 after removing 2. Both rules stretch small distances on every smooth piece.",
+        "limit": "Where a rule jumps, an ordinary derivative fails. Any calculation there has to specify which side it uses."
+      },
+      "lyapunov-comparison": {
+        "question": "How do we measure the stretching over many steps?",
+        "answer": "Take the logarithm of the slope at each step and average those numbers. For each rule the logarithm is a straight-line function of the input on its smooth pieces, so its average depends only on that rule’s own average input. Both rates are positive.",
+        "limit": "The long-run comparison requires the two input averages to settle down. Using one half for both remains unjustified."
+      }
+    },
+    "heading": "The argument in plain English"
+  },
+  "logistic-quarter-turn": {
+    "intro": "Two numbers swap places under the logistic rule. Their slopes also define a separate motion in which an arrow returns to its starting direction in four turns.",
+    "sections": {
+      "logistic-quarter-turn-orientation": {
+        "question": "What should I follow through the proof?",
+        "answer": "Track the number first, then a tiny change to that number. At r = 1 + √6 the number returns after two steps and the small change has its direction reversed to first order. The matrix packages the two slopes so that a change of scale reveals a quarter-turn.",
+        "limit": "The later cubic calculation explains why nearby numbers actually move closer."
+      },
+      "logistic-proof-picture": {
+        "question": "Why does the picture show both two steps and four?",
+        "answer": "Follow the dots first. A becomes B and B becomes A, so two moves complete the cycle. The arrow tracks the two slopes together in rescaled coordinates and needs four clockwise quarter-turns to point the same way again.",
+        "limit": "The last panel plots the change after four steps. Its tangent is flat at the marked point."
+      },
+      "logistic-cycle": {
+        "question": "Where do the two numbers come from?",
+        "answer": "Apply the rule twice and ask which numbers return to their starting value. For r above 3, removing the numbers that already stay put leaves two partners, about 0.440 and 0.850 when r is 1 + √6. At that setting their slopes multiply to −1, so a tiny offset reverses direction after two steps to first order.",
+        "limit": "The usual setting that keeps the whole unit interval inside itself also requires r at most 4."
+      },
+      "logistic-vanishing": {
+        "question": "Is the four-step slope zero or one?",
+        "answer": "At either cycle point the two-step slope is −1, so repeating those two steps gives a slope of +1. To measure the change, subtract the starting value, which also has slope +1. The slope of the change is therefore zero.",
+        "limit": "The paired matrix returns every vector after four applications. The nonlinear rule has no such general identity."
+      }
+    },
+    "heading": "The argument in plain English"
+  },
+  "palindrome-counting": {
+    "intro": "A palindrome reads the same in both directions. Counting the positions you can choose freely gives its exact probability when every symbol is independent and equally likely.",
+    "sections": {
+      "palindrome-counting-orientation": {
+        "question": "Which letters are free to choose?",
+        "answer": "In a five-letter palindrome, choosing A, B and C at the start forces B and A at the end, giving ABCBA. There are just two matches to make, because the middle letter matches itself.",
+        "limit": "The waiting-time calculation assumes fresh, independent whole strings. Overlapping windows can share letters."
+      },
+      "palindromes": {
+        "question": "How rare is a 40-symbol string that reads the same backwards?",
+        "answer": "Choose each symbol independently with four equally likely choices. The first 20 choices force the last 20 in reverse order, so the chance of matching is exactly 1 in 1,099,511,627,776. For an odd length the middle symbol can be anything.",
+        "limit": "If matching requires a complementary symbol and no symbol pairs with itself, an odd length becomes impossible. These counts give no chemical stability threshold."
+      }
+    },
+    "heading": "The argument in plain English"
+  },
+  "prime-polynomial-counts": {
+    "intro": "A short list of primes can answer two counting questions. Which pairs add up to a target, and which lie two apart?",
+    "sections": {
+      "prime-polynomial-counts-orientation": {
+        "question": "How can a polynomial keep track of primes?",
+        "answer": "Give each prime its own power of the same variable. Multiplication adds exponents, so a term for 3 times a term for 7 contributes once to the count for 10. If several products give 10, their contributions add up.",
+        "limit": "The lists stop at stated cutoffs. A claim about infinitely many pairs needs a further argument."
+      },
+      "prime-polynomials": {
+        "question": "Why are there three ways to count 10 and then only two?",
+        "answer": "Multiplying the two prime lists adds their exponents, so the coefficient for 10 counts 3 + 7, 7 + 3 and 5 + 5. Ignoring order combines the first two and leaves 5 + 5 alone, giving two pairs. Negating the exponents in one list instead measures differences and lets us count gaps of two.",
+        "limit": "These finite counts leave the general Goldbach and twin-prime questions open."
+      }
+    },
+    "heading": "The argument in plain English"
+  },
+  "proof-review": {
+    "intro": "This review traces four results to the arguments that establish them. It separates the calculations in the earlier collection from the later proof of attraction.",
+    "sections": {
+      "proof-review-orientation": {
+        "question": "How can I check the scope of a proof?",
+        "answer": "Look for the objects the claim names and the range of values it covers. For instance, the quarter-turn calculation applies to a matrix built from two slopes, while the statement about the original logistic rule concerns the derivative at two particular numbers.",
+        "limit": "The linked board records the editions checked and the later extensions."
+      },
+      "review-finding": {
+        "question": "What did the earlier review establish?",
+        "answer": "It checked the logistic slopes and paired matrix, convergence of the alternating tower, the maximum height and number of bases for each height, and the prime-pair counts. For example, the tower argument bounds how much two starting values move closer in every round, so it covers every allowed starting value.",
+        "limit": "The argument for attraction near the logistic cycle came later."
+      }
+    },
+    "heading": "What did the review settle?"
+  },
+  "schanuel-zeta-family": {
+    "intro": "Euler’s formula simplifies every member of this family at odd indices from 3 onward. The stronger claim about relations between the values depends on an open conjecture.",
+    "sections": {
+      "schanuel-zeta-family-orientation": {
+        "question": "What would algebraic independence mean here?",
+        "answer": "Choose a finite list of distinct odd indices starting at 3 or higher. If complex Schanuel holds, no nonzero polynomial with rational coefficients can give zero when its variables are replaced by π and those Z values.",
+        "limit": "The simpler calculation that rewrites each exponent as a rational multiple of a power of π stands on its own."
+      },
+      "zeta-family": {
+        "question": "Why does a fraction appear in the exponent?",
+        "answer": "For any odd integer p of at least 3, subtracting one gives an even number, so Euler’s formula applies. At p = 3 the zeta value is π² divided by 6, and multiplying by π and dividing by 3 gives π³ divided by 18. The same method works for composite odd indices such as 9.",
+        "limit": "At p = 2 the formula calls for the divergent zeta series at 1. The further independence claim assumes complex Schanuel."
+      },
+      "schanuel-proof": {
+        "question": "Where does the conjecture enter?",
+        "answer": "Only the input iπ has an imaginary part, and the remaining inputs use distinct powers of π. Since π is transcendental, no nontrivial rational linear combination of these inputs is zero. Complex Schanuel would then force enough independent quantities to rule out every nonzero rational polynomial relation among π and the chosen Z values.",
+        "limit": "This conclusion is conditional. The input iπ is why the argument needs the complex version."
+      }
+    },
+    "heading": "Which step needs a conjecture?"
+  }
+}

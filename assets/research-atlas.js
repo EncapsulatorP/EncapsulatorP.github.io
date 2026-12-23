@@ -2,6 +2,8 @@
   'use strict';
   var root = document.querySelector('[data-page="atlas"]');
   if (!root) return;
+  var atlasURL = new URL('../atlas/', document.currentScript.src);
+  var guides = window.ATLAS_GUIDES || {};
   var data = window.ENCAPSULATOR_ATLAS || { entries: [] };
   var entries = Array.isArray(data.entries) ? data.entries : [];
   var statusNames = {
@@ -67,6 +69,13 @@
     var title = node('h4', '', entry.title);
     title.id = article.id + '-title';
     body.append(title);
+    var guide = guides[entry.id];
+    if (guide) {
+      var explanation = node('div', 'at-reading-guide');
+      explanation.append(node('strong', '', guide.question), node('p', 'at-detail-paragraph', guide.answer),
+                         node('p', 'at-origin', guide.limit));
+      body.append(explanation);
+    }
     var fullFormula = Array.isArray(entry.formula) ? entry.formula.join('\n') : String(entry.formula || '');
     var keyFormula = typeof entry.keyFormula === 'string' ? entry.keyFormula : fullFormula.split('\n')[0];
     if (keyFormula) body.append(node('div', 'at-formula', keyFormula));
@@ -103,10 +112,10 @@
     permalink.href = '#atlas?entry=' + encodeURIComponent(entry.id);
     detail.append(permalink);
     var reader = node('a', 'at-entry-permalink', 'Read with Zyntalic reveal · export GIF ↗');
-    reader.href = 'atlas/entries/' + encodeURIComponent(entry.id) + '.html';
-    detail.append(reader);
+    reader.href = new URL('entries/' + encodeURIComponent(entry.id) + '.html', atlasURL).href;
+    body.append(reader);
     body.append(detail); article.append(body);
-    var haystack = normal([entry.title, entry.family, entry.summary, entry.formula, entry.why, entry.detail, entry.next, entry.origin].flat().join(' '));
+    var haystack = normal([entry.title, entry.family, entry.summary, entry.formula, entry.why, entry.detail, entry.next, entry.origin, guide && guide.question, guide && guide.answer].flat().join(' '));
     cards.set(entry.id, { article: article, detail: detail, haystack: haystack, entry: entry });
     return article;
   }

@@ -51,17 +51,33 @@
     filter.parentElement.hidden = false;
     var items = Array.from(document.querySelectorAll('[data-contents-item]'));
     var empty = document.getElementById('contents-empty');
-    filter.addEventListener('input', function () {
-      var fullIndex = document.querySelector('.atlas-full-index');
-      if (fullIndex && filter.value.trim()) fullIndex.open = true;
+    var exact = document.getElementById('exact-filter');
+    var count = document.getElementById('contents-count');
+    var fullIndex = document.querySelector('.atlas-full-index');
+    var onlyExact = false;
+    function updateIndex() {
+      if (fullIndex) fullIndex.open = true;
       var terms = filter.value.normalize('NFKD').toLowerCase().trim().split(/\s+/).filter(Boolean);
       var visible = 0;
       items.forEach(function (item) {
-        var matches = terms.every(function (term) { return item.dataset.search.normalize('NFKD').includes(term); });
+        var matches = (!onlyExact || item.dataset.status === 'exact') && terms.every(function (term) { return item.dataset.search.normalize('NFKD').includes(term); });
         item.hidden = !matches;
         if (matches) visible++;
       });
       if (empty) empty.hidden = visible !== 0;
-    });
+      if (count) count.textContent = visible + ' of ' + items.length + ' entries';
+    }
+    filter.addEventListener('input', updateIndex);
+    if (exact) {
+      var label = exact.textContent;
+      exact.hidden = false;
+      exact.addEventListener('click', function () {
+        onlyExact = !onlyExact;
+        exact.textContent = onlyExact ? 'Include other entries' : label;
+        exact.setAttribute('aria-pressed', String(onlyExact));
+        updateIndex();
+        exact.scrollIntoView({block: 'start'});
+      });
+    }
   }
 }());
