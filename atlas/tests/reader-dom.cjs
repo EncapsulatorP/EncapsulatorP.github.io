@@ -49,6 +49,7 @@ function runDomChecks(A,treasurePassages,trapPassage){
  for(const observe of [true,false]){
   d=makeDom();d.install();
   d.doc.addEventListener=d.win.addEventListener;
+  let scrolls=0;d.root.scrollIntoView=()=>scrolls++;
   if(!observe)delete d.win.IntersectionObserver;
   const paragraphs=selected.map(p=>d.paragraph(p.id,p.english));
   for(let i=0;i<25;i++)d.paragraph('extra-'+i,'Proof step '+i);
@@ -60,8 +61,18 @@ function runDomChecks(A,treasurePassages,trapPassage){
   d.intersect(paragraphs[0]);d.advance(1500);
   assert.equal(d.pending(),0);assert.equal(d.visibleBlock(paragraphs[1]),selected[1].english);
   const play=d.tools.querySelector('[data-reader-action="play"]');
+  assert.equal(d.tools.dataset.readingMode,'plain');
   assert.equal(play.textContent,'Play Zyntalic reveal');play.click();
+  assert.equal(scrolls,1);assert.equal(d.tools.dataset.readingMode,'reveal');
   assert.equal(d.pending(),1);assert.equal(d.visibleBlock(paragraphs[0]),selected[0].zyntalic);
+  d.advance(1100);play.click();const frozen=d.visibleBlock(paragraphs[0]);
+  d.advance(1000);assert.equal(d.visibleBlock(paragraphs[0]),frozen);
+  play.click();assert.equal(scrolls,1);d.advance(8000);
+  assert.equal(d.visibleBlock(paragraphs[0]),selected[0].english);
+  d.tools.querySelector('[data-reader-action="replay"]').click();
+  assert.equal(d.visibleBlock(paragraphs[0]),selected[0].zyntalic);
+  d.fire('hashchange');assert.equal(a.snapshot().masked,0);assert.equal(d.tools.dataset.readingMode,'plain');
+  play.click();
   d.advance(1300);d.doc.hidden=true;d.fire('visibilitychange');
   assert.equal(d.pending(),0);assert.equal(a.snapshot().masked,0);assert(a.snapshot().plain);
   assert.equal(equation.style.opacity,'');assert.equal(equation.style.clipPath,'');
@@ -70,7 +81,7 @@ function runDomChecks(A,treasurePassages,trapPassage){
   a.replay();d.tools.querySelector('[data-reader-action="plain"]').click();
   assert.equal(a.snapshot().masked,0);assert.equal(d.pending(),0);a.destroy();
  }
- record('English-first proofs keep offscreen text and math visible, with optional playback and tab recovery');
+ record('English proofs unveil on demand, pause, resume and replay, then restore on navigation or tab change');
  delete global.document;delete global.window;return checks;
 }
 module.exports={runDomChecks};

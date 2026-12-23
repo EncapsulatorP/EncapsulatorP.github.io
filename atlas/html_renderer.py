@@ -523,7 +523,8 @@ def render_document(source: Path, output: Path, *, status: str | None = None,
     prepaint = REVEAL_PREPAINT
     subtitle = data.get("subtitle")
     heading_attrs = "data-reader-reveal"
-    guide_html = contents_html = ""
+    toolbar = '<div id="reader-tools" class="reader-toolbar reader-tools" data-reader-chrome aria-label="Reading and export controls"></div>'
+    fallback = '<noscript><p>The complete English text and formulas below are available without JavaScript.</p></noscript>'
     if guide:
         config["startPlain"] = True
         prepaint = ""
@@ -534,11 +535,13 @@ def render_document(source: Path, output: Path, *, status: str | None = None,
         css += "?v=guide-1"
         status_label = guide["label"]
         subtitle = description = guide["intro"]
-        guide_html = reading_guide(guide, ids) + "\n"
+        # Keep playback controls outside the header so they can follow long proofs.
+        reader_top = "\n".join(("</header>", toolbar, fallback, reading_guide(guide, ids)))
     else:
         toc = "".join(f'<li><a href="#{esc(page["id"])}">{html.escape(page["title"])}</a></li>' for page in pages)
         contents_html = (f'<details class="reader-contents" data-reader-reveal><summary>Contents · {len(pages)} sections</summary>'
                          f'<ol>{toc}</ol></details>')
+        reader_top = "\n".join((toolbar, fallback, contents_html, "</header>"))
     output.write_text(f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="{esc(description)}">
@@ -558,10 +561,7 @@ def render_document(source: Path, output: Path, *, status: str | None = None,
 {('<p class="reader-subtitle">' + html.escape(subtitle) + '</p>') if subtitle else ''}
 <p class="reader-byline">{html.escape(byline)}</p>{note_html}
 </div>
-{guide_html}<div id="reader-tools" class="reader-toolbar reader-tools" data-reader-chrome aria-label="Reading and export controls"></div>
-<noscript><p>The complete English text and formulas below are available without JavaScript.</p></noscript>
-{contents_html}
-</header>
+{reader_top}
 <main id="reader-content" class="reader-content reader-document" data-source-document="{esc(source_rel)}">
 {complete_sections}
 </main><footer class="reader-footer"><p data-reader-chrome><a href="{esc(relative_url(source, output))}">Structured source</a>{md_link}</p>

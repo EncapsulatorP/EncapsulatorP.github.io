@@ -330,7 +330,8 @@
     const trapTargets=singleKind==='trap'?(spec.trapSelector?Array.from(root.querySelectorAll(spec.trapSelector)):records.map(r=>r.el)):[];
     function trapState(ms,forcePlain=false){if(singleKind!=='trap')return;const fade=forcePlain?0:smooth((ms-transitionEnd-600)/700),done=fade>=1;for(const el of trapTargets){const host=byElement.get(el)?.shell||el;host.style.opacity=String(1-fade);host.hidden=done;el.hidden=done}returnPanel.hidden=!done;if(correction){correction.hidden=false;if(done&&correction.tagName==='DETAILS')correction.open=true}}
     function setStateLabel(){
-      stateLabel.textContent=plainMode?'English reading':lazy?'Reveals as passages enter view':playing?'Text unveiling':'Paused';
+      stateLabel.textContent=plainMode?'English reading':!playing?'Paused':lazy?'Reveals as passages enter view':'Text unveiling';
+      if(startPlain)tools.dataset.readingMode=plainMode?'plain':'reveal';
       tools.querySelectorAll('[data-reader-action="play"]').forEach(b=>{
         b.textContent=playing?'Pause':startPlain&&plainMode?'Play Zyntalic reveal':'Play';
         if(startPlain)b.hidden=media.matches;
@@ -362,7 +363,14 @@
       finally{exportController=null;tools.querySelectorAll('[data-reader-action="gif"]').forEach(b=>b.disabled=false);tools.querySelectorAll('[data-reader-action="cancel-gif"]').forEach(b=>b.hidden=true)}
     }
     function cancelExport(){exportController?.abort()}
-    const handlers={play:()=>playing?stop():play(),pause:stop,replay,plain,gif:()=>exportCurrent().catch(()=>{}),'cancel-gif':cancelExport};
+    function togglePlayback(){
+      if(playing)return stop();
+      const starting=startPlain&&plainMode&&!media.matches;
+      play();
+      // The linked guide can fill several screens. Start where the moving text is.
+      if(starting)root.scrollIntoView({block:'start'});
+    }
+    const handlers={play:togglePlayback,pause:stop,replay,plain,gif:()=>exportCurrent().catch(()=>{}),'cancel-gif':cancelExport};
     tools.querySelectorAll('[data-reader-action]').forEach(b=>b.addEventListener('click',()=>handlers[b.dataset.readerAction]?.()));
     // Opt-in readers keep the original HTML untouched until a reader requests playback.
     if(!plainMode)for(const r of records)renderRecord(r,0,0);
@@ -373,8 +381,10 @@
     }else if(records.length){if(lazy)records.forEach(r=>visible.add(r));if(plainMode)plain();else replay()}
     let printState=null;const beforePrint=()=>{printState={playing,elapsed,plain:plainMode};plain()},afterPrint=()=>{if(!printState)return;const s=printState;printState=null;if(s.plain)return;if(lazy){replay();if(!s.playing)stop()}else{renderAt(s.elapsed);if(s.playing)play()}};
     win.addEventListener('beforeprint',beforePrint);win.addEventListener('afterprint',afterPrint);media.addEventListener?.('change',()=>{if(media.matches)plain();else if(startPlain)setStateLabel()});
-    doc.addEventListener('visibilitychange',()=>{if(doc.hidden&&!destroyed){if(startPlain)plain();else stop()}});setStateLabel();
-    const instance={config:spec,play,pause:stop,replay,plain,renderAt,snapshot,exportGif:exportCurrent,cancelExport,get durationMs(){return durationMs},destroy(){plain();cancelExport();observer?.disconnect();destroyed=true;win.removeEventListener('beforeprint',beforePrint);win.removeEventListener('afterprint',afterPrint);for(const r of records)if(r.shell?.parentNode){r.shell.parentNode.insertBefore(r.el,r.shell);r.shell.remove()}if(createdTools)tools.remove();delete root.__atlasReveal}};
+    const showSource=()=>{if(!destroyed&&!plainMode)plain()};
+    if(startPlain)win.addEventListener('hashchange',showSource);
+    doc.addEventListener('visibilitychange',()=>{if(doc.hidden&&!destroyed){if(startPlain)showSource();else stop()}});setStateLabel();
+    const instance={config:spec,play,pause:stop,replay,plain,renderAt,snapshot,exportGif:exportCurrent,cancelExport,get durationMs(){return durationMs},destroy(){plain();cancelExport();observer?.disconnect();destroyed=true;if(startPlain)win.removeEventListener('hashchange',showSource);win.removeEventListener('beforeprint',beforePrint);win.removeEventListener('afterprint',afterPrint);for(const r of records)if(r.shell?.parentNode){r.shell.parentNode.insertBefore(r.el,r.shell);r.shell.remove()}if(createdTools)tools.remove();delete root.__atlasReveal}};
     root.__atlasReveal=instance;return instance;
   };
   if(typeof document!=='undefined'){
