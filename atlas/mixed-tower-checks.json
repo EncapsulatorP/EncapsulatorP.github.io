@@ -1,0 +1,291 @@
+{
+  "edition": "2026-12-23",
+  "method": "standard library, double precision; diagnostics, not interval certificates",
+  "threshold": {
+    "P_star": 2.902812082307,
+    "lambda_star": 0.707106781187,
+    "scaled_width_limit": 0.9890730646,
+    "stationary_word": [
+      {
+        "pairs": 100,
+        "width": 0.09632334,
+        "scaled": 0.963233397,
+        "gap_to_limit": 0.02584
+      },
+      {
+        "pairs": 1000,
+        "width": 0.031168876,
+        "scaled": 0.985646405,
+        "gap_to_limit": 0.003427
+      },
+      {
+        "pairs": 10000,
+        "width": 0.009886522,
+        "scaled": 0.988652195,
+        "gap_to_limit": 0.000421
+      },
+      {
+        "pairs": 100000,
+        "width": 0.003127566,
+        "scaled": 0.98902327,
+        "gap_to_limit": 5e-05
+      }
+    ]
+  },
+  "stationarity": {
+    "profiles": 40,
+    "largest_equation_6_residual": 6.85e-12,
+    "largest_relative_orbit_error": 6.85e-12
+  },
+  "supremum_search": {
+    "profiles": [
+      {
+        "pairs": 3,
+        "formula_log_R": -1.93831502,
+        "search_log_R": -1.93831502
+      },
+      {
+        "pairs": 3,
+        "formula_log_R": -2.63396525,
+        "search_log_R": -2.63396525
+      },
+      {
+        "pairs": 1,
+        "formula_log_R": -0.88789728,
+        "search_log_R": -0.88789728
+      },
+      {
+        "pairs": 1,
+        "formula_log_R": -2.70019478,
+        "search_log_R": -2.70019478
+      },
+      {
+        "pairs": 2,
+        "formula_log_R": 0.04211359,
+        "search_log_R": 0.04211359
+      },
+      {
+        "pairs": 2,
+        "formula_log_R": -2.10465107,
+        "search_log_R": -2.10465107
+      },
+      {
+        "pairs": 2,
+        "formula_log_R": -2.30282759,
+        "search_log_R": -2.30282759
+      },
+      {
+        "pairs": 3,
+        "formula_log_R": -0.25524823,
+        "search_log_R": -0.25524823
+      }
+    ],
+    "largest_search_minus_formula": -4.3e-15
+  },
+  "oscillation": {
+    "h0": 2.3431457505,
+    "alternating": [
+      {
+        "alpha": 0,
+        "beta": 1,
+        "predicted": 1.41421,
+        "doubling": {
+          "128": 1.41047,
+          "2048": 1.41398,
+          "32768": 1.4142
+        }
+      },
+      {
+        "alpha": 1,
+        "beta": 1,
+        "predicted": 0.98744,
+        "doubling": {
+          "128": 0.96887,
+          "2048": 0.98337,
+          "32768": 0.98646
+        }
+      },
+      {
+        "alpha": 1,
+        "beta": 1.00888,
+        "predicted": 1.0,
+        "doubling": {
+          "128": 0.98139,
+          "2048": 0.99593,
+          "32768": 0.99902
+        }
+      },
+      {
+        "alpha": 2,
+        "beta": 1,
+        "predicted": -0.29289,
+        "doubling": {
+          "128": -0.31532,
+          "2048": -0.30008,
+          "32768": -0.29479
+        }
+      }
+    ],
+    "frequency": [
+      {
+        "theta": "pi/2",
+        "alpha": 1,
+        "beta": 1,
+        "symbol": 5.17157,
+        "predicted": 1.31753,
+        "log_R_minus_half_gamma_log_n": [
+          -0.3712,
+          -0.3754,
+          -0.3774,
+          -0.3785
+        ],
+        "band_width": 0.0073
+      },
+      {
+        "theta": "2pi/3",
+        "alpha": 1.5,
+        "beta": 1,
+        "symbol": 3.75736,
+        "predicted": 1.1148,
+        "log_R_minus_half_gamma_log_n": [
+          -0.519,
+          -0.5218,
+          -0.5232,
+          -0.5239
+        ],
+        "band_width": 0.005
+      },
+      {
+        "theta": "1 rad",
+        "alpha": 2,
+        "beta": 1,
+        "symbol": 6.69978,
+        "predicted": 1.1157,
+        "log_R_minus_half_gamma_log_n": [
+          -0.5283,
+          -0.5438,
+          -0.5474,
+          -0.5361
+        ],
+        "band_width": 0.0191
+      },
+      {
+        "theta": "2.5 rad",
+        "alpha": 2,
+        "beta": 1,
+        "symbol": 2.9056,
+        "predicted": 0.72589,
+        "log_R_minus_half_gamma_log_n": [
+          -0.5652,
+          -0.5603,
+          -0.5523,
+          -0.5544
+        ],
+        "band_width": 0.0128
+      },
+      {
+        "theta": "pi/2, critical",
+        "alpha": 2,
+        "beta": 0.98057,
+        "symbol": 5.17157,
+        "predicted": 1.0,
+        "log_R_minus_half_gamma_log_n": [
+          -0.6278,
+          -0.6358,
+          -0.6399,
+          -0.6419
+        ],
+        "band_width": 0.0141
+      }
+    ]
+  },
+  "constructed_widths": {
+    "rows": [
+      {
+        "family": "critical cap",
+        "pairs": 25,
+        "width": 0.093508,
+        "width_times_sqrt_B": 0.6819
+      },
+      {
+        "family": "critical cap",
+        "pairs": 100,
+        "width": 0.048548,
+        "width_times_sqrt_B": 0.7031
+      },
+      {
+        "family": "critical cap",
+        "pairs": 400,
+        "width": 0.024583,
+        "width_times_sqrt_B": 0.7108
+      },
+      {
+        "family": "1/i",
+        "pairs": 25,
+        "width": 0.365489,
+        "width_times_sqrt_B": 0.6503
+      },
+      {
+        "family": "1/i",
+        "pairs": 100,
+        "width": 0.397819,
+        "width_times_sqrt_B": 0.7428
+      },
+      {
+        "family": "1/i",
+        "pairs": 400,
+        "width": 0.388648,
+        "width_times_sqrt_B": 0.7446
+      },
+      {
+        "family": "1/i + (-1)^i/sqrt(i)",
+        "pairs": 25,
+        "width": 0.188196,
+        "width_times_sqrt_B": 0.5482
+      },
+      {
+        "family": "1/i + (-1)^i/sqrt(i)",
+        "pairs": 100,
+        "width": 0.207657,
+        "width_times_sqrt_B": 0.7045
+      },
+      {
+        "family": "1/i + (-1)^i/sqrt(i)",
+        "pairs": 400,
+        "width": 0.184427,
+        "width_times_sqrt_B": 0.7057
+      },
+      {
+        "family": "1/i + 2(-1)^i/sqrt(i)",
+        "pairs": 25,
+        "width": 0.049298,
+        "width_times_sqrt_B": 0.559
+      },
+      {
+        "family": "1/i + 2(-1)^i/sqrt(i)",
+        "pairs": 100,
+        "width": 0.026736,
+        "width_times_sqrt_B": 0.6839
+      },
+      {
+        "family": "1/i + 2(-1)^i/sqrt(i)",
+        "pairs": 400,
+        "width": 0.011521,
+        "width_times_sqrt_B": 0.7041
+      }
+    ],
+    "ratio_range": [
+      0.5482,
+      0.7446
+    ]
+  },
+  "fixed_pair_example": {
+    "fixed_point": "e",
+    "multiplier": -2.0,
+    "iterates_49_50": [
+      34.48088,
+      1.0
+    ]
+  },
+  "status": "all checks passed"
+}
