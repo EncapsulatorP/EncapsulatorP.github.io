@@ -64,7 +64,12 @@
         item.hidden = !matches;
         if (matches) visible++;
       });
-      if (empty) empty.hidden = visible !== 0;
+      if (empty) {
+        empty.hidden = visible !== 0;
+        if (!visible) empty.textContent = onlyExact
+          ? 'No exact results match. Change the search or include other entries.'
+          : 'No matching entries. Clear the search to see all ' + items.length + '.';
+      }
       if (count) count.textContent = visible + ' of ' + items.length + ' entries';
     }
     filter.addEventListener('input', updateIndex);
