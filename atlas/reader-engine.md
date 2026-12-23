@@ -44,7 +44,9 @@ Exact/proved prose reveals from authentic Zyntalic to its preserved English. Ded
 
 ## Before the first paint
 
-Generated readers add an immediate head script that sets `ar-reveal-pending`, except for reduced-motion readers. Inline head CSS hides `#reader-content` and `[data-reader-reveal]` until the runtime has installed every initial mask. The runtime then removes that class. A bounded watchdog restores the complete source if enhancement cannot initialize; without JavaScript the English source remains visible.
+Both editions of **Logistic collapse and vanishing terms** open in English. The proof generator reads `atlas/logistic-collapse-vanishing.guide.json` for their linked explanations, sets `startPlain` to true and omits the pending script and styles. **Play Zyntalic reveal** jumps to the proof and starts the animation. Its controls follow the reader as the proof scrolls. The title and guide remain readable. Switching tabs or following a new section link restores English. The original proof blocks, translation records and GIF remain the same.
+
+Readers with automatic playback add an immediate head script that sets `ar-reveal-pending`, except for reduced-motion readers. Inline head CSS hides `#reader-content` and `[data-reader-reveal]` until the runtime has installed every initial mask. The runtime then removes that class. A bounded watchdog restores the complete source if enhancement cannot initialize. Without JavaScript the English source remains visible.
 
 Use `data-reader-reveal` for document headings or captions outside the main content root, and `data-reader-chrome` for branding, scope indicators and navigation that remain readable. The originals are retained beneath presentation masks and remain available to assistive reading. Printing and **Read English** restore all original content immediately.
 

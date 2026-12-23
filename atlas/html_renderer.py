@@ -342,6 +342,25 @@ def is_credit(page_id: str, block: dict) -> bool:
             or bool(re.search(r"\[S\d+\]|source|reference|provenance|copyright|historical|edition", value, re.I)))
 
 
+def reading_guide(guide: dict, ids: list[str]) -> str:
+    """Link the short answers to the complete, unchanged source sections."""
+    if set(guide["sections"]) != set(ids):
+        raise ValueError("Reading guide and proof section IDs differ")
+    rows = []
+    for number, key in enumerate(ids, 1):
+        item = guide["sections"][key]
+        question = esc(item["question"])
+        answer = inline(item["answer"])[0]
+        if item.get("open"):
+            answer += f'<p data-status="open"><strong>Still open</strong> · {esc(item["open"])}</p>'
+        rows.append(
+            f'<li><a href="#{esc(key)}"><span aria-hidden="true">{number:02}</span>{question}</a>'
+            f'<div>{answer}</div></li>'
+        )
+    return ('<section id="results" class="reader-guide" data-reader-chrome aria-labelledby="results-title">'
+            '<h2 id="results-title">What disappears?</h2><ol>' + "\n".join(rows) + '</ol></section>')
+
+
 def render_document(source: Path, output: Path, *, status: str | None = None,
                     document_id: str | None = None, kind: str = "proof",
                     reading_note: str = "") -> dict:
@@ -356,6 +375,9 @@ def render_document(source: Path, output: Path, *, status: str | None = None,
                 raise ValueError(f"Unsupported source block: {block['type']}")
 
     document = document_id or output.stem
+    # Both URLs share a guide. Keep editorial copy out of the preserved source and translation cache.
+    guide_path = ROOT / "atlas" / f"{document}.guide.json"
+    guide = json.loads(guide_path.read_text(encoding="utf-8")) if guide_path.exists() else None
     status = status or data.get("status", "reference")
     passages, gif_blocks = [], []
     source_rel = source.relative_to(ROOT).as_posix()
@@ -463,6 +485,8 @@ def render_document(source: Path, output: Path, *, status: str | None = None,
                         image_block.update({"width": picture.width, "height": picture.height})
                 gif_blocks.append(image_block)
                 blocks.append(f'<figure class="reader-figure"{attrs}>{image}<figcaption>{html.escape(block["alt"])}</figcaption></figure>')
+        if guide:
+            blocks.append('<a class="reader-back" data-reader-chrome href="#results">↑ Back to results</a>')
         section_html.append(
             f'<section class="reader-section" id="{esc(page_id)}" data-source-page="{esc(page_id)}" '
             f'data-source-index="{section_index}" data-source-status="{esc(current)}">'
@@ -471,7 +495,6 @@ def render_document(source: Path, output: Path, *, status: str | None = None,
             + "\n".join(blocks) + "</section>"
         )
 
-    toc = "".join(f'<li><a href="#{esc(page["id"])}">{html.escape(page["title"])}</a></li>' for page in pages)
     config = {
         "id": document, "entryId": document, "title": data["title"], "status": status,
         "kind": kind, "root": "#reader-content", "controls": "#reader-tools",
@@ -497,12 +520,34 @@ def render_document(source: Path, output: Path, *, status: str | None = None,
     complete_sections = "\n".join(section_html)
     description = reading_note or data.get("subtitle") or data["title"]
     note_html = f'\n<p class="reader-subtitle">{html.escape(reading_note)}</p>' if reading_note else ""
+    prepaint = REVEAL_PREPAINT
+    subtitle = data.get("subtitle")
+    heading_attrs = "data-reader-reveal"
+    toolbar = '<div id="reader-tools" class="reader-toolbar reader-tools" data-reader-chrome aria-label="Reading and export controls"></div>'
+    fallback = '<noscript><p>The complete English text and formulas below are available without JavaScript.</p></noscript>'
+    if guide:
+        config["startPlain"] = True
+        prepaint = ""
+        # The shared site header checks for a direct child with data-reader-reveal.
+        # Keep that landmark in place even when the reader plays the animation.
+        heading_attrs += " data-ar-ignore"
+        reveal_js = relative_url(ROOT / "assets/atlas-reveal.js", output) + "?v=plain-1"
+        css += "?v=guide-1"
+        status_label = guide["label"]
+        subtitle = description = guide["intro"]
+        # Keep playback controls outside the header so they can follow long proofs.
+        reader_top = "\n".join(("</header>", toolbar, fallback, reading_guide(guide, ids)))
+    else:
+        toc = "".join(f'<li><a href="#{esc(page["id"])}">{html.escape(page["title"])}</a></li>' for page in pages)
+        contents_html = (f'<details class="reader-contents" data-reader-reveal><summary>Contents · {len(pages)} sections</summary>'
+                         f'<ol>{toc}</ol></details>')
+        reader_top = "\n".join((toolbar, fallback, contents_html, "</header>"))
     output.write_text(f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="{esc(description)}">
 <meta name="color-scheme" content="light"><link rel="canonical" href="https://encapsulatorp.com/{esc(output.relative_to(ROOT).as_posix())}">
 <title>{html.escape(data['title'])} · EncapsulatorP</title>
-{REVEAL_PREPAINT}
+{prepaint}
 <link rel="stylesheet" href="{esc(css)}"><link rel="stylesheet" href="{esc(reveal_css)}">
 <script src="{esc(wordmark_js)}?v=violet-unify-1" defer></script>
 </head><body class="atlas-reader" data-reader-status="{esc(status)}">
@@ -511,15 +556,12 @@ def render_document(source: Path, output: Path, *, status: str | None = None,
 <a class="reader-brand" data-reader-chrome href="{esc(site_href(HOME, output))}"><img src="{esc(config['logoSrc'])}" alt="EncapsulatorP" width="64" height="64"></a>
 {primary_navigation(output)}
 <p class="reader-routes" data-reader-chrome><a href="{esc(return_url)}">{esc(route_label)}</a><a href="{esc(contents)}">Atlas contents</a></p>
-<div data-reader-reveal>
+<div {heading_attrs}>
 <p class="reader-kicker">ENCAPSULATORP · {html.escape(status_label)}</p>{title}
-{('<p class="reader-subtitle">' + html.escape(data['subtitle']) + '</p>') if data.get('subtitle') else ''}
+{('<p class="reader-subtitle">' + html.escape(subtitle) + '</p>') if subtitle else ''}
 <p class="reader-byline">{html.escape(byline)}</p>{note_html}
 </div>
-<div id="reader-tools" class="reader-toolbar reader-tools" data-reader-chrome aria-label="Reading and export controls"></div>
-<noscript><p>The complete English text and formulas below are available without JavaScript.</p></noscript>
-<details class="reader-contents" data-reader-reveal><summary>Contents · {len(pages)} sections</summary><ol>{toc}</ol></details>
-</header>
+{reader_top}
 <main id="reader-content" class="reader-content reader-document" data-source-document="{esc(source_rel)}">
 {complete_sections}
 </main><footer class="reader-footer"><p data-reader-chrome><a href="{esc(relative_url(source, output))}">Structured source</a>{md_link}</p>

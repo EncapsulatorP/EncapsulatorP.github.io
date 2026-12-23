@@ -882,6 +882,10 @@ class Verifier:
 
     def full_reveal_contract(self):
         """Check boot/provenance inputs; runtime tests verify timing and pixels."""
+        plain_readers = {
+            "atlas/logistic-collapse-vanishing.html",
+            "atlas/proofs/logistic-collapse-vanishing.html",
+        }
         logo = self.root / APPROVED_LOGO
         self.check(logo.is_file() and hashlib.sha256(logo.read_bytes()).hexdigest() == APPROVED_LOGO_SHA256,
                    "The approved EncapsulatorP logo was changed or removed")
@@ -894,11 +898,30 @@ class Verifier:
                 continue
             boot = "\n".join(node.text(scripts=True) for node in heads[0].find(tag="script") if not node.attrs.get("src"))
             styles = "\n".join(node.text(scripts=True) for node in heads[0].find(tag="style"))
+            if relative in plain_readers:
+                self.check(config.get("startPlain") is True and "ar-reveal-pending" not in boot + styles,
+                           f"{relative}: English must be visible before and after reader startup")
+                headers = doc.find(tag="header", attr="class", value="reader-header")
+                self.check(len(headers) == 1 and any(
+                    isinstance(child, Node) and {"data-reader-reveal", "data-ar-ignore"} <= child.attrs.keys()
+                    for child in headers[0].children
+                ), f"{relative}: playback must keep the header landmark and reading controls visible")
+                guides = doc.find(tag="section", attr="id", value="results")
+                if self.check(len(guides) == 1, f"{relative}: missing visible results guide"):
+                    links = [a.attrs["href"] for a in guides[0].find(tag="a", attr="href")]
+                    sections = doc.find(tag="section", attr="data-source-page")
+                    self.check(links == ["#" + section.attrs["id"] for section in sections],
+                               f"{relative}: expected a direct link to every proof section in order")
+                    self.check(bool(guides[0].find(attr="data-status", value="open")),
+                               f"{relative}: the proposed geometric interpretation must remain open")
+                continue
+            self.check("startPlain" not in config, f"{relative}: unexpected change to automatic playback")
             self.check("ar-reveal-pending" in boot and "ar-reveal-pending" in styles,
                        f"{relative}: full-text reveal has no head-time pending cloak; English can flash before boot")
             self.check("prefers-reduced-motion" in boot and "setTimeout" in boot,
                        f"{relative}: pre-paint cloak lacks reduced-motion handling or fail-open recovery")
-        self.counts["readers_with_full_reveal_contract"] = len(self.configs)
+        self.counts["readers_starting_in_english"] = len(plain_readers.intersection(self.configs))
+        self.counts["readers_with_full_reveal_contract"] = len(self.configs) - self.counts["readers_starting_in_english"]
 
     def local_target(self, relative, href):
         parsed = urlsplit(href)

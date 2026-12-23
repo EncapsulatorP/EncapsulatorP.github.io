@@ -252,7 +252,8 @@
     const fallbackPassages=Array.from(root.querySelectorAll('[data-zyntalic]')).map(el=>({id:el.dataset.passageId,english:semanticText(el),zyntalic:el.dataset.zyntalic,status:el.dataset.evidence||config.status}));
     const spec={...config,entryId,passages:config.passages||fallbackPassages,gifBlocks:config.gifBlocks?.length?config.gifBlocks:deriveGifBlocks(root,config.status)};
     const warnings=[],records=[],visible=new Set(),running=new Set(),byElement=new Map(),singleKind=evidenceKind(spec.status);
-    let raf=0,lastClock=null,playing=false,elapsed=0,plainMode=media.matches,exportController=null,observer=null,destroyed=false;
+    const startPlain=spec.startPlain===true;
+    let raf=0,lastClock=null,playing=false,elapsed=0,plainMode=media.matches||startPlain,exportController=null,observer=null,destroyed=false;
     const escapeSelector=s=>String(s).replace(/\\/g,'\\\\').replace(/"/g,'\\"');
     const translated=new Map();
     for(const p of spec.passages){let el;try{el=root.querySelector(p.selector||`[data-passage-id="${escapeSelector(p.id)}"]`)}catch{warnings.push('Invalid selector for '+p.id);continue}if(!el){warnings.push('Missing passage '+p.id);continue}if(p.english&&normalize(p.english)!==normalize(el.textContent)&&normalize(p.english)!==normalize(semanticText(el))){warnings.push('English source mismatch; using a visual mask for '+p.id);continue}translated.set(el,p)}
@@ -293,6 +294,14 @@
       if(r.shell)return;const shell=doc.createElement('div'),mask=doc.createElement('span');shell.className='ar-shell';shell.dataset.arKind=r.kind;shell.dataset.arMask=r.authentic?'authentic':'visual';mask.className=r.isImage?'ar-mask ar-image-mask':'ar-mask';mask.setAttribute('aria-hidden','true');
       r.el.parentNode.insertBefore(shell,r.el);shell.append(r.el,mask);r.shell=shell;r.mask=mask;mask.textContent=r.source;
       r.el.dataset.arOriginal='';r.el.dataset.arOriginalOpacity=r.originalOpacity;r.el.dataset.arOriginalClip=r.originalClip;
+      // A fully clipped equation has no intersection area. Watch its stable
+      // wrapper from the first requested reveal, including on later replays.
+      if(startPlain&&r.isImage&&observer){
+        observer.unobserve(r.el);
+        byElement.delete(r.el);
+        byElement.set(shell,r);
+        observer.observe(shell);
+      }
       syncMask(r);
       if(r.isImage){const height=r.el.offsetHeight||800,width=r.el.offsetWidth||650,columns=Math.max(15,Math.floor(width/11)),rows=Math.max(5,Math.ceil(height/28));mask.textContent=Array.from({length:rows},(_,j)=>Array.from({length:columns},(_,i)=>i%7===6?' ':MASK_ALPHABET[hash(r.seed+j*7919+i*113)%MASK_ALPHABET.length]).join('')).join('\n')}
       fitMask(r);
@@ -328,7 +337,15 @@
     const returnText=doc.createElement('p');returnText.textContent='This false extension has vanished. Its correction remains available.';const back=doc.createElement('a');back.href=spec.returnUrl||spec.menuHref||'/atlas/README.html';back.textContent='Return to the atlas';returnPanel.append(returnText,back);if(singleKind==='trap')root.append(returnPanel);
     const trapTargets=singleKind==='trap'?(spec.trapSelector?Array.from(root.querySelectorAll(spec.trapSelector)):records.map(r=>r.el)):[];
     function trapState(ms,forcePlain=false){if(singleKind!=='trap')return;const fade=forcePlain?0:smooth((ms-transitionEnd-600)/700),done=fade>=1;for(const el of trapTargets){const host=byElement.get(el)?.shell||el;host.style.opacity=String(1-fade);host.hidden=done;el.hidden=done}returnPanel.hidden=!done;if(correction){correction.hidden=false;if(done&&correction.tagName==='DETAILS')correction.open=true}}
-    function setStateLabel(){stateLabel.textContent=plainMode?'English reading':lazy?'Reveals as passages enter view':playing?'Text unveiling':'Paused';tools.querySelectorAll('[data-reader-action="play"]').forEach(b=>b.textContent=playing?'Pause':'Play')}
+    function setStateLabel(){
+      stateLabel.textContent=plainMode?'English reading':!playing?'Paused':lazy?'Reveals as passages enter view':'Text unveiling';
+      if(startPlain)tools.dataset.readingMode=plainMode?'plain':'reveal';
+      tools.querySelectorAll('[data-reader-action="play"]').forEach(b=>{
+        b.textContent=playing?'Pause':startPlain&&plainMode?'Play Zyntalic reveal':'Play';
+        if(startPlain)b.hidden=media.matches;
+      });
+      if(startPlain)tools.querySelectorAll('[data-reader-action="plain"],[data-reader-action="replay"]').forEach(b=>b.hidden=plainMode);
+    }
     function stop(){playing=false;if(raf)win.cancelAnimationFrame(raf);raf=0;lastClock=null;setStateLabel()}
     function renderSingle(ms){elapsed=clamp(ms,0,durationMs);records.forEach(r=>renderRecord(r,smooth((elapsed-hold-r.index*stagger)/changeMs),Math.floor(elapsed/45)));trapState(elapsed)}
     function schedule(){if(destroyed||!playing||raf)return;if(lazy&&!running.size)return;raf=win.requestAnimationFrame(frame)}
@@ -354,20 +371,28 @@
       finally{exportController=null;tools.querySelectorAll('[data-reader-action="gif"]').forEach(b=>b.disabled=false);tools.querySelectorAll('[data-reader-action="cancel-gif"]').forEach(b=>b.hidden=true)}
     }
     function cancelExport(){exportController?.abort()}
-    const handlers={play:()=>playing?stop():play(),pause:stop,replay,plain,gif:()=>exportCurrent().catch(()=>{}),'cancel-gif':cancelExport};
+    function togglePlayback(){
+      if(playing)return stop();
+      const starting=startPlain&&plainMode&&!media.matches;
+      play();
+      // The linked guide can fill several screens. Start where the moving text is.
+      if(starting)root.scrollIntoView({block:'start'});
+    }
+    const handlers={play:togglePlayback,pause:stop,replay,plain,gif:()=>exportCurrent().catch(()=>{}),'cancel-gif':cancelExport};
     tools.querySelectorAll('[data-reader-action]').forEach(b=>b.addEventListener('click',()=>handlers[b.dataset.readerAction]?.()));
-    // Every content block is concealed synchronously before the head cloak is released.
-    // Lazy mode delays only the moving glyphs, never the initial mask.
+    // Opt-in readers keep the original HTML untouched until a reader requests playback.
     if(!plainMode)for(const r of records)renderRecord(r,0,0);
     doc.documentElement?.classList.remove('ar-reveal-pending');if(win.__atlasRevealWatchdog)win.clearTimeout?.(win.__atlasRevealWatchdog);
     if(lazy&&typeof win.IntersectionObserver==='function'){
       observer=new win.IntersectionObserver(entries=>{let offset=0;for(const entry of [...entries].sort((a,b)=>(byElement.get(a.target)?.index||0)-(byElement.get(b.target)?.index||0))){const r=byElement.get(entry.target);if(!r)continue;if(entry.isIntersecting){visible.add(r);if(!plainMode&&!r.done){if(r.elapsed===0){r.elapsed=-offset;offset+=120}r.seen=true;renderRecord(r,smooth((r.elapsed-850)/2100),Math.floor(r.elapsed/45));running.add(r)}}else{visible.delete(r);running.delete(r);/* A passage the reader has already met is never left encrypted or half-decoded behind them: it settles to English as it leaves the screen. Passages not yet reached stay masked. */if(r.seen&&!r.done&&!plainMode){englishRecord(r);r.done=true}}}if(!running.size){if(raf)win.cancelAnimationFrame(raf);raf=0;lastClock=null}else schedule()},{rootMargin:'0px 0px 70px 0px',threshold:.02});
       records.forEach(r=>observer.observe(r.el));playing=!plainMode&&Boolean(records.length);
-    }else if(records.length){if(plainMode)plain();else{if(lazy)records.forEach(r=>visible.add(r));replay()}}
+    }else if(records.length){if(lazy)records.forEach(r=>visible.add(r));if(plainMode)plain();else replay()}
     let printState=null;const beforePrint=()=>{printState={playing,elapsed,plain:plainMode};plain()},afterPrint=()=>{if(!printState)return;const s=printState;printState=null;if(s.plain)return;if(lazy){replay();if(!s.playing)stop()}else{renderAt(s.elapsed);if(s.playing)play()}};
-    win.addEventListener('beforeprint',beforePrint);win.addEventListener('afterprint',afterPrint);media.addEventListener?.('change',()=>{if(media.matches)plain()});
-    doc.addEventListener('visibilitychange',()=>{if(doc.hidden)stop()});setStateLabel();
-    const instance={config:spec,play,pause:stop,replay,plain,renderAt,snapshot,exportGif:exportCurrent,cancelExport,get durationMs(){return durationMs},destroy(){plain();cancelExport();observer?.disconnect();destroyed=true;win.removeEventListener('beforeprint',beforePrint);win.removeEventListener('afterprint',afterPrint);for(const r of records)if(r.shell?.parentNode){r.shell.parentNode.insertBefore(r.el,r.shell);r.shell.remove()}if(createdTools)tools.remove();delete root.__atlasReveal}};
+    win.addEventListener('beforeprint',beforePrint);win.addEventListener('afterprint',afterPrint);media.addEventListener?.('change',()=>{if(media.matches)plain();else if(startPlain)setStateLabel()});
+    const showSource=()=>{if(!destroyed&&!plainMode)plain()};
+    if(startPlain)win.addEventListener('hashchange',showSource);
+    doc.addEventListener('visibilitychange',()=>{if(doc.hidden&&!destroyed){if(startPlain)showSource();else stop()}});setStateLabel();
+    const instance={config:spec,play,pause:stop,replay,plain,renderAt,snapshot,exportGif:exportCurrent,cancelExport,get durationMs(){return durationMs},destroy(){plain();cancelExport();observer?.disconnect();destroyed=true;if(startPlain)win.removeEventListener('hashchange',showSource);win.removeEventListener('beforeprint',beforePrint);win.removeEventListener('afterprint',afterPrint);for(const r of records)if(r.shell?.parentNode){r.shell.parentNode.insertBefore(r.el,r.shell);r.shell.remove()}if(createdTools)tools.remove();delete root.__atlasReveal}};
     root.__atlasReveal=instance;return instance;
   };
   if(typeof document!=='undefined'){
