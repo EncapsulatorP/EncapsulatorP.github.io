@@ -93,7 +93,7 @@
       <p>C is one odd step n ↦ 3n + 1; T is one Syracuse step x ↦ (3x + 1)/2<sup>v</sup>. Each row is recomputed in exact integer arithmetic when the page loads.</p>
       <div class="oc-scroll"><table><thead><tr><th>seed</th><th>steps</th><th>result</th><th>target</th></tr></thead><tbody id="identityBody"></tbody></table></div></div>
   </div>
-  <details class="ix-notes"><summary>What is exact, what is chosen &amp; sources</summary>
+  <details class="ix-notes" open><summary>What is exact, what is chosen &amp; sources</summary>
     <ul>
       <li><strong>Repunits (exact).</strong> R(k, b) = (b<sup>k</sup> − 1)/(b − 1), the number written as k ones in base b. R(k, 2) are the Mersenne numbers 2<sup>k</sup> − 1.</li>
       <li><strong>Base 3 tower (exact).</strong> 3·R(k − 1, 3) + 1 = R(k, 3): one odd Collatz step climbs the base-3 repunits 1, 4, 13, 40, 121, 364. Also ν₂(R(2m, 3)) = ν₂(m) + 2 (lifting the exponent), checked for m ≤ 40.</li>

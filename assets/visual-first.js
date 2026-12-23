@@ -140,9 +140,9 @@
       var card = make('div', 'vf-reading-step'); card.appendChild(make('span', 'vf-step-number', part[0])); card.appendChild(make('h4', '', part[1]));
       (Array.isArray(part[2]) ? part[2] : [part[2]]).forEach(function (p) { card.appendChild(make('p', '', p)); }); grid.appendChild(card);
     });
-    // The statement, assumptions and proof are background reading: folded by default so the
-    // visual work on the page stays in view. A deep link into the block opens it (see show()).
-    var fold = make('details', 'vf-fold'); fold.appendChild(make('summary', '', 'Statement, assumptions and proof'));
+    // Both levels must be open for the proof and its assumptions to be visible.
+    var fold = make('details', 'vf-fold'); fold.open = true;
+    fold.appendChild(make('summary', '', 'Statement, assumptions and proof'));
     fold.appendChild(grid); section.appendChild(fold);
     var proof = make('details', 'vf-proof'); proof.open = true; proof.appendChild(make('summary', '', '04 / Read the proof'));
     data.proof.forEach(function (p) { proof.appendChild(make('p', '', p)); });
@@ -250,7 +250,8 @@
     var primer = doc.querySelector('#coordinate-primer .wrap');
     if (primer) {
       var construction = make('details', 'ev-primer-model');
-      construction.appendChild(make('summary', '', 'Open the coordinate construction and its argument'));
+      construction.open = true;
+      construction.appendChild(make('summary', '', 'The coordinate construction and its argument'));
       construction.append(model.box, route); primer.appendChild(construction);
       route.querySelectorAll('a').forEach(function (link) { link.setAttribute('data-evidence-open', ''); });
     } else { after(hero, model.box); after(model.box, route); }

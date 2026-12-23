@@ -534,6 +534,14 @@ class Verifier:
         elif typ in {"eq", "matrix"}:
             if typ == "eq":
                 latex = block["latex"]
+                panels = node.find(attr="class", value="reader-equation-scroll")
+                svg = node.find(tag="svg")
+                if self.check(len(panels) == 1 and len(svg) == 1, f"{context}: missing equation viewport"):
+                    size = re.search(r"--formula-span:([0-9.]+)rem", panels[0].attrs.get("style", ""))
+                    view = svg[0].attrs.get("viewbox", "").split()
+                    self.check(bool(size) and len(view) == 4 and
+                               abs(float(size[1]) * 18 - float(view[2])) < .002,
+                               f"{context}: missing or incorrect mobile formula width")
             else:
                 latex = matrix_latex(block)
                 cells = node.find(tag="td", attr="data-latex")

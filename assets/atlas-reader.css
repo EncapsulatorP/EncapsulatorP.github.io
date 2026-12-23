@@ -85,7 +85,23 @@ body.atlas-reader .reader-header > .reader-brand{display:inline-flex;margin-bott
 .reader-guide [data-status="open"] { margin: .7rem 0 0; color: var(--atlas-secondary); }
 .reader-back { display: inline-block; margin-top: 1rem; font-size: .9rem; }
 body.atlas-reader .reader-header:has(> [data-ar-ignore]) { padding-bottom: 0; }
-body.atlas-reader .reader-guide + main .reader-math-svg { max-width: 100%; }
+body.atlas-reader .reader-guide + main .reader-equation-scroll > .reader-math-svg {
+  max-width: 100%;
+  min-width: var(--formula-span, 0);
+}
+.reader-equation [data-scrollable] { overscroll-behavior-x: contain; }
+.reader-equation [data-scrollable]:focus-visible { outline: 2px solid var(--reader-blue); }
+.reader-equation [data-scrollable] + .reader-math-source::before {
+  display: block; content: "Scroll sideways for the full formula ↔";
+  color: var(--reader-muted); font: 500 .82rem/1.55 var(--reader-sans, system-ui);
+}
+.reader-key-formula > summary, .reader-math-source > summary, .reader-evidence-guide > summary {
+  cursor: pointer; min-height: 44px; padding-block: .55rem; line-height: 1.45;
+}
+@media print {
+  body.atlas-reader .reader-guide + main .reader-equation-scroll > .reader-math-svg { min-width: 0; }
+  .reader-equation [data-scrollable] + .reader-math-source::before { display: none; }
+}
 .reader-shell > .reader-tools[data-reading-mode="plain"] { position: static; }
 .reader-shell > .reader-tools[data-reading-mode="plain"] [data-reader-action="play"] {
   background: var(--atlas-accent); color: white; border-color: var(--atlas-accent); font-weight: 600;

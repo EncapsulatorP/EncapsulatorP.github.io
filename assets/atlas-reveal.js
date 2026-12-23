@@ -243,6 +243,31 @@
     for(const source of Array.from(doc.querySelectorAll?.('[data-ar-original]')||[])){source.style.opacity=source.dataset.arOriginalOpacity||'';source.style.clipPath=source.dataset.arOriginalClip||'';const mask=source.parentNode?.querySelector('.ar-mask');if(mask)mask.hidden=true}
   }
   api.restorePlainDOM=restorePlainDOM;
+  // Wide equations retain a readable type size. Mark only panels that can
+  // actually scroll, including after rotating the phone or resizing text.
+  function observeFormulas(root,win){
+    const panels=root.querySelectorAll('.reader-equation-scroll,.reader-matrix-expression');
+    if(!panels.length)return null;
+    function update(panel){
+      const wide=panel.scrollWidth>panel.clientWidth+1;
+      panel.toggleAttribute('data-scrollable',wide);
+      if(wide){
+        panel.tabIndex=0;
+        panel.setAttribute('role','group');
+        panel.setAttribute('aria-label','Formula. Scroll sideways to read the full expression.');
+      }else{
+        for(const key of ['tabindex','role','aria-label'])panel.removeAttribute(key);
+      }
+    }
+    const observer=win.ResizeObserver?new win.ResizeObserver(entries=>{
+      for(const entry of entries)update(entry.target);
+    }):null;
+    for(const panel of panels){
+      update(panel);
+      observer?.observe(panel);
+    }
+    return observer;
+  }
   mountBrowser=function(config={}){
     if(typeof document==='undefined')throw new Error('mount() requires a DOM; use the injected Canvas export functions in Node.');
     const root=typeof config.root==='string'?document.querySelector(config.root):(config.root||document.querySelector('#reader-content'));
@@ -258,8 +283,10 @@
     const translated=new Map();
     for(const p of spec.passages){let el;try{el=root.querySelector(p.selector||`[data-passage-id="${escapeSelector(p.id)}"]`)}catch{warnings.push('Invalid selector for '+p.id);continue}if(!el){warnings.push('Missing passage '+p.id);continue}if(p.english&&normalize(p.english)!==normalize(el.textContent)&&normalize(p.english)!==normalize(semanticText(el))){warnings.push('English source mismatch; using a visual mask for '+p.id);continue}translated.set(el,p)}
     const correction=spec.correctionSelector?root.querySelector(spec.correctionSelector):null;
-    const chrome='script,style,noscript,template,[data-reader-chrome],[data-ar-ignore],.ar-controls,.ar-sr-only,.reader-accessible-text';
-    const atomic='p,h1,h2,h3,h4,h5,h6,li,dt,dd,summary,pre,table,figure,figcaption,caption,math,svg,img,[data-reader-reveal],[data-gif-math],.reader-equation,.equation';
+    // A native summary must be a direct child of its details element, even
+    // after replay. Only its sibling content can receive a presentation mask.
+    const chrome='script,style,noscript,template,summary,[data-reader-chrome],[data-ar-ignore],.ar-controls,.ar-sr-only,.reader-accessible-text';
+    const atomic='p,h1,h2,h3,h4,h5,h6,li,dt,dd,pre,table,figure,figcaption,caption,math,svg,img,[data-reader-reveal],[data-gif-math],.reader-equation,.equation';
     const candidates=[];
     function collect(el){
       if(el.nodeType!==1||el.matches(chrome)||el.closest?.(chrome))return;
@@ -406,7 +433,8 @@
     const showSource=()=>{if(!destroyed&&!plainMode)plain()};
     win.addEventListener('hashchange',showSource);
     doc.addEventListener('visibilitychange',()=>{if(doc.hidden)showSource()});setStateLabel();
-    const instance={config:spec,play,pause:stop,replay,plain,renderAt,snapshot,exportGif:exportCurrent,cancelExport,get durationMs(){return durationMs},destroy(){plain();cancelExport();observer?.disconnect();destroyed=true;win.removeEventListener('hashchange',showSource);win.removeEventListener('beforeprint',beforePrint);win.removeEventListener('afterprint',afterPrint);for(const r of records)if(r.shell?.parentNode){r.shell.parentNode.insertBefore(r.el,r.shell);r.shell.remove()}if(createdTools)tools.remove();delete root.__atlasReveal}};
+    const formulas=observeFormulas(root,win);
+    const instance={config:spec,play,pause:stop,replay,plain,renderAt,snapshot,exportGif:exportCurrent,cancelExport,get durationMs(){return durationMs},destroy(){plain();cancelExport();observer?.disconnect();formulas?.disconnect();destroyed=true;win.removeEventListener('hashchange',showSource);win.removeEventListener('beforeprint',beforePrint);win.removeEventListener('afterprint',afterPrint);for(const r of records)if(r.shell?.parentNode){r.shell.parentNode.insertBefore(r.el,r.shell);r.shell.remove()}if(createdTools)tools.remove();delete root.__atlasReveal}};
     root.__atlasReveal=instance;return instance;
   };
   if(typeof document!=='undefined'){

@@ -446,8 +446,12 @@ def render_document(source: Path, output: Path, *, status: str | None = None,
                 gif_blocks.append({"type": "math", "text": latex,
                                    **save_math_asset(_math_svg(latex, 18), output)})
                 boxed = " reader-boxed-equation" if latex.strip().startswith(r"\boxed{") else ""
+                # Keep the nominal 18-point math face at least one rem on
+                # narrow screens. Only long formulas need a horizontal pan.
+                artwork = math_svg(latex, pid)
+                span = svg_dimensions(artwork)[0] / 18
                 blocks.append(f'<div class="reader-equation{boxed}" data-latex="{esc(latex)}"{attrs}>'
-                              f'<div class="reader-equation-scroll">{math_svg(latex, pid)}</div>'
+                              f'<div class="reader-equation-scroll" style="--formula-span:{span:.4f}rem">{artwork}</div>'
                               f'{source_disclosure(latex)}</div>')
             elif typ == "matrix":
                 latex = block.get("label", "") + r"\begin{pmatrix}" + r" \\ ".join(
@@ -537,8 +541,8 @@ def render_document(source: Path, output: Path, *, status: str | None = None,
         # The shared site header checks for a direct child with data-reader-reveal.
         # Keep that landmark in place even when the reader plays the animation.
         heading_attrs += " data-ar-ignore"
-        reveal_js = relative_url(ROOT / "assets/atlas-reveal.js", output) + "?v=reading-2"
-        css += "?v=reading-2"
+        reveal_js = relative_url(ROOT / "assets/atlas-reveal.js", output) + "?v=reading-3"
+        css += "?v=reading-3"
         status_label = guide.get("label", status_label)
         subtitle = description = guide["intro"]
         # Keep playback controls outside the header so they can follow long proofs.

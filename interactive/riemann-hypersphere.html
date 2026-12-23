@@ -185,7 +185,7 @@
   </div>
   <noscript><p>The hypersphere needs JavaScript. The notes below remain readable.</p></noscript>
 
-  <details class="ix-notes"><summary>What is exact, what is chosen &amp; sources</summary>
+  <details class="ix-notes" open><summary>What is exact, what is chosen &amp; sources</summary>
     <ul>
       <li><strong>Orbits (exact).</strong> Collatz values x<sub>t</sub> under the Shortcut rule (x/2 or (3x+1)/2) or the Standard rule (x/2 or 3x+1). The Recamán walk starts at r = 0 and steps by the current x: back to r − x when that is non-negative and new, forward to r + x otherwise. B<sub>t</sub> is the sum of the steps taken so far, u<sub>t</sub> = r<sub>t</sub>/B<sub>t</sub>, and the visit bit v<sub>t</sub> is 1 when r − x was already visited.</li>
       <li><strong>Twin merge (exact).</strong> Under the Shortcut rule seed 237 at step 23 and seed 325 at step 17 are both in the state x = 2, r = 10, B = 1656 and both test the candidate 8. Seed 237 has visited 8 and steps out to 12; seed 325 has not and steps back to 8. The same (x, r, B) with two futures: the visit bit is the one extra bit that separates them. Under the Standard rule the two seeds share no such state in the window.</li>

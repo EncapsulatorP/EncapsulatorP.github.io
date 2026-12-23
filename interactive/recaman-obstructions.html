@@ -50,7 +50,7 @@
   </section>
   <noscript><p>This exhibit needs JavaScript for its controls and drawing. The initial 2,500-term statistics above and the definitions below remain readable.</p></noscript>
 
-  <details class="ix-notes"><summary>Exact rule, hole mapping &amp; source fidelity</summary>
+  <details class="ix-notes" open><summary>Exact rule, hole mapping &amp; source fidelity</summary>
     <p class="ix-equation">a₀ = 0. Try aₙ₋₁ − n; use it if positive and new. Otherwise use aₙ₋₁ + n.</p>
     <p><strong>Finite horizon.</strong> N counts terms, including a₀, so there are N − 1 transitions. A hole is an integer h with 1 ≤ h &lt; max(a) that is absent from these N terms. Addition may revisit values. The counts use every generated term; they do not estimate an infinite horizon.</p>
     <p><strong>Delay cloud.</strong> With M = max(a), the trajectory point at i is 2.2(aᵢ/M − ½, aᵢ₊₁/M − ½, aᵢ₊₂/M − ½), for 0 ≤ i &lt; N − 2. A red hole h uses p = 2.2(h/M − ½), j = 0.025((h mod 6) − 2.5), and position (p + j, p − j, p). This preserves the supplied red diagonal and its six offsets.</p>

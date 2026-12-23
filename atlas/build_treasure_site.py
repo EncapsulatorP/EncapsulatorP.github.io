@@ -79,7 +79,7 @@ def render_statements(data):
         rows.append(f'''<tr id="statement-{esc(row['id'])}">
           <th scope="row"><span class="row-index">B{i:02}</span>{esc(row['title'])}<span class="status {esc(row['status'])}">{label}</span></th>
           <td data-label="Hypotheses"><p>{esc(row['domain'])}</p></td>
-          <td data-label="Statement and argument"><p>{esc(row['statement'])}</p>{math_line(row['id'])}<details class="argument-detail"><summary>Argument and qualification</summary><p>{esc(row['qualification'])}</p><div class="inline-links">{links(row['proof_slug'])}</div></details></td>
+          <td data-label="Statement and argument"><p>{esc(row['statement'])}</p>{math_line(row['id'])}<details class="argument-detail" open><summary>Argument and qualification</summary><p>{esc(row['qualification'])}</p><div class="inline-links">{links(row['proof_slug'])}</div></details></td>
         </tr>''')
     return "\n".join(rows)
 
@@ -107,7 +107,7 @@ def render_supplements(data):
         cards.append(f'''<article class="supplement-card" id="addition-{esc(row['id'])}">
           <span class="row-index">D{i:02}</span><span class="status {'model' if model else 'addition'}">{label}</span>
           <h3>{esc(title)}</h3><p>{esc(row['statement'])}</p>{math_line(row['id'])}
-          <details class="argument-detail"><summary>Hypotheses and provenance</summary><p>{esc(row['domain'])}</p><p>{esc(row['qualification'])}</p><div class="inline-links">{links(row['proof_slug'])}</div></details>
+          <details class="argument-detail" open><summary>Hypotheses and provenance</summary><p>{esc(row['domain'])}</p><p>{esc(row['qualification'])}</p><div class="inline-links">{links(row['proof_slug'])}</div></details>
         </article>''')
     return "\n".join(cards)
 

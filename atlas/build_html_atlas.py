@@ -75,11 +75,11 @@ def shell(title, description, content, config, depth=1, canonical="README.html",
 {"" if config.get("startPlain") else REVEAL_PREPAINT}
 <link rel="canonical" href="https://encapsulatorp.com/atlas/{esc(canonical)}">
 <link rel="icon" href="{prefix}assets/favicon-32.png">
-<link rel="stylesheet" href="{prefix}assets/atlas-reader.css?v=reading-2">
+<link rel="stylesheet" href="{prefix}assets/atlas-reader.css?v=reading-3">
 <link rel="stylesheet" href="{prefix}assets/atlas-reveal.css">
 <script src="{prefix}assets/atlas-gif.js" defer></script>
 <script src="{prefix}assets/pq-wordmark.js?v=violet-unify-1" defer></script>
-<script src="{prefix}assets/atlas-reveal.js?v=reading-2" defer></script>
+<script src="{prefix}assets/atlas-reveal.js?v=reading-3" defer></script>
 <script src="{prefix}assets/atlas-reader-init.js?v=reading-2" defer></script>
 </head>
 <body data-reader-status="{esc(config.get('status', 'collection'))}">

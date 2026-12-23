@@ -7,7 +7,7 @@
 
 <script src="../assets/research-atlas-data.js" defer></script>
 <script src="../assets/atlas-guides.js?v=reading-2" defer></script>
-<script src="../assets/research-atlas.js?v=reading-2" defer></script>
+<script src="../assets/research-atlas.js?v=reading-3" defer></script>
 <script src="../assets/pq-wordmark.js?v=violet-unify-1" defer></script>
 </head><body>
 <header class="pq-page-brand"><a data-pq-brand href="../"><img src="../assets/logo-encapsulatorp-96.png" alt="" width="27" height="27">EncapsulatorP</a></header>
@@ -40,7 +40,7 @@
         <h3 id="at-omega-title">Omega Stability</h3>
         <p>A thread across iterated logarithms, alternating towers and prime-layer order. Recovered from five or six connected conversations, including a shared branch.</p>
         <a class="at-featured-link" href="#atlas?entry=omega-stability">Enter the Ω thread <span aria-hidden="true">→</span></a>
-        <details class="at-model-notes"><summary>Open the model notes</summary><p>Response, order and fixed-point structure connect distinct systems in this synthesis. For the p = 5, q = 7 Ω composition, the local multiplier is approximately 1.007355, so that fixed point is repelling. The historical cover title names the thread; each model has its own stability analysis.</p></details>
+        <details class="at-model-notes" open><summary>Model notes</summary><p>Response, order and fixed-point structure connect distinct systems in this synthesis. For the p = 5, q = 7 Ω composition, the local multiplier is approximately 1.007355, so that fixed point is repelling. The historical cover title names the thread; each model has its own stability analysis.</p></details>
       </div>
     </div>
     <div class="at-proof-priorities" aria-labelledby="at-ready-title">
@@ -80,12 +80,12 @@
         <div class="at-exhibit-copy"><span class="at-status" data-status="exact">Exact finite arithmetic</span><h4>One centre.<br>Every prime pair.</h4><p>Fix an even sum N. Each unordered prime pair becomes a point at half-gap d, with product pq = (N/2)² − d².</p><p class="at-rule">p + q = N · p ≤ q<br>m = N/2 · d = (q − p)/2</p>
           <div class="at-enhanced" hidden><label class="at-range-label" for="at-pair-n">Even sum <output id="at-pair-n-value" for="at-pair-n">100</output></label><input id="at-pair-n" class="at-range" type="range" min="4" max="300" step="2" value="100"><p class="at-live" id="at-pair-summary" aria-live="polite"></p></div>
         </div>
-        <div class="at-exhibit-plot"><svg id="at-pair-plot" class="at-plot" viewBox="0 0 720 320" role="img" aria-label="Half-gap versus product for prime pairs"></svg><p class="at-caption">Horizontal: half-gap d. Vertical: product pq. The curve is the coordinate identity; the points are prime pairs.</p><details class="at-values"><summary>Read the computed pairs</summary><ul id="at-pair-values"></ul></details></div>
+        <div class="at-exhibit-plot"><svg id="at-pair-plot" class="at-plot" viewBox="0 0 720 320" role="img" aria-label="Half-gap versus product for prime pairs"></svg><p class="at-caption">Horizontal: half-gap d. Vertical: product pq. The curve is the coordinate identity; the points are prime pairs.</p><details class="at-values" open><summary>Read the computed pairs</summary><ul id="at-pair-values"></ul></details></div>
       </section>
       <section id="at-panel-towers" class="at-exhibit" role="tabpanel" aria-labelledby="at-tab-towers" hidden>
         <div class="at-exhibit-copy"><span class="at-status" data-status="finite">Finite numerical computation</span><h4>Two phases.<br>One coupled rule.</h4><p>Vary the positive base c. The lower and upper phases meet through u = c<sup>−v</sup> and v = c<sup>u</sup>.</p><p class="at-rule">v<sub>k+1</sub> = c<sup>(c<sup>−v<sub>k</sub></sup>)</sup><br>v<sub>0</sub> = 1 · 80 iterations</p>
           <div class="at-enhanced" hidden><label class="at-range-label" for="at-tower-c">Base c <output id="at-tower-c-value" for="at-tower-c">1.11</output></label><input id="at-tower-c" class="at-range" type="range" min="1.01" max="2.4" step="0.001" value="1.11"><button class="at-small-button" type="button" id="at-tower-specimen">Return to c = 1.11</button><dl class="at-tower-values"><div><dt>Lower u</dt><dd id="at-tower-lower">—</dd></div><div><dt>Upper v</dt><dd id="at-tower-upper">—</dd></div></dl><p class="at-live" id="at-tower-summary" aria-live="polite"></p>
-            <details class="at-values"><summary>Step through Picard iteration</summary>
+            <details class="at-values" open><summary>Step through Picard iteration</summary>
               <p>The upper phase alternates around its fixed point. <a href="proofs/alternating-towers.html#tower-convergence">Read the contraction proof</a>.</p>
               <label class="at-range-label" for="at-tower-step">Iteration <output id="at-tower-step-value" for="at-tower-step">0</output></label>
               <input id="at-tower-step" class="at-range" type="range" min="0" max="8" step="1" value="0">

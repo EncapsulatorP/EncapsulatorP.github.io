@@ -149,7 +149,7 @@
 <a href="#pirate-chest"><small>03 / From the notebook</small><strong>The Pirate Chest</strong><svg class="tr-mini-art" viewBox="0 0 280 95" aria-hidden="true"><path d="M70 72L112 22L140 72L168 22L210 72M86 48H194" fill="none" stroke="#b19dd3" stroke-width="2"/><circle cx="140" cy="48" r="38" fill="none" stroke="#8c9ebf" stroke-dasharray="3 6"/><path d="M140 11V85M133 48H147" stroke="#b6e9d3" stroke-width="2"/></svg><p>Dagger towers, Shapiro rings and unfinished questions with their source trails still attached.</p><b>Pick up a treasure →</b></a>
 </div></div></section>
 
-<details class="home-research-notes"><summary>Read the research notes and counterexamples</summary>
+<details class="home-research-notes" open><summary>Read the research notes and counterexamples</summary>
 <div class="ev-comparison" id="evidence-comparison"><div class="wrap" id="evidence-start"><p class="kick">The evidence board</p><p class="ev-intro">Follow an argument, inspect its boundary, or run a finite check. <a href="evidence/">Open the compact evidence index ↗</a></p></div><section class="sec bg-tint" id="home-mathematics" aria-labelledby="home-math-title"><div class="wrap">
 <h2 class="t" id="home-math-title">Identities, asymptotics, <em>and kernels.</em></h2>
 <div class="grid home-math-grid">
@@ -189,7 +189,7 @@
 <article class="cell" style="--cc:#5426a3"><span class="ck">Finite experiments</span><h3>Move something. Notice something.</h3>
 <p>Change a tower’s base, follow a prime pair, or revisit an orbit. The exhibits give a question visible structure; their definitions and finite ranges are stated beside them.</p>
 <a class="go" href="#goldbach">Explore prime-pair geometry →</a><a class="go" href="#towers">Explore alternating towers →</a></article>
-</div><details class="tr-reading-details"><summary>Worked examples and ideas to revisit</summary><div class="board"><article class="cell" id="disappointment-islands" style="--cc:#948AC8"><span class="ck">Exact example</span><h3>Four-prime islands</h3>
+</div><details class="tr-reading-details" open><summary>Worked examples and ideas to revisit</summary><div class="board"><article class="cell" id="disappointment-islands" style="--cc:#948AC8"><span class="ck">Exact example</span><h3>Four-prime islands</h3>
 <p>The Möbius identity holds at every twin-prime centre. Its converse is a separate statement; m = 34 is the first centre where the two differ.</p>
 <article class="loot" data-evidence-entry="mobius-counterexample" style="--loot:#948AC8">
 <span class="serial">Treasure 003 · square_neighbour_filter</span>
@@ -197,7 +197,7 @@
 <div class="formula">μ(m² − 1) = +1<br>⇏ m − 1, m + 1 prime</div>
 <p>A positive Möbius value detects squarefreeness and an even number of prime factors. Exactly two is the job of the Ω test.</p>
 <span class="status">Exact · example</span>
-<details><summary>Open the treasure · proof</summary>
+<details open><summary>Proof</summary>
 <p>Take m = 34. Then m − 1 = 33 = 3 × 11 and m + 1 = 35 = 5 × 7. Thus m² − 1 = 1155 = 3 × 5 × 7 × 11, so μ(1155) = 1; also μ(1156) = μ(34²) = 0. The adjacent (+1, 0) occurs without twin primes. This is the smallest such m; the next are 56, 86, 92, 94 and 104.</p>
 <p>Scale check: for m below 200,000 the pattern μ(m² − 1) = +1 appears at 2,160 twin centres and at 30,215 non-twin centres. The filter mostly catches four-prime and six-prime products.</p>
 <p>Treasure 004 gives the exact test: count the prime factors with multiplicity and require exactly two.</p>
@@ -224,7 +224,7 @@
 <div class="formula">μ(p(p + 2)) = +1<br>μ((p + 1)²) = 0</div>
 <p>If p and p + 2 are prime, their product sits exactly one step before a square. Every twin pair leaves an adjacent (+1, 0) in the Möbius sequence.</p>
 <span class="status">Exact · elementary proof</span>
-<details><summary>Open the treasure · proof</summary>
+<details open><summary>Proof</summary>
 <p>The primes p and p + 2 are distinct. Their product is squarefree with two prime factors, so μ(p(p + 2)) = (−1)² = 1. Since p + 1 &gt; 1, its square has a square divisor, giving μ((p + 1)²) = 0. Finally, p(p + 2) + 1 = (p + 1)².</p>
 <p>Specimen: 5 × 7 = 35, followed by 36; μ(35) = 1 and μ(36) = 0.</p>
 <p>This implication is one-way: treasure 003 shows the same pattern without twin primes, and treasure 004 gives the exact two-way test.</p>
@@ -236,7 +236,7 @@
 <div class="formula">p = m − d · q = m + d<br>pq = m² − d²</div>
 <p>For odd primes p ≤ q, set m = (p + q)/2 and d = (q − p)/2. Goldbach fixes the centre m. Twin primes fix d = 1.</p>
 <span class="status">Exact · algebraic identity</span>
-<details><summary>Open the treasure · proof</summary>
+<details open><summary>Proof</summary>
 <p>Both m and d are integers because p and q are odd. Expanding (m − d)(m + d) gives m² − d². Hence p + q = 2m and q − p = 2d.</p>
 <p>For p ≠ q, μ(pq) = 1. On the Goldbach diagonal p = q, d = 0 and μ(p²) = 0. Repeated-prime representations remain valid Goldbach representations; 2 + 2 is handled separately.</p>
 <p>Specimen: 10 = 3 + 7 has m = 5, d = 2 and pq = 25 − 4 = 21.</p>
@@ -249,7 +249,7 @@
 <div class="formula">Ω(m² − 1) = 2<br>⇔ m − 1, m + 1 prime</div>
 <p>For m ≥ 3, the neighbours of m are twin primes exactly when m² − 1 has two prime factors counted with multiplicity. This is the two-way version of treasure 001.</p>
 <span class="status">Exact · elementary proof</span>
-<details><summary>Open the treasure · proof</summary>
+<details open><summary>Proof</summary>
 <p>Write m² − 1 = (m − 1)(m + 1). For m ≥ 3 both factors are at least 2, so each contributes at least one prime factor and Ω(m² − 1) = Ω(m − 1) + Ω(m + 1) ≥ 2. Equality forces Ω(m − 1) = Ω(m + 1) = 1, so both are prime. Conversely, two primes give Ω = 2.</p>
 <p>Squarefreeness comes free: m − 1 ≠ m + 1, so the product of the two primes is squarefree and μ(m² − 1) = +1, recovering treasure 001.</p>
 <p>Specimens: m = 12 gives 143 = 11 × 13 and m = 18 gives 323 = 17 × 19, both twin centres with Ω = 2. m = 34 gives 1155 with Ω = 4 and is rejected.</p>
@@ -352,7 +352,7 @@
       <article><span class="gb-discovery-index">02 / THE NEIGHBOURS</span><h3>Find the twins.</h3><p>A half-gap of one means q − p = 2. Their product is m² − 1: one step before a square. Choose N = 24 or 36 and pick the closest pair.</p><div class="gb-example-buttons" data-gb-enhanced hidden><button type="button" data-gb-n="24">Explore 11 + 13</button><button type="button" data-gb-n="36">Explore 17 + 19</button></div></article>
       <article><span class="gb-discovery-index">03 / THE DIAGONAL</span><h3>Let a prime meet itself.</h3><p>At d = 0, p = q and the product is a square. These are valid Goldbach pairs, including 2 + 2. Their Möbius value is 0; distinct prime pairs give +1.</p><a href="#roadmap">Where the next question begins <span aria-hidden="true">↗</span></a></article>
     </div>
-    <details class="gb-method"><summary>What this exhibit computes</summary><p>A sieve marks primes through 2,600. For the selected even N, the exhibit lists every prime p ≤ N/2 for which N − p is also prime. Each pair is counted once. The arcs are a visual arrangement; the product plot uses the exact identity pq = m² − d². The finite enumeration supplies examples and comparisons; Goldbach’s assertion for every even integer remains open.</p><p>The small identities organize the research and are proved in <a href="https://github.com/EncapsulatorP/EncapsulatorP.github.io/blob/main/lemmas/LEMMAS.md">the lemma notebook</a>. Novelty and the full conjecture are left open here.</p></details>
+    <details class="gb-method" open><summary>What this exhibit computes</summary><p>A sieve marks primes through 2,600. For the selected even N, the exhibit lists every prime p ≤ N/2 for which N − p is also prime. Each pair is counted once. The arcs are a visual arrangement; the product plot uses the exact identity pq = m² − d². The finite enumeration supplies examples and comparisons; Goldbach’s assertion for every even integer remains open.</p><p>The small identities organize the research and are proved in <a href="https://github.com/EncapsulatorP/EncapsulatorP.github.io/blob/main/lemmas/LEMMAS.md">the lemma notebook</a>. Novelty and the full conjecture are left open here.</p></details>
   </div>
 </section>
 
@@ -507,7 +507,7 @@
       </div>
       <div class="cc-below-grid">
         <div class="cc-why"><h4>Why follow this?</h4><p>A long vertical line becomes a compact boundary. The same view connects a familiar constant to the geometry of an L-function, while keeping the coordinate identity and the numerical observations distinct.</p><a href="#atlas?entry=beta-catalan-disk">Open the Beta–Catalan thread <span aria-hidden="true">↗</span></a></div>
-        <details class="cc-details"><summary>The rule, the evidence, the next question</summary><div><p class="cc-equation">s = (2 + w)/(1 − w)<br>F(w) = β((2 + w)/(1 − w))<br>F(0) = β(2) = G ≈ 0.9159655942</p><p>The map and the boundary relation are exact. The five displayed heights were numerically reproduced with 45-digit arithmetic; the browser plots rounded values. This finite sample does not settle the location of every beta zero.</p><section id="catalan-hurwitz-proof" class="cc-hurwitz-proof" aria-labelledby="catalan-hurwitz-title">
+        <details class="cc-details" open><summary>The rule, the evidence, the next question</summary><div><p class="cc-equation">s = (2 + w)/(1 − w)<br>F(w) = β((2 + w)/(1 − w))<br>F(0) = β(2) = G ≈ 0.9159655942</p><p>The map and the boundary relation are exact. The five displayed heights were numerically reproduced with 45-digit arithmetic; the browser plots rounded values. This finite sample does not settle the location of every beta zero.</p><section id="catalan-hurwitz-proof" class="cc-hurwitz-proof" aria-labelledby="catalan-hurwitz-title">
   <h4 id="catalan-hurwitz-title">The exact Catalan–zeta connection</h4>
   <p>For Re <var>s</var> &gt; 1, the beta series is absolutely convergent. Its positive terms have denominators 4<var>n</var> + 1 and its negative terms have denominators 4<var>n</var> + 3, for <var>n</var> ≥ 0. Factor 4 out of each denominator and apply the defining series of Hurwitz zeta to each sum.</p>
   <p class="cc-equation">β(s) = 4<sup>−s</sup>[ζ(s, ¼) − ζ(s, ¾)].<br>G = β(2) = [ζ(2, ¼) − ζ(2, ¾)]/16.</p>
@@ -538,7 +538,7 @@
           </div>
         </div>
       </div>
-      <div class="cc-below-grid"><div class="cc-why"><h4>Why follow this?</h4><p>The picture makes three different relationships visible: symmetry, conjugacy and sensitivity. It offers a small, reproducible test of whether a numerical implementation preserves the exact structure we intended.</p><a href="#atlas?entry=logistic-quarter-turn">Open the dynamical thread <span aria-hidden="true">↗</span></a></div><details class="cc-details"><summary>Read the identities and finite values</summary><div><p><strong>Merge.</strong> fᵣ(1 − x) = fᵣ(x), so complementary seeds have the same first image. Later equality holds in exact arithmetic.</p><p><strong>Mirror.</strong> With C(x) = 1 − x, the companion map is C ∘ fᵣ ∘ C. It preserves yₙ = 1 − xₙ in exact arithmetic. Both strands are updated independently here, so floating-point error can accumulate.</p><p><strong>Split.</strong> The companion uses fᵣ₊Δᵣ. The first gap is exactly |Δr|x₀(1 − x₀). The period-two orbit changes stability at r = 1 + √6 ≈ 3.449489743. The preset places the two parameters on opposite sides; 48 displayed updates include the transient and do not certify a limiting period.</p><p class="cc-source-links"><a href="https://personalpages.manchester.ac.uk/staff/yanghong.huang/ads/html/maps-log.html" target="_blank" rel="noopener noreferrer">Manchester · logistic-map analysis</a><a href="atlas/cabinet-notes.md">Numerical method and provenance</a></p><div class="cc-table-wrap"><table class="cc-orbit-table"><caption>All displayed values, rounded to six decimals</caption><thead><tr><th scope="col">Step</th><th scope="col">xₙ</th><th scope="col">yₙ</th><th scope="col">|xₙ + yₙ − 1|</th></tr></thead><tbody id="cc-orbit-table-body"><tr><th scope="row">0</th><td>0.370000</td><td>0.630000</td><td>0.000000</td></tr><tr><th scope="row">1</th><td>0.803029</td><td>0.196971</td><td>0.000000</td></tr><tr><th scope="row">2</th><td>0.544906</td><td>0.455094</td><td>0.000000</td></tr><tr><th scope="row">3</th><td>0.854303</td><td>0.145697</td><td>0.000000</td></tr><tr><th scope="row">4</th><td>0.428797</td><td>0.571203</td><td>0.000000</td></tr><tr><th scope="row">5</th><td>0.843784</td><td>0.156216</td><td>0.000000</td></tr><tr><th scope="row">6</th><td>0.454093</td><td>0.545907</td><td>0.000000</td></tr><tr><th scope="row">7</th><td>0.853990</td><td>0.146010</td><td>0.000000</td></tr><tr><th scope="row">8</th><td>0.429561</td><td>0.570439</td><td>0.000000</td></tr><tr><th scope="row">9</th><td>0.844157</td><td>0.155843</td><td>0.000000</td></tr><tr><th scope="row">10</th><td>0.453210</td><td>0.546790</td><td>0.000000</td></tr><tr><th scope="row">11</th><td>0.853708</td><td>0.146292</td><td>0.000000</td></tr><tr><th scope="row">12</th><td>0.430249</td><td>0.569751</td><td>0.000000</td></tr><tr><th scope="row">13</th><td>0.844489</td><td>0.155511</td><td>0.000000</td></tr><tr><th scope="row">14</th><td>0.452422</td><td>0.547578</td><td>0.000000</td></tr><tr><th scope="row">15</th><td>0.853452</td><td>0.146548</td><td>0.000000</td></tr><tr><th scope="row">16</th><td>0.430873</td><td>0.569127</td><td>0.000000</td></tr><tr><th scope="row">17</th><td>0.844788</td><td>0.155212</td><td>0.000000</td></tr><tr><th scope="row">18</th><td>0.451713</td><td>0.548287</td><td>0.000000</td></tr><tr><th scope="row">19</th><td>0.853218</td><td>0.146782</td><td>0.000000</td></tr><tr><th scope="row">20</th><td>0.431443</td><td>0.568557</td><td>0.000000</td></tr><tr><th scope="row">21</th><td>0.845058</td><td>0.154942</td><td>0.000000</td></tr><tr><th scope="row">22</th><td>0.451071</td><td>0.548929</td><td>0.000000</td></tr><tr><th scope="row">23</th><td>0.853002</td><td>0.146998</td><td>0.000000</td></tr><tr><th scope="row">24</th><td>0.431966</td><td>0.568034</td><td>0.000000</td></tr><tr><th scope="row">25</th><td>0.845304</td><td>0.154696</td><td>0.000000</td></tr><tr><th scope="row">26</th><td>0.450485</td><td>0.549515</td><td>0.000000</td></tr><tr><th scope="row">27</th><td>0.852804</td><td>0.147196</td><td>0.000000</td></tr><tr><th scope="row">28</th><td>0.432449</td><td>0.567551</td><td>0.000000</td></tr><tr><th scope="row">29</th><td>0.845530</td><td>0.154470</td><td>0.000000</td></tr><tr><th scope="row">30</th><td>0.449948</td><td>0.550052</td><td>0.000000</td></tr><tr><th scope="row">31</th><td>0.852620</td><td>0.147380</td><td>0.000000</td></tr><tr><th scope="row">32</th><td>0.432897</td><td>0.567103</td><td>0.000000</td></tr><tr><th scope="row">33</th><td>0.845738</td><td>0.154262</td><td>0.000000</td></tr><tr><th scope="row">34</th><td>0.449453</td><td>0.550547</td><td>0.000000</td></tr><tr><th scope="row">35</th><td>0.852448</td><td>0.147552</td><td>0.000000</td></tr><tr><th scope="row">36</th><td>0.433313</td><td>0.566687</td><td>0.000000</td></tr><tr><th scope="row">37</th><td>0.845930</td><td>0.154070</td><td>0.000000</td></tr><tr><th scope="row">38</th><td>0.448996</td><td>0.551004</td><td>0.000000</td></tr><tr><th scope="row">39</th><td>0.852288</td><td>0.147712</td><td>0.000000</td></tr><tr><th scope="row">40</th><td>0.433701</td><td>0.566299</td><td>0.000000</td></tr><tr><th scope="row">41</th><td>0.846108</td><td>0.153892</td><td>0.000000</td></tr><tr><th scope="row">42</th><td>0.448572</td><td>0.551428</td><td>0.000000</td></tr><tr><th scope="row">43</th><td>0.852139</td><td>0.147861</td><td>0.000000</td></tr><tr><th scope="row">44</th><td>0.434065</td><td>0.565935</td><td>0.000000</td></tr><tr><th scope="row">45</th><td>0.846273</td><td>0.153727</td><td>0.000000</td></tr><tr><th scope="row">46</th><td>0.448177</td><td>0.551823</td><td>0.000000</td></tr><tr><th scope="row">47</th><td>0.851998</td><td>0.148002</td><td>0.000000</td></tr><tr><th scope="row">48</th><td>0.434405</td><td>0.565595</td><td>0.000000</td></tr></tbody></table></div></div></details></div>
+      <div class="cc-below-grid"><div class="cc-why"><h4>Why follow this?</h4><p>The picture makes three different relationships visible: symmetry, conjugacy and sensitivity. It offers a small, reproducible test of whether a numerical implementation preserves the exact structure we intended.</p><a href="#atlas?entry=logistic-quarter-turn">Open the dynamical thread <span aria-hidden="true">↗</span></a></div><details class="cc-details" open><summary>Read the identities and finite values</summary><div><p><strong>Merge.</strong> fᵣ(1 − x) = fᵣ(x), so complementary seeds have the same first image. Later equality holds in exact arithmetic.</p><p><strong>Mirror.</strong> With C(x) = 1 − x, the companion map is C ∘ fᵣ ∘ C. It preserves yₙ = 1 − xₙ in exact arithmetic. Both strands are updated independently here, so floating-point error can accumulate.</p><p><strong>Split.</strong> The companion uses fᵣ₊Δᵣ. The first gap is exactly |Δr|x₀(1 − x₀). The period-two orbit changes stability at r = 1 + √6 ≈ 3.449489743. The preset places the two parameters on opposite sides; 48 displayed updates include the transient and do not certify a limiting period.</p><p class="cc-source-links"><a href="https://personalpages.manchester.ac.uk/staff/yanghong.huang/ads/html/maps-log.html" target="_blank" rel="noopener noreferrer">Manchester · logistic-map analysis</a><a href="atlas/cabinet-notes.md">Numerical method and provenance</a></p><div class="cc-table-wrap"><table class="cc-orbit-table"><caption>All displayed values, rounded to six decimals</caption><thead><tr><th scope="col">Step</th><th scope="col">xₙ</th><th scope="col">yₙ</th><th scope="col">|xₙ + yₙ − 1|</th></tr></thead><tbody id="cc-orbit-table-body"><tr><th scope="row">0</th><td>0.370000</td><td>0.630000</td><td>0.000000</td></tr><tr><th scope="row">1</th><td>0.803029</td><td>0.196971</td><td>0.000000</td></tr><tr><th scope="row">2</th><td>0.544906</td><td>0.455094</td><td>0.000000</td></tr><tr><th scope="row">3</th><td>0.854303</td><td>0.145697</td><td>0.000000</td></tr><tr><th scope="row">4</th><td>0.428797</td><td>0.571203</td><td>0.000000</td></tr><tr><th scope="row">5</th><td>0.843784</td><td>0.156216</td><td>0.000000</td></tr><tr><th scope="row">6</th><td>0.454093</td><td>0.545907</td><td>0.000000</td></tr><tr><th scope="row">7</th><td>0.853990</td><td>0.146010</td><td>0.000000</td></tr><tr><th scope="row">8</th><td>0.429561</td><td>0.570439</td><td>0.000000</td></tr><tr><th scope="row">9</th><td>0.844157</td><td>0.155843</td><td>0.000000</td></tr><tr><th scope="row">10</th><td>0.453210</td><td>0.546790</td><td>0.000000</td></tr><tr><th scope="row">11</th><td>0.853708</td><td>0.146292</td><td>0.000000</td></tr><tr><th scope="row">12</th><td>0.430249</td><td>0.569751</td><td>0.000000</td></tr><tr><th scope="row">13</th><td>0.844489</td><td>0.155511</td><td>0.000000</td></tr><tr><th scope="row">14</th><td>0.452422</td><td>0.547578</td><td>0.000000</td></tr><tr><th scope="row">15</th><td>0.853452</td><td>0.146548</td><td>0.000000</td></tr><tr><th scope="row">16</th><td>0.430873</td><td>0.569127</td><td>0.000000</td></tr><tr><th scope="row">17</th><td>0.844788</td><td>0.155212</td><td>0.000000</td></tr><tr><th scope="row">18</th><td>0.451713</td><td>0.548287</td><td>0.000000</td></tr><tr><th scope="row">19</th><td>0.853218</td><td>0.146782</td><td>0.000000</td></tr><tr><th scope="row">20</th><td>0.431443</td><td>0.568557</td><td>0.000000</td></tr><tr><th scope="row">21</th><td>0.845058</td><td>0.154942</td><td>0.000000</td></tr><tr><th scope="row">22</th><td>0.451071</td><td>0.548929</td><td>0.000000</td></tr><tr><th scope="row">23</th><td>0.853002</td><td>0.146998</td><td>0.000000</td></tr><tr><th scope="row">24</th><td>0.431966</td><td>0.568034</td><td>0.000000</td></tr><tr><th scope="row">25</th><td>0.845304</td><td>0.154696</td><td>0.000000</td></tr><tr><th scope="row">26</th><td>0.450485</td><td>0.549515</td><td>0.000000</td></tr><tr><th scope="row">27</th><td>0.852804</td><td>0.147196</td><td>0.000000</td></tr><tr><th scope="row">28</th><td>0.432449</td><td>0.567551</td><td>0.000000</td></tr><tr><th scope="row">29</th><td>0.845530</td><td>0.154470</td><td>0.000000</td></tr><tr><th scope="row">30</th><td>0.449948</td><td>0.550052</td><td>0.000000</td></tr><tr><th scope="row">31</th><td>0.852620</td><td>0.147380</td><td>0.000000</td></tr><tr><th scope="row">32</th><td>0.432897</td><td>0.567103</td><td>0.000000</td></tr><tr><th scope="row">33</th><td>0.845738</td><td>0.154262</td><td>0.000000</td></tr><tr><th scope="row">34</th><td>0.449453</td><td>0.550547</td><td>0.000000</td></tr><tr><th scope="row">35</th><td>0.852448</td><td>0.147552</td><td>0.000000</td></tr><tr><th scope="row">36</th><td>0.433313</td><td>0.566687</td><td>0.000000</td></tr><tr><th scope="row">37</th><td>0.845930</td><td>0.154070</td><td>0.000000</td></tr><tr><th scope="row">38</th><td>0.448996</td><td>0.551004</td><td>0.000000</td></tr><tr><th scope="row">39</th><td>0.852288</td><td>0.147712</td><td>0.000000</td></tr><tr><th scope="row">40</th><td>0.433701</td><td>0.566299</td><td>0.000000</td></tr><tr><th scope="row">41</th><td>0.846108</td><td>0.153892</td><td>0.000000</td></tr><tr><th scope="row">42</th><td>0.448572</td><td>0.551428</td><td>0.000000</td></tr><tr><th scope="row">43</th><td>0.852139</td><td>0.147861</td><td>0.000000</td></tr><tr><th scope="row">44</th><td>0.434065</td><td>0.565935</td><td>0.000000</td></tr><tr><th scope="row">45</th><td>0.846273</td><td>0.153727</td><td>0.000000</td></tr><tr><th scope="row">46</th><td>0.448177</td><td>0.551823</td><td>0.000000</td></tr><tr><th scope="row">47</th><td>0.851998</td><td>0.148002</td><td>0.000000</td></tr><tr><th scope="row">48</th><td>0.434405</td><td>0.565595</td><td>0.000000</td></tr></tbody></table></div></div></details></div>
     </section>
     <footer class="cc-colophon"><p>Curated from Zolton’s C3.2Z explorations; source design credits remain in the <a href="https://github.com/EncapsulatorP/c3._2z" target="_blank" rel="noopener noreferrer">original project</a>. The Catalan disk draws on the supplied “Catalan at the centre” figure and its existing atlas thread.</p><p>Two mathematical constructions, with their rules visible. Physics-inspired interpretations remain separate research directions.</p><noscript><p>JavaScript is needed for the controls. The coordinate identities, zero heights, explanations and source links remain readable above.</p></noscript></footer>
   </div>
@@ -574,7 +574,7 @@
         <h3 id="at-omega-title">Omega Stability</h3>
         <p>A thread across iterated logarithms, alternating towers and prime-layer order. Recovered from five or six connected conversations, including a shared branch.</p>
         <a class="at-featured-link" href="#atlas?entry=omega-stability">Enter the Ω thread <span aria-hidden="true">→</span></a>
-        <details class="at-model-notes"><summary>Open the model notes</summary><p>Response, order and fixed-point structure connect distinct systems in this synthesis. For the p = 5, q = 7 Ω composition, the local multiplier is approximately 1.007355, so that fixed point is repelling. The historical cover title names the thread; each model has its own stability analysis.</p></details>
+        <details class="at-model-notes" open><summary>Model notes</summary><p>Response, order and fixed-point structure connect distinct systems in this synthesis. For the p = 5, q = 7 Ω composition, the local multiplier is approximately 1.007355, so that fixed point is repelling. The historical cover title names the thread; each model has its own stability analysis.</p></details>
       </div>
     </div>
     <div class="at-proof-priorities" aria-labelledby="at-ready-title">
@@ -614,12 +614,12 @@
         <div class="at-exhibit-copy"><span class="at-status" data-status="exact">Exact finite arithmetic</span><h4>One centre.<br>Every prime pair.</h4><p>Fix an even sum N. Each unordered prime pair becomes a point at half-gap d, with product pq = (N/2)² − d².</p><p class="at-rule">p + q = N · p ≤ q<br>m = N/2 · d = (q − p)/2</p>
           <div class="at-enhanced" hidden><label class="at-range-label" for="at-pair-n">Even sum <output id="at-pair-n-value" for="at-pair-n">100</output></label><input id="at-pair-n" class="at-range" type="range" min="4" max="300" step="2" value="100"><p class="at-live" id="at-pair-summary" aria-live="polite"></p></div>
         </div>
-        <div class="at-exhibit-plot"><svg id="at-pair-plot" class="at-plot" viewBox="0 0 720 320" role="img" aria-label="Half-gap versus product for prime pairs"></svg><p class="at-caption">Horizontal: half-gap d. Vertical: product pq. The curve is the coordinate identity; the points are prime pairs.</p><details class="at-values"><summary>Read the computed pairs</summary><ul id="at-pair-values"></ul></details></div>
+        <div class="at-exhibit-plot"><svg id="at-pair-plot" class="at-plot" viewBox="0 0 720 320" role="img" aria-label="Half-gap versus product for prime pairs"></svg><p class="at-caption">Horizontal: half-gap d. Vertical: product pq. The curve is the coordinate identity; the points are prime pairs.</p><details class="at-values" open><summary>Read the computed pairs</summary><ul id="at-pair-values"></ul></details></div>
       </section>
       <section id="at-panel-towers" class="at-exhibit" role="tabpanel" aria-labelledby="at-tab-towers" hidden>
         <div class="at-exhibit-copy"><span class="at-status" data-status="finite">Finite numerical computation</span><h4>Two phases.<br>One coupled rule.</h4><p>Vary the positive base c. The lower and upper phases meet through u = c<sup>−v</sup> and v = c<sup>u</sup>.</p><p class="at-rule">v<sub>k+1</sub> = c<sup>(c<sup>−v<sub>k</sub></sup>)</sup><br>v<sub>0</sub> = 1 · 80 iterations</p>
           <div class="at-enhanced" hidden><label class="at-range-label" for="at-tower-c">Base c <output id="at-tower-c-value" for="at-tower-c">1.11</output></label><input id="at-tower-c" class="at-range" type="range" min="1.01" max="2.4" step="0.001" value="1.11"><button class="at-small-button" type="button" id="at-tower-specimen">Return to c = 1.11</button><dl class="at-tower-values"><div><dt>Lower u</dt><dd id="at-tower-lower">—</dd></div><div><dt>Upper v</dt><dd id="at-tower-upper">—</dd></div></dl><p class="at-live" id="at-tower-summary" aria-live="polite"></p>
-            <details class="at-values"><summary>Step through Picard iteration</summary>
+            <details class="at-values" open><summary>Step through Picard iteration</summary>
               <p>The upper phase alternates around its fixed point. <a href="atlas/proofs/alternating-towers.html#tower-convergence">Read the contraction proof</a>.</p>
               <label class="at-range-label" for="at-tower-step">Iteration <output id="at-tower-step-value" for="at-tower-step">0</output></label>
               <input id="at-tower-step" class="at-range" type="range" min="0" max="8" step="1" value="0">
@@ -772,7 +772,7 @@
 </select>
 <output for="omega-story-gain" aria-live="polite"></output>
 </div>
-<details><summary>Follow the Ω series</summary>
+<details open><summary>Follow the Ω series</summary>
 <p><strong>Feedback.</strong> The positive fixed point solves gx exp(gx) = g, so x<sub>*</sub> = W(g)/g and the multiplier is −W(g). At g = 1 this gives Ω = W(1) ≈ 0.56714329. At g = e the slope is −1.</p>
 <p><strong>Prime layers.</strong> The pair 2 → 7 has multiplier ≈ 0.433844 at Ω, while 5 → 7 gives ≈ 1.007355. <a href="#buried-omega-order">Reverse either pair</a> and the slope survives, while the quadratic difference between the orders changes sign.</p>
 <p><strong>Tower remainder.</strong> The Omega Stability notebook measures a different quantity. It carries an output perturbation ε back through iterated logarithms, one layer at a time. That remainder belongs to the chosen tower and perturbation. Ω(n), the arithmetic count of prime factors with multiplicity, appears in <a href="#lemmas">Hibernating Lemmas</a>.</p>
@@ -787,7 +787,7 @@
 <span class="tag">Collatz · orbit generating function</span>
 <h3 class="sub">Collatz weights and the Abel limit 7/12</h3>
 <p>Weight each integer by its stopping time τ(n) through exp(−βτ(n)); an infinite τ(n) gives weight zero. A known cycle offers a second object to study: the orbit generating function of 1 → 4 → 2 → 1, whose Abel limit is 7/12.</p>
-<details><summary>Two calculations to check for yourself</summary>
+<details open><summary>Two calculations to check for yourself</summary>
 <p>For β &gt; 0, the Dirichlet series with terms exp(−βτ(n))n<sup>−s</sup> converges absolutely for Re(s) &gt; 1, even with infinite stopping times. Changing the weight at a single index changes the function by a constant times n<sup>−s</sup>, which is entire. Behavior farther left depends on the whole coefficient sequence.</p>
 <p>Take a known orbit and ask what analytic trace it leaves. On 1 → 4 → 2 → 1, the orbit potential ∑q<sup>k</sup>/T<sup>k</sup>(1) has the exact form (1 + q/4 + q²/2)/(1 − q³). Multiplying by 1 − q and taking q ↑ 1 gives 7/12. Here the cycle produces the pole in an orbit generating function. Relating an orbit observable to the Riemann zeta function remains an open step.</p>
 </details>
@@ -803,7 +803,7 @@
 <input id="tube-story-step" type="range" min="0" max="12" value="4">
 <output for="tube-story-step" aria-live="polite"></output>
 </div>
-<details><summary>Two versions grew out of the picture</summary>
+<details open><summary>Two versions grew out of the picture</summary>
 <p><strong>Transport toy.</strong> Use (r, ℓ) ↦ (0.7r, 1.15ℓ), starting at (1, 1). The radius contracts while the longitudinal scale grows. The original discussion suggested a branch selector driven by a compound Collatz state; the slider isolates the geometry with fixed factors.</p>
 <p><strong>The “Tao Green bubble integral.”</strong> Damp the odd quarter-turn signs χ<sub>4</sub>(n) by exp(−nt). Their sum is 1/(2 cosh t). Its normalized Mellin integral gives β(s) for Re(s) &gt; 1 and equals Catalan’s constant at s = 2. Restrict the sum at s = 2 to primes in a progression of step divisible by 4 and each term carries the same χ<sub>4</sub> sign. The arithmetic construction leaves the transport picture as a model.</p>
 </details>
@@ -817,7 +817,7 @@
 <a class="story-link" href="atlas/proofs/logistic-collapse-vanishing.html">Read the collapse and surviving-cubic proof · HTML</a>
 <a class="story-link" href="treasure-hunt/#proof-library">Choose one of the ten focused reading notes</a>
 <a class="story-link" href="atlas/logistic-vanishing-terms.html">Original complete notebook and review · HTML</a>
-<details><summary>See the proof as a picture</summary>
+<details open><summary>See the proof as a picture</summary>
 <a href="atlas/assets/logistic-proof.apng" aria-label="Open the animated logistic proof"><img src="atlas/assets/logistic-proof.png" alt="Two logistic-cycle points swap, a paired derivative arrow makes four turns, and the return-displacement curve has a flat tangent at the cycle point." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border-radius:12px;border:1px solid #FFD4B5;background:#fff"></a>
 <p>Open the picture to watch the animated PNG. The four-turn arrow belongs to the local derivative model.</p>
 </details>
@@ -828,7 +828,7 @@
 <span class="tag">Exact asymptotic</span>
 <h3 class="sub">The tower that slows down</h3>
 <p>What happens at the upper endpoint of the real power tower? For <var>x</var><sub>0</sub> = 1 and <var>x</var><sub>n+1</sub> = exp(<var>x</var><sub>n</sub>/e), the fixed point e has slope one. The distance to e decays like 2e/n.</p>
-<details><summary>Why the coefficient is 2e</summary>
+<details open><summary>Why the coefficient is 2e</summary>
 <p>For x &lt; e, the graph of exp(x/e) lies strictly above its tangent y = x and below e, so the iterates rise to e. With δ<sub>n</sub> = e − x<sub>n</sub>, Taylor expansion gives δ<sub>n+1</sub> = δ<sub>n</sub> − δ<sub>n</sub><sup>2</sup>/(2e) + O(δ<sub>n</sub><sup>3</sup>). The increments of 1/δ<sub>n</sub> tend to 1/(2e), giving the rate. The argument concerns this endpoint and a starting value below e.</p>
 </details>
 <a class="story-link" href="#tetra">Compare with the alternating towers</a>
@@ -848,7 +848,7 @@
 <span class="tag">Exact identity</span>
 <h3 class="sub">A phase inside the Sophomore’s dream</h3>
 <p>A June note put a complex phase in the exponent of an integral. For |a| = 1, ∫<sub>0</sub><sup>1</sup> u<sup>−au</sup> du = ∑<sub>n≥1</sub> a<sup>n−1</sup>/n<sup>n</sup>. The familiar value ≈ 1.291286 appears anywhere the phase returns to 1.</p>
-<details><summary>Recover the series</summary>
+<details open><summary>Recover the series</summary>
 <p>Expand exp(−a u log u). The expansion can be integrated term by term since |u log u| ≤ 1/e on [0,1]. The substitution u = exp(−t) gives ∫<sub>0</sub><sup>1</sup>(−u log u)<sup>k</sup> du = k!/(k + 1)<sup>k+1</sup>. The original phase was a = exp(2πiα(x² − y + 1)), giving the value at phase returns α(x² − y + 1) ∈ ℤ.</p>
 </details>
 </article>
@@ -857,7 +857,7 @@
 <span class="tag">Exact factorization</span>
 <h3 class="sub">The 210-wheel as an Euler product</h3>
 <p>Remove the primes 2, 3, 5 and 7, and the remaining prime factors split among the 48 coprime remainders modulo 210. For Re(s) &gt; 1, multiplying the 48 class products reconstructs ζ(s) with those four Euler factors removed.</p>
-<details><summary>Where the wheel ends</summary>
+<details open><summary>Where the wheel ends</summary>
 <p>Define P<sub>r</sub>(s) = ∏<sub>p ≡ r (mod 210)</sub>(1 − p<sup>−s</sup>)<sup>−1</sup>. Then ∏<sub>gcd(r,210)=1</sub>P<sub>r</sub>(s) = ζ(s)∏<sub>p | 210</sub>(1 − p<sup>−s</sup>). Absolute convergence justifies regrouping. The wheel gives exact eligibility classes. Relative prime density and behavior beyond this half-plane need their own arguments.</p>
 </details>
 <a class="story-link" href="https://github.com/EncapsulatorP/Periodic-Table-of-Primes-210">PTP-210 prime generator</a>
@@ -867,7 +867,7 @@
 <span class="tag">Exact obstruction</span>
 <h3 class="sub">Where the twin-prime line meets the spine</h3>
 <p>On Goldbach’s power-of-two spine, set the centre m = 2<sup>k</sup>. For k ≥ 1 and both primes above 3, the half-gap d must be 3 modulo 6. The line d = 1 meets the spine only at the pair 3 and 5.</p>
-<details><summary>Read the obstruction</summary>
+<details open><summary>Read the obstruction</summary>
 <p>Parity forces d to be odd. Since m is nonzero modulo 3, either m − d or m + d is a multiple of 3 unless d = 0 modulo 3. At d = 1, the only admissible multiple of 3 is the prime 3 itself, which gives m = 4. The sieve leaves an open existence question at each admissible centre and an open infinitude question along the general twin-prime line.</p>
 </details>
 <a class="story-link" href="#goldbach">Prime-pair geometry</a>
@@ -877,7 +877,7 @@
 <span class="tag">Exact finite flight</span>
 <h3 class="sub">The first k steps of a binary repunit</h3>
 <p>Start the shortcut Collatz map at 2<sup>k</sup> − 1. After j steps the value is 3<sup>j</sup>2<sup>k−j</sup> − 1 for 0 ≤ j ≤ k. The orbit hands a string of ones to a power of three minus one.</p>
-<details><summary>What the formula predicts</summary>
+<details open><summary>What the formula predicts</summary>
 <p>Each input with j &lt; k is odd, so the next step is (3x + 1)/2 and gives the formula with j replaced by j + 1. For k = 5 the first six values are 31, 47, 71, 107, 161, 242. The identity accounts for the initial odd run. The later stopping time depends on what happens from 3<sup>k</sup> − 1 onward.</p>
 </details>
 <a class="story-link" href="#embed">Collatz experiments</a>
@@ -887,7 +887,7 @@
 <span class="tag">Exact identities</span>
 <h3 class="sub">Catalan at the centre of a disk</h3>
 <p>A quarter-turn yields χ<sub>4</sub>(n) = sin(πn/2). Weighted by n<sup>−2</sup>, these signs sum to Catalan’s constant. The coordinate w = (s − 2)/(s + 1) puts s = 2 at the centre and Re(s) = ½ on the rim.</p>
-<details><summary>What the transfer operator measures</summary>
+<details open><summary>What the transfer operator measures</summary>
 <p>Weight the Gauss inverse branches x ↦ 1/(m + x) by χ<sub>4</sub>(m)(m + x)<sup>−s</sup>. Apply the operator once to 1 and evaluate at x = 0. For Re(s) &gt; 1 the result is the defining series for the Dirichlet beta function. At s = 2 this recovers Catalan’s constant. The operator’s trace and Fredholm determinant are separate quantities.</p>
 </details>
 </article>
@@ -896,7 +896,7 @@
 <span class="tag">Exact local expansion</span>
 <h3 class="sub">The wave hiding in reversed order</h3>
 <p>Two prime layers T<sub>p</sub>(x) = Ωp<sup>Ω−x</sup> can agree at Ω and share a slope while retaining different curvatures. Their half-difference gives a signed second harmonic for a small sinusoidal drive.</p>
-<details><summary>Why doubling the drive gives four times the leading signal</summary>
+<details open><summary>Why doubling the drive gives four times the leading signal</summary>
 <p>For input Ω + u, the leading term of (T<sub>q</sub>∘T<sub>p</sub> − T<sub>p</sub>∘T<sub>q</sub>)/2 is Ω² log(p) log(q) log(q/p)u²/4. Substituting u = A cos θ gives a mean and a cos(2θ) component at order A². Swap the layer order to reverse the sign, or double A for a fourfold change to leading order.</p>
 </details>
 <a class="story-link" href="https://github.com/EncapsulatorP/c3._2z">Prime Forms and The Order of Waves</a>
@@ -934,7 +934,7 @@
 </select>
 <output for="xo2-story-sheet" aria-live="polite"></output>
 </div>
-<details><summary>What the flip actually changes</summary>
+<details open><summary>What the flip actually changes</summary>
 <p>The repository uses w = ζ(1.25 ± √z) and r = 1/(1 + exp(w)), then returns r + r² + r³ at the default parameters. For z = ¼, the ζ arguments become 7/4 and 3/4. The recorded outputs are about 0.140269 and 2.817643. Rotating the branch cut changes where a renderer switches sheets. The input z = 1/16 also puts the minus sheet at ζ’s pole, so it deserves a separate mask when comparing surfaces.</p>
 </details>
 <a class="story-link" href="https://github.com/EncapsulatorP/zeta_branching/blob/main/scripts/zeta_branching.py#L23-L61">Read the XO₂ kernel and branch control</a>
@@ -945,7 +945,7 @@
 <span class="tag">Exact decomposition</span>
 <h3 class="sub">Zeta partitionings · separating the lanes</h3>
 <p>The 210-wheel starts with admissible remainders. In the region Re(s) &gt; 1, each prime belongs to one lane after removing 2, 3, 5 and 7, and each Euler factor comes along with it.</p>
-<details><summary>What happens if the lanes receive different weights?</summary>
+<details open><summary>What happens if the lanes receive different weights?</summary>
 <p>Write log P<sub>r</sub>(s) = ∑<sub>p ≡ r</sub> ∑<sub>k≥1</sub> p<sup>−ks</sup>/k. Exponentiating the sum of these analytic logs restores the product over all primes coprime to 210. Weighting the logs by Θ(r) instead defines a new function in that half-plane. Its continuation and zeros require separate work.</p>
 </details>
 <a class="story-link" href="#buried-euler-wheel">The unweighted product</a>
@@ -956,7 +956,7 @@
 <span class="tag">Exact symmetry · conditional on the model</span>
 <h3 class="sub">Conjugate symmetry · the zero cloud in the mirror</h3>
 <p>The root scans compared positive and negative indices. For a branch on a conjugation-invariant domain with H(z̄) = H(z)̄, putting Q<sub>k</sub>(z) = H(z) − 2πik gives Q<sub>−k</sub>(z̄) = Q<sub>k</sub>(z)̄.</p>
-<details><summary>Which part survives the reversal?</summary>
+<details open><summary>Which part survives the reversal?</summary>
 <p>A zero in the k-slice has a conjugate zero in the −k-slice, with the same multiplicity. That gives a check on the branch choice and the scan. A match between two finite clouds leaves the generating operator undetermined. A physical time reversal would require a state-space involution and a checked rule for how it reverses the evolution.</p>
 </details>
 <a class="story-link" href="#atlas?entry=paired-cancellation">Conjugate-pair cancellation</a>
@@ -966,7 +966,7 @@
 <span class="tag">Exact coefficient congruence</span>
 <h3 class="sub">Ramanujan · the coefficient ring modulo 23</h3>
 <p>Reduce the discriminant series Δ(q) = q∏<sub>n≥1</sub>(1 − q<sup>n</sup>)<sup>24</sup> coefficient by coefficient modulo 23. Its product becomes q∏<sub>n≥1</sub>(1 − q<sup>n</sup>)(1 − q<sup>23n</sup>).</p>
-<details><summary>The short proof and the plastic-cubic clue</summary>
+<details open><summary>The short proof and the plastic-cubic clue</summary>
 <p>In characteristic 23, raising 1 − q<sup>n</sup> to power 23 gives 1 − q<sup>23n</sup>. Leave the remaining factor unchanged. This is an identity of formal power series modulo 23. The plastic polynomial x³ − x − 1 has discriminant −23, which made 23 a natural place to compare the arithmetic. The product calculation uses only the coefficient ring.</p>
 </details>
 <a class="story-link" href="#buried-golden-plastic">The golden and plastic recurrences</a>
@@ -977,7 +977,7 @@
 <span class="tag">Exact identity · root plots exploratory</span>
 <h3 class="sub">Shapiro rings · a perfectly balanced circle</h3>
 <p>Here “Shapiro rings” means the Rudin–Shapiro pair. Starting with P<sub>0</sub> = Q<sub>0</sub> = 1, set P<sub>j+1</sub> = P<sub>j</sub> + z<sup>2ʲ</sup>Q<sub>j</sub> and Q<sub>j+1</sub> = P<sub>j</sub> − z<sup>2ʲ</sup>Q<sub>j</sub>. On |z| = 1 their squared magnitudes sum to 2<sup>j+1</sup>.</p>
-<details><summary>Why the energy stays balanced</summary>
+<details open><summary>Why the energy stays balanced</summary>
 <p>Apply |a + b|² + |a − b|² = 2(|a|² + |b|²), with b = z<sup>2ʲ</sup>Q<sub>j</sub>. On the circle the multiplier has modulus one, so each step doubles the total energy. An individual root can move away from the circle. Root-location claims need their own bounds or certificates.</p>
 </details>
 <a class="story-link" href="https://annals.math.princeton.edu/wp-content/uploads/annals-v192-n3-p06-s.pdf">Rudin–Shapiro definitions and circle identity</a>
@@ -987,7 +987,7 @@
 <span class="tag">Exact generating functions</span>
 <h3 class="sub">Golden and plastic · two recurrences, one seed</h3>
 <p>The golden ratio solves x² = x + 1; the plastic constant solves x³ = x + 1. Reversing these polynomials gives the Fibonacci and Padovan generating denominators, 1 − z − z² and 1 − z² − z³.</p>
-<details><summary>Carry the construction into a modular ring</summary>
+<details open><summary>Carry the construction into a modular ring</summary>
 <p>With F<sub>0</sub> = 0, F<sub>1</sub> = 1, the Fibonacci generating function is z/(1 − z − z²). The Padovan sequence with its first three terms equal to 1 has generating function (1 + z)/(1 − z² − z³). In ℤ/5ℤ, 3 solves the golden equation and 2 solves the plastic equation. These are solutions in that ring; the positive real roots describe a different setting.</p>
 </details>
 <a class="story-link" href="#buried-perrin-pseudoprime">The plastic recurrence’s prime-test trap</a>
@@ -997,7 +997,7 @@
 <span class="tag">Exact example</span>
 <h3 class="sub">The Perrin test and 271441 = 521²</h3>
 <p>The Perrin sequence P<sub>0</sub> = 3, P<sub>1</sub> = 0, P<sub>2</sub> = 2 with P<sub>n</sub> = P<sub>n−2</sub> + P<sub>n−3</sub> satisfies P<sub>p</sub> ≡ 0 (mod p) at every prime. The same test accepts 271441 = 521².</p>
-<details><summary>A proof of the rule and the composite replay</summary>
+<details open><summary>A proof of the rule and the composite replay</summary>
 <p>The Perrin terms are power sums of the roots of x³ − x − 1. Over a splitting field in characteristic p, Frobenius turns the sum of their p-th powers into the p-th power of their sum, which is zero. For the composite example, iterate the same three-term recurrence modulo 271441 up to index 271441. The final remainder is zero.</p>
 </details>
 <a class="story-link" href="#buried-golden-plastic">Return to the plastic denominator</a>
@@ -1007,7 +1007,7 @@
 <span class="tag">Exact asymptotic</span>
 <h3 class="sub">Z(p) · subtract the smooth part first</h3>
 <p>Extend Z to n &gt; 2 through Z(n) = 1 + exp(πζ(n−1)/n). Then Z(n) = 2 + π/n + π²/(2n²) + O(n<sup>−3</sup>). The dominant change is a trend in the input n.</p>
-<details><summary>Where the zeta contribution enters</summary>
+<details open><summary>Where the zeta contribution enters</summary>
 <p>For large n, bound the terms from 2 onward with 2<sup>1−n</sup> and the integral from 2 to infinity of x<sup>1−n</sup>. This gives ζ(n−1) = 1 + O(2<sup>−n</sup>). Taylor expansion of the exponential gives the stated terms. A primality experiment should compare against the n-trend before interpreting the residual.</p>
 </details>
 <a class="story-link" href="#atlas?entry=zp-even-zeta">The Bernoulli reduction at odd primes</a>
@@ -1047,7 +1047,7 @@
 <span class="tag">Exact example</span>
 <h3 class="sub">Digits 6 and 9 share the pair (3, 2)</h3>
 <p>The largest prime factor and the number of prime factors, counted with multiplicity, give the same pair (3, 2) for 6 and 9. The positional tower needs more information if it is to recover every input digit.</p>
-<details><summary>An encoding that separates them</summary>
+<details open><summary>An encoding that separates them</summary>
 <p>Keep the valuation vector instead. Over the primes 2 and 3, the digit 6 has exponents (1, 1) and 9 has (0, 2). Unique factorization gives the reconstruction for positive integers. The special handling of 0 in a digit display remains a separate convention.</p>
 </details>
 <a class="story-link" href="#buried-light-digits">The light-speed digit encoding</a>
@@ -1057,7 +1057,7 @@
 <span class="tag">Exact example</span>
 <h3 class="sub">Two smooth-looking profiles, two peaks</h3>
 <p>The recursive-depth toy model multiplies a gain profile by a stability profile. Two unimodal factors can have a product with two maxima.</p>
-<details><summary>A seven-point example</summary>
+<details open><summary>A seven-point example</summary>
 <p>Take (1, 2, 3, 4, 5, 6, 5) and (5, 6, 2.8, 2.5, 2.4, 1, 0.9). Each rises to a single peak and then falls. Their product is (5, 12, 8.4, 10, 12, 6, 4.5), with two global maximizers at positions 2 and 5. For positive profiles, log-concavity gives a stronger route because the log of the product is the sum of the logs.</p>
 </details>
 <a class="story-link" href="#atlas?entry=rolt-depth">The solved depth toy</a>
@@ -1267,7 +1267,7 @@
         <div class="pm-fold-row" id="pm-fold-row" hidden><label for="pm-fold">Unfold</label><input id="pm-fold" type="range" min="0" max="100" value="52" aria-label="Paper fold"><span>Fold</span><output for="pm-fold" id="pm-fold-value">52%</output></div>
         <div class="pm-chart-bar"><p class="pm-map-description" id="pm-description"></p><a class="pm-credit-link" id="pm-credit-link" href="#map-credits">Map credits</a></div>
         <details class="pm-shape-notes" id="pm-shape-notes" hidden><summary>Inside this form <span>Geometry &amp; source</span></summary><p id="pm-shape-meaning"></p><p class="pm-shape-boundary" id="pm-shape-boundary"></p><a id="pm-shape-source" href="atlas/shape-lab-sources.md" target="_blank" rel="noopener noreferrer">Read the source</a><a class="pm-shape-ledger" href="atlas/shape-lab-sources.md" target="_blank" rel="noopener noreferrer">All shape notes ↗</a></details>
-        <div class="pm-structure" id="pm-structure" hidden><p><span class="pm-cable-key">Nine cables · pull</span><span class="pm-strut-key">Three struts · push</span></p><details><summary>How the ideal joints balance</summary><p>The triangular rings are 30° apart. Ring cables have force density 1/√3, cross-ring cables +1, and struts −1. Each joint’s weighted vectors sum to zero in this ideal model.</p></details></div>
+        <div class="pm-structure" id="pm-structure" hidden><p><span class="pm-cable-key">Nine cables · pull</span><span class="pm-strut-key">Three struts · push</span></p><details open><summary>How the ideal joints balance</summary><p>The triangular rings are 30° apart. Ring cables have force density 1/√3, cross-ring cables +1, and struts −1. Each joint’s weighted vectors sum to zero in this ideal model.</p></details></div>
         <ul class="pm-legend" id="pm-legend" hidden><li data-kind="treasure"><b>Treasure</b> · exact result</li><li data-kind="wildcard"><b>Wildcard</b> · open exploration</li><li data-kind="trap"><b>Trap</b> · a useful correction</li></ul>
       </div>
       <section class="pm-journal" id="pm-journal" aria-labelledby="pm-stop-title" hidden>
@@ -1606,22 +1606,22 @@ window.addEventListener('hashchange',show);show();
 </script>
 <script src="assets/research-atlas-data.js?v=catalog-47"></script>
 <script src="assets/atlas-guides.js?v=reading-2"></script>
-<script src="assets/research-atlas.js?v=reading-2"></script>
+<script src="assets/research-atlas.js?v=reading-3"></script>
 <script src="assets/treasure-rooms.js"></script>
 <script src="assets/goldbach-lab.js"></script>
 <script src="assets/curious-cabinet.js"></script>
-<script src="assets/kesten-goldie.js?v=visual-20261121-r2"></script>
-<script src="assets/visual-first.js?v=home-films-1"></script>
+<script src="assets/kesten-goldie.js?v=proofs-1"></script>
+<script src="assets/visual-first.js?v=proofs-1"></script>
 <script src="assets/pirate-map-data.js?v=open-wording-20261204"></script>
 <script src="assets/paper-shape-lab.js?v=unfold-20261121-r3"></script>
 <script src="assets/paper-map-engine.js?v=unfold-20261121-r3"></script>
 <script src="assets/paper-atlas.js?v=home-films-1"></script>
 <script src="assets/stress-test-data.js?v=evidence-20261121-r1"></script>
-<script src="assets/evidence-board.js?v=open-wording-20261204"></script>
+<script src="assets/evidence-board.js?v=proofs-1"></script>
 <script src="assets/atlas-study-analytics.js?v=study-20261121-r1"></script>
 <script src="assets/evidence-experiment.js?v=evidence-20261121-r2"></script>
-<script src="assets/recaman-explorer.js?v=open-wording-20261204"></script>
-<script src="assets/interactive-space.js?v=featured-1"></script>
+<script src="assets/recaman-explorer.js?v=proofs-1"></script>
+<script src="assets/interactive-space.js?v=proofs-1"></script>
 <script src="assets/pirates-plan-data.js?v=open-wording-20261204"></script>
 <script src="assets/pirates-plan.js?v=open-wording-20261204"></script>
 

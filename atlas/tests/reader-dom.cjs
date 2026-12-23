@@ -106,6 +106,20 @@ function runDomChecks(A,treasurePassages,trapPassage){
  a.replay();d.doc.hidden=true;d.fire('visibilitychange');assert(a.snapshot().plain);
  assert.equal(a.snapshot().masked,0);a.destroy();
  record('Automatic readers observe the equation wrapper and restore English when leaving the tab');
+ d=makeDom();d.install();
+ const disclosure=d.doc.createElement('details'),summary=d.doc.createElement('summary');
+ summary.textContent='Key formula';disclosure.open=true;disclosure.append(summary);
+ const expression=d.doc.createElement('p');expression.textContent='C² = −I';disclosure.append(expression);
+ d.root.append(disclosure);
+ a=A.mount({...cfg,passages:[],startPlain:true});
+ for(const step of [a.play,a.replay,a.plain]){
+  step();
+  assert.strictEqual(disclosure.firstElementChild||disclosure.children[0],summary);
+  assert.strictEqual(summary.parentNode,disclosure);
+  assert.equal(d.visibleText(summary),'Key formula');
+ }
+ assert.equal(d.visibleBlock(expression),'C² = −I');a.destroy();
+ record('Playback preserves native summary taps and the exact formula underneath');
  delete global.document;delete global.window;return checks;
 }
 module.exports={runDomChecks};
