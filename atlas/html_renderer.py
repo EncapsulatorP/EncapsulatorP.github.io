@@ -46,6 +46,7 @@ SECTION_STATUS = {"schanuel-proof": "conditional", "review-finding": "review"}
 # statement on the Treasure Hunt proof board.
 PROOF_ROUTES = {
     "alternating-towers": ("Explore alternating towers", "index.html#towers"),
+    "mixed-tower-criterion": ("Explore the sign-flipping towers", "index.html#towers"),
     "logistic-quarter-turn": ("Open the quarter-turn lab", "treasure-hunt/#logistic-lab"),
     "logistic-collapse-vanishing": ("Explore logistic collapse", "treasure-hunt/#vanishing"),
     "dimensions-and-fragments": ("Dimension and cardinality on the proof board", "treasure-hunt/#board-dimensions"),

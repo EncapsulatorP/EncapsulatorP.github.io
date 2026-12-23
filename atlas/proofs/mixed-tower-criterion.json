@@ -1,0 +1,598 @@
+{
+  "title": "Mixed power towers",
+  "subtitle": "A convergence criterion for caps that change at every level",
+  "date": "23 December 2026",
+  "author": "Zolton / EncapsulatorP · audit of 23 December 2026 prepared with AI assistance · independent checks and the frequency law with Claude",
+  "status": "review",
+  "statusLabel": "Written proof · outside review pending",
+  "pages": [
+    {
+      "id": "mixed-towers-orientation",
+      "title": "Mixed power towers under a cap",
+      "kicker": "TOWERS · A CONVERGENCE TEST FOR ANY SEQUENCE OF CAPS",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A mixed tower alternates a base above one with a base below one: a<sub>1</sub>, b<sub>1</sub>, a<sub>2</sub>, b<sub>2</sub>, … with a<sub>i</sub> &gt; 1 &gt; b<sub>i</sub> &gt; 0. Write L<sub>i</sub> = −log b<sub>i</sub> and p<sub>i</sub> = log a<sub>i</sub> / L<sub>i</sub>. One pair of levels acts on everything above it by"
+        },
+        {
+          "type": "eq",
+          "latex": "F_i(x)=a_i^{\\,b_i^{\\,x}}=\\exp\\left(p_iL_ie^{-L_ix}\\right),\\qquad 1\\le x\\le\\infty."
+        },
+        {
+          "type": "p",
+          "text": "The sign-flipping tower of this section is the special case where every pair uses one base c, so that p<sub>i</sub> = 1. Since 1 &lt; P<sub>∗</sub> ≈ 2.9028, the result below also covers sign-flipping towers whose base changes at every pair. Here every pair may be different. Fix caps 0 &lt; P<sub>i</sub> &lt; ∞ and allow any ratios p<sub>i</sub> ≤ P<sub>i</sub> and any scales L<sub>i</sub> &gt; 0."
+        },
+        {
+          "type": "p",
+          "text": "Two readers agree on the first n pairs and finish the tower differently. Their largest possible disagreement, measured in the coordinate u = x<sup>−λ<sub>∗</sub></sup> with λ<sub>∗</sub> = 1/√2, is"
+        },
+        {
+          "type": "eq",
+          "latex": "\\Delta_n=\\sup_{p_i\\le P_i,\\;L_i>0}\\ \\mathrm{diam}\\left\\{\\left[F_1\\circ\\cdots\\circ F_n(x)\\right]^{-\\lambda_*}:\\ 1\\le x\\le\\infty\\right\\}."
+        },
+        {
+          "type": "callout",
+          "label": "Written proof · outside review pending",
+          "status": "review",
+          "text": "Every tower under the caps converges exactly when a computable sum B<sub>n</sub> grows without bound, and the width Δ<sub>n</sub> is B<sub>n</sub><sup>−1/2</sup> up to absolute constants. The argument is written out below in six steps. Its numbers have been recomputed with separate code. It has had no reader outside the project yet, and priority has not been established."
+        },
+        {
+          "type": "p",
+          "text": "The clearest consequence compares two sequences of caps P<sub>i</sub> = P<sub>∗</sub> exp(ε<sub>i</sub>) around the critical cap P<sub>∗</sub> ≈ 2.9028."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Log excess ε<sub>i</sub>",
+            "Cumulative excess",
+            "Do all towers converge?"
+          ],
+          "rows": [
+            [
+              "1/i",
+              "log n + O(1)",
+              "A constructed tower diverges"
+            ],
+            [
+              "1/i + (−1)<sup>i</sup>/√i",
+              "log n + O(1)",
+              "Every tower converges"
+            ]
+          ],
+          "widths": [
+            0.34,
+            0.28,
+            0.38
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Both rows spend the same total excess. In the second row neighbouring pairs cannot all sit at their most sensitive point together, and the loss adds up. The predicted width decays like n<sup>−0.00628</sup>, so a run of a million pairs still looks almost flat."
+        }
+      ]
+    },
+    {
+      "id": "mixed-towers-threshold",
+      "title": "The threshold for one cap",
+      "kicker": "STEP 0 · A CONSTANT CAP",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Take the same cap P for every pair. Write P = s e<sup>2s+2</sup>/(s + 2) with s &gt; 0 and use the coordinate x<sup>−λ</sup> with λ = 1/(1 + s). With t = Lx and z = pL e<sup>−t</sup> the size of the derivative of one pair is"
+        },
+        {
+          "type": "eq",
+          "latex": "D=p^{\\lambda}\\,t^{1+\\lambda}e^{-\\lambda t}\\,z^{1-\\lambda}e^{-\\lambda z}\\ \\le\\ s(s+2)\\left(p/P\\right)^{\\lambda}."
+        },
+        {
+          "type": "p",
+          "text": "The two factors peak at t = s + 2 and z = s. Both peaks are reached together at x = e<sup>s</sup>, L = (s + 2)e<sup>−s</sup>, p = P, so one repeating pair attains the bound. The bound equals one at s<sub>∗</sub> = √2 − 1:"
+        },
+        {
+          "type": "eq",
+          "latex": "P_*=(3-2\\sqrt{2})\\,e^{2\\sqrt{2}}\\approx 2.9028,\\qquad \\lambda_*=1/\\sqrt{2}."
+        },
+        {
+          "type": "p",
+          "text": "Below P<sub>∗</sub> every tower contracts uniformly. Above it a repeating pair has a repelling fixed point and its truncations do not settle. At the cap itself the worst width still shrinks, at a square-root rate with an explicit constant:"
+        },
+        {
+          "type": "eq",
+          "latex": "\\sqrt{n}\\,\\Delta_n\\ \\to\\ \\sqrt{12/c}=0.9890730646\\ldots,\\qquad c=4(1+\\lambda_*)\\,e^{2\\lambda_*s_*}."
+        },
+        {
+          "type": "p",
+          "text": "The table follows the repeating critical pair and reproduces the audit’s figures digit for digit."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Pairs n",
+            "Width d<sub>n</sub>",
+            "√n · d<sub>n</sub>",
+            "Gap to the limit"
+          ],
+          "rows": [
+            [
+              "100",
+              "0.096323340",
+              "0.963233397",
+              "0.025840"
+            ],
+            [
+              "1,000",
+              "0.031168876",
+              "0.985646405",
+              "0.003427"
+            ],
+            [
+              "10,000",
+              "0.009886522",
+              "0.988652195",
+              "0.000421"
+            ],
+            [
+              "100,000",
+              "0.003127566",
+              "0.989023270",
+              "0.000050"
+            ]
+          ],
+          "widths": [
+            0.2,
+            0.28,
+            0.28,
+            0.24
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The value P<sub>∗</sub> itself follows from the classical description of a repeating pair by Baker and Rippon. What the constant-cap argument adds is the shared derivative bound for pairs that change at every level."
+        }
+      ]
+    },
+    {
+      "id": "mixed-towers-criterion",
+      "title": "The criterion",
+      "kicker": "STATEMENT · ANY POSITIVE CAPS",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Fix λ<sub>0</sub> = λ<sub>∗</sub>. For each n minimize, over 0 &lt; λ<sub>i</sub> &lt; 1,"
+        },
+        {
+          "type": "eq",
+          "latex": "U_n(\\lambda)=\\sum_{i=1}^{n}\\left[\\lambda_i\\log P_i+(1-\\lambda_i)\\log\\frac{1-\\lambda_i}{\\lambda_{i-1}}+(1+\\lambda_i)\\log\\frac{1+\\lambda_i}{\\lambda_i}\\right]."
+        },
+        {
+          "type": "eq",
+          "latex": "R_n=\\lambda_0\\exp\\left(\\min U_n-2n\\right),\\qquad B_n=1+\\sum_{j=1}^{n}R_j^{-2}."
+        },
+        {
+          "type": "callout",
+          "label": "Proposed theorem",
+          "status": "review",
+          "text": "There are absolute constants 0 &lt; c<sub>1</sub> ≤ c<sub>2</sub>, independent of n and of the caps, with c<sub>1</sub> B<sub>n</sub><sup>−1/2</sup> ≤ Δ<sub>n</sub> ≤ c<sub>2</sub> B<sub>n</sub><sup>−1/2</sup>. Every admissible tower converges if and only if B<sub>n</sub> → ∞. The caps need not be bounded and their excesses need not be square-summable."
+        },
+        {
+          "type": "p",
+          "text": "R<sub>n</sub> is the largest slope any n pairs under the caps can produce at the top of the tower. U<sub>n</sub> is strictly convex with a tridiagonal Hessian, so R<sub>n</sub> costs one Newton solve even for tens of thousands of pairs."
+        }
+      ]
+    },
+    {
+      "id": "mixed-towers-proof",
+      "title": "Why it holds",
+      "kicker": "PROOF · SIX STEPS",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "<b>1 · The minimizer builds one compatible orbit.</b> The Hessian of U<sub>n</sub> is at least I/2 and U<sub>n</sub> grows at the boundary, so the minimum is unique and interior. With Z<sub>i</sub> = (1 − λ<sub>i</sub>)/λ<sub>i−1</sub>, Z<sub>n+1</sub> = 0 and T<sub>i</sub> = 1 + 1/λ<sub>i</sub>, setting the gradient to zero gives"
+        },
+        {
+          "type": "eq",
+          "latex": "\\log P_i=\\log Z_i+Z_{i+1}+T_i-\\log T_i.\\qquad(6)"
+        },
+        {
+          "type": "p",
+          "text": "Choose p<sub>i</sub> = P<sub>i</sub> and L<sub>i</sub> = T<sub>i</sub> e<sup>−Z<sub>i+1</sub></sup>. Then x<sub>i</sub> = e<sup>Z<sub>i+1</sub></sup> maps to x<sub>i−1</sub> = e<sup>Z<sub>i</sub></sup>, starting from x<sub>n</sub> = 1."
+        },
+        {
+          "type": "p",
+          "text": "<b>2 · A scale for each position.</b> Put E<sub>i</sub> = e<sup>1−λ<sub>i+1</sub></sup> and v<sub>i</sub> = E<sub>i</sub> x<sub>i</sub><sup>−λ<sub>i</sub></sup>. The orbit above has v<sub>i</sub> = 1 at every position. Write M<sub>i</sub> = λ<sub>i</sub><sup>−2</sup> − 1 and Q<sub>j</sub> = M<sub>1</sub> ⋯ M<sub>j</sub>."
+        },
+        {
+          "type": "p",
+          "text": "<b>3 · The largest slope.</b> For any admissible pair, with a = λ<sub>i</sub>, t = L<sub>i</sub>x<sub>i</sub>, z = log F<sub>i</sub>(x<sub>i</sub>) and h(r) = r − 1 − log r,"
+        },
+        {
+          "type": "eq",
+          "latex": "\\frac{D_i}{M_i}=\\left(\\frac{p_i}{P_i}\\right)^{a}\\exp\\left[-(1+a)\\,h(t/T_i)-(1-a)\\,h(z/Z_i)\\right]\\ \\le\\ 1.\\qquad(7)"
+        },
+        {
+          "type": "p",
+          "text": "Equality holds at every position along the constructed orbit, which gives R<sub>n</sub> = λ<sub>0</sub> exp(min U<sub>n</sub> − 2n), and e<sup>−1</sup> Q<sub>j</sub>λ<sub>j</sub> ≤ R<sub>j</sub> ≤ e Q<sub>j</sub>λ<sub>j</sub> for prefixes. Hence B<sub>n</sub> is comparable to H<sub>n</sub> = Q<sub>0</sub><sup>−2</sup> + ⋯ + Q<sub>n</sub><sup>−2</sup>."
+        },
+        {
+          "type": "p",
+          "text": "<b>4 · Every interval loses a cubic amount.</b> From (7), D<sub>i</sub> ≤ M<sub>i</sub>[1 − κ(v − w<sub>0</sub>)<sup>2</sup>] with an absolute κ &gt; 0, so an interval of length d<sub>i</sub> maps to one of length at most M<sub>i</sub> d<sub>i</sub>(1 − κd<sub>i</sub><sup>2</sup>/12). Reciprocal squares add up to the upper bound for Δ<sub>n</sub>."
+        },
+        {
+          "type": "p",
+          "text": "<b>5 · The constructed word matches it.</b> Along the maximizing word, with r the distance of v<sub>i</sub> from 1 and an absolute constant K,"
+        },
+        {
+          "type": "eq",
+          "latex": "(r')^{-2}\\ \\le\\ M_i^{-2}\\left(r^{-2}+K\\,\\lambda_i^{-4}\\right).\\qquad(8)"
+        },
+        {
+          "type": "p",
+          "text": "The neighbourhood cost is absorbed because the sum of Q<sub>i</sub><sup>−2</sup>λ<sub>i</sub><sup>−4</sup> is at most 4H<sub>n</sub>. This is the step where small λ<sub>i</sub> could cause trouble, and the one most worth a second reader."
+        },
+        {
+          "type": "p",
+          "text": "<b>6 · From finite words to one tower.</b> If B<sub>n</sub> → ∞ the nested intervals shrink for every word. If B<sub>n</sub> stays bounded, the constructed words keep a common width, and a diagonal limit over the compactified parameters gives a single admissible tower whose even truncations keep that distance apart."
+        }
+      ]
+    },
+    {
+      "id": "mixed-towers-oscillation",
+      "title": "When oscillation restores convergence",
+      "kicker": "CONSEQUENCES · NEAR THE CRITICAL CAP",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Write ε<sub>i</sub> = log(P<sub>i</sub>/P<sub>∗</sub>) and A<sub>n</sub> = exp(λ<sub>∗</sub>(ε<sub>1</sub> + ⋯ + ε<sub>n</sub>)). Testing U<sub>n</sub> at the constant vector gives R<sub>n</sub> ≤ λ<sub>∗</sub>A<sub>n</sub> for all caps, so divergence of the sum of A<sub>n</sub><sup>−2</sup> always guarantees convergence. For square-summable excesses R<sub>n</sub> and A<sub>n</sub> are comparable and the test becomes exact."
+        },
+        {
+          "type": "p",
+          "text": "Beyond square-summable excesses the two part ways. For ε<sub>i</sub> = 1/i + (−1)<sup>i</sup> i<sup>−1/3</sup> the sum of A<sub>n</sub><sup>−2</sup> converges while R<sub>n</sub> → 0, and every tower converges."
+        },
+        {
+          "type": "p",
+          "text": "At the square-root scale the transition is exact. Take ε<sub>i</sub> = β/i + α(−1)<sup>i</sup>/√i and put h<sub>0</sub> = 8 − 4√2."
+        },
+        {
+          "type": "eq",
+          "latex": "\\gamma=\\sqrt{2}\\,\\beta-\\frac{\\alpha^{2}}{h_0},\\qquad \\log R_n=\\frac{\\gamma}{2}\\log n+O(1)."
+        },
+        {
+          "type": "callout",
+          "label": "Corollary",
+          "status": "review",
+          "text": "Every admissible tower converges exactly when γ ≤ 1. For γ &lt; 1 the width has order n<sup>−(1−γ)/2</sup>, at γ = 1 it has order (log n)<sup>−1/2</sup>, and for γ &gt; 1 it stays away from zero."
+        },
+        {
+          "type": "p",
+          "text": "The table compares γ with the finite diagnostic 2 log(R<sub>2n</sub>/R<sub>n</sub>)/log 2. These values were recomputed with separate code and agree with the audit to every printed digit."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "α",
+            "β",
+            "Predicted γ",
+            "n = 128",
+            "2,048",
+            "32,768"
+          ],
+          "rows": [
+            [
+              "0",
+              "1.00000",
+              "1.41421",
+              "1.41047",
+              "1.41398",
+              "1.41420"
+            ],
+            [
+              "1",
+              "1.00000",
+              "0.98744",
+              "0.96887",
+              "0.98337",
+              "0.98646"
+            ],
+            [
+              "1",
+              "1.00888",
+              "1.00000",
+              "0.98139",
+              "0.99593",
+              "0.99902"
+            ],
+            [
+              "2",
+              "1.00000",
+              "−0.29289",
+              "−0.31532",
+              "−0.30008",
+              "−0.29479"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mixed-towers-frequency",
+      "title": "A frequency law",
+      "kicker": "NEW IN THIS EDITION · PROPOSED, TESTED NUMERICALLY",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Alternation is one frequency among many. Let the fluctuation turn at any angle 0 &lt; θ &lt; π:"
+        },
+        {
+          "type": "eq",
+          "latex": "\\varepsilon_i=\\frac{\\beta}{i}+\\frac{\\alpha\\cos(\\theta i+\\varphi)}{\\sqrt{i}},\\qquad h(\\theta)=8-2\\sqrt{2}+2\\sqrt{2}\\cos\\theta."
+        },
+        {
+          "type": "callout",
+          "label": "Proposed corollary",
+          "status": "review",
+          "text": "log R<sub>n</sub> = (γ(θ)/2) log n + O(1) with γ(θ) = √2 β − α<sup>2</sup>/(2h(θ)), and every admissible tower converges exactly when γ(θ) ≤ 1. In terms of the mean square m of √i · (fluctuation), γ = √2 β − m/h(θ) for every frequency, alternation included."
+        },
+        {
+          "type": "p",
+          "text": "The same proof applies. The Hessian at the constant vector is tridiagonal with bulk diagonal 8 − 2√2 and off-diagonal √2, so it multiplies a wave of angle θ by h(θ). The trial correction −α cos(θi + φ)/(h(θ)√i) leaves a square-summable gradient, and the average of cos<sup>2</sup> supplies the factor one half."
+        },
+        {
+          "type": "p",
+          "text": "Since h falls from 8 at slow fluctuations to h<sub>0</sub> ≈ 2.343 at θ = π, alternation buys the most convergence for a given fluctuation energy, about 3.4 times more than a slowly turning one."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "θ",
+            "α",
+            "β",
+            "h(θ)",
+            "Predicted γ",
+            "Spread of log R<sub>n</sub> − (γ/2) log n"
+          ],
+          "rows": [
+            [
+              "pi/2",
+              "1",
+              "1.00000",
+              "5.17157",
+              "1.31753",
+              "0.0073"
+            ],
+            [
+              "2pi/3",
+              "1.5",
+              "1.00000",
+              "3.75736",
+              "1.11480",
+              "0.0050"
+            ],
+            [
+              "1 rad",
+              "2",
+              "1.00000",
+              "6.69978",
+              "1.11570",
+              "0.0191"
+            ],
+            [
+              "2.5 rad",
+              "2",
+              "1.00000",
+              "2.90560",
+              "0.72589",
+              "0.0128"
+            ],
+            [
+              "pi/2, critical",
+              "2",
+              "0.98057",
+              "5.17157",
+              "1.00000",
+              "0.0141"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The last column is the spread of the residual over n = 1,024, 4,096, 16,384 and 65,536. A bounded residual is what the law predicts. A sixty-four-fold range of n is a diagnostic and leaves the O(1) claim to the written argument."
+        }
+      ]
+    },
+    {
+      "id": "mixed-towers-checks",
+      "title": "Checks you can run",
+      "kicker": "REPRODUCTION · STANDARD LIBRARY PYTHON",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "One script recomputes every number on this page. It was written from the statements above and shares no code with the audit."
+        },
+        {
+          "type": "link",
+          "text": "Run python3 atlas/verify_mixed_towers.py · read the script",
+          "url": "https://github.com/EncapsulatorP/EncapsulatorP.github.io/blob/main/atlas/verify_mixed_towers.py"
+        },
+        {
+          "type": "link",
+          "text": "Stored results · atlas/mixed-tower-checks.json",
+          "url": "https://github.com/EncapsulatorP/EncapsulatorP.github.io/blob/main/atlas/mixed-tower-checks.json"
+        },
+        {
+          "type": "p",
+          "text": "<b>The largest slope.</b> For towers of one to four pairs with random caps, a direct search over every ratio, scale and input looks for a slope above R<sub>n</sub>. The best slope found equals the formula in each case and none exceeds it (largest search minus formula: −4.3e−15 in log units)."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Pairs",
+            "log R<sub>n</sub> from the formula",
+            "Best log slope found by search"
+          ],
+          "rows": [
+            [
+              "3",
+              "−1.93831502",
+              "−1.93831502"
+            ],
+            [
+              "3",
+              "−2.63396525",
+              "−2.63396525"
+            ],
+            [
+              "1",
+              "−0.88789728",
+              "−0.88789728"
+            ],
+            [
+              "1",
+              "−2.70019478",
+              "−2.70019478"
+            ],
+            [
+              "2",
+              "0.04211359",
+              "0.04211359"
+            ],
+            [
+              "2",
+              "−2.10465107",
+              "−2.10465107"
+            ],
+            [
+              "2",
+              "−2.30282759",
+              "−2.30282759"
+            ],
+            [
+              "3",
+              "−0.25524823",
+              "−0.25524823"
+            ]
+          ],
+          "widths": [
+            0.2,
+            0.4,
+            0.4
+          ]
+        },
+        {
+          "type": "p",
+          "text": "<b>Stationarity.</b> Across 40 random profiles with log caps up to six units either side of log P<sub>∗</sub>, the minimizer satisfies equation (6) and its pairs carry the orbit, with residuals below 10<sup>−11</sup>."
+        },
+        {
+          "type": "p",
+          "text": "<b>Widths.</b> For four families of caps and n = 25, 100 and 400 the width of the constructed tower times √B<sub>n</sub> stays between 0.5482 and 0.7446, as a two-sided bound requires."
+        },
+        {
+          "type": "p",
+          "text": "These runs use double precision and carry no interval certificates. They can expose an error in a formula. The upper bound over all words and the passage to one infinite tower rest on the written argument."
+        }
+      ]
+    },
+    {
+      "id": "mixed-towers-fixed-pair",
+      "title": "A fixed pair whose even truncations alternate",
+      "kicker": "EXAMPLE · ABOVE THE THRESHOLD",
+      "blocks": [
+        {
+          "type": "eq",
+          "latex": "F(x)=\\exp\\left(e^{2}e^{-2x/e}\\right),\\qquad F(e)=e,\\qquad F'(e)=-2."
+        },
+        {
+          "type": "p",
+          "text": "F is strictly decreasing with one fixed point, and that point repels. Starting from 1 the iterates cannot land on it and cannot approach it: iterations 49 and 50 sit near 34.48088 and 1.00000. A decreasing map with a single fixed point can still carry a two-cycle."
+        },
+        {
+          "type": "p",
+          "text": "This pair corresponds to α = 1, β = −e<sup>3</sup>/2, τ = −2/e in the notation of Ambartsumian and Burobin (2003), whose Theorem 3 treats exponents of opposite sign on the whole line. The audit reads that theorem as a statement about pointwise limits of finite exponentials, where this example would apply. The reading should be confirmed against the original text. A smooth continuation of the implicit solution is a separate matter that the example leaves untouched."
+        },
+        {
+          "type": "link",
+          "text": "Ambartsumian &amp; Burobin, Mat. Zametki 73 (2003) 163–172",
+          "url": "https://www.mathnet.ru/eng/mzm174"
+        }
+      ]
+    },
+    {
+      "id": "mixed-towers-early-birds",
+      "title": "Early birds and the next step",
+      "kicker": "CREDIT · WHAT IS KNOWN, WHAT IS PROPOSED",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Much of the ground was mapped before. The threshold number comes out of the classical fixed-pair theory, the comparison series has a close antecedent in nonlinear recursions on trees, and qualitative convergence at the threshold follows general principles for compositions of nonexpansive maps. The candidate contribution here is narrower: a two-sided criterion for arbitrary caps that change at every level, and the sharp effect of fluctuation frequency."
+        },
+        {
+          "type": "link",
+          "text": "Baker &amp; Rippon (1985), A note on infinite exponentials · the repeating pair",
+          "url": "https://www.mathstat.dal.ca/FQ/Scanned/23-2/baker.pdf"
+        },
+        {
+          "type": "link",
+          "text": "Baker &amp; Rippon (1989) · cyclic exponents",
+          "url": "https://doi.org/10.1017/S0305004100067852"
+        },
+        {
+          "type": "link",
+          "text": "Bachman (1995) · convergence tests for nonconstant bases",
+          "url": "https://msp.org/pjm/1995/169-2/pjm-v169-n2-p02-p.pdf"
+        },
+        {
+          "type": "link",
+          "text": "Lorentzen (1999) · compositions of nonexpansive maps",
+          "url": "https://bc.umcs.pl/Content/30407/PDF/czas4050_53_1999_15.pdf"
+        },
+        {
+          "type": "link",
+          "text": "Pemantle &amp; Peres (2010) · nonlinear recursions on trees",
+          "url": "https://arxiv.org/pdf/math/0503137"
+        },
+        {
+          "type": "link",
+          "text": "Bulanov (2010) · cyclic exponentials with extra-periodic first coefficients",
+          "url": "https://www.mathnet.ru/eng/sm6395"
+        },
+        {
+          "type": "link",
+          "text": "Pakes (2021) · the same scalar maximization, for generalized Planck distributions",
+          "url": "https://d-nb.info/124448170X/34"
+        },
+        {
+          "type": "link",
+          "text": "Dalthorp · Infinite random power towers",
+          "url": "https://arxiv.org/abs/2207.00916"
+        },
+        {
+          "type": "link",
+          "text": "Mazet &amp; Halberstadt (2025) · arbitrary signs at a shared base",
+          "url": "https://doi.org/10.5802/crmath.706"
+        },
+        {
+          "type": "link",
+          "text": "Martin, Tang &amp; Chialvo (2025) · period-doubling scaling",
+          "url": "https://arxiv.org/abs/2505.24673"
+        },
+        {
+          "type": "link",
+          "text": "A 2020 public question with varying interior pairs",
+          "url": "https://math.stackexchange.com/questions/3587283/alternating-power-sequence"
+        },
+        {
+          "type": "p",
+          "text": "The search behind this list was targeted. Subscription-only indexes, unpublished work and other terminology may hold an earlier theorem with the same arbitrary caps."
+        },
+        {
+          "type": "h",
+          "text": "One concrete next step"
+        },
+        {
+          "type": "p",
+          "text": "Put the six steps in front of one reader outside the project, with estimate (8) and the passage to a single infinite tower marked as the places to press hardest. A counterexample to either, or an earlier theorem with the same hypotheses, would change this page."
+        }
+      ]
+    }
+  ]
+}
