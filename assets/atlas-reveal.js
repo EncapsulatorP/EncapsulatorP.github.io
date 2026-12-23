@@ -294,6 +294,14 @@
       if(r.shell)return;const shell=doc.createElement('div'),mask=doc.createElement('span');shell.className='ar-shell';shell.dataset.arKind=r.kind;shell.dataset.arMask=r.authentic?'authentic':'visual';mask.className=r.isImage?'ar-mask ar-image-mask':'ar-mask';mask.setAttribute('aria-hidden','true');
       r.el.parentNode.insertBefore(shell,r.el);shell.append(r.el,mask);r.shell=shell;r.mask=mask;mask.textContent=r.source;
       r.el.dataset.arOriginal='';r.el.dataset.arOriginalOpacity=r.originalOpacity;r.el.dataset.arOriginalClip=r.originalClip;
+      // A fully clipped equation has no intersection area. Watch its stable
+      // wrapper from the first requested reveal, including on later replays.
+      if(startPlain&&r.isImage&&observer){
+        observer.unobserve(r.el);
+        byElement.delete(r.el);
+        byElement.set(shell,r);
+        observer.observe(shell);
+      }
       syncMask(r);
       if(r.isImage){const height=r.el.offsetHeight||800,width=r.el.offsetWidth||650,columns=Math.max(15,Math.floor(width/11)),rows=Math.max(5,Math.ceil(height/28));mask.textContent=Array.from({length:rows},(_,j)=>Array.from({length:columns},(_,i)=>i%7===6?' ':MASK_ALPHABET[hash(r.seed+j*7919+i*113)%MASK_ALPHABET.length]).join('')).join('\n')}
       fitMask(r);

@@ -23,7 +23,7 @@ function makeDom({reduced=false,collection=false}={}){
   addEventListener(name,fn){(this.handlers[name]??=[]).push(fn)}click(){for(const fn of this.handlers.click||[])fn({target:this})}
  }
  const doc={readyState:'loading',hidden:false,createElement:t=>new Element(t),createTextNode:s=>new Text(s),addEventListener(){},querySelector:s=>doc.body.querySelector(s),querySelectorAll:s=>doc.body.querySelectorAll(s),getElementById:id=>doc.body.querySelector('#'+id),createTreeWalker(el,type,filter){const found=[];function visit(n){if(n.nodeType===3){if(filter.acceptNode(n)===1)found.push(n)}else for(const c of n.childNodes)visit(c)}visit(el);let i=0;return {nextNode:()=>found[i++]||null}}};
- const win={matchMedia:()=>({matches:reduced,addEventListener(){}}),requestAnimationFrame:fn=>{const id=next++;pending.set(id,fn);return id},cancelAnimationFrame:id=>pending.delete(id),addEventListener:(k,f)=>(events[k]??=[]).push(f),removeEventListener(){},setTimeout(){return 0},clearTimeout(){},IntersectionObserver:class{constructor(fn){this.fn=fn;this.targets=[];intersections.push(this)}observe(el){this.targets.push(el)}disconnect(){this.targets=[]}}};
+ const win={matchMedia:()=>({matches:reduced,addEventListener(){}}),requestAnimationFrame:fn=>{const id=next++;pending.set(id,fn);return id},cancelAnimationFrame:id=>pending.delete(id),addEventListener:(k,f)=>(events[k]??=[]).push(f),removeEventListener(){},setTimeout(){return 0},clearTimeout(){},IntersectionObserver:class{constructor(fn){this.fn=fn;this.targets=[];intersections.push(this)}observe(el){this.targets.push(el)}unobserve(el){this.targets=this.targets.filter(target=>target!==el)}disconnect(){this.targets=[]}}};
  doc.defaultView=win;doc.documentElement=new Element('html');doc.documentElement.classList.add('ar-reveal-pending');doc.body=new Element('body');doc.body.ownerDocument=doc;
  const tools=new Element('div');tools.id='reader-tools';tools.ownerDocument=doc;const root=new Element('main');root.id='reader-content';root.ownerDocument=doc;doc.body.append(tools,root);
  function paragraph(id,text){const p=new Element('p');p.dataset.passageId=id;p.append(new Text(text));root.append(p);return p}
@@ -65,10 +65,14 @@ function runDomChecks(A,treasurePassages,trapPassage){
   assert.equal(play.textContent,'Play Zyntalic reveal');play.click();
   assert.equal(scrolls,1);assert.equal(d.tools.dataset.readingMode,'reveal');
   assert.equal(d.pending(),1);assert.equal(d.visibleBlock(paragraphs[0]),selected[0].zyntalic);
+  assert.equal(equation.style.opacity,'0');
+  d.intersect(equation.parentNode);
   d.advance(1100);play.click();const frozen=d.visibleBlock(paragraphs[0]);
   d.advance(1000);assert.equal(d.visibleBlock(paragraphs[0]),frozen);
   play.click();assert.equal(scrolls,1);d.advance(8000);
   assert.equal(d.visibleBlock(paragraphs[0]),selected[0].english);
+  assert.equal(equation.style.opacity,'','equation must finish even if its own clip has zero area');
+  assert.equal(equation.style.clipPath,'');
   d.tools.querySelector('[data-reader-action="replay"]').click();
   assert.equal(d.visibleBlock(paragraphs[0]),selected[0].zyntalic);
   d.fire('hashchange');assert.equal(a.snapshot().masked,0);assert.equal(d.tools.dataset.readingMode,'plain');
