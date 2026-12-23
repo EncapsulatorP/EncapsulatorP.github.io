@@ -34,7 +34,7 @@ function makeDom({reduced=false,collection=false}={}){
  function visibleBlock(el){return visibleText(el.parentNode?.classList?.contains('ar-shell')?el.parentNode:el)}
  return{doc,win,root,tools,paragraph,advance,intersect,install,visibleText,visibleBlock,pending:()=>pending.size,fire:name=>{for(const fn of events[name]||[])fn()}};
 }
-function runDomChecks(A,treasurePassages,trapPassage){
+async function runDomChecks(A,treasurePassages,trapPassage){
  const checks=[],record=name=>checks.push({name,status:'PASS'}),selected=treasurePassages.slice(0,2).map((p,i)=>({...p,id:'t'+i,selector:undefined,status:'exact'}));assert.equal(selected.length,2);
  let d=makeDom();d.install();const els=selected.map(p=>d.paragraph(p.id,p.english));
  const cfg={root:'#reader-content',controls:'#reader-tools',entryId:'actual-proof-playback',status:'exact',passages:selected,gifBlocks:selected.map(p=>({type:'paragraph',text:p.english,passageId:p.id,status:'exact'}))};
@@ -120,6 +120,27 @@ function runDomChecks(A,treasurePassages,trapPassage){
  }
  assert.equal(d.visibleBlock(expression),'C² = −I');a.destroy();
  record('Playback preserves native summary taps and the exact formula underneath');
+ d=makeDom();d.install();
+ const longProof=Array.from({length:26},(_,i)=>d.paragraph('lemma-'+i,'Proof step '+i));
+ a=A.mount({...cfg,startPlain:true,passages:[]});
+ d.intersect(longProof[0]);a.play();d.advance(3500);
+ assert(a.snapshot().playing);assert.equal(a.snapshot().masked,25);
+ a.pause();d.fire('beforeprint');d.fire('afterprint');
+ function assertReading(){
+  const state=a.snapshot();
+  assert(state.plain&&!state.playing&&!state.masked&&!state.exporting);
+  assert.equal(d.pending(),0);
+  assert.equal(d.tools.querySelector('[data-reader-action="play"]').textContent,'Play Zyntalic reveal');
+  longProof.forEach((p,i)=>assert.equal(d.visibleBlock(p),'Proof step '+i));
+ }
+ assertReading();a.replay();d.advance(1300);
+ await assert.rejects(a.exportGif(),/requires logoSrc/);
+ assertReading();
+ record('Dismissed printing and failed exports release every mask, including offscreen proofs');
+ a.play();longProof.forEach(p=>d.intersect(p));d.advance(3600);
+ assertReading();a.play();assert(a.snapshot().playing);assert.equal(a.snapshot().masked,26);
+ longProof.forEach(p=>d.intersect(p,false));assertReading();a.destroy();
+ record('Completed passages restore the English controls and a fresh replay, even after scrolling away');
  delete global.document;delete global.window;return checks;
 }
 module.exports={runDomChecks};

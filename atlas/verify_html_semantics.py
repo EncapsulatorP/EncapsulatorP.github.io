@@ -770,6 +770,44 @@ class Verifier:
                 self.check(len(sections) == 1 and sections[0].find(attr="data-zyntalic"),
                            f"{relative}: {key} has no guided example")
 
+    def proof_disclosures(self):
+        """Check the initial disclosure state independently of tab and route selection."""
+        atlas = {"at-model-notes": 1, "at-values": 2}
+        required = {
+            "index.html": {**atlas, "home-research-notes": 1, "tr-reading-details": 1,
+                           "gb-method": 1, "cc-details": 2, "proof summary": 7},
+            "atlas/section.html": atlas,
+            "treasure-hunt/index.html": {"proof-exhibits": 1, "proof-door": 2,
+                                         "argument-detail": 18, "reference-gallery": 1},
+        }
+        for exhibit in ("banquet-after-conquest", "logistic", "recaman-obstructions",
+                        "riemann-hypersphere", "riemann-optative", "trade-routes",
+                        "twin-torus", "zeta-branching"):
+            required[f"interactive/{exhibit}.html"] = {"ix-notes": 1}
+        for relative, minimum in required.items():
+            doc = self.document(relative)
+            if doc is None:
+                continue
+            panels = doc.find(tag="details")
+            # An open child still disappears inside a closed disclosure.
+            folded = {id(child) for panel in panels
+                      if "open" not in panel.attrs or "hidden" in panel.attrs
+                      for child in panel.find(tag="details")}
+            found = Counter()
+            for panel in panels:
+                summary = next((norm(c.text()) for c in panel.children
+                                if isinstance(c, Node) and c.tag == "summary"), "")
+                selectors = set(panel.attrs.get("class", "").split())
+                if re.search(r"\bproof\b", summary, re.I):
+                    selectors.add("proof summary")
+                matches = selectors.intersection(minimum)
+                if matches:
+                    found.update(matches)
+                    self.check(id(panel) not in folded,
+                               f"{relative}: {summary!r} or its enclosing disclosure is closed or hidden")
+            for key, count in minimum.items():
+                self.check(found[key] >= count, f"{relative}: expected at least {count} {key} disclosures")
+
     def translations(self):
         cache_path = "atlas/zyntalic-passages.json.gz" if (self.root / "atlas/zyntalic-passages.json.gz").is_file() else "atlas/zyntalic-passages.json"
         cache = self.read_json(cache_path)
@@ -1111,6 +1149,7 @@ class Verifier:
             self.catalog_html(catalog)
             self.structured_html()
             self.interactive_examples()
+            self.proof_disclosures()
             self.translations()
             self.live_pdf_routes()
             self.legacy_pdf_routes()
