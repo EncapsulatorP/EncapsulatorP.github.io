@@ -66,3 +66,28 @@ body.atlas-reader .reader-header > .reader-brand{display:inline-flex;margin-bott
 .reader-header nav a:hover { color: var(--reader-blue); }
 
 @media screen and (max-width:600px){.reader-header > .reader-nav > a{min-height:44px;padding-inline:7px}}
+
+/* A readable index alongside the complete proofs, even without the reveal script. */
+.reader-guide { margin: 2rem 0; scroll-margin-top: 1rem; }
+.reader-guide h2 { margin: 0 0 1rem; font: 400 clamp(28px, 4vw, 36px)/1.2 var(--reader-serif); letter-spacing: -.025em; }
+.reader-guide ol { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--reader-line); }
+.reader-guide li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 1.8rem;
+  padding-block: 1.25rem;
+  border-top: 1px solid var(--reader-line);
+  break-inside: avoid;
+}
+.reader-guide li > a { display: flex; gap: .8rem; align-self: start; font-weight: 600; line-height: 1.45; }
+.reader-guide li > a span { font: 500 .8rem/1.95 ui-monospace, monospace; color: var(--reader-muted); }
+.reader-guide li > div { max-width: 68ch; line-height: 1.65; }
+.reader-guide [data-status="open"] { margin: .7rem 0 0; color: var(--atlas-secondary); }
+.reader-back { display: inline-block; margin-top: 1rem; font-size: .9rem; }
+body.atlas-reader .reader-header:has(.reader-guide) { padding-bottom: 0; }
+body.atlas-reader .reader-header:has(.reader-guide) + main .reader-math-svg { max-width: 100%; }
+@media (max-width: 740px) {
+  .reader-guide li { grid-template-columns: 1fr; gap: .55rem; }
+  body.atlas-reader .reader-header:has(.reader-guide) + main .reader-equation { padding-inline: .6rem; }
+}
+@media print { .reader-back { display: none; } }

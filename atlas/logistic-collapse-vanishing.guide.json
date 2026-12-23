@@ -1,0 +1,35 @@
+{
+  "label": "Logistic map · Proved results and open questions",
+  "intro": "Pick a number x between 0 and 1. Multiply it by 1 − x, then by a fixed number r. Repeat with the answer. This simple rule is the logistic map. When do two paths meet, and when do they just get closer?",
+  "sections": {
+    "complementary-fold": {
+      "question": "Which two numbers meet in one step?",
+      "answer": "Set r = 3. Starting at ¼ gives 3 × ¼ × ¾. Starting at ¾ swaps the last two factors. <strong>Both give 9/16</strong>, so every later step matches too. For any nonzero r, two different inputs meet in one step exactly when they add up to 1."
+    },
+    "surviving-cubic": {
+      "question": "Why look four steps ahead?",
+      "answer": "At r = 1 + √6, two special numbers map to each other. They round to 0.440 and 0.850. Start just to one side of either exact value. Two steps put you on the opposite side. Four bring you back to the original side, <strong>slightly closer</strong>. The first correction is proportional to the cube of the starting error."
+    },
+    "weak-attraction": {
+      "question": "How fast does the gap close?",
+      "answer": "Measure the gap to the same point every four steps. If you start close enough with a nonzero gap, it shrinks at each check and stays positive. After many checks, <strong>quadrupling the number of checks roughly halves the gap</strong>. The cycle’s Lyapunov exponent is zero because this approach is slower than exponential decay."
+    },
+    "three-geometric-meanings": {
+      "question": "Can a moving point look still?",
+      "answer": "Imagine a dot going around a circle of radius 1. A sensor that reads only its distance from the centre always shows 1. The dot keeps moving. In the Hopf model below, changing the setting μ toward zero from above really does shrink the circle. Changing the sensor only changes what we see."
+    },
+    "defined-brane-bridge": {
+      "question": "What survives in the circle model?",
+      "answer": "Picture a ring drawn around a cylinder. At each step a point turns by a fixed angle and its height above or below the ring follows the four-step rule. For nearby points the distance to the ring tends to zero. <strong>The ring stays intact.</strong> The critical Hopf model has the same leading cubic correction after matching the coefficient.",
+      "open": "Can a change of coordinates make the systems equivalent? Does this model describe physical branes?"
+    },
+    "coefficient-decay": {
+      "question": "Do tiny quantities shrink at the same rate?",
+      "answer": "The coefficient c<sub>p</sub> shrinks exponentially. Multiplying it by π<sup>p</sup> cancels most of that shrinkage, so the gap between Z(p) and 2 falls roughly like π/p. The Mahler remainder and the zeta tail both shrink like 2<sup>−k</sup>. Their ratio tends to 1, which is what the symbol <strong>∼</strong> means."
+    },
+    "numerical-zero-and-sources": {
+      "question": "When does a computer report zero?",
+      "answer": "Every exact coefficient is positive. Compute it at high precision, then round once to the nearest 64-bit floating-point number (binary64), keeping the tiniest values. At p = 615 and 645 the result is still positive. <strong>647 is the first odd index that rounds to zero.</strong>"
+    }
+  }
+}

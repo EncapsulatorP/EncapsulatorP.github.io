@@ -46,6 +46,31 @@ function runDomChecks(A,treasurePassages,trapPassage){
  d=makeDom();d.install();const p2=d.paragraph('sup-test','A term x');const sup=d.doc.createElement('sup');sup.textContent='2';p2.append(sup,d.doc.createTextNode(' stays exact.'));const originalSup=sup,originalSupText=sup.childNodes[0];a=A.mount({root:'#reader-content',controls:'#reader-tools',status:'exact',passages:[{id:'sup-test',english:'A term x2 stays exact.',zyntalic:selected[0].zyntalic,status:'exact'}],gifBlocks:[{type:'paragraph',text:'A term x^(2) stays exact.'}]});a.renderAt(a.durationMs);assert.strictEqual(p2.querySelector('sup'),originalSup);assert.strictEqual(sup.childNodes[0],originalSupText);assert.equal(d.visibleText(p2),'A term x2 stays exact.');record('Original sup/sub/math parent DOM and protected text are never flattened');a.destroy();
  d=makeDom();d.install();const title=d.doc.createElement('h1');title.textContent='A complete title with its exact solution';title.dataset.readerReveal='';d.doc.body.insertBefore(title,d.tools);const neutral=d.paragraph('unknown','A conditional claim remains conditional.'),figure=d.doc.createElement('figure'),image=d.doc.createElement('img');image.setAttribute('alt','x squared plus y squared equals one');figure.append(image);d.root.append(figure);const caption=d.doc.createElement('figcaption');caption.textContent='Exact source caption';figure.append(caption);const originalImage=image,originalCaption=caption;const originalText=neutral.childNodes[0];a=A.mount({root:'#reader-content',status:'conditional',passages:[],gifBlocks:[{type:'paragraph',text:neutral.textContent}]});assert(!d.visibleBlock(title).includes('complete'));assert(!d.visibleBlock(neutral).includes('conditional'));assert.equal(figure.style.opacity,'0');assert.equal(a.snapshot().masked,3);assert.equal(title.parentNode.dataset.arKind,'neutral');a.renderAt(3100);assert.notEqual(title.dataset.arPhase,figure.dataset.arPhase);a.renderAt(a.durationMs);assert.strictEqual(neutral.childNodes[0],originalText);assert.strictEqual(figure.querySelector('img'),originalImage);assert.strictEqual(figure.querySelector('figcaption'),originalCaption);assert.equal(d.visibleBlock(title),'A complete title with its exact solution');assert.equal(figure.style.clipPath,'');a.replay();A.restorePlainDOM(d.doc);assert.equal(neutral.style.opacity,'');assert.equal(d.visibleBlock(title),'A complete title with its exact solution');record('Headings, captions and equation images start masked, cascade, preserve neutral status and exact DOM');a.destroy();
  d=makeDom({collection:true});d.install();const exactSection=d.doc.createElement('section'),neutralSection=d.doc.createElement('section');exactSection.dataset.sourceStatus='exact';neutralSection.dataset.sourceStatus='conjectural';const exactHeading=d.doc.createElement('h2'),neutralHeading=d.doc.createElement('h2');exactHeading.textContent='Exact section heading';neutralHeading.textContent='Unresolved section heading';exactSection.append(exactHeading);neutralSection.append(neutralHeading);const conditional=d.doc.createElement('p');conditional.dataset.passageId='conditional-override';conditional.textContent=selected[0].english;exactSection.append(conditional);d.root.append(exactSection,neutralSection);a=A.mount({root:'#reader-content',status:'collection',passages:[{...selected[0],id:'conditional-override',status:'conditional'}],gifBlocks:[{type:'paragraph',text:'Status inheritance test'}]});assert.equal(exactHeading.parentNode.dataset.arKind,'treasure');assert.equal(neutralHeading.parentNode.dataset.arKind,'neutral');assert.equal(conditional.parentNode.dataset.arKind,'neutral');record('Source-status ancestors style exact sections while neutral and passage overrides remain neutral');a.destroy();
+ for(const observe of [true,false]){
+  d=makeDom();d.install();
+  d.doc.addEventListener=d.win.addEventListener;
+  if(!observe)delete d.win.IntersectionObserver;
+  const paragraphs=selected.map(p=>d.paragraph(p.id,p.english));
+  for(let i=0;i<25;i++)d.paragraph('extra-'+i,'Proof step '+i);
+  const equation=d.doc.createElement('div');equation.className='reader-equation';
+  equation.append(d.doc.createElement('svg'));d.root.append(equation);
+  a=A.mount({...cfg,startPlain:true});
+  assert(a.snapshot().plain);assert.equal(a.snapshot().masked,0);
+  assert.equal(d.root.querySelectorAll('.ar-mask').length,0);
+  d.intersect(paragraphs[0]);d.advance(1500);
+  assert.equal(d.pending(),0);assert.equal(d.visibleBlock(paragraphs[1]),selected[1].english);
+  const play=d.tools.querySelector('[data-reader-action="play"]');
+  assert.equal(play.textContent,'Play Zyntalic reveal');play.click();
+  assert.equal(d.pending(),1);assert.equal(d.visibleBlock(paragraphs[0]),selected[0].zyntalic);
+  d.advance(1300);d.doc.hidden=true;d.fire('visibilitychange');
+  assert.equal(d.pending(),0);assert.equal(a.snapshot().masked,0);assert(a.snapshot().plain);
+  assert.equal(equation.style.opacity,'');assert.equal(equation.style.clipPath,'');
+  d.doc.hidden=false;d.intersect(paragraphs[1]);d.advance(1200);
+  assert.equal(d.visibleBlock(paragraphs[1]),selected[1].english);
+  a.replay();d.tools.querySelector('[data-reader-action="plain"]').click();
+  assert.equal(a.snapshot().masked,0);assert.equal(d.pending(),0);a.destroy();
+ }
+ record('English-first proofs keep offscreen text and math visible, with optional playback and tab recovery');
  delete global.document;delete global.window;return checks;
 }
 module.exports={runDomChecks};
