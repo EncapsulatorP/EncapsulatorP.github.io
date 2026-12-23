@@ -3,7 +3,11 @@
 <meta name="description" content="One Grassmannian room: exact inverse-flight planes, finite-field shadows, Recamán rank towers with matched controls, and Newton basin triangulation.">
 <link rel="canonical" href="https://encapsulatorp.com/atlas/grassmannian.html">
 <title>Grassmannian · EncapsulatorP</title>
-<link rel="stylesheet" href="../assets/atlas-reader.css">
+<link rel="stylesheet" href="../assets/atlas-reader.css?v=reading-2">
+<link rel="stylesheet" href="../assets/atlas-reveal.css">
+<script src="../assets/atlas-gif.js" defer></script>
+<script src="../assets/atlas-reveal.js?v=reading-2" defer></script>
+<script src="../assets/atlas-reader-init.js?v=reading-2" defer></script>
 <script src="../assets/pq-wordmark.js?v=violet-unify-1" defer></script>
 <style>
 .gr-toc ol{columns:2;column-gap:34px;padding-left:22px;margin:10px 0 0;font-size:15px;line-height:1.5}
@@ -32,22 +36,31 @@
 .gr-min{border:1px solid #e3e6ef;border-radius:10px;padding:10px 16px;margin:20px 0;background:#f9f9fc;font-size:15px}
 .gr-min summary{cursor:pointer;font-weight:600;color:#4e586a}
 .gr-min p{margin:12px 0}
-@media (max-width:560px){.gr-toc ol{columns:1}}
+#sources li, .gr-board li { overflow-wrap: anywhere; }
+@media (max-width:560px) {
+  .gr-toc ol { columns: 1; }
+  .gr-lab { padding-inline: 12px; }
+  .gr-lab label { flex-wrap: wrap; max-width: 100%; margin-right: 0; }
+  .gr-lab input { max-width: 100%; }
+  .gr-lab [data-rule] { margin-bottom: .5rem; }
+  .gr-cells button { min-width: 0; flex-shrink: 1; }
+}
 </style></head>
 <body class="atlas-reader"><a class="reader-skip" href="#reader-content">Skip to research</a><div class="reader-shell">
 <header class="reader-header"><a class="reader-brand" href="../index.html#home"><img src="../assets/logo-encapsulatorp-512.png" alt="EncapsulatorP" width="64" height="64"></a><nav class="reader-nav" aria-label="Primary"><a href="../index.html#home">Home</a><a href="../map/">Map</a><a href="../index.html#atlas">Atlas</a><a href="../treasure-hunt/">Treasure Hunt</a><a href="../evidence/">Evidence</a></nav>
 <p class="reader-kicker">GEOMETRY · ARITHMETIC · COMPLEX DYNAMICS</p>
-<h1 class="reader-title">Grassmannian</h1>
+<h1 data-reader-reveal data-ar-ignore class="reader-title">Grassmannian</h1>
 <p class="reader-subtitle">One room: planes cut out by arithmetic flights, finite-field shadows, Recamán rank towers and Newton basins</p>
 <p class="reader-byline">EncapsulatorP · Zolton aka Inge · with Gemini, ChatGPT and Claude · 1 December 2026</p>
 </header>
 
+<div id="reader-tools" class="reader-tools" data-reader-chrome aria-label="Reading and export controls"></div>
 <main id="reader-content" class="reader-content reader-document">
 
 <section class="reader-section" id="room-title" aria-labelledby="room-title-h">
-<h2 id="room-title-h">Grassmannian</h2>
-<p>Draw two arrows on a sheet of paper, one pointing east and one north. Turn the second arrow to point north-east. You can still reach every point on the sheet by combining the two directions. A Grassmannian records the plane they cover, so both pairs of arrows give the same point.</p>
-<p><a href="entries/grassmannian-shear-invariance.html">Open the exact shear proof with the Zyntalic unveiling</a></p>
+<h2 id="room-title-h">When do two pairs of arrows give the same plane?</h2>
+<p data-passage-id="grassmannian-plane" data-zyntalic>Draw two arrows on a sheet of paper, one pointing east and one north. Turn the second arrow to point north-east. You can still reach every point on the sheet by combining the two directions. A Grassmannian records the plane they cover, so both pairs of arrows give the same point.</p>
+<p><a href="entries/grassmannian-shear-invariance.html">Read the complete shear identity and proof</a></p>
 </section>
 
 <section class="reader-section" id="what-stands">
@@ -76,14 +89,14 @@
 <section class="reader-section" id="foundations">
 <h2>Foundations</h2>
 <p><span class="gr-tag">Exact</span></p>
-<p><strong>How do six numbers describe a plane?</strong> Each arrow here has four coordinates. Pick two of the four axes and look at the parallelogram the arrows make in that view. Its area, with a sign for orientation, gives one number. There are six ways to pick a pair of axes. Double one arrow and all six areas double, so their ratios stay the same.</p>
+<p data-passage-id="grassmannian-coordinates" data-zyntalic><strong>How do six numbers describe a plane?</strong> Each arrow here has four coordinates. Pick two of the four axes and look at the parallelogram the arrows make in that view. Its area, with a sign for orientation, gives one number. There are six ways to pick a pair of axes. Double one arrow and all six areas double, so their ratios stay the same.</p>
 <p>For independent u, v in ℝ⁴ the plane span(u, v) is recorded by six Plücker coordinates, defined up to one common scale:</p>
 <pre class="gr-eq">pᵢⱼ = uᵢvⱼ − uⱼvᵢ
 p₁₂p₃₄ − p₁₃p₂₄ + p₁₄p₂₃ = 0
 (Klein quadric)</pre>
 <p>Changing the basis of the plane multiplies all six by the same determinant, so the point of Gr(2,4) is the ratio p₁₂ : p₁₃ : p₁₄ : p₂₃ : p₂₄ : p₃₄.</p>
 <h3>Centering costs one dimension</h3>
-<p>Subtract the average from every entry in (1, 3, 5, 7) and you get (−3, −1, 1, 3). The entries now sum to zero. If you know the first three, the fourth is forced.</p>
+<p data-passage-id="grassmannian-centre" data-zyntalic>Subtract the average from every entry in (1, 3, 5, 7) and you get (−3, −1, 1, 3). The entries now sum to zero. If you know the first three, the fourth is forced.</p>
 <p>The four-branch calculations use H = I − 11ᵀ/4 to subtract that average. If u and v both sum to zero, then for each index i the coordinates through i cancel:</p>
 <pre class="gr-eq">p₁₂ + p₁₃ + p₁₄ = 0
 −p₁₂ + p₂₃ + p₂₄ = 0
@@ -96,7 +109,7 @@ p₁₂p₃₄ − p₁₃p₂₄ + p₁₄p₂₃ = 0
 <section class="reader-section" id="inverse-flights">
 <h2>Inverse flights</h2>
 <p><span class="gr-tag">Exact</span></p>
-<p><strong>Which numbers lead to 137 in one step?</strong> Start with 91. Multiply by three and add one to get 274, then halve it once to reach 137. Start with 365 and you get 1,096, which takes three halvings to reach the same odd number. An inverse flight lists these starting numbers by the number of halvings, k.</p>
+<p data-passage-id="grassmannian-inverse" data-zyntalic><strong>Which numbers lead to 137 in one step?</strong> Start with 91. Multiply by three and add one to get 274, then halve it once to reach 137. Start with 365 and you get 1,096, which takes three halvings to reach the same odd number. An inverse flight lists these starting numbers by the number of halvings, k.</p>
 <p>For a positive odd seed m and k ≥ 1, the odd predecessors under the accelerated Collatz map U(n) = (3n+1)/2^ν₂(3n+1) are the integer values of</p>
 <pre class="gr-eq">nₖ = (m·2ᵏ − 1)/3</pre>
 <h3>Parity law</h3>
@@ -109,7 +122,7 @@ r(k) = log(1 − 2⁻ᵏ/m)
      = −Σⱼ≥₁ 2⁻ʲᵏ / (j·mʲ)</pre>
 <p>The leading term of the correction r(k) shrinks by exactly a factor of four at each step. For m = 137 the full correction is approximately −3.66×10⁻³, −9.13×10⁻⁴, −2.28×10⁻⁴ and −5.70×10⁻⁵ at k = 1, 3, 5 and 7.</p>
 <h3>The plane, and what it remembers</h3>
-<p><strong>Why does the plane stay put?</strong> Replace the second arrow v by v + εu. You can always recover v by subtracting εu, so the same points are within reach. This change is called a shear. The small bend in the logarithmic plot supplies the second independent direction.</p>
+<p data-passage-id="grassmannian-shear" data-zyntalic><strong>Why does the plane stay put?</strong> Replace the second arrow v by v + εu. You can always recover v by subtracting εu, so the same points are within reach. This change is called a shear. The small bend in the logarithmic plot supplies the second independent direction.</p>
 <p>Take four admissible exponents, u = Hk and v = H log n. Centering removes log(m/3); the wedge with u removes the linear term:</p>
 <pre class="gr-eq">u ∧ v = Hk ∧ Hr
 u ∧ (v + εu) = u ∧ v
@@ -132,7 +145,7 @@ u ∧ (v + εu) = u ∧ v
 <section class="reader-section" id="alpha">
 <h2>Alpha margin &amp; prime towers</h2>
 <p><span class="gr-tag">Exact</span> <span class="gr-tag" data-k="open">Chosen word, not derived</span></p>
-<p><strong>What can we learn from the supplied decimal?</strong> Start with 1/137 as an estimate for its reciprocal. Subtract ε/137 and the relative error drops from ε to ε², about 7 parts in 100 million. Each extra term multiplies the size of the error by ε again.</p>
+<p data-passage-id="grassmannian-alpha" data-zyntalic><strong>What can we learn from the supplied decimal?</strong> Start with 1/137 as an estimate for its reciprocal. Subtract ε/137 and the relative error drops from ε to ε², about 7 parts in 100 million. Each extra term multiplies the size of the error by ε again.</p>
 <p>Write α⁻¹ = 137 + δ with the supplied δ = 0.035999177, and ε = δ/137 ≈ 2.62768×10⁻⁴. The two exact expansions begin as follows.</p>
 <pre class="gr-eq">α = (1/137)·Σⱼ≥₀ (−ε)ʲ
 (relative error after m terms: εᵐ)
@@ -154,9 +167,9 @@ u ∧ (v + εu) = u ∧ v
 <section class="reader-section" id="finite-fields">
 <h2>Finite fields</h2>
 <p><span class="gr-tag">Exact</span></p>
-<p>Imagine a ring of lights. Each is on (1) or off (0), and all update at once. Count the lit cells specified by the rule. An odd count turns the light on and an even count turns it off. This is addition in F₂, where 1 + 1 = 0.</p>
+<p data-passage-id="grassmannian-ring" data-zyntalic>Imagine a ring of lights. Each is on (1) or off (0), and all update at once. Count the lit cells specified by the rule. An odd count turns the light on and an even count turns it off. This is addition in F₂, where 1 + 1 = 0.</p>
 <h3>Rule 150 on a ring of five cells</h3>
-<p><strong>Count the light itself and both neighbours.</strong> With one light on, the pattern goes 10000 → 11001 → 10110 → 10000. Every starting pattern returns after three steps. Only the all-off and all-on patterns stay still.</p>
+<p data-passage-id="grassmannian-rule-150" data-zyntalic><strong>Count the light itself and both neighbours.</strong> With one light on, the pattern goes 10000 → 11001 → 10110 → 10000. Every starting pattern returns after three steps. Only the all-off and all-on patterns stay still.</p>
 <pre class="gr-eq">(Mx)ᵢ = xᵢ₋₁ + xᵢ + xᵢ₊₁
 characteristic (λ+1)(λ²+λ+1)²
 minimal λ³+1,  so M³ = I
@@ -164,7 +177,7 @@ M² + M + I : x ↦ parity(x)·11111</pre>
 <p>Add the first three rows of that example column by column using the odd-count rule. You get 11111 because the starting row has an odd number of ones. A start with an even number of ones gives 00000. An invariant subspace is a collection of patterns that includes zero, is closed under this addition and stays within the collection after each update.</p>
 <p>F₂⁵ = L ⊕ W with L the fixed line spanned by 11111 and W the even-parity hyperplane. M² + M + I is the projector onto L along W. The 32 states fall into 2 fixed points (00000, 11111) and 30 states of period three. M also acts on W as multiplication by a cube root of unity, which makes W a plane over F₄; its five F₄-lines are five more invariant planes. Enumeration of all 374 subspaces of F₂⁵ finds exactly 14 fixed by M: 0, L, five planes inside W, the five 3-spaces L ⊕ plane, W, and the whole space. L and W are complementary, a direct sum, not a flag.</p>
 <h3>Rule 90 on a ring of four cells</h3>
-<p><strong>Count only the two neighbours.</strong> Opposite lights see the same neighbours, so they agree after one update. Now each light sees either two lit neighbours or none. Everything switches off. Try 1000 → 0101 → 0000 in the controls below.</p>
+<p data-passage-id="grassmannian-rule-90" data-zyntalic><strong>Count only the two neighbours.</strong> Opposite lights see the same neighbours, so they agree after one update. Now each light sees either two lit neighbours or none. Everything switches off. Try 1000 → 0101 → 0000 in the controls below.</p>
 <pre class="gr-eq">(Mx)ᵢ = xᵢ₋₁ + xᵢ₊₁
 M² = 0
 image = kernel = { (a, b, a, b) }</pre>
@@ -178,7 +191,7 @@ image = kernel = { (a, b, a, b) }</pre>
 <h2>Recamán shadows</h2>
 <p><span class="gr-tag" data-k="measured">Measured · re-run 1 December 2026</span></p>
 <p>Recamán's sequence steps down by n when the target is positive and unvisited, otherwise up. The obstruction bit bₙ records which. It nearly alternates: 617 phase slips in the first 50,000 steps (1.2%), 1,460 in 200,000 (0.73%). The signed identity aₙ = Tₙ − 2·Σ{i : step i went down} is exact.</p>
-<p><strong>Why subtract twice?</strong> If every step went up, the first four would give T₄ = 1 + 2 + 3 + 4 = 10. Step four actually goes down. Replacing +4 with −4 takes away 8, leaving 2. This bookkeeping works for any number of steps. The rank comparisons below describe measured runs.</p>
+<p data-passage-id="grassmannian-steps" data-zyntalic><strong>Why subtract twice?</strong> If every step went up, the first four would give T₄ = 1 + 2 + 3 + 4 = 10. Step four actually goes down. Replacing +4 with −4 takes away 8, leaving 2. This bookkeeping works for any number of steps. The rank comparisons below describe measured runs.</p>
 <h3>GF(2) rank of the 2-kernel</h3>
 <p>Each subsequence b(2ʲn + r) is cut to 256 bits and added to a basis over F₂, depth by depth. 50,000 steps keep depths 0–7 free of padding.</p>
 <div class="gr-scroll"><table class="gr-num"><thead><tr><th>Depth j</th><th>Recamán</th><th>Random bits</th><th>Slip-matched alternation</th><th>Pure alternation</th></tr></thead><tbody>
@@ -271,7 +284,9 @@ N′(z) = ⅔·(z³ − 1)/z³</pre>
 </ul>
 <p>The December notebook on the alpha margin was written with Gemini; the first eight-page set with ChatGPT; the parity and growth laws, the matched controls, the seedless plane, the Newton count and this edition with Claude. The ideas, the names and the programme are Zolton's.</p>
 </section>
-</main></div>
+</main>
+<footer class="reader-footer" data-reader-chrome><a href="README.html#contents">Atlas contents</a><a href="../index.html#home">Back to Home</a></footer>
+</div>
 
 <script>
 (() => {
@@ -374,4 +389,5 @@ N′(z) = ⅔·(z³ − 1)/z³</pre>
   d.addEventListener('input', render); render();
 })();
 </script>
+<script id="reader-config" type="application/json">{"entryId":"grassmannian","status":"reference","title":"Grassmannian · worked examples","passagesOnly":true,"startPlain":true,"root":"#reader-content","controls":"#reader-tools","logoSrc":"../assets/logo-encapsulatorp-512.png","menuHref":"../index.html#home","sourceUrl":"https://encapsulatorp.com/atlas/grassmannian.html","sourceLabel":"Grassmannian · Zolton / EncapsulatorP","passages":[{"id":"grassmannian-plane","english":"Draw two arrows on a sheet of paper, one pointing east and one north. Turn the second arrow to point north-east. You can still reach every point on the sheet by combining the two directions. A Grassmannian records the plane they cover, so both pairs of arrows give the same point.","status":"exact","zyntalic":"hąjahśęti vedąwdescolul śóńóśhyos\nlucożźubćńom łincęńcuis śozśęććyror nólecniśor / nażibhohęć śozśęććyror łincęńcuis werćułźigum.\nlukycuźńąd żysnęrzbajek sądłurzbiź veńegfedząśul; veteźóźkeś sądłurzbiź żysnęrzbajek rihóluźże.\ncóńmimrzfąul łotócze tężótćsoar ka","sourceSha256":"c8f21577899e7f6e453c23133e3cfb0f0398119d58ccf0e7175f69b0470637c7"},{"id":"grassmannian-coordinates","english":"How do six numbers describe a plane? Each arrow here has four coordinates. Pick two of the four axes and look at the parallelogram the arrows make in that view. Its area, with a sign for orientation, gives one number. There are six ways to pick a pair of axes. Double one arrow and all six areas double, so their ratios stay the same.","status":"exact","zyntalic":"pawuroul befamoul rijóćźijeor hęnzorćaar / risygkęmśęor rijóćźijeor befamoul cęnećyor.\nriziludśćmeum kipyzyti rićęćwiććaźis sygycfeżrzfąnum sy vefiżdasoźum rićęćwiććaźis kipyzyti jawoćźiti.\nńąculżmuf syśóhlężbyos męźórzmójis veżiżcęćąul; syżenbeżdą męźórzmójis syśóhlężbyos sizęćłąos.\ncąźhuśćhaar rędwągę vecisluźhir\nlafłóżżear naticysąb źemśiżźęum tiźósąśen · veżiśyćrybar źemśiżźęum naticysąb jołąręul.\ngątumcę hęsośćwa pasóćjąti sygycfeżrzfąnum lu łęjhurąhti pasóćjąti hęsośćwa śóńóśhyos.","sourceSha256":"0f85dae82d00d80ad009db425c4fdb036ac48aea5ae32d80d4343534d502938c"},{"id":"grassmannian-centre","english":"Subtract the average from every entry in (1, 3, 5, 7) and you get (−3, −1, 1, 3). The entries now sum to zero. If you know the first three, the fourth is forced.","status":"exact","zyntalic":"zadfirzlyg veńąnyźę żęłńąźóen ląłćołoul · riźękńucbaul żęłńąźóen veńąnyźę retsędóź.\nwiśińśćcuul żemćućenis rimęcirlunti rylgonkeos ve sóńehmóś rimęcirlunti żemćućenis naźósgóhuor.\nńoćlyłkuor vepózańśćżaos lojajkeek śóńóśhyos / ńóhutrzćogti lojajkeek vepózańśćżaos vesenólżoful.","sourceSha256":"3ff07b051f0f089e6a9d62da9410163815b22e56817ef49d5929e6f93787239a"},{"id":"grassmannian-inverse","english":"Which numbers lead to 137 in one step? Start with 91. Multiply by three and add one to get 274, then halve it once to reach 137. Start with 365 and you get 1,096, which takes three halvings to reach the same odd number. An inverse flight lists these starting numbers by the number of halvings, k.","status":"exact","zyntalic":"lafłóżżear żótyśćdoź sufźyrzluar riłipśegęsek / hótzeńśćza sufźyrzluar żótyśćdoź raźpirzruek.\nriziludśćmeum nahiłahółti ripyzyćtok śęnńyląor; ńąculżmuf ripyzyćtok nahiłahółti hinśuśyj.\nlutócsąlnóos sułusweum nalerępyg lutóźćubjuzti sy picmyźpios nalerępyg sułusweum źórhugńolar.\nlufońuźuis sułusweum vełidężgyor fyjbetmopek · sydaźkąśójti vełidężgyor sułusweum źifziźćźe.\npepębdęf vehokedjig dącmatuja","sourceSha256":"f260b79a9b78a35d4f1544199cc0977079896cd8f1600bd24f2873fae4014dbc"},{"id":"grassmannian-shear","english":"Why does the plane stay put? Replace the second arrow v by v + εu. You can always recover v by subtracting εu, so the same points are within reach. This change is called a shear. The small bend in the logarithmic plot supplies the second independent direction.","status":"exact","zyntalic":"nalójlócbit rijóćźijeor śękjoźró fużyźćżez; fandórzdu śękjoźró rijóćźijeor lumybuźśćżios.\nząjęźąmti łincęńcuis fóśćakrzzos tasokedó ve ńóhutrzćogti fóśćakrzzos łincęńcuis vetirgęjmąek.\nmyjęćłin różćęsćjęjar rójhąwjat ka\nnawuwdidćfólar źeźgekó ćińcątbitor tazurasmytum / hożwużryź ćińcątbitor źeźgekó jócńihuk.\nmylóżja wąlćeśólek ludaźąsęf nahuzećrzju · jubóżdója ludaźąsęf wąlćeśólek tymlarzśiż.","sourceSha256":"fe6fc62f29d96c0eaae7e4f07e136deafcddbc3af82796cabfcc9a6c65ef1115"},{"id":"grassmannian-alpha","english":"What can we learn from the supplied decimal? Start with 1/137 as an estimate for its reciprocal. Subtract ε/137 and the relative error drops from ε to ε², about 7 parts in 100 million. Each extra term multiplies the size of the error by ε again.","status":"exact","zyntalic":"pąpzokroben tapymóśćjogti gęćudeh hóssagagum / tiwyźńóm gęćudeh tapymóśćjogti paźżohy.\nlucożźubćńom gibliśćgoźis wuśąbma sikkotyćis; tadawlaćmehum wuśąbma gibliśćgoźis fynałulum.\nfybofwu fąłsiłzójar veńąnyźę lyńęrźuźek na vezikśyźęc veńąnyźę fąłsiłzójar većęcećzaum.\ntabąwóśćna gefżeśćlą veżecohźąlek myćążmoos · higappeg veżecohźąlek gefżeśćlą taróhosyć.","sourceSha256":"b59bbbef001c0527088add6cafd99df330339788f2ff5e239fa495cd577fd68a"},{"id":"grassmannian-ring","english":"Imagine a ring of lights. Each is on (1) or off (0), and all update at once. Count the lit cells specified by the rule. An odd count turns the light on and an even count turns it off. This is addition in F₂, where 1 + 1 = 0.","status":"exact","zyntalic":"śeżadwó pónoła ćibjarśiźek śołnyśoźum / tajebóźekis ćibjarśiźek pónoła ńilżażeja.\nnawuwdidćfólar jęzołóżar minzutezul luzósośćźyt · baśebcinti minzutezul jęzołóżar ćammeżżhuden.\nmeńkożebti wąńgążuul napiżląsćsyrul fiftiśźybos ve gynipńęśor napiżląsćsyrul wąńgążuul mośśańóźis.\npąpzokroben juźcęśćcaos wihomoja ti\nkimźesboar siźegódor wonęseh móląćży; kęćęnty wonęseh siźegódor źąźyruk.","sourceSha256":"30bba0f7ef35ac9933a3d265c4df5f47aaa08d657db4ce396e13b016c32bcf02"},{"id":"grassmannian-rule-150","english":"Count the light itself and both neighbours. With one light on, the pattern goes 10000 → 11001 → 10110 → 10000. Every starting pattern returns after three steps. Only the all-off and all-on patterns stay still.","status":"exact","zyntalic":"żójinceum bęwjeźwóbja gówyćaor fużyźćżez; lafłóżżear gówyćaor bęwjeźwóbja tańęsóżżif.\ndoźdąćlęen bęwjeźwóbja gówyćaor jusśażoben · sożiłałti gówyćaor bęwjeźwóbja sysęźwolcium.\ndyżićłoum łożijtaćor kilmaćnęor ludejorzby sy hypąźati kilmaćnęor łożijtaćor fomękrznąj.\ncypężsuzor źypląfuja verokbujrą tazićąśćwenti / małęnuz verokbujrą źypląfuja luwamarznós.","sourceSha256":"c3e9340d018b4df443245579d1d0290e8bff49a6b3ade493668e702ac0b7bee3"},{"id":"grassmannian-rule-90","english":"Count only the two neighbours. Opposite lights see the same neighbours, so they agree after one update. Now each light sees either two lit neighbours or none. Everything switches off. Try 1000 → 0101 → 0000 in the controls below.","status":"exact","zyntalic":"dimafrzjąpis nawubęcęor rigepuźsólis rizinóńęnum na natąlduśoor rigepuźsólis nawubęcęor piwżalyjek.\ndoźdąćlęen pałyrmig ńasupiśti tężpośgynja / zęśjonżrarti ńasupiśti pałyrmig źezpulćżęhul.\nmogułońen bęwjeźwóbja gówyćaor łatfąsńyek; gulożśćhyum gówyćaor bęwjeźwóbja ricodóćfeul.\nłęranheti wyhóćujja jęzołóżar jęmpiłsoar · mępząmynen jęzołóżar wyhóćujja dorzełźója.\nnatąwędrzrija lusaśćópoś syjetręńyć wokaśaćor ve gątumcę syjetręńyć lusaśćópoś sęwuźżćót.","sourceSha256":"9cf54f78c4597a738738e8359507297d1d7359f4c2a97ea249d4dd6ca00bbb0f"},{"id":"grassmannian-steps","english":"Why subtract twice? If every step went up, the first four would give T₄ = 1 + 2 + 3 + 4 = 10. Step four actually goes down. Replacing +4 with −4 takes away 8, leaving 2. This bookkeeping works for any number of steps. The rank comparisons below describe measured runs.","status":"reference","zyntalic":"lucożźubćńom żubwumoos veńąnyźę nawyzątąja · taśyryźsęwar veńąnyźę żubwumoos gożmućybar.\nlucosećąen łębfonąwar dypylżpykul\nsymąśóclójul rimeźybir źórhugńolar\nsyfęrezbomos naróćólżmój kigźotżupja zoggasśćłópis / syładehźesis kigźotżupja naróćólżmój tężótćsoar.\nłonwąwńyti takęzhoćfonar cężpóśarti lo\nnezcępśćjągor jęsńyźźąul ńatdiroos tomążrenti; nojśąmpą ńatdiroos jęsńyźźąul zębfęćźój.","sourceSha256":"b6f838b7008b93d4f6a541e4f481ceb8aa2b00eadfaef15ef5aafc2b68dba70c"}],"gifBlocks":[{"type":"paragraph","text":"Draw two arrows on a sheet of paper, one pointing east and one north. Turn the second arrow to point north-east. You can still reach every point on the sheet by combining the two directions. A Grassmannian records the plane they cover, so both pairs of arrows give the same point.","passageId":"grassmannian-plane","status":"exact"},{"type":"paragraph","text":"How do six numbers describe a plane? Each arrow here has four coordinates. Pick two of the four axes and look at the parallelogram the arrows make in that view. Its area, with a sign for orientation, gives one number. There are six ways to pick a pair of axes. Double one arrow and all six areas double, so their ratios stay the same.","passageId":"grassmannian-coordinates","status":"exact"},{"type":"paragraph","text":"Subtract the average from every entry in (1, 3, 5, 7) and you get (−3, −1, 1, 3). The entries now sum to zero. If you know the first three, the fourth is forced.","passageId":"grassmannian-centre","status":"exact"},{"type":"paragraph","text":"Which numbers lead to 137 in one step? Start with 91. Multiply by three and add one to get 274, then halve it once to reach 137. Start with 365 and you get 1,096, which takes three halvings to reach the same odd number. An inverse flight lists these starting numbers by the number of halvings, k.","passageId":"grassmannian-inverse","status":"exact"},{"type":"paragraph","text":"Why does the plane stay put? Replace the second arrow v by v + εu. You can always recover v by subtracting εu, so the same points are within reach. This change is called a shear. The small bend in the logarithmic plot supplies the second independent direction.","passageId":"grassmannian-shear","status":"exact"},{"type":"paragraph","text":"What can we learn from the supplied decimal? Start with 1/137 as an estimate for its reciprocal. Subtract ε/137 and the relative error drops from ε to ε², about 7 parts in 100 million. Each extra term multiplies the size of the error by ε again.","passageId":"grassmannian-alpha","status":"exact"},{"type":"paragraph","text":"Imagine a ring of lights. Each is on (1) or off (0), and all update at once. Count the lit cells specified by the rule. An odd count turns the light on and an even count turns it off. This is addition in F₂, where 1 + 1 = 0.","passageId":"grassmannian-ring","status":"exact"},{"type":"paragraph","text":"Count the light itself and both neighbours. With one light on, the pattern goes 10000 → 11001 → 10110 → 10000. Every starting pattern returns after three steps. Only the all-off and all-on patterns stay still.","passageId":"grassmannian-rule-150","status":"exact"},{"type":"paragraph","text":"Count only the two neighbours. Opposite lights see the same neighbours, so they agree after one update. Now each light sees either two lit neighbours or none. Everything switches off. Try 1000 → 0101 → 0000 in the controls below.","passageId":"grassmannian-rule-90","status":"exact"},{"type":"paragraph","text":"Why subtract twice? If every step went up, the first four would give T₄ = 1 + 2 + 3 + 4 = 10. Step four actually goes down. Replacing +4 with −4 takes away 8, leaving 2. This bookkeeping works for any number of steps. The rank comparisons below describe measured runs.","passageId":"grassmannian-steps","status":"reference"}],"translation":{"engine":"core","version":"0.4.0","mirror_rate":0.8,"wheel_sha256":"4389e91e55a97a977df4efc796a6e38706e3c15a323fb9d98dd2a58ef2696f0a","translation_note":"Each passage is an independent request; document-level state resets per passage.","readback_note":"The English endpoint is the preserved original source, not an automatically decoded translation.","display_note":"Context tails are omitted only from the visible surface; full targets, sidecars and returned Unicode remain in this file."},"translationRecord":"../atlas/zyntalic-passages.json.gz"}</script>
 </body></html>

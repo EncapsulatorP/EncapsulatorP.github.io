@@ -267,8 +267,11 @@
       if(el!==root&&el.matches(atomic)&&!el.querySelector('[data-reader-chrome]')){candidates.push(el);return}
       for(const child of Array.from(el.childNodes||[])){if(child.nodeType===1)collect(child);else if(child.nodeType===3&&normalize(child.nodeValue)){const span=doc.createElement('span');child.parentNode.replaceChild(span,child);span.append(child);candidates.push(span)}}
     }
-    collect(root);
-    if(singleKind!=='trap')for(const el of Array.from(doc.querySelectorAll?.('[data-reader-reveal]')||[]))if(!root.contains(el)&&!candidates.some(c=>c.contains(el)))collect(el);
+    // In an interactive room, animate only the marked examples. Calculators,
+    // live outputs and their event handlers stay outside presentation wrappers.
+    if(spec.passagesOnly)candidates.push(...translated.keys());
+    else collect(root);
+    if(!spec.passagesOnly && singleKind!=='trap')for(const el of Array.from(doc.querySelectorAll?.('[data-reader-reveal]')||[]))if(!root.contains(el)&&!candidates.some(c=>c.contains(el)))collect(el);
     const order=new Map();let ordinal=0;function sequence(el){if(el.nodeType===1){order.set(el,ordinal++);for(const child of Array.from(el.childNodes||[]))sequence(child)}}sequence(doc.body||root);
     candidates.sort((a,b)=>(order.get(a)||0)-(order.get(b)||0));
     const selectedElements=new Set(candidates);
@@ -283,7 +286,7 @@
       const authentic=Boolean(p?.zyntalic)&&!isImage,source=authentic?String(p.zyntalic):visualMask(target||semanticText(el)||'visual equation mask',seed);
       const r={id:p?.id||'visual-'+records.length,el,status,kind:evidenceKind(status),source,target,isImage,authentic,prepared:false,done:plainMode,elapsed:0,seed,index:records.length,originalOpacity:el.style.opacity||'',originalClip:el.style.clipPath||'',shell:null,mask:null,glyphs:[]};records.push(r);byElement.set(el,r);
     }
-    const lazy=singleKind!=='trap'&&(collection||records.length>24),stagger=records.length>1?Math.min(180,4800/(records.length-1)):0,hold=singleKind==='trap'?1800:850,changeMs=2100;
+    const lazy=singleKind!=='trap'&&(collection||spec.passagesOnly||records.length>24),stagger=records.length>1?Math.min(180,4800/(records.length-1)):0,hold=singleKind==='trap'?1800:850,changeMs=2100;
     const transitionEnd=hold+Math.max(0,records.length-1)*stagger+changeMs,durationMs=records.length?(transitionEnd+(singleKind==='trap'?1300:700)):0;
     function fitMask(r){
       if(!r.mask||r.isImage)return;const mask=r.mask,height=r.el.offsetHeight||r.el.getBoundingClientRect?.().height||0;if(!height)return;
@@ -326,7 +329,7 @@
     const controls=typeof spec.controls==='string'?doc.querySelector(spec.controls):spec.controls||doc.querySelector('#reader-tools');
     let tools=controls,createdTools=false;if(!tools){tools=doc.createElement('div');root.parentNode.insertBefore(tools,root);createdTools=true}tools.classList.add('ar-controls');
     const addButton=(action,label)=>{const b=doc.createElement('button');b.type='button';b.dataset.readerAction=action;b.textContent=label;tools.append(b);return b};
-    if(!tools.querySelector('[data-reader-action]')){if(records.length){addButton('play','Pause');addButton('replay','Replay');addButton('plain','Read English')}addButton('gif','Export this entry as GIF');const cancel=addButton('cancel-gif','Cancel export');cancel.hidden=true}
+    if(!tools.querySelector('[data-reader-action]')){if(records.length){addButton('play','Pause');addButton('replay','Replay');addButton('plain','Read English')}addButton('gif',spec.passagesOnly?'Export examples as GIF':'Export this entry as GIF');const cancel=addButton('cancel-gif','Cancel export');cancel.hidden=true}
     if(!tools.querySelector('[data-reader-gif-pace]')){
       const label=doc.createElement('label');label.className='ar-gif-pace';label.append(doc.createTextNode('GIF pace '));
       const select=doc.createElement('select');select.dataset.readerGifPace='';select.setAttribute('aria-label','GIF pace');

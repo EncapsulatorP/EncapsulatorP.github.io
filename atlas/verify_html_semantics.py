@@ -747,6 +747,21 @@ class Verifier:
                                                  for source in entry["sources"])], relative)
         self.counts["separate_false_claims"] = len(entries)
 
+    def interactive_examples(self):
+        relative = "atlas/grassmannian.html"
+        doc = self.document(relative, verify=True)
+        if doc is None:
+            return
+        config = self.embedded(doc, "reader-config", relative)
+        if isinstance(config, dict):
+            self.passages(doc, config, relative)
+            self.check(config.get("passagesOnly") is True and config.get("status") == "reference",
+                       f"{relative}: only worked examples should animate in this mixed room")
+            for key in ("foundations", "inverse-flights", "alpha", "finite-fields"):
+                sections = doc.find(tag="section", attr="id", value=key)
+                self.check(len(sections) == 1 and sections[0].find(attr="data-zyntalic"),
+                           f"{relative}: {key} has no guided example")
+
     def translations(self):
         cache_path = "atlas/zyntalic-passages.json.gz" if (self.root / "atlas/zyntalic-passages.json.gz").is_file() else "atlas/zyntalic-passages.json"
         cache = self.read_json(cache_path)
@@ -886,7 +901,7 @@ class Verifier:
         guides = self.read_json("atlas/entry-guides.json")
         exact = {e["id"] for e in entries if e["status"] == "exact"}
         self.check(exact <= set(guides) <= {e["id"] for e in entries}, "Missing or unknown entry guide")
-        plain_readers = set(BASELINE_DATA["structured_outputs"]) | {"atlas/README.html"}
+        plain_readers = set(BASELINE_DATA["structured_outputs"]) | {"atlas/README.html", "atlas/grassmannian.html"}
         plain_readers.update("atlas/entries/" + key + ".html" for key in guides)
         plain_readers.update("atlas/traps/" + e["id"] + ".html" for e in self.read_json("atlas/traps.json")["entries"])
         self.counts["exact_entry_guides"] = len(exact)
@@ -1087,6 +1102,7 @@ class Verifier:
         if not sources_only and catalog:
             self.catalog_html(catalog)
             self.structured_html()
+            self.interactive_examples()
             self.translations()
             self.live_pdf_routes()
             self.legacy_pdf_routes()

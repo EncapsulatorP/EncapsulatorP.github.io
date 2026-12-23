@@ -4,7 +4,7 @@
 
 Load `atlas-reveal.css`, then `atlas-gif.js` and `atlas-reveal.js`. No external script, service, browser recorder, or PDF viewer is needed.
 
-The base page owns its semantic HTML and layout. This module adds a reading toolbar and a full-content downward cascade. Headings, prose, formulas, images, captions and source labels begin concealed. Existing emphasis, superscripts, subscripts, mathematics, SVGs and links keep their original DOM structure and become readable as the cascade reaches them. The EncapsulatorP logo and reading controls remain visible.
+The base page owns its semantic HTML and layout. This module adds a reading toolbar and a full-content downward cascade. During playback, headings, prose, formulas, images, captions and source labels can unveil in sequence. Existing emphasis, superscripts, subscripts, mathematics, SVGs and links keep their original DOM structure and become readable as the cascade reaches them. The EncapsulatorP logo and reading controls remain visible.
 
 ## Page contract
 
@@ -17,6 +17,7 @@ Use `<main id="reader-content">` and an optional empty `<div id="reader-tools"><
   root: '#reader-content',
   controls: '#reader-tools',
   status: 'exact',
+  startPlain: true,
   logoSrc: '../../assets/logo-encapsulatorp-512.png',
   sourceLabel: 'Reviewed source note',
   sourceUrl: 'https://encapsulatorp.github.io/atlas/proofs/alternating-towers.html',
@@ -38,13 +39,17 @@ Use `<main id="reader-content">` and an optional empty `<div id="reader-tools"><
 }
 ```
 
-Prose nodes retain complete ordinary English in the HTML. The selector defaults to the matching `data-passage-id`. Authentic Zyntalic is used only when its source matches. Other content uses a deterministic visual cipher mask, recorded separately from translation provenance. A visual mask is never described as a translation or proof. The browser instance is `window.atlasReveal`. Repeated mounting on the same root returns the existing instance.
+Prose nodes retain complete ordinary English in the HTML. The selector defaults to the matching `data-passage-id`. Authentic Zyntalic is used only when its source matches. Other content uses a deterministic visual cipher mask, recorded separately from translation provenance. A visual mask is never described as a translation or proof. Use `window.atlasReader` in catalogue entries and the interactive room, or `window.atlasReveal` in proof documents. Repeated mounting on the same root returns the existing instance.
 
 Exact/proved prose reveals from authentic Zyntalic to its preserved English. Dedicated false pages reverse the direction and dissolve only the configured claim. Exploratory, conjectural, conditional and numerical material retains its neutral evidence classification while unveiling. The reveal effect never changes a status. A `collection` masks all content synchronously, then starts the moving cascade as passages enter the viewport and pauses them offscreen.
 
 ## Before the first paint
 
-Both editions of **Logistic collapse and vanishing terms** open in English. The proof generator reads `atlas/logistic-collapse-vanishing.guide.json` for their linked explanations, sets `startPlain` to true and omits the pending script and styles. **Play Zyntalic reveal** jumps to the proof and starts the animation. Its controls follow the reader as the proof scrolls. The title and guide remain readable. Switching tabs or following a new section link restores English. The original proof blocks, translation records and GIF remain the same.
+The full Atlas, all exact entries, entries with a local calculation, proof and review documents, corrections and the Grassmannian room open in English. Their generators set `startPlain` to true and omit the pending script and styles. **Play Zyntalic reveal** takes the reader to the text. Controls follow the reader during playback. Switching tabs or following a new section link restores English. Opening playback on a rejected claim unfolds only the claim for the reverse animation.
+
+The catalogue and both interactive directories share the questions, examples and limits in `atlas/entry-guides.json`. Edit this source and run `python3 atlas/build_catalog.py` to regenerate the cards and readers. Every exact entry needs a guide. An example on a mixed page leaves the page’s original evidence label in place. Proof guides in `atlas/proof-guides.json` and `atlas/logistic-collapse-vanishing.guide.json` use source section IDs, including for pages with multiple URLs. The guide text stays visible during playback.
+
+The Grassmannian room sets `passagesOnly` to keep the working calculators, measurements and navigation outside the animation. Its ten worked paragraphs match the English and GIF text in its embedded configuration. Keep the text in sync if editing an example. After changing any translated source, rebuild with `python3 atlas/build_zyntalic.py --translate` using the pinned wheel, then run the semantic and playback tests. The browser never needs the translation engine.
 
 Readers with automatic playback add an immediate head script that sets `ar-reveal-pending`, except for reduced-motion readers. Inline head CSS hides `#reader-content` and `[data-reader-reveal]` until the runtime has installed every initial mask. The runtime then removes that class. A bounded watchdog restores the complete source if enhancement cannot initialize. Without JavaScript the English source remains visible.
 

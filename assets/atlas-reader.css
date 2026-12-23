@@ -115,7 +115,7 @@ body.atlas-reader .reader-guide + main .reader-math-svg { max-width: 100%; }
 }
 .entry-guide p, .reader-guide p.guide-limit { margin: .65rem 0 0; }
 .guide-limit { font-size: .94em; color: var(--reader-muted); }
-.entry-guide, .reader-guide, .reader-key-formula, .document-heading { overflow-wrap: anywhere; }
+.entry-guide, .reader-guide, .reader-key-formula, .document-heading, .reader-section p { overflow-wrap: anywhere; }
 #exact-filter {
   background: var(--reader-paper); color: var(--reader-blue); border: 1px solid currentColor;
   border-radius: .55rem; min-height: 44px; font: inherit; font-weight: 600;
