@@ -653,6 +653,12 @@ class Verifier:
                       "atlas/README.md", "atlas/proof-review-board.md", "atlas/treasure-hunt-guide.md",
                       "planning/flagships.json", "planning/roadmap.json", "planning/next-treasures-hunt.md",
                       "interactive/index.html", "assets/interactive-space.js", "recaman/index.html"))
+        # These historical screenshots bake retired assignments into pixels.
+        # Keep the original QA evidence out of Pages, including renamed copies.
+        retired_images = {
+            "03dc406cdd29c4f825f7e5df949da59392f40da70cc05ebccb11aa275943e95b",  # pirate-paths-20261121.jpg
+            "891bbbe720cf404a664e54bf23c2854a850e791b2d1d656a4f173388a46da635",  # pirates-plan-navigation-20261121.jpg
+        }
         for directory, folders, names in os.walk(self.root):
             # Pages omits hidden and underscore-prefixed source directories.
             folders[:] = [f for f in folders if not f.startswith(('.', '_')) and f != 'node_modules']
@@ -660,6 +666,9 @@ class Verifier:
                 if name.startswith(('.', '_')):
                     continue
                 path = Path(directory) / name
+                if path.suffix.lower() in {'.jpg', '.jpeg'}:
+                    self.check(hashlib.sha256(path.read_bytes()).hexdigest() not in retired_images,
+                               f"{path.relative_to(self.root)}: retired screenshot in public files")
                 if path.suffix.lower() in extensions or name.endswith('.json.gz'):
                     files.add(path.relative_to(self.root).as_posix())
         for relative in sorted(files):
