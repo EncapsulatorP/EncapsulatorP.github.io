@@ -8,15 +8,13 @@ Explore the repositories, their mathematical connections and the evidence for ea
 
 All 32 EncapsulatorP repositories visible in the complete organization inventory: 20 public and 12 private. Research purposes and links are disclosed here with the owner's authorization. Private source links still require repository access. External physics and upstream control projects are listed separately and are not counted as organization repos.
 
-# How we will use this
+# How to read the map
 
-Planning assumption: 12 focused hours per week, with at most two active research capsules. Each two-week window has 18 hours of planned work and 6 hours for review or overruns. Stage labels on repositories, routes and edges are earliest review windows, not completion commitments. First-target effort totals 219–430 hours across the whole queue; these twelve weeks provide 108 planned hours plus 36 buffer hours. First-target effort bands sum to more than this quarter's capacity, so lower-ranked work advances only when a gate passes or a slot opens. No paid compute is committed by this plan.
+Meaningfulness, importance and research ROI are editorial scores from 1 to 5. They describe scientific interest, relevance to other projects and the value of the available evidence. These scores do not estimate the probability of proving a conjecture.
 
-Meaningfulness (M), importance (I) and ROI (R) are independent judgments on a 1–5 ordinal scale. M reflects scientific value and the owner's expressed curiosity; I reflects what other work it unlocks; R reflects useful evidence or reusable output per focused session, including a decisive negative result. 5 is highest. These are not measured financial returns or probabilities of proving a conjecture. Rank also respects prerequisites: the two navigation deliverables are completed in this publication; the first research restart is Rupert alongside the shared proof fixture work.
+**Priority bands:** P0 shared foundations; P1 research priorities; P2 conditional topics; P3 exploratory topics.
 
-**Priority bands:** P0 shared foundations; P1 research queue; P2 conditional follow-on; P3 exploratory or source-recovery work. Every repository is covered. Queue inclusion does not mean all work is active.
-
-**Link labels:** Existing navigation means a checked hyperlink; shared object means inspected independent work on a named object; proposed reuse carries an experiment or adapter to build; analogy preserves an interesting question without asserting an identity. No operational imported computation between the audited organization main branches was established. The optional Goldbach tower adapter remains unresolved.
+**Link labels:** Existing navigation means a checked hyperlink; shared object means inspected independent work on a named object; proposed reuse is an unverified connection; analogy preserves an interesting question without asserting an identity. No operational imported computation between the audited organization main branches was established. The optional Goldbach tower adapter remains unresolved.
 
 The audit reviewed every README and tree plus selected core files. It did not rerun every repository test suite or certify every historical result.
 
@@ -27,12 +25,12 @@ The complete inventory and the research graph answer different questions: every 
 | Evidence level | Line pattern | Meaning |
 | --- | --- | --- |
 | Known / documented basis | solid | The stated object, source relationship or navigation is documented. Read its scope; this label does not certify a cross-repository theorem. |
-| Proposed work | long dash | An interface, reuse or experiment is specified, but its successful implementation or result is still pending. |
-| Speculative bridge | dotted | A useful question or analogy with a missing mathematical or experimental bridge. The finite probe and pivot condition are explicit. |
+| Proposed connection | long dash | An interface, reuse or experiment is specified, but its successful implementation or result is still pending. |
+| Speculative bridge | dotted | An analogy or an open question without an established connection. |
 
 A proved cross-repository implication requires a proof artifact and explicit assumptions. A shared object, a reported numerical match and a working hyperlink retain their narrower meanings. Every connection below states its known basis and open question.
 
-**Pirate path:** orange dash-dot arrows and numbered stops show the proposed work order. They do not assert a mathematical implication between consecutive repositories.
+**Pirate path:** orange dash-dot arrows and numbered stops show the reading order. They do not assert a mathematical implication between consecutive repositories.
 
 # Pirate path · First expedition
 
@@ -42,31 +40,31 @@ Orange arrows show the reading order. Evidence labels describe the mathematical 
 
 ## 1. Dynamics and geometry
 
-[Rupert delay hulls](https://github.com/EncapsulatorP/collatz_rupert_delay_embedding) · earliest review S1
+[Rupert delay hulls](https://github.com/EncapsulatorP/collatz_rupert_delay_embedding) · S1
 
 ## 2. Research infrastructure
 
-[Validatron](https://github.com/EncapsulatorP/Validatron) · earliest review S1
+[Validatron](https://github.com/EncapsulatorP/Validatron) · S1
 
 ## 3. Arithmetic and primes
 
-[Goldbach counts](https://github.com/EncapsulatorP/goldbach_busy_collatz) · earliest review S2
+[Goldbach counts](https://github.com/EncapsulatorP/goldbach_busy_collatz) · S2
 
 ## 4. Dynamics and geometry
 
-[collatz_lift](https://github.com/EncapsulatorP/collatz_lift) · earliest review S3
+[collatz_lift](https://github.com/EncapsulatorP/collatz_lift) · S3
 
 ## 5. Dynamics and geometry
 
-[Tower diagnostics](https://github.com/EncapsulatorP/prime-tower-diagnostics) · earliest review S3
+[Tower diagnostics](https://github.com/EncapsulatorP/prime-tower-diagnostics) · S3
 
 ## 6. Towers and transcendence
 
-[c3._2z](https://github.com/EncapsulatorP/c3._2z) · earliest review S4
+[c3._2z](https://github.com/EncapsulatorP/c3._2z) · S4
 
 ## 7. Physics and information
 
-[ROLT depth](https://github.com/EncapsulatorP/rolt-phi-kappa3_expand) · earliest review S6
+[ROLT depth](https://github.com/EncapsulatorP/rolt-phi-kappa3_expand) · S6
 
 
 # Pirate path · Newton → growth → a sensing test
@@ -77,104 +75,90 @@ Orange arrows show the reading order. Evidence labels describe the mathematical 
 
 ## 1. Towers and transcendence
 
-[Tower decomposition](https://github.com/EncapsulatorP/prime_tower_decomposition) · earliest review S3
+[Tower decomposition](https://github.com/EncapsulatorP/prime_tower_decomposition) · S3
 
 ## 2. Dynamics and geometry
 
-[collatz_lift](https://github.com/EncapsulatorP/collatz_lift) · earliest review S3
+[collatz_lift](https://github.com/EncapsulatorP/collatz_lift) · S3
 
 ## 3. Dynamics and geometry
 
-[Tower diagnostics](https://github.com/EncapsulatorP/prime-tower-diagnostics) · earliest review S3
+[Tower diagnostics](https://github.com/EncapsulatorP/prime-tower-diagnostics) · S3
 
 ## 4. Towers and transcendence
 
-[c3._2z](https://github.com/EncapsulatorP/c3._2z) · earliest review S6
+[c3._2z](https://github.com/EncapsulatorP/c3._2z) · S6
 
 
-# Stages and decision windows
+# Research groups
 
-## S0 · Land the map
+## S0 · Index and project directory
 
-**21–22 November 2026 · Current publication**
+[Public atlas](https://github.com/EncapsulatorP/EncapsulatorP.github.io) · [Org front door](https://github.com/EncapsulatorP/.github) · [antiverse](https://github.com/EncapsulatorP/antiverse)
 
-**Depends on:** Publication work in this session.
+## S1 · Rupert geometry and formal proofs
 
-## S1 · Restart Rupert; give proofs a shared contract
+[Validatron](https://github.com/EncapsulatorP/Validatron) · [Rupert delay hulls](https://github.com/EncapsulatorP/collatz_rupert_delay_embedding)
 
-**23 November–6 December 2026 · 18 h planned + 6 h buffer**
+## S2 · Arithmetic and finite observations
 
-**Depends on:** S0
+[Goldbach counts](https://github.com/EncapsulatorP/goldbach_busy_collatz) · [recaman](https://github.com/EncapsulatorP/recaman)
 
-## S2 · Finish controls; run one bounded evidence pilot
+## S3 · Dynamical systems
 
-**7–20 December 2026 · 18 h planned + 6 h buffer**
+[collatz_lift](https://github.com/EncapsulatorP/collatz_lift) · [Tower diagnostics](https://github.com/EncapsulatorP/prime-tower-diagnostics) · [Forced tetration](https://github.com/EncapsulatorP/collatz_quasi_particle_by_forced_tetration) · [collatz_kesten-goldie](https://github.com/EncapsulatorP/collatz_kesten-goldie)
 
-**Depends on:** S1
+## S4 · Towers and characters
 
-## S3 · Connect the dynamics instruments
+[c3._2z](https://github.com/EncapsulatorP/c3._2z) · [Boundary towers](https://github.com/EncapsulatorP/Some_playful_boundary_paths_and_brun_twin_prime_sign_flipping_towers) · [zp-program](https://github.com/EncapsulatorP/zp-program) · [Type-2 signatures](https://github.com/EncapsulatorP/ZP_type2_sector_invariants) · [Tower decomposition](https://github.com/EncapsulatorP/prime_tower_decomposition) · [Catalan operators](https://github.com/EncapsulatorP/Catalan_ruelle_mayer)
 
-**21 December 2026–3 January 2027 · Up to 18 h; holiday capacity may reduce this**
+## S5 · Arithmetic and obstructions
 
-**Depends on:** S1, S2
+[Mertens lattice](https://github.com/EncapsulatorP/mertens_counterexamples) · [Obstruction-Theory](https://github.com/EncapsulatorP/Obstruction-Theory) · [collatz_backoff](https://github.com/EncapsulatorP/collatz_backoff) · [NT arithmetic lab](https://github.com/EncapsulatorP/NT_goldbachy_disastrous_cake) · [prime-polarity](https://github.com/EncapsulatorP/prime-polarity) · [Prime wheel 210](https://github.com/EncapsulatorP/Periodic-Table-of-Primes-210) · [Egyptian fractions](https://github.com/EncapsulatorP/Erdos-Straus-Schinzel) · [Diophantus](https://github.com/EncapsulatorP/Diophantus)
 
-## S4 · Extract exact tower and character results
+## S6 · Spectra, iteration and physical models
 
-**4–17 January 2027 · 18 h planned + 6 h buffer**
-
-**Depends on:** S2, S3
-
-## S5 · Compare arithmetic and obstruction methods
-
-**18–31 January 2027 · 18 h planned + 6 h buffer**
-
-**Depends on:** S1, S2, S4
-
-## S6 · Open physics and biophysics deliberately
-
-**1–14 February 2027 · 18 h planned + 6 h buffer**
-
-**Depends on:** S3, S4, S5
+[ROLT depth](https://github.com/EncapsulatorP/rolt-phi-kappa3_expand) · [Time reversal](https://github.com/EncapsulatorP/Time_reversal_simulations) · [GUE spectra](https://github.com/EncapsulatorP/Gaussian_Unitary_Ensemble) · [zeta_branching](https://github.com/EncapsulatorP/zeta_branching) · [gilbreath](https://github.com/EncapsulatorP/gilbreath) · [Fixed-point shadow](https://github.com/EncapsulatorP/Fixed-Point-Shadow) · [YPer](https://github.com/EncapsulatorP/YPer)
 
 
 # Full ranked repository register
 
-M/I/R = meaningfulness / importance / ROI, each 1–5. Effort figures are estimates.
+M/I/R = meaningfulness / importance / ROI, each 1–5.
 
-| Rank | Repository | Priority / earliest window | M/I/R | Estimated effort |
-| ---: | --- | --- | --- | --- |
-| 1 | [Public atlas](https://github.com/EncapsulatorP/EncapsulatorP.github.io) · public | P0 · S0 | 5/5/5 | 8–16 h |
-| 2 | [Org front door](https://github.com/EncapsulatorP/.github) · public | P0 · S0 | 4/5/5 | 1–2 h |
-| 3 | [Validatron](https://github.com/EncapsulatorP/Validatron) · private | P0 · S1 | 5/5/5 | 16–32 h |
-| 4 | [Rupert delay hulls](https://github.com/EncapsulatorP/collatz_rupert_delay_embedding) · public | P1 · S1 | 5/5/4 | 8–16 h |
-| 5 | [Goldbach counts](https://github.com/EncapsulatorP/goldbach_busy_collatz) · public | P1 · S2 | 5/5/5 | 8–16 h |
-| 6 | [recaman](https://github.com/EncapsulatorP/recaman) · public | P1 · S2 | 5/5/4 | 12–24 h |
-| 7 | [collatz_lift](https://github.com/EncapsulatorP/collatz_lift) · public | P1 · S3 | 5/5/4 | 8–16 h |
-| 8 | [Tower diagnostics](https://github.com/EncapsulatorP/prime-tower-diagnostics) · public | P1 · S3 | 5/5/4 | 8–16 h |
-| 9 | [Forced tetration](https://github.com/EncapsulatorP/collatz_quasi_particle_by_forced_tetration) · public | P1 · S3 | 5/4/4 | 8–16 h |
-| 10 | [collatz_kesten-goldie](https://github.com/EncapsulatorP/collatz_kesten-goldie) · public | P1 · S3 | 4/5/4 | 8–16 h |
-| 11 | [c3._2z](https://github.com/EncapsulatorP/c3._2z) · public | P1 · S4 | 5/4/5 | 6–12 h |
-| 12 | [Boundary towers](https://github.com/EncapsulatorP/Some_playful_boundary_paths_and_brun_twin_prime_sign_flipping_towers) · public | P2 · S4 | 5/4/4 | 6–12 h |
-| 13 | [zp-program](https://github.com/EncapsulatorP/zp-program) · public | P1 · S4 | 5/4/4 | 4–8 h |
-| 14 | [Type-2 signatures](https://github.com/EncapsulatorP/ZP_type2_sector_invariants) · private | P2 · S4 | 4/4/4 | 6–12 h |
-| 15 | [Tower decomposition](https://github.com/EncapsulatorP/prime_tower_decomposition) · private | P2 · S4 | 4/4/4 | 6–12 h |
-| 16 | [Catalan operators](https://github.com/EncapsulatorP/Catalan_ruelle_mayer) · public | P2 · S4 | 4/4/3 | 6–12 h |
-| 17 | [Mertens lattice](https://github.com/EncapsulatorP/mertens_counterexamples) · private | P2 · S5 | 5/4/3 | 12–24 h |
-| 18 | [antiverse](https://github.com/EncapsulatorP/antiverse) · private | P2 · S0 | 5/4/5 | 1–2 h |
-| 19 | [Obstruction-Theory](https://github.com/EncapsulatorP/Obstruction-Theory) · private | P2 · S5 | 5/4/4 | 3–6 h |
-| 20 | [collatz_backoff](https://github.com/EncapsulatorP/collatz_backoff) · public | P2 · S5 | 3/3/5 | 4–8 h |
-| 21 | [NT arithmetic lab](https://github.com/EncapsulatorP/NT_goldbachy_disastrous_cake) · private | P2 · S5 | 4/4/4 | 8–16 h |
-| 22 | [prime-polarity](https://github.com/EncapsulatorP/prime-polarity) · public | P2 · S5 | 4/3/4 | 4–8 h |
-| 23 | [Prime wheel 210](https://github.com/EncapsulatorP/Periodic-Table-of-Primes-210) · public | P2 · S5 | 3/3/4 | 4–8 h |
-| 24 | [Egyptian fractions](https://github.com/EncapsulatorP/Erdos-Straus-Schinzel) · public | P2 · S5 | 5/4/3 | 8–16 h |
-| 25 | [Diophantus](https://github.com/EncapsulatorP/Diophantus) · private | P2 · S5 | 5/4/3 | 12–24 h |
-| 26 | [ROLT depth](https://github.com/EncapsulatorP/rolt-phi-kappa3_expand) · public | P3 · S6 | 5/3/3 | 8–16 h |
-| 27 | [Time reversal](https://github.com/EncapsulatorP/Time_reversal_simulations) · private | P3 · S6 | 4/3/3 | 8–16 h |
-| 28 | [GUE spectra](https://github.com/EncapsulatorP/Gaussian_Unitary_Ensemble) · public | P3 · S6 | 4/3/3 | 8–12 h |
-| 29 | [zeta_branching](https://github.com/EncapsulatorP/zeta_branching) · public | P3 · S6 | 4/3/3 | 8–12 h |
-| 30 | [gilbreath](https://github.com/EncapsulatorP/gilbreath) · private | P3 · S6 | 4/3/3 | 6–12 h |
-| 31 | [Fixed-point shadow](https://github.com/EncapsulatorP/Fixed-Point-Shadow) · private | P3 · S6 | 4/3/3 | 4–8 h |
-| 32 | [YPer](https://github.com/EncapsulatorP/YPer) · private | P3 · S6 | 5/3/3 | 2–4 h |
+| Rank | Repository | Priority / group | M/I/R |
+| ---: | --- | --- | --- |
+| 1 | [Public atlas](https://github.com/EncapsulatorP/EncapsulatorP.github.io) · public | P0 · S0 | 5/5/5 |
+| 2 | [Org front door](https://github.com/EncapsulatorP/.github) · public | P0 · S0 | 4/5/5 |
+| 3 | [Validatron](https://github.com/EncapsulatorP/Validatron) · private | P0 · S1 | 5/5/5 |
+| 4 | [Rupert delay hulls](https://github.com/EncapsulatorP/collatz_rupert_delay_embedding) · public | P1 · S1 | 5/5/4 |
+| 5 | [Goldbach counts](https://github.com/EncapsulatorP/goldbach_busy_collatz) · public | P1 · S2 | 5/5/5 |
+| 6 | [recaman](https://github.com/EncapsulatorP/recaman) · public | P1 · S2 | 5/5/4 |
+| 7 | [collatz_lift](https://github.com/EncapsulatorP/collatz_lift) · public | P1 · S3 | 5/5/4 |
+| 8 | [Tower diagnostics](https://github.com/EncapsulatorP/prime-tower-diagnostics) · public | P1 · S3 | 5/5/4 |
+| 9 | [Forced tetration](https://github.com/EncapsulatorP/collatz_quasi_particle_by_forced_tetration) · public | P1 · S3 | 5/4/4 |
+| 10 | [collatz_kesten-goldie](https://github.com/EncapsulatorP/collatz_kesten-goldie) · public | P1 · S3 | 4/5/4 |
+| 11 | [c3._2z](https://github.com/EncapsulatorP/c3._2z) · public | P1 · S4 | 5/4/5 |
+| 12 | [Boundary towers](https://github.com/EncapsulatorP/Some_playful_boundary_paths_and_brun_twin_prime_sign_flipping_towers) · public | P2 · S4 | 5/4/4 |
+| 13 | [zp-program](https://github.com/EncapsulatorP/zp-program) · public | P1 · S4 | 5/4/4 |
+| 14 | [Type-2 signatures](https://github.com/EncapsulatorP/ZP_type2_sector_invariants) · private | P2 · S4 | 4/4/4 |
+| 15 | [Tower decomposition](https://github.com/EncapsulatorP/prime_tower_decomposition) · private | P2 · S4 | 4/4/4 |
+| 16 | [Catalan operators](https://github.com/EncapsulatorP/Catalan_ruelle_mayer) · public | P2 · S4 | 4/4/3 |
+| 17 | [Mertens lattice](https://github.com/EncapsulatorP/mertens_counterexamples) · private | P2 · S5 | 5/4/3 |
+| 18 | [antiverse](https://github.com/EncapsulatorP/antiverse) · private | P2 · S0 | 5/4/5 |
+| 19 | [Obstruction-Theory](https://github.com/EncapsulatorP/Obstruction-Theory) · private | P2 · S5 | 5/4/4 |
+| 20 | [collatz_backoff](https://github.com/EncapsulatorP/collatz_backoff) · public | P2 · S5 | 3/3/5 |
+| 21 | [NT arithmetic lab](https://github.com/EncapsulatorP/NT_goldbachy_disastrous_cake) · private | P2 · S5 | 4/4/4 |
+| 22 | [prime-polarity](https://github.com/EncapsulatorP/prime-polarity) · public | P2 · S5 | 4/3/4 |
+| 23 | [Prime wheel 210](https://github.com/EncapsulatorP/Periodic-Table-of-Primes-210) · public | P2 · S5 | 3/3/4 |
+| 24 | [Egyptian fractions](https://github.com/EncapsulatorP/Erdos-Straus-Schinzel) · public | P2 · S5 | 5/4/3 |
+| 25 | [Diophantus](https://github.com/EncapsulatorP/Diophantus) · private | P2 · S5 | 5/4/3 |
+| 26 | [ROLT depth](https://github.com/EncapsulatorP/rolt-phi-kappa3_expand) · public | P3 · S6 | 5/3/3 |
+| 27 | [Time reversal](https://github.com/EncapsulatorP/Time_reversal_simulations) · private | P3 · S6 | 4/3/3 |
+| 28 | [GUE spectra](https://github.com/EncapsulatorP/Gaussian_Unitary_Ensemble) · public | P3 · S6 | 4/3/3 |
+| 29 | [zeta_branching](https://github.com/EncapsulatorP/zeta_branching) · public | P3 · S6 | 4/3/3 |
+| 30 | [gilbreath](https://github.com/EncapsulatorP/gilbreath) · private | P3 · S6 | 4/3/3 |
+| 31 | [Fixed-point shadow](https://github.com/EncapsulatorP/Fixed-Point-Shadow) · private | P3 · S6 | 4/3/3 |
+| 32 | [YPer](https://github.com/EncapsulatorP/YPer) · private | P3 · S6 | 5/3/3 |
 
 # Searchable research routes
 
@@ -264,13 +248,13 @@ Local search includes repository names, concepts and connections. GitHub code se
 
 ## 1. Public atlas
 
-**[EncapsulatorP.github.io](https://github.com/EncapsulatorP/EncapsulatorP.github.io)** · public · Research infrastructure · P0 · S0 (21–22 November 2026)
+**[EncapsulatorP.github.io](https://github.com/EncapsulatorP/EncapsulatorP.github.io)** · public · Research infrastructure · P0 · S0
 
 **Purpose:** Public research atlas, interactive exhibits and organization decision index
 
 **Current source state:** Active static research site and interactive exhibits; this edition adds the complete portfolio graph and planning room. The scientific atlas is a separate catalogue.
 
-**Planning status:** Delivered in this edition. M/I/R: 5/5/5. Make the whole portfolio and its connections retrievable in one place.
+**Recorded status:** Delivered in this edition. M/I/R: 5/5/5.
 
 **Connections:** N01, N02
 
@@ -280,13 +264,13 @@ Local search includes repository names, concepts and connections. GitHub code se
 
 ## 2. Org front door
 
-**[.github](https://github.com/EncapsulatorP/.github)** · public · Research infrastructure · P0 · S0 (21–22 November 2026)
+**[.github](https://github.com/EncapsulatorP/.github)** · public · Research infrastructure · P0 · S0
 
 **Purpose:** Organization GitHub profile and navigation entry point
 
 **Current source state:** Profile README/assets currently link public research atlas and selected repositories; backoff description inaccurate relative to its scheduling implementation.
 
-**Planning status:** Delivered in this edition. M/I/R: 4/5/5. Give the organization one permanent front door to the decision record.
+**Recorded status:** Delivered in this edition. M/I/R: 4/5/5.
 
 **Connections:** N01
 
@@ -296,13 +280,13 @@ Local search includes repository names, concepts and connections. GitHub code se
 
 ## 3. Validatron
 
-**[Validatron](https://github.com/EncapsulatorP/Validatron)** · private · Research infrastructure · P0 · S1 (23 November–6 December 2026)
+**[Validatron](https://github.com/EncapsulatorP/Validatron)** · private · Research infrastructure · P0 · S1
 
 **Purpose:** Constructive source-to-formal-mathematics proof-development stack
 
 **Current source state:** Real deterministic ingestion/triage/registry and optional Lean replay; several proposer adapters shells; extensive target_planning spec is not implemented evidence; repoaccess contains local examples, not org imports.
 
-**Planning status:** First research window. M/I/R: 5/5/5. A source-faithful proof pipeline can return reusable lemmas to many research programs.
+**Recorded status:** First research window. M/I/R: 5/5/5.
 
 **Connections:** E07, E08, E09, E10, E36, E38, E41, E52
 
@@ -312,13 +296,13 @@ Local search includes repository names, concepts and connections. GitHub code se
 
 ## 4. Rupert delay hulls
 
-**[collatz_rupert_delay_embedding](https://github.com/EncapsulatorP/collatz_rupert_delay_embedding)** · public · Dynamics and geometry · P1 · S1 (23 November–6 December 2026)
+**[collatz_rupert_delay_embedding](https://github.com/EncapsulatorP/collatz_rupert_delay_embedding)** · public · Dynamics and geometry · P1 · S1
 
 **Purpose:** Collatz delay-hull geometry and Rupert proxy experiments
 
 **Current source state:** Python trajectory, hull, projection and scan code plus claim boundaries. The deeper audit reproduced translation-origin bias, zero-clearance acceptance and README arithmetic errors; exact Noperthedron controls and a certificate checker are not yet implemented.
 
-**Planning status:** First research window. M/I/R: 5/5/4. Owner-priority recovery with a concrete geometry instrument, useful witnesses and an exact control.
+**Recorded status:** First research window. M/I/R: 5/5/4.
 
 **Connections:** E16, E17, E37, E38, E45
 
@@ -328,13 +312,13 @@ Local search includes repository names, concepts and connections. GitHub code se
 
 ## 5. Goldbach counts
 
-**[goldbach_busy_collatz](https://github.com/EncapsulatorP/goldbach_busy_collatz)** · public · Arithmetic and primes · P1 · S2 (7–20 December 2026)
+**[goldbach_busy_collatz](https://github.com/EncapsulatorP/goldbach_busy_collatz)** · public · Arithmetic and primes · P1 · S2
 
 **Purpose:** Exact finite Goldbach counts and reusable arithmetic evidence capsule
 
 **Current source state:** Integer NTT backend, tests/CI and bounded provenance report exist; Collatz is historical and Busy Beaver a separate toy; optional tower adapter needs an explicit compatible checkout.
 
-**Planning status:** Conditional queue. M/I/R: 5/5/5. Existing exact counts and a bounded evidence bridge make this a strong first integration pilot.
+**Recorded status:** Conditional queue. M/I/R: 5/5/5.
 
 **Connections:** E01, E02, E03, E04, E05, E06, E07
 
@@ -344,13 +328,13 @@ Local search includes repository names, concepts and connections. GitHub code se
 
 ## 6. recaman
 
-**[recaman](https://github.com/EncapsulatorP/recaman)** · public · Obstructions and search · P1 · S2 (7–20 December 2026)
+**[recaman](https://github.com/EncapsulatorP/recaman)** · public · Obstructions and search · P1 · S2
 
 **Purpose:** Recamán value obstructions and process phase slips
 
 **Current source state:** Substantial tested research code, three local Gradio apps, provenance/wiki, saved measurements; finite holes and blocked steps explicitly distinct; old Open-Questions provenance gap is partially superseded by README.
 
-**Planning status:** Conditional queue. M/I/R: 5/5/4. A mature experimental base can answer a precise finite prediction question and preserve rare-event discoveries.
+**Recorded status:** Conditional queue. M/I/R: 5/5/4.
 
 **Connections:** E11, E12, E41, E49
 
@@ -360,13 +344,13 @@ Local search includes repository names, concepts and connections. GitHub code se
 
 ## 7. collatz_lift
 
-**[collatz_lift](https://github.com/EncapsulatorP/collatz_lift)** · public · Dynamics and geometry · P1 · S3 (21 December 2026–3 January 2027)
+**[collatz_lift](https://github.com/EncapsulatorP/collatz_lift)** · public · Dynamics and geometry · P1 · S3
 
 **Purpose:** Complex/log-plane lifted observables and sector/root diagnostics
 
 **Current source state:** Core and analysis scripts with saved roots; no tests. README formula differs from code in gate and H; code uses accelerated odd gate and a clipped exponential surrogate.
 
-**Planning status:** Conditional queue. M/I/R: 5/5/4. Agreeing on the actual map unlocks honest comparisons across several Collatz and spectral repos.
+**Recorded status:** Conditional queue. M/I/R: 5/5/4.
 
 **Connections:** E19, E20, E28, E42, E53
 
@@ -376,13 +360,13 @@ Local search includes repository names, concepts and connections. GitHub code se
 
 ## 8. Tower diagnostics
 
-**[prime-tower-diagnostics](https://github.com/EncapsulatorP/prime-tower-diagnostics)** · public · Dynamics and geometry · P1 · S3 (21 December 2026–3 January 2027)
+**[prime-tower-diagnostics](https://github.com/EncapsulatorP/prime-tower-diagnostics)** · public · Dynamics and geometry · P1 · S3
 
 **Purpose:** Factorial-coefficient valuations, dependence and tower/Lyapunov diagnostics
 
 **Current source state:** Many scripts and saved runs; written six-map lemma and plotting implementation concern different models; no test/CI files in inspected tree.
 
-**Planning status:** Conditional queue. M/I/R: 5/5/4. The Newton–Collatz–Lyapunov bridge and additive/multiplicative six experiment have high reuse value.
+**Recorded status:** Conditional queue. M/I/R: 5/5/4.
 
 **Connections:** E15, E16, E30, E43, E44, E53
 
@@ -392,13 +376,13 @@ Local search includes repository names, concepts and connections. GitHub code se
 
 ## 9. Forced tetration
 
-**[collatz_quasi_particle_by_forced_tetration](https://github.com/EncapsulatorP/collatz_quasi_particle_by_forced_tetration)** · public · Dynamics and geometry · P1 · S3 (21 December 2026–3 January 2027)
+**[collatz_quasi_particle_by_forced_tetration](https://github.com/EncapsulatorP/collatz_quasi_particle_by_forced_tetration)** · public · Dynamics and geometry · P1 · S3
 
 **Purpose:** Forced complex tetration with cosine Collatz gate
 
 **Current source state:** Core package and CLI, configurations, experiments/tests/CI exist; README/MODEL mix finite computational model with universal/physical language still to be derived; correction_plan proposes acceleration claims still to be proved.
 
-**Planning status:** Conditional queue. M/I/R: 5/4/4. Recover the survival/echo experiment and its biophysics route with explicit map and branch conventions.
+**Recorded status:** Conditional queue. M/I/R: 5/4/4.
 
 **Connections:** E19, E22, E29, E37
 
@@ -408,13 +392,13 @@ Local search includes repository names, concepts and connections. GitHub code se
 
 ## 10. collatz_kesten-goldie
 
-**[collatz_kesten-goldie](https://github.com/EncapsulatorP/collatz_kesten-goldie)** · public · Dynamics and geometry · P1 · S3 (21 December 2026–3 January 2027)
+**[collatz_kesten-goldie](https://github.com/EncapsulatorP/collatz_kesten-goldie)** · public · Dynamics and geometry · P1 · S3
 
 **Purpose:** Affine-recursion regime/tail comparisons for Collatz-like maps
 
 **Current source state:** Scanner, representation screener, reports and plots; finite results explicitly unstable in several channels; a strong dependence separation is still open after the simple shuffle.
 
-**Planning status:** Conditional queue. M/I/R: 4/5/4. Gauge and dependence controls strengthen the entire dynamics route and the backward-IFS question.
+**Recorded status:** Conditional queue. M/I/R: 4/5/4.
 
 **Connections:** E17, E18, E51
 
@@ -424,13 +408,13 @@ Local search includes repository names, concepts and connections. GitHub code se
 
 ## 11. c3._2z
 
-**[c3._2z](https://github.com/EncapsulatorP/c3._2z)** · public · Towers and transcendence · P1 · S4 (4–17 January 2027)
+**[c3._2z](https://github.com/EncapsulatorP/c3._2z)** · public · Towers and transcendence · P1 · S4
 
 **Purpose:** Tower perturbations, prime-layer order and representation-dependent physics exhibits
 
 **Current source state:** Active web laboratory plus analytic Python sweeps and recorded outputs; exact local map identities and finite toy-physics views distinguished in current README.
 
-**Planning status:** Conditional queue. M/I/R: 5/4/5. Exact log-remainder and order-of-layer identities give fast rigorous wins behind engaging exhibits.
+**Recorded status:** Conditional queue. M/I/R: 5/4/5.
 
 **Connections:** E12, E13, E14, E34, N02, E44, E46, E52
 
@@ -440,13 +424,13 @@ Local search includes repository names, concepts and connections. GitHub code se
 
 ## 12. Boundary towers
 
-**[Some_playful_boundary_paths_and_brun_twin_prime_sign_flipping_towers](https://github.com/EncapsulatorP/Some_playful_boundary_paths_and_brun_twin_prime_sign_flipping_towers)** · public · Towers and transcendence · P2 · S4 (4–17 January 2027)
+**[Some_playful_boundary_paths_and_brun_twin_prime_sign_flipping_towers](https://github.com/EncapsulatorP/Some_playful_boundary_paths_and_brun_twin_prime_sign_flipping_towers)** · public · Towers and transcendence · P2 · S4
 
 **Purpose:** Boundary-path geometry, inverse repunit towers and Brun/Collatz remainder comparisons
 
 **Current source state:** Runnable package, figures and tests; reproduces tunable numerical matches with sensitivity warnings; main lacks constructive.py and notes/real_tower_theorem.md expected by Goldbach optional adapter.
 
-**Planning status:** Conditional queue. M/I/R: 5/4/4. Resolve the actual tower construction so Brun, Goldbach and sign-flip routes can share a defined object.
+**Recorded status:** Conditional queue. M/I/R: 5/4/4.
 
 **Connections:** E06, E29
 
@@ -456,13 +440,13 @@ Local search includes repository names, concepts and connections. GitHub code se
 
 ## 13. zp-program
 
-**[zp-program](https://github.com/EncapsulatorP/zp-program)** · public · Towers and transcendence · P1 · S4 (4–17 January 2027)
+**[zp-program](https://github.com/EncapsulatorP/zp-program)** · public · Towers and transcendence · P1 · S4
 
 **Purpose:** Bounded integer-relation exploration and conditional transcendence targets
 
 **Current source state:** PSLQ experiments, even-zeta reduction, tests and CI; proof sketch contains claims needing repair, separate from numerical scans.
 
-**Planning status:** Conditional queue. M/I/R: 5/4/4. A sharply stated Schanuel-conditional result and bounded relation searches are tractable publication units.
+**Recorded status:** Conditional queue. M/I/R: 5/4/4.
 
 **Connections:** E10, E24, E46, E47
 
@@ -472,13 +456,13 @@ Local search includes repository names, concepts and connections. GitHub code se
 
 ## 14. Type-2 signatures
 
-**[ZP_type2_sector_invariants](https://github.com/EncapsulatorP/ZP_type2_sector_invariants)** · private · Spectra and character channels · P2 · S4 (4–17 January 2027)
+**[ZP_type2_sector_invariants](https://github.com/EncapsulatorP/ZP_type2_sector_invariants)** · private · Spectra and character channels · P2 · S4
 
 **Purpose:** Parity, chi4, Catalan/Narayana and residue signatures
 
 **Current source state:** Real Python modules/tests and published numeric artifacts; README describes companion sweeps from temporary files, not a versioned import; README claim narayana_fit absent is stale relative to tree.
 
-**Planning status:** Conditional queue. M/I/R: 4/4/4. One parity/chi4 signature contract can connect Collatz, Catalan and Goldbach without inventing a universal invariant.
+**Recorded status:** Conditional queue. M/I/R: 4/4/4.
 
 **Connections:** E22, E23, E49
 
@@ -488,13 +472,13 @@ Local search includes repository names, concepts and connections. GitHub code se
 
 ## 15. Tower decomposition
 
-**[prime_tower_decomposition](https://github.com/EncapsulatorP/prime_tower_decomposition)** · private · Towers and transcendence · P2 · S4 (4–17 January 2027)
+**[prime_tower_decomposition](https://github.com/EncapsulatorP/prime_tower_decomposition)** · private · Towers and transcendence · P2 · S4
 
 **Purpose:** Decimal prime-factor depths, logarithmic tower echoes and mirror/Newton diagnostics
 
 **Current source state:** Working scripts, tests and outputs; finite base-10 classification and exact logarithmic identities coexist with heuristic search diagnostics.
 
-**Planning status:** Conditional queue. M/I/R: 4/4/4. Separate exact logarithmic transport from representation effects and share the useful numerical primitives.
+**Recorded status:** Conditional queue. M/I/R: 4/4/4.
 
 **Connections:** E13, E15, E42, E50, E51
 
@@ -504,13 +488,13 @@ Local search includes repository names, concepts and connections. GitHub code se
 
 ## 16. Catalan operators
 
-**[Catalan_ruelle_mayer](https://github.com/EncapsulatorP/Catalan_ruelle_mayer)** · public · Spectra and character channels · P2 · S4 (4–17 January 2027)
+**[Catalan_ruelle_mayer](https://github.com/EncapsulatorP/Catalan_ruelle_mayer)** · public · Spectra and character channels · P2 · S4
 
 **Purpose:** Exploratory Catalan/polylog channels, pressure proxies and reproducible visuals
 
 **Current source state:** Canonical Python generators and organized output manifest; PDF narrative and finite-cutoff proxies, not a signed determinant or Selberg-zeta theorem; README entrypoint paths need reconciliation with scripts/ tree.
 
-**Planning status:** Conditional queue. M/I/R: 4/4/3. Extract exact finite identities and state the operator obligations behind the pressure and spectral pictures.
+**Recorded status:** Conditional queue. M/I/R: 4/4/3.
 
 **Connections:** E03, E23, E50
 
@@ -520,13 +504,13 @@ Local search includes repository names, concepts and connections. GitHub code se
 
 ## 17. Mertens lattice
 
-**[mertens_counterexamples](https://github.com/EncapsulatorP/mertens_counterexamples)** · private · Arithmetic and primes · P2 · S5 (18–31 January 2027)
+**[mertens_counterexamples](https://github.com/EncapsulatorP/mertens_counterexamples)** · private · Arithmetic and primes · P2 · S5
 
 **Purpose:** Lattice-based Mertens counterexample candidate search and matroid views
 
 **Current source state:** Python enumeration/matroid pipeline, C/C++ sources and zeta-zero/basis data; no tests/CI in tree; no independently certified new counterexample in this audit.
 
-**Planning status:** Conditional queue. M/I/R: 5/4/3. Independent tiny-instance agreement is a valuable gate before expensive lattice enumeration.
+**Recorded status:** Conditional queue. M/I/R: 5/4/3.
 
 **Connections:** E02, E27
 
@@ -536,13 +520,13 @@ Local search includes repository names, concepts and connections. GitHub code se
 
 ## 18. antiverse
 
-**[antiverse](https://github.com/EncapsulatorP/antiverse)** · private · Physics and information · P2 · S0 (Immediate organization decision (S0); earliest optional mathematical follow-on: S5, 18–31 January 2027)
+**[antiverse](https://github.com/EncapsulatorP/antiverse)** · private · Physics and information · P2 · S0
 
 **Purpose:** Formal witness dynamics · physics relocation queued; retain the exact assumption-change kernel and local examples.
 
 **Current source state:** The private repository remains EncapsulatorP/antiverse at its current URL. Its recovered manuscript and six source-led notes contain exact local examples; a proof-assistant implementation and general generator are still to come. The owner has requested physics relocation and a naming review. “Formal witness dynamics” is a descriptive working label, not an agreed repository name. No transfer or rename has occurred, and the exact destination organization has not yet been recovered.
 
-**Planning status:** Physics relocation queued · destination and naming pending. M/I/R: 5/4/5. Follow the owner’s physics direction while preserving the useful exact kernel and avoiding another round of lost links or source reconstruction. The immediate target is organization and migration preparation; the mathematical follow-on is optional.
+**Recorded status:** Physics relocation queued · destination and naming pending. M/I/R: 5/4/5.
 
 **Connections:** E08, E32, E39
 
@@ -552,13 +536,13 @@ Local search includes repository names, concepts and connections. GitHub code se
 
 ## 19. Obstruction-Theory
 
-**[Obstruction-Theory](https://github.com/EncapsulatorP/Obstruction-Theory)** · private · Obstructions and search · P2 · S5 (18–31 January 2027)
+**[Obstruction-Theory](https://github.com/EncapsulatorP/Obstruction-Theory)** · private · Obstructions and search · P2 · S5
 
 **Purpose:** Crossdomain obstruction theory seed
 
 **Current source state:** README only: title and one-sentence remit; no general obstruction engine or formal crossdomain result.
 
-**Planning status:** Conditional queue. M/I/R: 5/4/4. Land the shared vocabulary and examples while keeping distinct obstruction notions visible.
+**Recorded status:** Conditional queue. M/I/R: 5/4/4.
 
 **Connections:** E11, E33, E35, E39, E40
 
@@ -568,13 +552,13 @@ Local search includes repository names, concepts and connections. GitHub code se
 
 ## 20. collatz_backoff
 
-**[collatz_backoff](https://github.com/EncapsulatorP/collatz_backoff)** · public · Research infrastructure · P2 · S5 (18–31 January 2027)
+**[collatz_backoff](https://github.com/EncapsulatorP/collatz_backoff)** · public · Research infrastructure · P2 · S5
 
 **Purpose:** Collatz-seeded affine-permutation retry scheduling demo
 
 **Current source state:** Actual scheduling package, Kubernetes examples, benchmark and tests; affine bijection gives collision-free offsets under stated IDs/slot assumptions, not an end-to-end network throughput result.
 
-**Planning status:** Conditional queue. M/I/R: 3/3/5. The affine-bijection lemma is a cheap proof fixture; a fair benchmark can reveal practical scheduling value.
+**Recorded status:** Conditional queue. M/I/R: 3/3/5.
 
 **Connections:** E36
 
@@ -584,13 +568,13 @@ Local search includes repository names, concepts and connections. GitHub code se
 
 ## 21. NT arithmetic lab
 
-**[NT_goldbachy_disastrous_cake](https://github.com/EncapsulatorP/NT_goldbachy_disastrous_cake)** · private · Arithmetic and primes · P2 · S5 (18–31 January 2027)
+**[NT_goldbachy_disastrous_cake](https://github.com/EncapsulatorP/NT_goldbachy_disastrous_cake)** · private · Arithmetic and primes · P2 · S5
 
 **Purpose:** Reusable analytic/arithmetic number-theory modules and toy models
 
 **Current source state:** Organized Python modules for special/modular/arithmetic functions, zero scanning and Goldbach examples; integrations directory only .gitkeep, no established org integration.
 
-**Planning status:** Conditional queue. M/I/R: 4/4/4. Selected arithmetic and Hardy-Z helpers can remove duplicate work once their contracts are fixed.
+**Recorded status:** Conditional queue. M/I/R: 4/4/4.
 
 **Connections:** E04, E26, E31
 
@@ -600,13 +584,13 @@ Local search includes repository names, concepts and connections. GitHub code se
 
 ## 22. prime-polarity
 
-**[prime-polarity](https://github.com/EncapsulatorP/prime-polarity)** · public · Arithmetic and primes · P2 · S5 (18–31 January 2027)
+**[prime-polarity](https://github.com/EncapsulatorP/prime-polarity)** · public · Arithmetic and primes · P2 · S5
 
 **Purpose:** Prime/composite separation benchmark
 
 **Current source state:** Working package, CLI, dataset/evaluation scripts, tests and CI files; performance not rerun.
 
-**Planning status:** Conditional queue. M/I/R: 4/3/4. A compact held-out benchmark can decide whether a feature adds anything beyond parity and small moduli.
+**Recorded status:** Conditional queue. M/I/R: 4/3/4.
 
 **Connections:** E24, E25
 
@@ -616,13 +600,13 @@ Local search includes repository names, concepts and connections. GitHub code se
 
 ## 23. Prime wheel 210
 
-**[Periodic-Table-of-Primes-210](https://github.com/EncapsulatorP/Periodic-Table-of-Primes-210)** · public · Arithmetic and primes · P2 · S5 (18–31 January 2027)
+**[Periodic-Table-of-Primes-210](https://github.com/EncapsulatorP/Periodic-Table-of-Primes-210)** · public · Arithmetic and primes · P2 · S5
 
 **Purpose:** Mod-210 residue prioritization and segmented prime sieve
 
 **Current source state:** Library and CLI implement subset mode and cover-all mode, with tests and CI; no speed advantage established in this audit.
 
-**Planning status:** Conditional queue. M/I/R: 3/3/4. Measure a finite ordering/coverage benefit instead of assuming the symbolic seed improves prime generation.
+**Recorded status:** Conditional queue. M/I/R: 3/3/4.
 
 **Connections:** E05, E25
 
@@ -632,13 +616,13 @@ Local search includes repository names, concepts and connections. GitHub code se
 
 ## 24. Egyptian fractions
 
-**[Erdos-Straus-Schinzel](https://github.com/EncapsulatorP/Erdos-Straus-Schinzel)** · public · Obstructions and search · P2 · S5 (18–31 January 2027)
+**[Erdos-Straus-Schinzel](https://github.com/EncapsulatorP/Erdos-Straus-Schinzel)** · public · Obstructions and search · P2 · S5
 
 **Purpose:** Generalized Egyptian-fraction compression gates and Goldbach channel diagnostics
 
-**Current source state:** Two ML/arithmetical scripts and saved result JSON/CSV; restricted first-denominator gate, not full conjecture; next_steps partly stale and includes unverified theory suggestions.
+**Current source state:** Two ML/arithmetical scripts and saved result JSON/CSV; restricted first-denominator gate, not full conjecture; research notes partly stale and includes unverified theory suggestions.
 
-**Planning status:** Conditional queue. M/I/R: 5/4/3. Exact restricted-gate witnesses and leakage controls can clarify the apparent Goldbach connection.
+**Recorded status:** Conditional queue. M/I/R: 5/4/3.
 
 **Connections:** E01
 
@@ -648,13 +632,13 @@ Local search includes repository names, concepts and connections. GitHub code se
 
 ## 25. Diophantus
 
-**[Diophantus](https://github.com/EncapsulatorP/Diophantus)** · private · Obstructions and search · P2 · S5 (18–31 January 2027)
+**[Diophantus](https://github.com/EncapsulatorP/Diophantus)** · private · Obstructions and search · P2 · S5
 
 **Purpose:** Exact bounded LPS/T(n,k) searches versus tower ordering heuristics
 
 **Current source state:** Extensive exact-search/diagnostic scripts and stored benchmarks; MITM stable core, tower-AMMI currently uninformative; future integrations are proposals, not code dependencies.
 
-**Planning status:** Conditional queue. M/I/R: 5/4/3. Equal-budget exact search gives an objective decision on whether tower ordering is useful.
+**Recorded status:** Conditional queue. M/I/R: 5/4/3.
 
 **Connections:** E09, E18, E40
 
@@ -664,29 +648,29 @@ Local search includes repository names, concepts and connections. GitHub code se
 
 ## 26. ROLT depth
 
-**[rolt-phi-kappa3_expand](https://github.com/EncapsulatorP/rolt-phi-kappa3_expand)** · public · Physics and information · P3 · S6 (1–14 February 2027)
+**[rolt-phi-kappa3_expand](https://github.com/EncapsulatorP/rolt-phi-kappa3_expand)** · public · Physics and information · P3 · S6
 
 **Purpose:** Recursive depth/coherence trade-offs in illustrative QAOA and Dirac models
 
 **Current source state:** Multiple simulation scripts and paper scaffold; outputs directories are placeholders; parameters illustrative and QAOA angles fixed heuristics.
 
-**Planning status:** Conditional queue. M/I/R: 5/3/3. Owner-valued stability/decay question; start with one controlled depth model before widening to biology.
+**Recorded status:** Conditional queue. M/I/R: 5/3/3.
 
 **Connections:** E14, E21, E43, E47, E48
 
-**Sources:** [nextsteps.md](https://github.com/EncapsulatorP/rolt-phi-kappa3_expand/blob/158e509ed6fa05c7e282f761637d700fc00d36f9/nextsteps.md) · [scripts/dirac/rolt_aps_eta_5case_sweep.py](https://github.com/EncapsulatorP/rolt-phi-kappa3_expand/blob/158e509ed6fa05c7e282f761637d700fc00d36f9/scripts/dirac/rolt_aps_eta_5case_sweep.py) · [scripts/qaoa/qaoa_maxcut_pennylane.py](https://github.com/EncapsulatorP/rolt-phi-kappa3_expand/blob/158e509ed6fa05c7e282f761637d700fc00d36f9/scripts/qaoa/qaoa_maxcut_pennylane.py)
+**Sources:** [Research notes](https://github.com/EncapsulatorP/rolt-phi-kappa3_expand/blob/158e509ed6fa05c7e282f761637d700fc00d36f9/nextsteps.md) · [scripts/dirac/rolt_aps_eta_5case_sweep.py](https://github.com/EncapsulatorP/rolt-phi-kappa3_expand/blob/158e509ed6fa05c7e282f761637d700fc00d36f9/scripts/dirac/rolt_aps_eta_5case_sweep.py) · [scripts/qaoa/qaoa_maxcut_pennylane.py](https://github.com/EncapsulatorP/rolt-phi-kappa3_expand/blob/158e509ed6fa05c7e282f761637d700fc00d36f9/scripts/qaoa/qaoa_maxcut_pennylane.py)
 
 **Reviewed commit:** [158e509ed6fa](https://github.com/EncapsulatorP/rolt-phi-kappa3_expand/commit/158e509ed6fa05c7e282f761637d700fc00d36f9) · [Open this graph neighborhood](https://encapsulatorp.github.io/#pirates-plan?repo=rolt-phi-kappa3_expand)
 
 ## 27. Time reversal
 
-**[Time_reversal_simulations](https://github.com/EncapsulatorP/Time_reversal_simulations)** · private · Physics and information · P3 · S6 (1–14 February 2027)
+**[Time_reversal_simulations](https://github.com/EncapsulatorP/Time_reversal_simulations)** · private · Physics and information · P3 · S6
 
 **Purpose:** Root continuation and comparison of reconstructed secular models
 
 **Current source state:** Generator, zero scanner, continuation and saved outputs; original generating function unrecovered; empirical surrogates and physical comparison models explicitly separated.
 
-**Planning status:** Conditional queue. M/I/R: 4/3/3. Root provenance and model separation can rescue useful conjugacy observations from a partially lost source.
+**Recorded status:** Conditional queue. M/I/R: 4/3/3.
 
 **Connections:** E20, E21
 
@@ -696,13 +680,13 @@ Local search includes repository names, concepts and connections. GitHub code se
 
 ## 28. GUE spectra
 
-**[Gaussian_Unitary_Ensemble](https://github.com/EncapsulatorP/Gaussian_Unitary_Ensemble)** · public · Spectra and character channels · P3 · S6 (1–14 February 2027)
+**[Gaussian_Unitary_Ensemble](https://github.com/EncapsulatorP/Gaussian_Unitary_Ensemble)** · public · Spectra and character channels · P3 · S6
 
 **Purpose:** Zeta/prime spectral-spacing controls
 
 **Current source state:** Runnable models, zero scanning, unfolding and saved summary; README explicitly experimental, no RH proof; no test/CI files in inspected tree.
 
-**Planning status:** Conditional queue. M/I/R: 4/3/3. A shared zero-count/unfolding benchmark is reusable, while the larger spectral interpretation remains exploratory.
+**Recorded status:** Conditional queue. M/I/R: 4/3/3.
 
 **Connections:** E26, E27
 
@@ -712,13 +696,13 @@ Local search includes repository names, concepts and connections. GitHub code se
 
 ## 29. zeta_branching
 
-**[zeta_branching](https://github.com/EncapsulatorP/zeta_branching)** · public · Spectra and character channels · P3 · S6 (1–14 February 2027)
+**[zeta_branching](https://github.com/EncapsulatorP/zeta_branching)** · public · Spectra and character channels · P3 · S6
 
 **Purpose:** Recursive zeta-inspired complex kernels and learned rendering surrogates
 
 **Current source state:** Runnable direct kernels, PyTorch surrogates, saved models and visual artifacts; no formal equivalence or physical PDE solver established.
 
-**Planning status:** Conditional queue. M/I/R: 4/3/3. Held-out surrogate error decides whether fast rendering preserves the underlying complex kernel.
+**Recorded status:** Conditional queue. M/I/R: 4/3/3.
 
 **Connections:** E28
 
@@ -728,29 +712,29 @@ Local search includes repository names, concepts and connections. GitHub code se
 
 ## 30. gilbreath
 
-**[gilbreath](https://github.com/EncapsulatorP/gilbreath)** · private · Obstructions and search · P3 · S6 (1–14 February 2027)
+**[gilbreath](https://github.com/EncapsulatorP/gilbreath)** · private · Obstructions and search · P3 · S6
 
 **Purpose:** Gilbreath/Pascal modular automata and RPPTD-flavored transforms
 
-**Current source state:** Runnable scripts and saved examples, no tests in inspected tree; exact RPPTD transform remains a placeholder according to nextsteps; README entrypoint links include stale local paths.
+**Current source state:** Runnable scripts and saved examples, no tests in inspected tree; exact RPPTD transform remains a placeholder according to research notes; README entrypoint links include stale local paths.
 
-**Planning status:** Conditional queue. M/I/R: 4/3/3. Define the placeholder transform and use prime-gap controls before investing in broad automata claims.
+**Recorded status:** Conditional queue. M/I/R: 4/3/3.
 
 **Connections:** E30, E31
 
-**Sources:** [nextsteps.md](https://github.com/EncapsulatorP/gilbreath/blob/b1f26aceda871723ad8218fc76c4bf8ebe5e881e/nextsteps.md) · [scripts/gilbreath_pascal_mod_m_automata.py](https://github.com/EncapsulatorP/gilbreath/blob/b1f26aceda871723ad8218fc76c4bf8ebe5e881e/scripts/gilbreath_pascal_mod_m_automata.py) · [scripts/gilbreath_rpptd_shape_test.py](https://github.com/EncapsulatorP/gilbreath/blob/b1f26aceda871723ad8218fc76c4bf8ebe5e881e/scripts/gilbreath_rpptd_shape_test.py)
+**Sources:** [Research notes](https://github.com/EncapsulatorP/gilbreath/blob/b1f26aceda871723ad8218fc76c4bf8ebe5e881e/nextsteps.md) · [scripts/gilbreath_pascal_mod_m_automata.py](https://github.com/EncapsulatorP/gilbreath/blob/b1f26aceda871723ad8218fc76c4bf8ebe5e881e/scripts/gilbreath_pascal_mod_m_automata.py) · [scripts/gilbreath_rpptd_shape_test.py](https://github.com/EncapsulatorP/gilbreath/blob/b1f26aceda871723ad8218fc76c4bf8ebe5e881e/scripts/gilbreath_rpptd_shape_test.py)
 
 **Reviewed commit:** [b1f26aceda87](https://github.com/EncapsulatorP/gilbreath/commit/b1f26aceda871723ad8218fc76c4bf8ebe5e881e) · [Open this graph neighborhood](https://encapsulatorp.github.io/#pirates-plan?repo=gilbreath)
 
 ## 31. Fixed-point shadow
 
-**[Fixed-Point-Shadow](https://github.com/EncapsulatorP/Fixed-Point-Shadow)** · private · Obstructions and search · P3 · S6 (1–14 February 2027)
+**[Fixed-Point-Shadow](https://github.com/EncapsulatorP/Fixed-Point-Shadow)** · private · Obstructions and search · P3 · S6
 
 **Purpose:** Conceptual framework for tractable regions, boundaries and inverse information loss
 
 **Current source state:** README only; conjectures and analogies explicitly marked, no executable or formal implementation.
 
-**Planning status:** Conditional queue. M/I/R: 4/3/3. A precise worked example can turn the conceptual inverse-information framework into something testable.
+**Recorded status:** Conditional queue. M/I/R: 4/3/3.
 
 **Connections:** E32, E33, E48
 
@@ -760,13 +744,13 @@ Local search includes repository names, concepts and connections. GitHub code se
 
 ## 32. YPer
 
-**[YPer](https://github.com/EncapsulatorP/YPer)** · private · Towers and transcendence · P3 · S6 (1–14 February 2027)
+**[YPer](https://github.com/EncapsulatorP/YPer)** · private · Towers and transcendence · P3 · S6
 
 **Purpose:** Hyperconstructions, morphing, chainladders and quantization seed
 
 **Current source state:** README only: title plus one-sentence remit; no definitions, code, benchmark or established integration.
 
-**Planning status:** Conditional queue. M/I/R: 5/3/3. Recover the construction and choose one observable; a defined prototype is the right first return.
+**Recorded status:** Conditional queue. M/I/R: 5/3/3.
 
 **Connections:** E34, E35, E45
 
@@ -782,7 +766,7 @@ Direction records proposed artifact flow or the source of a hyperlink. A shared-
 
 ### N01 · Organization → public atlas
 
-**[Org front door](https://github.com/EncapsulatorP/.github) → [Public atlas](https://github.com/EncapsulatorP/EncapsulatorP.github.io)** · review from S0
+**[Org front door](https://github.com/EncapsulatorP/.github) → [Public atlas](https://github.com/EncapsulatorP/EncapsulatorP.github.io)** · S0
 
 Profile README links directly to the public research atlas and pirate chest.
 
@@ -796,7 +780,7 @@ Profile README links directly to the public research atlas and pirate chest.
 
 ### N02 · Atlas → Prime Forms sources
 
-**[Public atlas](https://github.com/EncapsulatorP/EncapsulatorP.github.io) → [c3._2z](https://github.com/EncapsulatorP/c3._2z)** · review from S0
+**[Public atlas](https://github.com/EncapsulatorP/EncapsulatorP.github.io) → [c3._2z](https://github.com/EncapsulatorP/c3._2z)** · S0
 
 Site README links the C3 prime-layer/Prime Forms source and preserves attribution.
 
@@ -813,7 +797,7 @@ Site README links the C3 prime-layer/Prime Forms source and preserves attributio
 
 ### E01 · Prime-pair fibers
 
-**[Goldbach counts](https://github.com/EncapsulatorP/goldbach_busy_collatz) → [Egyptian fractions](https://github.com/EncapsulatorP/Erdos-Straus-Schinzel)** · review from S5
+**[Goldbach counts](https://github.com/EncapsulatorP/goldbach_busy_collatz) → [Egyptian fractions](https://github.com/EncapsulatorP/Erdos-Straus-Schinzel)** · S5
 
 Both compute finite Goldbach prime-pair fibers; ESC adds restricted Egyptian-fraction features on those fibers. A theorem implication or imported common backend is still open.
 
@@ -827,7 +811,7 @@ Both compute finite Goldbach prime-pair fibers; ESC adds restricted Egyptian-fra
 
 ### E03 · χ4, beta and polylog channels
 
-**[Goldbach counts](https://github.com/EncapsulatorP/goldbach_busy_collatz) → [Catalan operators](https://github.com/EncapsulatorP/Catalan_ruelle_mayer)** · review from S2
+**[Goldbach counts](https://github.com/EncapsulatorP/goldbach_busy_collatz) → [Catalan operators](https://github.com/EncapsulatorP/Catalan_ruelle_mayer)** · S2
 
 The exact χ4-weighted Goldbach identity and Li_s(i)/Dirichlet-beta decomposition are written in the bridge; Catalan generator evaluates the same polylog channels. A common Ruelle–Mayer determinant is still open.
 
@@ -841,7 +825,7 @@ The exact χ4-weighted Goldbach identity and Li_s(i)/Dirichlet-beta decompositio
 
 ### E04 · Exact count conventions
 
-**[Goldbach counts](https://github.com/EncapsulatorP/goldbach_busy_collatz) → [NT arithmetic lab](https://github.com/EncapsulatorP/NT_goldbachy_disastrous_cake)** · review from S5
+**[Goldbach counts](https://github.com/EncapsulatorP/goldbach_busy_collatz) → [NT arithmetic lab](https://github.com/EncapsulatorP/NT_goldbachy_disastrous_cake)** · S5
 
 Finite Goldbach and modular/arithmetic experiments overlap; NT integrations/ is currently only a placeholder.
 
@@ -855,7 +839,7 @@ Finite Goldbach and modular/arithmetic experiments overlap; NT integrations/ is 
 
 ### E05 · Local CRT and the 210 wheel
 
-**[Goldbach counts](https://github.com/EncapsulatorP/goldbach_busy_collatz) → [Prime wheel 210](https://github.com/EncapsulatorP/Periodic-Table-of-Primes-210)** · review from S2
+**[Goldbach counts](https://github.com/EncapsulatorP/goldbach_busy_collatz) → [Prime wheel 210](https://github.com/EncapsulatorP/Periodic-Table-of-Primes-210)** · S2
 
 The Goldbach local CRT kernel and the PTP wheel both use unit residue classes, including mod210. Local compatibility counts may suggest prime existence; proving it is still open.
 
@@ -869,7 +853,7 @@ The Goldbach local CRT kernel and the PTP wheel both use unit residue classes, i
 
 ### E12 · One Recamán recurrence, two labs
 
-**[recaman](https://github.com/EncapsulatorP/recaman) → [c3._2z](https://github.com/EncapsulatorP/c3._2z)** · review from S4
+**[recaman](https://github.com/EncapsulatorP/recaman) → [c3._2z](https://github.com/EncapsulatorP/c3._2z)** · S4
 
 C3's finite Recamán lab and the dedicated Recamán repo share the sequence family; C3's optical/blockade comparison is explicitly conjectural.
 
@@ -883,7 +867,7 @@ C3's finite Recamán lab and the dedicated Recamán repo share the sequence fami
 
 ### E13 · Logarithmic remainders and prime layers
 
-**[c3._2z](https://github.com/EncapsulatorP/c3._2z) → [Tower decomposition](https://github.com/EncapsulatorP/prime_tower_decomposition)** · review from S4
+**[c3._2z](https://github.com/EncapsulatorP/c3._2z) → [Tower decomposition](https://github.com/EncapsulatorP/prime_tower_decomposition)** · S4
 
 Both study digit prime-power depth and logarithmic propagation/remainders; C3 explicitly varies physical units and prime-layer order, while decomposition studies decimal mirrors.
 
@@ -897,7 +881,7 @@ Both study digit prime-power depth and logarithmic propagation/remainders; C3 ex
 
 ### E15 · Valuation and carry controls
 
-**[Tower decomposition](https://github.com/EncapsulatorP/prime_tower_decomposition) → [Tower diagnostics](https://github.com/EncapsulatorP/prime-tower-diagnostics)** · review from S4
+**[Tower decomposition](https://github.com/EncapsulatorP/prime_tower_decomposition) → [Tower diagnostics](https://github.com/EncapsulatorP/prime-tower-diagnostics)** · S4
 
 Both use p-adic valuations and representation/carry structure, but digit-factor classifications and factorial-ratio h_p(n) are different constructions.
 
@@ -911,7 +895,7 @@ Both use p-adic valuations and representation/carry structure, but digit-factor 
 
 ### E17 · Geometry, gauges and shuffled trajectories
 
-**[Rupert delay hulls](https://github.com/EncapsulatorP/collatz_rupert_delay_embedding) → [collatz_kesten-goldie](https://github.com/EncapsulatorP/collatz_kesten-goldie)** · review from S3
+**[Rupert delay hulls](https://github.com/EncapsulatorP/collatz_rupert_delay_embedding) → [collatz_kesten-goldie](https://github.com/EncapsulatorP/collatz_kesten-goldie)** · S3
 
 Delay-hull geometry and affine-recursion tail diagnostics can be evaluated on the same pinned integer trajectories after map/gauge conventions are matched.
 
@@ -925,7 +909,7 @@ Delay-hull geometry and affine-recursion tail diagnostics can be evaluated on th
 
 ### E19 · Two Collatz gates, explicit clocks
 
-**[collatz_lift](https://github.com/EncapsulatorP/collatz_lift) → [Forced tetration](https://github.com/EncapsulatorP/collatz_quasi_particle_by_forced_tetration)** · review from S3
+**[collatz_lift](https://github.com/EncapsulatorP/collatz_lift) → [Forced tetration](https://github.com/EncapsulatorP/collatz_quasi_particle_by_forced_tetration)** · S3
 
 Lift code uses accelerated odd branch and H_hat=G(exp u)-u-ln2; forced tetration uses standard odd branch in an exponential feedback update. README formulas in lift currently disagree with its code.
 
@@ -939,7 +923,7 @@ Lift code uses accelerated odd branch and H_hat=G(exp u)-u-ln2; forced tetration
 
 ### E22 · Parity signatures and tetration
 
-**[Type-2 signatures](https://github.com/EncapsulatorP/ZP_type2_sector_invariants) → [Forced tetration](https://github.com/EncapsulatorP/collatz_quasi_particle_by_forced_tetration)** · review from S4
+**[Type-2 signatures](https://github.com/EncapsulatorP/ZP_type2_sector_invariants) → [Forced tetration](https://github.com/EncapsulatorP/collatz_quasi_particle_by_forced_tetration)** · S4
 
 Type2 README reports companion tetration sweeps observed under temporary files; local forced-tetration Type2 script imports its own collatzscape model and uses different feature formulas.
 
@@ -953,7 +937,7 @@ Type2 README reports companion tetration sweeps observed under temporary files; 
 
 ### E23 · Catalan constants versus Catalan numbers
 
-**[Type-2 signatures](https://github.com/EncapsulatorP/ZP_type2_sector_invariants) → [Catalan operators](https://github.com/EncapsulatorP/Catalan_ruelle_mayer)** · review from S4
+**[Type-2 signatures](https://github.com/EncapsulatorP/ZP_type2_sector_invariants) → [Catalan operators](https://github.com/EncapsulatorP/Catalan_ruelle_mayer)** · S4
 
 Dirichlet chi4/beta and Catalan's constant are shared named objects; Catalan/Narayana combinatorics in Type2 are a different object family, not an automatic determinant relation.
 
@@ -967,7 +951,7 @@ Dirichlet chi4/beta and Catalan's constant are shared named objects; Catalan/Nar
 
 ### E24 · The Z-family and prime discrimination
 
-**[zp-program](https://github.com/EncapsulatorP/zp-program) → [prime-polarity](https://github.com/EncapsulatorP/prime-polarity)** · review from S5
+**[zp-program](https://github.com/EncapsulatorP/zp-program) → [prime-polarity](https://github.com/EncapsulatorP/prime-polarity)** · S5
 
 Both use exp(pi*zeta(n-1)/n)+1 as a generator, with prime-restricted reduction in zp-program and discrimination features in prime-polarity.
 
@@ -981,7 +965,7 @@ Both use exp(pi*zeta(n-1)/n)+1 as a generator, with prime-restricted reduction i
 
 ### E27 · Zero precision for different jobs
 
-**[GUE spectra](https://github.com/EncapsulatorP/Gaussian_Unitary_Ensemble) → [Mertens lattice](https://github.com/EncapsulatorP/mertens_counterexamples)** · review from S6
+**[GUE spectra](https://github.com/EncapsulatorP/Gaussian_Unitary_Ensemble) → [Mertens lattice](https://github.com/EncapsulatorP/mertens_counterexamples)** · S6
 
 GUE studies spacings; Mertens lattice search uses zero-related high-precision phase/weight data. Sharing the object does not license substituting low-precision spacing zeros into the lattice certificate.
 
@@ -995,7 +979,7 @@ GUE studies spacings; Mertens lattice search uses zero-related high-precision ph
 
 ### E29 · Collatz Bay and tower remainders
 
-**[Boundary towers](https://github.com/EncapsulatorP/Some_playful_boundary_paths_and_brun_twin_prime_sign_flipping_towers) → [Forced tetration](https://github.com/EncapsulatorP/collatz_quasi_particle_by_forced_tetration)** · review from S4
+**[Boundary towers](https://github.com/EncapsulatorP/Some_playful_boundary_paths_and_brun_twin_prime_sign_flipping_towers) → [Forced tetration](https://github.com/EncapsulatorP/collatz_quasi_particle_by_forced_tetration)** · S4
 
 Boundary residue profiles explicitly compare 2-c_star from the Collatz Bay with a tunable inverse repunit-tower remainder.
 
@@ -1009,7 +993,7 @@ Boundary residue profiles explicitly compare 2-c_star from the Collatz Bay with 
 
 ### E50 · Dirichlet beta joins the Colmez and Catalan channels
 
-**[Tower decomposition](https://github.com/EncapsulatorP/prime_tower_decomposition) → [Catalan operators](https://github.com/EncapsulatorP/Catalan_ruelle_mayer)** · review from S4
+**[Tower decomposition](https://github.com/EncapsulatorP/prime_tower_decomposition) → [Catalan operators](https://github.com/EncapsulatorP/Catalan_ruelle_mayer)** · S4
 
 The decomposition repo explicitly computes beta(s)=L(s,chi_-4), its completed logarithmic derivative and twisted Mayer-beta entries. Catalan generators evaluate Li_s(i) channels whose imaginary component is beta(s) on the convergent real-order domain.
 
@@ -1023,7 +1007,7 @@ The decomposition repo explicitly computes beta(s)=L(s,chi_-4), its completed lo
 
 ### E51 · One Syracuse valuation stream, two diagnostics
 
-**[Tower decomposition](https://github.com/EncapsulatorP/prime_tower_decomposition) → [collatz_kesten-goldie](https://github.com/EncapsulatorP/collatz_kesten-goldie)** · review from S3
+**[Tower decomposition](https://github.com/EncapsulatorP/prime_tower_decomposition) → [collatz_kesten-goldie](https://github.com/EncapsulatorP/collatz_kesten-goldie)** · S3
 
 The decomposition repo extracts odd-Syracuse valuations and analyzes finite Collatz windows; Kesten diagnostics use valuation-driven affine recursions and raw/SSI gauges. A common exact trajectory bundle can remove duplicated conventions.
 
@@ -1040,7 +1024,7 @@ The decomposition repo extracts odd-Syracuse valuations and analyzes finite Coll
 
 ### E02 · Möbius evidence and lattice candidates
 
-**[Goldbach counts](https://github.com/EncapsulatorP/goldbach_busy_collatz) → [Mertens lattice](https://github.com/EncapsulatorP/mertens_counterexamples)** · review from S5
+**[Goldbach counts](https://github.com/EncapsulatorP/goldbach_busy_collatz) → [Mertens lattice](https://github.com/EncapsulatorP/mertens_counterexamples)** · S5
 
 Goldbach capsule has exact finite μ/M(n) checks; Mertens repo has lattice candidate enumeration. Use compatible evidence schemas, while preserving different mathematical claims.
 
@@ -1054,7 +1038,7 @@ Goldbach capsule has exact finite μ/M(n) checks; Mertens repo has lattice candi
 
 ### E06 · Resolve the tower adapter
 
-**[Goldbach counts](https://github.com/EncapsulatorP/goldbach_busy_collatz) → [Boundary towers](https://github.com/EncapsulatorP/Some_playful_boundary_paths_and_brun_twin_prime_sign_flipping_towers)** · review from S4
+**[Goldbach counts](https://github.com/EncapsulatorP/goldbach_busy_collatz) → [Boundary towers](https://github.com/EncapsulatorP/Some_playful_boundary_paths_and_brun_twin_prime_sign_flipping_towers)** · S4
 
 Goldbach implements an optional import of boundary_residues.constructive, but the current boundary repo main lacks that module and notes/real_tower_theorem.md. Present repunit_tower code is a distinct object.
 
@@ -1068,7 +1052,7 @@ Goldbach implements an optional import of boundary_residues.constructive, but th
 
 ### E07 · Goldbach proof fixtures
 
-**[Validatron](https://github.com/EncapsulatorP/Validatron) → [Goldbach counts](https://github.com/EncapsulatorP/goldbach_busy_collatz)** · review from S1
+**[Validatron](https://github.com/EncapsulatorP/Validatron) → [Goldbach counts](https://github.com/EncapsulatorP/goldbach_busy_collatz)** · S1
 
 Goldbach's Validatron-manifest hook reports readiness only; proposed exact χ4/CRT/count lemmas become semantic/proof fixtures for the actual proof stack.
 
@@ -1082,7 +1066,7 @@ Goldbach's Validatron-manifest hook reports readiness only; proposed exact χ4/C
 
 ### E08 · Assumption changes and proof repair
 
-**[Validatron](https://github.com/EncapsulatorP/Validatron) → [antiverse](https://github.com/EncapsulatorP/antiverse)** · review from S5
+**[Validatron](https://github.com/EncapsulatorP/Validatron) → [antiverse](https://github.com/EncapsulatorP/antiverse)** · S5
 
 Antiverse's exact preorder/partial-order example supplies original, failed, repaired and quotient statements for Validatron's assumption/variant lineage.
 
@@ -1096,7 +1080,7 @@ Antiverse's exact preorder/partial-order example supplies original, failed, repa
 
 ### E09 · Exact identity certificates
 
-**[Validatron](https://github.com/EncapsulatorP/Validatron) → [Diophantus](https://github.com/EncapsulatorP/Diophantus)** · review from S5
+**[Validatron](https://github.com/EncapsulatorP/Validatron) → [Diophantus](https://github.com/EncapsulatorP/Diophantus)** · S5
 
 Diophantus verified integer identities and bounded search reports are compact inputs for distinct identity-proof versus bounded-search evidence handling.
 
@@ -1110,7 +1094,7 @@ Diophantus verified integer identities and bounded search reports are compact in
 
 ### E10 · Conditional theorem lineage
 
-**[Validatron](https://github.com/EncapsulatorP/Validatron) → [zp-program](https://github.com/EncapsulatorP/zp-program)** · review from S4
+**[Validatron](https://github.com/EncapsulatorP/Validatron) → [zp-program](https://github.com/EncapsulatorP/zp-program)** · S4
 
 Z(p)'s exact rational reduction and Schanuel-conditional claims exercise assumption closure and precision-bounded PSLQ evidence handling.
 
@@ -1124,7 +1108,7 @@ Z(p)'s exact rational reduction and Schanuel-conditional claims exercise assumpt
 
 ### E11 · Finite versus universal obstructions
 
-**[recaman](https://github.com/EncapsulatorP/recaman) → [Obstruction-Theory](https://github.com/EncapsulatorP/Obstruction-Theory)** · review from S2
+**[recaman](https://github.com/EncapsulatorP/recaman) → [Obstruction-Theory](https://github.com/EncapsulatorP/Obstruction-Theory)** · S2
 
 Recamán distinguishes missing-value candidates from blocked process steps. That exact distinction is a useful seed for a typed obstruction ledger; the target repo currently contains only a remit.
 
@@ -1138,7 +1122,7 @@ Recamán distinguishes missing-value candidates from blocked process steps. That
 
 ### E16 · Delay geometry and Lyapunov instruments
 
-**[Tower diagnostics](https://github.com/EncapsulatorP/prime-tower-diagnostics) → [Rupert delay hulls](https://github.com/EncapsulatorP/collatz_rupert_delay_embedding)** · review from S3
+**[Tower diagnostics](https://github.com/EncapsulatorP/prime-tower-diagnostics) → [Rupert delay hulls](https://github.com/EncapsulatorP/collatz_rupert_delay_embedding)** · S3
 
 Both use delayed geometric views of scalar dynamics. A common lag/normalization/null suite can test how much visible structure comes from coordinate choices.
 
@@ -1152,7 +1136,7 @@ Both use delayed geometric views of scalar dynamics. A common lag/normalization/
 
 ### E18 · SSI and the additive correction ledger
 
-**[collatz_kesten-goldie](https://github.com/EncapsulatorP/collatz_kesten-goldie) → [Diophantus](https://github.com/EncapsulatorP/Diophantus)** · review from S5
+**[collatz_kesten-goldie](https://github.com/EncapsulatorP/collatz_kesten-goldie) → [Diophantus](https://github.com/EncapsulatorP/Diophantus)** · S5
 
 Diophantus future_integrations explicitly pins the SSI-to-syllable/additive-correction ledger; Kesten scanner already compares raw and SSI gauge regimes.
 
@@ -1166,7 +1150,7 @@ Diophantus future_integrations explicitly pins the SSI-to-syllable/additive-corr
 
 ### E20 · Contour counts and root continuation
 
-**[collatz_lift](https://github.com/EncapsulatorP/collatz_lift) → [Time reversal](https://github.com/EncapsulatorP/Time_reversal_simulations)** · review from S6
+**[collatz_lift](https://github.com/EncapsulatorP/collatz_lift) → [Time reversal](https://github.com/EncapsulatorP/Time_reversal_simulations)** · S6
 
 Both contain complex-root scans, sectors and continuation. Whether the reconstructed Time_reversal models share the same generating function is still open.
 
@@ -1180,7 +1164,7 @@ Both contain complex-root scans, sectors and continuation. Whether the reconstru
 
 ### E25 · Complete prime labels
 
-**[prime-polarity](https://github.com/EncapsulatorP/prime-polarity) → [Prime wheel 210](https://github.com/EncapsulatorP/Periodic-Table-of-Primes-210)** · review from S5
+**[prime-polarity](https://github.com/EncapsulatorP/prime-polarity) → [Prime wheel 210](https://github.com/EncapsulatorP/Periodic-Table-of-Primes-210)** · S5
 
 Polarity labels and PTP benchmarks both require primes. A complete segmented sieve can be a shared reference after independent verification; heuristic residue subsets cannot replace full labels.
 
@@ -1194,7 +1178,7 @@ Polarity labels and PTP benchmarks both require primes. A complete segmented sie
 
 ### E26 · Independent zeta-zero checks
 
-**[GUE spectra](https://github.com/EncapsulatorP/Gaussian_Unitary_Ensemble) → [NT arithmetic lab](https://github.com/EncapsulatorP/NT_goldbachy_disastrous_cake)** · review from S6
+**[GUE spectra](https://github.com/EncapsulatorP/Gaussian_Unitary_Ensemble) → [NT arithmetic lab](https://github.com/EncapsulatorP/NT_goldbachy_disastrous_cake)** · S6
 
 GUE's sign-change zero scan can be compared with NT's Hardy-Z/Gram/nzeros utilities; these are not currently a verified common dependency.
 
@@ -1208,7 +1192,7 @@ GUE's sign-change zero scan can be compared with NT's Hardy-Z/Gram/nzeros utilit
 
 ### E28 · Branch-aware numerical contracts
 
-**[zeta_branching](https://github.com/EncapsulatorP/zeta_branching) → [collatz_lift](https://github.com/EncapsulatorP/collatz_lift)** · review from S6
+**[zeta_branching](https://github.com/EncapsulatorP/zeta_branching) → [collatz_lift](https://github.com/EncapsulatorP/collatz_lift)** · S6
 
 Both involve complex maps and branch-sensitive computations; the zeta-inspired kernel is not the lifted Collatz observable or Riemann zeta itself.
 
@@ -1222,7 +1206,7 @@ Both involve complex maps and branch-sensitive computations; the zeta-inspired k
 
 ### E30 · Modular and carry-matched controls
 
-**[gilbreath](https://github.com/EncapsulatorP/gilbreath) → [Tower diagnostics](https://github.com/EncapsulatorP/prime-tower-diagnostics)** · review from S6
+**[gilbreath](https://github.com/EncapsulatorP/gilbreath) → [Tower diagnostics](https://github.com/EncapsulatorP/prime-tower-diagnostics)** · S6
 
 Mod-m automata and factorial valuation/carry dependence are different objects; a shared held-out residue-matched control protocol may test both.
 
@@ -1232,11 +1216,11 @@ Mod-m automata and factorial valuation/carry dependence are different objects; a
 
 **Status:** Proposed modular/carry null controls
 
-**Evidence:** [nextsteps.md](https://github.com/EncapsulatorP/gilbreath/blob/b1f26aceda871723ad8218fc76c4bf8ebe5e881e/nextsteps.md) · [prime_index_dependence_test.py](https://github.com/EncapsulatorP/prime-tower-diagnostics/blob/23450b6b5ed6024c662cae23d3e0644a3ed8510b/scripts/prime_index_dependence_test.py)
+**Evidence:** [Research notes](https://github.com/EncapsulatorP/gilbreath/blob/b1f26aceda871723ad8218fc76c4bf8ebe5e881e/nextsteps.md) · [prime_index_dependence_test.py](https://github.com/EncapsulatorP/prime-tower-diagnostics/blob/23450b6b5ed6024c662cae23d3e0644a3ed8510b/scripts/prime_index_dependence_test.py)
 
 ### E31 · Define the signed transform
 
-**[gilbreath](https://github.com/EncapsulatorP/gilbreath) → [NT arithmetic lab](https://github.com/EncapsulatorP/NT_goldbachy_disastrous_cake)** · review from S6
+**[gilbreath](https://github.com/EncapsulatorP/gilbreath) → [NT arithmetic lab](https://github.com/EncapsulatorP/NT_goldbachy_disastrous_cake)** · S6
 
 Gilbreath's RPPTD hooks remain placeholders; NT contains an explicit Rudin–Shapiro recursion and finite-ring tower models that could serve as defined comparison channels.
 
@@ -1246,11 +1230,11 @@ Gilbreath's RPPTD hooks remain placeholders; NT contains an explicit Rudin–Sha
 
 **Status:** Proposed precise transform definitions
 
-**Evidence:** [nextsteps.md](https://github.com/EncapsulatorP/gilbreath/blob/b1f26aceda871723ad8218fc76c4bf8ebe5e881e/nextsteps.md) · [README.md](https://github.com/EncapsulatorP/NT_goldbachy_disastrous_cake/blob/b0fd5c981cf3a867c18de65196dbfae494256d62/README.md)
+**Evidence:** [Research notes](https://github.com/EncapsulatorP/gilbreath/blob/b1f26aceda871723ad8218fc76c4bf8ebe5e881e/nextsteps.md) · [README.md](https://github.com/EncapsulatorP/NT_goldbachy_disastrous_cake/blob/b0fd5c981cf3a867c18de65196dbfae494256d62/README.md)
 
 ### E33 · A precise query obstruction
 
-**[Fixed-point shadow](https://github.com/EncapsulatorP/Fixed-Point-Shadow) → [Obstruction-Theory](https://github.com/EncapsulatorP/Obstruction-Theory)** · review from S6
+**[Fixed-point shadow](https://github.com/EncapsulatorP/Fixed-Point-Shadow) → [Obstruction-Theory](https://github.com/EncapsulatorP/Obstruction-Theory)** · S6
 
 A concrete state/map/query definition from Fixed-Point-Shadow can seed the new obstruction ledger; its broad shadow conjectures need domain-specific hypotheses.
 
@@ -1264,7 +1248,7 @@ A concrete state/map/query definition from Fixed-Point-Shadow can seed the new o
 
 ### E34 · First chainladder construction
 
-**[YPer](https://github.com/EncapsulatorP/YPer) → [c3._2z](https://github.com/EncapsulatorP/c3._2z)** · review from S6
+**[YPer](https://github.com/EncapsulatorP/YPer) → [c3._2z](https://github.com/EncapsulatorP/c3._2z)** · S6
 
 YPer currently only names hyperconstructions/chainladders; C3's exact two-layer prime maps offer a concrete possible first composition/ordering example.
 
@@ -1278,7 +1262,7 @@ YPer currently only names hyperconstructions/chainladders; C3's exact two-layer 
 
 ### E36 · A small modular-bijection proof
 
-**[Validatron](https://github.com/EncapsulatorP/Validatron) → [collatz_backoff](https://github.com/EncapsulatorP/collatz_backoff)** · review from S1
+**[Validatron](https://github.com/EncapsulatorP/Validatron) → [collatz_backoff](https://github.com/EncapsulatorP/collatz_backoff)** · S1
 
 The affine-permutation iff gcd(a,M)=1 argument supplies a compact theorem and counterexample family independent of the Collatz conjecture.
 
@@ -1292,7 +1276,7 @@ The affine-permutation iff gcd(a,M)=1 argument supplies a compact theorem and co
 
 ### E37 · From a trajectory to a named geometry
 
-**[Forced tetration](https://github.com/EncapsulatorP/collatz_quasi_particle_by_forced_tetration) → [Rupert delay hulls](https://github.com/EncapsulatorP/collatz_rupert_delay_embedding)** · review from S3
+**[Forced tetration](https://github.com/EncapsulatorP/collatz_quasi_particle_by_forced_tetration) → [Rupert delay hulls](https://github.com/EncapsulatorP/collatz_rupert_delay_embedding)** · S3
 
 Both programs generate finite trajectories. A proposed adapter can expose their geometry while keeping integer Collatz and forced complex tetration as different systems.
 
@@ -1306,7 +1290,7 @@ Both programs generate finite trajectories. A proposed adapter can expose their 
 
 ### E38 · Witnesses and proof obligations
 
-**[Validatron](https://github.com/EncapsulatorP/Validatron) → [Rupert delay hulls](https://github.com/EncapsulatorP/collatz_rupert_delay_embedding)** · review from S1
+**[Validatron](https://github.com/EncapsulatorP/Validatron) → [Rupert delay hulls](https://github.com/EncapsulatorP/collatz_rupert_delay_embedding)** · S1
 
 Rupert needs an independent strict-containment witness checker; Validatron needs explicit statement/evidence lineage. This is a proposed artifact interface, not a claim that a floating witness is a Lean proof.
 
@@ -1320,7 +1304,7 @@ Rupert needs an independent strict-containment witness checker; Validatron needs
 
 ### E39 · An exact obstruction case
 
-**[antiverse](https://github.com/EncapsulatorP/antiverse) → [Obstruction-Theory](https://github.com/EncapsulatorP/Obstruction-Theory)** · review from S5
+**[antiverse](https://github.com/EncapsulatorP/antiverse) → [Obstruction-Theory](https://github.com/EncapsulatorP/Obstruction-Theory)** · S5
 
 Antiverse supplies a concrete assumption-change example; the new obstruction repo can record which hypothesis repairs it. This gives the crossdomain vocabulary a precise first case.
 
@@ -1334,7 +1318,7 @@ Antiverse supplies a concrete assumption-change example; the new obstruction rep
 
 ### E40 · Bounded search versus structural exclusion
 
-**[Diophantus](https://github.com/EncapsulatorP/Diophantus) → [Obstruction-Theory](https://github.com/EncapsulatorP/Obstruction-Theory)** · review from S5
+**[Diophantus](https://github.com/EncapsulatorP/Diophantus) → [Obstruction-Theory](https://github.com/EncapsulatorP/Obstruction-Theory)** · S5
 
 A bounded power-sum search can populate an obstruction ledger without pretending that no candidate in the box means no integer solution exists.
 
@@ -1348,7 +1332,7 @@ A bounded power-sum search can populate an obstruction ledger without pretending
 
 ### E41 · Finite claims with preserved meaning
 
-**[Validatron](https://github.com/EncapsulatorP/Validatron) → [recaman](https://github.com/EncapsulatorP/recaman)** · review from S2
+**[Validatron](https://github.com/EncapsulatorP/Validatron) → [recaman](https://github.com/EncapsulatorP/recaman)** · S2
 
 Recamán is an intended evidence-capsule pilot. A proposed source/claim adapter should preserve the distinction between observed holes, blocked steps and any exact recurrence lemma.
 
@@ -1362,7 +1346,7 @@ Recamán is an intended evidence-capsule pilot. A proposed source/claim adapter 
 
 ### E42 · Newton shocks on a named lifted function
 
-**[Tower decomposition](https://github.com/EncapsulatorP/prime_tower_decomposition) → [collatz_lift](https://github.com/EncapsulatorP/collatz_lift)** · review from S3
+**[Tower decomposition](https://github.com/EncapsulatorP/prime_tower_decomposition) → [collatz_lift](https://github.com/EncapsulatorP/collatz_lift)** · S3
 
 The 3223 Newton module already records residual, step size, derivative stress and contraction along Newton trajectories. Collatz lift already computes Newton-refined roots. The proposed adapter applies those instruments to a precisely identified lift observable.
 
@@ -1376,7 +1360,7 @@ The 3223 Newton module already records residual, step size, derivative stress an
 
 ### E43 · Tangent growth and spectral transfer growth
 
-**[Tower diagnostics](https://github.com/EncapsulatorP/prime-tower-diagnostics) → [ROLT depth](https://github.com/EncapsulatorP/rolt-phi-kappa3_expand)** · review from S6
+**[Tower diagnostics](https://github.com/EncapsulatorP/prime-tower-diagnostics) → [ROLT depth](https://github.com/EncapsulatorP/rolt-phi-kappa3_expand)** · S6
 
 Both programs can express finite growth through products of local multipliers or matrices. ROLT explicitly proposes transfer-matrix Lyapunov sweeps; prime diagnostics already accumulates map-derivative cocycles. A common report can distinguish their different operators and clocks.
 
@@ -1390,7 +1374,7 @@ Both programs can express finite growth through products of local multipliers or
 
 ### E44 · Chaotic trajectories to a synthetic ranging signal
 
-**[Tower diagnostics](https://github.com/EncapsulatorP/prime-tower-diagnostics) → [c3._2z](https://github.com/EncapsulatorP/c3._2z)** · review from S6
+**[Tower diagnostics](https://github.com/EncapsulatorP/prime-tower-diagnostics) → [c3._2z](https://github.com/EncapsulatorP/c3._2z)** · S6
 
 Prime diagnostics supplies named dynamical trajectories; C3 already has an ideal optical phase-modulation exhibit. A proposed bounded phase encoder can turn a saved trajectory into a reference waveform for a synthetic delay-estimation experiment.
 
@@ -1404,7 +1388,7 @@ Prime diagnostics supplies named dynamical trajectories; C3 already has an ideal
 
 ### E45 · Three coordinates, two channels, and what six means
 
-**[Rupert delay hulls](https://github.com/EncapsulatorP/collatz_rupert_delay_embedding) → [YPer](https://github.com/EncapsulatorP/YPer)** · review from S6
+**[Rupert delay hulls](https://github.com/EncapsulatorP/collatz_rupert_delay_embedding) → [YPer](https://github.com/EncapsulatorP/YPer)** · S6
 
 A delay embedding gives a concrete state representation for testing the recovered dimension/cardinality question. YPer can begin with a precisely declared two-channel, three-coordinate construction rather than an undefined dimensional analogy.
 
@@ -1418,7 +1402,7 @@ A delay embedding gives a concrete state representation for testing the recovere
 
 ### E46 · Mahler layer increments and exact tower remainders
 
-**[zp-program](https://github.com/EncapsulatorP/zp-program) → [c3._2z](https://github.com/EncapsulatorP/c3._2z)** · review from S4
+**[zp-program](https://github.com/EncapsulatorP/zp-program) → [c3._2z](https://github.com/EncapsulatorP/c3._2z)** · S4
 
 The recovered Mahler ladder has an exact per-layer recurrence and a 2^-k remainder bound. C3 has exact logarithmic perturbation transport through layers. They can share a layer-by-layer evidence format while remaining different functions.
 
@@ -1432,21 +1416,21 @@ The recovered Mahler ladder has an exact per-layer recurrence and a 2^-k remaind
 
 ### E47 · The documented Zeteon frequency-selector experiment
 
-**[zp-program](https://github.com/EncapsulatorP/zp-program) → [ROLT depth](https://github.com/EncapsulatorP/rolt-phi-kappa3_expand)** · review from S6
+**[zp-program](https://github.com/EncapsulatorP/zp-program) → [ROLT depth](https://github.com/EncapsulatorP/rolt-phi-kappa3_expand)** · S6
 
-ROLT nextsteps explicitly proposes selecting driving frequencies through a Diophantine score S_L applied to the Z(p) family, then comparing them with the current fixed frequencies. This is an existing planned connection missing from the graph.
+ROLT research notes explicitly proposes selecting driving frequencies through a Diophantine score S_L applied to the Z(p) family, then comparing them with the current fixed frequencies. This is an existing planned connection missing from the graph.
 
-**Evidence level:** proposed. **Known basis:** The proposal is explicit in ROLT nextsteps; zp-program supplies the exact Z(p) definition and rational even-zeta reduction.
+**Evidence level:** proposed. **Known basis:** The proposal is explicit in ROLT research notes; zp-program supplies the exact Z(p) definition and rational even-zeta reduction.
 
 **Open question:** The selector and claimed spectral benefit are not implemented or established. Arithmetic status of a constant does not guarantee better physical or computational performance.
 
-**Status:** Explicit historical proposal recovered from ROLT nextsteps; implementation pending
+**Status:** Explicit historical proposal recovered from ROLT research notes; implementation pending
 
 **Evidence:** [Explicit Zeteon selector proposal](https://github.com/EncapsulatorP/rolt-phi-kappa3_expand/blob/158e509ed6fa05c7e282f761637d700fc00d36f9/nextsteps.md) · [Exact Z(p) reduction](https://github.com/EncapsulatorP/zp-program/blob/70454700844d882615b9ff93fed17b5707af834d/z_p/zeta_even_reduction.md)
 
 ### E49 · Transfer a binary-walk signature to phase slips
 
-**[Type-2 signatures](https://github.com/EncapsulatorP/ZP_type2_sector_invariants) → [recaman](https://github.com/EncapsulatorP/recaman)** · review from S4
+**[Type-2 signatures](https://github.com/EncapsulatorP/ZP_type2_sector_invariants) → [recaman](https://github.com/EncapsulatorP/recaman)** · S4
 
 Type2 already extracts walk balance, drift, returns and run statistics from Collatz parity. Recamán has a binary blocked/free process with rare departures from alternation. Those feature instruments can be tested on a different sequence without transferring the Collatz interpretation.
 
@@ -1460,7 +1444,7 @@ Type2 already extracts walk balance, drift, returns and run statistics from Coll
 
 ### E52 · The prime-layer order identity becomes a proof target
 
-**[Validatron](https://github.com/EncapsulatorP/Validatron) → [c3._2z](https://github.com/EncapsulatorP/c3._2z)** · review from S4
+**[Validatron](https://github.com/EncapsulatorP/Validatron) → [c3._2z](https://github.com/EncapsulatorP/c3._2z)** · S4
 
 C3 states exact shared-fixed-point and first-derivative identities for two prime-layer compositions, with an order-dependent second derivative. This is a compact constructive target for Validatron, followed by a separately scoped harmonic consequence.
 
@@ -1474,7 +1458,7 @@ C3 states exact shared-fixed-point and first-derivative identities for two prime
 
 ### E53 · One Newton benchmark, two growth instruments
 
-**[collatz_lift](https://github.com/EncapsulatorP/collatz_lift) → [Tower diagnostics](https://github.com/EncapsulatorP/prime-tower-diagnostics)** · review from S3
+**[collatz_lift](https://github.com/EncapsulatorP/collatz_lift) → [Tower diagnostics](https://github.com/EncapsulatorP/prime-tower-diagnostics)** · S3
 
 Lift has Newton root refinement and analytic derivative code; prime diagnostics has a Newton cocycle channel. A shared known-function fixture can expose differences in derivative floors, clipping, escape handling and averaging.
 
@@ -1491,7 +1475,7 @@ Lift has Newton root refinement and analytic derivative code; prime diagnostics 
 
 ### E14 · Depth, stability and decay
 
-**[c3._2z](https://github.com/EncapsulatorP/c3._2z) → [ROLT depth](https://github.com/EncapsulatorP/rolt-phi-kappa3_expand)** · review from S6
+**[c3._2z](https://github.com/EncapsulatorP/c3._2z) → [ROLT depth](https://github.com/EncapsulatorP/rolt-phi-kappa3_expand)** · S6
 
 Both ask how added depth changes response/stability. C3 tower maps and ROLT QAOA/Dirac models have different states and observables; no universal optimal depth or DNA-alphabet bound follows.
 
@@ -1505,7 +1489,7 @@ Both ask how added depth changes response/stability. C3 tower maps and ROLT QAOA
 
 ### E21 · Spectra across model families
 
-**[Time reversal](https://github.com/EncapsulatorP/Time_reversal_simulations) → [ROLT depth](https://github.com/EncapsulatorP/rolt-phi-kappa3_expand)** · review from S6
+**[Time reversal](https://github.com/EncapsulatorP/Time_reversal_simulations) → [ROLT depth](https://github.com/EncapsulatorP/rolt-phi-kappa3_expand)** · S6
 
 Complex secular-model roots and Dirac/QAOA depth spectra invite a stability comparison, but they do not define a shared physical system.
 
@@ -1519,7 +1503,7 @@ Complex secular-model roots and Dirac/QAOA depth spectra invite a stability comp
 
 ### E32 · Logical and dynamical boundaries
 
-**[Fixed-point shadow](https://github.com/EncapsulatorP/Fixed-Point-Shadow) → [antiverse](https://github.com/EncapsulatorP/antiverse)** · review from S6
+**[Fixed-point shadow](https://github.com/EncapsulatorP/Fixed-Point-Shadow) → [antiverse](https://github.com/EncapsulatorP/antiverse)** · S6
 
 Fixed-point/diagonal/inverse-boundary language and changing-axiom proof families are compatible questions but no equivalence theorem or common implementation exists.
 
@@ -1533,7 +1517,7 @@ Fixed-point/diagonal/inverse-boundary language and changing-axiom proof families
 
 ### E35 · Construction and obstruction hypothesis
 
-**[YPer](https://github.com/EncapsulatorP/YPer) → [Obstruction-Theory](https://github.com/EncapsulatorP/Obstruction-Theory)** · review from S6
+**[YPer](https://github.com/EncapsulatorP/YPer) → [Obstruction-Theory](https://github.com/EncapsulatorP/Obstruction-Theory)** · S6
 
 The remits invite a relation between layer construction and obstruction, but neither repository yet defines that relation.
 
@@ -1547,7 +1531,7 @@ The remits invite a relation between layer construction and obstruction, but nei
 
 ### E48 · Layer depth versus retained information
 
-**[ROLT depth](https://github.com/EncapsulatorP/rolt-phi-kappa3_expand) → [Fixed-point shadow](https://github.com/EncapsulatorP/Fixed-Point-Shadow)** · review from S6
+**[ROLT depth](https://github.com/EncapsulatorP/rolt-phi-kappa3_expand) → [Fixed-point shadow](https://github.com/EncapsulatorP/Fixed-Point-Shadow)** · S6
 
 ROLT asks how added depth trades gain against stability/cost. Fixed-Point-Shadow asks when information-discarding evolution makes reconstruction difficult. The recovered synthetic-alphabet channel supplies a concrete toy model in which retained information can be measured.
 
@@ -1636,7 +1620,7 @@ Preserve the owner’s “overlappings and vanishings” and 6=3·2 questions wi
 # Claim boundaries
 
 - Mathematical dependencies are shown separately from repo names. An existing-code edge means an inspected import or computational dependency, with any unresolved checkout explicitly recorded. Existing navigation links have their own separate type.
-- All mathematical implementation targets are proposed work. The initial inventory reviewed every README and tree plus selected core files; it did not rerun all repository test suites or certify all published results.
+- The initial inventory reviewed every README and tree plus selected core files; it did not rerun all repository test suites or certify all published results.
 - The Riemann hypothesis is not assumed proved in this plan. A numerical window or an uploaded proposed proof may point toward the missing brane lemma; it is still to be proved.
 - Schanuel-conditional statements stay conditional. Mahler results at algebraic inputs do not automatically transfer to the recovered transcendental ladder.
 - Cardinality, ambient dimension, support dimension, convex-hull dimension and an estimated fractal dimension are different quantities. The intended meaning of 6=3·2 must be named per construction.

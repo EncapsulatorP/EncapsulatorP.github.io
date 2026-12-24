@@ -691,7 +691,7 @@
       <article><span class="at-credit-kind">Source credit</span><h5>Gemini (Neon)</h5><p>The Living SPEC workspace, neon visual study, RG lattice, model checks and experimental lab sections.</p><a href="https://github.com/EncapsulatorP/c3._2z/blob/main/index.html#L839-L850" target="_blank" rel="noopener noreferrer">Prime Forms authorship <span aria-hidden="true">↗</span></a></article>
       <article><span class="at-credit-kind">Source credit</span><h5>Neo</h5><p>The Prime Forms visual layout and the helper that exports current settings and live checks as a specification.</p><a href="https://github.com/EncapsulatorP/c3._2z/blob/main/README.md" target="_blank" rel="noopener noreferrer">Read the original credit <span aria-hidden="true">↗</span></a></article>
     </div>
-    <div class="at-signature-open"><span aria-hidden="true">✦</span><div><h4>A place for the next signature.</h4><p>Earlier contributors are credited here from their surviving work. If an earlier version contributes again, its own dated note and signature can join this page.</p></div></div>
+    <div class="at-signature-open"><span aria-hidden="true">✦</span><div><h4>Contributor credits.</h4><p>Earlier contributors are credited here from their surviving work.</p></div></div>
     <details class="at-credit-provenance"><summary>About these credits</summary><p>Recorded names and signatures are preserved as written in their sources. “Neo” and “Gemini (Neon)” remain separate source credits. Earlier model versions are named only where the source identifies them. The signature above belongs to this atlas edition; each research entry keeps its own evidence level and original source trail.</p></details>
   </section>
 </div>
@@ -894,7 +894,7 @@
 <h3 class="sub">The first k steps of a binary repunit</h3>
 <p>Start the shortcut Collatz map at 2<sup>k</sup> − 1. After j steps the value is 3<sup>j</sup>2<sup>k−j</sup> − 1 for 0 ≤ j ≤ k. The orbit hands a string of ones to a power of three minus one.</p>
 <details open><summary>What the formula predicts</summary>
-<p>Each input with j &lt; k is odd, so the next step is (3x + 1)/2 and gives the formula with j replaced by j + 1. For k = 5 the first six values are 31, 47, 71, 107, 161, 242. The identity accounts for the initial odd run. The later stopping time depends on what happens from 3<sup>k</sup> − 1 onward.</p>
+<p>Each input with j &lt; k is odd, so the map applies (3x + 1)/2 and gives the formula with j replaced by j + 1. For k = 5 the first six values are 31, 47, 71, 107, 161, 242. The identity accounts for the initial odd run. The later stopping time depends on what happens from 3<sup>k</sup> − 1 onward.</p>
 </details>
 <a class="story-link" href="#embed">Collatz experiments</a>
 </article>
@@ -1130,14 +1130,14 @@
     </div>
   </header>
 
-  <nav class="pp-subnav" aria-label="Pirates Plan sections"><div class="pp-wrap"><a href="#plan-timeline">01 / Stages</a><a href="#plan-routes">02 / Research routes</a><a href="#repo-interlinks">03 / Connections</a><a href="#repo-register">04 / All repositories</a></div></nav>
+  <nav class="pp-subnav" aria-label="Pirates Plan sections"><div class="pp-wrap"><a href="#plan-timeline">01 / Groups</a><a href="#plan-routes">02 / Research routes</a><a href="#repo-interlinks">03 / Connections</a><a href="#repo-register">04 / All repositories</a></div></nav>
 
   <div class="pp-wrap pp-main">
     <div class="pp-loading" id="pp-loading" role="status">Opening the research programme… <a href="planning/next-treasures-hunt.md">The complete reading copy is also available.</a></div>
     <noscript><p class="pp-note">The complete map is available in the <a href="planning/next-treasures-hunt.md">reading copy</a>. Enable JavaScript for the searchable register and interactive repository map.</p></noscript>
 
     <section class="pp-section" id="plan-timeline" aria-labelledby="pp-timeline-title">
-      <div class="pp-section-heading"><div><p class="pp-eyebrow">01 / Programme overview</p><h3 id="pp-timeline-title">Research stages.</h3></div><p>Time windows describe the proposed sequence. The sequence reflects planning estimates.</p></div>
+      <div class="pp-section-heading"><div><p class="pp-eyebrow">01 / Programme overview</p><h3 id="pp-timeline-title">Research groups.</h3></div><p>Select a repository to see its connections on the map.</p></div>
       <div class="pp-context-grid"><div class="pp-context" id="pp-scope"></div><div class="pp-context" id="pp-capacity"></div></div>
       <div class="pp-timeline" id="pp-stages"></div>
     </section>
@@ -1148,7 +1148,7 @@
     </section>
 
     <section class="pp-section pp-map-section" id="repo-interlinks" aria-labelledby="pp-map-title">
-      <div class="pp-section-heading"><div><p class="pp-eyebrow">03 / Make the links useful</p><h3 id="pp-map-title">The repository connection map.</h3></div><p>Start with the whole portfolio, then select a repository to see its neighbours. Every connection below includes planned work.</p></div>
+      <div class="pp-section-heading"><div><p class="pp-eyebrow">03 / Make the links useful</p><h3 id="pp-map-title">The repository connection map.</h3></div><p>Start with the whole portfolio, then select a repository to see its neighbours. Each connection includes its evidence and an open question.</p></div>
       <div class="pp-path-launch" id="pp-path-launch">
         <div><h4>Pirate path</h4><p>The numbered stops give a reading order. Each connection has its own evidence label.</p></div>
         <label for="pp-pirate-path">Choose an expedition<select id="pp-pirate-path"><option value="">No expedition selected</option></select></label>
@@ -1157,11 +1157,11 @@
       <div class="pp-map-shell">
         <div class="pp-evidence-key" aria-label="Connection evidence and path legend">
           <div class="pp-evidence-items" id="pp-evidence-counts" role="status" aria-live="polite"></div>
-          <p><strong>Known / documented</strong> means the cited link or shared object has a documented basis. An equivalence between repositories would be a further step. Gold and purple lines name work still to do. <strong class="pp-expedition-key">Orange dash-dot: planned work order.</strong></p>
+          <p><strong>Known / documented</strong> means the cited link or shared object has a documented basis. A shared object alone does not establish mathematical equivalence. <strong class="pp-expedition-key">Orange arrows show the reading order.</strong></p>
         </div>
         <div class="pp-map-toolbar">
           <label for="pp-map-repo">Focus a repository<select id="pp-map-repo"><option value="">No single-repository focus</option></select></label>
-          <label for="pp-evidence">Evidence level<select id="pp-evidence"><option value="">All evidence levels</option><option value="known">Known / documented basis</option><option value="proposed">Proposed work</option><option value="speculative">Speculative bridges</option></select></label>
+          <label for="pp-evidence">Evidence level<select id="pp-evidence"><option value="">All evidence levels</option><option value="known">Known / documented basis</option><option value="proposed">Proposed connections</option><option value="speculative">Speculative bridges</option></select></label>
           <label for="pp-edge-kind">Connection type<select id="pp-edge-kind"><option value="">All connection types</option><option value="existing-link">Existing navigation</option><option value="existing-code">Existing code link</option><option value="shared-object">Shared mathematical object</option><option value="proposed-reuse">Proposed reuse</option><option value="analogy">Analogy to test</option></select></label>
           
         </div>
@@ -1169,7 +1169,7 @@
         <div class="pp-edge-picker"><label for="pp-edge-focus">Inspect a connection in this view<select id="pp-edge-focus"><option value="">Choose a connection to highlight</option></select></label><button class="pp-button pp-button-quiet" type="button" id="pp-read-edge" disabled>Read the evidence ↓</button></div>
         <div id="pp-connection-inspector" class="pp-connection-inspector" hidden></div>
         <div class="pp-graph-scroll" id="pp-graph-scroll" tabindex="0" aria-label="Repository graph. Scroll this region if the map is wider than the screen."><svg id="pp-graph" class="pp-graph" viewBox="0 0 1200 600" role="group" aria-labelledby="pp-graph-title pp-graph-description"><title id="pp-graph-title">Repository connections</title><desc id="pp-graph-description">A complete portfolio view with selectable repository nodes. The repository chooser and text list provide the same controls.</desc></svg></div>
-        <div class="pp-graph-footer"><p>Solid cyan: known basis. Long gold dashes: proposed work. Purple dots: speculative bridge. Orange dash-dot: expedition order. Inspect a connection above or open its ledger entry below; source and relationship type remain explicit.</p><div class="pp-map-legend" id="pp-map-legend"></div></div>
+        <div class="pp-graph-footer"><p>Solid cyan: known basis. Long gold dashes: proposed connection. Purple dots: speculative bridge. Orange dash-dot: expedition order. Inspect a connection above or open its ledger entry below; source and relationship type remain explicit.</p><div class="pp-map-legend" id="pp-map-legend"></div></div>
         <details class="pp-node-list-details"><summary>Repository nodes as a keyboard-friendly list</summary><div class="pp-node-list" id="pp-node-list"></div></details>
       </div>
       <div class="pp-itinerary" id="pp-itinerary" hidden></div>
@@ -1200,7 +1200,7 @@
       <div class="pp-section-heading"><div><p class="pp-eyebrow">Beyond the organisation</p><h3 id="pp-bridges-title">External research bridges.</h3></div><p>Each external project has its own sources and status.</p></div>
       <div class="pp-bridge-grid" id="pp-bridges"></div>
     </section>
-    <footer class="pp-colophon"><p>Research direction: <strong>Zolton / EncapsulatorP</strong>. This plan separates established connections, proposed reuse, and analogies to test.</p><p id="pp-footer-links"><a href="planning/next-treasures-hunt.md">Complete reading copy ↗</a><a href="planning/roadmap.json">Structured data ↗</a><a href="#pirate-chest">Return to Pirate Chest ↗</a></p></footer>
+    <footer class="pp-colophon"><p>Research direction: <strong>Zolton / EncapsulatorP</strong>. The map distinguishes established connections, proposed reuse and analogies.</p><p id="pp-footer-links"><a href="planning/next-treasures-hunt.md">Complete reading copy ↗</a><a href="planning/roadmap.json">Structured data ↗</a><a href="#pirate-chest">Return to Pirate Chest ↗</a></p></footer>
   </div>
 </div>
 <!-- PIRATES PLAN:END -->
@@ -1602,7 +1602,7 @@ window.addEventListener('hashchange',show);show();
  });
 })();
 </script>
-<script src="assets/research-atlas-data.js?v=reading-20261224"></script>
+<script src="assets/research-atlas-data.js?v=reading-20261224b"></script>
 <script src="assets/atlas-guides.js?v=reading-2"></script>
 <script src="assets/research-atlas.js?v=reading-20261224"></script>
 <script src="assets/treasure-rooms.js"></script>
@@ -1620,8 +1620,8 @@ window.addEventListener('hashchange',show);show();
 <script src="assets/evidence-experiment.js?v=evidence-20261121-r2"></script>
 <script src="assets/recaman-explorer.js?v=proofs-1"></script>
 <script src="assets/interactive-space.js?v=proofs-1"></script>
-<script src="assets/pirates-plan-data.js?v=reading-20261224"></script>
-<script src="assets/pirates-plan.js?v=reading-20261224"></script>
+<script src="assets/pirates-plan-data.js?v=reading-20261224b"></script>
+<script src="assets/pirates-plan.js?v=reading-20261224b"></script>
 
 
 </body></html>

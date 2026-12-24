@@ -21,6 +21,7 @@ import argparse
 import gzip
 import hashlib
 import json
+import os
 import re
 import sys
 from collections import Counter
@@ -411,6 +412,15 @@ class Verifier:
             eid = entry.get("id")
             self.check("next" not in entry, f"catalog.json / {eid}: retired prompt reintroduced")
             entry = {**entry, "next": archive["catalog"].get(eid)}
+            if eid == "validatron":
+                self.check(entry["title"] == "Validatron and formal proof checking", "validatron: unexpected reading text")
+                entry["title"] = "Give a promising statement a precise next proof"
+            if eid == "cm-grammars":
+                self.check(entry["why"] == "The comparison records which coefficients are free and how their allowed range affects the fit.", "cm-grammars: unexpected reading text")
+                entry["why"] = "It preserves an unusual cross-family construction and gives its coefficient freedom an explicit role in the next comparison."
+            if eid == "grassmannian-shear-invariance":
+                self.check(entry["why"] == "The shear changes the ordered pair of vectors while preserving the plane and its Plücker coordinates.", "grassmannian-shear-invariance: unexpected reading text")
+                entry["why"] = "Separate intrinsic subspace geometry from affine and framed data, then explore genuinely nonlinear positional deformations."
             if eid == "omega-stability":
                 self.check(entry["why"] == "The diagram connects logarithmic descent, alternating towers and the fixed point Ω = W(1).",
                            "omega-stability: unexpected reading summary")
@@ -619,7 +629,20 @@ class Verifier:
             self.check(actual_links == [delivery_url(url) for url in expected_links], f"{context}: source links changed or missing")
 
     def editorial_prompts(self):
-        """Check actual reader content, embedded search/GIF data and interactive templates."""
+        """Check reader text, interactive templates and all Markdown that Pages renders."""
+        from html import unescape
+
+        extensions = {'.html', '.htm', '.md', '.markdown', '.js', '.mjs', '.css', '.json',
+                      '.txt', '.svg', '.xml', '.csv'}
+        forbidden = re.compile(
+            r"\bnext[\s\u2010-\u2015_-]+(?:concrete\s+|logical\s+)?"
+            r"(?:steps?|experiments?|tasks?|targets?|proof(?: questions?)?|generator|work|action|review)\b|"
+            r"\b(?:nextStep|nextExperiment|nextTarget)\b(?!\.md)|"
+            r"put the six steps in front|press hardest|worth a second reader|what comes next|"
+            r"controls to run next|possible next use|research prospects|next number worth having|next, assign|"
+            r"planned steps|planned work order|work still to do|future work|<dt>next</dt>", re.I)
+        # Keep a required inventory as well as scanning unfamiliar files. A deleted
+        # reader or data bundle must not turn a missing file into a passing check.
         files = set(BASELINE_DATA["structured_outputs"])
         files.update(f"atlas/entries/{e['id']}.html" for e in self.read_json("atlas/catalog.json")["entries"])
         files.update(("index.html", "atlas/section.html", "atlas/README.html", "treasure-hunt/index.html",
@@ -628,15 +651,32 @@ class Verifier:
                       "atlas/proofs/mixed-tower-criterion.json", "atlas/mixed-tower-criterion.guide.json",
                       "assets/pirates-plan.js", "assets/pirates-plan-data.js", "planning/room.html",
                       "atlas/README.md", "atlas/proof-review-board.md", "atlas/treasure-hunt-guide.md",
-                      "planning/flagships.json", "planning/roadmap.json", "planning/next-treasures-hunt.md"))
-        files.update(path.relative_to(self.root).as_posix() for path in (self.root / "atlas/proofs").glob("*.md"))
-        forbidden = re.compile(
-            r"one concrete next step|next logical steps|next experiment|next task|next proof questions|"
-            r"put the six steps in front|press hardest|worth a second reader|what comes next|"
-            r"controls to run next|possible next use|next steps\b|next target|>next step\b|<dt>next</dt>", re.I)
+                      "planning/flagships.json", "planning/roadmap.json", "planning/next-treasures-hunt.md",
+                      "interactive/index.html", "assets/interactive-space.js", "recaman/index.html"))
+        for directory, folders, names in os.walk(self.root):
+            # Pages omits hidden and underscore-prefixed source directories.
+            folders[:] = [f for f in folders if not f.startswith(('.', '_')) and f != 'node_modules']
+            for name in names:
+                if name.startswith(('.', '_')):
+                    continue
+                path = Path(directory) / name
+                if path.suffix.lower() in extensions or name.endswith('.json.gz'):
+                    files.add(path.relative_to(self.root).as_posix())
         for relative in sorted(files):
-            source = (self.root / relative).read_text(encoding="utf-8")
-            found = forbidden.search(source)
+            path = self.root / relative
+            if not self.check(path.is_file(), f"Missing public source: {relative}"):
+                continue
+            if relative.endswith(".json.gz"):
+                with gzip.open(path, "rt", encoding="utf-8") as handle:
+                    text = handle.read()
+            else:
+                text = path.read_text(encoding="utf-8")
+            # Catch headings split by inline markup, entities, or string concatenation.
+            text = unescape(text)
+            if path.suffix in {'.html', '.htm', '.svg', '.md', '.markdown', '.js', '.mjs'}:
+                text = re.sub(r"</?(?:span|em|mark|strong|b|i|br|wbr|small)\b[^>]*>", " ", text, flags=re.I)
+                text = re.sub(r"""['"]\s*\+\s*['"]""", "", text)
+            found = forbidden.search(" ".join(text.split()))
             self.check(not found, f"{relative}: public task prompt {found and found[0]!r}")
         self.counts["readers_and_templates_checked_for_prompts"] = len(files)
 

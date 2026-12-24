@@ -1290,7 +1290,7 @@ window.ENCAPSULATOR_ATLAS = {
       "origin": "Partial conversation recovery · 16 February 2026",
       "summary": "The surviving note compares nested combinations of modular quantities, prime-weighted series and a Lambert-W tower fixed point.",
       "formula": "q a → q(a+cA) → q(a+cA+dM) → q(a+b|x*|+cA+dM)\nA = Re((1−E₂)/E₄)\nM = Re Σ_{n≥1} Λ(n)q^n/(1−q^n)",
-      "why": "It preserves an unusual cross-family construction and gives its coefficient freedom an explicit role in the next comparison.",
+      "why": "The comparison records which coefficients are free and how their allowed range affects the fit.",
       "detail": [
         "The original note compared CM points and reported that its apparent best fit changed when the allowed coefficient range changed. That makes the coefficient budget part of the experimental definition.",
         "Here τ lies in the upper half-plane, q = exp(2πiτ) and |q| < 1. E₂ and E₄ are evaluated at τ, with E₄(τ) ≠ 0. The Lambert series is absolutely convergent in this domain.",
@@ -1369,7 +1369,7 @@ window.ENCAPSULATOR_ATLAS = {
     },
     {
       "id": "validatron",
-      "title": "Give a promising statement a precise next proof",
+      "title": "Validatron and formal proof checking",
       "family": "Models & methods",
       "status": "tooling",
       "origin": "Validatron research programme · recovered November 2026 scope",
@@ -1445,7 +1445,7 @@ window.ENCAPSULATOR_ATLAS = {
       "origin": "Alpha-decoupling and prime towers · Gemini / EncapsulatorP · 1 December 2026",
       "summary": "A determinant-one shear preserves the exterior product of two spanning vectors. For centered inverse arithmetic flights, the dyadic log correction supplies the geometric opening.",
       "formula": "u = Hk, v = H log n, H = I − 11ᵀ/4\nu ∧ (v + εu) = u ∧ v = Hk ∧ Hr\np₁₂p₃₄ − p₁₃p₂₄ + p₁₄p₂₃ = 0\nr(k) = log(1 − 2^(−k)/137)",
-      "why": "Separate intrinsic subspace geometry from affine and framed data, then explore genuinely nonlinear positional deformations.",
+      "why": "The shear changes the ordered pair of vectors while preserving the plane and its Plücker coordinates.",
       "detail": [
         "For independent vectors u,v in ℝ⁴ and any real ε, bilinearity and u ∧ u = 0 give the shear identity. The six Plücker coordinates are unchanged, so the projective plane is unchanged.",
         "For four distinct positive odd exponents, nₖ = (137·2ᵏ−1)/3 and log nₖ = log(137/3) + k log 2 + r(k). Mean-centering removes the constant and wedging with Hk removes the linear term. Strict concavity of r as a real function of k ensures independence for distinct exponents.",

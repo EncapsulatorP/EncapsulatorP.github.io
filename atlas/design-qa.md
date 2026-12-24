@@ -41,7 +41,7 @@ Reproducible checks:
 
 The new **Paper shapes** workflow runs those checks for relevant changes. It does
 not generate candidates or promote designs automatically. The
-[shape-generation roadmap](shape-generation-roadmap.md) records that next step.
+[geometry notes](shape-generation-roadmap.md) describe the checks.
 The [shape source ledger](shape-lab-sources.md) distinguishes the authors' theorem,
 the rounded visual mesh, the illustrative surface morphs and the surgery analogy.
 These geometry tests are neither rendered screenshots nor mathematical proof of
@@ -117,7 +117,7 @@ Pause, reduced-motion handling, opening cancellation on direct manipulation, vis
 
 Public mathematics and private physics remain separate. No private physics notebook content or personal context is introduced by this visual release. Credits distinguish Zolton’s direction, Neon/Gemini’s supplied prototype and image reference, Claude’s table/unfolding interaction reference, and ChatGPT’s current implementation. Historical assistant versions are not inferred from dates.
 
-Five forms plus five voyages is equal catalogue representation. It is not randomized traffic allocation and does not establish a winner. The versioned A/B measurement proposal and later adaptive-selection conditions are recorded in [rendering-experiment.md](rendering-experiment.md). No reinforcement-learning system or measured conversion improvement is claimed for this release.
+Five forms plus five voyages is equal catalogue representation. It is not randomized traffic allocation and does not establish a winner. The [comparison notes](rendering-experiment.md) define the measures. No reinforcement-learning system or measured conversion improvement is claimed for this release.
 
 ## Published verification
 

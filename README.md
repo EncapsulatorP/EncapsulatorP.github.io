@@ -196,8 +196,8 @@ The nine subject links lead to the explanations and then their sources.
 
 The [shape source ledger](atlas/shape-lab-sources.md) credits the supplied Claude
 reference and the original mathematical sources. The Paper shapes workflow checks
-new geometry and interactions. The [generation roadmap](atlas/shape-generation-roadmap.md)
-describes how a future optimizer could propose more bodies for review.
+new geometry and interactions. The [geometry notes](atlas/shape-generation-roadmap.md)
+explain the limits of these checks.
 
 EncapsulatorP is an independent project. Zolton leads the research and co-authors the atlas with the language models credited here. The notes record each contribution, with the evidence and sources attached to each result.
 

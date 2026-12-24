@@ -13,7 +13,7 @@ The public [Pirates Plan](https://encapsulatorp.github.io/#pirates-plan) present
 
 Run `python3 planning/build_plan.py` after changing the canonical data. It checks complete inventory coverage, ranks, source pins, link endpoints, route membership, evidence boundaries, Pirate path stops and stage dependencies before generating the reading copy and browser payload. `page-blocks.json` is a local export for synchronizing the editable owner Page and does not need to be committed.
 
-The owner Page is [Next treasures hunt planning](https://chatgpt.com/space/page_39c69fa6cd188191a9de30b945850662). Page access follows its sharing settings; the full research roadmap is independently public on the website.
+The owner Page is [Research planning](https://chatgpt.com/space/page_39c69fa6cd188191a9de30b945850662). Page access follows its sharing settings; the public map shows the research and supporting evidence.
 
 ## Update rules
 
@@ -23,7 +23,7 @@ The owner Page is [Next treasures hunt planning](https://chatgpt.com/space/page_
 4. Keep original and changed mathematical statements linked. Do not turn finite observations into universal claims or conditional results into unconditional ones.
 5. Stage labels are earliest review windows. The published capacity assumption limits work to two active capsules; lower-ranked items remain queued until a slot opens.
 6. Synchronize the generated views, the owner Page and the [organization Decision Targets](https://github.com/EncapsulatorP/.github/blob/main/DECISION_TARGETS.md) after a stage review.
-7. Keep orange dash-dot Pirate path arrows separate from mathematical edges: they express suggested work order and gates. A proved-implication label requires a specific proof artifact and assumptions; the current audit does not certify any cross-repository equivalence merely from a shared object or working code.
+7. Keep orange dash-dot Pirate path arrows separate from mathematical edges: they show reading order. A proved-implication label requires a specific proof artifact and assumptions; the current audit does not certify any cross-repository equivalence merely from a shared object or working code.
 
 For room-markup changes, fetch a fresh `index.html`, then run `python3 planning/integrate_plan.py`. It changes only the bounded planning room and its navigation, aliases and asset includes. Preserve concurrent work elsewhere in the site.
 
@@ -31,4 +31,4 @@ For room-markup changes, fetch a fresh `index.html`, then run `python3 planning/
 
 The initial edition reviewed all 32 repository READMEs and recursive trees, selected core implementations, and the listed upstream controls. It did not run every repository's experiments or test suite. The source audit documents the specific small Rupert reproductions; upstream Noperthedron formal proofs were inspected, not rerun.
 
-Private repository purposes, research links and planned work were disclosed with the owner's authorization. Their source links continue to require repository access. Raw audit caches, credentials and unrelated personal content are not part of this publication.
+Private repository purposes and research links were disclosed with the owner's authorization. Their source links continue to require repository access. Raw audit caches, credentials and unrelated personal content are not part of this publication.

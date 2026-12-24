@@ -60,7 +60,7 @@ Exact identity / written proof: 29 | Finite-depth observation: 4 | Reported comp
 - [CM points, tower fixed points and a controlled grammar](#cm-grammars)
 - [The speed of light, through different written forms](#representation-study)
 - [Does the arithmetic score survive its controls?](#prime-polarity)
-- [Give a promising statement a precise next proof](#validatron)
+- [Validatron and formal proof checking](#validatron)
 - [Recamán · around the gaps](#recaman-finite-gaps)
 - [A shear changes the frame, not the Grassmannian shadow](#grassmannian-shear-invariance)
 
@@ -1314,7 +1314,7 @@ A = Re((1−E₂)/E₄)
 M = Re Σ_{n≥1} Λ(n)q^n/(1−q^n)
 ```
 
-**Why follow it.** It preserves an unusual cross-family construction and gives its coefficient freedom an explicit role in the next comparison.
+**Why follow it.** The comparison records which coefficients are free and how their allowed range affects the fit.
 
 The original note compared CM points and reported that its apparent best fit changed when the allowed coefficient range changed. That makes the coefficient budget part of the experimental definition.
 
@@ -1389,7 +1389,7 @@ A transform that already uses factorization or primality information must be des
 **Related:** [wheel-210](#wheel-210) · [factorial-valuations](#factorial-valuations) · [spectral-comparison](#spectral-comparison) · [validatron](#validatron)
 
 <a id="validatron"></a>
-## Give a promising statement a precise next proof
+## Validatron and formal proof checking
 
 **Research tooling · Models & methods**
 
@@ -1466,7 +1466,7 @@ p₁₂p₃₄ − p₁₃p₂₄ + p₁₄p₂₃ = 0
 r(k) = log(1 − 2^(−k)/137)
 ```
 
-**Why follow it.** Separate intrinsic subspace geometry from affine and framed data, then explore genuinely nonlinear positional deformations.
+**Why follow it.** The shear changes the ordered pair of vectors while preserving the plane and its Plücker coordinates.
 
 For independent vectors u,v in ℝ⁴ and any real ε, bilinearity and u ∧ u = 0 give the shear identity. The six Plücker coordinates are unchanged, so the projective plane is unchanged.
 

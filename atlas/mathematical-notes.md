@@ -414,7 +414,7 @@ The two iteration rules in the checked `src/collatzscape/simulate.py` are:
    coordinates by the simultaneous step above.
 2. **Reset conjugate:** at every step evaluate the first coordinate using
    \((z_n,\overline{z_n})\), retain that first result, and reconstruct its
-   conjugate for the next step. Here \(B=0\) at every input in exact arithmetic.
+   conjugate before iterating again. Here \(B=0\) at every input in exact arithmetic.
 
 The cosine gate used here is the one with the exact integer spine proved in
 section 7. The implementation also offers the local linear surrogate
