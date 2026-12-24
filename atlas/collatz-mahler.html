@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Collatz in two norms: the Mahler–Mellin obstruction · EncapsulatorP</title>
+<meta name="description" content="An exact Collatz finite-difference formula, two norms, and a normalized Mellin–Dirichlet bridge.">
+<link rel="canonical" href="https://encapsulatorp.com/atlas/collatz-mahler.html">
+<link rel="icon" href="../assets/favicon-32.png">
+<link rel="stylesheet" href="../assets/atlas-reader.css?v=reading-3">
+</head><body data-reader-status="exact">
+<a class="reader-skip" href="#reader-content">Skip to the document</a>
+<header class="reader-header"><a class="reader-brand" href="../index.html#home"><img src="../assets/logo-encapsulatorp-512.png" alt="EncapsulatorP" width="64" height="64"><span>ENCAPSULATORP<small>THE PIRATE CHEST · READING ROOM</small></span></a>
+<nav class="reader-nav" aria-label="Primary"><a href="../index.html#home">Home</a><a href="../map/">Map</a><a href="README.html">Atlas</a><a href="../treasure-hunt/">Treasure Hunt</a><a href="../evidence/">Evidence</a></nav></header>
+<div class="reader-shell"><main id="reader-content"><article class="reader-document">
+<header class="document-heading"><div class="reader-kicker"><span class="reader-evidence" data-evidence="exact">Exact finite-difference identity</span></div>
+<h1>Collatz in two norms: the Mahler–Mellin obstruction</h1><p class="reader-lead">A closed-form arithmetic sequence decays in one norm and grows in another. Removing its signed geometric carrier gives a legitimate Mellin–Dirichlet bridge.</p><p class="reader-origin">Zolton / EncapsulatorP · with ChatGPT · 24 December 2026</p></header>
+<section class="reader-prose"><h2>One-step integer data</h2>
+<p>Let T(x)=x/2 for even x and T(x)=(3x+1)/2 for odd x. This is the shortcut map, not the unaccelerated map C used in the related integer-spine entry. Put Δf(x)=f(x+1)−f(x), aₙ=ΔⁿT(0), and ε(x)=1 on even integers and −1 on odd integers.</p>
+<pre class="reader-equation">T(x)=x+1/4−(2x+1)ε(x)/4
+ΔⁿT(x)=−ε(x)(2x+n+1)(−2)ⁿ⁻²  (n≥2)
+a₀=0, a₁=2, aₙ=−(n+1)(−2)ⁿ⁻²  (n≥2)</pre>
+<p>Direct substitution into the two parity branches gives Δ²T(x)=−ε(x)(2x+3). For the induction, subtract the displayed expression at x from its value at x+1, using ε(x+1)=−ε(x). This multiplies the power by −2 and increases n by one. The Lean proof verifies the identity for every integer x and every order n≥2, not merely a bounded sample.</p>
+</section>
+<section class="reader-prose"><h2>Two norms and the obstruction</h2>
+<p>Let v₂ be the exponent of 2 dividing a nonzero integer; use |m|₂=2⁻ᵛ²⁽ᵐ⁾. The exact coefficient formula gives the following identities.</p>
+<pre class="reader-equation">v₂(aₙ)=n−2+v₂(n+1)
+|aₙ|₂ ≤ 2⁻⁽ⁿ⁻²⁾  → 0
+|aₙ|=(n+1)2ⁿ⁻²  → ∞</pre>
+<p>The shortcut map on the 2-adic integers is continuous and affine on each parity class. By Mahler’s theorem the binomial series with these coefficients converges uniformly on ℤ₂. The finite Newton interpolation sum already recovers T(N) for every nonnegative integer N. It does not need any supplementary terms from complex zeros.</p>
+<p>For every fixed complex s, |aₙ n⁻ˢ|=(n+1)2ⁿ⁻² n⁻ᴿᵉ⁽ˢ⁾ tends to infinity. Thus Σ aₙ n⁻ˢ does not converge anywhere; the proposed raw Dirichlet series has no half-plane of convergence. Any summation or regularization must be defined as a new construction.</p>
+</section>
+<section class="reader-prose"><h2>A valid analytic bridge</h2>
+<p>The classical Taylor–Newton basis change on polynomials uses the Stirling numbers of the second kind: xᵐ=Σⱼ S(m,j) j! binom(x,j). Equivalently, on polynomials the finite shift is exp(D) with D=d/dx, so Δ=exp(D)−1. This identity does not identify a p-adic function with an arbitrary complex Mellin transform.</p>
+<pre class="reader-equation">A(z)=Σₙ≥₀ aₙzⁿ = 2z − z²(3+4z)/(1+2z)²  (|z|&lt;1/2)
+B(t)=Σₙ≥₀ aₙtⁿ/n! = 1/4+t−(1−2t)e⁻²ᵗ/4</pre>
+<p>The ordinary generating function follows from Σ(k+3)rᵏ=(3−2r)/(1−r)², with r=−2z. The exponential generating function follows from Σ(n+1)uⁿ/n!=(1+u)eᵘ with u=−2t and the corrections at n=0,1. The first is rational with a double pole at −1/2; the second is entire. The factor 2ⁿ in the raw coefficients is an explicit choice of norm-sensitive carrier.</p>
+<p>Normalize the higher coefficients by removing their signed geometric factor: bₙ=aₙ/(−2)ⁿ⁻²=−(n+1) for n≥2. The normalized series now has a genuine half-plane of absolute convergence:</p>
+<pre class="reader-equation">F_b(s)=Σₙ≥₂ bₙ n⁻ˢ = 2−ζ(s−1)−ζ(s)   (Re s&gt;2)
+H(t)=Σₙ≥₂ bₙ e⁻ⁿᵗ
+Γ(s)F_b(s)=∫₀∞ H(t)tˢ⁻¹dt   (Re s&gt;2)</pre>
+<p>The last equality follows by absolute convergence and the substitution u=nt in the gamma integral. This is a Mellin–Dirichlet bridge for the explicitly normalized coefficient sequence. It extends meromorphically using zeta; its poles and zeros cannot be identified with stopping-time statistics on the basis of this calculation.</p>
+</section>
+<section class="reader-prose"><h2>A direct zeta identity for the map itself</h2>
+<p>There is also a separate transform of the original values, convergent absolutely for Re s&gt;2. Splitting the even and odd contributions gives</p>
+<pre class="reader-equation">D_T(s)=Σₙ≥₁ T(n)n⁻ˢ
+=(3/2−2¹⁻ˢ)ζ(s−1)+(1/2−2⁻ˢ⁻¹)ζ(s).</pre>
+<p>For even n use T(n)=n/2; for odd n use 3n/2+1/2. The even part of Σ n^{1−s} is 2^{1−s}ζ(s−1), and the odd part of Σ n^{-s} is (1−2^{-s})ζ(s). The expression describes a one-step arithmetic map, not its iterates.</p>
+</section>
+<section class="reader-prose"><h2>Evidence boundary and the next experiment</h2>
+<p>Lean 4.24.0 checked the finite-difference formula, dyadic divisibility 2ᵏ ∣ aₖ₊₂ and ordinary integer magnitude |aₖ₊₂|=(k+3)2ᵏ, with warnings treated as errors. Axiom reports contain only propext, Classical.choice and Quot.sound. Mahler convergence and complex-transform identities are written consequences; their analytic steps have not been formalized in this module.</p>
+<p>This is an elementary result new to the atlas, not a claim of priority in the mathematical literature. The suggested identification of zeta functional equations, Koenigs fixed points, Grometron B-symbols, the Nevanlinna δ(−1) value, or torsion with these coefficients is unproved. A zero of a holomorphic transform does not generate a residue contribution unless a separately defined inverse transform has a pole there. The Stieltjes constants are not known in general to be transcendental.</p>
+<p>Next: replace T by Tʳ for fixed r, and test whether parity-class affine structure gives a coefficient recurrence with a predictable 2-adic divisibility bound. Keep r fixed during each proof; an estimate uniform in r or an orbit stopping-time theorem would require new arguments.</p>
+</section>
+
+<section class="reader-sources" aria-label="Sources and verification"><h2>Sources and verification</h2><ul><li><a href="CollatzMahler.lean">Standalone Lean source (Lean 4.24.0)</a></li><li><a href="collatz-mahler.md">Complete written proof (Markdown)</a></li><li><a href="https://kconrad.math.uconn.edu/blurbs/gradnumthy/mahlerexpansions.pdf">Keith Conrad — Mahler expansions (classical background)</a></li><li><a href="https://dlmf.nist.gov/25.2">NIST DLMF — Riemann zeta function</a></li><li><a href="entries/collatz-integer-spine.html">Related atlas entry: the unaccelerated integer spine</a></li></ul></section>
+</article></main><footer class="reader-footer"><a href="README.html#collatz-integer-spine">Back to the atlas</a></footer></div></body></html>

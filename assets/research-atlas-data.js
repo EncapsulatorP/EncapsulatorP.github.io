@@ -632,6 +632,10 @@ window.ENCAPSULATOR_ATLAS = {
         {
           "label": "Cosine-Collatz gate · self-contained model",
           "url": "https://github.com/EncapsulatorP/EncapsulatorP.github.io/blob/main/atlas/mathematical-notes.md#forced-collatzscape"
+        },
+        {
+          "label": "Collatz in two norms · exact Mahler–Mellin obstruction and Lean proof",
+          "url": "https://encapsulatorp.com/atlas/collatz-mahler.html"
         }
       ],
       "connections": [
