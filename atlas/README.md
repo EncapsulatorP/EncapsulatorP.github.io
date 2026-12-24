@@ -678,7 +678,6 @@ The existing Collatz Metamorphoses exhibit explores this family; its geometric n
 
 - [Written argument · this atlas edition](https://github.com/EncapsulatorP/EncapsulatorP.github.io/blob/main/atlas/mathematical-notes.md#collatz-integer-spine)
 - [Cosine-Collatz gate · self-contained model](https://github.com/EncapsulatorP/EncapsulatorP.github.io/blob/main/atlas/mathematical-notes.md#forced-collatzscape)
-- [Collatz in two norms · exact Mahler–Mellin obstruction and Lean proof](https://encapsulatorp.com/atlas/collatz-mahler.html)
 
 **Related:** [paired-cancellation](#paired-cancellation) · [forced-collatzscape](#forced-collatzscape) · [delay-geometry](#delay-geometry) · [logistic-quarter-turn](#logistic-quarter-turn)
 
