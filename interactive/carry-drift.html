@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Carry drift lab · p-adic digit packets · EncapsulatorP</title>
+  <meta name="description" content="Type a packet of base-p digits and watch its carry depth, its unit and how many digits it shares with a Teichmüller lift. Exact laws, prime digit streams with matched controls, and the multinomial tower.">
+  <link rel="canonical" href="https://encapsulatorp.com/interactive/carry-drift.html">
+  <link rel="icon" href="../assets/favicon-32.png">
+  <link rel="stylesheet" href="proof-chambers.css">
+  <link rel="stylesheet" href="carry-drift.css">
+  <script defer src="../assets/pq-wordmark.js?v=violet-unify-1"></script>
+  <script defer src="carry-drift-math.js"></script>
+  <script defer src="carry-drift.js"></script>
+</head>
+<body>
+<a class="skip" href="#packet">Skip to the packet</a>
+<header>
+  <a data-pq-brand href="../"><img src="../assets/logo-encapsulatorp-96.png" alt="" width="27" height="27">EncapsulatorP</a>
+  <nav aria-label="Site navigation"><a href="../">Home</a><a href="../map/">Map</a><a href="../atlas/README.html">Atlas</a><a href="../treasure-hunt/">Treasure Hunt</a><a href="./">Interactive</a><a href="../evidence/">Evidence</a></nav>
+</header>
+<main>
+  <div class="rail">
+    <span class="eyebrow">Carry drift lab</span>
+    <nav id="rooms" aria-label="Sections">
+      <a href="#packet"><b>01</b> Packet</a>
+      <a href="#landscape"><b>02</b> Landscape</a>
+      <a href="#streams"><b>03</b> Streams</a>
+      <a href="#tower"><b>04</b> Tower</a>
+    </nav>
+  </div>
+  <div class="intro">
+    <div><h1 id="name">Listen to the carries</h1>
+      <p id="question">A packet of base-<var>p</var> digits has a carry depth, a unit, and a return depth Δ. Δ counts the low digits the unit shares with a root of unity in the <var>p</var>-adic integers.</p></div>
+    <div class="claim"><span class="eyebrow">Exact identities · measured streams</span>
+      <p>Sections 01 and 04 state exact results. Sections 02 and 03 measure digit streams against an exact law and matched controls.</p></div>
+  </div>
+  <noscript><p>The controls run locally in JavaScript. The formulas and sources are available below.</p></noscript>
+  <div class="base-bar" role="group" aria-label="Base">
+    <span class="eyebrow">Base p</span><span id="bases" class="choices"></span>
+  </div>
+
+  <section id="packet" class="cd-section" aria-labelledby="packet-title">
+    <h2 id="packet-title"><b>01</b> One packet</h2>
+    <div class="bench">
+      <section class="controls" aria-label="Packet digits">
+        <div class="between"><h2>Digits</h2><button id="packet-reset" class="quiet">Site example</button></div>
+        <p class="equation">W = ∑ d<sub>j</sub> p<sup>j</sup> &emsp; r = v<sub>p</sub>(W) &emsp; U = W / p<sup>r</sup></p>
+        <p class="small">Smallest place first. Press a digit to raise it by one.</p>
+        <div id="digit-row" class="digit-row" role="group" aria-label="Packet digits, smallest place first"></div>
+        <div class="choices cd-gap"><button id="packet-random">Random packet</button><button id="packet-deep">Deep return</button><button id="packet-carry">Deep carry</button></div>
+      </section>
+      <section class="cd-stage" aria-live="polite">
+        <dl id="packet-metrics" class="cd-metrics"></dl>
+        <div id="match" class="match" aria-label="Unit digits beside the lift digits"></div>
+        <p id="packet-sentence" class="cd-lead"></p>
+        <p id="packet-check" class="small"></p>
+      </section>
+    </div>
+  </section>
+
+  <section id="landscape" class="cd-section" aria-labelledby="landscape-title">
+    <h2 id="landscape-title"><b>02</b> Return-depth landscape</h2>
+    <p class="cd-intro">Slide a window along a digit stream. Each column is a start position; each row is a window length. The height of a block is the depth you choose.</p>
+    <div class="cd-toolbar">
+      <label>Stream <select id="land-stream"><option value="prime">Primes, written one after another</option><option value="uniform">Uniform random digits</option><option value="sameClass">Control: same residue class, nearby integers</option></select></label>
+      <label>Height <select id="land-height"><option value="delta">Return depth Δ</option><option value="r">Carry depth r</option></select></label>
+      <label class="grow">Start n <output id="land-n-out"></output><input id="land-n" type="range" min="0" max="95" value="12"></label>
+      <label class="grow">Length L <output id="land-l-out"></output><input id="land-l" type="range" min="1" max="10" value="5"></label>
+      <button id="land-play">Play</button>
+    </div>
+    <canvas id="land-canvas" width="1440" height="610" role="img" aria-describedby="land-readout">The selected window is described below the picture.</canvas>
+    <p id="land-readout" class="cd-lead" role="status"></p>
+    <p class="small" id="land-key"></p>
+  </section>
+
+  <section id="streams" class="cd-section" aria-labelledby="streams-title">
+    <h2 id="streams-title"><b>03</b> Streams against the exact law</h2>
+    <p class="cd-intro">For uniform digits the two depths follow exact geometric laws. The prime stream is compared with that law and with two controls that keep the way integers are packed.</p>
+    <div class="cd-toolbar">
+      <label class="grow">Window length L <output id="str-l-out"></output><input id="str-l" type="range" min="2" max="12" value="8"></label>
+      <label>Primes <select id="str-count"><option value="5000">first 5,000</option><option value="20000" selected>first 20,000</option><option value="60000">first 60,000</option></select></label>
+      <button id="str-run">Measure</button>
+    </div>
+    <p id="str-status" class="small" role="status"></p>
+    <div class="table-wrap"><table id="str-drift"></table></div>
+    <div class="table-wrap"><table id="str-carry"></table></div>
+    <p id="str-sentence" class="cd-lead"></p>
+    <p class="small">Controls. <b>Same length:</b> each prime is replaced by a random integer with the same number of base-<var>p</var> digits and nonzero first and last digit. <b>Same class nearby:</b> each prime <var>q</var> is replaced by <var>q</var> + 2<var>p</var><var>j</var> with <var>j</var> drawn uniformly from −50 to 50, so it keeps its parity, its last digit and its size. Random draws use a fixed seed, 20261224. Standard errors are nominal: neighbouring windows overlap, so the true spread is wider.</p>
+  </section>
+
+  <section id="tower" class="cd-section" aria-labelledby="tower-title">
+    <h2 id="tower-title"><b>04</b> The multinomial tower</h2>
+    <p class="cd-intro">Take the whole number <var>A<sub>n</sub></var> = (6n)! / ((3n)! (n!)³) as one packet. Its carry depth is a count of carries, and its unit class comes from digit factorials with a sign set by that count.</p>
+    <p id="tower-note" class="small" hidden>The digit-factorial formula is stated for odd primes; base 3 is shown while base 2 is selected.</p>
+    <div class="cd-toolbar">
+      <label class="grow">n <output id="tow-n-out"></output><input id="tow-n" type="range" min="1" max="400" value="26"></label>
+    </div>
+    <div class="bench">
+      <section class="controls" aria-live="polite">
+        <h2>A<sub id="tow-sub"></sub></h2>
+        <dl id="tow-metrics" class="cd-metrics"></dl>
+      </section>
+      <section class="cd-stage">
+        <p id="tow-carry" class="cd-lead"></p>
+        <p id="tow-unit" class="cd-lead"></p>
+      </section>
+    </div>
+    <canvas id="tow-canvas" width="1440" height="470" role="img" aria-label="Carry depth and return depth of the tower for n from 1 to 400">Carry depth and return depth for n from 1 to 400.</canvas>
+    <p class="small"><span class="key key-r"></span> carry depth r &emsp; <span class="key key-d"></span> return depth Δ &emsp; the white column is the chosen n</p>
+    <div class="table-wrap"><table id="tow-table"></table></div>
+    <p id="tow-sentence" class="small"></p>
+  </section>
+
+  <section class="notes" aria-labelledby="notes-label">
+    <h2 id="notes-label">Statements and sources</h2>
+    <details open>
+      <summary>Δ is the distance to a root of unity <span class="tag">exact</span></summary>
+      <p>Let <var>p</var> be odd and <var>U</var> a <var>p</var>-adic unit. The <var>p</var>−1 roots of <var>x<sup>p−1</sup> = 1</var> in the <var>p</var>-adic integers are the Teichmüller lifts, one above each nonzero residue. Write ω(<var>U</var>) for the one with the same last digit as <var>U</var>.</p>
+      <p class="formula">U<sup>p−1</sup> − 1 = ∏<sub>ζ</sub> (U − ζ) &emsp; so &emsp; Δ = v<sub>p</sub>(U<sup>p−1</sup> − 1) = v<sub>p</sub>(U − ω(U))</p>
+      <p>The product runs over the <var>p</var>−1 lifts. Only the factor with ζ = ω(<var>U</var>) is divisible by <var>p</var>, because the other lifts differ from <var>U</var> in the last digit. So Δ is the number of low base-<var>p</var> digits that <var>U</var> shares with ω(<var>U</var>). It is infinite exactly when <var>U</var> is itself a lift; among positive integers that is <var>U</var> = 1.</p>
+      <p>For <var>p</var> = 2 the roots of unity are +1 and −1 = …1111. With the branch chosen by <var>U</var> mod 4, Δ is again a count of shared digits, Δ ≥ 2, and v<sub>2</sub>(<var>U</var>² − 1) = Δ + 1.</p>
+    </details>
+    <details>
+      <summary>Fermat quotient, powers and products <span class="tag">exact</span></summary>
+      <p class="formula">Δ(U) = 1 + v<sub>p</sub>(q<sub>p</sub>(U)), &emsp; q<sub>p</sub>(U) = (U<sup>p−1</sup> − 1) / p</p>
+      <p class="formula">Δ(U<sup>k</sup>) = Δ(U) + v<sub>p</sub>(k) &emsp; Δ(UV) ≥ min{Δ(U), Δ(V)}, with equality when they differ</p>
+      <p>The first line is the definition of the Fermat quotient. Δ ≥ 2 says that <var>p</var> is a Wieferich prime to the base <var>U</var>. The second line holds for odd <var>p</var> because <var>U</var>/ω(<var>U</var>) is a principal unit and ω is multiplicative.</p>
+    </details>
+    <details>
+      <summary>The count law for uniform digits <span class="tag">exact</span></summary>
+      <p class="formula">#{ units U &lt; p<sup>m</sup> : Δ(U) = k } = (p−1)² p<sup>m−k−1</sup> &emsp; for 1 ≤ k &lt; m, p odd</p>
+      <p class="formula">P(r = k) = (p−1) / p<sup>k+1</sup> &emsp; P(Δ = k) = (p−1) / p<sup>k</sup> &emsp; mean Δ = p / (p−1)</p>
+      <p>Each lift has one residue modulo <var>p<sup>k</sup></var>, so (<var>p</var>−1) <var>p<sup>m−k</sup></var> units below <var>p<sup>m</sup></var> have Δ ≥ <var>k</var>. Subtracting consecutive counts gives the first line. The second line is its limit for long packets of independent uniform digits. For <var>p</var> = 2, P(Δ = <var>k</var>) = 2<sup>−(k−1)</sup> for <var>k</var> ≥ 2. The verification script counts every packet below 3⁸, 5⁵ and 7⁴.</p>
+    </details>
+    <details>
+      <summary>The tower: carries and the unit class <span class="tag">exact</span></summary>
+      <p>Write the base-<var>p</var> digits of 6<var>n</var>, 3<var>n</var> and <var>n</var> as <var>a<sub>i</sub></var>, <var>b<sub>i</sub></var>, <var>c<sub>i</sub></var>, and let <var>S</var> be the digit sum.</p>
+      <p class="formula">r = v<sub>p</sub>(A<sub>n</sub>) = [S(3n) + 3S(n) − S(6n)] / (p−1)</p>
+      <p class="formula">A<sub>n</sub> / p<sup>r</sup> ≡ (−1)<sup>r</sup> ∏<sub>i</sub> a<sub>i</sub>! / (b<sub>i</sub>! (c<sub>i</sub>!)³) &emsp; (mod p)</p>
+      <p>The first line is Legendre’s formula; by Kummer it is the number of carries when 3<var>n</var> + <var>n</var> + <var>n</var> + <var>n</var> is added in base <var>p</var>. The second follows from the factorial form of Wilson’s theorem, <var>n</var>! / <var>p</var><sup>v</sup> ≡ (−1)<sup>v</sup> ∏ <var>n<sub>i</sub></var>! (mod <var>p</var>). The carry count therefore fixes the sign of the unit class. The return depth Δ of <var>A<sub>n</sub></var> has no closed form here; section 04 measures it.</p>
+    </details>
+    <details>
+      <summary>Earlier work and sources</summary>
+      <p>These identities are classical. The lifts are named for Teichmüller. The quotient <var>q<sub>p</sub></var> is the Fermat quotient studied by Eisenstein and Lerch. The carry count is due to Legendre and Kummer. The factorial congruence goes back to Anton, Stickelberger and Hensel; Granville’s survey of binomial coefficients modulo prime powers collects it. What this page adds is their use as descriptors of sliding digit windows, and the measurements.</p>
+      <p><a href="../atlas/entries/padic-drift.html">Atlas entry: Listen to the carries in a digit packet</a> · <a href="../atlas/entries/factorial-valuations.html">Prime towers made of carries</a> · <a href="https://github.com/EncapsulatorP/Some_playful_boundary_paths_and_brun_twin_prime_sign_flipping_towers/blob/main/scripts/padic_drift.py">Source script</a> · <a href="https://github.com/EncapsulatorP/Some_playful_boundary_paths_and_brun_twin_prime_sign_flipping_towers/blob/main/teichmuller_carry_drift.md">Source note</a> · <a href="carry-drift-math.js">Arithmetic used on this page</a> · <a href="../atlas/verify_carry_drift.cjs">Verification script</a></p>
+      <p class="small">Research direction: Zolton / EncapsulatorP. Page and checks: Claude. The matched controls, the tower link and the height landscape follow an outline from Grok.</p>
+    </details>
+  </section>
+</main>
+<footer><a href="../">EncapsulatorP</a> <span>Mathematical atlas</span> <a href="./">All interactive exhibits</a></footer>
+</body>
+</html>

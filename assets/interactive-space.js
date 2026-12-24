@@ -46,6 +46,10 @@
     chambers.href = new URL('proof-chambers.html', base).href;
     chambers.style.order = '3';
     head.append(chambers);
+    const drift = el('a', '', 'Carry drift lab · p-adic digit packets ↗');
+    drift.href = new URL('carry-drift.html', base).href;
+    drift.style.order = '3';
+    head.append(drift);
     const panel = el('section', 'is-selected');
     panel.id = prefix + '-panel';
 
