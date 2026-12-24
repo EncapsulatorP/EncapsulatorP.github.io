@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 176" role="img" aria-labelledby="title desc">
+<title id="title">Compact cycle heights</title>
+<desc id="desc">BBK Theorem 6.8, D = 5 and k = 2. Each bar descends from zero, in increasing order of index m through 120. The two initial inputs are highlighted.</desc>
+<rect width="480" height="176" fill="#11142b"/>
+<g font-family="monospace" fill="#fff9ed" font-size="14"><text x="22" y="26">Cycle heights</text><text x="458" y="26" text-anchor="end" fill="#ffdb59">D = 5 · k = 2</text>
+<rect x="22" y="45" width="7" height="2.554" fill="#ffad49"><title>T(6) · -3.77570</title></rect>
+<rect x="33" y="45" width="7" height="2.456" fill="#baacff"><title>T(10) · -3.63108</title></rect>
+<rect x="44" y="45" width="7" height="7.124" fill="#ffad49"><title>T(14) · -10.53245</title></rect>
+<rect x="55" y="45" width="7" height="4.806" fill="#baacff"><title>T(15) · -7.10511</title></rect>
+<rect x="66" y="45" width="7" height="13.929" fill="#baacff"><title>T(21) · -20.59377</title></rect>
+<rect x="77" y="45" width="7" height="10.893" fill="#baacff"><title>T(24) · -16.10591</title></rect>
+<rect x="88" y="45" width="7" height="13.171" fill="#baacff"><title>T(26) · -19.47333</title></rect>
+<rect x="99" y="45" width="7" height="6.210" fill="#baacff"><title>T(30) · -9.18118</title></rect>
+<rect x="110" y="45" width="7" height="16.858" fill="#baacff"><title>T(34) · -24.92484</title></rect>
+<rect x="121" y="45" width="7" height="13.342" fill="#baacff"><title>T(35) · -19.72604</title></rect>
+<rect x="132" y="45" width="7" height="25.705" fill="#baacff"><title>T(39) · -38.00440</title></rect>
+<rect x="143" y="45" width="7" height="10.404" fill="#baacff"><title>T(40) · -15.38280</title></rect>
+<rect x="154" y="45" width="7" height="22.023" fill="#baacff"><title>T(46) · -32.56172</title></rect>
+<rect x="165" y="45" width="7" height="11.833" fill="#baacff"><title>T(50) · -17.49463</title></rect>
+<rect x="176" y="45" width="7" height="32.866" fill="#baacff"><title>T(51) · -48.59334</title></rect>
+<rect x="187" y="45" width="7" height="17.611" fill="#baacff"><title>T(54) · -26.03846</title></rect>
+<rect x="198" y="45" width="7" height="29.993" fill="#baacff"><title>T(56) · -44.34450</title></rect>
+<rect x="209" y="45" width="7" height="10.666" fill="#baacff"><title>T(60) · -15.77016</title></rect>
+<rect x="220" y="45" width="7" height="24.531" fill="#baacff"><title>T(65) · -36.26894</title></rect>
+<rect x="231" y="45" width="7" height="19.832" fill="#baacff"><title>T(66) · -29.32242</title></rect>
+<rect x="242" y="45" width="7" height="42.878" fill="#baacff"><title>T(69) · -63.39595</title></rect>
+<rect x="253" y="45" width="7" height="17.017" fill="#baacff"><title>T(70) · -25.15961</title></rect>
+<rect x="264" y="45" width="7" height="32.865" fill="#baacff"><title>T(74) · -48.59099</title></rect>
+<rect x="275" y="45" width="7" height="23.028" fill="#baacff"><title>T(75) · -34.04700</title></rect>
+<rect x="286" y="45" width="7" height="30.535" fill="#baacff"><title>T(84) · -45.14579</title></rect>
+<rect x="297" y="45" width="7" height="31.301" fill="#baacff"><title>T(85) · -46.27939</title></rect>
+<rect x="308" y="45" width="7" height="37.123" fill="#baacff"><title>T(86) · -54.88656</title></rect>
+<rect x="319" y="45" width="7" height="9.265" fill="#baacff"><title>T(90) · -13.69901</title></rect>
+<rect x="330" y="45" width="7" height="70.664" fill="#baacff"><title>T(91) · -104.47745</title></rect>
+<rect x="341" y="45" width="7" height="39.857" fill="#baacff"><title>T(94) · -58.92950</title></rect>
+<rect x="352" y="45" width="7" height="34.876" fill="#baacff"><title>T(96) · -51.56380</title></rect>
+<rect x="363" y="45" width="7" height="54.603" fill="#baacff"><title>T(104) · -80.73112</title></rect>
+<rect x="374" y="45" width="7" height="33.078" fill="#baacff"><title>T(105) · -48.90582</title></rect>
+<rect x="385" y="45" width="7" height="43.820" fill="#baacff"><title>T(106) · -64.78815</title></rect>
+<rect x="396" y="45" width="7" height="18.659" fill="#baacff"><title>T(110) · -27.58696</title></rect>
+<rect x="407" y="45" width="7" height="63.818" fill="#baacff"><title>T(111) · -94.35518</title></rect>
+<rect x="418" y="45" width="7" height="27.177" fill="#baacff"><title>T(114) · -40.18072</title></rect>
+<rect x="429" y="45" width="7" height="40.726" fill="#baacff"><title>T(115) · -60.21428</title></rect>
+<rect x="440" y="45" width="7" height="90.000" fill="#baacff"><title>T(119) · -133.06570</title></rect>
+<rect x="451" y="45" width="7" height="25.423" fill="#baacff"><title>T(120) · -37.58814</title></rect>
+<path d="M16,45H464" stroke="#b9bfdc"/><text x="22" y="159">m = 6</text><text x="458" y="159" text-anchor="end">m = 120</text></g>
+</svg>

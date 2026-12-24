@@ -19,7 +19,7 @@ EXCLUDE_FILES = {"404.html", "paper-atlas-preview.html", "reading-room-preview.h
 
 # Rooms that live on the home page as hash routes.
 HOME_ROOMS = [
-    ("Research atlas", "#atlas", "The orbital entrance to all 46 entries"),
+    ("Research atlas", "#atlas", "The orbital entrance to the research entries"),
     ("Goldbach observatory", "#goldbach", "Every unordered prime pair for an even sum"),
     ("Collatz", "#collatz", "Integer flights and the complex Metamorphoses"),
     ("Towers", "#towers", "Sign-flipping power towers, two phase limits"),
@@ -28,7 +28,7 @@ HOME_ROOMS = [
     ("Pirate Chest", "#pirate-chest", "Rudin–Shapiro energy circle and its argument"),
     ("Paper workbench", "#paper-table", "Paper models of the shapes"),
     ("Validatron", "#validatron", "Research tooling and checks"),
-    ("Pirates Plan", "#pirates-plan", "Next treasures and the roadmap"),
+    ("Pirates Plan", "#pirates-plan", "Repository connections and evidence"),
     ("Subject map & repositories", "#archive", "Mathematics by subject, with repository links"),
     ("Map credits", "#map-credits", "Who drew which part of the map"),
     ("Co-authors", "#atlas-credits", "Signatures and collaborators"),

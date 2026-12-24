@@ -13,12 +13,12 @@
 <script>document.documentElement.classList.add("js")</script>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><meta property="og:image" content="https://encapsulatorp.com/assets/logo-encapsulatorp-512.png">
 <link rel="stylesheet" href="assets/home.css?v=featured-1">
-<link rel="stylesheet" href="assets/home-films.css?v=treasures-2">
+<link rel="stylesheet" href="assets/home-films.css?v=chambers-1">
 <meta name="description" content="Explore EncapsulatorP’s research atlas: Omega Stability, prime pairs, recursive towers, complex worlds and 45 source-linked mathematical threads.">
 <script src="assets/pq-wordmark.js?v=violet-unify-1" defer></script>
 <link rel="stylesheet" href="assets/site-directory.css?v=titles-1">
 <link rel="stylesheet" href="assets/plan-colour.css?v=1">
-<script src="assets/site-directory.js?v=picard-titles-1" defer></script>
+<script src="assets/site-directory.js?v=chambers-1" defer></script>
 <link rel="stylesheet" href="assets/route-colour.css?v=1">
 <style>.ep-quest-morph{margin:12px auto;max-width:680px;padding:8px 12px;border-radius:14px;background:#142139;color:#f6f5ff;border:1px solid #8054b5;text-align:center}.ep-quest-morph summary{cursor:pointer;font:600 12px/1.5 system-ui,sans-serif;color:#c5bbff;letter-spacing:.05em}.ep-quest-morph picture{display:block;margin:6px auto}.ep-quest-morph img{display:block;max-width:100%;width:auto;max-height:clamp(70px,18vh,160px);object-fit:contain;margin:auto}.ep-quest-morph p{font:500 11px/1.4 system-ui,sans-serif;color:#e6eaff;margin:4px auto}.ep-quest-morph a{color:#c5bbff;text-decoration:underline}.ep-quest-morph summary:focus-visible,.ep-quest-morph a:focus-visible{outline:2px solid #ffe14d;outline-offset:2px}@media(prefers-reduced-motion:reduce){.ep-quest-morph img{max-height:52px}}</style>
 <link rel="stylesheet" href="assets/chart-theme.css?v=chart-3">
@@ -33,10 +33,19 @@
 <p class="ky">computational mathematics · a shared cabinet of curiosities</p>
 <h1>There is a thread <em>worth pulling.</em></h1>
 <p>An open research project in computational number theory and dynamical systems.</p>
-<p class="home-hero-links"><a class="site-home-search" href="#exact-results">See the exact results</a> <a href="#site-map">Search the site</a> <a href="#paper-table">Open the pirate map</a> <a href="#xo2-atlantis">XO2 Atlantis</a></p>
+<p class="home-hero-links"><a class="site-home-search" href="#exact-results">See the exact results</a> <a href="interactive/proof-chambers.html">Proof chambers</a> <a href="#site-map">Search the site</a> <a href="#paper-table">Open the pirate map</a> <a href="#xo2-atlantis">XO2 Atlantis</a></p>
 </div></header>
 <section class="home-films" id="research-films" aria-labelledby="research-films-title">
   <div class="wrap">
+    <aside class="home-chambers" aria-labelledby="chamber-link">
+      <div>
+        <p class="ky">Proof chambers · Arithmetic geometry</p>
+        <h2 id="chamber-link"><a href="interactive/proof-chambers.html">Inside the arithmetic Chow ring ↗</a></h2>
+        <p>Change two Fourier coefficients. Follow their effect on a Green function, a divisor and its arithmetic degree.</p>
+        <nav aria-label="Proof chambers"><a href="interactive/proof-chambers.html">Arakelov</a><a href="interactive/proof-chambers.html#twins">Twin primes</a><a href="interactive/proof-chambers.html#towers">Towers</a><a href="interactive/proof-chambers.html#catalan">Catalan</a></nav>
+      </div>
+      <a href="interactive/proof-chambers.html#arakelov?film=heights"><img src="assets/chamber-heights.svg" width="480" height="176" alt="Forty compact cycle heights for discriminant 5 and Petersson weight 2. Open the height film."></a>
+    </aside>
     <div class="home-treasures">
       <a class="home-treasures-art" href="interactive/" aria-label="Open the interactive exhibits">
       <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/home-treasures.svg">
@@ -223,6 +232,7 @@
 <p class="kick">The proof chest · small structures with a long reach</p>
 <h2 class="t" id="lemmas-title">Hibernating <em>Lemmas.</em></h2>
 <p class="lead">Small treasures. Long awakenings. A pirate’s chest of exact identities rescued from our larger obsessions — one little treasure at a time.</p>
+<p class="tr-reflection-line"><a href="interactive/proof-chambers.html#twins">Compare the exact Ω test with the Möbius sign ↗</a></p>
 <section class="tr-panel" id="tr-lemma-lab" aria-labelledby="tr-lemma-title"><div class="tr-panel-grid"><div><span class="tr-eyebrow">Try the statement / exact finite arithmetic</span><h3 id="tr-lemma-title">One square.<br>Its two neighbours.</h3><p>Pick a centre m. Factor m − 1 and m + 1, then watch their product land one step before m². Counting to two recovers the twins.</p><div class="tr-control"><label for="tr-lemma-m">Centre m <output id="tr-lemma-m-value">12</output></label><input id="tr-lemma-m" type="range" min="3" max="200" step="1" value="12"></div><div class="tr-controls"><button class="tr-button" type="button" data-tr-centre="12">12 · twins</button><button class="tr-button" type="button" data-tr-centre="34">34 · four factors</button><button class="tr-button" type="button" data-tr-centre="18">18 · twins</button></div><div class="tr-equation" id="tr-lemma-factorization">143 = 11 × 13</div><p class="tr-live" id="tr-lemma-result" role="status">Both neighbours of 12 are prime.</p></div><div><svg class="tr-svg" id="tr-lemma-plot" viewBox="0 0 620 340" role="img" aria-label="Factorization around the selected square"><text x="310" y="170" text-anchor="middle" fill="#b8ede0">11 × 13 = 12² − 1 = 143</text></svg><p class="tr-plot-caption">The product identity is exact for every displayed centre. The written proofs below explain why Ω = 2 picks out the twins.</p></div></div></section>
 <div class="loot-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))">
 <article class="loot" style="--loot:#6FB6C3">
@@ -443,7 +453,7 @@
 <div class="ttfact" style="--tc:#8054b5"><span class="n">critical cap</span><b>P<sub>∗</sub> = (3 − 2√2)e<sup>2√2</sup> ≈ 2.9028</b><p>At the cap, √n × the worst width after n pairs tends to 0.989073…, measured in u = x<sup>−1/√2</sup>.</p></div>
 <div class="ttfact" style="--tc:#6b52d0"><span class="n">oscillation</span><b>1/i: one tower escapes · 1/i + (−1)<sup>i</sup>/√i: all converge</b><p>Same total excess. Alternation buys the most convergence for its energy.</p></div>
 </div>
-<div class="tr-reflection-line"><a href="atlas/proofs/mixed-tower-criterion.html">Read the mixed tower criterion ↗</a><a href="atlas/proofs/mixed-tower-criterion.html#mixed-towers-frequency">See the frequency law ↗</a><a href="atlas/proofs/mixed-tower-criterion.html#mixed-towers-checks">Run the checks ↗</a></div>
+<div class="tr-reflection-line"><a href="interactive/proof-chambers.html#towers">Explore the cap and the phase ceiling ↗</a><a href="atlas/proofs/mixed-tower-criterion.html">Read the mixed tower criterion ↗</a><a href="atlas/proofs/mixed-tower-criterion.html#mixed-towers-frequency">See the frequency law ↗</a><a href="atlas/proofs/mixed-tower-criterion.html#mixed-towers-checks">Run the checks ↗</a></div>
 </div></section>
 <div class="zebra"></div>
 
@@ -524,6 +534,7 @@
         <div class="cc-why"><h4>Why follow this?</h4><p>A long vertical line becomes a compact boundary. The same view connects a familiar constant to the geometry of an L-function, while keeping the coordinate identity and the numerical observations distinct.</p><a href="#atlas?entry=beta-catalan-disk">Open the Beta–Catalan thread <span aria-hidden="true">↗</span></a></div>
         <details class="cc-details" open><summary>The rule and the evidence</summary><div><p class="cc-equation">s = (2 + w)/(1 − w)<br>F(w) = β((2 + w)/(1 − w))<br>F(0) = β(2) = G ≈ 0.9159655942</p><p>The map and the boundary relation are exact. The five displayed heights were numerically reproduced with 45-digit arithmetic; the browser plots rounded values. This finite sample does not settle the location of every beta zero.</p><section id="catalan-hurwitz-proof" class="cc-hurwitz-proof" aria-labelledby="catalan-hurwitz-title">
   <h4 id="catalan-hurwitz-title">The exact Catalan–zeta connection</h4>
+  <p><a href="interactive/proof-chambers.html#catalan">Explore the centre and the truncation bound ↗</a></p>
   <p>For Re <var>s</var> &gt; 1, the beta series is absolutely convergent. Its positive terms have denominators 4<var>n</var> + 1 and its negative terms have denominators 4<var>n</var> + 3, for <var>n</var> ≥ 0. Factor 4 out of each denominator and apply the defining series of Hurwitz zeta to each sum.</p>
   <p class="cc-equation">β(s) = 4<sup>−s</sup>[ζ(s, ¼) − ζ(s, ¾)].<br>G = β(2) = [ζ(2, ¼) − ζ(2, ¾)]/16.</p>
   <p>In the disk, <var>s</var> = 2 maps to <var>w</var> = 0. The value there is therefore <var>G</var>.</p>
@@ -1619,7 +1630,7 @@ window.addEventListener('hashchange',show);show();
 <script src="assets/atlas-study-analytics.js?v=study-20261121-r1"></script>
 <script src="assets/evidence-experiment.js?v=evidence-20261121-r2"></script>
 <script src="assets/recaman-explorer.js?v=proofs-1"></script>
-<script src="assets/interactive-space.js?v=proofs-1"></script>
+<script src="assets/interactive-space.js?v=chambers-1"></script>
 <script src="assets/pirates-plan-data.js?v=reading-20261224b"></script>
 <script src="assets/pirates-plan.js?v=reading-20261224b"></script>
 

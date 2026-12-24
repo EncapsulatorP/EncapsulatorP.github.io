@@ -143,4 +143,4 @@ async function runDomChecks(A,treasurePassages,trapPassage){
  record('Completed passages restore the English controls and a fresh replay, even after scrolling away');
  delete global.document;delete global.window;return checks;
 }
-module.exports={runDomChecks};
+module.exports={runDomChecks,makeDom};

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Proof chambers · Arakelov arithmetic, twins, towers and Catalan · EncapsulatorP</title>
+  <meta name="description" content="Explore arithmetic Chow products on Hilbert modular surfaces, the twin-prime test, alternating towers and Catalan’s centre. Every film is drawn from the displayed calculation.">
+  <link rel="canonical" href="https://encapsulatorp.com/interactive/proof-chambers.html">
+  <link rel="icon" href="../assets/favicon-32.png">
+  <link rel="stylesheet" href="proof-chambers.css">
+  <script defer src="../assets/pq-wordmark.js?v=violet-unify-1"></script>
+  <script defer src="../assets/atlas-gif.js"></script>
+  <script defer src="chamber-constants.js"></script>
+  <script defer src="chamber-math.js"></script>
+  <script defer src="chamber-film.js"></script>
+  <script defer src="proof-chambers.js"></script>
+</head>
+<body>
+<a class="skip" href="#lab">Skip to the calculation</a>
+<header>
+  <a data-pq-brand href="../"><img src="../assets/logo-encapsulatorp-96.png" alt="" width="27" height="27">EncapsulatorP</a>
+  <nav aria-label="Site navigation"><a href="../">Home</a><a href="../map/">Map</a><a href="../atlas/README.html">Atlas</a><a href="../treasure-hunt/">Treasure Hunt</a><a href="./">Interactive</a><a href="../evidence/">Evidence</a></nav>
+</header>
+<main>
+  <div class="rail">
+    <span class="eyebrow">Proof chambers</span>
+    <nav id="rooms" aria-label="Proof chambers">
+      <a href="#arakelov" aria-current="page"><b>01</b> Arakelov</a>
+      <a href="#twins"><b>02</b> Twin primes</a>
+      <a href="#towers"><b>03</b> Towers</a>
+      <a href="#catalan"><b>04</b> Catalan</a>
+    </nav>
+  </div>
+  <section id="lab" aria-labelledby="name">
+    <div class="intro">
+      <div><h1 id="name" tabindex="-1">Arakelov arithmetic</h1>
+        <p id="question">How do two Fourier coefficients change a divisor, its Green function and an arithmetic intersection number?</p></div>
+      <div class="claim"><span id="badge" class="eyebrow">Arithmetic Chow ring</span><p id="scope">Hilbert modular surfaces for real quadratic fields of discriminant 5, 13 and 17.</p></div>
+    </div>
+    <noscript><p>The controls and films run locally in JavaScript. The formulas and sources are available below.</p></noscript>
+    <div id="live" hidden>
+      <div class="bench">
+        <section class="controls" aria-label="Inputs">
+          <div class="between"><h2>Parameters</h2><button id="reset" class="quiet">Reset</button></div>
+          <p id="rule" class="equation"></p>
+          <div id="controls"></div>
+          <div id="examples" class="choices" role="group" aria-label="Examples and boundaries"></div>
+        </section>
+        <section class="stage" aria-label="Calculation film">
+          <div id="modes" class="choices" role="group" aria-label="Film"></div>
+          <div id="plate">
+            <canvas width="1440" height="816" id="canvas" role="img" aria-describedby="caption">The same quantities appear below the film.</canvas>
+            <div class="transport"><button id="play">Play</button>
+              <input id="seek" type="range" min="0" max="1000" value="380" aria-label="Film position">
+              <span id="time"></span><button id="gif">Save GIF</button>
+            </div>
+          </div>
+          <div id="stopped" hidden><span class="eyebrow">Boundary</span><h2 id="stop-title"></h2><p id="stop-detail"></p></div>
+          <p id="probe" class="small"></p>
+          <p id="caption" class="small"></p>
+        </section>
+      </div>
+      <section id="readout" role="status" aria-atomic="true">
+        <h2 id="verdict"></h2><p id="detail"></p>
+        <dl id="metrics"></dl>
+      </section>
+      <section class="logic" aria-labelledby="trace-title">
+        <div class="between"><h2 id="trace-title">Inside the proof</h2>
+          <div class="tools"><button id="copy">Copy this view</button><button id="data">Save calculation</button></div>
+        </div>
+        <p id="notice" class="small" role="status"></p>
+        <ol id="trace"></ol>
+      </section>
+      <section id="atlas-map" hidden aria-labelledby="map-label">
+        <h2 id="map-label">Anisotropic cycles</h2>
+        <p id="map-key"></p>
+        <div id="heat"></div>
+      </section>
+    </div>
+  </section>
+
+  <section class="notes" aria-labelledby="notes-label">
+    <h2 id="notes-label">Formulas and sources</h2>
+    <div id="ref-arakelov">
+      <p>J. H. Bruinier, J. I. Burgos Gil and U. Kühn,
+        <a href="https://arxiv.org/abs/math/0310201">Borcherds products and arithmetic intersection theory on Hilbert modular surfaces</a> (BBK).
+        These calculations use the real-valued degree for the coprime levels 3 and 4. At each level the degree is divided by the index and cyclotomic field factor <var>d<sub>N</sub></var>.</p>
+      <details open>
+        <summary>From the principal part to the star product</summary>
+        <p>Take <var>K = ℚ(√D)</var> and the quadratic character χ modulo <var>D</var>. An input coefficient <var>c(−j)</var> of the weakly holomorphic form becomes a divisor multiplicity <var>c̃(−j)</var>, doubled when <var>D</var> divides <var>j</var>. Negative multiplicities allow poles. The plus-space condition excludes χ(<var>j</var>) = −1. For these three fields the cusp obstruction space vanishes. The lift has weight <var>c(0)</var> and a finite-order multiplier.</p>
+        <p class="formula">σ<sub>j</sub>(s) = j<sup>(1−s)/2</sup> ∑<sub>d|j</sub> d<sup>s</sup> [χ(d) + χ(j/d)]<br>
+        V<sub>j</sub> = σ<sub>j</sub>(−1)/24 &emsp; Z = ζ<sub>K</sub>(−1) &emsp; w<sub>j</sub> = 2V<sub>j</sub>/Z</p>
+        <p>Write <var>C</var> for the Petersson first Chern class per unit weight and <var>C<sub>k</sub> = kC</var> in the arithmetic Chow ring with rational coefficients. The weight-two plus space is one-dimensional. Comparing coefficients of its Eisenstein series gives <var>T̂(j) = w<sub>j</sub>C</var>, including the normalized Green object. Hence</p>
+        <p class="formula">A = ∑ c̃(−j) T̂(j) = w C &emsp; w = c(0) = ∑ c̃(−j) w<sub>j</sub><br>
+        A ⋆ T̂(r) = w w<sub>r</sub> C² &emsp; deg(A ⋆ T̂(r) ⋆ C<sub>k</sub>) = w w<sub>r</sub> k deg(C³)</p>
+        <p>This computes the star product in the subring of rational classes generated here. Class equivalence also handles repeated divisors. Evaluating a singular Green representative at an intersection point would require separate proper-intersection data.</p>
+        <p><a href="https://arxiv.org/pdf/math/0310201#page=44">BBK Theorems 4.1 and 4.3, Remark 4.6</a> · <a href="https://arxiv.org/pdf/math/0310201#page=62">§6.1 and Theorems 6.1–6.2</a></p>
+      </details>
+      <details>
+        <summary>Petersson volume, Green integral and compact heights</summary>
+        <p>All logarithmic derivatives below are at <var>s = −1</var>. Let <var>z = ζ′/ζ</var>, <var>ℓ = L′/L(χ)</var>, <var>λ<sub>j</sub> = σ′<sub>j</sub>/σ<sub>j</sub></var>. The Petersson self-intersection is a cube because the arithmetic dimension is three.</p>
+        <p class="formula">J = ζ′<sub>K</sub>/ζ<sub>K</sub> + z + 3/2 + (log D)/2 &emsp; deg(C<sub>k</sub>³) = −k³ Z J<br>
+        I<sub>j</sub> = ∫ G<sub>j</sub> ω² = −V<sub>j</sub>(2ℓ − 2λ<sub>j</sub> + 1 + log D)<br>
+        H<sub>j</sub> = −4k² V<sub>j</sub>(z + 1/2 + λ<sub>j</sub>/2) &emsp; H<sub>j</sub> + k² I<sub>j</sub> = −2k² V<sub>j</sub> J</p>
+        <p>For supported <var>j</var> the height formula applies exactly when an inert prime occurs to odd exponent, so <var>j</var> cannot be an ideal norm. The map gives individual compact-cycle heights. For signed combinations we add with multiplicity. A noncompact term blocks this height calculation, while the arithmetic degree remains defined.</p>
+        <p><a href="https://arxiv.org/pdf/math/0310201#page=23">BBK Definition 2.8 and (2.23)</a> · <a href="https://arxiv.org/pdf/math/0310201#page=38">Corollary 3.9</a> · <a href="https://arxiv.org/pdf/math/0310201#page=65">Theorems 6.4, 6.7 and 6.8</a></p>
+      </details>
+      <details>
+        <summary>Local star product of the two Green objects</summary>
+        <p>For compact support, work on the cusp chart <var>y<sub>1</sub> y<sub>2</sub> &gt; max{r,m}/D</var>. Here the divisors are absent. The Borcherds norm identity makes their normalized curvature forms <var>wω</var> and <var>w<sub>r</sub>ω</var>, with <var>ω = η<sub>1</sub> + η<sub>2</sub></var> and <var>η<sub>i</sub> = dx<sub>i</sub> ∧ dy<sub>i</sub> /(4π y<sub>i</sub>²)</var>.</p>
+        <p>On this chart take the constant cutoff giving the term <var>G<sub>A</sub> ω<sub>r</sub></var> in BBK (1.5). Divide the curvature and Green components by (2πi)² and 2πi respectively. Along <var>y<sub>1</sub> = y<sub>2</sub> = y</var> the two plotted coefficients are</p>
+        <p class="formula">w w<sub>r</sub> /(8π² y⁴) &emsp; and &emsp; ⟨G<sub>A</sub>⟩ w<sub>r</sub> /(4π y²).</p>
+        <p>The first multiplies the coordinate volume form. The second multiplies each <var>dx<sub>i</sub> ∧ dy<sub>i</sub></var> after averaging over translations. These are local densities. The global arithmetic degree uses Chow classes and includes finite places.</p>
+        <p><a href="https://arxiv.org/pdf/math/0310201#page=11">BBK (1.5)</a> · <a href="https://arxiv.org/pdf/math/0310201#page=22">Petersson metric and Definition 2.6</a> · <a href="https://arxiv.org/pdf/math/0310201#page=30">Green object (2.37)</a></p>
+      </details>
+      <details>
+        <summary>What the films measure</summary>
+        <p>The lift satisfies <var>−log ‖F‖<sub>Pet</sub> = ∑ c̃(−j) G<sub>j</sub></var>. For compact support the Weyl vectors vanish. Averaging over the real translation torus removes every nonconstant Fourier mode. With <var>|q<sub>i</sub>| = exp(−2π y<sub>i</sub>)</var> the remaining term shows log-log growth.</p>
+        <p class="formula">⟨G<sub>A</sub>⟩ = −(w/2) log(16π² y<sub>1</sub> y<sub>2</sub>) = −(w/2) log(4 log|q<sub>1</sub>| log|q<sub>2</sub>|)</p>
+        <p>The mesh runs from the first integer above √(max{r,m}/D) to 25 on each axis with an adaptive vertical scale. It displays this exact average, omitting the spatially varying modes. The series film traces the first 120 positive-index terms of the arithmetic generating series paired with <var>A ⋆ C<sub>k</sub></var>. The path joins successive partial sums. The argument of <var>q</var> makes one turn while its absolute value stays fixed. The drawing rescales each frame.</p>
+        <p>Integer counts and rational weights are exact in the displayed ranges. All decimal evaluations and plots use floating-point arithmetic. The saved calculation records the inputs, computed values and field constants. The film uses these same values locally.</p>
+        <p><a href="https://arxiv.org/pdf/math/0310201#page=28">BBK (2.33) and Definition 2.13</a> · <a href="https://arxiv.org/pdf/math/0310201#page=45">(4.7)</a> · <a href="../atlas/chamber_constants.py">Reproducible constant calculation</a> · <a href="chamber-math.js">Arithmetic source</a></p>
+      </details>
+    </div>
+    <div id="ref-twins">
+      <p><var>Ω</var> counts prime factors with multiplicity. For integral <var>m ≥ 3</var>, both neighbours exceed one. Their counts therefore sum to two exactly when both are prime. The Möbius function <var>μ</var> tests squarefreeness and parity of the count. A positive sign alone cannot distinguish two factors from four.</p>
+      <p><a href="../atlas/entries/twin-mobius.html">Twin-prime criterion</a> · <a href="../index.html#lemmas">Hibernating Lemmas</a></p>
+    </div>
+    <div id="ref-towers">
+      <p>In a mixed tower <var>F<sub>i</sub>(x) = exp(p<sub>i</sub>L<sub>i</sub> exp(−L<sub>i</sub>x))</var> with <var>L<sub>i</sub> &gt; 0</var> and <var>0 &lt; p<sub>i</sub> ≤ P<sub>i</sub></var>. The atlas criterion for convergence of every permitted tower is <var>B<sub>n</sub> → ∞</var>, with <var>B<sub>n</sub> = 1 + ∑<sub>j≤n</sub> R<sub>j</sub><sup>−2</sup></var> and optimized factors <var>R<sub>j</sub></var> as defined in the proof. The cap control takes <var>P<sub>i</sub> = p</var> at every level. Its film iterates one repeating pair on the two endpoints 1 and ∞.</p>
+      <p>For the sign-flipping family <var>u = c<sup>−v</sup>, v = c<sup>u</sup></var> with <var>c &gt; 1</var>, the pair map on <var>v ≥ 1</var> has derivative bounded in magnitude by <var>4 exp(1/e − 2) &lt; 1</var>. Putting <var>t = v log c</var> gives <var>v log v = t exp(−t)</var>. The right side attains 1/e at <var>t = 1</var>, so the upper phase peaks at <var>exp(W₀(1/e))</var>.</p>
+      <p><a href="../atlas/proofs/mixed-tower-criterion.html">Mixed towers and the definition of B</a> · <a href="../atlas/proofs/alternating-towers.html">Phase ceiling and equality case</a> · <a href="../index.html#towers">Tower explorer</a></p>
+    </div>
+    <div id="ref-catalan">
+      <p>The disk map <var>s = (2+w)/(1−w)</var> satisfies <var>Re s − ½ = 3(1−|w|²)/(2|1−w|²)</var>. The slider samples its real diameter. At the centre <var>F(0) = β(2) = G</var>. For real <var>s &gt; 1</var>, splitting the odd terms gives <var>β(s) = 4<sup>−s</sup>[ζ(s,¼) − ζ(s,¾)]</var>. At <var>s ≤ 1</var> in this view the alternating series converges but the separate defining Hurwitz series diverge.</p>
+      <p><a href="../atlas/entries/beta-catalan-disk.html">Boundary map and Catalan’s constant</a> · <a href="../index.html#catalan-disk">Critical disk</a> · <a href="https://dlmf.nist.gov/25.11.E1">Hurwitz zeta definition</a></p>
+    </div>
+  </section>
+</main>
+<footer><a href="../">EncapsulatorP</a> <span>Mathematical atlas</span> <a href="./">All interactive exhibits</a></footer>
+</body>
+</html>

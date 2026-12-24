@@ -162,3 +162,26 @@
 .home-film-art picture { display: block; }
 
 .home-hero-links a { font-size: .88rem; }
+
+.home-chambers {
+  display:grid;
+  grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);
+  align-items:center;
+  gap:clamp(18px,3vw,36px);
+  margin:0 0 26px;
+  padding:clamp(17px,2.4vw,32px);
+  border:1px solid var(--atlas-line);
+  border-left:5px solid #ff913e;
+  border-radius:14px;
+  background:#fff;
+  color:#171932;
+}
+.home-chambers p {margin:0 0 12px;font:1rem/1.5 system-ui,sans-serif}
+.home-chambers .ky {font:650 .76rem/1.4 ui-monospace,monospace;letter-spacing:.065em;text-transform:uppercase;color:#513c99}
+.home-chambers h2 {margin:0 0 10px;font:normal clamp(1.6rem,2.7vw,2.4rem)/1.1 Georgia,serif;letter-spacing:-.035em}
+.home-chambers h2 a {color:inherit;text-decoration:none}
+.home-chambers a:hover {text-decoration:underline}
+.home-chambers img {display:block;width:100%;height:auto;border-radius:10px}
+.home-chambers nav {display:flex;flex-wrap:wrap;gap:5px 17px}
+.home-chambers nav a {color:#3a3589;font:620 .9rem/1.75 system-ui,sans-serif;text-underline-offset:.2em}
+@media (max-width:720px) {.home-chambers {grid-template-columns:minmax(0,1fr)}}
