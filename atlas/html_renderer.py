@@ -364,6 +364,20 @@ def reading_guide(guide: dict, ids: list[str]) -> str:
             f'<h2 id="results-title">{esc(guide.get("heading", "What disappears?"))}</h2><ol>' + "\n".join(rows) + '</ol></section>')
 
 
+# Documents published at two addresses: the second address forwards to the first
+# and keeps the section anchor, so the site shows one copy.
+FORWARDS = {"treasure-hunt-guide": "proof-review-board.html"}
+
+
+def forward_head(document: str) -> str:
+    target = FORWARDS.get(document)
+    if not target:
+        return ""
+    return (f'\n<!-- Same document as {target}: forward there and keep the section. -->'
+            f'\n<meta http-equiv="refresh" content="0;url={target}">'
+            f'\n<script>location.replace("{target}"+location.hash)</script>')
+
+
 def render_document(source: Path, output: Path, *, status: str | None = None,
                     document_id: str | None = None, kind: str = "proof",
                     reading_note: str = "") -> dict:
@@ -554,7 +568,7 @@ def render_document(source: Path, output: Path, *, status: str | None = None,
                          f'<ol>{toc}</ol></details>')
         reader_top = "\n".join((toolbar, fallback, contents_html, "</header>"))
     output.write_text(f'''<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head>{forward_head(document)}<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="{esc(description)}">
 <meta name="color-scheme" content="light"><link rel="canonical" href="https://encapsulatorp.com/{esc(output.relative_to(ROOT).as_posix())}">
 <title>{html.escape(data['title'])} · EncapsulatorP</title>

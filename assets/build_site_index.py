@@ -83,7 +83,7 @@ def build_proofs() -> str:
              "and the width is B<sub>n</sub><sup>−1/2</sup> up to absolute constants."),
         card("Research draft · classification checked in Lean · priority provisional", "lean",
              "Exact Newton degrees on dyadic classes", "../atlas/dyadic-classification.html",
-             "For integer-valued maps that are affine on each class modulo 2<sup>r</sup>, the least Newton degrees "
+             "For integer-valued maps that are affine on each class modulo 2<sup>r</sup>, with an odd increment on at least one class, the least Newton degrees "
              "modulo 2 and 4 determine those modulo every power of two. Two more bits add exactly 2<sup>r</sup>.",
              '<p class="sx-more"><a href="../atlas/collatz-mahler.html">Calculator: 3n + 1, 3n − 1 and 5n + 1</a></p>'),
     ]
