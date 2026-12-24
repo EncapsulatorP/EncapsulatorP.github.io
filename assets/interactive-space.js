@@ -22,11 +22,29 @@
     { id: 'riemann-optative', number: '15b', author: 'Zolton · Claude · Gemini', title: 'Repunit towers & quarter witness', glyph: '111…1 · 4/n', label: 'Exact identities · chosen chain', summary: 'Companion to the Riemann hypersphere. Collatz steps that land exactly on repunits in bases 2, 3, 4 and 10; a witness k/n = 1/a + 1/b + 1/c for k = 4, 5, 6, 7 read as three shares that sum to 1; a chain that climbs repunit depths and resets, with its spectral gap; the six Mordell classes mod 840; a ternary digit map that puts every base-3 repunit exactly at ½; and a Lyapunov reading in which the parity rings of view 15 are level sets of the finite-time exponent, with a map selector for 3n + 1, 3n − 1 and 5n + 1.', boundary: 'The repunit identities, the witnesses, the depth-1 rule n ≢ 1 (mod 3) for n ≤ 3000 and the digit-map values are exact. The chain’s transition rule, the shells and σ are choices of the page; its gap and long-run shares are exact for that rule. The Collatz and Erdős–Straus conjectures and the Riemann hypothesis are still open.', source: 'riemann-optative', sourceHref: 'https://github.com/EncapsulatorP/EncapsulatorP.github.io/blob/main/interactive/riemann-optative.js', sourceLabel: 'Exhibit source ↗', roomHref: 'https://encapsulatorp.github.io/interactive/riemann-optative.html', roomLabel: 'Open full page' },
     { id: 'banquet-after-conquest', number: '16', author: 'Zolton · Claude', title: 'The Banquet after Conquest', glyph: '{1, 2} · √(4ν/α)', label: 'Exact orbits · exact flow · chosen comparison', summary: 'Every seed walks its Collatz orbit down a Riemann sphere and sits at its table, while a Burgers vortex, an exact steady Navier–Stokes flow, spirals inward beside it. A clock seats the guests: 871 is the last of the first 1024, at step 112. Switch to 3n − 1 for three tables or to 5n + 1, where 855 guests head outward.', boundary: 'The orbits, arrival steps and cycles are exact finite computations; the Burgers vortex is an exact solution and its vorticity equation is evaluated live. Setting the two side by side is a choice of the page: they share a shape, and no map between the two problems is known. The Collatz conjecture and Navier–Stokes regularity are still open.', source: 'banquet-after-conquest', sourceHref: 'https://github.com/EncapsulatorP/EncapsulatorP.github.io/blob/main/interactive/banquet-after-conquest.js', sourceLabel: 'Exhibit source ↗', roomHref: 'https://encapsulatorp.github.io/interactive/banquet-after-conquest.html', roomLabel: 'Open full page' },
     { id: 'trade-routes', number: '17', author: 'Zolton · Claude', title: 'The Tessellated Trade Routes', glyph: '▚ · 8 flips', label: 'Exact tilings · chosen placements', summary: 'Every shape met in these views is one square treasure map with a rule for how its edges meet. A Hilbert route visits every cell once; fold the map into a Fermat surface, torus, Klein bottle, Möbius band, drum, spinning top, Collatz dinner top or Burgers funnel, watch the four corner ports slide together, and find which of the eight flips brings the ship home. A second mode asks Erdős’s question for pirates: how many pairs of n ports can be exactly one day’s sail apart, searched over lattices and cyclotomic rings in the spirit of Will Sawin’s 2026 paper.', boundary: 'The route, the gluing patterns, the closing flips (8, 8, 4, 0, 4, 4, 4, 4 of 8), the hidden ports and the tiling counts V − E + F are exact. The sizes of the shapes and the straight-line fold are choices of the picture, and the route lengths depend on them. Which route is shortest or most even on each shape is still open.', source: 'trade-routes', sourceHref: 'https://github.com/EncapsulatorP/EncapsulatorP.github.io/blob/main/interactive/trade-routes.js', sourceLabel: 'Exhibit source ↗', roomHref: 'https://encapsulatorp.github.io/interactive/trade-routes.html', roomLabel: 'Open full page' },
-    { id: 'thirty-six-officers', number: '18', author: 'Rather et al. · Zolton · Claude', title: 'Thirty-six officers, six sixth powers', glyph: '36 · b/a = φ', label: 'Exact matrix · open search', summary: 'Two problems about six. Euler’s 36 officers have no classical square, yet the golden AME(4,6) matrix of Rather, Burchardt, Bruzda, Rajchel-Mieldzioć, Lakshminarayan and Życzkowski solves the quantum version: view it, its reshuffle and its partial transpose, all three unitary. Beside it, the search for a sixth power that is a sum of six sixth powers: none through 60,000 here, none through 730,000 in the literature.', boundary: 'The matrix is the authors’ (MIT licence, matrix-toolbox); its three unitarities are proved exactly in the check script. The sixth-power search is exhaustive to its bound and the 22 surviving pairs pass local tests only. Whether a sixth power is ever a sum of six sixth powers is still open, and no link between the two problems is claimed.', source: 'thirty-six-officers', sourceHref: 'https://github.com/EncapsulatorP/EncapsulatorP.github.io/blob/main/interactive/thirty-six-officers.js', sourceLabel: 'Exhibit source ↗', roomHref: 'https://encapsulatorp.github.io/interactive/thirty-six-officers.html', roomLabel: 'Open full page' }
+    { id: 'thirty-six-officers', number: '18', author: 'Rather et al. · Zolton · Claude', title: 'Thirty-six officers, six sixth powers', glyph: '36 · b/a = φ', label: 'Exact matrix · open search', summary: 'Two problems about six. Euler’s 36 officers have no classical square, yet the golden AME(4,6) matrix of Rather, Burchardt, Bruzda, Rajchel-Mieldzioć, Lakshminarayan and Życzkowski solves the quantum version: view it, its reshuffle and its partial transpose, all three unitary. Beside it, the search for a sixth power that is a sum of six sixth powers: none through 60,000 here, none through 730,000 in the literature.', boundary: 'The matrix is the authors’ (MIT licence, matrix-toolbox); its three unitarities are proved exactly in the check script. The sixth-power search is exhaustive to its bound and the 22 surviving pairs pass local tests only. Whether a sixth power is ever a sum of six sixth powers is still open, and no link between the two problems is claimed.', source: 'thirty-six-officers', sourceHref: 'https://github.com/EncapsulatorP/EncapsulatorP.github.io/blob/main/interactive/thirty-six-officers.js', sourceLabel: 'Exhibit source ↗', roomHref: 'https://encapsulatorp.github.io/interactive/thirty-six-officers.html', roomLabel: 'Open full page' },
+    {
+      id: 'proof-chambers', number: '19', author: 'EncapsulatorP',
+      title: 'Proof chambers · Arakelov', glyph: 'A ⋆ T̂',
+      label: 'Exact identities · finite calculations',
+      summary: 'Change Fourier coefficients and watch a Green function and an arithmetic degree change. The other chambers explore twin primes, mixed towers and Catalan’s constant.',
+      boundary: 'The Arakelov model uses discriminants 5, 13 and 17. It separates the cusp average, local star product and global degree. Compact heights require anisotropic cycles. The films show finite calculations.',
+      roomHref: 'https://arxiv.org/abs/math/0310201', roomLabel: 'Bruinier, Burgos Gil and Kühn',
+      sourceHref: new URL('chamber-math.js', base).href, sourceLabel: 'Calculation source ↗'
+    },
+    {
+      id: 'carry-drift', number: '20', author: 'Zolton · Claude · Grok',
+      title: 'Carry drift lab', glyph: 'v_p(U − ω)',
+      label: 'Exact identities · measured streams',
+      summary: 'Type a packet of base-p digits and watch its carry depth, its unit and the digits it shares with a Teichmüller lift. Then slide a window along the primes and compare with the exact law.',
+      boundary: 'The identities and the count law are exact and classical. The stream tables are measurements with a fixed seed and nominal standard errors. The return depth of the multinomial tower is measured, with no closed form claimed.',
+      roomHref: new URL('../atlas/entries/padic-drift.html', base).href, roomLabel: 'Atlas entry: Listen to the carries',
+      sourceHref: new URL('carry-drift-math.js', base).href, sourceLabel: 'Arithmetic source ↗'
+    }
   ];
   const topicsById = new Map(topics.map(topic => [topic.id, topic]));
   const topicsByNumber = new Map(topics.map(topic => [topic.number, topic]));
-  const featured = ['8', '9', '10', '15', '15b', '16', '1'].map(number => topicsByNumber.get(number));
+  const featured = ['8', '9', '10', '15', '15b', '16', '1', '19'].map(number => topicsByNumber.get(number));
   const legacyTopics = topics.filter(topic => !featured.includes(topic));
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
   function requestedTopic() {
@@ -41,15 +59,7 @@
     let frame = null, lastActive = null, inViewport = !('IntersectionObserver' in window);
     const prefix = 'gemini-space-' + mountIndex;
     const head = el('header', 'is-heading');
-    head.append(el('h2', '', 'Interactive'), el('p', 'is-kicker', 'Gemini’s contributions'));
-    const chambers = el('a', '', 'Proof chambers · Arakelov, twins, towers and Catalan ↗');
-    chambers.href = new URL('proof-chambers.html', base).href;
-    chambers.style.order = '3';
-    head.append(chambers);
-    const drift = el('a', '', 'Carry drift lab · p-adic digit packets ↗');
-    drift.href = new URL('carry-drift.html', base).href;
-    drift.style.order = '3';
-    head.append(drift);
+    head.append(el('h2', '', 'Interactive'), el('p', 'is-kicker', featured.length + ' featured exhibits'));
     const panel = el('section', 'is-selected');
     panel.id = prefix + '-panel';
 
@@ -115,6 +125,8 @@
     ledger.append(el('p', '', 'View 17, The Tessellated Trade Routes, is Zolton’s concept built with Claude: the shapes of the earlier views as gluing patterns of one square map, each carrying a Hilbert route and its closing flips.'));
     ledger.append(el('p', '', 'View 18, Thirty-six officers, six sixth powers, shows the golden AME(4,6) matrix of S. A. Rather, A. Burchardt, W. Bruzda, G. Rajchel-Mieldzioć, A. Lakshminarayan and K. Życzkowski (MIT licence, matrix-toolbox) with exact checks by Zolton and Claude, beside a search for six sixth powers that builds on Lander, Parkin and Selfridge and on Resta and Meyrignac.'));
     ledger.append(el('p', '', 'Goldbach involutions is Neon’s laboratory, with the gluing corrected and pattern checks added by Claude, on a concept by Zolton.'));
+    ledger.append(el('p', '', 'View 19, Proof chambers, opens with Arakelov arithmetic. Its source notes link the arithmetic Chow formulas to Bruinier, Burgos Gil and Kühn and the other three chambers to their atlas proofs.'));
+    ledger.append(el('p', '', 'View 20, the Carry drift lab, is Zolton’s p-adic packet construction built with Claude. The matched controls, the tower link and the height landscape follow an outline from Grok. Its identities are classical and credited on the page.'));
     const ledgerLinks = el('div', 'is-links'), notes = el('a', '', 'Adaptation notes ↗'), manifest = el('a', '', 'Complete source inventory ↗'), deductions = el('a', '', 'Riemann hypersphere: deductions & checks ↗'), periodThree = el('a', '', 'Period-three window (original view) ↗');
     notes.href = new URL('../atlas/gemini-interactive-notes.md', base).href; manifest.href = new URL('sources.json', base).href; periodThree.href = new URL('logistic-period-three.html', base).href; deductions.href = new URL('riemann-hypersphere-deductions.html', base).href; ledgerLinks.append(notes, manifest, deductions, periodThree); ledger.append(ledgerLinks);
     const related = el('p', 'is-links is-related'), duels = el('a', '', 'The swallow duels · Treasure Hunt ↗');
@@ -145,10 +157,12 @@
     }
     function ensureFrame() {
       if (frame || frameUnavailable || !visible()) return;
-      const source = new URL(selected.id + '.html?v=fit-1', base);
+      const chambers = selected.id === 'proof-chambers';
+      const source = new URL(selected.id + (chambers ? '.html?v=hub-1' : '.html?v=fit-1'), base);
       const exhibit = el('iframe', 'is-frame');
       exhibit.title = (selected.author || 'Gemini') + ' · ' + selected.title;
-      exhibit.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-top-navigation-by-user-activation');
+      const sandbox = 'allow-scripts allow-same-origin allow-top-navigation-by-user-activation';
+      exhibit.setAttribute('sandbox', chambers ? sandbox + ' allow-downloads' : sandbox);
       exhibit.style.display = 'none';
       exhibit.src = source.href;
       exhibit.addEventListener('load', () => {

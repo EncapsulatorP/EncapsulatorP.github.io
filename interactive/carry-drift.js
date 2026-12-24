@@ -265,6 +265,17 @@
   $('str-l').addEventListener('input', () => { $('str-l-out').textContent = $('str-l').value; });
   $('str-run').addEventListener('click', measure);
   $('tow-n').addEventListener('input', drawTower);
+  if (window.parent && window.parent !== window) {   // inside the Interactive hub
+    document.documentElement.classList.add('ix-embedded');
+    const tellHub = message => window.parent.postMessage(message, location.origin);
+    const reportSize = () => tellHub({ type: 'atlas-interactive-size', height: Math.ceil(document.body.getBoundingClientRect().height) + 2 });
+    new ResizeObserver(reportSize).observe(document.body);
+    window.addEventListener('load', () => { tellHub({ type: 'atlas-interactive-ready' }); reportSize(); });
+    window.addEventListener('message', event => {
+      if (event.source !== window.parent || event.origin !== location.origin) return;
+      if (event.data?.type === 'atlas-interactive-visibility' && !event.data.active && state.playing) togglePlay();
+    });
+  }
   drawBases(); drawPacket(); drawLandscape(); clearStreams(); drawTower();
   setTimeout(measure, 60);
 })();

@@ -95,7 +95,60 @@ function proofs() {
   for(const patch of [{D:7},{m:121},{k:-2},{a:.1},{b:NaN}])assert.throws(()=>ar(patch));
   console.log('PASS all 498 twin centres, 120 cap ratios, 600 phase points, 128 Catalan bounds, malformed input checks');
 }
-function controls() {
+function hub() {
+  const name='proof-chambers', html=read('interactive/index.html');
+  const order=['logistic','zeta-branching','twin-torus','riemann-hypersphere','riemann-optative','banquet-after-conquest','rg-lattice-hopf',name];
+  const fallback=html.split('<noscript>')[1].split('<details>')[0];
+  assert.deepEqual([...fallback.matchAll(/href="([a-z-]+)\.html"/g)].map(m=>m[1]),order);
+  for(const route of ['/interactive/?topic='+name,'/index.html#interactive?topic='+name]) {
+    const {doc,root,win}=makeDom();
+    const location=new URL(route,'https://example.invalid/');
+    const mount=doc.createElement('section');mount.setAttribute('data-interactive-space','');root.append(mount);
+    if(route.startsWith('/index'))root.className='page';
+    const create=doc.createElement;
+    doc.createElement=tag=>{
+      const el=create(tag);
+      el.classList.toggle=(k,on)=>on?el.classList.add(k):el.classList.remove(k);
+      el.scrollIntoView=el.focus=()=>{};
+      el.getBoundingClientRect=()=>({top:75,height:60});
+      el.offsetHeight=48;
+      return el;
+    };
+    mount.getClientRects=()=>[1];
+    delete win.IntersectionObserver;
+    win.innerHeight=900;win.scrollTo=()=>{};
+    doc.currentScript={src:new URL('/assets/interactive-space.js',location).href};
+    vm.runInNewContext(read('assets/interactive-space.js'),{
+      document:doc,window:win,location,URL,URLSearchParams,setTimeout(){},matchMedia:win.matchMedia,
+      history:{replaceState:(_,title,url)=>{location.href=url.href;}},
+      getComputedStyle:()=>({position:'static'}),MutationObserver:class{observe(){}}
+    });
+    const picker=mount.querySelector('select'), chips=mount.querySelectorAll('.is-chip');
+    assert.deepEqual(picker.children.slice(0,-1).map(o=>o.value),order);
+    assert.equal(picker.children.at(-1).label,'Legacy interactives');
+    assert.equal(picker.children.at(-1).children.length,13);
+    assert.ok(!picker.children.at(-1).children.some(o=>o.value===name));
+    assert.equal(chips.length,8);
+    assert.equal(chips[7].getAttribute('aria-selected'),'true');
+    assert.equal(mount.querySelector('.is-count').textContent,'8 / 8');
+    const frame=mount.querySelector('iframe');
+    assert.equal(new URL(frame.src).pathname,'/interactive/proof-chambers.html');
+    assert.match(frame.getAttribute('sandbox'),/allow-downloads/);
+    assert.match(read('interactive/proof-chambers.html'),/<main class="ix-exhibit">/);
+    frame.contentDocument={location:new URL(frame.src),querySelector:sel=>sel.includes('main.ix-exhibit'),querySelectorAll:()=>[],body:frame};
+    frame.handlers.load[0]();
+    assert.equal(frame.style.display,'');
+    const [prev,next]=mount.querySelectorAll('.is-step');
+    prev.click();assert.equal(picker.value,'rg-lattice-hopf');
+    assert.doesNotMatch(mount.querySelector('iframe').getAttribute('sandbox'),/allow-downloads/);
+    next.click();assert.equal(picker.value,name);assert.match(location.href,/topic=proof-chambers/);
+    next.click();assert.equal(picker.value,'logistic');
+    chips[0].handlers.keydown[0]({key:'End',preventDefault(){}});
+    assert.equal(picker.value,name);
+  }
+  console.log('PASS hub, home and fallback order, eighth tab, two deep links, legacy separation, frame loading and downloads');
+}
+function controls(embedded=false) {
   const html=read('interactive/proof-chambers.html'),d=makeDom({reduced:true});
   const {doc,win,root}=d;
   const make=doc.createElement;
@@ -114,10 +167,18 @@ function controls() {
     assert.ok(html.includes('href="#'+id+'"'));
   }
   const url=new URL('https://example.invalid/interactive/proof-chambers.html');
-  const sandbox=vm.createContext({document:doc,window:win,URL,URLSearchParams,location:url,IntersectionObserver:win.IntersectionObserver,
+  const messages=[];
+  let report,visibility;
+  if(embedded) {
+    win.parent={postMessage:(message,origin)=>{assert.equal(origin,url.origin);messages.push(message);}};
+    const listen=win.addEventListener;
+    win.addEventListener=(key,fn)=>{if(key==='message')visibility=fn;else listen(key,fn);};
+    doc.body.getBoundingClientRect=()=>({height:1000});
+  } else win.parent=win;
+  const sandbox=vm.createContext({ResizeObserver:class{constructor(fn){report=fn;}observe(){}},document:doc,window:win,URL,URLSearchParams,location:url,IntersectionObserver:win.IntersectionObserver,
     requestAnimationFrame:win.requestAnimationFrame,cancelAnimationFrame:win.cancelAnimationFrame,
     history:{replaceState:(_,title,fragment)=>{url.hash=fragment;}}});
-  for(const [_,src] of html.matchAll(/<script defer src="([^"?]+)"/g)) {
+  for(const [_,src] of html.matchAll(/<script defer[^>]*? src="([^"?]+)(?:\?[^"]*)?"/g)) {
     if(src.includes('pq-wordmark'))continue;
     const code=read(path.join('interactive',src));vm.runInContext(code,sandbox,{filename:src});
   }
@@ -134,7 +195,17 @@ function controls() {
   input('a',-1);assert.match(url.hash,/a=-1/);assert.match(get('verdict').textContent,/− T̂/);
   get('modes').children[3].click();const snapshot=url.hash;
   get('play').click();d.advance(1000);assert.equal(get('play').textContent,'Pause');
-  get('play').click();assert.equal(d.pending(),0);
+  if(embedded) {
+    assert.ok(doc.documentElement.classList.contains('ix-embedded'));
+    d.fire('load');report();
+    assert.equal(messages[0].type,'atlas-interactive-ready');
+    assert.equal(messages.at(-1).type,'atlas-interactive-size');
+    assert.equal(messages.at(-1).height,1002);
+    const data={type:'atlas-interactive-visibility',active:false};
+    visibility({data,source:win.parent,origin:url.origin});
+    assert.equal(get('play').textContent,'Play');
+  } else get('play').click();
+  assert.equal(d.pending(),0);
   preset('Cusp');assert.equal(get('modes').children.length,2);assert.match(get('metrics').textContent,/Withheld/);
   preset('Excluded');assert.equal(get('plate').hidden,true);assert.equal(get('metrics').textContent,'');
   get('heat').children[1].click();assert.equal(get('plate').hidden,false);
@@ -168,4 +239,4 @@ async function clips() {
   }
   console.log('PASS eight GIFs, 60 frames per clip, 600 × 340, six seconds');
 }
-(async()=>{arithmetic();proofs();controls();await clips();})().catch(e=>{console.error(e);process.exitCode=1;});
+(async()=>{arithmetic();proofs();hub();controls();controls(true);await clips();})().catch(e=>{console.error(e);process.exitCode=1;});
