@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate roadmap.json and generate the browser payload and full reading copy."""
+"""Publish the repository map and reading copy from the working plan."""
 import json
 import re
 from collections import Counter
@@ -8,7 +8,7 @@ from urllib.parse import urlparse, quote
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-plan = json.loads((HERE / 'roadmap.json').read_text())
+plan = json.loads((HERE / '_source' / 'roadmap.json').read_text())
 snapshot = json.loads((HERE / 'repository-snapshot.json').read_text())
 repos = plan['repositories']
 edges = plan['edges']
@@ -75,20 +75,39 @@ def rl(r):
 def src(items):
     return ' · '.join(link(s['label'],s['url']) for s in items)
 
+# The project ledger retains working assignments. The public site, its search
+# index, and its downloadable data all use the same evidence-only edition.
+plan['title'] = 'Research map and repository index'
+plan['summary'] = 'Explore the repositories, their mathematical connections and the evidence for each link.'
+plan['scope'] = plan['scope'].replace('Research purposes, links and planned work', 'Research purposes and links')
+for key in ('decisions', 'rupertMilestones', 'optionalAdapter', 'maintenance'):
+    plan.pop(key, None)
+for records, fields in (
+    (repos, ('nextTarget', 'acceptance', 'stopOrPivot')),
+    (edges, ('nextExperiment', 'deliverable')),
+    (plan['externalBridges'], ('nextTarget',)),
+    (plan['routes'], ('target',)),
+    (plan['stages'], ('target', 'gate')),
+):
+    for record in records:
+        for field in fields:
+            record.pop(field, None)
+for path in paths:
+    if path['title'].startswith('Next treasures · '):
+        path['title'] = path['title'].removeprefix('Next treasures · ').capitalize()
+    path['summary'] = 'Orange arrows show the reading order. Evidence labels describe the mathematical connections.'
+    for stop in path['stops']:
+        stop['title'] = by_id[stop['repo']]['family']
+        stop.pop('target', None)
+        stop.pop('gate', None)
+for key in plan['evidenceKey']:
+    if key['id'] == 'proposed':
+        key['color'] = '#9b74df'  # Match the existing map palette.
+(HERE / 'roadmap.json').write_text(json.dumps(plan, ensure_ascii=False, indent=2) + '\n')
+
 blocks=[]
-near_term = (
-    "## Next to build\n\n"
-    "1. **Validatron first.** Start with the 48 admissible lanes modulo 210. Retrieve its statement and premises, attempt a Lean proof, "
-    "and record the checker result, runtime, and model cost. Use failures to guide a new proof attempt "
-    "or a narrower statement.\n"
-    "2. **Playable proof applications · planned.** Use the [existing flying cubic quest]"
-    "(https://encapsulatorp.github.io/treasure-hunt/quest/) as a prototype. "
-    "Players should change a parameter, commit to a prediction, and test where the conclusion survives. "
-    "Link each game to the precise statement and proof."
-)
-blocks.append(f"**Organization decision record · {plan['edition']}**\n\n{plan['summary']}\n\n**{link('Open the interactive Pirates Plan',plan['publicUrl'])}** · {link('Canonical roadmap data','https://github.com/EncapsulatorP/EncapsulatorP.github.io/blob/main/planning/roadmap.json')}\n\n{plan['scope']}")
-blocks.append(near_term)
-blocks.append('# How we will use this\n\n'+plan['capacity']+'\n\n'+plan['scoring']['description']+'\n\n**Priority bands:** P0 shared foundations; P1 next research queue; P2 conditional follow-on; P3 exploratory or source-recovery work. Every repository is covered. Queue inclusion does not mean all work is active.\n\n**Link labels:** Existing navigation means a checked hyperlink; shared object means inspected independent work on a named object; proposed reuse carries an experiment or adapter to build; analogy preserves an interesting question without asserting an identity. No operational imported computation between the audited organization main branches was established. The optional Goldbach tower adapter remains unresolved.\n\nThe audit reviewed every README and tree plus selected core files. It did not rerun every repository test suite or certify every historical result.')
+blocks.append(f"**Research map · {plan['edition']}**\n\n{plan['summary']}\n\n**{link('Open the interactive Pirates Plan',plan['publicUrl'])}** · {link('Canonical roadmap data','https://github.com/EncapsulatorP/EncapsulatorP.github.io/blob/main/planning/roadmap.json')}\n\n{plan['scope']}")
+blocks.append('# How we will use this\n\n'+plan['capacity']+'\n\n'+plan['scoring']['description']+'\n\n**Priority bands:** P0 shared foundations; P1 research queue; P2 conditional follow-on; P3 exploratory or source-recovery work. Every repository is covered. Queue inclusion does not mean all work is active.\n\n**Link labels:** Existing navigation means a checked hyperlink; shared object means inspected independent work on a named object; proposed reuse carries an experiment or adapter to build; analogy preserves an interesting question without asserting an identity. No operational imported computation between the audited organization main branches was established. The optional Goldbach tower adapter remains unresolved.\n\nThe audit reviewed every README and tree plus selected core files. It did not rerun every repository test suite or certify every historical result.')
 key=['# Read the connection map','', 'The complete inventory and the research graph answer different questions: every current organization repository is registered, while connections record the documented, proposed and speculative bridges identified so far.','', '| Evidence level | Line pattern | Meaning |','| --- | --- | --- |']
 for level in plan.get('evidenceKey', []):
     key.append(f"| {clean(level['label'])} | {clean(level['pattern'])} | {clean(level['meaning'])} |")
@@ -97,47 +116,41 @@ blocks.append('\n'.join(key))
 for path in paths:
     itinerary=['# Pirate path · '+path['title'],'',path['summary'],'',link('Follow this expedition on the map',plan['publicUrl']+'?path='+quote(path['id'],safe='')),'']
     for i, stop in enumerate(path['stops'],1):
-        itinerary += [f"## {i}. {stop['title']}",'',rl(by_id[stop['repo']])+f" · earliest review {stop['stage']}",'','**Next treasure:** '+stop['target'],'','**Advance or pivot:** '+stop['gate'],'']
+        itinerary += [f"## {i}. {stop['title']}",'',rl(by_id[stop['repo']])+f" · earliest review {stop['stage']}",'']
     blocks.append('\n'.join(itinerary))
 st=['# Stages and decision windows','']
 for s in plan['stages']:
-    st += [f"## {s['id']} · {s['title']}",'',f"**{s['window']} · {s['effort']}**",'',s['target'],'','**Advance when:** '+s['gate'],'','**Depends on:** '+(', '.join(s['dependencies']) or 'Publication work in this session.'),'']
+    st += [f"## {s['id']} · {s['title']}",'',f"**{s['window']} · {s['effort']}**",'','**Depends on:** '+(', '.join(s['dependencies']) or 'Publication work in this session.'),'']
 blocks.append('\n'.join(st))
-rank=['# Full ranked repository register','','M/I/R = meaningfulness / importance / ROI, each 1–5. Effort is the first target estimate, not an allocated calendar commitment.','','| Rank | Repository | Priority / earliest window | M/I/R | First-target effort |','| ---: | --- | --- | --- | --- |']
+rank=['# Full ranked repository register','','M/I/R = meaningfulness / importance / ROI, each 1–5. Effort figures are estimates.','','| Rank | Repository | Priority / earliest window | M/I/R | Estimated effort |','| ---: | --- | --- | --- | --- |']
 for r in sorted(repos,key=lambda x:x['rank']):
     sc=r['scores']
     rank.append(f"| {r['rank']} | {rl(r)} · {r['visibility']} | {r['priority']} · {r['stage']} | {sc['meaningfulness']}/{sc['importance']}/{sc['roi']} | {clean(r['effort'])} |")
 blocks.append('\n'.join(rank))
-blocks.append('# Searchable research routes\n\nLocal search includes repo names, concepts and edge work. GitHub code search depends on the reader’s source permissions.')
+blocks.append('# Searchable research routes\n\nLocal search includes repository names, concepts and connections. GitHub code search depends on the reader’s source permissions.')
 for r in plan['routes']:
     nodes=' → '.join(rl(by_id[n]) for n in r['repositories'])
-    blocks.append(f"## {r['id']} · {r['title']}\n\n**Question:** {r['question']}\n\n{nodes}\n\n**Target (review from {r['stage']}):** {r['target']}\n\n**Connections:** {', '.join(r['edgeIds'])}\n\n{link('Search this route in Pirates Plan',r['localUrl'])} · {link('Search organization code',r['searchUrl'])}")
-blocks.append('# Repository purposes and next targets')
+    blocks.append(f"## {r['id']} · {r['title']}\n\n**Question:** {r['question']}\n\n{nodes}\n\n**Connections:** {', '.join(r['edgeIds'])}\n\n{link('Search this route in Pirates Plan',r['localUrl'])} · {link('Search organization code',r['searchUrl'])}")
+blocks.append('# Repository purposes and sources')
 for r in sorted(repos,key=lambda x:x['rank']):
     sc=r['scores']
-    blocks.append(f"## {r['rank']}. {r.get('shortName',r['name'])}\n\n**{link(r['name'],r['url'])}** · {r['visibility']} · {r['family']} · {r['priority']} · {r['stage']} ({r['reviewWindow']})\n\n**Purpose:** {r['purpose']}\n\n**Current source state:** {r['currentState']}\n\n**Planning status:** {r['status']}. M/I/R: {sc['meaningfulness']}/{sc['importance']}/{sc['roi']}. {r['rationale']}\n\n**Next target ({r['effort']}):** {r['nextTarget']}\n\n**Acceptance:** {r['acceptance']}\n\n**Stop or pivot:** {r['stopOrPivot']}\n\n**Connections:** {', '.join(r['links'])}\n\n**Sources:** {src(r['sources'])}\n\n**Reviewed commit:** {link(r['source']['commit'][:12],r['url']+'/commit/'+r['source']['commit'])} · {link('Open this graph neighborhood',plan['publicUrl']+'?repo='+quote(r['id'],safe=''))}")
-blocks.append('# Inter-repository link ledger\n\nDirection records proposed artifact flow or the source of a hyperlink. A shared-object edge does not imply a theorem transfer. Each connection includes its next work.')
+    blocks.append(f"## {r['rank']}. {r.get('shortName',r['name'])}\n\n**{link(r['name'],r['url'])}** · {r['visibility']} · {r['family']} · {r['priority']} · {r['stage']} ({r['reviewWindow']})\n\n**Purpose:** {r['purpose']}\n\n**Current source state:** {r['currentState']}\n\n**Planning status:** {r['status']}. M/I/R: {sc['meaningfulness']}/{sc['importance']}/{sc['roi']}. {r['rationale']}\n\n**Connections:** {', '.join(r['links'])}\n\n**Sources:** {src(r['sources'])}\n\n**Reviewed commit:** {link(r['source']['commit'][:12],r['url']+'/commit/'+r['source']['commit'])} · {link('Open this graph neighborhood',plan['publicUrl']+'?repo='+quote(r['id'],safe=''))}")
+blocks.append('# Inter-repository link ledger\n\nDirection records proposed artifact flow or the source of a hyperlink. A shared-object edge does not imply a theorem transfer.')
 for kind in ['existing-link','shared-object','proposed-reuse','analogy','existing-code']:
     selected=[e for e in edges if e['kind']==kind]
     if not selected:continue
     lines=[f"## {KIND[kind]}",'']
     for e in selected:
-        lines += [f"### {e['id']} · {e['label']}",'',f"**{rl(by_id[e['from']])} → {rl(by_id[e['to']])}** · review from {e['stage']}",'',e['mechanism'],'',f"**Evidence level:** {e['evidenceLevel']}. **Known basis:** {e['knownBasis']}",'',f"**Open question:** {e['openQuestion']}",'',f"**Status:** {e['status']}",'',f"**Next experiment:** {e['nextExperiment']}",'',f"**Output:** {e['deliverable']}",'',f"**Evidence:** {src(e['evidence'])}",'']
+        lines += [f"### {e['id']} · {e['label']}",'',f"**{rl(by_id[e['from']])} → {rl(by_id[e['to']])}** · review from {e['stage']}",'',e['mechanism'],'',f"**Evidence level:** {e['evidenceLevel']}. **Known basis:** {e['knownBasis']}",'',f"**Open question:** {e['openQuestion']}",'',f"**Status:** {e['status']}",'',f"**Evidence:** {src(e['evidence'])}",'']
     blocks.append('\n'.join(lines))
-rup=['# Rupert / Noperthedron restart','','The first win is a reliable geometry instrument and reusable witnesses. A Collatz-convergence/Rupert equivalence remains an unproved target, with no proof deadline. The audit reproduced origin-dependent translation search and zero-clearance boundary acceptance in the current proxy.','','| Target | Review window | Concrete output |','| --- | --- | --- |']
-for m in plan['rupertMilestones']:
-    rup.append(f"| {m['id']} · {m['target']} | {m['window']} | {clean(m['output'])} |")
+rup=['# Rupert and the Noperthedron', '', 'The audit reproduced origin-dependent translation search and zero-clearance boundary acceptance in the current proxy. A Collatz–Rupert equivalence remains unproved.']
 rup += ['', '**Exact small lemma:** standard integer Collatz consecutive triples lie on three affine lines (split even inputs modulo 4 and odd inputs). Their support, convex hull and the implemented time-augmented embedding are different objects.', '', '**Control sources:** '+link('Steininger–Yurkevich paper','https://arxiv.org/html/2508.18475v2')+' · '+link('Authors’ source','https://github.com/Jakob256/Rupert')+' · '+link('Lean formalization','https://github.com/jcreedcmu/Noperthedron')+'. Inspected, not rerun during this audit.']
 blocks.append('\n'.join(rup))
 ext=['# External bridges and recovered threads','','Outside the 32-repository count. Private source URLs retain their existing access requirements.','']
 for b in plan['externalBridges']:
-    ext += [f"## {b['id']} · {b['title']}",'',b['purpose'],'',f"**State:** {b['status']}",'',f"**Next target:** {b['nextTarget']}",'','**Organization links:** '+', '.join(rl(by_id[n]) for n in b['linksTo']),'','**Sources:** '+link('Primary thread',b['url'])+(' · '+src(b['sources']) if b['sources'] else ''),'']
+    ext += [f"## {b['id']} · {b['title']}",'',b['purpose'],'',f"**State:** {b['status']}",'','**Organization links:** '+', '.join(rl(by_id[n]) for n in b['linksTo']),'','**Sources:** '+link('Primary thread',b['url'])+(' · '+src(b['sources']) if b['sources'] else ''),'']
 blocks.append('\n'.join(ext))
-dec=['# Decision Targets','']
-for d in plan['decisions']:
-    dec += [f"## {d['id']} · {d['title']}",'',d['decision'],'',f"**Gate ({d['stage']}):** {d['gate']}",'']
-blocks.append('\n'.join(dec))
-blocks.append('# Claim boundaries and maintenance\n\n'+'\n'.join('- '+x for x in plan['claimBoundaries'])+'\n\n'+plan['maintenance']+'\n\n**Research direction:** Zolton aka Inge / EncapsulatorP. **First portfolio recovery and implementation:** ChatGPT · GPT-6 Astra Pro, 21 November 2026. Existing source authorship and credits remain with their repositories.')
+blocks.append('# Claim boundaries\n\n'+'\n'.join('- '+x for x in plan['claimBoundaries'])+'\n\n**Research direction:** Zolton aka Inge / EncapsulatorP. **First portfolio recovery and implementation:** ChatGPT · GPT-6 Astra Pro, 21 November 2026. Existing source authorship and credits remain with their repositories.')
 md='# '+plan['title']+'\n\n'+'\n\n'.join(blocks)+'\n'
 (HERE/'next-treasures-hunt.md').write_text(md)
 payload=json.dumps(plan,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c').replace('\u2028','\\u2028').replace('\u2029','\\u2029')

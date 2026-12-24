@@ -20,10 +20,6 @@ $$
 
 Count free positions in a reversed string, then distinguish ordinary reversal from reverse complementation. An expected number of independent complete-string draws is not a guarantee for overlapping windows.
 
-### One concrete next step
-
-Before making a biophysical claim, specify a physical alphabet, pairing rule and measurable stability or decay criterion. The finite combinatorics supplies no biochemical feasibility result.
-
 ### Sources and related reading
 
 The following pages give the complete derivation from the stated definitions. The historical collection records the original fragments and argument.

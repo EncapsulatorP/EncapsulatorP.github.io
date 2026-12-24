@@ -37,7 +37,7 @@
   function unique(values) { return Array.from(new Set(values)); }
   function repoText(repo) {
     return normal([repo.id, repo.name, repo.family, repo.purpose, repo.currentState, repo.status, repo.priority,
-      repo.stage, repo.nextTarget, repo.acceptance, repo.stopOrPivot, repo.rationale, repo.keywords, repo.sources]);
+      repo.stage, repo.rationale, repo.keywords, repo.sources]);
   }
   function queryMatches(text, query) {
     var terms = normal(query).trim().split(/\s+/).filter(Boolean);
@@ -50,14 +50,13 @@
       list(ids).forEach(function (id) { if (index.has(id)) index.set(id, index.get(id) + ' ' + normal(value)); });
     }
     list(data.edges).forEach(function (edge) {
-      append([edge.from, edge.to], [edge.from, edge.to, edge.label, edge.kind, edge.evidenceLevel, edge.knownBasis, edge.openQuestion, edge.mechanism, edge.status, edge.nextExperiment, edge.deliverable, edge.keywords, edge.evidence]);
+      append([edge.from, edge.to], [edge.from, edge.to, edge.label, edge.kind, edge.evidenceLevel, edge.knownBasis, edge.openQuestion, edge.mechanism, edge.status, edge.keywords, edge.evidence]);
     });
-    list(data.externalBridges).forEach(function (bridge) { append(bridge.linksTo, [bridge.title, bridge.purpose, bridge.nextTarget, bridge.status, bridge.keywords, bridge.sources]); });
-    list(data.routes).forEach(function (route) { append(route.repositories, [route.title, route.question, route.target, route.keywords]); });
+    list(data.externalBridges).forEach(function (bridge) { append(bridge.linksTo, [bridge.title, bridge.purpose, bridge.status, bridge.keywords, bridge.sources]); });
+    list(data.routes).forEach(function (route) { append(route.repositories, [route.title, route.question, route.keywords]); });
     list(data.piratePaths).forEach(function (path) {
-      list(path.stops).forEach(function (stop) { append([stop.repo], [path.title, path.summary, stop.title, stop.target, stop.gate, stop.stage]); });
+      list(path.stops).forEach(function (stop) { append([stop.repo], [path.title, path.summary, stop.title, stop.stage]); });
     });
-    append(['collatz_rupert_delay_embedding'], data.rupertMilestones);
     return index;
   }
   function filterRepositories(repositories, state, route, searchIndex) {
@@ -261,7 +260,7 @@
     }
     function updateTitle() {
       var active = PLAN_ROUTES.includes((location.hash || '').replace(/^#/, '').split('?')[0]);
-      document.title = active ? (data.title || 'Next treasures hunt planning') + ' — EncapsulatorP' : oldTitle;
+      document.title = active ? (data.title || 'Research map and repository index') + ' — EncapsulatorP' : oldTitle;
     }
     function scrollTo(id, focus) {
       var target = get(id); if (!target) return;
@@ -323,7 +322,7 @@
       values.forEach(function (value) { var option = node('option', '', value.label || value); option.value = value.value || value; select.append(option); });
     }
     function renderStatic() {
-      put('pp-edition', data.edition || data.asOf); put('pp-summary', data.summary || 'A complete repository map, a ranked research programme, and the next piece of work on every connection.');
+      put('pp-edition', data.edition || data.asOf); put('pp-summary', data.summary || 'Explore the repositories and the evidence for each connection.');
       if (data.pageUrl) {
         var pageAccess = node('span', 'pp-page-access');
         var pageLink = addLink(pageAccess, data.pageUrl, 'Planning Page ↗', 'pp-reading-link');
@@ -339,7 +338,7 @@
       }
       var stats = clear('pp-stats'), privateCount = repositories.filter(function (repo) { return normal(repo.visibility) === 'private'; }).length;
       [[repositories.length, 'Repositories', (repositories.length - privateCount) + ' public · ' + privateCount + ' private'],
-        [edges.length, 'Connections in the plan', 'evidence levels shown'], [routes.length, 'Research routes', 'across the portfolio'], [stages.length, 'Programme stages', 'with decision gates']].forEach(function (item) {
+        [edges.length, 'Connections in the plan', 'evidence levels shown'], [routes.length, 'Research routes', 'across the portfolio'], [stages.length, 'Programme stages', 'with estimated effort']].forEach(function (item) {
         var box = node('div'), dd = node('dd', '', item[0]); dd.append(node('span', '', item[2])); box.append(node('dt', '', item[1]), dd); stats.append(box);
       });
       [['pp-scope', 'Coverage', data.scope], ['pp-capacity', 'Capacity assumption', data.capacity]].forEach(function (item) {
@@ -351,7 +350,7 @@
         var card = node('article', 'pp-stage'); card.id = 'pp-stage-' + encodeURIComponent(stage.id);
         card.append(node('h4', '', stage.title || stage.id), node('span', 'pp-window', stage.window));
         var dl = node('dl');
-        [['Target', stage.target], ['Decision gate', stage.gate], ['Effort', stage.effort], ['Depends on', list(stage.dependencies).map(stageTitle)]].forEach(function (pair) {
+        [['Effort', stage.effort], ['Depends on', list(stage.dependencies).map(stageTitle)]].forEach(function (pair) {
           if (plain(pair[1])) dl.append(node('dt', '', pair[0]), node('dd', '', pair[1]));
         });
         card.append(dl); timeline.append(card);
@@ -365,26 +364,19 @@
           var repo = byId.get(id), pill = node('span', '', repo && repo.shortName || repoName(id));
           pill.title = repoName(id); pills.append(pill);
         }); card.append(pills);
-        var target = node('p', 'pp-route-target'); target.append(node('strong', '', 'The next result'), document.createTextNode(plain(route.target))); card.append(target);
         card.append(button('Trace this route ↗', function () { selectRoute(route.id); }, 'pp-button pp-button-quiet'));
         if (route.searchUrl) { var search = safeLink(route.searchUrl, 'Search route source code ↗', 'pp-reading-link'); if (search) card.append(search); }
-        if (list(route.keywords).length) card.append(button('Find related plans ↓', function () {
+        if (list(route.keywords).length) card.append(button('Find related projects ↓', function () {
           state.route = ''; state.repo = ''; state.path = ''; state.edge = ''; state.q = plain(route.keywords[0]); state.family = ''; state.priority = ''; state.visibility = '';
           saveState(true); renderDynamic(); scrollTo('pp-register-title', true);
         }, 'pp-text-button pp-route-search'));
         routeRoot.append(card);
       });
-      var decisions = clear('pp-decisions');
-      list(data.decisions).forEach(function (decision, index) {
-        var card = node('article', 'pp-decision');
-        card.append(node('span', 'pp-route-label', (decision.id || 'D' + (index + 1)) + (decision.stage ? ' / ' + stageTitle(decision.stage) : '')), node('h4', '', decision.title));
-        field(card, 'Decision', decision.decision); field(card, 'Evidence needed', decision.gate); decisions.append(card);
-      });
       var bridges = clear('pp-bridges');
       list(data.externalBridges).forEach(function (bridge) {
         var card = node('article', 'pp-bridge'); card.append(node('h4', '', bridge.title));
         if (bridge.status) card.append(node('span', 'pp-edge-kind', bridge.status));
-        field(card, 'Purpose', bridge.purpose); field(card, 'Next target', bridge.nextTarget);
+        field(card, 'Purpose', bridge.purpose);
         if (list(bridge.linksTo).length) {
           card.append(node('span', 'pp-detail-label', 'Connects to'));
           var linked = node('ul', 'pp-detail-links');
@@ -404,7 +396,7 @@
       addOptions('pp-priority', unique(repositories.map(function (repo) { return repo.priority; }).filter(Boolean)).sort());
       addOptions('pp-pirate-path', piratePaths.map(function (path) { return { value: path.id, label: path.title || path.id }; }));
       get('pp-path-launch').hidden = !piratePaths.length;
-      if (piratePaths.length) get('pp-hero-actions').prepend(button('Pirate path · next treasures ↗', function () { selectPath(piratePaths[0].id); }, 'pp-button pp-button-expedition'));
+      if (piratePaths.length) get('pp-hero-actions').prepend(button('Pirate path ↗', function () { selectPath(piratePaths[0].id); }, 'pp-button pp-button-expedition'));
       var kindSelect = get('pp-edge-kind');
       if (!Array.from(kindSelect.options).some(function (option) { return option.value === 'existing-link'; })) {
         var option = node('option', '', KINDS['existing-link'].label); option.value = 'existing-link'; kindSelect.append(option);
@@ -485,14 +477,14 @@
         node('p', '', repoName(edge.from) + ' → ' + repoName(edge.to)));
       var basis = node('div');
       field(basis, 'Documented starting point', edge.knownBasis || edge.mechanism);
-      field(basis, 'Still open / next work', edge.openQuestion || edge.nextExperiment);
+      field(basis, 'Open question', edge.openQuestion);
       box.append(heading, basis);
     }
     function renderItinerary() {
       var path = pathById.get(state.path), container = clear('pp-itinerary'); container.hidden = !path;
       if (!path) return;
       var heading = node('div', 'pp-itinerary-heading'), text = node('div');
-      text.append(node('p', 'pp-eyebrow', 'Pirate path / planned expedition'), node('h4', '', path.title), node('p', '', path.summary || 'Each stop has a next target. The orange connections show work order rather than proof or dependency.'));
+      text.append(node('p', 'pp-eyebrow', 'Pirate path / planned expedition'), node('h4', '', path.title), node('p', '', path.summary || 'Orange arrows show the reading order.'));
       heading.append(text);
       if (state.repo) heading.append(button('Return to the full expedition ↑', function () { state.repo = ''; state.edge = ''; saveState(true); renderDynamic(); scrollTo('pp-map-title', true); }, 'pp-button pp-button-expedition'));
       container.append(heading);
@@ -501,7 +493,6 @@
         var card = node('li', 'pp-itinerary-stop' + (state.repo === stop.repo ? ' is-current' : ''));
         card.append(node('span', 'pp-stop-number', String(index + 1).padStart(2, '0')), node('span', 'pp-route-label', stop.stage ? stageTitle(stop.stage) : 'Planned stop'), node('h5', '', stop.title || repoName(stop.repo)));
         card.append(button(repoName(stop.repo) + ' ↗', function () { selectRepo(stop.repo, true); }, 'pp-stop-repo'));
-        field(card, 'Next target', stop.target); field(card, 'Gate before continuing', stop.gate);
         ordered.append(card);
       });
       container.append(ordered);
@@ -603,15 +594,15 @@
       var left = node('div'), right = node('div');
       left.append(node('span', 'pp-route-label', 'Selected repository / ' + (repo.priority || '') + (repo.rank ? ' · rank ' + repo.rank : '')), node('h4', '', repoName(repo.id)), node('p', '', repo.purpose));
       var actions = node('div', 'pp-actions');
-      actions.append(button('Open its full plan ↓', function () { showRegister(repo.id); }));
+      actions.append(button('Open its full record ↓', function () { showRegister(repo.id); }));
       addLink(actions, repo.url, 'Repository ↗', 'pp-inline-link'); left.append(actions);
-      field(right, 'Next target', repo.nextTarget); field(right, 'Pass condition', repo.acceptance);
+      field(right, 'Current source state', repo.currentState);
       target.append(left, right);
     }
     function renderEdges() {
       get('pp-edges').querySelectorAll('details[data-edge]').forEach(function (detail) { if (detail.open) openEdges.add(detail.dataset.edge); else openEdges.delete(detail.dataset.edge); });
       var view = visibleGraphData(), matching = view.edges.filter(function (edge) {
-        return queryMatches(normal([repoName(edge.from), repoName(edge.to), edge.label, edge.kind, evidenceLevel(edge), edge.knownBasis, edge.openQuestion, edge.mechanism, edge.status, edge.nextExperiment, edge.deliverable, edge.keywords, edge.evidence]), state.eq);
+        return queryMatches(normal([repoName(edge.from), repoName(edge.to), edge.label, edge.kind, evidenceLevel(edge), edge.knownBasis, edge.openQuestion, edge.mechanism, edge.status, edge.keywords, edge.evidence]), state.eq);
       });
       var container = clear('pp-edges');
       matching.forEach(function (edge) {
@@ -625,8 +616,6 @@
         if (edge.knownBasis && edge.knownBasis !== edge.mechanism) field(body, 'What connects them', edge.mechanism);
         field(body, 'Current evidence', edge.status);
         field(body, 'Open question / what is still open', edge.openQuestion);
-        field(body, 'Next experiment', edge.nextExperiment);
-        field(body, 'Deliverable', edge.deliverable);
         field(body, 'Earliest stage', stageTitle(edge.stage));
         sources(body, edge.evidence, 'Evidence for the connection');
         var actions = node('div', 'pp-actions');
@@ -635,7 +624,7 @@
         body.append(actions); card.append(summary, body); container.append(card);
       });
       put('pp-edge-count', matching.length + ' of ' + view.edges.length + ' connections' + (state.repo ? ' touching ' + repoName(state.repo) : state.path ? ' among the expedition stops' : state.route ? ' on this route' : ' in the portfolio'));
-      put('pp-edge-context', state.repo ? 'All links touching ' + repoName(state.repo) + '. Open a connection for its evidence and planned work.' : state.path ? 'Research connections among the expedition stops. Orange work-order arrows are not additional mathematical edges.' : state.route ? 'The work on each connection in the selected research route.' : 'Each connection separates its documented starting point from its open question and planned work.');
+      put('pp-edge-context', state.repo ? 'All links touching ' + repoName(state.repo) + '. Open a connection to read its evidence.' : state.path ? 'Research connections among the expedition stops. Orange work-order arrows are not additional mathematical edges.' : state.route ? 'Connections in the selected research route.' : 'Each connection lists its evidence and open questions.');
       get('pp-edge-empty').hidden = matching.length > 0;
     }
     function renderRepositories() {
@@ -660,8 +649,6 @@
           field(left, 'Matched through its connections', contextLabels.length ? contextLabels : 'A related research route. Follow its connections to inspect the shared question.');
         }
         field(left, 'Current state', repo.currentState);
-        field(left, 'Next target', repo.nextTarget); field(left, 'Acceptance criterion', repo.acceptance);
-        field(left, 'Stop or pivot', repo.stopOrPivot);
         if (repo.rationale) field(left, 'Why it has this priority', repo.rationale);
         appendScores(right, repo);
         description(right, [['Status', repo.status], ['Stage', stageTitle(repo.stage)], ['Review', repo.reviewWindow], ['Effort', repo.effort], ['Owner', repo.owner]]);
@@ -675,17 +662,6 @@
         var direct = node('a', 'pp-inline-link', 'Link to this plan'); direct.href = '#pirates-plan?repo=' + encodeURIComponent(repo.id);
         direct.addEventListener('click', function (event) { event.preventDefault(); selectRepo(repo.id, true); }); actions.append(direct);
         left.append(actions); body.append(left, right);
-        if (repo.id === 'collatz_rupert_delay_embedding' && list(data.rupertMilestones).length) {
-          var milestones = node('section', 'pp-rupert-plan');
-          milestones.append(node('h5', '', 'The Rupert restart · ' + data.rupertMilestones.length + ' bounded targets'));
-          var steps = node('ol', 'pp-rupert-milestones');
-          data.rupertMilestones.forEach(function (milestone) {
-            var item = node('li'), heading = node('div');
-            heading.append(node('span', 'pp-milestone-window', milestone.id + ' / ' + milestone.window), node('h6', '', milestone.target));
-            item.append(heading, node('p', '', milestone.output)); steps.append(item);
-          });
-          milestones.append(steps); body.append(milestones);
-        }
         card.append(summary, body); container.append(card);
       });
       put('pp-repo-count', visible.length + ' of ' + repositories.length + ' repositories' + (path ? ' · Pirate path: ' + path.title : route ? ' · route: ' + route.title : '') + (state.q ? ' · matching “' + state.q + '”' : ''));

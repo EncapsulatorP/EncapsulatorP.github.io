@@ -10,7 +10,7 @@ Research direction and original explorations: Zolton / EncapsulatorP. Recovery, 
 
 ## Read the evidence
 
-Exact entries contain an identity or a written argument under stated assumptions. Finite-depth observations concern the displayed construction and cutoff. Reported computations retain their original provenance and are not described as reruns. Exploratory constructions and conjectural directions include the next concrete question. Classical identities are credited as mathematical background; no priority claim follows from inclusion.
+Exact entries contain an identity or a written argument under stated assumptions. Finite-depth observations concern the displayed construction and cutoff. Reported computations retain their original provenance and are not described as reruns. Classical identities are credited as mathematical background; no priority claim follows from inclusion.
 
 Exact identity / written proof: 29 | Finite-depth observation: 4 | Reported computation: 1 | Conjectural direction: 2 | Exploratory construction: 9 | Research tooling: 2
 
@@ -79,7 +79,7 @@ u = 2z,  X = c^(c^(c^u))
 Ω = W(1) belongs to the related fixed-point construction
 ```
 
-**Why follow it.** The original visual now opens a navigable research chain, with the strongest derived results and the next proof questions close together.
+**Why follow it.** The diagram connects logarithmic descent, alternating towers and the fixed point Ω = W(1).
 
 The supplied cover is preserved exactly. Its historical notation points to a broader thread; the current real tower remainder is the threefold logarithmic inverse shown here, for c > 1 and valid positive intermediate arguments.
 
@@ -90,8 +90,6 @@ The alternating real tower has a separate global convergence proof and sharp env
 Lower-case ω here names a tower remainder. Ω = W(1) is the Omega constant, and Ω(n) elsewhere counts prime factors with multiplicity. Their roles are kept distinct.
 
 The user identified this as a synthesis of about five or six conversations, including a shared and branched conversation. The recovered sources establish parts of that chain; a complete transcript lineage is not claimed.
-
-**Next experiment or question.** Formalize the inverse chain and the local order-response identity, then bound the higher-order remainder on a specified neighborhood.
 
 **Sources**
 
@@ -125,8 +123,6 @@ For u = ε sin θ, the quadratic term contains a constant and a second harmonic.
 
 The statement is a local expansion for the defined maps. The Prime Forms source preserves Neo’s visual layout and helper work, alongside the earlier Ω analysis and the user’s initiating questions.
 
-**Next experiment or question.** Measure the remainder after removing the quadratic term across several prime pairs and shrinking amplitudes.
-
 **Sources**
 
 - [Recovered construction and checked derivation](https://github.com/EncapsulatorP/EncapsulatorP.github.io/blob/main/atlas/recovered-bridges.md#omega-layer-order)
@@ -158,8 +154,6 @@ For any 0 < r < v_max − 1, put v = 1 + r. The equation t exp(−t) = v log v h
 
 For the specimen r = 0.1, those bases are approximately 1.11320562853413457 and 24.3391050566861714. At the envelope the two solutions meet.
 
-**Next experiment or question.** Use the two inverse branches to compare a preregistered arithmetic target across bases, keeping the target fixed before tuning.
-
 **Sources**
 
 - [Written argument · this atlas edition](https://github.com/EncapsulatorP/EncapsulatorP.github.io/blob/main/atlas/mathematical-notes.md#sharp-tower-envelope)
@@ -189,8 +183,6 @@ Every starting value v₀ ≥ 1 enters [1, exp(1/e)] after one update. The deriv
 At c = 1.11, the recomputed phases are u ≈ 0.89177745064481416237 and v ≈ 1.09753406961538895124. They belong to the imposed alternating-sign system.
 
 The earlier public solver implemented the bound, while its linked proof note was absent from the default branch. This edition supplies the written proof. The decimal calculations report residuals; they are not outward-rounded interval certificates.
-
-**Next experiment or question.** Formalize the invariant interval and contraction argument, then certify numerical phase intervals with rounding included.
 
 **Sources**
 
@@ -222,8 +214,6 @@ At r*, that product is −1. Thus the derivative of f_r*⁴ is 1 at either cycle
 
 C_* is a linear-response operator with C_*⁴ = I. The nonlinear fourth iterate f_r*⁴ is not the identity map on an interval.
 
-**Next experiment or question.** Compute the first nonzero higher-order term at the cycle and compare it with the Ω-layer order effect.
-
 **Sources**
 
 - [Recovered construction and checked derivation](https://github.com/EncapsulatorP/EncapsulatorP.github.io/blob/main/atlas/recovered-bridges.md#logistic-quarter-turn)
@@ -254,8 +244,6 @@ Comparing |s−2|² and |s+1|² gives the half-plane/disk equivalence. The inver
 Using beta’s functional equation and zero symmetry, zero-freeness of the open disk is equivalent to the critical-line assertion for beta’s nontrivial zeros. This is the Riemann hypothesis for L(s, χ₄), not a proof and not the ordinary zeta hypothesis.
 
 A related weighted Gauss construction satisfies (L_t 1)(0) = β(2t) in its absolute-convergence domain. One vanishing evaluation is different from a vanishing operator determinant.
-
-**Next experiment or question.** Specify the function space and branch convention before comparing an operator trace, determinant and point evaluation.
 
 **Sources**
 
@@ -290,8 +278,6 @@ A nontrivial positive Collatz cycle cannot contain 1 or 2, so its entries are at
 
 This is an exact asymptotic characterization. It does not supply a finite-prefix decision rule or show that A(n) equals 7/12 for every starting value.
 
-**Next experiment or question.** Formalize the orbit dichotomy and Abel limit, then identify what effective error control would be needed to use finite discounted sums.
-
 **Sources**
 
 - [Recovered construction and checked derivation](https://github.com/EncapsulatorP/EncapsulatorP.github.io/blob/main/atlas/recovered-bridges.md#abel-orbit-signature)
@@ -321,8 +307,6 @@ Write δ_n=e−x_n. Taylor expansion gives δ_(n+1)=δ_n−δ_n²/(2e)+O(δ_n³)
 
 This is the ordinary positive tower at base exp(1/e), with the stated starting value. The alternating tower is a different construction and has a different convergence mechanism.
 
-**Next experiment or question.** Formalize the reciprocal-error asymptotic and compare the finite-depth rate with the alternating contraction bound.
-
 **Sources**
 
 - [Published recovered story](https://encapsulatorp.github.io/#buried-critical-tower)
@@ -350,8 +334,6 @@ Use u^(−au)=exp(−a u log u) for real 0<u≤1, with its continuous endpoint l
 The substitution u=exp(−t) gives ∫₀¹(−u log u)^k du = k!/(k+1)^(k+1). Dividing by k! and reindexing produces the displayed series.
 
 At phase returns α(x²−y+1)∈ℤ, a=1 and the integral takes the familiar value approximately 1.291286. The identity defines what the phase picture is measuring.
-
-**Next experiment or question.** Bound truncation error uniformly on a chosen phase circle and compare the integral and series numerically.
 
 **Sources**
 
@@ -381,8 +363,6 @@ For q ≠ 0, x^n−q^n has n distinct complex roots: its derivative n x^(n−1) 
 At n = 10, the roots can be grouped as qζ₅^j and −qζ₅^j. Each pair has sum zero. q = 0 is a different, non-semisimple case and is excluded.
 
 The result is finite polynomial algebra. A physical interpretation or a claimed cohomological invariant requires its own defined model and argument.
-
-**Next experiment or question.** Write the evaluation and reconstruction maps explicitly, then test which proposed sector operations respect the algebra.
 
 **Sources**
 
@@ -414,8 +394,6 @@ With N rows, pairwise distinct remainders give a permutation of the ordinary Fou
 
 A tower selector can have short cycles modulo N. Orthogonality therefore comes from the verified permutation property, while any benefit of its ordering is a separate experiment.
 
-**Next experiment or question.** Publish the selector’s period and collision count, then compare its ordering against random permutations on the same workload.
-
 **Sources**
 
 - [Recovered construction and checked derivation](https://github.com/EncapsulatorP/EncapsulatorP.github.io/blob/main/atlas/recovered-bridges.md#tower-hadamard)
@@ -445,8 +423,6 @@ For odd primes p ≤ q, m and d are integers. Goldbach representations of 2m lie
 The diagonal d = 0 corresponds to p = q and remains a valid Goldbach representation. The pair 2 + 2 is handled separately from the odd-prime picture.
 
 The atlas exhibit enumerates unordered pairs exactly for its displayed finite range. Finding a point at every centre, or infinitely many points at d = 1, remains a separate question.
-
-**Next experiment or question.** Compare fixed-centre and fixed-gap slices with the same finite counting convention and with the diagonal visible.
 
 **Sources**
 
@@ -478,8 +454,6 @@ For m ≥ 3, both factors in (m − 1)(m + 1) are at least 2. Their Ω values ad
 
 The Möbius pattern alone also occurs at m = 34: 1155 = 3·5·7·11, followed by 34². The existing Disappointment Islands entry keeps this useful counterexample alongside the original identity.
 
-**Next experiment or question.** Formalize the elementary factor-count equivalence and attach the toolchain and successful proof check to the source.
-
 **Sources**
 
 - [Statements, proofs and counterexample](https://github.com/EncapsulatorP/EncapsulatorP.github.io/blob/main/lemmas/LEMMAS.md)
@@ -509,8 +483,6 @@ G(N) counts ordered pairs. If U(N) counts unordered pairs, then 2U(N) = G(N) + 1
 T(X) counts primes p ≤ X with p + 2 prime. The coefficient comes from (p + 2) − p = 2 in the Laurent product.
 
 All products here are finite, so no analytic convergence assumption is needed. The companion checks all 149 even N from 4 through 300 against direct enumeration.
-
-**Next experiment or question.** Formalize coefficient extraction first; keep the uniform positivity and unbounded-growth questions as separate research targets.
 
 **Sources**
 
@@ -542,8 +514,6 @@ A selector may prioritize a subset, but a complete wheel sieve must eventually i
 
 The historical PTP selector formulas changed across versions. This atlas preserves the stable arithmetic construction and links the current source rather than merging incompatible formulas.
 
-**Next experiment or question.** Measure candidate coverage, sieve work and class-order benefit at equal computation budgets.
-
 **Sources**
 
 - [Written argument · this atlas edition](https://github.com/EncapsulatorP/EncapsulatorP.github.io/blob/main/atlas/mathematical-notes.md#wheel-210)
@@ -574,8 +544,6 @@ The digit-sum form identifies the role of carries in base p. The companion compa
 
 Using these heights to explain prime-pair counts is an exploratory application. The exact valuation formula does not by itself establish predictive information beyond existing arithmetic features.
 
-**Next experiment or question.** Test valuation features after controlling for log N, small-prime factors, wheel classes and disjoint evaluation windows.
-
 **Sources**
 
 - [Written argument · this atlas edition](https://github.com/EncapsulatorP/EncapsulatorP.github.io/blob/main/atlas/mathematical-notes.md#factorial-valuations)
@@ -605,8 +573,6 @@ A is a chosen set of excluded primes. Z_A sums over positive integers whose prim
 The identity follows factor by factor from 1/(1+x) = (1−x)/(1−x²). Absolute convergence for Re s > 1 justifies the infinite products and their quotient.
 
 “Resolvent” is the project’s construction name here. No spectral resolvent operator or continuation beyond the stated domain is supplied by this product identity alone.
-
-**Next experiment or question.** Choose the remainder filter explicitly and compare its finite truncations before posing an analytic-continuation or correlation claim.
 
 **Sources**
 
@@ -639,8 +605,6 @@ For positive factor pairs r·s = B² with r ≡ s ≡ −B modulo A, set b = (r+
 
 The restricted choice a = nm and any finite cap on m define the search scope. A failed search within that scope does not settle the general Erdős–Straus question.
 
-**Next experiment or question.** Compare factor-pair enumeration with direct denominator search on the same domain; record coverage as well as runtime.
-
 **Sources**
 
 - [Implemented remainder gate](https://github.com/EncapsulatorP/Erdos-Straus-Schinzel/blob/main/remainder_compression_ml.py)
@@ -672,8 +636,6 @@ Many entire extensions share the same integer dynamics and differ elsewhere. Fin
 
 The existing Collatz Metamorphoses exhibit explores this family; its geometric names describe views of the model.
 
-**Next experiment or question.** Compare matched perturbations with identical integer data and a fixed complex-plane sampling budget.
-
 **Sources**
 
 - [Written argument · this atlas edition](https://github.com/EncapsulatorP/EncapsulatorP.github.io/blob/main/atlas/mathematical-notes.md#collatz-integer-spine)
@@ -703,8 +665,6 @@ This statement concerns the displayed antisymmetric term. Other phase terms, par
 
 The exact cancellation supplies a useful control: compare conjugate initial states with a measured perturbation away from conjugacy.
 
-**Next experiment or question.** Sweep the pairing mismatch and separate the antisymmetric contribution from the common phase term.
-
 **Sources**
 
 - [Model definition and cancellation proof · this atlas edition](https://github.com/EncapsulatorP/EncapsulatorP.github.io/blob/main/atlas/mathematical-notes.md#paired-cancellation)
@@ -732,8 +692,6 @@ For positive real logarithms, subtract their arguments multiplicatively: log_b((
 The project applies it to the depth-three tower c^(c^(c^(2z))). Its recorded sweep at z = 1, 1.01 ≤ c ≤ 2.5, attained its smallest absolute remainder at the upper endpoint; this is a finite sweep result.
 
 The exact transport equation and the sweep observation are separate pieces of evidence. A selected endpoint does not establish a universal preferred constant.
-
-**Next experiment or question.** Compare exact transported perturbations against direct high-precision evaluation and the first-order product of derivatives.
 
 **Sources**
 
@@ -765,8 +723,6 @@ For the seed 27, this edition recomputed 111 updates to first reach 1, 112 visit
 
 If orbit values have unbounded limsup, the delay point set is unbounded, hence so is its convex hull. That puts it outside a compact-body Rupert question. This implication does not settle bounded nontrivial cycles or prove convergence.
 
-**Next experiment or question.** Define the compact geometric object before testing a Rupert property, and keep the orbit and embedding conventions explicit.
-
 **Sources**
 
 - [Exact hull lemma and scope](https://github.com/EncapsulatorP/collatz_rupert_delay_embedding/blob/main/docs/CLAIMS_AND_NONCLAIMS.md)
@@ -797,8 +753,6 @@ Numerical underflow can make a computed exponential look like zero, while clippi
 
 The current source and older README use different lift definitions. This entry preserves the generic exact closure identity; their reported root counts are not combined into one verified result.
 
-**Next experiment or question.** Pin a single H definition and validate candidate roots with higher precision and an unclipped residual.
-
 **Sources**
 
 - [Current lift implementation](https://github.com/EncapsulatorP/collatz_lift/blob/main/scripts/core/collatz.py)
@@ -827,8 +781,6 @@ The formula applies to odd primes p, so p−1 is a positive even integer. It fol
 Rational c_p and transcendental π do not by themselves determine the arithmetic nature of exp(c_p π^p)+1. That question needs a separate argument.
 
 Bounded integer-relation searches can still be useful when precision, degree, coefficient bounds and the searched quantity are all recorded.
-
-**Next experiment or question.** Compare equivalent formulas at high precision, then preregister any bounded relation search and its precision margin.
 
 **Sources**
 
@@ -860,8 +812,6 @@ On an integer depth grid, compare the neighboring allowed integers; a bounded de
 
 The source’s illustrative choices include phi-related centers. Those are model inputs; any broader optimality claim needs measured objective functions and separate validation.
 
-**Next experiment or question.** Fit both profiles on development data and test the predicted depth on a disjoint workload.
-
 **Sources**
 
 - [Depth-profile implementation](https://github.com/EncapsulatorP/rolt-phi-kappa3_expand/blob/main/scripts/figures/plot_phi_kappa3_profile.py)
@@ -889,8 +839,6 @@ If two outputs agree modulo M, then a_k(id₁−id₂) is divisible by M. An inv
 For M a power of two, choosing odd a_k is sufficient. Distinct identifiers modulo M receive distinct slots at the same scheduling step.
 
 Requests spanning several slots or clients using different step origins require additional analysis. Collatz convergence is not an assumption of the permutation argument.
-
-**Next experiment or question.** Test timing drift and request duration separately from the exact single-step slot assignment.
 
 **Sources**
 
@@ -921,8 +869,6 @@ For primes above 3, this forces d≡0 modulo 3, hence d≡3 modulo 6. At d=1 the
 
 The congruence restricts a slice of the prime-pair field. It does not supply a prime pair at every surviving centre.
 
-**Next experiment or question.** Formalize the exceptional small-prime case and annotate the centre-gap exhibit with the surviving gap classes.
-
 **Sources**
 
 - [Published spine argument](https://encapsulatorp.github.io/#buried-goldbach-spine)
@@ -952,8 +898,6 @@ At k=5 the values are 31,47,71,107,161,242. At the end of the k-step flight the 
 
 These counts use the shortcut map, unlike the standard-map 111-update count for seed 27 elsewhere in the atlas. The formula says nothing by itself about the subsequent stopping time.
 
-**Next experiment or question.** Formalize the finite-flight induction and compare the next valuation v₂(3^k−1) across k.
-
 **Sources**
 
 - [Published repunit story](https://encapsulatorp.github.io/#buried-collatz-repunit)
@@ -982,8 +926,6 @@ The original note used the numerical estimate B₂ = 1.902160583104. That value 
 The tower phases were independently recomputed here. Their gap from the chosen reference is about 0.3121% relative to that reference.
 
 Every interior excess below the sharp envelope is attainable at two bases. A tuned equality therefore needs additional arithmetic structure before it supports a connection to twin primes.
-
-**Next experiment or question.** Freeze the reference and coefficient choices, then test any proposed prime dependence on fresh inputs.
 
 **Sources**
 
@@ -1016,8 +958,6 @@ For the golden rule, s_k is positive when k = floor(mφ) for a positive integer 
 
 These are right-associated finite towers with the exact convention t_N = a_N. Their close values invite a tail-sensitivity analysis; finite agreement is not an infinite-depth convergence result.
 
-**Next experiment or question.** Increase depth with the terminal convention fixed and bound the influence of the tail as the theta bases approach one.
-
 **Sources**
 
 - [Theta and sign definitions](https://github.com/EncapsulatorP/Some_playful_boundary_paths_and_brun_twin_prime_sign_flipping_towers/blob/main/notes/boundary_residue_notes.md)
@@ -1048,8 +988,6 @@ The raw list is n = (3,5,6,7,10,11,13,14,15,17). Starting at 3 avoids the leadin
 The normalized list is n = (2,3,5,6,7,10,11,13,14,15,17,19), with bases 1 + φ(n)/n. Every listed n is squarefree, so its Möbius sign is ±1.
 
 The finite values were independently recomputed at high precision. Changing the first index, sign alignment or association changes the construction and must be recorded.
-
-**Next experiment or question.** Compare matched sign permutations and growing squarefree prefixes, reporting terminal-value sensitivity.
 
 **Sources**
 
@@ -1088,8 +1026,6 @@ The saved empirical κ is computed from the sampled multipliers by solving mean(
 
 The saved canonical raw-gauge dependence controls remain on a similar finite-horizon scale after shuffling or iid resampling of K. A stationary-law conclusion for deterministic Collatz dynamics still requires a justified probabilistic model and its hypotheses; the finite comparison alone does not establish them.
 
-**Next experiment or question.** Preserve all three exponent diagnostics, compare thresholds and horizons, and test dependence and restart sensitivity while retaining the original trajectories.
-
 **Sources**
 
 - [See the interactive Kesten–Goldie model, lemmas and proofs](https://encapsulatorp.github.io/#kesten-goldie)
@@ -1123,8 +1059,6 @@ Surviving numbers can still be composite. Even if R_k(N) is positive, the surviv
 
 The recovered thread proposed studying this leakage and the needed lower bound. No uniform Goldbach bound is established by the filter definition.
 
-**Next experiment or question.** Measure survivor pairs and genuine prime pairs separately, then state a quantitative leakage bound that would be sufficient.
-
 **Sources**
 
 - [Recovered conversation note · provenance](https://github.com/EncapsulatorP/EncapsulatorP.github.io/blob/main/atlas/recovery-notes.md#composite-vanishing)
@@ -1153,8 +1087,6 @@ An inverse branch is allowed only when it produces a positive odd integer with t
 The recovered proposal organizes admissible branches modulo 2^a3^b and seeks weighted composition operators, nuclearity, trace expansions and compatible Fredholm determinants.
 
 The function space, weights and compatibility maps remain part of the proof task. A finite automaton or formal determinant notation does not establish the behavior of all integer orbits.
-
-**Next experiment or question.** Start with one finite modulus and a specified function space; prove the operator and trace identities before taking a hierarchy limit.
 
 **Sources**
 
@@ -1186,8 +1118,6 @@ The implementation also uses the p = 2 branches U−1 and U+1, according to the 
 
 These descriptors depend on the chosen base, packet length and input stream. Their use in separating arithmetic families is an experiment.
 
-**Next experiment or question.** Keep packet length fixed and compare genuine streams with digit-permuted and matched-frequency controls.
-
 **Sources**
 
 - [p-adic packet implementation](https://github.com/EncapsulatorP/Some_playful_boundary_paths_and_brun_twin_prime_sign_flipping_towers/blob/main/scripts/padic_drift.py)
@@ -1216,8 +1146,6 @@ The absolute-value surface is the defined real geometric object. Separate Mandel
 
 A compelling image becomes a measurable experiment when coverage, nearest-neighbor spacing and total path length are retained with the sampler.
 
-**Next experiment or question.** Run every sampler with the same number of points and compare area coverage and spacing distributions.
-
 **Sources**
 
 - [Path and projection implementation](https://github.com/EncapsulatorP/Some_playful_boundary_paths_and_brun_twin_prime_sign_flipping_towers/blob/main/scripts/pathfilling.py)
@@ -1245,8 +1173,6 @@ The model file defines the effective base and its tanh phase and paired terms. T
 A point that survives N steps supplies finite-time evidence. It does not establish an infinitely bounded orbit. Escape sectors and phase fringes are useful numerical observables when settings remain attached.
 
 The exact integer spine and the conjugate-pair cancellation provide two independent controls for interpreting changes in the image.
-
-**Next experiment or question.** Compare paired and unpaired phase terms at matched finite horizons, retaining the complete parameter record.
 
 **Sources**
 
@@ -1277,8 +1203,6 @@ Use the 48 coprime classes r modulo 210 and handle primes 2, 3, 5 and 7 separate
 The recovered conversation proposed entropy-like and character-weighted comparisons. The weights Θ and normalizations must be fixed before comparing constants or peaks.
 
 Character decomposition provides established background through Dirichlet L-functions. A weighted numerical value is not automatically a new transcendental constant or a new theorem about prime distribution.
-
-**Next experiment or question.** Publish a small table with fixed weights, prime cutoff, convergence estimate and character-basis comparison.
 
 **Sources**
 
@@ -1311,8 +1235,6 @@ The finite geometric-sum formula is exact. Iteration of K is the experimental mo
 
 Direct rendering and learned surrogates are different computational paths; compare them against the same branch convention and sampled inputs.
 
-**Next experiment or question.** Track branch jumps and approximation error while varying the cut angle at fixed parameters.
-
 **Sources**
 
 - [Zeta kernel and recursion](https://github.com/EncapsulatorP/zeta_branching/blob/main/scripts/zeta_branching.py)
@@ -1340,8 +1262,6 @@ The public runner compares a real-product variant, a leading Riemann–Siegel ap
 Minimum peak spacing can impose apparent repulsion. Mean division alone is not a general unfolding procedure. The observable and its normalization need to be fixed before comparing spacing laws.
 
 No new Poisson-to-GUE result is claimed by this atlas edition: the source protocol is recovered, while a complete new result table has not been rerun here.
-
-**Next experiment or question.** Publish matched-control runs with scan resolution, unfolding choice, zero counts and detector-sensitivity checks.
 
 **Sources**
 
@@ -1371,8 +1291,6 @@ Squared-error regression targets a conditional mean. A bifurcation diagram is ty
 The recovered proposal used mixtures, quantiles or distributional models to preserve branches. Validation needs seed, burn-in, trajectory length and parameter-window separation.
 
 A related probability-weight experiment is also reproducible: normalizing p_i^p_i for p = (0.1, 0.2, 0.7) gives approximately (0.345636, 0.315373, 0.338991), changing the ranking. A literal pointwise tower transform is not automatically a mode-sharpening operation.
-
-**Next experiment or question.** Compare a conditional mixture and a mean regressor on held-out parameter intervals using distributional scores and branch coverage.
 
 **Sources**
 
@@ -1406,8 +1324,6 @@ The target denoted ρ, original script and complete search table were not recove
 
 A real tower subcase is precise: for q = exp(−a), a > 0, the positive fixed point of x = q^x is x = W₀(a)/a. Complex branches and the condition E₄ ≠ 0 must be specified before using the full grammar.
 
-**Next experiment or question.** Recover the target and table, freeze the coefficient grid, and compare each nested grammar against its simpler baseline at equal search budget.
-
 **Sources**
 
 - [Recovered conversation note · provenance](https://github.com/EncapsulatorP/EncapsulatorP.github.io/blob/main/atlas/recovery-notes.md#cm-grammars)
@@ -1436,8 +1352,6 @@ The sequence shown counts prime factors with multiplicity in each decimal digit 
 A digit’s largest prime factor and total factor count reconstruct prime powers, but do not reconstruct every composite. Mixed-factor digits need the full factor vector. Zero needs its own typed handling rather than a prime factorization.
 
 This is a positional construction and a comparison of encodings. Any proposed physical implication needs a representation-independent quantity and a separate physical model.
-
-**Next experiment or question.** Record unit, radix, digit convention and factor truncation together, then identify what remains unchanged under a declared transformation.
 
 **Sources**
 
@@ -1468,8 +1382,6 @@ Disjoint windows, fixed preprocessing and matched permutations keep training or 
 
 A transform that already uses factorization or primality information must be described accordingly. No aggregate performance score was newly computed for this atlas entry.
 
-**Next experiment or question.** Evaluate the carry-height bridge against a fixed arithmetic baseline on held-out intervals.
-
 **Sources**
 
 - [Prime Polarity source](https://github.com/EncapsulatorP/prime-polarity/blob/main/README.md)
@@ -1497,8 +1409,6 @@ The programme calls for open-weight retrieval experiments, including one-pass an
 Candidate retrieval quality, successful compilation and proof of the intended statement are separate measurements. Reference examples or claim reviews are not Lean proof certificates.
 
 This atlas supplies written arguments, source links and reproducible finite checks. It does not run a model pipeline or claim completed Lean proofs.
-
-**Next experiment or question.** Begin with the tower contraction, coefficient identities and logistic derivative lemma; record accepted proofs per unit of compute and every unresolved obligation.
 
 **Sources**
 
@@ -1530,8 +1440,6 @@ The gap rail counts positive integers below the current prefix maximum that have
 The repository’s saved report, pinned at commit 056452f, follows 10,000,000 transitions and 103 selected catalogue targets: 23 were addition candidates bypassed by legal subtraction, 80 were never proposed, and none was selected. This is source-reported finite evidence; the browser does not rerun it.
 
 Bernardo Recamán Santos is credited for the sequence. Gemini is credited beside the exhibit for the supplied visual concept; implementation changes and limits are documented.
-
-**Next experiment or question.** Compare the same candidate values at N and 2N, retaining the old range and reporting the horizon. Test predictive features against held-out segments and a shuffled baseline.
 
 **Sources**
 
@@ -1567,8 +1475,6 @@ For four distinct positive odd exponents, nₖ = (137·2ᵏ−1)/3 and log nₖ 
 Both centered vectors lie in the three-dimensional sum-zero hyperplane; the resulting plane lies in Gr(2,3) inside Gr(2,4). The affine lift retains the logarithmic anchor and frame slope separately.
 
 The exact convergent expansion is r(k) = −Σⱼ≥₁ 2^(−jk)/(j·137ʲ). The reciprocal alpha expansion is α = (1/137) Σⱼ≥₀(−ε)ʲ for ε=(α⁻¹−137)/137 and |ε|<1.
-
-**Next experiment or question.** Compare nonlinear dyadic and triadic perturbations, principal-angle trajectories and ranked geometric shadows; construct analogous observables for Newton triangulation.
 
 **Sources**
 

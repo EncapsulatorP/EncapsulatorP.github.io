@@ -20,10 +20,6 @@ $$
 
 State how cuts and endpoints are handled before differentiating an orbit. The finite-time formulas are exact; an infinite-time exponent is a further limit statement.
 
-### One concrete next step
-
-Define the orbit or invariant measure of interest and establish the limiting means before evaluating a zero-difference target. Keep the two maps’ means separate.
-
 ### Sources and related reading
 
 The following pages give the complete derivation from the stated definitions. The historical collection records the original fragments and argument.

@@ -1,10 +1,11 @@
 # Pirates Plan maintenance
 
-The public organization roadmap lives at **[Pirates Plan](https://encapsulatorp.github.io/#pirates-plan)**, titled **Next treasures hunt planning**.
+The public [Pirates Plan](https://encapsulatorp.github.io/#pirates-plan) presents the repository map and its evidence.
 
 ## Canonical records
 
-- `roadmap.json`: reviewed purposes, priorities, next targets, typed connections, evidence levels, stages, research routes, Pirate paths and external bridges.
+- Edit `_source/roadmap.json` to maintain the full working plan. The builder validates it before removing task assignments from the public edition.
+- `roadmap.json` is the generated public data for the map, reading copy and search.
 - `repository-snapshot.json`: the complete organization inventory and source commits inspected for this edition.
 - `next-treasures-hunt.md`: generated complete reading copy.
 - `../assets/pirates-plan-data.js`: generated local browser payload.
@@ -18,7 +19,7 @@ The owner Page is [Next treasures hunt planning](https://chatgpt.com/space/page_
 
 1. Inspect and pin a source before changing a factual implementation-state claim.
 2. Keep existing navigation, imported code, shared mathematical objects, proposed reuse and analogies distinct. A repository name or shared word is not a dependency.
-3. Put the mechanism, evidence level, known basis, open question, next experiment and deliverable on every edge. Record a useful null result instead of silently dropping an unsuccessful connection. Evidence level is independent of connection kind: a reported manual comparison or numerical match can remain proposed or speculative even when a shared object exists.
+3. Put the mechanism, evidence level, known basis, open question, experiment and deliverable on every edge in the working plan. Record a useful null result instead of silently dropping an unsuccessful connection. Evidence level is independent of connection kind: a reported manual comparison or numerical match can remain proposed or speculative even when a shared object exists.
 4. Keep original and changed mathematical statements linked. Do not turn finite observations into universal claims or conditional results into unconditional ones.
 5. Stage labels are earliest review windows. The published capacity assumption limits work to two active capsules; lower-ranked items remain queued until a slot opens.
 6. Synchronize the generated views, the owner Page and the [organization Decision Targets](https://github.com/EncapsulatorP/.github/blob/main/DECISION_TARGETS.md) after a stage review.

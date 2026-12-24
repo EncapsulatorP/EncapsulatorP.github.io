@@ -159,7 +159,7 @@ Here and below \(f=f_{r_*}\). These are statements at the two specified cycle po
 
 ## 3. The surviving cubic: a later derivation
 
-This section supplies the first nonzero term requested in the Atlas next-step entry. It was added after the earlier collected-proof review. The geometric model in Section 6 uses this local result as an explicit ingredient.
+This section supplies the first nonzero term. It was added after the earlier collected-proof review. The geometric model in Section 6 uses this local result as an explicit ingredient.
 
 Set \(F=f^{\circ2}\). At either \(p=p_\pm\), \(F(p)=p\) and \(F'(p)=-1\). Because \(F\) is quartic, its local expansion is exact:
 

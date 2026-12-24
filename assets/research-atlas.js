@@ -47,11 +47,6 @@
     if (/^https?:\/\//i.test(url)) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
     return a;
   }
-  function addLabeledParagraph(parent, label, value, className) {
-    if (!value) return;
-    parent.append(node('h5', 'at-detail-label', label));
-    paragraphs(value).forEach(function (p) { parent.append(node('p', className || 'at-detail-paragraph', p)); });
-  }
   function makeCard(entry, index) {
     var article = node('article', 'at-entry');
     article.id = 'atlas-entry-' + entry.id;
@@ -95,7 +90,6 @@
     }
     detail.addEventListener('toggle', function () { summary.textContent = detail.open ? 'Close thread' : 'Open thread'; article.classList.toggle('at-open', detail.open); });
     paragraphs(entry.detail).forEach(function (p) { detail.append(node('p', 'at-detail-paragraph', p)); });
-    addLabeledParagraph(detail, 'Next experiment', entry.next, 'at-next');
     var sources = node('ul', 'at-sources');
     (entry.sources || []).forEach(function (source) {
       var a = sourceLink(source);
@@ -119,7 +113,7 @@
     reader.href = new URL('entries/' + encodeURIComponent(entry.id) + '.html', atlasURL).href;
     body.append(reader);
     body.append(detail); article.append(body);
-    var haystack = normal([entry.title, entry.family, entry.summary, entry.formula, entry.why, entry.detail, entry.next, entry.origin, guide && guide.question, guide && guide.answer, guide && guide.limit].flat().join(' '));
+    var haystack = normal([entry.title, entry.family, entry.summary, entry.formula, entry.why, entry.detail, entry.origin, guide && guide.question, guide && guide.answer, guide && guide.limit].flat().join(' '));
     cards.set(entry.id, { article: article, detail: detail, haystack: haystack, entry: entry });
     return article;
   }

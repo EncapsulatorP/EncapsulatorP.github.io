@@ -8,7 +8,7 @@ from pathlib import Path
 
 START = "<!-- PIRATES PLAN:START -->"
 END = "<!-- PIRATES PLAN:END -->"
-ASSET_VERSION = "plan-20261121-r3"
+ASSET_VERSION = "reading-20261224"
 ALIASES = (
     "pirates-plan", "plan-timeline", "plan-routes", "repo-interlinks",
     "repo-register", "decision-targets", "plan-bridges",

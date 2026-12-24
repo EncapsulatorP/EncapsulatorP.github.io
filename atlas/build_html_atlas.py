@@ -34,7 +34,6 @@ READ_EVIDENCE = (
     "Exact entries contain an identity or a written argument under stated assumptions. "
     "Finite-depth observations concern the displayed construction and cutoff. Reported "
     "computations retain their original provenance and are not described as reruns. "
-    "Exploratory constructions and conjectural directions include the next concrete question. "
     "Classical identities are credited as mathematical background; no priority claim follows from inclusion."
 )
 REVEAL_PREPAINT = '''<style>html.ar-reveal-pending #reader-content,html.ar-reveal-pending [data-reader-reveal]{visibility:hidden!important}</style>
@@ -118,7 +117,7 @@ def entry_markup(entry, index, by_id, guide, *, standalone=False):
     def prose(field, value, *, detail_index=None, tag="p", cls=""):
         pid = f"{eid}-{field}" + (f"-{detail_index}" if detail_index is not None else "")
         marker = f'data-detail-index="{detail_index}"' if detail_index is not None else f'data-catalog-field="{field}"'
-        # Origin, source labels and declared next questions are never obscured.
+        # Origin and source labels are never obscured.
         animate = field in ("title", "summary", "why", "detail")
         attr = f' data-passage-id="{esc(pid)}" data-zyntalic' if animate else ""
         if animate:
@@ -150,9 +149,6 @@ def entry_markup(entry, index, by_id, guide, *, standalone=False):
     parts.append(prose("why", entry["why"]))
     for n, paragraph in enumerate(entry["detail"]):
         parts.append(prose("detail", paragraph, detail_index=n))
-    parts.append('<h3>Next experiment or question</h3>')
-    blocks.append({"type": "heading", "text": "Next experiment or question"})
-    parts.append(prose("next", entry["next"]))
     parts.append('</div><section class="reader-sources" aria-label="Sources"><h3>Sources</h3><ol>')
     blocks.append({"type": "heading", "text": "Sources"})
     for n, source in enumerate(entry["sources"]):

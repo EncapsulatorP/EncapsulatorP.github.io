@@ -20,10 +20,6 @@ $$
 
 An index shift and elementary exponential bounds give the dyadic argument. A later companion proof establishes R_k/(ζ(k) − 1) → 1 as integer k → ∞; it is an asymptotic comparison of two separately defined sequences.
 
-### One concrete next step
-
-Quantify the finite-k relative error beyond the proved leading-ratio limit, or define a structural map and the property it preserves. A shared dynamical system or conjugacy remains open.
-
 ### Sources and related reading
 
 The following pages give the complete derivation from the stated definitions. The historical collection records the original fragments and argument.
