@@ -10,17 +10,19 @@
   const count = directory.querySelector('[data-directory-count]');
 
   const labels = new Map([
-    ['rooms', 'Rooms'], ['atlas', 'Atlas'], ['interactive', 'Interactive'], ['treasure', 'Treasure Hunt'],
+    ['rooms', 'Rooms'], ['atlas', 'Atlas'], ['interactive', 'Interactive'], ['treasure', 'Proof board & quests'],
     ['evidence', 'Evidence'], ['main', 'Site pages']
   ]);
   const titles = new Map([
-    ['/', 'Home'], ['/map/', 'Site map'], ['/atlas/README.html', 'Complete atlas reader'],
+    ['/', 'Home'], ['/treasures/', 'Treasures · exact results and flagships'], ['/proofs/', 'Proofs · every written proof'], ['/map/', 'Site map'], ['/atlas/README.html', 'Complete atlas reader'],
     ['/interactive/', 'Interactive exhibits'], ['/recaman/', 'Recamán explorer'],
     ['/treasure-hunt/', 'Proof Board'], ['/treasure-hunt/quest/', 'Flying cubic quest'], ['/treasure-hunt/swallow-duels/', 'The swallow duels'],
     ['/evidence/', 'Evidence index'],
     ['/atlas/proofs/alternating-towers.html', 'Alternating real towers · Picard iteration']
   ]);
   const keywords = new Map([
+    ['/proofs/', 'proof index Lean written conditional review alternating towers logistic dyadic palindrome Schanuel mixed towers Newton degrees'],
+    ['/treasures/', 'exact results flagships formulas statements treasures towers Catalan twin primes Goldbach Collatz zeta Grassmannian'],
     ['/atlas/dyadic-classification.html', 'Newton degree Mahler expansion integer-valued polynomial modulo powers of two 2-adic Collatz shortcut 3n+1 3n-1 5n+1 Sun Wan research note'],
     ['/atlas/collatz-mahler.html', 'Collatz two norms Mahler degree calculator 3n+1 3n-1 5n+1 dyadic classification Lean'],
     ['/interactive/carry-drift.html', 'p-adic valuation carry depth unit Teichmüller lift return depth Fermat quotient Wieferich Kummer Legendre multinomial tower prime digit stream control'],

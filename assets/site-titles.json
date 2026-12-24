@@ -68,7 +68,6 @@
   "/atlas/section.html": "Research Atlas",
   "/atlas/traps/logistic-global-identity.html": "Does a flat tangent return every point?",
   "/atlas/traps/tower-two-bases-at-ceiling.html": "Do two bases remain at the summit?",
-  "/atlas/treasure-hunt-guide.html": "Valid proofs & surviving arguments",
   "/evidence/": "Evidence index",
   "/hopf-onion/classic.html": "ZHO · Hopf Onion Bakery",
   "/hopf-onion/": "ZHO Cerebral · Hopf Onion-to-Brain Engine",
@@ -98,8 +97,10 @@
   "/interactive/thirty-six-officers.html": "Thirty-six officers, six sixth powers · Rather et al. · Zolton · Claude",
   "/map/": "Map",
   "/planning/room.html": "Pirates Plan",
+  "/proofs/": "Proofs",
   "/recaman/": "Recamán · around the gaps",
-  "/treasure-hunt/": "Valid proofs & surviving arguments",
+  "/treasure-hunt/": "Proof board and labs",
+  "/treasures/": "Treasures",
   "/treasure-hunt/quest/": "Zebracorn crew · the flat tangent hides a cubic",
   "/treasure-hunt/swallow-duels/": "The swallow duels · twin-prime swallows on T² → K²"
  },
@@ -201,8 +202,10 @@
    "/interactive/thirty-six-officers.html",
    "/map/",
    "/planning/room.html",
+   "/proofs/",
    "/recaman/",
-   "/treasure-hunt/"
+   "/treasure-hunt/",
+   "/treasures/"
   ],
   "Atlas · written proofs": [
    "/atlas/proofs/alternating-towers.html",
@@ -278,8 +281,7 @@
    "/atlas/logistic-collapse-vanishing.html",
    "/atlas/logistic-vanishing-terms.html",
    "/atlas/proof-review-board.html",
-   "/atlas/section.html",
-   "/atlas/treasure-hunt-guide.html"
+   "/atlas/section.html"
   ],
   "Treasure hunt": [
    "/treasure-hunt/quest/",
