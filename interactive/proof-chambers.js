@@ -408,5 +408,23 @@
       put('notice','GIF encoding failed in this browser. The calculation and playback remain available.');
     } finally {busy=false;$('gif').disabled=false;put('gif','Save GIF');}
   });
+  if (window.parent && window.parent !== window) {
+    document.documentElement.classList.add('ix-embedded');
+    const tellHub = message => window.parent.postMessage(message, location.origin);
+    const reportSize = () => tellHub({
+      type:'atlas-interactive-size',
+      height:Math.ceil(document.body.getBoundingClientRect().height)+2
+    });
+    // Keep the parent in sync as the active proof, height map and notes change.
+    new ResizeObserver(reportSize).observe(document.body);
+    window.addEventListener('load',()=>{
+      tellHub({type:'atlas-interactive-ready'});
+      reportSize();
+    });
+    window.addEventListener('message',event=>{
+      if(event.source!==window.parent || event.origin!==location.origin)return;
+      if(event.data?.type==='atlas-interactive-visibility' && !event.data.active)pause();
+    });
+  }
   openRoom();
 })(globalThis.ChamberMath,globalThis.ChamberFilm);

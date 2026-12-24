@@ -1,5 +1,5 @@
 {
-  "title": "Gemini interactive source inventory",
+  "title": "Interactive source inventory",
   "contributor": "Gemini",
   "suppliedBy": "Zolton",
   "adaptation": "EncapsulatorP Atlas",
@@ -244,8 +244,17 @@
     "requestPolicy": "No runtime network calls; exhibit CSP connect-src none.",
     "originalSourcePolicy": "Only original topic scripts are published as text; the remote scaffold is retained in the supplied uploads, not executed here."
   },
-  "publicViews": 18,
+  "publicViews": 20,
   "additionalViews": [
+    {
+      "topic": "proof-chambers",
+      "route": "proof-chambers.html",
+      "authors": "EncapsulatorP",
+      "evidenceClass": "Exact identities · finite calculations",
+      "source": "chamber-math.js",
+      "reference": "https://arxiv.org/abs/math/0310201",
+      "verification": "node atlas/verify_proof_chambers.cjs"
+    },
     {
       "topic": "goldbach-involutions",
       "route": "goldbach-involutions.html",
