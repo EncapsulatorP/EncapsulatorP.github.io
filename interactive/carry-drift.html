@@ -76,7 +76,7 @@
 
   <section id="streams" class="cd-section" aria-labelledby="streams-title">
     <h2 id="streams-title"><b>03</b> Streams against the exact law</h2>
-    <p class="cd-intro">For uniform digits the two depths follow exact geometric laws. The prime stream is compared with that law and with two controls that keep the way integers are packed.</p>
+    <p class="cd-intro">For uniform digits the two depths follow an exact law. The table uses its finite form for the chosen window length, counted over every nonzero packet, so short windows are compared fairly. The prime stream is set beside that law and two controls that keep the way integers are packed.</p>
     <div class="cd-toolbar">
       <label class="grow">Window length L <output id="str-l-out"></output><input id="str-l" type="range" min="2" max="12" value="8"></label>
       <label>Primes <select id="str-count"><option value="5000">first 5,000</option><option value="20000" selected>first 20,000</option><option value="60000">first 60,000</option></select></label>
@@ -131,7 +131,7 @@
       <summary>The count law for uniform digits <span class="tag">exact</span></summary>
       <p class="formula">#{ units U &lt; p<sup>m</sup> : Δ(U) = k } = (p−1)² p<sup>m−k−1</sup> &emsp; for 1 ≤ k &lt; m, p odd</p>
       <p class="formula">P(r = k) = (p−1) / p<sup>k+1</sup> &emsp; P(Δ = k) = (p−1) / p<sup>k</sup> &emsp; mean Δ = p / (p−1)</p>
-      <p>Each lift has one residue modulo <var>p<sup>k</sup></var>, so (<var>p</var>−1) <var>p<sup>m−k</sup></var> units below <var>p<sup>m</sup></var> have Δ ≥ <var>k</var>. Subtracting consecutive counts gives the first line. The second line is its limit for long packets of independent uniform digits. For <var>p</var> = 2, P(Δ = <var>k</var>) = 2<sup>−(k−1)</sup> for <var>k</var> ≥ 2. The verification script counts every packet below 3⁸, 5⁵ and 7⁴.</p>
+      <p>Each lift has one residue modulo <var>p<sup>k</sup></var>, so (<var>p</var>−1) <var>p<sup>m−k</sup></var> units below <var>p<sup>m</sup></var> have Δ ≥ <var>k</var>. Subtracting consecutive counts gives the first line. The second line is its limit for long packets of independent uniform digits. For a window of <var>L</var> digits the exact law is a finite sum of these counts over the possible unit lengths, divided by the <var>p<sup>L</sup></var> − 1 nonzero packets; section 03 uses that form. For <var>p</var> = 2, P(Δ = <var>k</var>) = 2<sup>−(k−1)</sup> for <var>k</var> ≥ 2. The verification script counts every packet below 3⁸, 5⁵ and 7⁴.</p>
     </details>
     <details>
       <summary>The tower: carries and the unit class <span class="tag">exact</span></summary>

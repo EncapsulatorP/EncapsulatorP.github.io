@@ -82,6 +82,22 @@
   }
   /* Units below p^m with delta = k, 1 <= k < m (odd p): (p-1)^2 p^(m-k-1). */
   const unitCount = (p, m, k) => (p - 1) ** 2 * p ** (m - k - 1);
+  /* Exact law for one window of L independent uniform digits, given that the
+   * packet is nonzero. Returns probabilities bucketed like scan(): carry[k]
+   * for k < top and the rest in carry[top]; drift[k] for k <= top and every
+   * deeper value, the infinite one included, in drift[top + 1]. */
+  function lawWindow(p, L, top = 6) {
+    const total = p ** L - 1, carry = Array(top + 1).fill(0), drift = Array(top + 2).fill(0);
+    const T = lifts(p), first = p === 2 ? 2 : 1;
+    for (let m = 1; m <= L; m++) {             // m = digits left for the unit
+      carry[Math.min(L - m, top)] += (p - 1) * p ** (m - 1) / total;
+      for (let k = first; k < m; k++) drift[Math.min(k, top + 1)] += (p === 2 ? 2 ** (m - k) : unitCount(p, m, k)) / total;
+      // the units that agree with a lift on all m digits
+      const labels = p === 2 ? (m === 1 ? [1] : [1, -1]) : Array.from({ length: p - 1 }, (_, i) => i + 1);
+      for (const a of labels) drift[Math.min(packet(T[a].slice(0, m), p).delta, top + 1)] += 1 / total;
+    }
+    return { carry, drift };
+  }
 
   function rng(seed) {            // mulberry32
     let a = seed >>> 0;
@@ -165,5 +181,5 @@
     }
     return rows;
   }
-  return { DEPTH, BASES, digitsOf, valueOf, lifts, packet, unitDigits, lawCarry, lawDrift, unitCount, rng, primes, streams, scan, tower, powmod };
+  return { DEPTH, BASES, digitsOf, valueOf, lifts, packet, unitDigits, lawCarry, lawDrift, lawWindow, unitCount, rng, primes, streams, scan, tower, powmod };
 });

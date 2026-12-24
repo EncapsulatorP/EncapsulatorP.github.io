@@ -63,6 +63,17 @@ for (const p of M.BASES) {
   for (let k = 0; k < 60; k++) { a += M.lawCarry(p, k); b += M.lawDrift(p, k); }
   assert.ok(Math.abs(a - 1) < 1e-12 && Math.abs(b - 1) < 1e-12);
 }
+// 4b. The finite-window law equals a count over every nonzero packet of that length.
+for (const p of [2, 3, 5, 7]) for (let L = 1; L <= (p === 2 ? 12 : p === 3 ? 8 : 5); L++) {
+  const top = 6, carry = Array(top + 1).fill(0), drift = Array(top + 2).fill(0), total = p ** L - 1;
+  for (let w = 1; w <= total; w++) {
+    const d = M.digitsOf(w, p); while (d.length < L) d.push(0);
+    const t = M.packet(d, p); carry[Math.min(t.r, top)]++; drift[Math.min(t.delta, top + 1)]++;
+  }
+  const law = M.lawWindow(p, L, top);
+  for (let k = 0; k <= top; k++) { assert.ok(Math.abs(law.carry[k] - carry[k] / total) < 1e-12, 'carry ' + [p, L, k]); checks++; }
+  for (let k = 0; k <= top + 1; k++) { assert.ok(Math.abs(law.drift[k] - drift[k] / total) < 1e-12, 'drift ' + [p, L, k]); checks++; }
+}
 // 5. The multinomial tower: carries (Kummer) and the unit class from digit factorials.
 for (const p of [3, 5, 7, 11, 13]) for (const row of M.tower(p, 400)) {
   assert.equal(row.r, row.carries); assert.equal(row.unitClass, row.predicted); checks++;

@@ -195,15 +195,16 @@
     const p = state.p, L = +$('str-l').value, count = +$('str-count').value;
     $('str-status').textContent = 'Counting…';
     setTimeout(() => {
-      const s = streamsFor(count), rows = {};
+      if (state.p !== p) return;               // the base changed while this was waiting
+      const s = streamsFor(count), rows = {}, law = M.lawWindow(p, L, 6);
       const cut = s.prime.length;
       for (const name of ['uniform', 'sameLength', 'sameClass', 'prime']) rows[name] = M.scan(s[name], L, p, 6);
       const first = p === 2 ? 2 : 1, dKeys = [0, 1, 2, 3, 4].map(i => first + i);
-      const wd = buildTable($('str-drift'), 'Return depth Δ', dKeys, k => M.lawDrift(p, k), rows, (r, k) => r.drift[k]);
-      const wc = buildTable($('str-carry'), 'Carry depth r', [0, 1, 2, 3, 4], k => M.lawCarry(p, k), rows, (r, k) => r.carry[k]);
+      const wd = buildTable($('str-drift'), 'Return depth Δ', dKeys, k => law.drift[k], rows, (r, k) => r.drift[k]);
+      const wc = buildTable($('str-carry'), 'Carry depth r', [0, 1, 2, 3, 4].filter(k => k < L), k => law.carry[k], rows, (r, k) => r.carry[k]);
       $('str-status').textContent = 'Base ' + p + ', L = ' + L + ': ' + cut.toLocaleString('en') + ' digits from the first ' + count.toLocaleString('en') + ' primes, ' + rows.prime.windows.toLocaleString('en') + ' nonzero windows (' + rows.prime.zero.toLocaleString('en') + ' zero packets left out).';
-      const gap = (M.lawDrift(p, first) - rows.prime.drift[first] / rows.prime.windows);
-      $('str-sentence').textContent = 'Against the exact law the prime stream sits ' + fmt(Math.abs(gap)) + (gap < 0 ? ' above' : ' below') + ' at Δ = ' + first + '. The same-class control sits within ' + fmt(Math.abs(Math.abs(wd.z) >= Math.abs(wc.z) ? wd.diff : wc.diff)) + ' of the primes at the row furthest from it, which is ' + Math.max(Math.abs(wd.z), Math.abs(wc.z)).toFixed(1) + ' nominal standard errors.';
+      const gap = (law.drift[first] - rows.prime.drift[first] / rows.prime.windows);
+      $('str-sentence').textContent = 'Against the exact law for uniform windows of this length the prime stream sits ' + fmt(Math.abs(gap)) + (gap < 0 ? ' above' : ' below') + ' at Δ = ' + first + '. The same-class control sits within ' + fmt(Math.abs(Math.abs(wd.z) >= Math.abs(wc.z) ? wd.diff : wc.diff)) + ' of the primes at the row furthest from it, which is ' + Math.max(Math.abs(wd.z), Math.abs(wc.z)).toFixed(1) + ' nominal standard errors.';
     }, 30);
   }
 
