@@ -1,0 +1,51 @@
+
+open Filter Topology CollatzMahler
+namespace CheckCollatzStatement
+def T (x : ℤ) := if x % 2 = 0 then x / 2 else (3*x+1)/2
+example (f : ℤ → ℤ) (x : ℤ) : diff f 0 x = f x := rfl
+example (f : ℤ → ℤ) (n : ℕ) (x : ℤ) :
+    diff f (n+1) x = diff f n (x+1) - diff f n x := rfl
+example (r m n : ℕ) (x : ℤ) (h : m*2^r < n) :
+    (4:ℤ)^m ∣ diff (T^[r]) n x := iterate_tail r m n h x
+example (r m : ℕ) (x : ℤ) :
+    ¬ 2*(4:ℤ)^m ∣ diff (T^[r+1]) ((m+1)*2^(r+1)) x := iterate_sharp r m x
+example (r N b : ℕ) :
+    (∃ c : ℕ → ℤ, (∀ k > N, c k = 0) ∧ ∀ x : ℕ,
+      (2:ℤ)^b ∣ T^[r+1] x - ∑ k ∈ Finset.range (x+1), (x.choose k : ℤ) * c k)
+      ↔ ((b+1)/2)*2^(r+1) ≤ N := degree_iff r N b
+example (r : ℕ) (s : ℂ) :
+    ¬ Tendsto (fun n : ℕ => (diff (T^[r+1]) n 0 : ℂ) / (n:ℂ)^s) atTop (𝓝 0) :=
+  iterate_term_test r s
+end CheckCollatzStatement
+namespace CheckDyadicStatement
+open CollatzMahler
+def canFit (f : ℤ → ℤ) (b N : ℕ) :=
+  ∃ c : ℕ → ℤ, (∀ k > N, c k = 0) ∧ ∀ x : ℕ,
+    (2:ℤ)^b ∣ f x - ∑ k ∈ Finset.range (x+1), (x.choose k : ℤ) * c k
+example (r : ℕ) (f : ℤ → ℤ) (hf : ∀ x : ℤ, f (x+2^(r+1)+2^(r+1)) -
+    2*f (x+2^(r+1)) + f x = 0) (ho : ∃ x : ℤ, (f (x+2^(r+1)) - f x) % 2 = 1) :
+    ∃ u v : ℕ, u ≤ v ∧ v < 2^(r+1) ∧ ∀ m : ℕ,
+      (∀ N, canFit f (2*m+1) N ↔ (m+1)*2^(r+1)+u ≤ N) ∧
+      (∀ N, canFit f (2*m+2) N ↔ (m+1)*2^(r+1)+v ≤ N) := by
+  obtain ⟨u,v,hu,hv,_,_,hp⟩ := dyadic_classification r f hf ho
+  exact ⟨u,v,hu,hv,hp⟩
+example (r u v : ℕ) (hu : u ≤ v) (hv : v < 2^(r+1)) :
+    ∃ f : ℤ → ℤ, (∀ x : ℤ, f (x+2^(r+1)+2^(r+1)) - 2*f (x+2^(r+1)) + f x = 0) ∧
+      (∃ x : ℤ, (f (x+2^(r+1)) - f x) % 2 = 1) ∧ ∀ m : ℕ, (∀ N, canFit f (2*m+1) N ↔ (m+1)*2^(r+1)+u ≤ N) ∧
+               (∀ N, canFit f (2*m+2) N ↔ (m+1)*2^(r+1)+v ≤ N) := by
+  exact realize_profile r u v hu hv
+example (r b N : ℕ) (hb : 0 < b) :
+    canFit ((fun x : ℤ => if x % 2 = 0 then x / 2 else (3*x+1)/2)^[r+1]) b N ↔
+      ((b+1)/2)*2^(r+1) ≤ N := three_plus_degree r b hb N
+example (r b N : ℕ) (hb : 0 < b) :
+    canFit ((fun x : ℤ => if x % 2 = 0 then x / 2 else (3*x-1)/2)^[r+1]) b N ↔
+      ((b+1)/2)*2^(r+1) ≤ N := by
+  have he : (fun x : ℤ => if x % 2 = 0 then x / 2 else (3*x-1)/2) = shortcutWith 3 (-1) := by
+    funext x
+    simp only [shortcutWith, sub_eq_add_neg]
+  rw [he]
+  exact three_minus_degree r b hb N
+example (r b N : ℕ) (hb : 0 < b) :
+    canFit ((fun x : ℤ => if x % 2 = 0 then x / 2 else (5*x+1)/2)^[r+1]) b N ↔
+      (b+1)*2^r ≤ N := five_plus_degree r b hb N
+end CheckDyadicStatement

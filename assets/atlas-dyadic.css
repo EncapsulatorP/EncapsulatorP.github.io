@@ -1,0 +1,96 @@
+/* Reading edition of the dyadic classification paper. */
+.dn-page .reader-document { margin-top:1.75rem; padding:2rem 0 3rem; }
+.dn-page .reader-kicker { margin-bottom:1.2rem; }
+.dn-page .document-heading h1 {
+  max-width:none; font-size:clamp(34px,5.2vw,54px);
+  letter-spacing:-.04em; line-height:1.08; margin-bottom:1rem;
+}
+.dn-page .document-heading h1 em { color:var(--reader-blue); }
+.dn-page .reader-origin { margin:1rem 0 1.65rem; }
+.dn-abstract { line-height:1.72; }
+.dn-label { font-weight:650; color:var(--atlas-action-ink); margin-right:.15em; }
+.dn-contents {
+  display:flex; flex-wrap:wrap; gap:.3rem 1.4rem; margin-top:1.75rem;
+  padding:1rem 0; border-block:1px solid var(--reader-line); font-size:.9rem;
+}
+.dn-tool { display:inline-block; margin-top:1rem; font-size:.95rem; font-weight:600; }
+.dn-page .reader-prose section { margin-top:3rem; }
+.dn-page .reader-prose h2 {
+  display:flex; align-items:baseline; gap:.65em; color:var(--reader-ink);
+  font:400 clamp(27px,3.8vw,35px)/1.2 var(--reader-serif); letter-spacing:-.027em;
+}
+.dn-page h2 span { color:var(--reader-blue); font-size:.8em; font-style:italic; }
+.dn-page .reader-prose h3 { font-size:1.2rem; letter-spacing:-.015em; }
+.dn-theorem,.dn-scope { border-left:3px solid var(--reader-blue); padding-left:1rem; }
+.dn-scope { border-color:#ffbc49; }
+.dn-page math { font-family:math,'Cambria Math','STIX Two Math',serif; }
+.dn-page math[display=inline] { max-width:100%; overflow-x:auto; }
+.dn-equation {
+  display:flex; gap:.5rem; align-items:center; background:#fff; margin:1.4rem 0;
+  padding:.65rem 1rem; color:var(--atlas-action-ink); font-size:1.15em;
+}
+.dn-key { background:#fff6e2; border-left:3px solid #ffbc49; }
+.dn-formula {
+  display:flex; flex:1; min-width:0; flex-wrap:wrap; justify-content:safe center;
+  align-items:center; padding:.45rem 0; gap:1rem 1.55rem; overflow-x:auto;
+}
+.dn-formula math { flex:none; margin:0; width:max-content; }
+.dn-number { font-size:.85rem; text-decoration:none; padding:.5rem 0; }
+.dn-number:hover { text-decoration:underline; }
+.dn-formula:focus-visible,.dn-table:focus-visible { outline:2px solid var(--reader-blue); outline-offset:3px; }
+.dn-equation:target,.dn-refs li:target { background:var(--atlas-selection); }
+.dn-qed { color:var(--reader-blue); }
+.dn-table { overflow-x:auto; margin-block:1.85rem; }
+.dn-table table {
+  width:100%; line-height:1.35; border-collapse:collapse; text-align:center;
+  font-variant-numeric:tabular-nums; background:white;
+}
+.dn-table caption { color:var(--reader-muted); font-size:.9rem; text-align:left; padding-bottom:.6rem; }
+.dn-table th,.dn-table td { padding:.85rem .65rem; border-bottom:1px solid var(--reader-line); }
+.dn-table th { font-weight:600; }
+.dn-table thead { color:var(--atlas-action-ink); font-size:.85rem; background:var(--atlas-selection); }
+.dn-table tbody tr:last-child { background:#fff6e2; }
+.dn-table math { white-space:nowrap; }
+.dn-table strong { color:var(--atlas-action-ink); }
+.dn-cite { font-variant-numeric:tabular-nums; white-space:nowrap; }
+.dn-refs { padding-left:1.9rem; line-height:1.6; font-size:.96rem; }
+.dn-refs li { margin:.8rem 0; padding-left:.5rem; overflow-wrap:anywhere; }
+.dn-refs li::marker { content:"[" counter(list-item) "] "; color:var(--reader-blue); font-weight:600; }
+.dn-credit { color:var(--reader-muted); font-size:.9rem; padding-top:.85rem; }
+@media (max-width:620px) {
+  .dn-page { font-size:16px; }
+  .dn-page .reader-brand>img { height:42px; flex-basis:42px; }
+  .dn-page .reader-header .reader-brand small { letter-spacing:.075em; }
+  .dn-page .reader-header nav { justify-content:center; }
+  .dn-page .reader-header nav.reader-nav>a { padding:5px 6px; min-height:32px; }
+  .dn-page .reader-document { margin-top:1rem; padding-top:1.5rem; }
+  .dn-page .reader-kicker { gap:.45rem; }
+  .dn-contents { display:grid; grid-template-columns:repeat(2,1fr); gap:.45rem .7rem; }
+  .dn-equation { padding:.35rem .5rem; font-size:1.02em; }
+  .dn-table th,.dn-table td { padding:.65rem .5rem; }
+  .dn-table table { min-width:430px; }
+}
+@media (max-width:380px) {
+  .dn-page .reader-header { padding-inline:10px; }
+  .dn-page .reader-header nav.reader-nav>a { font-size:11px; padding:5px 3px; }
+  .dn-contents { font-size:.82rem; }
+}
+@page { margin:18mm; }
+@media print {
+  .dn-page { font:11pt/1.38 Georgia,serif; color:black; background:white; }
+  .dn-page .reader-header,.dn-page .reader-footer,.dn-contents,.dn-tool,.reader-skip { display:none; }
+  .dn-page .reader-document { margin:0; padding:0; break-before:auto; }
+  .dn-page .document-heading h1 { font-size:22pt; }
+  .dn-page .reader-origin,.dn-page .reader-kicker { margin:0 0 8pt; }
+  .dn-page .reader-prose section { margin-top:16pt; }
+  .dn-page .reader-prose h2 { font-size:17pt; margin:12pt 0 6pt; }
+  .dn-page .reader-prose h3 { font-size:13pt; margin:10pt 0 6pt; }
+  .dn-page :is(h1,h2,h3,.dn-theorem) { break-after:avoid; }
+  .dn-page .reader-prose p,.dn-abstract { margin:6pt 0; line-height:1.38; orphans:3; widows:3; }
+  .dn-equation,.dn-table,.dn-refs li { break-inside:avoid; margin:6pt 0; }
+  .dn-equation,.dn-formula { padding:2pt; font-size:11pt; }
+  .dn-formula,.dn-table,.dn-page math[display] { overflow:visible; }
+  .dn-table th,.dn-table td { padding:5pt; }
+  .dn-refs,.dn-credit { font-size:10pt; line-height:1.3; }
+  .dn-page a { color:inherit; text-decoration:none; }
+}

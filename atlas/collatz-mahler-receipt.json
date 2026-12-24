@@ -1,0 +1,175 @@
+{
+  "status": "verified",
+  "lean": "Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)",
+  "sha256": "a2ba07b378845e78987b58c40dc3fd559263dfb2fbc44ddec6e9cd66076bfe3e",
+  "contract_sha256": "adc05e4e96decc03b96c0ae1bc45ad5e3242fc6fae492a304852d3ae1e3ead64",
+  "axioms": {
+    "sign_succ": [
+      "propext",
+      "Quot.sound"
+    ],
+    "diff_two": [
+      "propext",
+      "Quot.sound"
+    ],
+    "differences": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "coefficient_zero": [],
+    "coefficient_one": [],
+    "coefficient_formula": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "coefficient_dvd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "coefficient_magnitude": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "affine_lift": [
+      "propext",
+      "Quot.sound"
+    ],
+    "layer_recurrence": [
+      "propext",
+      "Quot.sound"
+    ],
+    "iterate_tail": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "iterate_sharp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "stride_recurrence": [
+      "propext",
+      "Quot.sound"
+    ],
+    "newton_reconstruct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "precision_upper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "precision_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "degree_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "layer_coefficient_recurrence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "raw_terms_escape": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "raw_not_summable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "iterate_not_small": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "iterate_term_test": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "iterate_raw_not_summable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "signed_block": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "peak_witness": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "profile_of_peaks": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "dyadic_classification": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "degree_recurrence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "realize_pair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "realize_profile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "odd_lift_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "last_blend": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "last_step_profile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "three_plus_degree": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "three_minus_degree": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "five_plus_degree": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}
