@@ -31,6 +31,15 @@
       boundary: 'The Arakelov model uses discriminants 5, 13 and 17. It separates the cusp average, local star product and global degree. Compact heights require anisotropic cycles. The films show finite calculations.',
       roomHref: 'https://arxiv.org/abs/math/0310201', roomLabel: 'Bruinier, Burgos Gil and Kühn',
       sourceHref: new URL('chamber-math.js', base).href, sourceLabel: 'Calculation source ↗'
+    },
+    {
+      id: 'carry-drift', number: '20', author: 'Zolton · Claude · Grok',
+      title: 'Carry drift lab', glyph: 'v_p(U − ω)',
+      label: 'Exact identities · measured streams',
+      summary: 'Type a packet of base-p digits and watch its carry depth, its unit and the digits it shares with a Teichmüller lift. Then slide a window along the primes and compare with the exact law.',
+      boundary: 'The identities and the count law are exact and classical. The stream tables are measurements with a fixed seed and nominal standard errors. The return depth of the multinomial tower is measured, with no closed form claimed.',
+      roomHref: new URL('../atlas/entries/padic-drift.html', base).href, roomLabel: 'Atlas entry: Listen to the carries',
+      sourceHref: new URL('carry-drift-math.js', base).href, sourceLabel: 'Arithmetic source ↗'
     }
   ];
   const topicsById = new Map(topics.map(topic => [topic.id, topic]));
@@ -117,6 +126,7 @@
     ledger.append(el('p', '', 'View 18, Thirty-six officers, six sixth powers, shows the golden AME(4,6) matrix of S. A. Rather, A. Burchardt, W. Bruzda, G. Rajchel-Mieldzioć, A. Lakshminarayan and K. Życzkowski (MIT licence, matrix-toolbox) with exact checks by Zolton and Claude, beside a search for six sixth powers that builds on Lander, Parkin and Selfridge and on Resta and Meyrignac.'));
     ledger.append(el('p', '', 'Goldbach involutions is Neon’s laboratory, with the gluing corrected and pattern checks added by Claude, on a concept by Zolton.'));
     ledger.append(el('p', '', 'View 19, Proof chambers, opens with Arakelov arithmetic. Its source notes link the arithmetic Chow formulas to Bruinier, Burgos Gil and Kühn and the other three chambers to their atlas proofs.'));
+    ledger.append(el('p', '', 'View 20, the Carry drift lab, is Zolton’s p-adic packet construction built with Claude. The matched controls, the tower link and the height landscape follow an outline from Grok. Its identities are classical and credited on the page.'));
     const ledgerLinks = el('div', 'is-links'), notes = el('a', '', 'Adaptation notes ↗'), manifest = el('a', '', 'Complete source inventory ↗'), deductions = el('a', '', 'Riemann hypersphere: deductions & checks ↗'), periodThree = el('a', '', 'Period-three window (original view) ↗');
     notes.href = new URL('../atlas/gemini-interactive-notes.md', base).href; manifest.href = new URL('sources.json', base).href; periodThree.href = new URL('logistic-period-three.html', base).href; deductions.href = new URL('riemann-hypersphere-deductions.html', base).href; ledgerLinks.append(notes, manifest, deductions, periodThree); ledger.append(ledgerLinks);
     const related = el('p', 'is-links is-related'), duels = el('a', '', 'The swallow duels · Treasure Hunt ↗');

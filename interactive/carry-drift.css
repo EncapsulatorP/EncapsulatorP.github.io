@@ -1,0 +1,60 @@
+/* Carry drift lab: additions to proof-chambers.css (same tokens and type). */
+.base-bar {display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 0 18px;border-bottom:1px solid var(--hair)}
+.base-bar button {min-width:46px;font:700 .95rem var(--mono)}
+.cd-section {padding:34px 0 30px;border-bottom:1px solid var(--hair);scroll-margin-top:12px}
+.cd-section>h2 {font-size:clamp(1.7rem,3.2vw,2.5rem);margin-bottom:12px}
+.cd-section>h2 b,.cd-section h2>b {font:600 .9rem var(--mono);letter-spacing:.04em;color:var(--blue);margin-right:12px;vertical-align:.3em}
+.cd-intro {max-width:72ch;color:#41465f;margin-bottom:16px}
+.cd-gap {margin-top:14px}
+.cd-lead {font-size:1.02rem;margin-top:12px;max-width:78ch}
+.cd-stage {min-width:0}
+.cd-toolbar {display:flex;flex-wrap:wrap;align-items:end;gap:12px 20px;margin:4px 0 14px}
+.cd-toolbar label {font-size:.9rem;font-weight:620;display:block}
+.cd-toolbar label.grow {flex:1 1 210px}
+.cd-toolbar output {font:700 .95rem var(--mono);color:var(--blue);margin-left:6px}
+.cd-toolbar select {display:block;margin-top:4px;padding:8px 11px;max-width:100%}
+
+.digit-row {display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.digit-row button {width:46px;min-height:58px;padding:6px 0 4px;font:700 1.35rem var(--mono);display:flex;flex-direction:column;align-items:center;gap:2px;border-radius:10px}
+.digit-row button small {font:600 .62rem var(--mono);color:var(--muted);letter-spacing:.02em}
+.digit-row button.is-zero {color:#9a9db3}
+
+.cd-metrics {display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px}
+.cd-metrics div {border:1px solid var(--hair);border-radius:12px;padding:10px 12px;min-width:0}
+.cd-metrics dt {color:var(--muted);font-size:.66rem}
+.cd-metrics dd {font:700 1.28rem/1.25 var(--mono);overflow-wrap:anywhere}
+.cd-metrics dd.long {font-size:.92rem}
+.cd-metrics .hot {border-color:var(--orange);background:#fff7ef}
+
+.match {margin-top:16px;overflow-x:auto;padding-bottom:4px}
+.match table {border-collapse:separate;border-spacing:4px;font:700 1.05rem var(--mono)}
+.match th {font:700 .7rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;padding-right:10px;white-space:nowrap}
+.match td {width:38px;height:40px;text-align:center;border:1px solid var(--hair);border-radius:8px}
+.match td.same {background:var(--gold);border-color:#e9c23c}
+.match td.split {border:2px solid var(--orange);color:#b24a05}
+.match td.pad {color:#a9acc0;border-style:dashed}
+.match td.place {border:0;height:auto;font:600 .62rem var(--mono);color:var(--muted)}
+
+#land-canvas,#tow-canvas {width:100%;height:auto;display:block;border-radius:16px;background:#12132b}
+#tow-canvas {margin-top:18px}
+.key {display:inline-block;width:14px;height:10px;border-radius:2px;vertical-align:-1px}
+.key-r {background:#7a6fe0} .key-d {background:#fc7b28}
+
+.table-wrap {overflow-x:auto;margin-top:14px}
+.table-wrap table {border-collapse:collapse;width:100%;min-width:660px;font-size:.9rem}
+.table-wrap caption {text-align:left;font:normal 1.3rem var(--serif);padding-bottom:6px}
+.table-wrap th,.table-wrap td {padding:7px 10px;border-bottom:1px solid var(--hair);text-align:right;white-space:nowrap}
+.table-wrap th {font:700 .7rem/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:normal;vertical-align:bottom}
+.table-wrap th:first-child,.table-wrap td:first-child {text-align:left;font-weight:700}
+.table-wrap td {font-family:var(--mono)}
+.table-wrap td i {display:block;height:5px;border-radius:3px;background:var(--blue);margin:3px 0 0 auto;font-style:normal;opacity:.75}
+.table-wrap td.law i {background:var(--ink)} .table-wrap td.prime i {background:var(--orange);opacity:1}
+.table-wrap td.res {color:var(--ink)}
+.table-wrap td.res.far {background:#fff2e4;font-weight:700}
+
+.notes .tag {font:700 .66rem var(--mono);letter-spacing:.08em;text-transform:uppercase;background:var(--gold);border-radius:6px;padding:2px 7px;margin-left:8px;vertical-align:.12em}
+.notes details {border-top:1px solid var(--hair);padding:12px 0}
+.notes summary {font:normal 1.25rem var(--serif);cursor:pointer}
+.notes details p {margin-top:10px;max-width:82ch}
+.notes .formula {text-align:center;background:var(--tint);border-radius:9px;padding:9px 12px;max-width:none}
+@media (max-width:860px) {.bench {grid-template-columns:1fr}}
