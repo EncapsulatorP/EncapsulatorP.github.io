@@ -14,6 +14,7 @@
   padding:1rem 0; border-block:1px solid var(--reader-line); font-size:.9rem;
 }
 .dn-tool { display:inline-block; margin-top:1rem; font-size:.95rem; font-weight:600; }
+.dn-downloads { margin:.55rem 0 0; font-size:.9rem; color:var(--reader-muted); }
 .dn-page .reader-prose section { margin-top:3rem; }
 .dn-page .reader-prose h2 {
   display:flex; align-items:baseline; gap:.65em; color:var(--reader-ink);

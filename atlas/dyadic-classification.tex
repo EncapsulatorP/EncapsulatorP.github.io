@@ -1,0 +1,226 @@
+% Compile twice with XeLaTeX. Fonts: Latin Modern Roman and Math (text, mathematics),
+% TeX Gyre Termes (headings, the Times face in the site's serif stack), TeX Gyre Heros (labels).
+% Colours and layout follow the reading edition at encapsulatorp.com/atlas/dyadic-classification.html.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=28mm,bottom=25mm,headheight=26pt,headsep=12pt,footskip=32pt]{geometry}
+\usepackage{amsmath,fontspec,unicode-math,booktabs,tabularx,fancyhdr,graphicx}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usepackage[most]{tcolorbox}
+\usepackage{needspace}
+\usepackage{hyperref}
+\setmainfont{Latin Modern Roman}
+\setsansfont{TeX Gyre Heros}[Scale=0.9]
+\newfontfamily\display{TeX Gyre Termes}
+\setmathfont{Latin Modern Math}
+% Site palette (assets/atlas-palette.css)
+\definecolor{ink}{HTML}{18243A}
+\definecolor{tone}{HTML}{4E586A}
+\definecolor{accent}{HTML}{284CAD}
+\definecolor{action}{HTML}{253B7D}
+\definecolor{violet}{HTML}{8054B5}
+\definecolor{selection}{HTML}{DFE8FF}
+\definecolor{line}{HTML}{D5D9E6}
+\definecolor{key}{HTML}{FFF6E2}
+\definecolor{amber}{HTML}{FFBC49}
+\definecolor{stripeA}{HTML}{9AB9F5}
+\definecolor{stripeB}{HTML}{C8B6E9}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent,
+ pdftitle={Exact Newton degrees on dyadic classes and fixed-depth Collatz iterates},
+ pdfauthor={Zolton / EncapsulatorP},
+ pdfsubject={Integer-valued polynomial approximation modulo powers of two}}
+\newcommand{\stripe}{\tikz[baseline]{\shade[left color=stripeA,right color=stripeB] (0,0) rectangle (\linewidth,2.2pt);}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{ink}ENCAPSULATORP\hspace{8pt}\mdseries\color{tone}THE PIRATE CHEST · READING ROOM}
+\fancyhead[R]{\sffamily\footnotesize\color{tone}NUMBER THEORY\hspace{8pt}·\hspace{8pt}RESEARCH DRAFT}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\headrule}{\vspace{3pt}\stripe}
+\fancyfoot[L]{\sffamily\footnotesize\color{tone}Zolton / EncapsulatorP\hspace{8pt}·\hspace{8pt}Exact Newton degrees on dyadic classes}
+\fancyfoot[R]{\sffamily\footnotesize\color{tone}24 December 2026\hspace{14pt}\textbf{\color{ink}\thepage}}
+\setlength{\parindent}{0pt}
+\raggedbottom
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.2em}
+% Section heading: blue italic number, serif title, as on the page.
+\newcommand{\heading}[2]{\par\needspace{6\baselineskip}\addvspace{11pt}\pdfbookmark[1]{#2}{s#1}{\display\fontsize{19}{23}\selectfont{\itshape\fontsize{15}{23}\selectfont\textcolor{accent}{#1}}\hspace{10pt}#2\par}\nobreak\vspace{1pt}}
+\newcommand{\head}[1]{\par\addvspace{8pt}{\display\bfseries\fontsize{12.6}{16}\selectfont #1\par}\nobreak}
+\newcommand{\lbl}[1]{\textbf{\textcolor{action}{#1}}\hspace{0.35em}}
+\newcommand{\qed}{\unskip\nobreak\hfill\textcolor{accent}{\rule{5.5pt}{5.5pt}}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\T}[2]{T_{#1,#2}^{\circ r}}
+\newcommand{\refn}[1]{\hyperlink{bib#1}{\textnormal{[#1]}}}
+\newcommand{\refentry}[2]{\par\hangindent=22pt\hangafter=1\noindent\makebox[22pt][l]{\hypertarget{bib#1}{\sffamily\bfseries\color{accent}[#1]}}#2\par}
+% Key equation: cream panel with an amber rule, as .dn-key on the page.
+\newcommand{\dyadeq}[1]{\par\begin{tcolorbox}[enhanced,frame hidden,boxrule=0pt,sharp corners,colback=key,borderline west={2.2pt}{0pt}{amber},left=10pt,right=8pt,top=5pt,bottom=5pt,before skip=5pt,after skip=5pt,]\color{action}\makebox[\linewidth]{$\displaystyle #1$}\end{tcolorbox}\par}
+% Statements: a blue rule on the left, as .dn-theorem; the scope note takes the amber rule.
+\newtcolorbox{statement}[1][accent]{enhanced,breakable,frame hidden,boxrule=0pt,sharp corners,colback=white,borderline west={2.2pt}{0pt}{#1},left=11pt,right=0pt,top=1pt,bottom=1pt,before skip=7pt,after skip=7pt,parbox=false}
+\begin{document}
+\color{ink}
+\fontsize{11.4}{15.1}\selectfont
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\pdfbookmark[0]{Exact Newton degrees on dyadic classes}{title}
+{\sffamily\footnotesize\bfseries\color{action}NUMBER THEORY\hspace{10pt}\mdseries\colorbox{selection}{\color{action}\,Research draft · Priority provisional\,}\par}
+\vspace{7pt}
+{\display\fontsize{27}{31}\selectfont Exact Newton degrees on dyadic classes\\
+{\itshape\color{accent}and fixed-depth Collatz iterates}\par}
+\vspace{5pt}
+{\sffamily\small\color{tone}Zolton / EncapsulatorP\hspace{7pt}·\hspace{7pt}24 December 2026\hspace{7pt}·\hspace{7pt}\href{https://encapsulatorp.com/atlas/dyadic-classification.html}{encapsulatorp.com/atlas/dyadic-classification.html}\par}
+\vspace{6pt}
+\lbl{Abstract.} Let $q=2^r$ with $r\ge1$. Suppose $F$ is integer-valued and affine on each class modulo $q$, with an odd increment on at least one class. We show that its least Newton degrees modulo $2$ and $4$ determine those modulo every power of two. Raising the precision by two bits adds exactly $q$ to the degree. We realize every admissible pair of initial degrees and classify compositions of parity-dependent affine maps by their final step. At depth three, six bits require degree $24$ for both $3n+1$ and $3n-1$, and degree $28$ for $5n+1$, using the shortcut convention. We give an elementary proof and a separate derivation from congruences of Sun and Wan.
+\heading{1}{The degree problem}
+For $F:\Z\to\Z$ and $b\ge1$, let $D_b(F)$ denote the least $N\ge0$ for which integers $c_0,\ldots,c_N$ satisfy
+\[
+ F(x)\equiv\sum_{k=0}^N c_k\binom{x}{k}\pmod{2^b}\qquad(x=0,1,2,\ldots).
+\]
+Set $D_b=\infty$ when no such polynomial exists. This basis permits every integer-valued polynomial in $\Q[x]$. The coefficients in the monomial basis may have denominators.
+ 
+Write $Ef(x)=f(x+1)$, $\Delta=E-I$, $q=2^r$ and $h=q/2$ for $r\ge1$. We study
+\begin{equation}
+ F(i+qt)=u_i+s_it\qquad (0\le i<q,\ t\in\Z),\qquad u_i,s_i\in\Z.\tag{1}
+\end{equation}
+\begin{statement}
+\lbl{Theorem 1.} Suppose some $s_i$ in (1) is odd. Put $C=(E^h+I)^2F$. For $j=1,2$, let $e_j$ be the greatest order $k$ for which $\Delta^k C$ is nonzero somewhere modulo $2^j$. These indices exist and satisfy $0\le e_1\le e_2<q$. For every $m\ge1$,
+\dyadeq{D_{2m-1}(F)=mq+e_1,\qquad D_{2m}(F)=mq+e_2.}
+Every such pair occurs. In particular $D_{b+2}(F)=D_b(F)+q$ for all $b\ge1$.
+\end{statement}
+\head{A finite criterion for optimality}
+If $\Delta^{d+1}F$ vanishes modulo $2^b$ and $\Delta^dF$ is a nonzero constant modulo $2^b$, then $D_b(F)=d$. Indeed, expanding $E^x=(I+\Delta)^x$ at zero gives the upper bound with $c_k=\Delta^kF(0)$. Every polynomial of degree below $d$ has zero $d$th difference. Consequently it must fail at some point in every interval of $d+1$ consecutive nonnegative integers. The obstruction holds for every choice of lower coefficients.
+\head{The best uniform error}
+Equation (1) extends $F$ continuously to $\Z_2$ by allowing $t\in\Z_2$. Under Theorem 1 let $B=\max(\{0\}\cup\{b\ge1:D_b(F)\le N\})$. The least uniform $2$-adic error among polynomials in $\Q_2[x]$ of degree at most $N$ is $2^{-B}$. A Newton approximant at precision $B$ gives the upper bound by density, using zero if $B=0$. A smaller error would force agreement modulo $2^{B+1}$, contradicting the difference of order $D_{B+1}(F)$.
+\heading{2}{The proof and all possible initial degrees}
+\lbl{Proof of Theorem 1.} All operators below are polynomials in $E$ and commute. Write $A=\Delta^q$ and $B=E^h$, and define
+\begin{equation}
+ R=\frac{A-(B+I)^2}{4},\qquad V=\frac{A-(B-I)^2}{4}.\tag{2}
+\end{equation}
+Since $h$ is a power of two, $\Delta^h=(E-I)^h\equiv B+I\equiv B-I\pmod2$. In each numerator in (2), factoring the difference of two squares gives two polynomials with even coefficients. Thus $R,V\in\Z[E]$. Their actions on constants are multiplication by $R(1)=-1$ and $V(1)=0$, respectively.
+
+The stride condition (1) gives $(E^q-I)^2F=0$. Hence
+\[
+ (B-I)^2 C=(B-I)^2(B+I)^2F=0,\qquad AC=4VC.
+\]
+In particular $\Delta^q C\equiv0\pmod4$. Also $C(x)\equiv F(x+q)-F(x)\pmod2$, so $C$ is odd somewhere. Both indices therefore exist, and $0\le e_1\le e_2<q$.
+\head{Propagation of the last nonzero difference}
+Using $(A-4R)F=C$ and $A^i C=4^i V^i C$, factor $A^m-(4R)^m$ to obtain
+\begin{equation}
+ \Delta^{mq}F=4^m R^mF+4^{m-1}Q_m C,\quad
+ Q_m=\sum_{i=0}^{m-1}R^{m-1-i}V^i,\quad Q_m(1)=(-1)^{m-1}.\tag{3}
+\end{equation}
+Fix $j\in\{1,2\}$. Since $\Delta^{e_j+1}C$ vanishes modulo $2^j$, $\Delta^{e_j}C$ is a nonzero constant modulo $2^j$. Apply $\Delta^{e_j}$ to (3). The first term disappears modulo $4^{m-1}2^j$ and $Q_m$ acts on the remaining constant by its value at one. Thus, for every $x\in\Z$,
+\begin{equation}
+ \Delta^{mq+e_j}F(x)\equiv(-4)^{m-1}\Delta^{e_j}C(0)\pmod{2^{2m-2+j}}.\tag{4}
+\end{equation}
+The right side is nonzero at this precision. Taking one more difference gives zero. The criterion in §1 proves both degree formulas.
+
+In particular $e_j$ can be read off at the origin. Form $C(0),\dots,C(q-1)$ from $F(0),\dots,F(2q-1)$. Then $e_j$ is the largest $k<q$ with $\Delta^kC(0)\not\equiv0\pmod{2^j}$, since the highest nonzero difference is constant.
+\head{Realization}
+Given $0\le u\le v<q$, take $H(x)=\binom{x}{u}$ if $u=v$ and $H(x)=\binom{x}{u}+2\binom{x}{v}$ otherwise. In (1), put $u_i=0$ for all $i$ and choose
+\[
+ s_i=H(i)\quad(0\le i<h),\qquad s_i=H(i)-2s_{i-h}\quad(h\le i<q).
+\]
+Then $s_u$ is odd and $C(i)=H(i)$ on $0\le i<q$. Both $C$ and $H$ have zero $q$th difference modulo four. This recurrence has unit coefficients at both ends, so the first $q$ values determine all values in both directions. Hence $C\equiv H\pmod4$ on $\Z$. Pascal’s identity gives $e_1=u$ and $e_2=v$.\qed
+
+\lbl{Example.} For $q=4$ and $(u,v)=(1,3)$, the first four values of $H$ are $0,1,2,5$. The construction gives $(s_0,s_1,s_2,s_3)=(0,1,2,3)$ and $(D_1,D_2,D_3,D_4)=(5,7,9,11)$.
+\heading{3}{Three shortcut maps and a final-step criterion}
+Consider a composition of $r\ge1$ maps, each of the form
+\begin{equation}
+ U(y)=\begin{cases}(u y+a)/2& y\text{ even},\\[1pt](v y+c)/2& y\text{ odd},\end{cases}
+ \qquad u,v,c\text{ odd},\quad a\text{ even}.\tag{5}
+\end{equation}
+Parameters are integers and can change at every step. Write the composition as $F=U\circ G$, using $u,v,a,c$ for the final map. Take $G(x)=x$ when $r=1$.
+ 
+\begin{statement}
+\lbl{Theorem 2.} Only the final sum $u+v$ modulo four selects the degree formula. For $b\ge1$,
+\[
+ D_b(F)=\begin{cases}
+ q\ceil{b/2} & u+v\equiv0\pmod4,\\[2pt]
+ h(b+1)& u+v\equiv2\pmod4.
+ \end{cases}
+\]
+\end{statement}
+\lbl{Proof.} For a fixed $y$, replacing $y$ by $y+2t$ changes $U(y)$ by $ut$ or $vt$. Induction from the identity map gives $G(x+ht)=G(x)+s(x)t$ for every $t\in\Z$, with $s(x)$ odd. Applying the same argument once more shows that $F$ satisfies (1) with all increments odd.
+ 
+The three inputs $G(x),G(x+h),G(x+2h)$ to $U$ form an arithmetic progression with alternating parity. The endpoints use one branch, the midpoint the other. Summing with weights $1,2,1$ gives
+\[
+ C(x)=F(x)+2F(x+h)+F(x+2h)=(u+v)G(x+h)+a+c.
+\]
+Thus $C$ is odd everywhere, giving $e_1=0$. If $4\mid u+v$, then $C\equiv a+c\pmod4$ and $e_2=0$. Otherwise $C\equiv2E^hG+a+c\pmod4$. Since $\Delta^h G\equiv(E^h-I)G\equiv1\pmod2$, we have $\Delta^h C\equiv2\pmod4$ and $\Delta^{h+1}C\equiv0\pmod4$. Hence $e_2=h$. Theorem 1 now gives both cases.\qed
+\head{Comparison at fixed depth}
+Let $T_{p,c}$ send even $n$ to $n/2$ and odd $n$ to $(pn+c)/2$. The table lists minimum degrees. All three maps use exactly one division by two per step.
+\par\begingroup\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{@{}l X *{4}{>{\centering\arraybackslash}p{23pt}}@{}}
+\toprule
+\rowcolor{selection}\sffamily\bfseries\color{action} Odd numerator&\sffamily\bfseries Degree at depth $r$&\multicolumn{4}{c}{\sffamily\bfseries Depth 3, precision in bits}\\
+\rowcolor{selection}&&3&4&5&6\\\midrule
+$3n+1$&$2^r\ceil{b/2}$&16&16&24&\textbf{24}\\
+$3n-1$&$2^r\ceil{b/2}$&16&16&24&\textbf{24}\\
+\rowcolor{key}$5n+1$&$2^{r-1}(b+1)$&16&20&24&\textbf{28}\\
+\bottomrule
+\end{tabularx}\par\endgroup
+At every odd precision the degrees coincide. At even precision the third map requires $h$ more degrees. Formula (4) also distinguishes the first two maps by sign. For $\epsilon=\pm1$, $m\ge1$ and every integer origin,
+\[
+ \Delta^{mq}\T{3}{\epsilon}\equiv\epsilon(-4)^{m-1}\pmod{4^m},\quad
+ \Delta^{mq+h}\T{5}{1}\equiv2\cdot4^{m-1}\pmod{4^m}.
+\]
+At depth three, the last nonzero differences modulo $64$ in table order are therefore $16$, $48$ and $32$. In particular no polynomial of degree below $28$ can match the third iterate of $T_{5,1}$ modulo $64$ on even one block of $29$ consecutive inputs.
+\heading{4}{A derivation from Sun and Wan}
+The degree recurrence also follows from the congruences in \refn{8}. We give the reduction to clarify its dependence on earlier work. The direct proof in §2 additionally supplies the signed congruence (4).
+\head{A generator for the functions in (1)}
+Let $W(x)=x/q$ if $q\mid x$, and $W(x)=0$ otherwise. Then $(E^q-I)W$ is the indicator of the zero class modulo $q$. Each $E^iW$, $0\le i<q$, contributes unit stride on exactly one class and zero stride on the others. Their integer linear combinations prescribe the increments. Shifts of the indicator then correct all intercepts. Since $E=I+\Delta$, it follows that $F=P(\Delta)W$ for some $P\in\Z[X]$.
+ 
+With $z=-x$, the difference $\Delta^n W(x)$ equals $(-1)^n L_q(n,z)$, where
+\[
+ L_q(n,z)=\sum_{\substack{0\le k\le n\\k\equiv z\ (\mathrm{mod}\ q)}}
+ (-1)^k\binom nk\frac{k-z}{q},\qquad
+ M_q(n,z)=2^{-\floor{(n-h-q)/h}}L_q(n,z).
+\]
+Here $M_q$ is the normalized coefficient in \refn{8}, equation (1.0), for prime $2$, weight $\ell=1$ and modulus $q=2^r$.
+\head{Two orders of the normalized coefficients}
+\lbl{Order $mq$.} Take $m\ge2$. For $q\ge4$ write $z=2w+t$ with $t\in\{0,1\}$. Theorems 1.1 and 1.2 of \refn{8} give
+\[
+ M_q(mq,2w+t)\equiv(-1)^t\binom0t M_{q/2}(mq/2,w)\pmod2.
+\]
+For $q\ge8$ this is Theorem 1.1 with $a=r-1\ge2$ and $s=0$. For $q=4$, Theorem 1.2 applies because the halved upper index $2m$ is even. Each reduction preserves the normalizing exponent $2m-3$. Either an odd digit gives zero, or the iteration reaches $q=2$. At that modulus the parity sums of $\binom{2m}{k}$ and $k\binom{2m}{k}$ are $2^{2m-1}$ and $m2^{2m-1}$ on each parity, giving
+\[
+ L_2(2m,w)=(-1)^w(m-w)2^{2m-2}.
+\]
+Thus $H_m=\Delta^{mq}W/4^{m-1}$ is integral for $m\ge2$, and trivially for $m=1$. At $m+1$ the same assertion gives $\Delta^q H_m=4H_{m+1}$.
+
+\lbl{Order $(m+1)q-1$.} This equals $2h-1+2m\varphi(q)$. Theorem 1.5 of \refn{8} with its parameter $2m$ yields $M_q\equiv-\binom{2m-1}{1}\equiv1\pmod2$ for every $z$. The normalizing exponent is $2m-2$, so $\Delta^{q-1}H_m$ is everywhere odd.
+\head{Reading off the degree}
+For $j=1,2$ let $t<q$ be least with $[X^t]P\not\equiv0\pmod{2^j}$. It exists since $P(\Delta)H_1=\Delta^qF$ is nonzero somewhere modulo two. In $\Delta^{q-1-t}P(\Delta)H_m$ only the term of index $t$ survives modulo $2^j$ and the next difference vanishes. Hence $\Delta^{mq}F=4^{m-1}P(\Delta)H_m$ gives $D_{2m-2+j}=mq+q-1-t$. For $m=1$, $\Delta^q F\equiv C\pmod4$ by (2), identifying $q-1-t=e_j$.
+\heading{5}{Sharp bounds and relation to prior work}
+\begin{statement}
+\lbl{Corollary 3.} Over all maps satisfying (1), allowing even increments on every class,
+\[
+ \max_F D_b(F)=\big(\ceil{b/2}+1\big)q-1.
+\]
+\end{statement}
+\lbl{Proof.} For maps with an odd increment, apply Theorem 1 and take $e_1=e_2=q-1$ to attain the bound. If every increment is even, set $S_r(x)=\floor{x/q}$. Both $F+S_r$ and $S_r$ have odd increments. Subtract their approximants to obtain the same upper bound for $F$.\qed
+
+The weighted Wilson lemma \refn{2}, Theorem 2.4, applied to the two terms in $F(x)=u_{x\bmod q}+s_{x\bmod q}S_r(x)$, gives $D_b(F)<2q+(b-1)h$. Corollary 3 attains its integer upper bound for odd $b$ and lowers it by $h$ for even $b$.
+
+Mahler’s expansion \refn{5} and the finite-difference criterion in \refn{7}, Theorem 2.6, provide the approximation framework. For the shift $S_r$, the valuations in \refn{6}, Theorem 2.5, already imply $D_b(S_r)=h(b+1)$. Indeed, at order $kh$ they equal $k-2$ for $k\ge2$, and strictly between $kh$ and $(k+1)h$ they are at least $k-1$. The conjugacy of $T_{3,1}$ to $S_1$ over $\Z_2$ \refn{1} therefore does not preserve these degrees at even precision.
+
+The maps (5) are examples of the generalized Collatz maps in \refn{4}, §4. Lagarias \refn{3}, entry 131, attributes a one-step binomial expansion to H. Müller (1991). The coefficients reported there for orders $n\ge2$ agree with $-(n+1)(-2)^{n-2}$ for $T_{3,1}$. The first two coefficients in our convention are $0$ and $2$.
+ 
+\begin{statement}[amber]
+\lbl{Scope.} Priority for the classification remains provisional. The two initial degrees and their realization are the focus of the classification. The application concerns approximation after a fixed number of steps. It gives no bound on stopping times and no conclusion about convergence of orbits.
+\end{statement}
+\head{References}
+\begingroup\fontsize{10.05}{12.35}\selectfont\setlength{\parskip}{3.3pt}
+\refentry{1}{D. J. Bernstein and J. C. Lagarias. \href{https://doi.org/10.4153/CJM-1996-060-x}{The $3x+1$ conjugacy map}. \emph{Canad. J. Math.} \textbf{48} (1996), 1154–1169.}
+\refentry{2}{D. J. Grynkiewicz. \href{https://doi.org/10.1007/s00493-023-00057-0}{A generalization of the Chevalley–Warning and Ax–Katz theorems with a view towards combinatorial number theory}. \emph{Combinatorica} \textbf{43} (2023), 1179–1213. \href{https://arxiv.org/abs/2208.12895}{arXiv:2208.12895}.}
+\refentry{3}{J. C. Lagarias. The $3x+1$ problem. An annotated bibliography (1963–1999), sorted by author. \href{https://arxiv.org/abs/math/0309224v13}{arXiv:math/0309224v13} (2011), p. 50.}
+\refentry{4}{J. C. Lagarias. The $3x+1$ problem. An overview. In \emph{The Ultimate Challenge}, Amer. Math. Soc., 2010, 3–29. \href{https://arxiv.org/abs/2111.02635}{arXiv:2111.02635}.}
+\refentry{5}{K. Mahler. \href{https://doi.org/10.1515/crll.1958.199.23}{An interpolation series for continuous functions of a $p$-adic variable}. \emph{J. Reine Angew. Math.} \textbf{199} (1958), 23–34.}
+\refentry{6}{N. Memić and S. Peco. \href{https://doi.org/10.4064/ba211118-31-3}{Some properties of Mahler coefficients of the $2$-adic shift}. \emph{Bull. Polish Acad. Sci. Math.} \textbf{70} (2022), 35–51.}
+\refentry{7}{U. Schauz. \href{https://doi.org/10.1016/j.jnt.2013.12.010}{Classification of polynomial mappings between commutative groups}. \emph{J. Number Theory} \textbf{139} (2014), 1–28. \href{https://arxiv.org/abs/1212.5522v3}{arXiv:1212.5522v3}.}
+\refentry{8}{Z.-W. Sun and D. Wan. \href{https://arxiv.org/abs/math/0512012v4}{Lucas-type congruences for cyclotomic $\psi$-coefficients}. \emph{Int. J. Number Theory} \textbf{4} (2008), 155–170.}
+\endgroup
+\par\vspace{8pt}
+{\sffamily\footnotesize\color{tone}ChatGPT assisted with deriving the proofs, checking examples, reviewing references and drafting this note.}
+\end{document}
