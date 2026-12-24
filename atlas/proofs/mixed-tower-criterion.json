@@ -4,7 +4,7 @@
   "date": "23 December 2026",
   "author": "Zolton / EncapsulatorP · audit of 23 December 2026 prepared with AI assistance · independent checks and the frequency law with Claude",
   "status": "review",
-  "statusLabel": "Written proof · outside review pending",
+  "statusLabel": "Written proof · core statements checked in Lean · outside review pending",
   "pages": [
     {
       "id": "mixed-towers-orientation",
@@ -33,9 +33,9 @@
         },
         {
           "type": "callout",
-          "label": "Written proof · outside review pending",
+          "label": "Written proof · core statements checked in Lean · outside review pending",
           "status": "review",
-          "text": "Every tower under the caps converges exactly when a computable sum B<sub>n</sub> grows without bound, and the width Δ<sub>n</sub> is B<sub>n</sub><sup>−1/2</sup> up to absolute constants. The argument is written out below in six steps. Its numbers have been recomputed with separate code. It has had no reader outside the project yet, and priority has not been established."
+          "text": "Every tower under the caps converges exactly when a computable sum B<sub>n</sub> grows without bound, and the width Δ<sub>n</sub> is B<sub>n</sub><sup>−1/2</sup> up to absolute constants. The argument is written out below in six steps. Its numbers have been recomputed with separate code. The criterion, the two-sided width bound, the sharp threshold and the width limit at the critical cap compile in Lean 4.24.0 against a pinned Mathlib, with only the standard axioms: Tower.criterion, Tower.two_sided, Tower.threshold and Tower.optimal, Validatron commit a03cbf3 of 24 December 2026. The Lean source sits in a private repository for now. A reader outside the project and a literature assessment of priority are the next steps."
         },
         {
           "type": "p",
@@ -95,7 +95,7 @@
         },
         {
           "type": "p",
-          "text": "Below P<sub>∗</sub> every tower contracts uniformly. Above it a repeating pair has a repelling fixed point and its truncations do not settle. At the cap itself the worst width still shrinks, at a square-root rate with an explicit constant:"
+          "text": "Below P<sub>∗</sub> every tower contracts uniformly. Above it a repeating pair has a repelling fixed point and its truncations do not settle. At the cap itself the worst width still shrinks, at a square-root rate with an explicit limiting constant, measured in u = x<sup>−λ<sub>∗</sub></sup>:"
         },
         {
           "type": "eq",
@@ -171,7 +171,7 @@
         },
         {
           "type": "callout",
-          "label": "Proposed theorem",
+          "label": "Theorem · statement checked in Lean",
           "status": "review",
           "text": "There are absolute constants 0 &lt; c<sub>1</sub> ≤ c<sub>2</sub>, independent of n and of the caps, with c<sub>1</sub> B<sub>n</sub><sup>−1/2</sup> ≤ Δ<sub>n</sub> ≤ c<sub>2</sub> B<sub>n</sub><sup>−1/2</sup>. Every admissible tower converges if and only if B<sub>n</sub> → ∞. The caps need not be bounded and their excesses need not be square-summable."
         },
@@ -259,7 +259,7 @@
         },
         {
           "type": "callout",
-          "label": "Corollary",
+          "label": "Corollary · written argument, Lean covers α = β = 1",
           "status": "review",
           "text": "Every admissible tower converges exactly when γ ≤ 1. For γ &lt; 1 the width has order n<sup>−(1−γ)/2</sup>, at γ = 1 it has order (log n)<sup>−1/2</sup>, and for γ &gt; 1 it stays away from zero."
         },

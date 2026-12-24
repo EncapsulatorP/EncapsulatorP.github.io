@@ -13,7 +13,7 @@
 <nav class="reader-nav" data-reader-chrome aria-label="Primary"><a href="../../index.html#home">Home</a><a href="../../map/">Map</a><a href="../../index.html#atlas">Atlas</a><a href="../../treasure-hunt/">Treasure Hunt</a><a href="../../evidence/">Evidence</a></nav>
 <p class="reader-routes" data-reader-chrome><a href="../../index.html#towers">Explore the sign-flipping towers</a><a href="../README.html#contents">Atlas contents</a></p>
 <div data-reader-reveal data-ar-ignore>
-<p class="reader-kicker">ENCAPSULATORP · Written proof · outside review pending</p><h1 class="reader-title">Mixed power towers</h1>
+<p class="reader-kicker">ENCAPSULATORP · Written proof · core statements checked in Lean · outside review pending</p><h1 class="reader-title">Mixed power towers</h1>
 <p class="reader-subtitle">Stack powers that alternate a base above one with a base below one, changing the pair at every level. One computable sum decides whether every such tower under given caps settles on a value.</p>
 <p class="reader-byline">Zolton / EncapsulatorP · audit of 23 December 2026 prepared with AI assistance · independent checks and the frequency law with Claude · 23 December 2026</p>
 </div>
@@ -21,8 +21,8 @@
 <div id="reader-tools" class="reader-toolbar reader-tools" data-reader-chrome aria-label="Reading and export controls"></div>
 <noscript><p>The complete English text and formulas below are available without JavaScript.</p></noscript>
 <section id="results" class="reader-guide" data-reader-chrome aria-labelledby="results-title"><h2 id="results-title">What does each part say?</h2><ol><li><a href="#mixed-towers-orientation"><span aria-hidden="true">01</span>What is being asked?</a><div>Each pair of levels has a ratio p, the log of its upper base over minus the log of its lower base. Cap that ratio at every level and let everything else vary. Do all such towers converge, and how far apart can two towers be that agree on their first n pairs?<p class="guide-limit">The answer covers every choice under the caps at once. A particular tower can converge even when some other choice does not.</p></div></li>
-<li><a href="#mixed-towers-threshold"><span aria-hidden="true">02</span>What happens when every level has the same cap?</a><div>There is a critical cap, about 2.9028. Below it every tower contracts. At it the worst disagreement after n pairs shrinks like 0.98907 divided by the square root of n. Above it a repeating pair keeps two values apart.<p class="guide-limit">The critical number follows from the classical theory of a repeating pair. The new part is the bound for pairs that change at every level.</p></div></li>
-<li><a href="#mixed-towers-criterion"><span aria-hidden="true">03</span>What is the test for caps that change?</a><div>Minimize one convex function of n unknowns to get R<sub>n</sub>, the largest slope n pairs can produce. Add up the reciprocal squares of these slopes. All towers converge exactly when that sum grows without bound, and the worst disagreement is one over its square root, up to fixed constants.<p data-status="open"><strong>Still open</strong> · The proof has had no reader outside the project, and priority has not been established.</p></div></li>
+<li><a href="#mixed-towers-threshold"><span aria-hidden="true">02</span>What happens when every level has the same cap?</a><div>There is a critical cap, about 2.9028. Below it every tower contracts. At it the worst disagreement after n pairs, multiplied by the square root of n, tends to 0.989073…, measured in the coordinate u = x<sup>−1/√2</sup>. Above it a repeating pair keeps two values apart.<p class="guide-limit">The critical number follows from the classical theory of a repeating pair. The new part is the bound for pairs that change at every level.</p></div></li>
+<li><a href="#mixed-towers-criterion"><span aria-hidden="true">03</span>What is the test for caps that change?</a><div>Minimize one convex function of n unknowns to get R<sub>n</sub>, the largest slope n pairs can produce. Add up the reciprocal squares of these slopes. All towers converge exactly when that sum grows without bound, and the worst disagreement is one over its square root, up to fixed constants.<p data-status="open"><strong>Still open</strong> · The statement compiles in Lean as Tower.criterion and Tower.two_sided. A reader outside the project and a literature assessment of priority are the next steps.</p></div></li>
 <li><a href="#mixed-towers-proof"><span aria-hidden="true">04</span>Why does the test work?</a><div>The minimizer describes one orbit on which every pair is at its most sensitive point together. No other choice beats it, every interval loses a definite cubic amount at each step, and the constructed tower loses no more than that.<p data-status="open"><strong>Still open</strong> · Estimate (8) and the passage from finite words to a single infinite tower are the steps to press hardest.</p></div></li>
 <li><a href="#mixed-towers-oscillation"><span aria-hidden="true">05</span>Can wobbling caps help?</a><div>Yes. Caps of size 1/i above the critical cap allow a divergent tower. Add an alternating wobble of size one over the square root of i, which spends the same total excess, and every tower converges. A single number γ marks the transition, and it happens at γ = 1.</div></li>
 <li><a href="#mixed-towers-frequency"><span aria-hidden="true">06</span>Does the speed of the wobble matter?</a><div>It does. A wobble that turns by an angle θ per level is damped by h(θ) = 8 − 2√2 + 2√2 cos θ. Strict alternation has the smallest h and buys the most convergence for its energy, about 3.4 times more than a slow wobble.<p class="guide-limit">Proposed in this edition and tested numerically across a sixty-four-fold range of n.</p></div></li>
@@ -1375,7 +1375,7 @@ z
  </g>
 </svg>
 </div><details class="reader-math-source"><summary>Copy exact formula</summary><pre><code>\Delta_n=\sup_{p_i\le P_i,\;L_i&gt;0}\ \mathrm{diam}\left\{\left[F_1\circ\cdots\circ F_n(x)\right]^{-\lambda_*}:\ 1\le x\le\infty\right\}.</code></pre></details></div>
-<aside class="reader-callout" data-status="review" data-source-block="5" data-source-type="callout"><p class="reader-callout-label">Written proof · outside review pending</p><p class="reader-callout-text" data-zyntalic data-passage-id="mixed-tower-criterion--mixed-towers-orientation--b5">Every tower under the caps converges exactly when a computable sum B<sub>n</sub> grows without bound, and the width Δ<sub>n</sub> is B<sub>n</sub><sup>−1/2</sup> up to absolute constants. The argument is written out below in six steps. Its numbers have been recomputed with separate code. It has had no reader outside the project yet, and priority has not been established.</p></aside>
+<aside class="reader-callout" data-status="review" data-source-block="5" data-source-type="callout"><p class="reader-callout-label">Written proof · core statements checked in Lean · outside review pending</p><p class="reader-callout-text">Every tower under the caps converges exactly when a computable sum B<sub>n</sub> grows without bound, and the width Δ<sub>n</sub> is B<sub>n</sub><sup>−1/2</sup> up to absolute constants. The argument is written out below in six steps. Its numbers have been recomputed with separate code. The criterion, the two-sided width bound, the sharp threshold and the width limit at the critical cap compile in Lean 4.24.0 against a pinned Mathlib, with only the standard axioms: Tower.criterion, Tower.two_sided, Tower.threshold and Tower.optimal, Validatron commit a03cbf3 of 24 December 2026. The Lean source sits in a private repository for now. A reader outside the project and a literature assessment of priority are the next steps.</p></aside>
 <p class="reader-paragraph" data-zyntalic data-passage-id="mixed-tower-criterion--mixed-towers-orientation--b6" data-source-block="6" data-source-type="p">The clearest consequence compares two sequences of caps P<sub>i</sub> = P<sub>∗</sub> exp(ε<sub>i</sub>) around the critical cap P<sub>∗</sub> ≈ 2.9028.</p>
 <div class="reader-table-scroll" data-source-block="7" data-source-type="table"><table class="reader-table"><thead><tr><th scope="col">Log excess ε<sub>i</sub></th><th scope="col">Cumulative excess</th><th scope="col">Do all towers converge?</th></tr></thead><tbody><tr><td>1/i</td><td>log n + O(1)</td><td>A constructed tower diverges</td></tr><tr><td>1/i + (−1)<sup>i</sup>/√i</td><td>log n + O(1)</td><td>Every tower converges</td></tr></tbody></table></div>
 <p class="reader-paragraph" data-zyntalic data-passage-id="mixed-tower-criterion--mixed-towers-orientation--b8" data-source-block="8" data-source-type="p">Both rows spend the same total excess. In the second row neighbouring pairs cannot all sit at their most sensitive point together, and the loss adds up. The predicted width decays like n<sup>−0.00628</sup>, so a run of a million pairs still looks almost flat.</p>
@@ -2295,7 +2295,7 @@ z
  </g>
 </svg>
 </div><details class="reader-math-source"><summary>Copy exact formula</summary><pre><code>P_*=(3-2\sqrt{2})\,e^{2\sqrt{2}}\approx 2.9028,\qquad \lambda_*=1/\sqrt{2}.</code></pre></details></div>
-<p class="reader-paragraph" data-zyntalic data-passage-id="mixed-tower-criterion--mixed-towers-threshold--b4" data-source-block="4" data-source-type="p">Below P<sub>∗</sub> every tower contracts uniformly. Above it a repeating pair has a repelling fixed point and its truncations do not settle. At the cap itself the worst width still shrinks, at a square-root rate with an explicit constant:</p>
+<p class="reader-paragraph" data-zyntalic data-passage-id="mixed-tower-criterion--mixed-towers-threshold--b4" data-source-block="4" data-source-type="p">Below P<sub>∗</sub> every tower contracts uniformly. Above it a repeating pair has a repelling fixed point and its truncations do not settle. At the cap itself the worst width still shrinks, at a square-root rate with an explicit limiting constant, measured in u = x<sup>−λ<sub>∗</sub></sup>:</p>
 <div class="reader-equation" data-latex="\sqrt{n}\,\Delta_n\ \to\ \sqrt{12/c}=0.9890730646\ldots,\qquad c=4(1+\lambda_*)\,e^{2\lambda_*s_*}." data-source-block="5" data-source-type="eq"><div class="reader-equation-scroll" style="--formula-span:29.5556rem"><svg class="reader-math-svg" role="img" aria-label="\sqrt{n}\,\Delta_n\ \to\ \sqrt{12/c}=0.9890730646\ldots,\qquad c=4(1+\lambda_*)\,e^{2\lambda_*s_*}." xmlns:xlink="http://www.w3.org/1999/xlink" width="532pt" height="24pt" viewBox="0 0 532 24" xmlns="http://www.w3.org/2000/svg" version="1.1">
 
  <defs>
@@ -3951,7 +3951,7 @@ z
  </g>
 </svg>
 </div><details class="reader-math-source"><summary>Copy exact formula</summary><pre><code>R_n=\lambda_0\exp\left(\min U_n-2n\right),\qquad B_n=1+\sum_{j=1}^{n}R_j^{-2}.</code></pre></details></div>
-<aside class="reader-callout" data-status="review" data-source-block="3" data-source-type="callout"><p class="reader-callout-label">Proposed theorem</p><p class="reader-callout-text" data-zyntalic data-passage-id="mixed-tower-criterion--mixed-towers-criterion--b3">There are absolute constants 0 &lt; c<sub>1</sub> ≤ c<sub>2</sub>, independent of n and of the caps, with c<sub>1</sub> B<sub>n</sub><sup>−1/2</sup> ≤ Δ<sub>n</sub> ≤ c<sub>2</sub> B<sub>n</sub><sup>−1/2</sup>. Every admissible tower converges if and only if B<sub>n</sub> → ∞. The caps need not be bounded and their excesses need not be square-summable.</p></aside>
+<aside class="reader-callout" data-status="review" data-source-block="3" data-source-type="callout"><p class="reader-callout-label">Theorem · statement checked in Lean</p><p class="reader-callout-text" data-zyntalic data-passage-id="mixed-tower-criterion--mixed-towers-criterion--b3">There are absolute constants 0 &lt; c<sub>1</sub> ≤ c<sub>2</sub>, independent of n and of the caps, with c<sub>1</sub> B<sub>n</sub><sup>−1/2</sup> ≤ Δ<sub>n</sub> ≤ c<sub>2</sub> B<sub>n</sub><sup>−1/2</sup>. Every admissible tower converges if and only if B<sub>n</sub> → ∞. The caps need not be bounded and their excesses need not be square-summable.</p></aside>
 <p class="reader-paragraph" data-zyntalic data-passage-id="mixed-tower-criterion--mixed-towers-criterion--b4" data-source-block="4" data-source-type="p">R<sub>n</sub> is the largest slope any n pairs under the caps can produce at the top of the tower. U<sub>n</sub> is strictly convex with a tridiagonal Hessian, so R<sub>n</sub> costs one Newton solve even for tens of thousands of pairs.</p>
 <a class="reader-back" data-reader-chrome href="#results">↑ Back to results</a></section>
 <section class="reader-section" id="mixed-towers-proof" data-source-page="mixed-towers-proof" data-source-index="3" data-source-status="review"><span id="page-4" class="reader-page-anchor" aria-hidden="true"></span><p class="reader-kicker">PROOF · SIX STEPS</p><h2 class="reader-section-title" data-zyntalic data-passage-id="mixed-tower-criterion--mixed-towers-proof--title">Why it holds</h2><p class="reader-paragraph" data-zyntalic data-passage-id="mixed-tower-criterion--mixed-towers-proof--b0" data-source-block="0" data-source-type="p"><b>1 · The minimizer builds one compatible orbit.</b> The Hessian of U<sub>n</sub> is at least I/2 and U<sub>n</sub> grows at the boundary, so the minimum is unique and interior. With Z<sub>i</sub> = (1 − λ<sub>i</sub>)/λ<sub>i−1</sub>, Z<sub>n+1</sub> = 0 and T<sub>i</sub> = 1 + 1/λ<sub>i</sub>, setting the gradient to zero gives</p>
@@ -5798,7 +5798,7 @@ z
  </g>
 </svg>
 </div><details class="reader-math-source"><summary>Copy exact formula</summary><pre><code>\gamma=\sqrt{2}\,\beta-\frac{\alpha^{2}}{h_0},\qquad \log R_n=\frac{\gamma}{2}\log n+O(1).</code></pre></details></div>
-<aside class="reader-callout" data-status="review" data-source-block="4" data-source-type="callout"><p class="reader-callout-label">Corollary</p><p class="reader-callout-text" data-zyntalic data-passage-id="mixed-tower-criterion--mixed-towers-oscillation--b4">Every admissible tower converges exactly when γ ≤ 1. For γ &lt; 1 the width has order n<sup>−(1−γ)/2</sup>, at γ = 1 it has order (log n)<sup>−1/2</sup>, and for γ &gt; 1 it stays away from zero.</p></aside>
+<aside class="reader-callout" data-status="review" data-source-block="4" data-source-type="callout"><p class="reader-callout-label">Corollary · written argument, Lean covers α = β = 1</p><p class="reader-callout-text" data-zyntalic data-passage-id="mixed-tower-criterion--mixed-towers-oscillation--b4">Every admissible tower converges exactly when γ ≤ 1. For γ &lt; 1 the width has order n<sup>−(1−γ)/2</sup>, at γ = 1 it has order (log n)<sup>−1/2</sup>, and for γ &gt; 1 it stays away from zero.</p></aside>
 <p class="reader-paragraph" data-zyntalic data-passage-id="mixed-tower-criterion--mixed-towers-oscillation--b5" data-source-block="5" data-source-type="p">The table compares γ with the finite diagnostic 2 log(R<sub>2n</sub>/R<sub>n</sub>)/log 2. These values were recomputed with separate code and agree with the audit to every printed digit.</p>
 <div class="reader-table-scroll" data-source-block="6" data-source-type="table"><table class="reader-table"><thead><tr><th scope="col">α</th><th scope="col">β</th><th scope="col">Predicted γ</th><th scope="col">n = 128</th><th scope="col">2,048</th><th scope="col">32,768</th></tr></thead><tbody><tr><td>0</td><td>1.00000</td><td>1.41421</td><td>1.41047</td><td>1.41398</td><td>1.41420</td></tr><tr><td>1</td><td>1.00000</td><td>0.98744</td><td>0.96887</td><td>0.98337</td><td>0.98646</td></tr><tr><td>1</td><td>1.00888</td><td>1.00000</td><td>0.98139</td><td>0.99593</td><td>0.99902</td></tr><tr><td>2</td><td>1.00000</td><td>−0.29289</td><td>−0.31532</td><td>−0.30008</td><td>−0.29479</td></tr></tbody></table></div>
 <a class="reader-back" data-reader-chrome href="#results">↑ Back to results</a></section>
@@ -6754,7 +6754,7 @@ z
   &quot;date&quot;: &quot;23 December 2026&quot;,
   &quot;author&quot;: &quot;Zolton / EncapsulatorP · audit of 23 December 2026 prepared with AI assistance · independent checks and the frequency law with Claude&quot;,
   &quot;status&quot;: &quot;review&quot;,
-  &quot;statusLabel&quot;: &quot;Written proof · outside review pending&quot;
+  &quot;statusLabel&quot;: &quot;Written proof · core statements checked in Lean · outside review pending&quot;
 }</pre></details>
 <p data-reader-chrome><a href="../../index.html#towers">Explore the sign-flipping towers</a></p></footer></div>
 <script type="application/json" id="reader-source">{
@@ -6763,7 +6763,7 @@ z
   "date": "23 December 2026",
   "author": "Zolton / EncapsulatorP · audit of 23 December 2026 prepared with AI assistance · independent checks and the frequency law with Claude",
   "status": "review",
-  "statusLabel": "Written proof · outside review pending",
+  "statusLabel": "Written proof · core statements checked in Lean · outside review pending",
   "pages": [
     {
       "id": "mixed-towers-orientation",
@@ -6792,9 +6792,9 @@ z
         },
         {
           "type": "callout",
-          "label": "Written proof · outside review pending",
+          "label": "Written proof · core statements checked in Lean · outside review pending",
           "status": "review",
-          "text": "Every tower under the caps converges exactly when a computable sum B<sub>n<\/sub> grows without bound, and the width Δ<sub>n<\/sub> is B<sub>n<\/sub><sup>−1/2<\/sup> up to absolute constants. The argument is written out below in six steps. Its numbers have been recomputed with separate code. It has had no reader outside the project yet, and priority has not been established."
+          "text": "Every tower under the caps converges exactly when a computable sum B<sub>n<\/sub> grows without bound, and the width Δ<sub>n<\/sub> is B<sub>n<\/sub><sup>−1/2<\/sup> up to absolute constants. The argument is written out below in six steps. Its numbers have been recomputed with separate code. The criterion, the two-sided width bound, the sharp threshold and the width limit at the critical cap compile in Lean 4.24.0 against a pinned Mathlib, with only the standard axioms: Tower.criterion, Tower.two_sided, Tower.threshold and Tower.optimal, Validatron commit a03cbf3 of 24 December 2026. The Lean source sits in a private repository for now. A reader outside the project and a literature assessment of priority are the next steps."
         },
         {
           "type": "p",
@@ -6854,7 +6854,7 @@ z
         },
         {
           "type": "p",
-          "text": "Below P<sub>∗<\/sub> every tower contracts uniformly. Above it a repeating pair has a repelling fixed point and its truncations do not settle. At the cap itself the worst width still shrinks, at a square-root rate with an explicit constant:"
+          "text": "Below P<sub>∗<\/sub> every tower contracts uniformly. Above it a repeating pair has a repelling fixed point and its truncations do not settle. At the cap itself the worst width still shrinks, at a square-root rate with an explicit limiting constant, measured in u = x<sup>−λ<sub>∗<\/sub><\/sup>:"
         },
         {
           "type": "eq",
@@ -6930,7 +6930,7 @@ z
         },
         {
           "type": "callout",
-          "label": "Proposed theorem",
+          "label": "Theorem · statement checked in Lean",
           "status": "review",
           "text": "There are absolute constants 0 &lt; c<sub>1<\/sub> ≤ c<sub>2<\/sub>, independent of n and of the caps, with c<sub>1<\/sub> B<sub>n<\/sub><sup>−1/2<\/sup> ≤ Δ<sub>n<\/sub> ≤ c<sub>2<\/sub> B<sub>n<\/sub><sup>−1/2<\/sup>. Every admissible tower converges if and only if B<sub>n<\/sub> → ∞. The caps need not be bounded and their excesses need not be square-summable."
         },
@@ -7018,7 +7018,7 @@ z
         },
         {
           "type": "callout",
-          "label": "Corollary",
+          "label": "Corollary · written argument, Lean covers α = β = 1",
           "status": "review",
           "text": "Every admissible tower converges exactly when γ ≤ 1. For γ &lt; 1 the width has order n<sup>−(1−γ)/2<\/sup>, at γ = 1 it has order (log n)<sup>−1/2<\/sup>, and for γ &gt; 1 it stays away from zero."
         },
@@ -7389,11 +7389,6 @@ z
       "status": "review"
     },
     {
-      "id": "mixed-tower-criterion--mixed-towers-orientation--b5",
-      "english": "Every tower under the caps converges exactly when a computable sum Bn grows without bound, and the width Δn is Bn−1/2 up to absolute constants. The argument is written out below in six steps. Its numbers have been recomputed with separate code. It has had no reader outside the project yet, and priority has not been established.",
-      "status": "review"
-    },
-    {
       "id": "mixed-tower-criterion--mixed-towers-orientation--b6",
       "english": "The clearest consequence compares two sequences of caps Pi = P∗ exp(εi) around the critical cap P∗ ≈ 2.9028.",
       "status": "review"
@@ -7420,7 +7415,7 @@ z
     },
     {
       "id": "mixed-tower-criterion--mixed-towers-threshold--b4",
-      "english": "Below P∗ every tower contracts uniformly. Above it a repeating pair has a repelling fixed point and its truncations do not settle. At the cap itself the worst width still shrinks, at a square-root rate with an explicit constant:",
+      "english": "Below P∗ every tower contracts uniformly. Above it a repeating pair has a repelling fixed point and its truncations do not settle. At the cap itself the worst width still shrinks, at a square-root rate with an explicit limiting constant, measured in u = x−λ∗:",
       "status": "review"
     },
     {
@@ -7696,14 +7691,12 @@ z
     },
     {
       "type": "caption",
-      "text": "Written proof · outside review pending"
+      "text": "Written proof · core statements checked in Lean · outside review pending"
     },
     {
       "type": "paragraph",
-      "text": "Every tower under the caps converges exactly when a computable sum B_(n) grows without bound, and the width Δ_(n) is B_(n)^(−1/2) up to absolute constants. The argument is written out below in six steps. Its numbers have been recomputed with separate code. It has had no reader outside the project yet, and priority has not been established.",
-      "status": "review",
-      "passageId": "mixed-tower-criterion--mixed-towers-orientation--b5",
-      "sourceEnglish": "Every tower under the caps converges exactly when a computable sum Bn grows without bound, and the width Δn is Bn−1/2 up to absolute constants. The argument is written out below in six steps. Its numbers have been recomputed with separate code. It has had no reader outside the project yet, and priority has not been established."
+      "text": "Every tower under the caps converges exactly when a computable sum B_(n) grows without bound, and the width Δ_(n) is B_(n)^(−1/2) up to absolute constants. The argument is written out below in six steps. Its numbers have been recomputed with separate code. The criterion, the two-sided width bound, the sharp threshold and the width limit at the critical cap compile in Lean 4.24.0 against a pinned Mathlib, with only the standard axioms: Tower.criterion, Tower.two_sided, Tower.threshold and Tower.optimal, Validatron commit a03cbf3 of 24 December 2026. The Lean source sits in a private repository for now. A reader outside the project and a literature assessment of priority are the next steps.",
+      "status": "review"
     },
     {
       "type": "paragraph",
@@ -7772,10 +7765,10 @@ z
     },
     {
       "type": "paragraph",
-      "text": "Below P_(∗) every tower contracts uniformly. Above it a repeating pair has a repelling fixed point and its truncations do not settle. At the cap itself the worst width still shrinks, at a square-root rate with an explicit constant:",
+      "text": "Below P_(∗) every tower contracts uniformly. Above it a repeating pair has a repelling fixed point and its truncations do not settle. At the cap itself the worst width still shrinks, at a square-root rate with an explicit limiting constant, measured in u = x^(−λ_(∗)):",
       "status": "review",
       "passageId": "mixed-tower-criterion--mixed-towers-threshold--b4",
-      "sourceEnglish": "Below P∗ every tower contracts uniformly. Above it a repeating pair has a repelling fixed point and its truncations do not settle. At the cap itself the worst width still shrinks, at a square-root rate with an explicit constant:"
+      "sourceEnglish": "Below P∗ every tower contracts uniformly. Above it a repeating pair has a repelling fixed point and its truncations do not settle. At the cap itself the worst width still shrinks, at a square-root rate with an explicit limiting constant, measured in u = x−λ∗:"
     },
     {
       "type": "math",
@@ -7852,7 +7845,7 @@ z
     },
     {
       "type": "caption",
-      "text": "Proposed theorem"
+      "text": "Theorem · statement checked in Lean"
     },
     {
       "type": "paragraph",
@@ -8004,7 +7997,7 @@ z
     },
     {
       "type": "caption",
-      "text": "Corollary"
+      "text": "Corollary · written argument, Lean covers α = β = 1"
     },
     {
       "type": "paragraph",
