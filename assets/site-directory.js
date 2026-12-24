@@ -21,6 +21,8 @@
     ['/atlas/proofs/alternating-towers.html', 'Alternating real towers · Picard iteration']
   ]);
   const keywords = new Map([
+    ['/atlas/dyadic-classification.html', 'Newton degree Mahler expansion integer-valued polynomial modulo powers of two 2-adic Collatz shortcut 3n+1 3n-1 5n+1 Sun Wan research note'],
+    ['/atlas/collatz-mahler.html', 'Collatz two norms Mahler degree calculator 3n+1 3n-1 5n+1 dyadic classification Lean'],
     ['/interactive/carry-drift.html', 'p-adic valuation carry depth unit Teichmüller lift return depth Fermat quotient Wieferich Kummer Legendre multinomial tower prime digit stream control'],
     ['/interactive/proof-chambers.html', 'arithmetic Chow ring Arakelov Borcherds Fourier Petersson Green functions Hirzebruch Zagier height GIF film Omega twin primes mixed power towers Catalan beta'],
     ['/atlas/proofs/alternating-towers.html', 'Banach fixed point contraction'],
