@@ -137,3 +137,11 @@ footer {padding:22px 0 38px;border-top:1px solid var(--hair);color:var(--muted)}
 }
 @media(prefers-reduced-motion:reduce) {#trace li.lit {animation:none}}
 #probe:not(:empty) {font:600 .84rem/1.5 var(--mono);margin:12px 3px 0;color:var(--blue)}
+
+/* The interactive hub supplies the outer navigation and topic heading. */
+.ix-embedded body {padding:0 clamp(12px,2.3vw,26px);display:flow-root}
+.ix-embedded body>header,.ix-embedded body>footer,.ix-embedded .rail>.eyebrow {display:none}
+.ix-embedded .rail {padding:12px 0 0}
+.ix-embedded .intro {padding:12px 0 17px;gap:12px}
+.ix-embedded h1 {font-size:clamp(1.8rem,3.5vw,2.6rem);margin-bottom:6px}
+.ix-embedded #question {font-size:.96rem}
