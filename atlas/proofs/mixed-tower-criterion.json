@@ -35,7 +35,7 @@
           "type": "callout",
           "label": "Written proof · core statements checked in Lean · outside review pending",
           "status": "review",
-          "text": "Every tower under the caps converges exactly when a computable sum B<sub>n</sub> grows without bound, and the width Δ<sub>n</sub> is B<sub>n</sub><sup>−1/2</sup> up to absolute constants. The argument is written out below in six steps. Its numbers have been recomputed with separate code. The criterion, the two-sided width bound, the sharp threshold and the width limit at the critical cap compile in Lean 4.24.0 against a pinned Mathlib, with only the standard axioms: Tower.criterion, Tower.two_sided, Tower.threshold and Tower.optimal, Validatron commit a03cbf3 of 24 December 2026. The Lean source sits in a private repository for now. A reader outside the project and a literature assessment of priority are the next steps."
+          "text": "Every tower under the caps converges exactly when a computable sum B<sub>n</sub> grows without bound, and the width Δ<sub>n</sub> is B<sub>n</sub><sup>−1/2</sup> up to absolute constants. The argument is written out below in six steps. Its numbers have been recomputed with separate code. The criterion, the two-sided width bound, the sharp threshold and the width limit at the critical cap compile in Lean 4.24.0 against a pinned Mathlib, with only the standard axioms: Tower.criterion, Tower.two_sided, Tower.threshold and Tower.optimal, Validatron commit a03cbf3 of 24 December 2026. The Lean source sits in a private repository for now. Outside review and a literature assessment of priority are pending."
         },
         {
           "type": "p",
@@ -518,7 +518,7 @@
     },
     {
       "id": "mixed-towers-early-birds",
-      "title": "Early birds and the next step",
+      "title": "Early birds",
       "kicker": "CREDIT · WHAT IS KNOWN, WHAT IS PROPOSED",
       "blocks": [
         {
@@ -583,14 +583,6 @@
         {
           "type": "p",
           "text": "The search behind this list was targeted. Subscription-only indexes, unpublished work and other terminology may hold an earlier theorem with the same arbitrary caps."
-        },
-        {
-          "type": "h",
-          "text": "One concrete next step"
-        },
-        {
-          "type": "p",
-          "text": "Put the six steps in front of one reader outside the project, with estimate (8) and the passage to a single infinite tower marked as the places to press hardest. A counterexample to either, or an earlier theorem with the same hypotheses, would change this page."
         }
       ]
     }

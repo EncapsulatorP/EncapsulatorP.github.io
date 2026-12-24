@@ -16,10 +16,6 @@ The conclusions retain their specified domains. The later cubic-attraction resul
 
 Follow each statement to its standalone proof. The companion proof board records the full collection, the reported transcription issues and the later additions separately.
 
-### One concrete next step
-
-Choose one precise extension: a limiting orbit mean, a stronger remainder estimate, a literature comparison for the tower classification, or a fully specified geometric connection.
-
 ### Sources and related reading
 
 **[S1] Logistic quarter-turn.** EncapsulatorP, *Recovered constructions*, §2. The factorization, paired matrix and fourth-iterate derivative statement are linked to the historical source reviewed here.

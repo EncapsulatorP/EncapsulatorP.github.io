@@ -16,7 +16,7 @@
     "mixed-towers-criterion": {
       "question": "What is the test for caps that change?",
       "answer": "Minimize one convex function of n unknowns to get R<sub>n</sub>, the largest slope n pairs can produce. Add up the reciprocal squares of these slopes. All towers converge exactly when that sum grows without bound, and the worst disagreement is one over its square root, up to fixed constants.",
-      "open": "The statement compiles in Lean as Tower.criterion and Tower.two_sided. A reader outside the project and a literature assessment of priority are the next steps."
+      "open": "The statement compiles in Lean as Tower.criterion and Tower.two_sided. Outside review and a literature assessment of priority are pending."
     },
     "mixed-towers-proof": {
       "question": "Why does the test work?",
@@ -42,8 +42,8 @@
       "answer": "The pair F(x) = exp(e² · exp(−2x/e)) fixes e with slope −2. Started from 1, its iterates hop between about 34.48 and 1.00 for good."
     },
     "mixed-towers-early-birds": {
-      "question": "Who was here first, and what comes next?",
-      "answer": "Baker and Rippon, Bachman, Lorentzen, Pemantle and Peres and others mapped the fixed pair, nonconstant bases, nonexpansive compositions and the comparison series. The next step is one outside reader for the six-step argument."
+      "question": "Who was here first?",
+      "answer": "Baker and Rippon, Bachman, Lorentzen, Pemantle and Peres and others mapped the fixed pair, nonconstant bases, nonexpansive compositions and the comparison series."
     }
   }
 }

@@ -20,10 +20,6 @@ $$
 
 This is a foundations note and a recovery ledger. Its exact statements explain the operations; its unassigned labels record questions to define rather than results to claim.
 
-### One concrete next step
-
-Recover explicit definitions of T₀–T₃ and the intended connecting map. State which structure is preserved before comparing dimensions, dynamics or geometric collapse.
-
 ### Sources and related reading
 
 The following pages give the complete derivation from the stated definitions. The historical collection records the original fragments and argument.

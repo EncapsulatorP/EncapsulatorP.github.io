@@ -22,13 +22,13 @@
 <noscript><p>The complete English text and formulas below are available without JavaScript.</p></noscript>
 <section id="results" class="reader-guide" data-reader-chrome aria-labelledby="results-title"><h2 id="results-title">What does each part say?</h2><ol><li><a href="#mixed-towers-orientation"><span aria-hidden="true">01</span>What is being asked?</a><div>Each pair of levels has a ratio p, the log of its upper base over minus the log of its lower base. Cap that ratio at every level and let everything else vary. Do all such towers converge, and how far apart can two towers be that agree on their first n pairs?<p class="guide-limit">The answer covers every choice under the caps at once. A particular tower can converge even when some other choice does not.</p></div></li>
 <li><a href="#mixed-towers-threshold"><span aria-hidden="true">02</span>What happens when every level has the same cap?</a><div>There is a critical cap, about 2.9028. Below it every tower contracts. At it the worst disagreement after n pairs, multiplied by the square root of n, tends to 0.989073…, measured in the coordinate u = x<sup>−1/√2</sup>. Above it a repeating pair keeps two values apart.<p class="guide-limit">The critical number follows from the classical theory of a repeating pair. The new part is the bound for pairs that change at every level.</p></div></li>
-<li><a href="#mixed-towers-criterion"><span aria-hidden="true">03</span>What is the test for caps that change?</a><div>Minimize one convex function of n unknowns to get R<sub>n</sub>, the largest slope n pairs can produce. Add up the reciprocal squares of these slopes. All towers converge exactly when that sum grows without bound, and the worst disagreement is one over its square root, up to fixed constants.<p data-status="open"><strong>Still open</strong> · The statement compiles in Lean as Tower.criterion and Tower.two_sided. A reader outside the project and a literature assessment of priority are the next steps.</p></div></li>
+<li><a href="#mixed-towers-criterion"><span aria-hidden="true">03</span>What is the test for caps that change?</a><div>Minimize one convex function of n unknowns to get R<sub>n</sub>, the largest slope n pairs can produce. Add up the reciprocal squares of these slopes. All towers converge exactly when that sum grows without bound, and the worst disagreement is one over its square root, up to fixed constants.<p data-status="open"><strong>Still open</strong> · The statement compiles in Lean as Tower.criterion and Tower.two_sided. Outside review and a literature assessment of priority are pending.</p></div></li>
 <li><a href="#mixed-towers-proof"><span aria-hidden="true">04</span>Why does the test work?</a><div>The minimizer describes one orbit on which every pair is at its most sensitive point together. No other choice beats it, every interval loses a definite cubic amount at each step, and the constructed tower loses no more than that.<p data-status="open"><strong>Still open</strong> · Estimate (8) and the passage from finite words to a single infinite tower are the steps to press hardest.</p></div></li>
 <li><a href="#mixed-towers-oscillation"><span aria-hidden="true">05</span>Can wobbling caps help?</a><div>Yes. Caps of size 1/i above the critical cap allow a divergent tower. Add an alternating wobble of size one over the square root of i, which spends the same total excess, and every tower converges. A single number γ marks the transition, and it happens at γ = 1.</div></li>
 <li><a href="#mixed-towers-frequency"><span aria-hidden="true">06</span>Does the speed of the wobble matter?</a><div>It does. A wobble that turns by an angle θ per level is damped by h(θ) = 8 − 2√2 + 2√2 cos θ. Strict alternation has the smallest h and buys the most convergence for its energy, about 3.4 times more than a slow wobble.<p class="guide-limit">Proposed in this edition and tested numerically across a sixty-four-fold range of n.</p></div></li>
 <li><a href="#mixed-towers-checks"><span aria-hidden="true">07</span>How can I check the numbers?</a><div>Run python3 atlas/verify_mixed_towers.py. It rebuilds every table here in about half a minute with the standard library, and searches short towers directly for a slope above the formula.<p class="guide-limit">Double precision, no interval certificates. The runs can expose an error in a formula; the general statements rest on the written argument.</p></div></li>
 <li><a href="#mixed-towers-fixed-pair"><span aria-hidden="true">08</span>What does failure look like?</a><div>The pair F(x) = exp(e² · exp(−2x/e)) fixes e with slope −2. Started from 1, its iterates hop between about 34.48 and 1.00 for good.</div></li>
-<li><a href="#mixed-towers-early-birds"><span aria-hidden="true">09</span>Who was here first, and what comes next?</a><div>Baker and Rippon, Bachman, Lorentzen, Pemantle and Peres and others mapped the fixed pair, nonconstant bases, nonexpansive compositions and the comparison series. The next step is one outside reader for the six-step argument.</div></li></ol></section>
+<li><a href="#mixed-towers-early-birds"><span aria-hidden="true">09</span>Who was here first?</a><div>Baker and Rippon, Bachman, Lorentzen, Pemantle and Peres and others mapped the fixed pair, nonconstant bases, nonexpansive compositions and the comparison series.</div></li></ol></section>
 <main id="reader-content" class="reader-content reader-document" data-source-document="atlas/proofs/mixed-tower-criterion.json">
 <section class="reader-section" id="mixed-towers-orientation" data-source-page="mixed-towers-orientation" data-source-index="0" data-source-status="review"><span id="page-1" class="reader-page-anchor" aria-hidden="true"></span><p class="reader-kicker">TOWERS · A CONVERGENCE TEST FOR ANY SEQUENCE OF CAPS</p><h2 class="reader-section-title" data-zyntalic data-passage-id="mixed-tower-criterion--mixed-towers-orientation--title">Mixed power towers under a cap</h2><p class="reader-paragraph" data-zyntalic data-passage-id="mixed-tower-criterion--mixed-towers-orientation--b0" data-source-block="0" data-source-type="p">A mixed tower alternates a base above one with a base below one: a<sub>1</sub>, b<sub>1</sub>, a<sub>2</sub>, b<sub>2</sub>, … with a<sub>i</sub> &gt; 1 &gt; b<sub>i</sub> &gt; 0. Write L<sub>i</sub> = −log b<sub>i</sub> and p<sub>i</sub> = log a<sub>i</sub> / L<sub>i</sub>. One pair of levels acts on everything above it by</p>
 <div class="reader-equation" data-latex="F_i(x)=a_i^{\,b_i^{\,x}}=\exp\left(p_iL_ie^{-L_ix}\right),\qquad 1\le x\le\infty." data-source-block="1" data-source-type="eq"><div class="reader-equation-scroll" style="--formula-span:20.6667rem"><svg class="reader-math-svg" role="img" aria-label="F_i(x)=a_i^{\,b_i^{\,x}}=\exp\left(p_iL_ie^{-L_ix}\right),\qquad 1\le x\le\infty." xmlns:xlink="http://www.w3.org/1999/xlink" width="372pt" height="29pt" viewBox="0 0 372 29" xmlns="http://www.w3.org/2000/svg" version="1.1">
@@ -1375,7 +1375,7 @@ z
  </g>
 </svg>
 </div><details class="reader-math-source"><summary>Copy exact formula</summary><pre><code>\Delta_n=\sup_{p_i\le P_i,\;L_i&gt;0}\ \mathrm{diam}\left\{\left[F_1\circ\cdots\circ F_n(x)\right]^{-\lambda_*}:\ 1\le x\le\infty\right\}.</code></pre></details></div>
-<aside class="reader-callout" data-status="review" data-source-block="5" data-source-type="callout"><p class="reader-callout-label">Written proof · core statements checked in Lean · outside review pending</p><p class="reader-callout-text">Every tower under the caps converges exactly when a computable sum B<sub>n</sub> grows without bound, and the width Δ<sub>n</sub> is B<sub>n</sub><sup>−1/2</sup> up to absolute constants. The argument is written out below in six steps. Its numbers have been recomputed with separate code. The criterion, the two-sided width bound, the sharp threshold and the width limit at the critical cap compile in Lean 4.24.0 against a pinned Mathlib, with only the standard axioms: Tower.criterion, Tower.two_sided, Tower.threshold and Tower.optimal, Validatron commit a03cbf3 of 24 December 2026. The Lean source sits in a private repository for now. A reader outside the project and a literature assessment of priority are the next steps.</p></aside>
+<aside class="reader-callout" data-status="review" data-source-block="5" data-source-type="callout"><p class="reader-callout-label">Written proof · core statements checked in Lean · outside review pending</p><p class="reader-callout-text">Every tower under the caps converges exactly when a computable sum B<sub>n</sub> grows without bound, and the width Δ<sub>n</sub> is B<sub>n</sub><sup>−1/2</sup> up to absolute constants. The argument is written out below in six steps. Its numbers have been recomputed with separate code. The criterion, the two-sided width bound, the sharp threshold and the width limit at the critical cap compile in Lean 4.24.0 against a pinned Mathlib, with only the standard axioms: Tower.criterion, Tower.two_sided, Tower.threshold and Tower.optimal, Validatron commit a03cbf3 of 24 December 2026. The Lean source sits in a private repository for now. Outside review and a literature assessment of priority are pending.</p></aside>
 <p class="reader-paragraph" data-zyntalic data-passage-id="mixed-tower-criterion--mixed-towers-orientation--b6" data-source-block="6" data-source-type="p">The clearest consequence compares two sequences of caps P<sub>i</sub> = P<sub>∗</sub> exp(ε<sub>i</sub>) around the critical cap P<sub>∗</sub> ≈ 2.9028.</p>
 <div class="reader-table-scroll" data-source-block="7" data-source-type="table"><table class="reader-table"><thead><tr><th scope="col">Log excess ε<sub>i</sub></th><th scope="col">Cumulative excess</th><th scope="col">Do all towers converge?</th></tr></thead><tbody><tr><td>1/i</td><td>log n + O(1)</td><td>A constructed tower diverges</td></tr><tr><td>1/i + (−1)<sup>i</sup>/√i</td><td>log n + O(1)</td><td>Every tower converges</td></tr></tbody></table></div>
 <p class="reader-paragraph" data-zyntalic data-passage-id="mixed-tower-criterion--mixed-towers-orientation--b8" data-source-block="8" data-source-type="p">Both rows spend the same total excess. In the second row neighbouring pairs cannot all sit at their most sensitive point together, and the loss adds up. The predicted width decays like n<sup>−0.00628</sup>, so a run of a million pairs still looks almost flat.</p>
@@ -6731,7 +6731,7 @@ z
 <p class="reader-paragraph" data-zyntalic data-passage-id="mixed-tower-criterion--mixed-towers-fixed-pair--b2" data-source-block="2" data-source-type="p">This pair corresponds to α = 1, β = −e<sup>3</sup>/2, τ = −2/e in the notation of Ambartsumian and Burobin (2003), whose Theorem 3 treats exponents of opposite sign on the whole line. The audit reads that theorem as a statement about pointwise limits of finite exponentials, where this example would apply. The reading should be confirmed against the original text. A smooth continuation of the implicit solution is a separate matter that the example leaves untouched.</p>
 <p class="reader-source-link" data-source-block="3" data-source-type="link"><a href="https://www.mathnet.ru/eng/mzm174">Ambartsumian &amp; Burobin, Mat. Zametki 73 (2003) 163–172</a></p>
 <a class="reader-back" data-reader-chrome href="#results">↑ Back to results</a></section>
-<section class="reader-section" id="mixed-towers-early-birds" data-source-page="mixed-towers-early-birds" data-source-index="8" data-source-status="review"><span id="page-9" class="reader-page-anchor" aria-hidden="true"></span><p class="reader-kicker">CREDIT · WHAT IS KNOWN, WHAT IS PROPOSED</p><h2 class="reader-section-title" data-zyntalic data-passage-id="mixed-tower-criterion--mixed-towers-early-birds--title">Early birds and the next step</h2><p class="reader-paragraph" data-zyntalic data-passage-id="mixed-tower-criterion--mixed-towers-early-birds--b0" data-source-block="0" data-source-type="p">Much of the ground was mapped before. The threshold number comes out of the classical fixed-pair theory, the comparison series has a close antecedent in nonlinear recursions on trees, and qualitative convergence at the threshold follows general principles for compositions of nonexpansive maps. The candidate contribution here is narrower: a two-sided criterion for arbitrary caps that change at every level, and the sharp effect of fluctuation frequency.</p>
+<section class="reader-section" id="mixed-towers-early-birds" data-source-page="mixed-towers-early-birds" data-source-index="8" data-source-status="review"><span id="page-9" class="reader-page-anchor" aria-hidden="true"></span><p class="reader-kicker">CREDIT · WHAT IS KNOWN, WHAT IS PROPOSED</p><h2 class="reader-section-title" data-zyntalic data-passage-id="mixed-tower-criterion--mixed-towers-early-birds--title">Early birds</h2><p class="reader-paragraph" data-zyntalic data-passage-id="mixed-tower-criterion--mixed-towers-early-birds--b0" data-source-block="0" data-source-type="p">Much of the ground was mapped before. The threshold number comes out of the classical fixed-pair theory, the comparison series has a close antecedent in nonlinear recursions on trees, and qualitative convergence at the threshold follows general principles for compositions of nonexpansive maps. The candidate contribution here is narrower: a two-sided criterion for arbitrary caps that change at every level, and the sharp effect of fluctuation frequency.</p>
 <p class="reader-source-link" data-source-block="1" data-source-type="link"><a href="https://www.mathstat.dal.ca/FQ/Scanned/23-2/baker.pdf">Baker &amp; Rippon (1985), A note on infinite exponentials · the repeating pair</a></p>
 <p class="reader-source-link" data-source-block="2" data-source-type="link"><a href="https://doi.org/10.1017/S0305004100067852">Baker &amp; Rippon (1989) · cyclic exponents</a></p>
 <p class="reader-source-link" data-source-block="3" data-source-type="link"><a href="https://msp.org/pjm/1995/169-2/pjm-v169-n2-p02-p.pdf">Bachman (1995) · convergence tests for nonconstant bases</a></p>
@@ -6744,8 +6744,6 @@ z
 <p class="reader-source-link" data-source-block="10" data-source-type="link"><a href="https://arxiv.org/abs/2505.24673">Martin, Tang &amp; Chialvo (2025) · period-doubling scaling</a></p>
 <p class="reader-source-link" data-source-block="11" data-source-type="link"><a href="https://math.stackexchange.com/questions/3587283/alternating-power-sequence">A 2020 public question with varying interior pairs</a></p>
 <p class="reader-paragraph" data-zyntalic data-passage-id="mixed-tower-criterion--mixed-towers-early-birds--b12" data-source-block="12" data-source-type="p">The search behind this list was targeted. Subscription-only indexes, unpublished work and other terminology may hold an earlier theorem with the same arbitrary caps.</p>
-<h3 class="reader-subheading" data-zyntalic data-passage-id="mixed-tower-criterion--mixed-towers-early-birds--b13" data-source-block="13" data-source-type="h">One concrete next step</h3>
-<p class="reader-paragraph" data-zyntalic data-passage-id="mixed-tower-criterion--mixed-towers-early-birds--b14" data-source-block="14" data-source-type="p">Put the six steps in front of one reader outside the project, with estimate (8) and the passage to a single infinite tower marked as the places to press hardest. A counterexample to either, or an earlier theorem with the same hypotheses, would change this page.</p>
 <a class="reader-back" data-reader-chrome href="#results">↑ Back to results</a></section>
 </main><footer class="reader-footer"><p data-reader-chrome><a href="mixed-tower-criterion.json">Structured source</a></p>
 <details class="reader-provenance" data-reader-reveal data-archival-provenance><summary>Credits and source-version record</summary><pre>{
@@ -6794,7 +6792,7 @@ z
           "type": "callout",
           "label": "Written proof · core statements checked in Lean · outside review pending",
           "status": "review",
-          "text": "Every tower under the caps converges exactly when a computable sum B<sub>n<\/sub> grows without bound, and the width Δ<sub>n<\/sub> is B<sub>n<\/sub><sup>−1/2<\/sup> up to absolute constants. The argument is written out below in six steps. Its numbers have been recomputed with separate code. The criterion, the two-sided width bound, the sharp threshold and the width limit at the critical cap compile in Lean 4.24.0 against a pinned Mathlib, with only the standard axioms: Tower.criterion, Tower.two_sided, Tower.threshold and Tower.optimal, Validatron commit a03cbf3 of 24 December 2026. The Lean source sits in a private repository for now. A reader outside the project and a literature assessment of priority are the next steps."
+          "text": "Every tower under the caps converges exactly when a computable sum B<sub>n<\/sub> grows without bound, and the width Δ<sub>n<\/sub> is B<sub>n<\/sub><sup>−1/2<\/sup> up to absolute constants. The argument is written out below in six steps. Its numbers have been recomputed with separate code. The criterion, the two-sided width bound, the sharp threshold and the width limit at the critical cap compile in Lean 4.24.0 against a pinned Mathlib, with only the standard axioms: Tower.criterion, Tower.two_sided, Tower.threshold and Tower.optimal, Validatron commit a03cbf3 of 24 December 2026. The Lean source sits in a private repository for now. Outside review and a literature assessment of priority are pending."
         },
         {
           "type": "p",
@@ -7277,7 +7275,7 @@ z
     },
     {
       "id": "mixed-towers-early-birds",
-      "title": "Early birds and the next step",
+      "title": "Early birds",
       "kicker": "CREDIT · WHAT IS KNOWN, WHAT IS PROPOSED",
       "blocks": [
         {
@@ -7342,14 +7340,6 @@ z
         {
           "type": "p",
           "text": "The search behind this list was targeted. Subscription-only indexes, unpublished work and other terminology may hold an earlier theorem with the same arbitrary caps."
-        },
-        {
-          "type": "h",
-          "text": "One concrete next step"
-        },
-        {
-          "type": "p",
-          "text": "Put the six steps in front of one reader outside the project, with estimate (8) and the passage to a single infinite tower marked as the places to press hardest. A counterexample to either, or an earlier theorem with the same hypotheses, would change this page."
         }
       ]
     }
@@ -7605,7 +7595,7 @@ z
     },
     {
       "id": "mixed-tower-criterion--mixed-towers-early-birds--title",
-      "english": "Early birds and the next step",
+      "english": "Early birds",
       "status": "review"
     },
     {
@@ -7616,16 +7606,6 @@ z
     {
       "id": "mixed-tower-criterion--mixed-towers-early-birds--b12",
       "english": "The search behind this list was targeted. Subscription-only indexes, unpublished work and other terminology may hold an earlier theorem with the same arbitrary caps.",
-      "status": "review"
-    },
-    {
-      "id": "mixed-tower-criterion--mixed-towers-early-birds--b13",
-      "english": "One concrete next step",
-      "status": "review"
-    },
-    {
-      "id": "mixed-tower-criterion--mixed-towers-early-birds--b14",
-      "english": "Put the six steps in front of one reader outside the project, with estimate (8) and the passage to a single infinite tower marked as the places to press hardest. A counterexample to either, or an earlier theorem with the same hypotheses, would change this page.",
       "status": "review"
     }
   ],
@@ -7695,7 +7675,7 @@ z
     },
     {
       "type": "paragraph",
-      "text": "Every tower under the caps converges exactly when a computable sum B_(n) grows without bound, and the width Δ_(n) is B_(n)^(−1/2) up to absolute constants. The argument is written out below in six steps. Its numbers have been recomputed with separate code. The criterion, the two-sided width bound, the sharp threshold and the width limit at the critical cap compile in Lean 4.24.0 against a pinned Mathlib, with only the standard axioms: Tower.criterion, Tower.two_sided, Tower.threshold and Tower.optimal, Validatron commit a03cbf3 of 24 December 2026. The Lean source sits in a private repository for now. A reader outside the project and a literature assessment of priority are the next steps.",
+      "text": "Every tower under the caps converges exactly when a computable sum B_(n) grows without bound, and the width Δ_(n) is B_(n)^(−1/2) up to absolute constants. The argument is written out below in six steps. Its numbers have been recomputed with separate code. The criterion, the two-sided width bound, the sharp threshold and the width limit at the critical cap compile in Lean 4.24.0 against a pinned Mathlib, with only the standard axioms: Tower.criterion, Tower.two_sided, Tower.threshold and Tower.optimal, Validatron commit a03cbf3 of 24 December 2026. The Lean source sits in a private repository for now. Outside review and a literature assessment of priority are pending.",
       "status": "review"
     },
     {
@@ -8246,10 +8226,10 @@ z
     },
     {
       "type": "heading",
-      "text": "Early birds and the next step",
+      "text": "Early birds",
       "status": "review",
       "passageId": "mixed-tower-criterion--mixed-towers-early-birds--title",
-      "sourceEnglish": "Early birds and the next step"
+      "sourceEnglish": "Early birds"
     },
     {
       "type": "paragraph",
@@ -8308,20 +8288,6 @@ z
       "status": "review",
       "passageId": "mixed-tower-criterion--mixed-towers-early-birds--b12",
       "sourceEnglish": "The search behind this list was targeted. Subscription-only indexes, unpublished work and other terminology may hold an earlier theorem with the same arbitrary caps."
-    },
-    {
-      "type": "heading",
-      "text": "One concrete next step",
-      "status": "review",
-      "passageId": "mixed-tower-criterion--mixed-towers-early-birds--b13",
-      "sourceEnglish": "One concrete next step"
-    },
-    {
-      "type": "paragraph",
-      "text": "Put the six steps in front of one reader outside the project, with estimate (8) and the passage to a single infinite tower marked as the places to press hardest. A counterexample to either, or an earlier theorem with the same hypotheses, would change this page.",
-      "status": "review",
-      "passageId": "mixed-tower-criterion--mixed-towers-early-birds--b14",
-      "sourceEnglish": "Put the six steps in front of one reader outside the project, with estimate (8) and the passage to a single infinite tower marked as the places to press hardest. A counterexample to either, or an earlier theorem with the same hypotheses, would change this page."
     }
   ],
   "startPlain": true

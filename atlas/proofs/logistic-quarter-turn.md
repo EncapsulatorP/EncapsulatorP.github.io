@@ -20,10 +20,6 @@ $$
 
 Start with the picture, then follow the second-iterate factorization and multiplier calculation. The two-point orbit and the four-turn linear model are explicitly separated.
 
-### One concrete next step
-
-Read the companion cubic calculation to obtain local attraction and its rate. For a further geometric connection, specify the state space, map and quantity to compare with its defined invariant-circle model.
-
 ### Sources and related reading
 
 **[S1] Logistic quarter-turn.** EncapsulatorP, *Recovered constructions*, §2. The factorization, paired matrix and fourth-iterate derivative statement are linked to the historical source reviewed here.

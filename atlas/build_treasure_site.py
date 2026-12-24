@@ -118,12 +118,11 @@ def render_library(manifest):
                "dyadic-remainder": "Mahler lacunary series",
                "logistic-collapse-vanishing": "branes collapse transverse Hopf projection cubic stability rate"}
     for note in manifest["notes"]:
-        search = " ".join((note["title"], note["summary"], note["nextStep"],
+        search = " ".join((note["title"], note["summary"],
                            aliases.get(note["slug"], ""))).lower()
         cards.append(f'''<article class="proof-card" data-status="{esc(note['status'])}" data-kind="{esc(note['kind'])}" data-search="{esc(search, quote=True)}">
           <span class="status {esc(note['status'])}">{esc(note['statusLabel'])}</span>
           <h3>{esc(note['title'])}</h3><p>{esc(note['summary'])}</p>
-          <p class="note-next"><strong>Next task</strong>{esc(note['nextStep'])}</p>
           <div class="proof-links"><a href="../{esc(note['html'])}">Read & export GIF →</a><a href="../{esc(note['markdown'])}">Readable source</a><span>{note['sectionCount']} sections</span></div>
         </article>''')
     return "\n".join(cards)

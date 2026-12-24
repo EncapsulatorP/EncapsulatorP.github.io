@@ -20,10 +20,6 @@ $$
 
 Keep the counting convention explicit: unequal pairs appear twice in the ordered count, while a repeated-prime diagonal appears once. Laurent exponents encode the translation q − p = 2.
 
-### One concrete next step
-
-Specify a coefficient bound or asymptotic estimate to investigate and identify the additional inequality it would require.
-
 ### Sources and related reading
 
 **[S2] Towers and prime polynomials.** EncapsulatorP, *Exact structures behind the atlas*, edition 21 November 2026, §§1, 2 and 4. The written arguments record their scope, prior solver provenance and numerical limits.
