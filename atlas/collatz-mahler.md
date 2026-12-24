@@ -78,7 +78,7 @@ Thus $e_1=0$. If $u+v\equiv0\pmod4$, then $C$ is constant and odd modulo four, s
 
 The three shortcut maps have $u=1$ and $a=0$. Both signs of $3n\pm1$ give $u+v=4$, while $5n+1$ gives $u+v=6$. The signs still matter for the differences. At depth three and six bits, the final nonzero differences for $3n+1$, $3n-1$ and $5n+1$ have remainders **16, 48 and 32** modulo 64, at orders 24, 24 and 28 respectively.
 
-**Scope and priority.** The [draft research paper](./dyadic-classification.pdf) gives the general classification, an independent derivation from Sun and Wan’s congruences, and the sharp upper bound when all increments are allowed. Mathematical priority remains provisional. These formulas concern fixed-depth approximation only. They give no bound on stopping times and no conclusion about orbit convergence.
+**Scope and priority.** The [draft research paper](./dyadic-classification.html) gives the general classification, an independent derivation from Sun and Wan’s congruences, and the sharp upper bound when all increments are allowed. Mathematical priority remains provisional. These formulas concern fixed-depth approximation only. They give no bound on stopping times and no conclusion about orbit convergence.
 
 ## What the degree buys
 
@@ -216,15 +216,23 @@ The direct series detects the depth in its pole at 1. The normalized coefficient
 
 ## Evidence and scope
 
-**Original $3n+1$ proof.** Lean 4.24.0 checks the one-step formula and magnitudes, both shift recurrences, the coefficient recurrence, all-depth divisibility and equality, Newton reconstruction, optimal degree on nonnegative integers and failure of the raw complex term test. The 23 public declarations were replayed with warnings as errors and only the standard axioms `propext`, `Classical.choice` and `Quot.sound` allowed.
+**Lean verification.** Lean 4.24.0 checked 36 public theorems with warnings treated as errors. The recorded dependencies use only `propext`, `Classical.choice` and `Quot.sound`. The independent statements expand the binomial sum and specify all three maps directly.
 
-**Broader classification.** The argument above is a written proof. The 23-declaration certificate applies to the original $3n+1$ result. The calculator evaluates finite examples with exact integer arithmetic.
+**Broader classification.** Theorems `dyadic_classification` and `degree_recurrence` give the minimum degrees at every precision. Theorem `realize_profile` constructs every admissible pair. Theorem `last_step_profile` gives the final-step criterion. The three applications are `three_plus_degree`, `three_minus_degree` and `five_plus_degree`. The source uses depth $r+1$ to express positive depth.
+
+**Original $3n+1$ proof.** Lean also checks the one-step formula and magnitudes, both shift recurrences, the coefficient recurrence, all-depth divisibility and equality, Newton reconstruction, optimal degree on nonnegative integers and failure of the raw complex term test. The calculator evaluates finite examples with exact integer arithmetic.
 
 **Written proofs** cover the extension to $\mathbb Z_2$, Taylor generating functions, the sharper fixed-depth asymptotic and both meromorphic continuations. The fixed-depth asymptotic is not uniform as the depth increases. We make no claim of mathematical priority, orbit convergence or a zero-based inversion formula. An ordinary zero of a holomorphic transform does not supply a pole for contour inversion.
 
-**Reproduction.** Run `lake env lean -DwarningAsError=true CollatzMahler.lean` with Lean 4.24.0 and Mathlib commit `f897ebcf72cd16f89ab4577d0c826cd14afaafc7`. The proof uses the shortcut rule throughout.
+**Reproduction.** Use Lean 4.24.0 and Mathlib commit `f897ebcf72cd16f89ab4577d0c826cd14afaafc7`. Download the source and the independent statements into the same directory. To check both, run the following command in that Mathlib environment.
+
+```sh
+cat CollatzMahler.lean collatz-mahler-statements.txt | lake env lean -DwarningAsError=true --stdin
+```
 
 - [Standalone Lean source](CollatzMahler.lean)
+- [Independent theorem statements](collatz-mahler-statements.txt)
+- [Lean verification record with source hashes and axiom lists](collatz-mahler-receipt.json)
 - [Sun and Wan, Lucas-type congruences for cyclotomic ψ-coefficients, Theorems 1.1, 1.2 and 1.5](https://arxiv.org/pdf/math/0512012)
 - [Memić and Peco, Some properties of Mahler coefficients of the 2-adic shift, Theorems 2.5 and 2.8](https://doi.org/10.4064/ba211118-31-3)
 - [Lagarias, The 3x+1 problem, an annotated bibliography, entry 131 on Müller’s one-step expansion](https://arxiv.org/pdf/math/0309224)

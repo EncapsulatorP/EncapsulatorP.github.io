@@ -60,6 +60,7 @@
 .cm-prose h2 { font:400 clamp(29px,3.8vw,40px)/1.16 var(--atlas-serif); margin:44px 0 22px; border-top:1px solid var(--atlas-line); padding-top:34px; letter-spacing:-.025em; }
 .cm-prose h3 { font-size:20px; margin-top:30px; }
 .cm-prose code { overflow-wrap:anywhere; font-size:.86em; }
+.cm-prose pre { white-space:pre-wrap; overflow-wrap:anywhere; background:var(--atlas-tint); padding:14px 18px; border-radius:9px; line-height:1.55; }
 .cm-prose li { margin-bottom:6px; }
 .cm-prose math { font-family:math,"Cambria Math",serif; font-size:1.08em; }
 .cm-prose .cm-eq { overflow-x:auto; background:#fff; padding:18px; margin:22px 0; border-left:3px solid var(--atlas-accent); border-radius:0 8px 8px 0; }
