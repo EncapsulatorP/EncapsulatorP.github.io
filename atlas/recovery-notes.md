@@ -198,11 +198,3 @@ proof-candidate mutation, kernel checks and measured return on computation.
 This public entry is a statement of that workflow and its first atlas targets.
 It does not export a private implementation, launch a compute job, or equate
 retrieval/claim-review examples with completed formal proofs.
-
-## How to extend this edition
-
-Add a recovered construction to `catalog.json` with its definition, provenance,
-evidence level and next concrete question. Check source visibility and preserve
-existing contributor credits. Promote a useful new entry because its mathematical
-object and supporting evidence are clear. Update an evidence label only when a
-new proof, computation or source record supports that change.

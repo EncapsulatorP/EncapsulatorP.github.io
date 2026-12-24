@@ -68,7 +68,7 @@ This half of the collection follows Zolton’s supplied paper-polyhedron images 
 
 All nine stations stay attached to chart material coordinates. The boats follow the printed route, and geometry can occlude stations naturally. Camera movement, folding and route motion are visual controls; they never modify a theorem’s status or a recorded benchmark.
 
-The two collections have equal size: eight studio forms and eight voyages. New visitors begin at the workbench with the globe harbour moving in the live preview. A reader’s collection and last form are stored locally; the Next form button cycles within that collection. Switching collections retains the corresponding body. This is a comparison-ready showcase, not a completed traffic experiment. See [the experiment plan](rendering-experiment.md).
+The two collections have equal size: eight studio forms and eight voyages. New visitors begin at the workbench with the globe harbour moving in the live preview. A reader’s collection and last form are stored locally; the Next form button cycles within that collection. Switching collections retains the corresponding body. This is a comparison-ready showcase, not a completed traffic experiment. See the [comparison notes](rendering-experiment.md).
 
 ## Edition credits
 
@@ -105,4 +105,4 @@ The current edition opens the bodies themselves: the globe peels, the hollow por
 
 The Noperthedron, neck surgery and Klein bottle have separate entries in the [shape source ledger](shape-lab-sources.md). Each is available in Paper studio and in Origami voyages as `voyage-noperthedron`, `voyage-neck` and `voyage-klein`. The source photograph does not depict these three additions; they are reached through the labeled model choices. No new research dates or evidence labels were inferred from the artwork.
 
-The registry and geometry checks form the first step toward the [shape-generation roadmap](shape-generation-roadmap.md). Automated candidate generation and visitor-based promotion are future work.
+The [geometry notes](shape-generation-roadmap.md) describe the registry and checks. The site does not generate or promote candidates automatically.

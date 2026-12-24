@@ -7,77 +7,37 @@
   "publicUrl": "https://encapsulatorp.github.io/#pirates-plan",
   "pageUrl": "https://chatgpt.com/space/page_39c69fa6cd188191a9de30b945850662",
   "scope": "All 32 EncapsulatorP repositories visible in the complete organization inventory: 20 public and 12 private. Research purposes and links are disclosed here with the owner's authorization. Private source links still require repository access. External physics and upstream control projects are listed separately and are not counted as organization repos.",
-  "capacity": "Planning assumption: 12 focused hours per week, with at most two active research capsules. Each two-week window has 18 hours of planned work and 6 hours for review or overruns. Stage labels on repositories, routes and edges are earliest review windows, not completion commitments. First-target effort totals 219–430 hours across the whole queue; these twelve weeks provide 108 planned hours plus 36 buffer hours. First-target effort bands sum to more than this quarter's capacity, so lower-ranked work advances only when a gate passes or a slot opens. No paid compute is committed by this plan.",
   "scoring": {
-    "description": "Meaningfulness (M), importance (I) and ROI (R) are independent judgments on a 1–5 ordinal scale. M reflects scientific value and the owner's expressed curiosity; I reflects what other work it unlocks; R reflects useful evidence or reusable output per focused session, including a decisive negative result. 5 is highest. These are not measured financial returns or probabilities of proving a conjecture. Rank also respects prerequisites: the two navigation deliverables are completed in this publication; the first research restart is Rupert alongside the shared proof fixture work."
+    "description": "Meaningfulness, importance and research ROI are editorial scores from 1 to 5. They describe scientific interest, relevance to other projects and the value of the available evidence. These scores do not estimate the probability of proving a conjecture."
   },
   "stages": [
     {
       "id": "S0",
-      "title": "Land the map",
-      "window": "21–22 November 2026",
-      "effort": "Current publication",
-      "dependencies": []
+      "title": "Index and project directory"
     },
     {
       "id": "S1",
-      "title": "Restart Rupert; give proofs a shared contract",
-      "window": "23 November–6 December 2026",
-      "effort": "18 h planned + 6 h buffer",
-      "dependencies": [
-        "S0"
-      ]
+      "title": "Rupert geometry and formal proofs"
     },
     {
       "id": "S2",
-      "title": "Finish controls; run one bounded evidence pilot",
-      "window": "7–20 December 2026",
-      "effort": "18 h planned + 6 h buffer",
-      "dependencies": [
-        "S1"
-      ]
+      "title": "Arithmetic and finite observations"
     },
     {
       "id": "S3",
-      "title": "Connect the dynamics instruments",
-      "window": "21 December 2026–3 January 2027",
-      "effort": "Up to 18 h; holiday capacity may reduce this",
-      "dependencies": [
-        "S1",
-        "S2"
-      ]
+      "title": "Dynamical systems"
     },
     {
       "id": "S4",
-      "title": "Extract exact tower and character results",
-      "window": "4–17 January 2027",
-      "effort": "18 h planned + 6 h buffer",
-      "dependencies": [
-        "S2",
-        "S3"
-      ]
+      "title": "Towers and characters"
     },
     {
       "id": "S5",
-      "title": "Compare arithmetic and obstruction methods",
-      "window": "18–31 January 2027",
-      "effort": "18 h planned + 6 h buffer",
-      "dependencies": [
-        "S1",
-        "S2",
-        "S4"
-      ]
+      "title": "Arithmetic and obstructions"
     },
     {
       "id": "S6",
-      "title": "Open physics and biophysics deliberately",
-      "window": "1–14 February 2027",
-      "effort": "18 h planned + 6 h buffer",
-      "dependencies": [
-        "S3",
-        "S4",
-        "S5"
-      ]
+      "title": "Spectra, iteration and physical models"
     }
   ],
   "repositories": [
@@ -98,7 +58,6 @@
         "importance": 5,
         "roi": 5
       },
-      "effort": "8–16 h",
       "source": {
         "commit": "4550d58bfbac58025de20df47b5844f88fa5c3fa",
         "url": "https://github.com/EncapsulatorP/EncapsulatorP.github.io/blob/4550d58bfbac58025de20df47b5844f88fa5c3fa/README.md"
@@ -129,10 +88,7 @@
         "search",
         "navigation"
       ],
-      "rationale": "Make the whole portfolio and its connections retrievable in one place.",
       "searchUrl": "https://github.com/search?q=repo%3AEncapsulatorP%2FEncapsulatorP.github.io%20&type=code",
-      "reviewWindow": "21–22 November 2026",
-      "owner": "Zolton · research direction and gate decisions; assistant sessions produce reviewable artifacts",
       "shortName": "Public atlas",
       "links": [
         "N01",
@@ -156,7 +112,6 @@
         "importance": 5,
         "roi": 5
       },
-      "effort": "1–2 h",
       "source": {
         "commit": "627457ea62936f3648bd54d9ee435589553f5ddc",
         "url": "https://github.com/EncapsulatorP/.github/blob/627457ea62936f3648bd54d9ee435589553f5ddc/profile/README.md"
@@ -173,10 +128,7 @@
         "navigation",
         "portfolio"
       ],
-      "rationale": "Give the organization one permanent front door to the decision record.",
       "searchUrl": "https://github.com/search?q=repo%3AEncapsulatorP%2F.github%20&type=code",
-      "reviewWindow": "21–22 November 2026",
-      "owner": "Zolton · research direction and gate decisions; assistant sessions produce reviewable artifacts",
       "shortName": "Org front door",
       "links": [
         "N01"
@@ -199,7 +151,6 @@
         "importance": 5,
         "roi": 5
       },
-      "effort": "16–32 h",
       "source": {
         "commit": "ad7ad831638e5c3d282331335f150afbbd98b64f",
         "url": "https://github.com/EncapsulatorP/Validatron/blob/ad7ad831638e5c3d282331335f150afbbd98b64f/README.md"
@@ -232,10 +183,7 @@
         "axiom closure",
         "claim lineage"
       ],
-      "rationale": "A source-faithful proof pipeline can return reusable lemmas to many research programs.",
       "searchUrl": "https://github.com/search?q=repo%3AEncapsulatorP%2FValidatron%20&type=code",
-      "reviewWindow": "23 November–6 December 2026",
-      "owner": "Zolton · research direction and gate decisions; assistant sessions produce reviewable artifacts",
       "shortName": "Validatron",
       "links": [
         "E07",
@@ -265,7 +213,6 @@
         "importance": 5,
         "roi": 4
       },
-      "effort": "8–16 h",
       "source": {
         "commit": "cf7e78217e05d9568e0382be3577254a1d96f167",
         "url": "https://github.com/EncapsulatorP/collatz_rupert_delay_embedding/blob/cf7e78217e05d9568e0382be3577254a1d96f167/README.md"
@@ -303,10 +250,7 @@
         "geometry",
         "dimension"
       ],
-      "rationale": "Owner-priority recovery with a concrete geometry instrument, useful witnesses and an exact control.",
       "searchUrl": "https://github.com/search?q=repo%3AEncapsulatorP%2Fcollatz_rupert_delay_embedding%20&type=code",
-      "reviewWindow": "23 November–6 December 2026",
-      "owner": "Zolton · research direction and gate decisions; assistant sessions produce reviewable artifacts",
       "shortName": "Rupert delay hulls",
       "links": [
         "E16",
@@ -333,7 +277,6 @@
         "importance": 5,
         "roi": 5
       },
-      "effort": "8–16 h",
       "source": {
         "commit": "5adbd7d32efbec7f98ac51ee90d03cd347b249e1",
         "url": "https://github.com/EncapsulatorP/goldbach_busy_collatz/blob/5adbd7d32efbec7f98ac51ee90d03cd347b249e1/README.md"
@@ -366,10 +309,7 @@
         "modular constraints",
         "evidence capsule"
       ],
-      "rationale": "Existing exact counts and a bounded evidence bridge make this a strong first integration pilot.",
       "searchUrl": "https://github.com/search?q=repo%3AEncapsulatorP%2Fgoldbach_busy_collatz%20&type=code",
-      "reviewWindow": "7–20 December 2026",
-      "owner": "Zolton · research direction and gate decisions; assistant sessions produce reviewable artifacts",
       "shortName": "Goldbach counts",
       "links": [
         "E01",
@@ -398,7 +338,6 @@
         "importance": 5,
         "roi": 4
       },
-      "effort": "12–24 h",
       "source": {
         "commit": "056452f2be03dad5f7bca0f7024c8357f42d8c6b",
         "url": "https://github.com/EncapsulatorP/recaman/blob/056452f2be03dad5f7bca0f7024c8357f42d8c6b/README.md"
@@ -429,10 +368,7 @@
         "compression",
         "forward validation"
       ],
-      "rationale": "A mature experimental base can answer a precise finite prediction question and preserve rare-event discoveries.",
       "searchUrl": "https://github.com/search?q=repo%3AEncapsulatorP%2Frecaman%20&type=code",
-      "reviewWindow": "7–20 December 2026",
-      "owner": "Zolton · research direction and gate decisions; assistant sessions produce reviewable artifacts",
       "shortName": "recaman",
       "links": [
         "E11",
@@ -458,7 +394,6 @@
         "importance": 5,
         "roi": 4
       },
-      "effort": "8–16 h",
       "source": {
         "commit": "7134ef3e85474810575209c436be8b6b16e8c5f2",
         "url": "https://github.com/EncapsulatorP/collatz_lift/blob/7134ef3e85474810575209c436be8b6b16e8c5f2/README.md"
@@ -489,10 +424,7 @@
         "gate convention",
         "analyticity"
       ],
-      "rationale": "Agreeing on the actual map unlocks honest comparisons across several Collatz and spectral repos.",
       "searchUrl": "https://github.com/search?q=repo%3AEncapsulatorP%2Fcollatz_lift%20&type=code",
-      "reviewWindow": "21 December 2026–3 January 2027",
-      "owner": "Zolton · research direction and gate decisions; assistant sessions produce reviewable artifacts",
       "shortName": "collatz_lift",
       "links": [
         "E19",
@@ -519,7 +451,6 @@
         "importance": 5,
         "roi": 4
       },
-      "effort": "8–16 h",
       "source": {
         "commit": "23450b6b5ed6024c662cae23d3e0644a3ed8510b",
         "url": "https://github.com/EncapsulatorP/prime-tower-diagnostics/blob/23450b6b5ed6024c662cae23d3e0644a3ed8510b/README.md"
@@ -558,10 +489,7 @@
         "dimension",
         "cardinality"
       ],
-      "rationale": "The Newton–Collatz–Lyapunov bridge and additive/multiplicative six experiment have high reuse value.",
       "searchUrl": "https://github.com/search?q=repo%3AEncapsulatorP%2Fprime-tower-diagnostics%20&type=code",
-      "reviewWindow": "21 December 2026–3 January 2027",
-      "owner": "Zolton · research direction and gate decisions; assistant sessions produce reviewable artifacts",
       "shortName": "Tower diagnostics",
       "links": [
         "E15",
@@ -589,7 +517,6 @@
         "importance": 4,
         "roi": 4
       },
-      "effort": "8–16 h",
       "source": {
         "commit": "e712b2e5d9ca4f1da5c973be9b7a39753b8a127b",
         "url": "https://github.com/EncapsulatorP/collatz_quasi_particle_by_forced_tetration/blob/e712b2e5d9ca4f1da5c973be9b7a39753b8a127b/README.md"
@@ -620,10 +547,7 @@
         "Lyapunov",
         "quasiparticle analogy"
       ],
-      "rationale": "Recover the survival/echo experiment and its biophysics route with explicit map and branch conventions.",
       "searchUrl": "https://github.com/search?q=repo%3AEncapsulatorP%2Fcollatz_quasi_particle_by_forced_tetration%20&type=code",
-      "reviewWindow": "21 December 2026–3 January 2027",
-      "owner": "Zolton · research direction and gate decisions; assistant sessions produce reviewable artifacts",
       "shortName": "Forced tetration",
       "links": [
         "E19",
@@ -649,7 +573,6 @@
         "importance": 5,
         "roi": 4
       },
-      "effort": "8–16 h",
       "source": {
         "commit": "791f509561d1d4cf77a471e94e808648741858ed",
         "url": "https://github.com/EncapsulatorP/collatz_kesten-goldie/blob/791f509561d1d4cf77a471e94e808648741858ed/README.md"
@@ -680,10 +603,7 @@
         "affine recursion",
         "valuation dependence"
       ],
-      "rationale": "Gauge and dependence controls strengthen the entire dynamics route and the backward-IFS question.",
       "searchUrl": "https://github.com/search?q=repo%3AEncapsulatorP%2Fcollatz_kesten-goldie%20&type=code",
-      "reviewWindow": "21 December 2026–3 January 2027",
-      "owner": "Zolton · research direction and gate decisions; assistant sessions produce reviewable artifacts",
       "shortName": "collatz_kesten-goldie",
       "links": [
         "E17",
@@ -708,7 +628,6 @@
         "importance": 4,
         "roi": 5
       },
-      "effort": "6–12 h",
       "source": {
         "commit": "7e8fb577bd3eb8da2e358d691164a9fee5c75f9b",
         "url": "https://github.com/EncapsulatorP/c3._2z/blob/7e8fb577bd3eb8da2e358d691164a9fee5c75f9b/README.md"
@@ -741,10 +660,7 @@
         "stability",
         "Recamán"
       ],
-      "rationale": "Exact log-remainder and order-of-layer identities give fast rigorous wins behind engaging exhibits.",
       "searchUrl": "https://github.com/search?q=repo%3AEncapsulatorP%2Fc3._2z%20&type=code",
-      "reviewWindow": "4–17 January 2027",
-      "owner": "Zolton · research direction and gate decisions; assistant sessions produce reviewable artifacts",
       "shortName": "c3._2z",
       "links": [
         "E12",
@@ -774,7 +690,6 @@
         "importance": 4,
         "roi": 4
       },
-      "effort": "6–12 h",
       "source": {
         "commit": "b07d1d3bac745ed8bb43fe6be0e7279d5c700818",
         "url": "https://github.com/EncapsulatorP/Some_playful_boundary_paths_and_brun_twin_prime_sign_flipping_towers/blob/b07d1d3bac745ed8bb43fe6be0e7279d5c700818/README.md"
@@ -805,10 +720,7 @@
         "Mandelbulb",
         "p-adic drift"
       ],
-      "rationale": "Resolve the actual tower construction so Brun, Goldbach and sign-flip routes can share a defined object.",
       "searchUrl": "https://github.com/search?q=repo%3AEncapsulatorP%2FSome_playful_boundary_paths_and_brun_twin_prime_sign_flipping_towers%20&type=code",
-      "reviewWindow": "4–17 January 2027",
-      "owner": "Zolton · research direction and gate decisions; assistant sessions produce reviewable artifacts",
       "shortName": "Boundary towers",
       "links": [
         "E06",
@@ -832,7 +744,6 @@
         "importance": 4,
         "roi": 4
       },
-      "effort": "4–8 h",
       "source": {
         "commit": "70454700844d882615b9ff93fed17b5707af834d",
         "url": "https://github.com/EncapsulatorP/zp-program/blob/70454700844d882615b9ff93fed17b5707af834d/README.md"
@@ -864,10 +775,7 @@
         "transcendence",
         "dyadic ladder"
       ],
-      "rationale": "A sharply stated Schanuel-conditional result and bounded relation searches are tractable publication units.",
       "searchUrl": "https://github.com/search?q=repo%3AEncapsulatorP%2Fzp-program%20&type=code",
-      "reviewWindow": "4–17 January 2027",
-      "owner": "Zolton · research direction and gate decisions; assistant sessions produce reviewable artifacts",
       "shortName": "zp-program",
       "links": [
         "E10",
@@ -893,7 +801,6 @@
         "importance": 4,
         "roi": 4
       },
-      "effort": "6–12 h",
       "source": {
         "commit": "01c93cdf96efe585d10bb4b8d54b73e741f96101",
         "url": "https://github.com/EncapsulatorP/ZP_type2_sector_invariants/blob/01c93cdf96efe585d10bb4b8d54b73e741f96101/README.md"
@@ -925,10 +832,7 @@
         "Narayana",
         "Dyck paths"
       ],
-      "rationale": "One parity/chi4 signature contract can connect Collatz, Catalan and Goldbach without inventing a universal invariant.",
       "searchUrl": "https://github.com/search?q=repo%3AEncapsulatorP%2FZP_type2_sector_invariants%20&type=code",
-      "reviewWindow": "4–17 January 2027",
-      "owner": "Zolton · research direction and gate decisions; assistant sessions produce reviewable artifacts",
       "shortName": "Type-2 signatures",
       "links": [
         "E22",
@@ -953,7 +857,6 @@
         "importance": 4,
         "roi": 4
       },
-      "effort": "6–12 h",
       "source": {
         "commit": "9209c146480916235c148db03f8797a2a997d19a",
         "url": "https://github.com/EncapsulatorP/prime_tower_decomposition/blob/9209c146480916235c148db03f8797a2a997d19a/README.md"
@@ -981,10 +884,7 @@
         "Syracuse",
         "beta"
       ],
-      "rationale": "Separate exact logarithmic transport from representation effects and share the useful numerical primitives.",
       "searchUrl": "https://github.com/search?q=repo%3AEncapsulatorP%2Fprime_tower_decomposition%20&type=code",
-      "reviewWindow": "4–17 January 2027",
-      "owner": "Zolton · research direction and gate decisions; assistant sessions produce reviewable artifacts",
       "shortName": "Tower decomposition",
       "links": [
         "E13",
@@ -1011,7 +911,6 @@
         "importance": 4,
         "roi": 3
       },
-      "effort": "6–12 h",
       "source": {
         "commit": "1aa0f8d76753cfa34d128d5d29598bb94eaf2131",
         "url": "https://github.com/EncapsulatorP/Catalan_ruelle_mayer/blob/1aa0f8d76753cfa34d128d5d29598bb94eaf2131/README.md"
@@ -1042,10 +941,7 @@
         "pressure proxy",
         "ZDED"
       ],
-      "rationale": "Extract exact finite identities and state the operator obligations behind the pressure and spectral pictures.",
       "searchUrl": "https://github.com/search?q=repo%3AEncapsulatorP%2FCatalan_ruelle_mayer%20&type=code",
-      "reviewWindow": "4–17 January 2027",
-      "owner": "Zolton · research direction and gate decisions; assistant sessions produce reviewable artifacts",
       "shortName": "Catalan operators",
       "links": [
         "E03",
@@ -1070,7 +966,6 @@
         "importance": 4,
         "roi": 3
       },
-      "effort": "12–24 h",
       "source": {
         "commit": "8c03e6468e216091050cc81b0793a9191cbe4b1e",
         "url": "https://github.com/EncapsulatorP/mertens_counterexamples/blob/8c03e6468e216091050cc81b0793a9191cbe4b1e/README.md"
@@ -1102,10 +997,7 @@
         "lattice",
         "matroid"
       ],
-      "rationale": "Independent tiny-instance agreement is a valuable gate before expensive lattice enumeration.",
       "searchUrl": "https://github.com/search?q=repo%3AEncapsulatorP%2Fmertens_counterexamples%20&type=code",
-      "reviewWindow": "18–31 January 2027",
-      "owner": "Zolton · research direction and gate decisions; assistant sessions produce reviewable artifacts",
       "shortName": "Mertens lattice",
       "links": [
         "E02",
@@ -1129,7 +1021,6 @@
         "importance": 4,
         "roi": 5
       },
-      "effort": "1–2 h",
       "source": {
         "commit": "5c3ed702b79fecf5f853022a251de513ca3e0384",
         "url": "https://github.com/EncapsulatorP/antiverse/blob/5c3ed702b79fecf5f853022a251de513ca3e0384/README.md"
@@ -1162,10 +1053,7 @@
         "destination pending",
         "redirect audit"
       ],
-      "rationale": "Follow the owner’s physics direction while preserving the useful exact kernel and avoiding another round of lost links or source reconstruction. The immediate target is organization and migration preparation; the mathematical follow-on is optional.",
       "searchUrl": "https://github.com/search?q=repo%3AEncapsulatorP%2Fantiverse%20&type=code",
-      "reviewWindow": "Immediate organization decision (S0); earliest optional mathematical follow-on: S5, 18–31 January 2027",
-      "owner": "Zolton · research direction and gate decisions; assistant sessions produce reviewable artifacts",
       "shortName": "antiverse",
       "links": [
         "E08",
@@ -1190,7 +1078,6 @@
         "importance": 4,
         "roi": 4
       },
-      "effort": "3–6 h",
       "source": {
         "commit": "8d5fc9d48835012748e444fecc20df3a9ef46653",
         "url": "https://github.com/EncapsulatorP/Obstruction-Theory/blob/8d5fc9d48835012748e444fecc20df3a9ef46653/README.md"
@@ -1213,10 +1100,7 @@
         "Riemann",
         "dimension cardinality"
       ],
-      "rationale": "Land the shared vocabulary and examples while keeping distinct obstruction notions visible.",
       "searchUrl": "https://github.com/search?q=repo%3AEncapsulatorP%2FObstruction-Theory%20&type=code",
-      "reviewWindow": "18–31 January 2027",
-      "owner": "Zolton · research direction and gate decisions; assistant sessions produce reviewable artifacts",
       "shortName": "Obstruction-Theory",
       "links": [
         "E11",
@@ -1243,7 +1127,6 @@
         "importance": 3,
         "roi": 5
       },
-      "effort": "4–8 h",
       "source": {
         "commit": "0a8a3b0bbefc68f818b61b79030b26da10bcc3aa",
         "url": "https://github.com/EncapsulatorP/collatz_backoff/blob/0a8a3b0bbefc68f818b61b79030b26da10bcc3aa/README.md"
@@ -1269,10 +1152,7 @@
         "bijection",
         "scheduling"
       ],
-      "rationale": "The affine-bijection lemma is a cheap proof fixture; a fair benchmark can reveal practical scheduling value.",
       "searchUrl": "https://github.com/search?q=repo%3AEncapsulatorP%2Fcollatz_backoff%20&type=code",
-      "reviewWindow": "18–31 January 2027",
-      "owner": "Zolton · research direction and gate decisions; assistant sessions produce reviewable artifacts",
       "shortName": "collatz_backoff",
       "links": [
         "E36"
@@ -1295,7 +1175,6 @@
         "importance": 4,
         "roi": 4
       },
-      "effort": "8–16 h",
       "source": {
         "commit": "b0fd5c981cf3a867c18de65196dbfae494256d62",
         "url": "https://github.com/EncapsulatorP/NT_goldbachy_disastrous_cake/blob/b0fd5c981cf3a867c18de65196dbfae494256d62/README.md"
@@ -1327,10 +1206,7 @@
         "p-adic",
         "modular forms"
       ],
-      "rationale": "Selected arithmetic and Hardy-Z helpers can remove duplicate work once their contracts are fixed.",
       "searchUrl": "https://github.com/search?q=repo%3AEncapsulatorP%2FNT_goldbachy_disastrous_cake%20&type=code",
-      "reviewWindow": "18–31 January 2027",
-      "owner": "Zolton · research direction and gate decisions; assistant sessions produce reviewable artifacts",
       "shortName": "NT arithmetic lab",
       "links": [
         "E04",
@@ -1355,7 +1231,6 @@
         "importance": 3,
         "roi": 4
       },
-      "effort": "4–8 h",
       "source": {
         "commit": "b91862c9b21c5c47ede33a29374be2d152241b9d",
         "url": "https://github.com/EncapsulatorP/prime-polarity/blob/b91862c9b21c5c47ede33a29374be2d152241b9d/README.md"
@@ -1381,10 +1256,7 @@
         "Dirichlet characters",
         "leakage"
       ],
-      "rationale": "A compact held-out benchmark can decide whether a feature adds anything beyond parity and small moduli.",
       "searchUrl": "https://github.com/search?q=repo%3AEncapsulatorP%2Fprime-polarity%20&type=code",
-      "reviewWindow": "18–31 January 2027",
-      "owner": "Zolton · research direction and gate decisions; assistant sessions produce reviewable artifacts",
       "shortName": "prime-polarity",
       "links": [
         "E24",
@@ -1408,7 +1280,6 @@
         "importance": 3,
         "roi": 4
       },
-      "effort": "4–8 h",
       "source": {
         "commit": "03ff7288dab0b0e45aa517cc54cf29f1e7578aad",
         "url": "https://github.com/EncapsulatorP/Periodic-Table-of-Primes-210/blob/03ff7288dab0b0e45aa517cc54cf29f1e7578aad/README.md"
@@ -1434,10 +1305,7 @@
         "sieve",
         "coverage"
       ],
-      "rationale": "Measure a finite ordering/coverage benefit instead of assuming the symbolic seed improves prime generation.",
       "searchUrl": "https://github.com/search?q=repo%3AEncapsulatorP%2FPeriodic-Table-of-Primes-210%20&type=code",
-      "reviewWindow": "18–31 January 2027",
-      "owner": "Zolton · research direction and gate decisions; assistant sessions produce reviewable artifacts",
       "shortName": "Prime wheel 210",
       "links": [
         "E05",
@@ -1452,7 +1320,7 @@
       "family": "Obstructions and search",
       "purpose": "Generalized Egyptian-fraction compression gates and Goldbach channel diagnostics",
       "status": "Conditional queue",
-      "currentState": "Two ML/arithmetical scripts and saved result JSON/CSV; restricted first-denominator gate, not full conjecture; next_steps partly stale and includes unverified theory suggestions.",
+      "currentState": "Two ML/arithmetical scripts and saved result JSON/CSV; restricted first-denominator gate, not full conjecture; research notes partly stale and includes unverified theory suggestions.",
       "rank": 24,
       "priority": "P2",
       "stage": "S5",
@@ -1461,7 +1329,6 @@
         "importance": 4,
         "roi": 3
       },
-      "effort": "8–16 h",
       "source": {
         "commit": "43e99b9b4be67462c2ab232e23fde0006ae99131",
         "url": "https://github.com/EncapsulatorP/Erdos-Straus-Schinzel/blob/43e99b9b4be67462c2ab232e23fde0006ae99131/README.md"
@@ -1492,10 +1359,7 @@
         "Goldbach",
         "restricted gate"
       ],
-      "rationale": "Exact restricted-gate witnesses and leakage controls can clarify the apparent Goldbach connection.",
       "searchUrl": "https://github.com/search?q=repo%3AEncapsulatorP%2FErdos-Straus-Schinzel%20&type=code",
-      "reviewWindow": "18–31 January 2027",
-      "owner": "Zolton · research direction and gate decisions; assistant sessions produce reviewable artifacts",
       "shortName": "Egyptian fractions",
       "links": [
         "E01"
@@ -1518,7 +1382,6 @@
         "importance": 4,
         "roi": 3
       },
-      "effort": "12–24 h",
       "source": {
         "commit": "3cdd74f11133d6aca24ce1bfa563181b06550ce7",
         "url": "https://github.com/EncapsulatorP/Diophantus/blob/3cdd74f11133d6aca24ce1bfa563181b06550ce7/README.md"
@@ -1551,10 +1414,7 @@
         "PTE",
         "SSI"
       ],
-      "rationale": "Equal-budget exact search gives an objective decision on whether tower ordering is useful.",
       "searchUrl": "https://github.com/search?q=repo%3AEncapsulatorP%2FDiophantus%20&type=code",
-      "reviewWindow": "18–31 January 2027",
-      "owner": "Zolton · research direction and gate decisions; assistant sessions produce reviewable artifacts",
       "shortName": "Diophantus",
       "links": [
         "E09",
@@ -1579,14 +1439,13 @@
         "importance": 3,
         "roi": 3
       },
-      "effort": "8–16 h",
       "source": {
         "commit": "158e509ed6fa05c7e282f761637d700fc00d36f9",
         "url": "https://github.com/EncapsulatorP/rolt-phi-kappa3_expand/blob/158e509ed6fa05c7e282f761637d700fc00d36f9/README.md"
       },
       "sources": [
         {
-          "label": "nextsteps.md",
+          "label": "Research notes",
           "url": "https://github.com/EncapsulatorP/rolt-phi-kappa3_expand/blob/158e509ed6fa05c7e282f761637d700fc00d36f9/nextsteps.md"
         },
         {
@@ -1617,10 +1476,7 @@
         "coolie",
         "coolie starter"
       ],
-      "rationale": "Owner-valued stability/decay question; start with one controlled depth model before widening to biology.",
       "searchUrl": "https://github.com/search?q=repo%3AEncapsulatorP%2Frolt-phi-kappa3_expand%20&type=code",
-      "reviewWindow": "1–14 February 2027",
-      "owner": "Zolton · research direction and gate decisions; assistant sessions produce reviewable artifacts",
       "shortName": "ROLT depth",
       "links": [
         "E14",
@@ -1647,7 +1503,6 @@
         "importance": 3,
         "roi": 3
       },
-      "effort": "8–16 h",
       "source": {
         "commit": "64c297d4e64265f646287dc071a6083a8105a726",
         "url": "https://github.com/EncapsulatorP/Time_reversal_simulations/blob/64c297d4e64265f646287dc071a6083a8105a726/README.md"
@@ -1679,10 +1534,7 @@
         "Mathieu",
         "surrogate"
       ],
-      "rationale": "Root provenance and model separation can rescue useful conjugacy observations from a partially lost source.",
       "searchUrl": "https://github.com/search?q=repo%3AEncapsulatorP%2FTime_reversal_simulations%20&type=code",
-      "reviewWindow": "1–14 February 2027",
-      "owner": "Zolton · research direction and gate decisions; assistant sessions produce reviewable artifacts",
       "shortName": "Time reversal",
       "links": [
         "E20",
@@ -1706,7 +1558,6 @@
         "importance": 3,
         "roi": 3
       },
-      "effort": "8–12 h",
       "source": {
         "commit": "629a896a65ce6cd2e592cf7473a3d971d2471417",
         "url": "https://github.com/EncapsulatorP/Gaussian_Unitary_Ensemble/blob/629a896a65ce6cd2e592cf7473a3d971d2471417/README.md"
@@ -1736,10 +1587,7 @@
         "unfolding",
         "negative controls"
       ],
-      "rationale": "A shared zero-count/unfolding benchmark is reusable, while the larger spectral interpretation remains exploratory.",
       "searchUrl": "https://github.com/search?q=repo%3AEncapsulatorP%2FGaussian_Unitary_Ensemble%20&type=code",
-      "reviewWindow": "1–14 February 2027",
-      "owner": "Zolton · research direction and gate decisions; assistant sessions produce reviewable artifacts",
       "shortName": "GUE spectra",
       "links": [
         "E26",
@@ -1763,7 +1611,6 @@
         "importance": 3,
         "roi": 3
       },
-      "effort": "8–12 h",
       "source": {
         "commit": "96c28da08d6d0a76cb2e625062f59abbb51eb93f",
         "url": "https://github.com/EncapsulatorP/zeta_branching/blob/96c28da08d6d0a76cb2e625062f59abbb51eb93f/README.md"
@@ -1789,10 +1636,7 @@
         "surrogate",
         "Navier–Stokes analogy"
       ],
-      "rationale": "Held-out surrogate error decides whether fast rendering preserves the underlying complex kernel.",
       "searchUrl": "https://github.com/search?q=repo%3AEncapsulatorP%2Fzeta_branching%20&type=code",
-      "reviewWindow": "1–14 February 2027",
-      "owner": "Zolton · research direction and gate decisions; assistant sessions produce reviewable artifacts",
       "shortName": "zeta_branching",
       "links": [
         "E28"
@@ -1806,7 +1650,7 @@
       "family": "Obstructions and search",
       "purpose": "Gilbreath/Pascal modular automata and RPPTD-flavored transforms",
       "status": "Conditional queue",
-      "currentState": "Runnable scripts and saved examples, no tests in inspected tree; exact RPPTD transform remains a placeholder according to nextsteps; README entrypoint links include stale local paths.",
+      "currentState": "Runnable scripts and saved examples, no tests in inspected tree; exact RPPTD transform remains a placeholder according to research notes; README entrypoint links include stale local paths.",
       "rank": 30,
       "priority": "P3",
       "stage": "S6",
@@ -1815,14 +1659,13 @@
         "importance": 3,
         "roi": 3
       },
-      "effort": "6–12 h",
       "source": {
         "commit": "b1f26aceda871723ad8218fc76c4bf8ebe5e881e",
         "url": "https://github.com/EncapsulatorP/gilbreath/blob/b1f26aceda871723ad8218fc76c4bf8ebe5e881e/README.md"
       },
       "sources": [
         {
-          "label": "nextsteps.md",
+          "label": "Research notes",
           "url": "https://github.com/EncapsulatorP/gilbreath/blob/b1f26aceda871723ad8218fc76c4bf8ebe5e881e/nextsteps.md"
         },
         {
@@ -1842,10 +1685,7 @@
         "RPPTD",
         "modular arithmetic"
       ],
-      "rationale": "Define the placeholder transform and use prime-gap controls before investing in broad automata claims.",
       "searchUrl": "https://github.com/search?q=repo%3AEncapsulatorP%2Fgilbreath%20&type=code",
-      "reviewWindow": "1–14 February 2027",
-      "owner": "Zolton · research direction and gate decisions; assistant sessions produce reviewable artifacts",
       "shortName": "gilbreath",
       "links": [
         "E30",
@@ -1869,7 +1709,6 @@
         "importance": 3,
         "roi": 3
       },
-      "effort": "4–8 h",
       "source": {
         "commit": "26744b515fcb08e9aa9065f56abeb71f352fb65d",
         "url": "https://github.com/EncapsulatorP/Fixed-Point-Shadow/blob/26744b515fcb08e9aa9065f56abeb71f352fb65d/README.md"
@@ -1888,10 +1727,7 @@
         "computability",
         "adjunction"
       ],
-      "rationale": "A precise worked example can turn the conceptual inverse-information framework into something testable.",
       "searchUrl": "https://github.com/search?q=repo%3AEncapsulatorP%2FFixed-Point-Shadow%20&type=code",
-      "reviewWindow": "1–14 February 2027",
-      "owner": "Zolton · research direction and gate decisions; assistant sessions produce reviewable artifacts",
       "shortName": "Fixed-point shadow",
       "links": [
         "E32",
@@ -1916,7 +1752,6 @@
         "importance": 3,
         "roi": 3
       },
-      "effort": "2–4 h",
       "source": {
         "commit": "4f8c7b0fecc95f9568ccfa8b52ed968b9fc998b0",
         "url": "https://github.com/EncapsulatorP/YPer/blob/4f8c7b0fecc95f9568ccfa8b52ed968b9fc998b0/README.md"
@@ -1933,10 +1768,7 @@
         "chainladders",
         "quantization"
       ],
-      "rationale": "Recover the construction and choose one observable; a defined prototype is the right first return.",
       "searchUrl": "https://github.com/search?q=repo%3AEncapsulatorP%2FYPer%20&type=code",
-      "reviewWindow": "1–14 February 2027",
-      "owner": "Zolton · research direction and gate decisions; assistant sessions produce reviewable artifacts",
       "shortName": "YPer",
       "links": [
         "E34",
@@ -2839,7 +2671,7 @@
       "status": "Proposed modular/carry null controls",
       "evidence": [
         {
-          "label": "nextsteps.md",
+          "label": "Research notes",
           "url": "https://github.com/EncapsulatorP/gilbreath/blob/b1f26aceda871723ad8218fc76c4bf8ebe5e881e/nextsteps.md"
         },
         {
@@ -2869,7 +2701,7 @@
       "status": "Proposed precise transform definitions",
       "evidence": [
         {
-          "label": "nextsteps.md",
+          "label": "Research notes",
           "url": "https://github.com/EncapsulatorP/gilbreath/blob/b1f26aceda871723ad8218fc76c4bf8ebe5e881e/nextsteps.md"
         },
         {
@@ -3443,7 +3275,7 @@
       "label": "The documented Zeteon frequency-selector experiment",
       "basisStatus": "documented-proposal",
       "transferStatus": "proposed",
-      "mechanism": "ROLT nextsteps explicitly proposes selecting driving frequencies through a Diophantine score S_L applied to the Z(p) family, then comparing them with the current fixed frequencies. This is an existing planned connection missing from the graph.",
+      "mechanism": "ROLT research notes explicitly proposes selecting driving frequencies through a Diophantine score S_L applied to the Z(p) family, then comparing them with the current fixed frequencies. This is an existing planned connection missing from the graph.",
       "stage": "S6",
       "keywords": [
         "Zeteon",
@@ -3464,10 +3296,10 @@
           "url": "https://github.com/EncapsulatorP/zp-program/blob/70454700844d882615b9ff93fed17b5707af834d/z_p/zeta_even_reduction.md"
         }
       ],
-      "knownBasis": "The proposal is explicit in ROLT nextsteps; zp-program supplies the exact Z(p) definition and rational even-zeta reduction.",
+      "knownBasis": "The proposal is explicit in ROLT research notes; zp-program supplies the exact Z(p) definition and rational even-zeta reduction.",
       "openQuestion": "The selector and claimed spectral benefit are not implemented or established. Arithmetic status of a constant does not guarantee better physical or computational performance.",
       "evidenceLevel": "proposed",
-      "status": "Explicit historical proposal recovered from ROLT nextsteps; implementation pending"
+      "status": "Explicit historical proposal recovered from ROLT research notes; implementation pending"
     },
     {
       "id": "E48",
@@ -3968,8 +3800,7 @@
         "Collatz",
         "Lyapunov",
         "LiDAR",
-        "optical phase",
-        "next treasure"
+        "optical phase"
       ],
       "stage": "S3",
       "searchUrl": "https://github.com/search?q=org%3AEncapsulatorP%20Newton&type=code",
@@ -4097,7 +3928,7 @@
   ],
   "claimBoundaries": [
     "Mathematical dependencies are shown separately from repo names. An existing-code edge means an inspected import or computational dependency, with any unresolved checkout explicitly recorded. Existing navigation links have their own separate type.",
-    "All mathematical implementation targets are proposed work. The initial inventory reviewed every README and tree plus selected core files; it did not rerun all repository test suites or certify all published results.",
+    "The initial inventory reviewed every README and tree plus selected core files; it did not rerun all repository test suites or certify all published results.",
     "The Riemann hypothesis is not assumed proved in this plan. A numerical window or an uploaded proposed proof may point toward the missing brane lemma; it is still to be proved.",
     "Schanuel-conditional statements stay conditional. Mahler results at algebraic inputs do not automatically transfer to the recovered transcendental ladder.",
     "Cardinality, ambient dimension, support dimension, convex-hull dimension and an estimated fractal dimension are different quantities. The intended meaning of 6=3·2 must be named per construction.",
@@ -4114,7 +3945,7 @@
     },
     {
       "id": "proposed",
-      "label": "Proposed work",
+      "label": "Proposed connection",
       "color": "#9b74df",
       "pattern": "long dash",
       "meaning": "An interface, reuse or experiment is specified, but its successful implementation or result is still pending."
@@ -4124,7 +3955,7 @@
       "label": "Speculative bridge",
       "color": "#cf9ee7",
       "pattern": "dotted",
-      "meaning": "A useful question or analogy with a missing mathematical or experimental bridge. The finite probe and pivot condition are explicit."
+      "meaning": "An analogy or an open question without an established connection."
     }
   ],
   "piratePaths": [

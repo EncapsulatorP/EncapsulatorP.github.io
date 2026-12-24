@@ -20,7 +20,7 @@ The maintainer must still use the current remote parent/blob when publishing. Ot
 
 The renderer reads window.ENCAPSULATOR_PLAN from assets/pirates-plan-data.js. The builder reads planning/_source/roadmap.json and produces planning/roadmap.json and planning/next-treasures-hunt.md. Work assignments stay in the source plan.
 
-The page supports repositories, stages, routes, typed edges, externalBridges and an optional pageUrl. A nonempty pageUrl displays the native Planning Page link with a sharing-access hint. The Rupert milestones appear in the full expanded collatz_rupert_delay_embedding plan.
+The page supports repositories, stages, routes, typed edges, externalBridges and an optional pageUrl. A nonempty pageUrl displays the native Planning Page link with a sharing-access hint. The expanded cards show the research context, repository state and sources. The internal milestones and assignments are excluded from public data.
 
 All display text uses textContent. Source URLs must use HTTP or HTTPS. Links that open another origin use noopener and noreferrer.
 

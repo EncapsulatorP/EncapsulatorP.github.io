@@ -2,7 +2,7 @@
 
 Verified on the public GitHub Pages deployment on 21 November 2026.
 
-- The Pirates Plan route displays **Next treasures hunt planning** and all 32 organization repositories.
+- The Pirates Plan route displayed all 32 organization repositories.
 - The complete connection graph reports 32 repositories and 43 typed links.
 - The Rupert direct link selects a neighborhood with five repositories and four connections.
 - Searching `Norpert` returns `collatz_rupert_delay_embedding` and `Validatron` through the remembered alias and linked work.

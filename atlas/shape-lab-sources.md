@@ -81,8 +81,6 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
-## A foundation for later shape generation
+## Scope of the geometry checks
 
-A candidate shape should carry a stable key, a source/credit record, an explicit interpretation, a deterministic geometry builder and bounds for its full opening. Automated checks can reject nonfinite geometry, broken landmarks, invalid hinges, seam mismatches and excessive rendering cost before a candidate enters the gallery.
-
-Those checks support an eventual proposal-and-review pipeline. They do not establish physical realizability, mathematical novelty or reader preference. New families can be generated and compared in previews while their research claims continue to be reviewed separately. No autonomous optimizer or reinforcement-learning result is claimed by this edition.
+Geometry checks cover finite coordinates, landmarks, hinges and seam alignment. They cannot establish physical realizability, mathematical novelty or reader preference. This edition reports no autonomous optimization or reinforcement learning result.

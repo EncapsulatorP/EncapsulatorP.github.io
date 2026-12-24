@@ -10,7 +10,7 @@
   };
   var EVIDENCE = {
     known: { label: 'Known / documented basis', color: '#89e8df', dash: '' },
-    proposed: { label: 'Proposed work', color: '#a582e2', dash: '13 7' },
+    proposed: { label: 'Proposed connection', color: '#a582e2', dash: '13 7' },
     speculative: { label: 'Speculative bridge', color: '#cfb0f4', dash: '2 7' }
   };
   function evidenceLevel(edge) {
@@ -37,7 +37,7 @@
   function unique(values) { return Array.from(new Set(values)); }
   function repoText(repo) {
     return normal([repo.id, repo.name, repo.family, repo.purpose, repo.currentState, repo.status, repo.priority,
-      repo.stage, repo.rationale, repo.keywords, repo.sources]);
+      repo.stage, repo.keywords, repo.sources]);
   }
   function queryMatches(text, query) {
     var terms = normal(query).trim().split(/\s+/).filter(Boolean);
@@ -338,22 +338,25 @@
       }
       var stats = clear('pp-stats'), privateCount = repositories.filter(function (repo) { return normal(repo.visibility) === 'private'; }).length;
       [[repositories.length, 'Repositories', (repositories.length - privateCount) + ' public · ' + privateCount + ' private'],
-        [edges.length, 'Connections in the plan', 'evidence levels shown'], [routes.length, 'Research routes', 'across the portfolio'], [stages.length, 'Programme stages', 'with estimated effort']].forEach(function (item) {
+        [edges.length, 'Connections on the map', 'evidence levels shown'], [routes.length, 'Research routes', 'across the portfolio'], [stages.length, 'Research groups', 'by subject']].forEach(function (item) {
         var box = node('div'), dd = node('dd', '', item[0]); dd.append(node('span', '', item[2])); box.append(node('dt', '', item[1]), dd); stats.append(box);
       });
-      [['pp-scope', 'Coverage', data.scope], ['pp-capacity', 'Capacity assumption', data.capacity]].forEach(function (item) {
+      [['pp-scope', 'Coverage', data.scope], ['pp-capacity', 'Reading the map', 'Choose a subject to see its repositories. Each connection carries a separate evidence label.']].forEach(function (item) {
         var target = clear(item[0]); if (plain(item[2])) target.append(node('h4', '', item[1]), node('p', '', item[2])); else target.hidden = true;
       });
       put('pp-scoring-description', (data.scoring || {}).description || 'Scores are planning judgments, revised as evidence arrives.');
       var timeline = clear('pp-stages');
       stages.forEach(function (stage) {
         var card = node('article', 'pp-stage'); card.id = 'pp-stage-' + encodeURIComponent(stage.id);
-        card.append(node('h4', '', stage.title || stage.id), node('span', 'pp-window', stage.window));
-        var dl = node('dl');
-        [['Effort', stage.effort], ['Depends on', list(stage.dependencies).map(stageTitle)]].forEach(function (pair) {
-          if (plain(pair[1])) dl.append(node('dt', '', pair[0]), node('dd', '', pair[1]));
+        var members = repositories.filter(function (repo) { return repo.stage === stage.id; });
+        card.append(node('h4', '', stage.title || stage.id), node('span', 'pp-window', stage.id + ' · ' + members.length + ' repositories'));
+        members.forEach(function (repo) {
+          var jump = button(repo.shortName || repo.name, function () {
+            state.path = ''; selectRepo(repo.id, true);
+          }, 'pp-stop-repo');
+          var row = node('div'); row.append(jump); card.append(row);
         });
-        card.append(dl); timeline.append(card);
+        timeline.append(card);
       });
       var routeRoot = clear('pp-routes');
       routes.forEach(function (route, index) {
@@ -419,7 +422,7 @@
       } else if (path) {
         ids = new Set(list(path.stops).map(function (stop) { return stop.repo; }));
         currentEdges = currentEdges.filter(function (edge) { return ids.has(edge.from) && ids.has(edge.to); });
-        title = 'Pirate path · ' + path.title; desc = 'Numbered orange arrows show planned work order. The other lines retain their own evidence level and relationship type.';
+        title = 'Pirate path · ' + path.title; desc = 'Numbered orange arrows show the reading order. The other lines retain their own evidence level and relationship type.';
       } else if (route) {
         ids = new Set(list(route.repositories)); var edgeIds = new Set(list(route.edgeIds));
         currentEdges = currentEdges.filter(function (edge) { return ids.has(edge.from) && ids.has(edge.to) && (!edgeIds.size || edgeIds.has(edge.id)); });
@@ -428,7 +431,7 @@
         ids = new Set(repositories.map(function (repo) { return repo.id; }));
         title = 'Whole portfolio'; desc = 'Grouped by research family. Select any node to replace the overview with its immediate connections.';
       }
-      if (state.evidence) title += ' · ' + ({ known: 'Known basis only', proposed: 'Proposed work only', speculative: 'Speculative bridges only' })[state.evidence];
+      if (state.evidence) title += ' · ' + ({ known: 'Known basis only', proposed: 'Proposed connection only', speculative: 'Speculative bridges only' })[state.evidence];
       if (state.kind) desc += ' Relationship filter: ' + KINDS[state.kind].label + '.';
       return { repositories: repositories.filter(function (repo) { return ids.has(repo.id); }), edges: currentEdges, title: title, description: desc, path: path, isPath: Boolean(path && !state.repo) };
     }
@@ -460,7 +463,7 @@
       });
       var work = node('div', 'pp-evidence-item pp-evidence-path'), workSwatch = svgNode('svg', { viewBox: '0 0 52 14', width: 52, height: 14, 'aria-hidden': 'true', focusable: 'false' });
       workSwatch.append(svgNode('path', { d: 'M2 7H50', fill: 'none', stroke: '#ffa166', 'stroke-width': 3, 'stroke-dasharray': '13 4 2 4' }));
-      work.append(workSwatch, node('strong', '', 'Pirate path · work order'), node('span', '', view.isPath ? Math.max(0, view.path.stops.length - 1) + ' planned steps' : 'Choose an expedition above')); container.append(work);
+      work.append(workSwatch, node('strong', '', 'Pirate path · reading order'), node('span', '', view.isPath ? Math.max(0, view.path.stops.length - 1) + ' links along this route' : 'Choose an expedition above')); container.append(work);
     }
     function renderEdgeInspector(view) {
       var select = get('pp-edge-focus');
@@ -484,14 +487,14 @@
       var path = pathById.get(state.path), container = clear('pp-itinerary'); container.hidden = !path;
       if (!path) return;
       var heading = node('div', 'pp-itinerary-heading'), text = node('div');
-      text.append(node('p', 'pp-eyebrow', 'Pirate path / planned expedition'), node('h4', '', path.title), node('p', '', path.summary || 'Orange arrows show the reading order.'));
+      text.append(node('p', 'pp-eyebrow', 'Pirate path / reading order'), node('h4', '', path.title), node('p', '', path.summary || 'Orange arrows show the reading order.'));
       heading.append(text);
       if (state.repo) heading.append(button('Return to the full expedition ↑', function () { state.repo = ''; state.edge = ''; saveState(true); renderDynamic(); scrollTo('pp-map-title', true); }, 'pp-button pp-button-expedition'));
       container.append(heading);
       var ordered = node('ol', 'pp-itinerary-stops');
       path.stops.forEach(function (stop, index) {
         var card = node('li', 'pp-itinerary-stop' + (state.repo === stop.repo ? ' is-current' : ''));
-        card.append(node('span', 'pp-stop-number', String(index + 1).padStart(2, '0')), node('span', 'pp-route-label', stop.stage ? stageTitle(stop.stage) : 'Planned stop'), node('h5', '', stop.title || repoName(stop.repo)));
+        card.append(node('span', 'pp-stop-number', String(index + 1).padStart(2, '0')), node('span', 'pp-route-label', stop.stage ? stageTitle(stop.stage) : 'Repository'), node('h5', '', stop.title || repoName(stop.repo)));
         card.append(button(repoName(stop.repo) + ' ↗', function () { selectRepo(stop.repo, true); }, 'pp-stop-repo'));
         ordered.append(card);
       });
@@ -616,7 +619,7 @@
         if (edge.knownBasis && edge.knownBasis !== edge.mechanism) field(body, 'What connects them', edge.mechanism);
         field(body, 'Current evidence', edge.status);
         field(body, 'Open question / what is still open', edge.openQuestion);
-        field(body, 'Earliest stage', stageTitle(edge.stage));
+        field(body, 'Research group', stageTitle(edge.stage));
         sources(body, edge.evidence, 'Evidence for the connection');
         var actions = node('div', 'pp-actions');
         actions.append(button('Highlight this connection ↑', function () { selectEdge(edge.id, true); }),
@@ -649,9 +652,8 @@
           field(left, 'Matched through its connections', contextLabels.length ? contextLabels : 'A related research route. Follow its connections to inspect the shared question.');
         }
         field(left, 'Current state', repo.currentState);
-        if (repo.rationale) field(left, 'Why it has this priority', repo.rationale);
         appendScores(right, repo);
-        description(right, [['Status', repo.status], ['Stage', stageTitle(repo.stage)], ['Review', repo.reviewWindow], ['Effort', repo.effort], ['Owner', repo.owner]]);
+        description(right, [['Status', repo.status], ['Group', stageTitle(repo.stage)]]);
         var evidence = list(repo.sources).slice();
         if (repo.source && repo.source.url) evidence.unshift({ label: repo.source.commit ? 'Repository snapshot · ' + repo.source.commit.slice(0, 8) : 'Repository snapshot', url: repo.source.url });
         sources(right, evidence, 'Source trail');

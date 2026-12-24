@@ -7,7 +7,7 @@ Verified on the public EncapsulatorP website on 21 November 2026.
 - 32 current organization repositories: 20 public and 12 private.
 - 55 recorded research/navigation connections: 16 known/documented bases, 31 proposed connections and 8 speculative bridges.
 - Eight research routes, two numbered Pirate paths, six external bridges and ten Decision Targets.
-- A known/documented label describes the stated source evidence. It does not certify a cross-repository equivalence. Orange expedition arrows express suggested work order.
+- A known/documented label describes the stated source evidence. It does not certify a cross-repository equivalence. Orange expedition arrows show the order of the stops.
 
 ## Checks observed in the live browser
 
