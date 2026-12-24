@@ -1,0 +1,139 @@
+/* Proof chambers share the atlas wordmark and type hierarchy. */
+:root {
+  --ink:#141733; --muted:#555a75; --hair:#dcdfec; --paper:#fff;
+  --orange:#fc7b28; --gold:#ffdc58; --blue:#4332ab; --tint:#f5f3ff;
+  --serif:Georgia,'Times New Roman',serif;
+  --mono:ui-monospace,'Cascadia Mono',Consolas,monospace;
+  font:16px/1.55 system-ui,sans-serif; color:var(--ink); background:var(--paper);
+  font-variant-numeric:tabular-nums;
+}
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+a {color:var(--blue); text-underline-offset:.18em}
+a:hover {color:#894213}
+:focus-visible {outline:3px solid #9451ee;outline-offset:4px}
+body,p,h1,h2,h3,ol,dl,dd {margin:0}
+body {max-width:1250px; margin:auto; padding:0 clamp(16px,4vw,58px)}
+p,dd,li,output,summary {overflow-wrap:anywhere}
+button,select {font:600 .88rem/1.2 system-ui; color:inherit; border:1px solid var(--hair);background:white;padding:10px 14px; border-radius:9px;cursor:pointer;min-height:40px}
+button:hover,select:hover {border-color:var(--blue);background:var(--tint)}
+button:disabled {opacity:.6;cursor:progress}
+button[aria-pressed=true] {background:var(--ink);color:white;border-color:var(--ink)}
+button.quiet {border:0;color:var(--blue);padding-inline:8px}
+input[type=range] {appearance:auto;accent-color:var(--blue);margin:0;width:100%;height:27px;cursor:pointer;display:block;min-width:0}
+header,nav,footer,.tools,.rail,.between,.intro,.choices,.transport {display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+header,footer,.rail,.between,.intro {justify-content:space-between}
+header {padding:16px 0;border-bottom:1px solid var(--hair)}
+header>a {display:inline-flex;align-items:center;gap:6px;font:bold 21px var(--serif);text-decoration:none}
+header nav {gap:6px 20px}
+header nav a,footer {font-size:.89rem;font-weight:600}
+nav a {text-decoration:none;color:var(--ink);padding:7px 0}
+nav a:hover {text-decoration:underline}
+.skip {position:absolute;left:-9999px}
+.skip:focus {left:12px;top:10px;padding:.7em 1em;background:white;z-index:5}
+.rail {padding:22px 0 12px}
+.eyebrow,dt,.step-label {font:700 .74rem/1.45 var(--mono);letter-spacing:.09em;text-transform:uppercase}
+.rail>.eyebrow:before {content:'';display:inline-block;background:var(--orange);width:23px;height:9px;transform:skew(-24deg);margin-right:11px}
+#rooms {gap:5px}
+#rooms a {border-radius:9px;font-size:.91rem;font-weight:650; padding:10px 14px;white-space:nowrap}
+#rooms a[aria-current] {background:var(--gold)}
+#rooms b {font:600 .78rem var(--mono);margin-right:7px}
+.intro {padding:17px 0 28px;gap:18px}
+.intro>div:first-child {flex:2.5 1 460px}
+h1,h2 {font:normal 2rem/1.1 var(--serif);letter-spacing:-.035em}
+h1 {font-size:clamp(2.4rem,5.5vw,4.75rem);margin-bottom:11px;line-height:1.02}
+#question {max-width:62ch;font-size:1.06rem;color:#41465f}
+.claim {flex:1 1 262px; border-left:3px solid var(--orange);padding:3px 0 3px 19px}
+.claim span {color:var(--blue)}
+.claim p,.small,#map-key {font-size:.9rem;line-height:1.5;color:var(--muted);margin-top:6px}
+.bench {display:grid;grid-template-columns:minmax(300px,.87fr) minmax(0,1.65fr);gap:clamp(16px,2.4vw,36px);align-items:start}
+.controls {padding:18px 22px;border-radius:18px;border:1px solid var(--hair);box-shadow:0 6px 24px #18255608}
+.controls h2 {font-size:1.65rem}
+.equation,.formula {font:1.24rem/1.55 var(--serif);letter-spacing:.005em}
+.equation {margin:10px 0 18px;padding:9px 12px;background:var(--tint);border-radius:9px;text-align:center}
+.controls label {font-size:.93rem;font-weight:620;display:block;margin:8px 0}
+.controls output {font:700 .97rem var(--mono);color:var(--blue)}
+.controls select {padding:8px 11px}
+#examples {margin-top:16px;border-top:1px solid var(--hair);padding-top:16px}
+.choices {gap:6px}
+.choices button {font-size:.82rem;padding:9px 11px;min-height:38px}
+#examples button {color:#393358}
+#modes {margin:0 0 12px}
+#modes:empty,#modes:has(button:only-child) {display:none}
+#plate,#stopped {background:#11142b;color:white;border-radius:17px;overflow:hidden}
+#canvas {width:100%;display:block;aspect-ratio:900/510;height:auto}
+.transport {padding:7px 18px 15px;gap:14px;flex-wrap:nowrap}
+.transport button {background:#282e52;color:white;border:none;min-width:80px;padding-inline:9px}
+.transport #gif {background:var(--gold);color:var(--ink);min-width:90px}
+.transport button:hover {box-shadow:inset 0 0 0 2px white}
+.transport input {flex:1;accent-color:var(--gold)}
+#time {font:.86rem var(--mono);white-space:nowrap}
+#caption {margin:11px 3px 0}
+#stopped {padding:clamp(26px,4vw,60px);background:#241932;min-height:310px;display:flex;flex-direction:column;justify-content:center}
+#stopped .eyebrow {color:var(--gold)}
+#stopped h2 {font-size:clamp(1.8rem,3.5vw,3.2rem);margin:19px 0}
+#stopped p {color:#ede8ff}
+#readout {margin:25px 0 36px;background:#fff9ec;padding:22px 25px;border-radius:15px;border-left:5px solid var(--gold)}
+#readout[data-boundary=true] {background:#fff3ed;border-color:var(--orange)}
+#verdict {font-size:clamp(1.48rem,3vw,2rem)}
+#detail {margin-top:8px;max-width:92ch}
+#metrics {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(206px,100%),1fr));gap:18px 12px}
+#metrics:not(:empty) {margin-top:20px;padding-top:17px;border-top:1px solid #ecdfc6}
+dt {color:var(--muted);letter-spacing:.04em}
+dd {font:600 1.03rem/1.6 var(--mono);margin-top:3px}
+#notice:empty {display:none}
+#notice {color:var(--blue);user-select:all}
+#trace {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:18px;gap:12px;list-style:none;padding:0}
+#trace li {padding:17px 20px;border-radius:12px;border:1px solid var(--hair);border-top:3px solid #6955cd}
+#trace li[data-kind=boundary] {background:#fff6ef;border-color:#ffd9c6;border-top-color:var(--orange)}
+#trace li[data-kind=finite] {border-top-color:#efac18}
+.step-label {color:var(--blue)}
+[data-kind=boundary] .step-label {color:#9a3911}
+[data-kind=finite] .step-label {color:#805100}
+#trace h3 {font:1.25rem/1.32 var(--serif);margin:6px 0}
+#trace p {color:var(--muted);font-size:.92rem}
+#trace li.lit {animation:illuminate .38s ease-out}
+@keyframes illuminate {0% {box-shadow:inset 0 0 0 2px #ffc52a;background:#fff6c6}100% {box-shadow:inset 0 0 0 0 transparent}}
+#atlas-map,.notes {margin:35px 0;border-top:1px solid var(--hair);padding-top:28px}
+#heat {display:grid;grid-template-columns:repeat(auto-fit,minmax(94px,1fr));gap:5px;margin-top:16px}
+#heat button {background:var(--tone);padding:9px 2px;font:600 .84rem/1.4 var(--mono);border:1px solid transparent}
+#heat button:hover,#heat button[aria-pressed=true] {box-shadow:inset 0 0 0 2px var(--ink);color:var(--ink)}
+#heat small {display:block;font:500 .76rem var(--mono)}
+.notes p {max-width:88ch;margin:14px 0}
+.notes summary {cursor:pointer;font-weight:650;padding:15px 0}
+.notes details {border-top:1px solid var(--hair)}
+.notes details[open] summary {color:var(--blue)}
+.formula {padding:16px;background:var(--tint);border-radius:12px}
+footer {padding:22px 0 38px;border-top:1px solid var(--hair);color:var(--muted)}
+@media(max-width:900px) {
+  .bench {grid-template-columns:minmax(265px,.9fr) minmax(0,1.4fr)}
+  .controls {padding:13px 16px}
+  #rooms a {padding:9px}
+  .transport {gap:9px;padding-inline:12px}
+}
+@media(max-width:740px) {
+  .bench,#trace {grid-template-columns:minmax(0,1fr)}
+  .bench {gap:16px}
+  header {padding:12px 0;gap:6px}
+  header nav {gap:0 14px}
+  header nav a {font-size:.8rem}
+  .intro {padding:10px 0 18px;gap:14px}
+  .rail {padding:15px 0}
+  #rooms {display:grid;grid-template-columns:repeat(2,1fr);width:100%;gap:4px}
+  #rooms a {background:#f5f5fb;text-align:left;font-size:.86rem}
+  #question {font-size:.98rem}
+  .claim {padding:0 0 0 12px}
+  .claim p {margin-top:2px}
+  .controls label {font-size:.88rem;margin:8px 0}
+  .equation {margin:6px 0}
+  .choices button {font-size:.79rem;padding-inline:8px}
+  #readout {padding:19px 15px;margin:18px 0 26px}
+  #metrics {grid-template-columns:repeat(auto-fit,minmax(min(143px,100%),1fr))}
+  dd {font-size:.95rem}
+  #trace li {padding:14px 16px}
+  .transport button,.transport #gif {min-width:66px;font-size:.82rem}
+  #time {font-size:.76rem}
+  .formula {font-size:1.07rem}
+}
+@media(prefers-reduced-motion:reduce) {#trace li.lit {animation:none}}
+#probe:not(:empty) {font:600 .84rem/1.5 var(--mono);margin:12px 3px 0;color:var(--blue)}

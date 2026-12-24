@@ -21,6 +21,7 @@
     ['/atlas/proofs/alternating-towers.html', 'Alternating real towers · Picard iteration']
   ]);
   const keywords = new Map([
+    ['/interactive/proof-chambers.html', 'arithmetic Chow ring Arakelov Borcherds Fourier Petersson Green functions Hirzebruch Zagier height GIF film Omega twin primes mixed power towers Catalan beta'],
     ['/atlas/proofs/alternating-towers.html', 'Banach fixed point contraction'],
     ['/interactive/', 'Gemini Neon Prime Forms coarse-graining RG lattice Hopf detector bifurcation']
   ]);

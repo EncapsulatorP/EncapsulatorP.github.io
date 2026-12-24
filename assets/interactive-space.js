@@ -42,6 +42,10 @@
     const prefix = 'gemini-space-' + mountIndex;
     const head = el('header', 'is-heading');
     head.append(el('h2', '', 'Interactive'), el('p', 'is-kicker', 'Gemini’s contributions'));
+    const chambers = el('a', '', 'Proof chambers · Arakelov, twins, towers and Catalan ↗');
+    chambers.href = new URL('proof-chambers.html', base).href;
+    chambers.style.order = '3';
+    head.append(chambers);
     const panel = el('section', 'is-selected');
     panel.id = prefix + '-panel';
 
