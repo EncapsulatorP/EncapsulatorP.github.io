@@ -18,9 +18,9 @@ The maintainer must still use the current remote parent/blob when publishing. Ot
 
 ## Data
 
-The renderer reads window.ENCAPSULATOR_PLAN from assets/pirates-plan-data.js. Canonical content remains planning/roadmap.json; the full reading copy is planning/next-treasures-hunt.md.
+The renderer reads window.ENCAPSULATOR_PLAN from assets/pirates-plan-data.js. The builder reads planning/_source/roadmap.json and produces planning/roadmap.json and planning/next-treasures-hunt.md. Work assignments stay in the source plan.
 
-The page supports repositories, stages, routes, typed edges, decisions, externalBridges, rupertMilestones, and an optional pageUrl. A nonempty pageUrl displays the native Planning Page link with a sharing-access hint. The Rupert milestones appear in the full expanded collatz_rupert_delay_embedding plan.
+The page supports repositories, stages, routes, typed edges, externalBridges and an optional pageUrl. A nonempty pageUrl displays the native Planning Page link with a sharing-access hint. The Rupert milestones appear in the full expanded collatz_rupert_delay_embedding plan.
 
 All display text uses textContent. Source URLs must use HTTP or HTTPS. Links that open another origin use noopener and noreferrer.
 
@@ -38,13 +38,13 @@ The scientific atlas catalogue is not modified by this renderer. The five connec
 - Select a node, the repo chooser, or a keyboard-list button: focus its direct neighbourhood.
 - Select a route: focus its repository and edge subset.
 - Graph short labels use shortName; full names remain in title, aria-label and the equivalent text controls.
-- Every edge opens its mechanism, current evidence, next experiment, deliverable and sources.
+- Every edge opens its mechanism, current evidence, open question and sources.
 - Evidence level is independent of relationship kind: `known` uses solid cyan, `proposed` long gold dashes and `speculative` purple dots. The ledger also shows each edge's known basis and open question. Explicit source qualifications override the relationship-kind fallback.
 - `?evidence=speculative` filters the graph; `?edge=E44` highlights a connection and its endpoint repositories. The labelled connection selector provides the same interaction without requiring a precise SVG click.
-- `?path=next-treasures` and `?path=newton-lidar` show numbered expeditions. Orange dash-dot arrows are suggested work order, not mathematical implications. Each stop has a target, gate and stage; focusing a stop preserves the itinerary and offers a return control.
+- `?path=next-treasures` and `?path=newton-lidar` show numbered expeditions. Orange dash-dot arrows show the route order. Each stop links a repository to a stage. Focusing a stop preserves the itinerary and offers a return control.
 - The reset restores the whole graph and its initial internal scroll position. Search debounce callbacks cannot navigate away from another room. Reading selected-edge evidence clears a ledger search that would otherwise hide it.
 - Register search includes repository content, incident-edge metadata, linked external bridges and research-route keywords.
-- Connection search includes labels, endpoint names, mechanism, status, next experiment, deliverable, keywords and sources.
+- Connection search includes labels, endpoint names, mechanism, status, open questions, keywords and sources.
 - Filter the register by family, priority and source visibility; sort by rank, meaningfulness, importance, ROI or name.
 - Direct repository links use #pirates-plan?repo= followed by the encoded exact repository ID.
 - Direct concept links use #pirates-plan?q= followed by the encoded search string.
@@ -65,4 +65,4 @@ The JavaScript passes Node syntax checking. Pure checks against the final 32-rep
 
 No browser success is claimed by these local checks. Local Chromium could not start because socket creation was denied in the runtime. The publishing agent handles live browser review.
 
-Recommended live review: direct repository and concept links; all 32 nodes; full and focused graphs; each connection-kind filter; an expanded Rupert plan with seven milestones; private/public filters; one empty search and reset; a route; keyboard selection; Page link; existing room navigation; and phone-width overflow. The static SVG has ordinary text/control equivalents, so the programme is still navigable without pointer interaction.
+Recommended live review: direct repository and concept links; all 32 nodes; full and focused graphs; each connection-kind filter; an expanded Rupert record with its sources; private/public filters; one empty search and reset; a route; keyboard selection; Page link; existing room navigation; and phone-width overflow. The static SVG has ordinary text/control equivalents, so the programme is still navigable without pointer interaction.

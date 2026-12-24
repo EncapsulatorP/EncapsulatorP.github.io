@@ -387,7 +387,7 @@
       var vertices = [[0.7, 0.7, 0.7], [0.7, -0.7, -0.7], [-0.7, 0.7, -0.7], [-0.7, -0.7, 0.7]];
       var names = kind === 'roadmap' ? ['Identity', 'Premises', 'Bound', 'Proof'] : kind === 'map-credits' ? ['Paper', 'Geometry', 'Sources', 'People'] : ['Primes', 'Dynamics', 'Towers', 'Complex'];
       vertices.forEach(function (p, i) { vertices.forEach(function (q, j) { if (j > i) shapes.push(path([p, q], MUTED, 1.2)); }); shapes.push(dot(p, i % 2 ? LILAC : TEAL, names[i], 4)); });
-      if (kind === 'roadmap') { caption = 'A route through the next argument'; explanation = 'A regular tetrahedron serves as a navigation glyph: identity, premises, bound, proof. The labels organize the reading; its edges assert no implication.'; }
+      if (kind === 'roadmap') { caption = 'Prime-pair identities'; explanation = 'A regular tetrahedron serves as a navigation glyph: identity, premises, bound, proof. The labels organize the reading; its edges assert no implication.'; }
       else if (kind === 'map-credits') { caption = 'The sources behind the map'; explanation = 'A regular tetrahedron serves as a navigation glyph for paper, geometry, sources and people. The historical credits and construction limits are recorded below.'; }
       else { caption = 'Four routes through the subject map'; explanation = 'A regular tetrahedron serves as a navigation glyph. Its four vertices name subjects; it makes no claim that the subjects share a physical model.'; }
     }
@@ -417,7 +417,7 @@
     var foot = make('div', 'vf-header-actions'), state = { node: stage, yaw: -0.42, pitch: 0.36, shapes: [] };
     state.frame = function (dt) { state.yaw += dt * 0.13; render(); }; registerMotion(state);
     foot.appendChild(motionButton(state, kind + ' camera motion'));
-    var exploreText = kind === 'archive' ? 'Choose a subject ↓' : kind === 'roadmap' ? 'Read the next steps ↓' : kind === 'map-credits' ? 'Read source credits ↓' : 'Explore the model ↓';
+    var exploreText = kind === 'archive' ? 'Choose a subject ↓' : kind === 'roadmap' ? 'Read the identities ↓' : kind === 'map-credits' ? 'Read source credits ↓' : 'Explore the model ↓';
     var explore = make('button', 'vf-explore', exploreText); explore.type = 'button'; explore.addEventListener('click', function () { jump(doc.querySelector(targetSelector)); }); foot.appendChild(explore);
     var hint = make('span', 'vf-motion-hint', 'Move across · drag · arrow keys'); hint.id = 'vf-header-' + kind + '-hint'; stage.setAttribute('aria-describedby', hint.id);
     figure.append(stage, caption, foot, hint); grid.appendChild(figure);

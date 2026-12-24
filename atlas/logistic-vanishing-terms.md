@@ -312,8 +312,6 @@ No map linking these cubic roots, the Collatz branches and the logistic quarter-
 
 > **Unassigned archival labels (open).** T₀, T₁, T₂ and T₃ were supplied without definitions. They remain placeholders. No transition rule, four-layer tower construction or identity among them is inferred.
 
-A useful next recovery is the definition of each T-label and the intended map from the cubic or Collatz expressions to the other constructions. That would turn a remembered association into a question we can check.
-
 <a id="zeta-family"></a>
 
 ## The Z(p) family
@@ -661,10 +659,6 @@ The original review inspected the site at commit **29f9232545aa112cd6ffa9fe1f3c0
 | Prime-polynomial counts | Extract finite coefficients and correct the diagonal to count ordered, unordered and translated prime pairs. |
 
 The written algebra and inequalities supply the proofs. Numerical values and symbolic simplification support the checks; the statements retain their specified domains and hypotheses.
-
-### Continue with a precise question
-
-For the fractional maps, identify the orbit means or invariant measures to study. For T₀–T₃, recover the definitions. For the geometric interpretation, specify the object, evolution and quantity whose disappearance is proposed.
 
 [Proof board · statements, corrections and direct proof links](https://encapsulatorp.github.io/atlas/proof-review-board.html)
 

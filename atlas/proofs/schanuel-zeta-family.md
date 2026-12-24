@@ -20,10 +20,6 @@ $$
 
 First identify the exact Bernoulli coefficient. Then apply the conjecture to iπ and the selected real π-power exponents; field containment gives the required transcendence-degree bound.
 
-### One concrete next step
-
-Compare this specific conditional consequence with the literature. State any proposed unconditional result as a separate claim with its own assumptions.
-
 ### Sources and related reading
 
 **[S3] Even-zeta values.** NIST Digital Library of Mathematical Functions, §25.6, equation 25.6.2. This classical formula supplies the exact coefficient c<sub>p</sub>.

@@ -23,7 +23,7 @@ def build():
     if len(ids) != len(set(ids)):
         raise ValueError("Atlas entry IDs must be unique")
     for entry in entries:
-        for key in ("id", "title", "family", "status", "origin", "summary", "formula", "why", "detail", "next", "sources", "connections"):
+        for key in ("id", "title", "family", "status", "origin", "summary", "formula", "why", "detail", "sources", "connections"):
             if key not in entry or (key != "connections" and not entry[key]):
                 raise ValueError(f"{entry.get('id')}: missing {key}")
         if entry["status"] not in LABELS:
@@ -51,7 +51,6 @@ def build():
         "Exact entries contain an identity or a written argument under stated assumptions. "
         "Finite-depth observations concern the displayed construction and cutoff. Reported "
         "computations retain their original provenance and are not described as reruns. "
-        "Exploratory constructions and conjectural directions include the next concrete question. "
         "Classical identities are credited as mathematical background; no priority claim follows from inclusion.", "",
         " | ".join(f"{LABELS[k]}: {counts[k]}" for k in LABELS if counts[k]), "",
         "## Navigate", "",
@@ -64,7 +63,7 @@ def build():
                   "```text", entry["formula"], "```", "", f"**Why follow it.** {entry['why']}", ""]
         for paragraph in entry["detail"]:
             lines += [paragraph, ""]
-        lines += [f"**Next experiment or question.** {entry['next']}", "", "**Sources**", ""]
+        lines += ["**Sources**", ""]
         lines += [f"- [{source['label']}]({source['url']})" for source in entry["sources"]]
         if entry["connections"]:
             lines += ["", "**Related:** " + " · ".join(f"[{rid}](#{rid})" for rid in entry["connections"])]

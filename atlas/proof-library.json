@@ -14,7 +14,6 @@
       "statusLabel": "Exact local result",
       "kind": "proof",
       "summary": "A two-cycle has return multiplier −1 at r = 1 + √6. Its paired derivative matrix has fourth power I, and the fourth-return displacement has zero first derivative at the cycle points.",
-      "nextStep": "Read the companion cubic calculation to obtain local attraction and its rate. For a further geometric connection, specify the state space, map and quantity to compare with its defined invariant-circle model.",
       "related": [
         "logistic-collapse-vanishing",
         "fractional-exponential-maps",
@@ -37,7 +36,6 @@
       "statusLabel": "Proved convergence and classification",
       "kind": "proof",
       "summary": "For every real base c > 1, the alternating-sign system has one pair of phases. The explicit iteration converges from every upper starting phase at least 1, with a uniform contraction bound.",
-      "nextStep": "Compare the convergence and inverse classification with the literature. If a particular arithmetic constant is used as a target height, state the additional arithmetic question separately.",
       "related": [
         "logistic-quarter-turn",
         "proof-review"
@@ -58,7 +56,6 @@
       "statusLabel": "Proved pathwise bound",
       "kind": "proof",
       "summary": "The lacunary series f(x) = Σ x^(2^n), where 2^n means 2 raised to n, obeys f(x) = x + f(x²). Along the specified dyadic path toward 1, subtracting k and a convergent constant leaves an explicit tail.",
-      "nextStep": "Quantify the finite-k relative error beyond the proved leading-ratio limit, or define a structural map and the property it preserves. A shared dynamical system or conjugacy remains open.",
       "related": [
         "logistic-collapse-vanishing",
         "schanuel-zeta-family",
@@ -79,7 +76,6 @@
       "statusLabel": "Exact finite counting identities",
       "kind": "proof",
       "summary": "Finite polynomial products encode ordered Goldbach representations and twin-prime translations. A diagonal correction converts ordered Goldbach counts into unordered counts.",
-      "nextStep": "Specify a coefficient bound or asymptotic estimate to investigate and identify the additional inequality it would require.",
       "related": [
         "palindrome-counting",
         "proof-review"
@@ -99,7 +95,6 @@
       "statusLabel": "Conditional on complex Schanuel",
       "kind": "conditional-proof",
       "summary": "Euler’s even-zeta formula gives exact rational coefficients cₚ for every odd integer p ≥ 3. Assuming complex Schanuel, π and any finite list of the corresponding Z(p) values are algebraically independent.",
-      "nextStep": "Compare this specific conditional consequence with the literature. State any proposed unconditional result as a separate claim with its own assumptions.",
       "related": [
         "dyadic-remainder",
         "proof-review"
@@ -120,7 +115,6 @@
       "statusLabel": "Exact formulas; limiting means open",
       "kind": "proof-and-open-question",
       "summary": "The additive and multiplicative constructions of six define different fractional exponential maps. Their smooth-branch derivatives give exact finite-time Lyapunov averages in terms of separate orbit means.",
-      "nextStep": "Define the orbit or invariant measure of interest and establish the limiting means before evaluating a zero-difference target. Keep the two maps’ means separate.",
       "related": [
         "logistic-quarter-turn",
         "dyadic-remainder"
@@ -141,7 +135,6 @@
       "statusLabel": "Exact count under a sampling model",
       "kind": "proof",
       "summary": "For independent uniform q-symbol strings of length n, ordinary palindromes have probability q^(−floor(n/2)). The example q = 4, n = 40 has probability exactly 2^(−40).",
-      "nextStep": "Before making a biophysical claim, specify a physical alphabet, pairing rule and measurable stability or decay criterion. The finite combinatorics supplies no biochemical feasibility result.",
       "related": [
         "prime-polynomial-counts",
         "dimensions-and-fragments"
@@ -161,7 +154,6 @@
       "statusLabel": "Exact foundations; fragments unresolved",
       "kind": "foundations",
       "summary": "Products, tensor products and changes of scalar field give different dimensions. Equal continuum cardinalities do not identify those dimensions, fractal dimensions or physical degrees of freedom.",
-      "nextStep": "Recover explicit definitions of T₀–T₃ and the intended connecting map. State which structure is preserved before comparing dimensions, dynamics or geometric collapse.",
       "related": [
         "logistic-quarter-turn",
         "palindrome-counting"
@@ -181,7 +173,6 @@
       "statusLabel": "Scope and correctness review",
       "kind": "review",
       "summary": "The logistic, alternating-tower and finite prime-counting arguments establish the stated identities, bounds and classifications. This note identifies their key proof steps and source versions.",
-      "nextStep": "Choose one precise extension: a limiting orbit mean, a stronger remainder estimate, a literature comparison for the tower classification, or a fully specified geometric connection.",
       "related": [
         "alternating-towers",
         "logistic-quarter-turn",
@@ -202,7 +193,6 @@
       "statusLabel": "Proved local attraction; physical interpretation open",
       "kind": "proof-and-open-question",
       "summary": "The restoring logistic cubic proves local attraction with an inverse-square-root error rate. An explicitly defined product model transfers that result to transverse attraction toward an invariant circle, and a separate tail estimate proves the dyadic–zeta ratio limit.",
-      "nextStep": "Quantify a finite-index ratio error or state a proposed conjugacy with its domain and regularity. For a physical interpretation, specify the object, evolution and measured quantity.",
       "related": [
         "logistic-quarter-turn",
         "dimensions-and-fragments",

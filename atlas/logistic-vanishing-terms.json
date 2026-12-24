@@ -549,10 +549,6 @@
           "label": "Unassigned archival labels",
           "text": "T₀, T₁, T₂ and T₃ were supplied without definitions. They remain placeholders. No transition rule, four-layer tower construction or identity among them is inferred.",
           "status": "open"
-        },
-        {
-          "type": "p",
-          "text": "A useful next recovery is the definition of each T-label and the intended map from the cubic or Collatz expressions to the other constructions. That would turn a remembered association into a question we can check."
         }
       ]
     },
@@ -1152,14 +1148,6 @@
         {
           "type": "p",
           "text": "The written algebra and inequalities supply the proofs. Numerical values and symbolic simplification support the checks; the statements retain their specified domains and hypotheses."
-        },
-        {
-          "type": "h",
-          "text": "Continue with a precise question"
-        },
-        {
-          "type": "p",
-          "text": "For the fractional maps, identify the orbit means or invariant measures to study. For T₀–T₃, recover the definitions. For the geometric interpretation, specify the object, evolution and quantity whose disappearance is proposed."
         },
         {
           "type": "link",

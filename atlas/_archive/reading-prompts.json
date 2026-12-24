@@ -1,0 +1,319 @@
+{
+  "catalog": {
+    "omega-stability": "Formalize the inverse chain and the local order-response identity, then bound the higher-order remainder on a specified neighborhood.",
+    "prime-layer-waves": "Measure the remainder after removing the quadratic term across several prime pairs and shrinking amplitudes.",
+    "tower-envelope": "Use the two inverse branches to compare a preregistered arithmetic target across bases, keeping the target fixed before tuning.",
+    "alternating-tower-convergence": "Formalize the invariant interval and contraction argument, then certify numerical phase intervals with rounding included.",
+    "logistic-quarter-turn": "Compute the first nonzero higher-order term at the cycle and compare it with the Ω-layer order effect.",
+    "beta-catalan-disk": "Specify the function space and branch convention before comparing an operator trace, determinant and point evaluation.",
+    "abel-orbit-signature": "Formalize the orbit dichotomy and Abel limit, then identify what effective error control would be needed to use finite discounted sums.",
+    "critical-tower": "Formalize the reciprocal-error asymptotic and compare the finite-depth rate with the alternating contraction bound.",
+    "phase-sophomore-dream": "Bound truncation error uniformly on a chosen phase circle and compare the integral and series numerically.",
+    "xo-sector-algebra": "Write the evaluation and reconstruction maps explicitly, then test which proposed sector operations respect the algebra.",
+    "tower-hadamard": "Publish the selector’s period and collision count, then compare its ordering against random permutations on the same workload.",
+    "prime-pair-coordinates": "Compare fixed-centre and fixed-gap slices with the same finite counting convention and with the diagonal visible.",
+    "twin-mobius": "Formalize the elementary factor-count equivalence and attach the toolchain and successful proof check to the source.",
+    "prime-polynomial": "Formalize coefficient extraction first; keep the uniform positivity and unbounded-growth questions as separate research targets.",
+    "wheel-210": "Measure candidate coverage, sieve work and class-order benefit at equal computation budgets.",
+    "factorial-valuations": "Test valuation features after controlling for log N, small-prime factors, wheel classes and disjoint evaluation windows.",
+    "euler-resolvent": "Choose the remainder filter explicitly and compare its finite truncations before posing an analytic-continuation or correlation claim.",
+    "egyptian-factor-gate": "Compare factor-pair enumeration with direct denominator search on the same domain; record coverage as well as runtime.",
+    "collatz-integer-spine": "Compare matched perturbations with identical integer data and a fixed complex-plane sampling budget.",
+    "paired-cancellation": "Sweep the pairing mismatch and separate the antisymmetric contribution from the common phase term.",
+    "logarithmic-transport": "Compare exact transported perturbations against direct high-precision evaluation and the first-order product of derivatives.",
+    "delay-geometry": "Define the compact geometric object before testing a Rupert property, and keep the orbit and embedding conventions explicit.",
+    "exponential-closure": "Pin a single H definition and validate candidate roots with higher precision and an unclipped residual.",
+    "zp-even-zeta": "Compare equivalent formulas at high precision, then preregister any bounded relation search and its precision margin.",
+    "rolt-depth": "Fit both profiles on development data and test the predicted depth on a disjoint workload.",
+    "slot-permutations": "Test timing drift and request duration separately from the exact single-step slot assignment.",
+    "goldbach-power-two-spine": "Formalize the exceptional small-prime case and annotate the centre-gap exhibit with the surviving gap classes.",
+    "binary-repunit-flight": "Formalize the finite-flight induction and compare the next valuation v₂(3^k−1) across k.",
+    "brun-comparison": "Freeze the reference and coefficient choices, then test any proposed prime dependence on fresh inputs.",
+    "theta-towers": "Increase depth with the terminal convention fixed and bound the influence of the tail as the theta bases approach one.",
+    "totient-mobius-towers": "Compare matched sign permutations and growing squarefree prefixes, reporting terminal-value sensitivity.",
+    "kesten-regimes": "Preserve all three exponent diagnostics, compare thresholds and horizons, and test dependence and restart sensitivity while retaining the original trajectories.",
+    "composite-vanishing": "Measure survivor pairs and genuine prime pairs separately, then state a quantitative leakage bound that would be sufficient.",
+    "determinant-towers": "Start with one finite modulus and a specified function space; prove the operator and trace identities before taking a hierarchy limit.",
+    "padic-drift": "Keep packet length fixed and compare genuine streams with digit-permuted and matched-frequency controls.",
+    "fermat-paths": "Run every sampler with the same number of points and compare area coverage and spacing distributions.",
+    "forced-collatzscape": "Compare paired and unpaired phase terms at matched finite horizons, retaining the complete parameter record.",
+    "prime-sectors": "Publish a small table with fixed weights, prime cutoff, convergence estimate and character-basis comparison.",
+    "zeta-branching": "Track branch jumps and approximation error while varying the cut angle at fixed parameters.",
+    "spectral-comparison": "Publish matched-control runs with scan resolution, unfolding choice, zero counts and detector-sensitivity checks.",
+    "logistic-distributions": "Compare a conditional mixture and a mean regressor on held-out parameter intervals using distributional scores and branch coverage.",
+    "cm-grammars": "Recover the target and table, freeze the coefficient grid, and compare each nested grammar against its simpler baseline at equal search budget.",
+    "representation-study": "Record unit, radix, digit convention and factor truncation together, then identify what remains unchanged under a declared transformation.",
+    "prime-polarity": "Evaluate the carry-height bridge against a fixed arithmetic baseline on held-out intervals.",
+    "validatron": "Begin with the tower contraction, coefficient identities and logistic derivative lemma; record accepted proofs per unit of compute and every unresolved obligation.",
+    "recaman-finite-gaps": "Compare the same candidate values at N and 2N, retaining the old range and reporting the horizon. Test predictive features against held-out segments and a shuffled baseline.",
+    "grassmannian-shear-invariance": "Compare nonlinear dyadic and triadic perturbations, principal-angle trajectories and ranked geometric shadows; construct analogous observables for Newton triangulation."
+  },
+  "library": {
+    "logistic-quarter-turn": "Read the companion cubic calculation to obtain local attraction and its rate. For a further geometric connection, specify the state space, map and quantity to compare with its defined invariant-circle model.",
+    "alternating-towers": "Compare the convergence and inverse classification with the literature. If a particular arithmetic constant is used as a target height, state the additional arithmetic question separately.",
+    "dyadic-remainder": "Quantify the finite-k relative error beyond the proved leading-ratio limit, or define a structural map and the property it preserves. A shared dynamical system or conjugacy remains open.",
+    "prime-polynomial-counts": "Specify a coefficient bound or asymptotic estimate to investigate and identify the additional inequality it would require.",
+    "schanuel-zeta-family": "Compare this specific conditional consequence with the literature. State any proposed unconditional result as a separate claim with its own assumptions.",
+    "fractional-exponential-maps": "Define the orbit or invariant measure of interest and establish the limiting means before evaluating a zero-difference target. Keep the two maps’ means separate.",
+    "palindrome-counting": "Before making a biophysical claim, specify a physical alphabet, pairing rule and measurable stability or decay criterion. The finite combinatorics supplies no biochemical feasibility result.",
+    "dimensions-and-fragments": "Recover explicit definitions of T₀–T₃ and the intended connecting map. State which structure is preserved before comparing dimensions, dynamics or geometric collapse.",
+    "proof-review": "Choose one precise extension: a limiting orbit mean, a stronger remainder estimate, a literature comparison for the tower classification, or a fully specified geometric connection.",
+    "logistic-collapse-vanishing": "Quantify a finite-index ratio error or state a proposed conjugacy with its domain and regularity. For a physical interpretation, specify the object, evolution and measured quantity."
+  },
+  "documents": {
+    "atlas/proofs/logistic-quarter-turn.json": {
+      "logistic-quarter-turn-orientation": [
+        [
+          4,
+          {
+            "type": "h",
+            "text": "One concrete next step"
+          }
+        ],
+        [
+          5,
+          {
+            "type": "p",
+            "text": "Read the companion cubic calculation to obtain local attraction and its rate. For a further geometric connection, specify the state space, map and quantity to compare with its defined invariant-circle model."
+          }
+        ]
+      ]
+    },
+    "atlas/proofs/alternating-towers.json": {
+      "alternating-towers-orientation": [
+        [
+          4,
+          {
+            "type": "h",
+            "text": "One concrete next step"
+          }
+        ],
+        [
+          5,
+          {
+            "type": "p",
+            "text": "Compare the convergence and inverse classification with the literature. If a particular arithmetic constant is used as a target height, state the additional arithmetic question separately."
+          }
+        ]
+      ]
+    },
+    "atlas/proofs/dyadic-remainder.json": {
+      "dyadic-remainder-orientation": [
+        [
+          4,
+          {
+            "type": "h",
+            "text": "One concrete next step"
+          }
+        ],
+        [
+          5,
+          {
+            "type": "p",
+            "text": "Quantify the finite-k relative error beyond the proved leading-ratio limit, or define a structural map and the property it preserves. A shared dynamical system or conjugacy remains open."
+          }
+        ]
+      ]
+    },
+    "atlas/proofs/prime-polynomial-counts.json": {
+      "prime-polynomial-counts-orientation": [
+        [
+          4,
+          {
+            "type": "h",
+            "text": "One concrete next step"
+          }
+        ],
+        [
+          5,
+          {
+            "type": "p",
+            "text": "Specify a coefficient bound or asymptotic estimate to investigate and identify the additional inequality it would require."
+          }
+        ]
+      ]
+    },
+    "atlas/proofs/schanuel-zeta-family.json": {
+      "schanuel-zeta-family-orientation": [
+        [
+          4,
+          {
+            "type": "h",
+            "text": "One concrete next step"
+          }
+        ],
+        [
+          5,
+          {
+            "type": "p",
+            "text": "Compare this specific conditional consequence with the literature. State any proposed unconditional result as a separate claim with its own assumptions."
+          }
+        ]
+      ]
+    },
+    "atlas/proofs/fractional-exponential-maps.json": {
+      "fractional-exponential-maps-orientation": [
+        [
+          4,
+          {
+            "type": "h",
+            "text": "One concrete next step"
+          }
+        ],
+        [
+          5,
+          {
+            "type": "p",
+            "text": "Define the orbit or invariant measure of interest and establish the limiting means before evaluating a zero-difference target. Keep the two maps’ means separate."
+          }
+        ]
+      ]
+    },
+    "atlas/proofs/palindrome-counting.json": {
+      "palindrome-counting-orientation": [
+        [
+          4,
+          {
+            "type": "h",
+            "text": "One concrete next step"
+          }
+        ],
+        [
+          5,
+          {
+            "type": "p",
+            "text": "Before making a biophysical claim, specify a physical alphabet, pairing rule and measurable stability or decay criterion. The finite combinatorics supplies no biochemical feasibility result."
+          }
+        ]
+      ]
+    },
+    "atlas/proofs/dimensions-and-fragments.json": {
+      "dimensions-and-fragments-orientation": [
+        [
+          4,
+          {
+            "type": "h",
+            "text": "One concrete next step"
+          }
+        ],
+        [
+          5,
+          {
+            "type": "p",
+            "text": "Recover explicit definitions of T₀–T₃ and the intended connecting map. State which structure is preserved before comparing dimensions, dynamics or geometric collapse."
+          }
+        ]
+      ],
+      "dimensions-fragments": [
+        [
+          10,
+          {
+            "type": "p",
+            "text": "A useful next recovery is the definition of each T-label and the intended map from the cubic or Collatz expressions to the other constructions. That would turn a remembered association into a question we can check."
+          }
+        ]
+      ]
+    },
+    "atlas/proofs/proof-review.json": {
+      "proof-review-orientation": [
+        [
+          3,
+          {
+            "type": "h",
+            "text": "One concrete next step"
+          }
+        ],
+        [
+          4,
+          {
+            "type": "p",
+            "text": "Choose one precise extension: a limiting orbit mean, a stronger remainder estimate, a literature comparison for the tower classification, or a fully specified geometric connection."
+          }
+        ]
+      ],
+      "review-finding": [
+        [
+          3,
+          {
+            "type": "h",
+            "text": "Continue with a precise question"
+          }
+        ],
+        [
+          4,
+          {
+            "type": "p",
+            "text": "For the fractional maps, identify the orbit means or invariant measures to study. For T₀–T₃, recover the definitions. For the geometric interpretation, specify the object, evolution and quantity whose disappearance is proposed."
+          }
+        ]
+      ]
+    },
+    "atlas/logistic-vanishing-terms.json": {
+      "dimensions-fragments": [
+        [
+          10,
+          {
+            "type": "p",
+            "text": "A useful next recovery is the definition of each T-label and the intended map from the cubic or Collatz expressions to the other constructions. That would turn a remembered association into a question we can check."
+          }
+        ]
+      ],
+      "review-finding": [
+        [
+          3,
+          {
+            "type": "h",
+            "text": "Continue with a precise question"
+          }
+        ],
+        [
+          4,
+          {
+            "type": "p",
+            "text": "For the fractional maps, identify the orbit means or invariant measures to study. For T₀–T₃, recover the definitions. For the geometric interpretation, specify the object, evolution and quantity whose disappearance is proposed."
+          }
+        ]
+      ]
+    },
+    "atlas/proof-review-board.json": {
+      "later-connections": [
+        [
+          13,
+          {
+            "type": "h",
+            "text": "Next logical steps"
+          }
+        ],
+        [
+          14,
+          {
+            "type": "table",
+            "headers": [
+              "Target",
+              "A concrete completion criterion"
+            ],
+            "widths": [
+              0.25,
+              0.75
+            ],
+            "padding": 6,
+            "rows": [
+              [
+                "<b>Finite-scale comparison</b>",
+                "Bound the relative error in the dyadic/zeta ratio at finite k, with explicit constants and a stated range."
+              ],
+              [
+                "<b>Geometric connection</b>",
+                "Define a map from the cylinder model to the intended geometric object, then prove one preserved property or find a counterexample."
+              ],
+              [
+                "<b>Physical interpretation</b>",
+                "Specify the physical variables and measurable quantity that a brane-collapse interpretation would represent."
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  }
+}

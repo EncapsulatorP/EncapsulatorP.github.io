@@ -369,7 +369,7 @@
     },
     {
       "id": "defined-geometric-model",
-      "title": "Defined geometric model for the next connection",
+      "title": "A geometric model on the cylinder",
       "domain": "X = S¹ × (−δ,δ), Φ(θ,h) = (θ+ω mod 2π, g(h)), with δ from the local attraction proof.",
       "statement": "The invariant circle S¹ × {0} attracts transversely, with distance |gⁿ(h)| tending to zero while the angular coordinate follows its prescribed rotation.",
       "status": "definition",

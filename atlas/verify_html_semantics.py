@@ -10,7 +10,9 @@ Its compact hashes are committed here; this gate has no external work-directory,
 network, browser, PDF, renderer, or third-party dependency. It does not re-prove
 the mathematical results. It checks that evidence labels and the full reviewed
 source content survived, including valid counterexamples and conditional claims.
-Only this site's delivery URLs may move from PDF to HTML. A newly added false
+The original digests still cover retired editorial prompts. Reinsert those
+fragments only in memory for the historical audit. Check the published HTML,
+search data and GIFs against the prompt-free source files. A newly added false
 claim must live in traps.json and retain a separately readable exact correction.
 """
 from __future__ import annotations
@@ -186,6 +188,30 @@ VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "met
 def digest(value):
     raw = json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
     return hashlib.sha256(raw.encode()).hexdigest()
+
+
+def reviewed_bytes(path, removed):
+    """Replay the reviewed edition for hashing without putting work prompts back online."""
+    raw = path.read_bytes()
+    if not removed:
+        return raw
+    doc = json.loads(raw)
+    if raw != json_bytes(doc):
+        raise ValueError(f"{path}: unexpected JSON serialization")
+    for page in doc["pages"]:
+        if page["id"] == "later-connections":
+            # Only the two editorial headings changed in the retained material.
+            if page["title"] != "Later connections" or page["blocks"][6]["text"] != "S4. A geometric model on the cylinder":
+                raise ValueError(f"{path}: unexpected comparison headings")
+            page["title"] = "Later connections and next steps"
+            page["blocks"][6]["text"] = "S4. Defined geometric model for the next connection"
+        for index, block in removed.get(page["id"], []):
+            page["blocks"].insert(index, block)
+    return json_bytes(doc)
+
+
+def json_bytes(doc):
+    return (json.dumps(doc, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
 
 
 def delivery_url(url):
@@ -372,6 +398,9 @@ class Verifier:
         catalog = self.read_json("atlas/catalog.json")
         if not catalog:
             return None
+        archive = self.read_json("atlas/_archive/reading-prompts.json")
+        if not archive:
+            return None
         entries = catalog.get("entries", [])
         expected = BASELINE_DATA["entries"]
         self.check([entry.get("id") for entry in entries] == [*expected, *REVIEWED_ADDITIONS],
@@ -380,6 +409,12 @@ class Verifier:
                    "catalog.json: edition, coverage, attribution, or other metadata changed")
         for entry in entries:
             eid = entry.get("id")
+            self.check("next" not in entry, f"catalog.json / {eid}: retired prompt reintroduced")
+            entry = {**entry, "next": archive["catalog"].get(eid)}
+            if eid == "omega-stability":
+                self.check(entry["why"] == "The diagram connects logarithmic descent, alternating towers and the fixed point Ω = W(1).",
+                           "omega-stability: unexpected reading summary")
+                entry["why"] = "The original visual now opens a navigable research chain, with the strongest derived results and the next proof questions close together."
             if eid in REVIEWED_ADDITIONS:
                 self.check(digest(normalized_entry(entry)) == REVIEWED_ADDITIONS[eid],
                            f"catalog.json / {eid}: reviewed source record changed")
@@ -397,7 +432,12 @@ class Verifier:
                    "catalog.json: evidence distribution changed")
         for relative, expected_hash in BASELINE_DATA["structured_sources"].items():
             path = self.root / relative
-            self.check(path.is_file() and hashlib.sha256(path.read_bytes()).hexdigest() == expected_hash,
+            try:
+                raw = reviewed_bytes(path, archive["documents"].get(relative))
+            except (ValueError, OSError, KeyError, IndexError) as exc:
+                self.check(False, f"{relative}: cannot recover reviewed source: {exc}")
+                continue
+            self.check(hashlib.sha256(raw).hexdigest() == expected_hash,
                        f"{relative}: preserved structured source bytes changed")
         library = self.read_json("atlas/proof-library.json")
         if library:
@@ -405,6 +445,8 @@ class Verifier:
             self.check([n.get("slug") for n in notes] == list(BASELINE_DATA["proof_notes"]),
                        "proof-library.json: note identity or order changed")
             for note in notes:
+                self.check("nextStep" not in note, f"{note['slug']}: retired library task reintroduced")
+                note = {**note, "nextStep": archive["library"].get(note["slug"])}
                 self.check(digest(normalized_note(note)) == BASELINE_DATA["proof_notes"].get(note.get("slug")),
                            f"proof-library.json / {note.get('slug')}: evidence, scope, sources, or provenance changed")
         return catalog
@@ -419,7 +461,7 @@ class Verifier:
         self.check(article.attrs.get("data-source-status") == entry["status"], f"{context}: changed source status")
         self.check(article.attrs.get("data-reader-kind") == KINDS[entry["status"]], f"{context}: incorrect reader route")
         self.no_false_route(article, context)
-        for field_name in ("title", "summary", "formula", "why", "origin", "next", "keyFormula"):
+        for field_name in ("title", "summary", "formula", "why", "origin", "keyFormula"):
             if field_name not in entry:
                 continue
             nodes = article.find(attr="data-catalog-field", value=field_name)
@@ -513,7 +555,7 @@ class Verifier:
         if relative == "atlas/README.html":
             values.extend([catalog["coverage"], catalog["attribution"]])
         for entry in entries:
-            values.extend(entry[key] for key in ("title", "summary", "origin", "why", "next", "keyFormula", "promoted") if entry.get(key))
+            values.extend(entry[key] for key in ("title", "summary", "origin", "why", "keyFormula", "promoted") if entry.get(key))
             # The canvas emits one original formula line per block so distinct
             # equations cannot run together when a long catalogue is paginated.
             values.extend(line for line in entry["formula"].splitlines() if line.strip())
@@ -575,6 +617,28 @@ class Verifier:
         if expected_links:
             actual_links = [n.attrs["href"] for n in node.find(tag="a", attr="href")]
             self.check(actual_links == [delivery_url(url) for url in expected_links], f"{context}: source links changed or missing")
+
+    def editorial_prompts(self):
+        """Check actual reader content, embedded search/GIF data and interactive templates."""
+        files = set(BASELINE_DATA["structured_outputs"])
+        files.update(f"atlas/entries/{e['id']}.html" for e in self.read_json("atlas/catalog.json")["entries"])
+        files.update(("index.html", "atlas/section.html", "atlas/README.html", "treasure-hunt/index.html",
+                      "treasure-hunt/hunt.js", "assets/research-atlas.js", "assets/research-atlas-data.js",
+                      "assets/visual-first.js", "atlas/proofs/mixed-tower-criterion.html",
+                      "atlas/proofs/mixed-tower-criterion.json", "atlas/mixed-tower-criterion.guide.json",
+                      "assets/pirates-plan.js", "assets/pirates-plan-data.js", "planning/room.html",
+                      "atlas/README.md", "atlas/proof-review-board.md", "atlas/treasure-hunt-guide.md",
+                      "planning/flagships.json", "planning/roadmap.json", "planning/next-treasures-hunt.md"))
+        files.update(path.relative_to(self.root).as_posix() for path in (self.root / "atlas/proofs").glob("*.md"))
+        forbidden = re.compile(
+            r"one concrete next step|next logical steps|next experiment|next task|next proof questions|"
+            r"put the six steps in front|press hardest|worth a second reader|what comes next|"
+            r"controls to run next|possible next use|next steps\b|next target|>next step\b|<dt>next</dt>", re.I)
+        for relative in sorted(files):
+            source = (self.root / relative).read_text(encoding="utf-8")
+            found = forbidden.search(source)
+            self.check(not found, f"{relative}: public task prompt {found and found[0]!r}")
+        self.counts["readers_and_templates_checked_for_prompts"] = len(files)
 
     def structured_html(self):
         totals = Counter()
@@ -1148,6 +1212,7 @@ class Verifier:
         if not sources_only and catalog:
             self.catalog_html(catalog)
             self.structured_html()
+            self.editorial_prompts()
             self.interactive_examples()
             self.proof_disclosures()
             self.translations()

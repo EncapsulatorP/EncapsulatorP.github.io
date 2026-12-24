@@ -1,6 +1,4 @@
-# Goldbach p + q roadmap (next steps)
-
-Shown on the site as "Next steps". Added 11 Nov 2026.
+# Prime-pair coefficient identities
 
 ## Shared structure: reflection versus translation
 
@@ -14,22 +12,15 @@ Let a(n) = 1 if n is prime, else 0, and P_X(z) = Σ_{p ≤ X, p prime} z^p.
 G(N) counts ordered pairs. In the centre/half-gap coordinates of Treasure 002,
 Goldbach fixes m and twins fix d = 1.
 
-## Steps
+## Möbius inversion and the open bound
 
-1. **Lean (exact).** Formalize the two coefficient identities.
-2. **Lean (exact).** Formalize Λ(n) = Σ_{d|n} μ(d) log(n/d) and the expansion of
-   R(N) = Σ_{n=1}^{N−1} Λ(n) Λ(N−n) into two coupled Möbius sums (d | n, e | N−n).
-   R(N) > 0 alone allows prime-power representations; these must be removed.
-3. **Research (open).** G(N) = A(N) + E(N) with A(N) > |E(N)| for all sufficiently
-   large even N, then finite verification below the threshold. Cancellation in the
-   single sum Σ_{n≤x} μ(n) (the Mertens side) does not give the coupled cancellation
-   needed here; sieve methods meet the parity obstruction.
-4. **Our tools (proposal).** Sign-flipping towers as a model of the signed error, to
-   be proved to bound it. Collatz flights for separating approximate balance from
-   exact admissibility. Brun and repunits as comparison sequences. Matching a
-   limiting constant does not establish pair-count positivity.
-5. **Definitions to recover.** "Bernoulli limit" and "trivial inversion theorem" have
-   no pinned definition yet and are not used above.
+The identity Λ(n) = Σ_{d|n} μ(d) log(n/d) expands
+R(N) = Σ_{n=1}^{N−1} Λ(n) Λ(N−n) into two coupled Möbius sums
+(d | n, e | N−n). Positive R(N) alone allows prime-power representations.
+
+An estimate G(N) = A(N) + E(N) with A(N) > |E(N)| would imply
+G(N) > 0 throughout its range. Cancellation in Σ_{n≤x} μ(n) does not imply
+the coupled cancellation needed here. Sieve methods face the parity obstruction.
 
 ## Related notes
 
@@ -39,7 +30,6 @@ section of the site and `Some_playful_boundary_paths_…/notes/boundary_residue_
 
 ## Status
 
-Steps 1–2: exact identities, finite check in `verify_roadmap.py`, Lean pending.
-Step 3: open. Nothing here proves Goldbach, twin primes or RH.
+The identities have finite checks in `verify_roadmap.py`. Lean formalization remains pending. The correlation bound is open. These identities do not prove Goldbach, twin primes or RH.
 
     python3 lemmas/verify_roadmap.py

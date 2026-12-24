@@ -20,10 +20,6 @@ $$
 
 This is a foundations note and a recovery ledger. Its exact statements explain the operations; its unassigned labels record questions to define rather than results to claim.
 
-### One concrete next step
-
-Recover explicit definitions of T₀–T₃ and the intended connecting map. State which structure is preserved before comparing dimensions, dynamics or geometric collapse.
-
 ### Sources and related reading
 
 The following pages give the complete derivation from the stated definitions. The historical collection records the original fragments and argument.
@@ -68,5 +64,3 @@ The first is a standard polynomial factorization. For an odd positive integer n,
 No map linking these cubic roots, the Collatz branches and the logistic quarter-turn was supplied. Their appearance in the same notebook is retained as a proposed research connection, not an equivalence.
 
 > **Unassigned archival labels (open).** T₀, T₁, T₂ and T₃ were supplied without definitions. They remain placeholders. No transition rule, four-layer tower construction or identity among them is inferred.
-
-A useful next recovery is the definition of each T-label and the intended map from the cubic or Collatz expressions to the other constructions. That would turn a remembered association into a question we can check.

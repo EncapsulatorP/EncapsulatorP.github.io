@@ -435,7 +435,7 @@ Because K± is positive, sufficiently small nonzero h retains its sign and decre
 
 <a id="later-connections"></a>
 
-## Later connections and next steps
+## Later connections
 
 *S3–S4 · A proved comparison and a defined geometric model*
 
@@ -453,7 +453,7 @@ The dyadic bound and a separate zeta-tail estimate prove an asymptotic compariso
 
 [Read the later derivation and its proof](https://encapsulatorp.github.io/atlas/proofs/logistic-collapse-vanishing.html)
 
-### S4. Defined geometric model for the next connection
+### S4. A geometric model on the cylinder
 
 **Hypotheses.** Use the displayed cylinder with its product metric and the map Φ below; δ comes from the local attraction proof.
 
@@ -470,13 +470,5 @@ $$
 This explicitly defined model has a proved attraction property. A physical brane interpretation and a full logistic–Hopf conjugacy remain separate open questions.
 
 [Read the later derivation and its proof](https://encapsulatorp.github.io/atlas/proofs/logistic-collapse-vanishing.html)
-
-### Next logical steps
-
-| Target | A concrete completion criterion |
-| --- | --- |
-| **Finite-scale comparison** | Bound the relative error in the dyadic/zeta ratio at finite k, with explicit constants and a stated range. |
-| **Geometric connection** | Define a map from the cylinder model to the intended geometric object, then prove one preserved property or find a counterexample. |
-| **Physical interpretation** | Specify the physical variables and measurable quantity that a brane-collapse interpretation would represent. |
 
 [Continue in the online board and repository connection map](https://encapsulatorp.github.io/treasure-hunt/)

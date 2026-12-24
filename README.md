@@ -16,7 +16,7 @@ Questions worth keeping. Constructions worth exploring. Arguments worth finishin
 
 The atlas brings research conversations into a permanent, searchable collection.
 Its visual entrance leads to working mathematical exhibits, exact structures,
-finite experiments and questions with a concrete next step. Open a thread for
+finite experiments and open questions. Open a thread for
 its definitions, argument, source trail and related ideas.
 
 ## The living treasure rooms
@@ -62,7 +62,7 @@ record where a source was recovered and where a definition or table remains miss
 - [Interactive atlas](https://encapsulatorp.github.io/#atlas): search, family/evidence filters, related threads and three working exhibits.
 - [Complete HTML reading edition](atlas/README.html): every entry, equation and source link. [Markdown source](atlas/README.md).
 - [The Pirate Chest · Orbital Treasures](https://encapsulatorp.github.io/#pirate-chest): Brun crossings, dagger towers and research treasures, connected to the atlas.
-- [Hibernating Lemmas](https://encapsulatorp.github.io/#lemmas): small exact prime-pair identities and their proofs. The [Goldbach roadmap](lemmas/ROADMAP.md) records the next steps.
+- [Hibernating Lemmas](https://encapsulatorp.github.io/#lemmas): small exact prime-pair identities and their proofs. The [prime-pair notes](lemmas/ROADMAP.md) compare reflection and translation.
 - [Goldbach](https://encapsulatorp.github.io/#goldbach), [Collatz](https://encapsulatorp.github.io/#collatz), and [towers](https://encapsulatorp.github.io/#towers): the existing visual exhibits.
 - [Validatron](https://encapsulatorp.github.io/#validatron): the mathematical retrieval and proof-development programme.
 

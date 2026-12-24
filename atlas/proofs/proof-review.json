@@ -27,14 +27,6 @@
         },
         {
           "type": "h",
-          "text": "One concrete next step"
-        },
-        {
-          "type": "p",
-          "text": "Choose one precise extension: a limiting orbit mean, a stronger remainder estimate, a literature comparison for the tower classification, or a fully specified geometric connection."
-        },
-        {
-          "type": "h",
           "text": "Sources and related reading"
         },
         {
@@ -126,14 +118,6 @@
         {
           "type": "p",
           "text": "The written algebra and inequalities supply the proofs. Numerical values and symbolic simplification support the checks; the statements retain their specified domains and hypotheses."
-        },
-        {
-          "type": "h",
-          "text": "Continue with a precise question"
-        },
-        {
-          "type": "p",
-          "text": "For the fractional maps, identify the orbit means or invariant measures to study. For T₀–T₃, recover the definitions. For the geometric interpretation, specify the object, evolution and quantity whose disappearance is proposed."
         },
         {
           "type": "link",
