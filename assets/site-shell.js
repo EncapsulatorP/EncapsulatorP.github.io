@@ -1,10 +1,11 @@
 /* Shared navigation and layout for standalone pages and Atlas rooms. */
 const sections = [
   ['home', 'Home', './'],
-  ['map', 'Map', 'map/'],
-  ['atlas', 'Atlas', '#atlas'],
-  ['treasure', 'Treasure Hunt', 'treasure-hunt/'],
+  ['treasures', 'Treasures', 'treasures/'],
   ['interactive', 'Interactive', 'interactive/'],
+  ['proofs', 'Proofs', 'proofs/'],
+  ['atlas', 'Atlas', '#atlas'],
+  ['map', 'Map', 'map/'],
   ['evidence', 'Evidence', 'evidence/']
 ];
 
@@ -33,7 +34,10 @@ const rooms = [
 function currentLocation(root) {
   const path = location.pathname.slice(root.pathname.length).replace(/index\.html$/, '');
   if (path === 'map/' || path === 'evidence/') return { page: path.slice(0, -1) };
-  if (path.startsWith('treasure-hunt/')) return { page: 'treasure' };
+  if (path === 'treasures/' || path === 'proofs/') return { page: path.slice(0, -1) };
+  // The quest and the duels are treasures to play; every written proof belongs to Proofs.
+  if (path.startsWith('treasure-hunt/')) return { page: path === 'treasure-hunt/' ? 'proofs' : 'treasures' };
+  if (/^atlas\/(proofs\/|proof-review-board|treasure-hunt-guide|dyadic-classification|collatz-mahler)/.test(path)) return { page: 'proofs' };
   if (path.startsWith('planning/')) return { room: 'pirates-plan' };
   if (path.startsWith('atlas/')) return { page: 'atlas' };
   if (path.startsWith('recaman/')) return { room: 'recaman' };
@@ -63,7 +67,7 @@ export async function mountSiteShell(assets) {
 
   const stylesheet = document.createElement('link');
   stylesheet.rel = 'stylesheet';
-  stylesheet.href = new URL('site-shell.css?v=interactive-tab-1', assets);
+  stylesheet.href = new URL('site-shell.css?v=order-1', assets);
   const styled = new Promise(resolve => {
     stylesheet.addEventListener('load', () => resolve(true), { once: true });
     stylesheet.addEventListener('error', () => resolve(false), { once: true });
@@ -147,8 +151,8 @@ export async function mountSiteShell(assets) {
     const links = document.createElement('nav');
     links.setAttribute('aria-label', 'Footer');
     for (const [label, path] of [
-      ['Home', './'], ['Atlas', '#atlas'], ['Reading edition', 'atlas/README.html'],
-      ['Interactive', 'interactive/'], ['Treasure Hunt', 'treasure-hunt/'],
+      ['Home', './'], ['Treasures', 'treasures/'], ['Interactive', 'interactive/'],
+      ['Proofs', 'proofs/'], ['Atlas', '#atlas'], ['Reading edition', 'atlas/README.html'],
       ['Evidence', 'evidence/'], ['Site map', 'map/']
     ]) {
       const a = document.createElement('a');

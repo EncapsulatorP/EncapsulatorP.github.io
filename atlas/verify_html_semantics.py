@@ -1181,17 +1181,17 @@ class Verifier:
             return
         routes = [
             ("Home", ("index.html", "home")),
-            ("Map", ("map/index.html", "")),
+            ("Treasures", ("treasures/index.html", "")),
+            ("Interactive", ("interactive/index.html", "")),
+            ("Proofs", ("proofs/index.html", "")),
             ("Atlas", ("index.html", "atlas")),
-            ("Treasure Hunt", ("treasure-hunt/index.html", "")),
+            ("Map", ("map/index.html", "")),
             ("Evidence", ("evidence/index.html", "")),
         ]
         home_routes = [
-            *routes[:3],
+            *routes[:5],
             ("Grassmannian Moonshine", ("atlas/grassmannian-moonshine.html", "")),
-            routes[3],
-            ("Interactive", ("interactive/index.html", "")),
-            routes[4],
+            *routes[5:],
         ]
         atlas_contents = ("atlas/README.html", "contents")
         proof_board = ("treasure-hunt/index.html", "proof-board")

@@ -11,9 +11,11 @@ ATLAS_CONTENTS = "atlas/README.html#contents"
 # Match both primary navigation controls on the homepage.
 PRIMARY_ROUTES = (
     ("Home", HOME),
-    ("Map", "map/"),
+    ("Treasures", "treasures/"),
+    ("Interactive", "interactive/"),
+    ("Proofs", "proofs/"),
     ("Atlas", "index.html#atlas"),
-    ("Treasure Hunt", "treasure-hunt/"),
+    ("Map", "map/"),
     ("Evidence", "evidence/"),
 )
 
