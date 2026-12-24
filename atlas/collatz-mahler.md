@@ -1,14 +1,88 @@
 # Collatz in two norms
 
-**Exact binary precision for every finite iterate**
+**Exact binary precision for three shortcut maps**
 
 Zolton / EncapsulatorP · Derivation and verification with ChatGPT · 24 December 2026
 
-At three shortcut Collatz steps, a polynomial of degree 23 can match the last four binary digits of every output. Degree 24 gets six. Even if we refit every coefficient, degree 23 cannot guarantee five bits.
+At depth three, six bits require degree 24 for both $3n+1$ and $3n-1$, and degree 28 for $5n+1$. The last step alone determines which degree law applies.
+
+## Three shortcut maps
+
+Each step sends even $n$ to $n/2$. For odd $n$ we use one of the three formulas below. Write $q=2^r$ for $r\ge1$. The quantity $D_b$ is the **minimum degree** among all polynomials with integer binomial coordinates that match the iterate on every nonnegative input modulo $2^b$, with $b\ge1$.
+
+| Odd step | Minimum degree | Six bits at depth 3 |
+|:---------|:---------------|:------------------:|
+| $(3n+1)/2$ | $q\lceil b/2\rceil$ | 24 |
+| $(3n-1)/2$ | $q\lceil b/2\rceil$ | 24 |
+| $(5n+1)/2$ | $(q/2)(b+1)$ | 28 |
+
+At five bits all three need degree 24 at depth three. For every odd $b$, the minimum degrees agree. For every even $b$, the $5n+1$ map costs $q/2$ extra degrees. The difference comes from the sum of the two branch multipliers in the last step. Reversing the sign of the constant leaves that sum unchanged.
+
+## Dyadic classification
+
+More generally, let $F$ be integer-valued and affine on each class modulo $q$. This means
+
+$$F(i+qt)=u_i+s_i t,\qquad 0\le i<q,\quad t\in\mathbb Z.$$
+
+Assume at least one $s_i$ is odd. Then **the minimum degrees modulo two and four determine them all**.
+
+$$D_{b+2}(F)=D_b(F)+q,\qquad b\ge1.$$
+
+The odd increment matters. For $F(x)=x$ and $q=2$ both increments are even and $D_b=1$ for every positive $b$.
+
+To find the two initial degrees, put $h=q/2$. Let $E$ shift the input by one and define $\Delta=E-I$ and $B=E^h$. Form the weighted sum
+
+$$C(x)=F(x)+2F(x+h)+F(x+q).$$
+
+For $j=1,2$ let $e_j$ be the greatest order at which the forward difference of $C$ is nonzero as a function modulo $2^j$. To find $e_j$, take the largest $k<q$ with $\Delta^k C(0)\not\equiv0\pmod{2^j}$. This needs only $C(0),\ldots,C(q-1)$. Then $0\le e_1\le e_2<q$ and for every $m\ge1$,
+
+$$D_{2m-1}(F)=mq+e_1,\qquad D_{2m}(F)=mq+e_2.$$
+
+### Why two initial degrees suffice
+
+Set $A=\Delta^q$ and write $I$ for the identity. All these operators commute. The two quotients
+
+$$R=\frac{A-(B+I)^2}{4},\qquad V=\frac{A-(B-I)^2}{4}$$
+
+have integer coefficients in $E$. Indeed, $\Delta^h\equiv B+I\equiv B-I\pmod2$, so both factors in each difference of squares are even. Also $R(1)=-1$ and $V(1)=0$, where evaluation at one describes the action on constants.
+
+Since $C=(B+I)^2F$, the affine condition gives $(B-I)^2C=(E^q-I)^2F=0$. Hence $AC=4VC$ and $\Delta^q C\equiv0\pmod4$. Modulo two, $C$ equals the stride increment, which is odd somewhere. This proves that $e_1,e_2$ exist and are below $q$. Newton inversion lets us read them off from the difference table starting at zero.
+
+Factor $A^m-(4R)^m$ and use $(A-4R)F=C$. Since $A^i C=4^i V^i C$, this gives
+
+$$A^mF=4^mR^mF+4^{m-1}Q_m C,$$
+
+$$Q_m=\sum_{i=0}^{m-1}R^{m-1-i}V^i,\qquad Q_m(1)=(-1)^{m-1}.$$
+
+Reduce modulo $4^{m-1}2^j$. The first term disappears. The difference $\Delta^{e_j}C$ is a nonzero constant modulo $2^j$, because its next difference vanishes. The operator $Q_m$ multiplies that constant by a sign. At every integer $x$ we obtain
+
+$$\Delta^{mq+e_j}F(x)\equiv(-4)^{m-1}\Delta^{e_j}C(0)\pmod{2^{2m-2+j}}.$$
+
+The next difference vanishes at this precision. Thus the last surviving order is exactly $mq+e_j$. Newton inversion gives the upper bound. The difference at that order rules out every smaller degree.
+
+### Every pair of indices occurs
+
+Choose any $0\le u\le v<q$. Take $H(x)=\binom{x}{u}$, adding $2\binom{x}{v}$ if $v>u$. Set all the intercepts $u_i$ to zero. For $0\le i<h$ set $s_i=H(i)$, then set $s_i=H(i)-2s_{i-h}$ for $h\le i<q$. These choices give $C(i)=H(i)$ on the first $q$ inputs. Since $H(u)=1$, some stride is odd. Both $C$ and $H$ have zero $q$th difference modulo four, so they agree modulo four everywhere. Their two indices are exactly $u,v$.
+
+For example, when $q=4$ and $(u,v)=(1,3)$, the increments are $0,1,2,3$. The first four minimum degrees are $5,7,9,11$. This example uses both even and odd increments.
+
+### How the last step picks the formula
+
+Write $F=U\circ G$, where $G$ is the prefix of $r-1$ steps. Allow each step to use $(un+a)/2$ on even inputs and $(vn+c)/2$ on odd inputs, with $u,v,c$ odd and $a$ even. The parameters may change at each step. Use $u,v,a,c$ for the final step.
+
+A displacement $2t$ becomes $ut$ or $vt$. Starting from the identity, induction shows that $G(x),G(x+h),G(x+2h)$ are in arithmetic progression with odd spacing. Their parities therefore alternate. Applying $U$ and summing with weights $1,2,1$ gives
+
+$$C=(u+v)BG+a+c.$$
+
+Thus $e_1=0$. If $u+v\equiv0\pmod4$, then $C$ is constant and odd modulo four, so $e_2=0$. If $u+v\equiv2\pmod4$, then $\Delta^hG\equiv(E^h-I)G\equiv1\pmod2$. Consequently $\Delta^h C\equiv2\pmod4$ and its next difference vanishes modulo four, so $e_2=h$.
+
+The three shortcut maps have $u=1$ and $a=0$. Both signs of $3n\pm1$ give $u+v=4$, while $5n+1$ gives $u+v=6$. The signs still matter for the differences. At depth three and six bits, the final nonzero differences for $3n+1$, $3n-1$ and $5n+1$ have remainders **16, 48 and 32** modulo 64, at orders 24, 24 and 28 respectively.
+
+**Scope and priority.** The [draft research paper](./dyadic-classification.pdf) gives the general classification, an independent derivation from Sun and Wan’s congruences, and the sharp upper bound when all increments are allowed. Mathematical priority remains provisional. These formulas concern fixed-depth approximation only. They give no bound on stopping times and no conclusion about orbit convergence.
 
 ## What the degree buys
 
-We use the **shortcut map** $T(2u)=u$ and $T(2u+1)=3u+2$. An odd step already includes a division by two. The [integer-spine entry](entries/collatz-integer-spine.html) uses the unaccelerated rule instead. Fix a depth $r\ge1$ and put $F_r=T^{\circ r}$, $F_0(x)=x$, $q=2^r$.
+For the remaining sections we specialize to the **shortcut map** $T(2u)=u$ and $T(2u+1)=3u+2$. An odd step already includes a division by two. The [integer-spine entry](entries/collatz-integer-spine.html) uses the unaccelerated rule instead. Fix a depth $r\ge1$ and put $F_r=T^{\circ r}$, $F_0(x)=x$, $q=2^r$.
 
 A forward difference is $\Delta f(x)=f(x+1)-f(x)$. The Newton polynomial uses the first $N+1$ entries of the difference table, starting at order zero.
 
@@ -142,13 +216,19 @@ The direct series detects the depth in its pole at 1. The normalized coefficient
 
 ## Evidence and scope
 
-**Lean 4.24.0** checks the one-step formula and magnitudes, both shift recurrences, the coefficient recurrence, all-depth divisibility and equality, Newton reconstruction, optimal degree on nonnegative integers and failure of the raw complex term test. The 23 public declarations were replayed with warnings as errors and only the standard axioms `propext`, `Classical.choice` and `Quot.sound` allowed.
+**Original $3n+1$ proof.** Lean 4.24.0 checks the one-step formula and magnitudes, both shift recurrences, the coefficient recurrence, all-depth divisibility and equality, Newton reconstruction, optimal degree on nonnegative integers and failure of the raw complex term test. The 23 public declarations were replayed with warnings as errors and only the standard axioms `propext`, `Classical.choice` and `Quot.sound` allowed.
+
+**Broader classification.** The argument above is a written proof. The 23-declaration certificate applies to the original $3n+1$ result. The calculator evaluates finite examples with exact integer arithmetic.
 
 **Written proofs** cover the extension to $\mathbb Z_2$, Taylor generating functions, the sharper fixed-depth asymptotic and both meromorphic continuations. The fixed-depth asymptotic is not uniform as the depth increases. We make no claim of mathematical priority, orbit convergence or a zero-based inversion formula. An ordinary zero of a holomorphic transform does not supply a pole for contour inversion.
 
 **Reproduction.** Run `lake env lean -DwarningAsError=true CollatzMahler.lean` with Lean 4.24.0 and Mathlib commit `f897ebcf72cd16f89ab4577d0c826cd14afaafc7`. The proof uses the shortcut rule throughout.
 
 - [Standalone Lean source](CollatzMahler.lean)
+- [Sun and Wan, Lucas-type congruences for cyclotomic ψ-coefficients, Theorems 1.1, 1.2 and 1.5](https://arxiv.org/pdf/math/0512012)
+- [Memić and Peco, Some properties of Mahler coefficients of the 2-adic shift, Theorems 2.5 and 2.8](https://doi.org/10.4064/ba211118-31-3)
+- [Lagarias, The 3x+1 problem, an annotated bibliography, entry 131 on Müller’s one-step expansion](https://arxiv.org/pdf/math/0309224)
+- [Bernstein and Lagarias, The 3x + 1 conjugacy map](https://doi.org/10.4153/CJM-1996-060-x)
 - [Keith Conrad, Mahler expansions, especially Theorem 4.1](https://kconrad.math.uconn.edu/blurbs/gradnumthy/mahlerexpansions.pdf)
 - [NIST DLMF §25.11, Hurwitz zeta function](https://dlmf.nist.gov/25.11)
 - [NIST DLMF §25.2, Riemann zeta function](https://dlmf.nist.gov/25.2)
