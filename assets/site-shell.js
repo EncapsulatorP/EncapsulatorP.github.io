@@ -18,7 +18,7 @@ const rooms = [
     ['cabinet', 'Curious Cabinet', '#cabinet'],
     ['recaman', 'Recamán', 'recaman/'],
     ['interactive', 'Interactive exhibits', 'interactive/'],
-    ['research-films', 'Math films', '#research-films'],
+    ['research-films', 'Zeta and Catalan', '#research-films'],
     ['xo2-atlantis', 'XO₂ Atlantis', '#xo2-atlantis'],
     ['research-notes', 'Research notes', '#research-notes'],
     ['research-paths', 'Open questions', '#research-paths']

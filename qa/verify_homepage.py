@@ -21,10 +21,20 @@ assert len(ids) == len(set(ids)), "duplicate IDs can send readers to the wrong r
 
 home = rooms["home"]
 assert home.find(tag="h1")[0].text().strip() == "Pirates in Motion"
-assert home.find(attr="id", value="jump-step")
+assert not home.find(attr="id", value="jump-step")
+assert "assets/pirates-in-motion.js" not in source
+banquet = home.find(tag="a", attr="href", value="interactive/?topic=banquet-after-conquest")
+assert len(banquet) == 1
+still = banquet[0].find(tag="img")[0].attrs
+assert still["alt"] and (ROOT / still["src"]).is_file()
+registry = (ROOT / "assets/interactive-space.js").read_text(encoding="utf-8")
+for topic in ("banquet-after-conquest", "riemann-hypersphere"):
+    assert f"id: '{topic}'" in registry and (ROOT / "interactive" / (topic + ".html")).is_file()
+shell = (ROOT / "assets/site-shell.js").read_text(encoding="utf-8")
+assert not re.search(r"math[ -]films", source + shell + str(HOME_ROOMS), re.I)
 links = [a.attrs["href"] for a in home.find(tag="a", attr="href")]
 assert links[0] == "interactive/" and "proofs/" in links
-assert {"recaman/", "#goldbach", "#towers", "#tr-collatz-flight", "#site-map"} <= set(links)
+assert {"interactive/?topic=riemann-hypersphere", "#goldbach", "#towers", "#tr-collatz-flight", "#site-map"} <= set(links)
 assert len(home_twelve()) == 12
 assert not rooms["exact-results"].find(attr="id", value="flagships")
 
@@ -43,5 +53,5 @@ for href in links + [h for _, h, _ in HOME_ROOMS]:
     if href.startswith("#"):
         assert aliases.get(href[1:]) in rooms, href
     else:
-        assert (ROOT / href).exists(), href
+        assert (ROOT / href.partition("?")[0]).exists(), href
 print("Homepage, navigation, search rooms and exact-results source passed.")
