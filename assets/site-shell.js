@@ -11,12 +11,17 @@ const sections = [
 
 const rooms = [
   ['Explore the mathematics', [
+    ['site-map', 'Search the site', '#site-map'],
     ['goldbach', 'Goldbach', '#goldbach'],
     ['collatz', 'Collatz', '#collatz'],
     ['towers', 'Towers', '#towers'],
     ['cabinet', 'Curious Cabinet', '#cabinet'],
     ['recaman', 'Recamán', 'recaman/'],
-    ['interactive', 'Interactive exhibits', 'interactive/']
+    ['interactive', 'Interactive exhibits', 'interactive/'],
+    ['research-films', 'Math films', '#research-films'],
+    ['xo2-atlantis', 'XO₂ Atlantis', '#xo2-atlantis'],
+    ['research-notes', 'Research notes', '#research-notes'],
+    ['research-paths', 'Open questions', '#research-paths']
   ]],
   ['Read and follow the work', [
     ['atlas-contents', 'Atlas contents', 'atlas/README.html#contents'],
@@ -49,6 +54,8 @@ function currentLocation(root) {
   }
   const active = document.querySelector('main > .page.on')?.dataset.page;
   if (!active || active === 'home' || active === 'atlas') return { page: active || 'home' };
+  if (active === 'home-proofs') return { page: 'proofs' };
+  if (active === 'exact-results' || active === 'flagships') return { page: 'treasures' };
   return { room: active };
 }
 
@@ -67,7 +74,7 @@ export async function mountSiteShell(assets) {
 
   const stylesheet = document.createElement('link');
   stylesheet.rel = 'stylesheet';
-  stylesheet.href = new URL('site-shell.css?v=order-1', assets);
+  stylesheet.href = new URL('site-shell.css?v=motion-1', assets);
   const styled = new Promise(resolve => {
     stylesheet.addEventListener('load', () => resolve(true), { once: true });
     stylesheet.addEventListener('error', () => resolve(false), { once: true });

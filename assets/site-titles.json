@@ -106,9 +106,39 @@
  },
  "rooms": [
   {
+   "title": "Pirates in Motion",
+   "path": "/#home",
+   "note": "Recamán sequence and interactive mathematics"
+  },
+  {
+   "title": "Math films",
+   "path": "/#research-films",
+   "note": "Zeta branching, Catalan and the interactive exhibits"
+  },
+  {
+   "title": "Project results",
+   "path": "/#flagships",
+   "note": "Reproducible checks for towers, Goldbach, prime indices and Recamán"
+  },
+  {
+   "title": "Research notes",
+   "path": "/#research-notes",
+   "note": "Coordinate primer, identities, asymptotics and kernels"
+  },
+  {
+   "title": "XO₂ Atlantis",
+   "path": "/#xo2-atlantis",
+   "note": "XO2, Goldbach, Catalan and zeta"
+  },
+  {
+   "title": "Open questions",
+   "path": "/#research-paths",
+   "note": "Counterexamples and finite experiments"
+  },
+  {
    "title": "Research atlas",
    "path": "/#atlas",
-   "note": "The orbital entrance to all 46 entries"
+   "note": "The orbital entrance to the research entries"
   },
   {
    "title": "Goldbach observatory",

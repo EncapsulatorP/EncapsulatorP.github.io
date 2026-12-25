@@ -260,7 +260,10 @@
     }
     function updateTitle() {
       var active = PLAN_ROUTES.includes((location.hash || '').replace(/^#/, '').split('?')[0]);
-      document.title = active ? (data.title || 'Research map and repository index') + ' — EncapsulatorP' : oldTitle;
+      var planTitle = (data.title || 'Research map and repository index') + ' — EncapsulatorP';
+      // The index router may already have set the destination room's title.
+      if (active) document.title = planTitle;
+      else if (document.title === planTitle) document.title = oldTitle;
     }
     function scrollTo(id, focus) {
       var target = get(id); if (!target) return;
