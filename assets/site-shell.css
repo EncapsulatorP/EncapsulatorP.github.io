@@ -191,7 +191,8 @@
   }
 }
 
-@media (max-width: 780px) {
+/* Reserve the full width of the wordmark, seven tabs and Rooms. */
+@media (max-width: 960px) {
   .site-shell-inner { position: relative; grid-template-columns: minmax(0, 1fr) 79px; gap: 5px 10px; padding-block: 7px; }
   .site-shell-tabs {
     grid-row: 2;
@@ -207,6 +208,16 @@
   }
   .site-shell-room-panel a { min-height: 38px; }
   .site-shell-tabs a { padding-inline: 3px; font-size: clamp(10px, 2.7vw, 12px); min-height: 36px; white-space: normal; text-align: center; }
+}
+
+@media (max-width: 445px) {
+  .site-shell-tabs { display: flex; flex-wrap: wrap; }
+  .site-shell-tabs a {
+    flex: 1 1 22%;
+    padding-inline: 0;
+    font-size: clamp(11px, 3vw, 12px);
+    min-height: 35px;
+  }
 }
 
 @media print {
