@@ -48,7 +48,7 @@ body:has([data-page="home"].on) { background: #fff; }
   font: 400 clamp(17px,1.5vw,19px)/1.52 var(--atlas-sans);
   text-wrap: pretty;
 }
-.voyage-actions, .voyage-actions :is(a,button), .voyage-row, .voyage-row a, .jump-chart figcaption {
+.voyage-actions, .voyage-actions :is(a,button), .voyage-row, .voyage-row a {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -69,49 +69,20 @@ body:has([data-page="home"].on) { background: #fff; }
 .voyage-actions button { cursor: pointer; background: none; padding: 0; border: 0; }
 .voyage-start > span:last-child { font-size: 20px; line-height: 1; }
 .voyage-actions a.voyage-start:hover { background: #173885; }
-.voyage-row a:hover, .voyage-actions button:hover, .jump-chart a:hover,
+.voyage-row a:hover, .voyage-actions button:hover, .banquet-preview:hover > span,
 .voyage-shelves li a:hover { text-decoration: underline; text-underline-offset: .2em; }
-.jump-chart { margin: 0; min-width: 0; }
-.jump-chart figcaption { justify-content: space-between; margin-bottom: 12px; flex-wrap: wrap; }
-.jump-chart a { font: 600 17px/1.3 var(--atlas-sans); color: var(--ink); text-decoration: none; }
-.jump-chart a span { color: var(--blue); }
-.jump-chart output { font: 500 15px/1.4 ui-monospace, monospace; color: var(--blue); }
-.jump-plot { display: none; width: 100%; height: auto; }
-.js .jump-plot { display: block; }
-.js .jump-chart:not(.ready) .jump-plot { visibility: hidden; margin-bottom: 52px; }
-.jump-plot .latest-jump { stroke: #ed8200; stroke-width: 4; }
-.jump-controls {
+.banquet-preview {
   display: grid;
-  grid-template-columns: 44px auto minmax(0,1fr) 44px;
-  align-items: center;
-  gap: 12px;
-  margin-top: 8px;
-}
-.jump-controls button {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 1px solid #ccd6ed;
-  border-radius: 50%;
-  background: #fff;
+  justify-items: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 450px;
+  margin: auto;
   color: var(--blue);
-  cursor: pointer;
+  text-decoration: none;
+  font: 600 16px/1.4 var(--atlas-sans);
 }
-.jump-controls button:hover { background: #e8edfc; }
-#jump-play { background: #1d2b50; color: white; border-color: transparent; }
-#jump-play:hover { background: var(--blue); }
-.jump-controls input { width: 100%; min-width: 0; height: 36px; margin: 0; cursor: pointer; accent-color: var(--blue); }
-.jump-controls label { font: 500 14px/1.4 var(--atlas-sans); white-space: nowrap; }
-#jump-count { display: inline-block; width: 2ch; font-variant-numeric: tabular-nums; }
-#main-content .jump-chart #jump-rule {
-  margin: 10px 0 0;
-  font: 400 14px/1.5 var(--atlas-sans);
-  max-width: none;
-  color: var(--soft);
-  text-wrap: pretty;
-}
+.banquet-preview img { display: block; width: 100%; height: auto; }
 .voyage-picks { padding-block: 32px 40px; }
 .voyage-row { justify-content: space-between; gap: 0 12px; flex-wrap: wrap; margin-bottom: 16px; }
 .voyage-row h2 {
@@ -193,8 +164,6 @@ body:has([data-page="home"].on) { background: #fff; }
   #main-content .voyage .voyage-label { margin-bottom: 10px; font-size: 11px; }
   #main-content .voyage .voyage-deck { max-width: 56ch; margin: 16px 0 18px; }
   #main-content .voyage.hero { padding-block: 24px; }
-  .jump-chart { width: 100%; max-width: 560px; margin-inline: auto; }
-  .jump-controls { gap: 9px; }
   .course-grid, .page[data-page="flagships"] .fl-grid { grid-template-columns: minmax(0,1fr); }
   .course { display: grid; grid-template-columns: 34% 1fr; grid-template-rows: auto 1fr; padding: 0; }
   .course-art { grid-row: span 2; height: 100%; }
@@ -206,10 +175,6 @@ body:has([data-page="home"].on) { background: #fff; }
 @media (max-width: 540px) {
   #main-content .voyage h1 { font-size: clamp(54px,15vw,68px); }
   #main-content .voyage h1 em { color: #6c46c4; display: block; }
-  .jump-chart a { font-size: 15px; }
-  #jump-ticks { font-size: 21px; }
-  .jump-chart output { font-size: 13px; }
-  .jump-chart figcaption { gap: 4px 8px; margin-bottom: 6px; }
   .voyage-row h2 { font-size: 25px; }
   .voyage-row a { font-size: 13px; }
   .voyage-shelves li a { font-size: 14px; }

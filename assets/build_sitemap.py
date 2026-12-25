@@ -19,8 +19,8 @@ EXCLUDE_FILES = {"404.html", "paper-atlas-preview.html", "reading-room-preview.h
 
 # Rooms that live on the home page as hash routes.
 HOME_ROOMS = [
-    ("Pirates in Motion", "#home", "Recamán sequence and interactive mathematics"),
-    ("Math films", "#research-films", "Zeta branching, Catalan and the interactive exhibits"),
+    ("Pirates in Motion", "#home", "The Banquet after Conquest, Collatz dinner sphere and interactive mathematics"),
+    ("Zeta and Catalan", "#research-films", "Zeta branching, Catalan and the interactive exhibits"),
     ("Project results", "#flagships", "Reproducible checks for towers, Goldbach, prime indices and Recamán"),
     ("Research notes", "#research-notes", "Coordinate primer, identities, asymptotics and kernels"),
     ("XO₂ Atlantis", "#xo2-atlantis", "XO2, Goldbach, Catalan and zeta"),

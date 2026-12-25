@@ -15,16 +15,15 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><meta property="og:image" content="https://encapsulatorp.com/assets/logo-encapsulatorp-512.png">
 <link rel="stylesheet" href="assets/home.css?v=featured-1">
 <link rel="stylesheet" href="assets/home-films.css?v=chambers-1">
-<meta name="description" content="Trace Recamán’s sequence, find Goldbach pairs and try Collatz flights. Explore interactive mathematics, open questions and proofs from EncapsulatorP.">
-<script src="assets/pq-wordmark.js?v=motion-1" defer></script>
+<meta name="description" content="Explore the Collatz dinner sphere, Goldbach pairs and alternating towers. Find interactive mathematics, open questions and proofs from EncapsulatorP.">
+<script src="assets/pq-wordmark.js?v=motion-2" defer></script>
 <link rel="stylesheet" href="assets/site-directory.css?v=titles-1">
 <link rel="stylesheet" href="assets/plan-colour.css?v=1">
 <script src="assets/site-directory.js?v=order-1" defer></script>
 <link rel="stylesheet" href="assets/route-colour.css?v=1">
 <style>.ep-quest-morph{margin:12px auto;max-width:680px;padding:8px 12px;border-radius:14px;background:#142139;color:#f6f5ff;border:1px solid #8054b5;text-align:center}.ep-quest-morph summary{cursor:pointer;font:600 12px/1.5 system-ui,sans-serif;color:#c5bbff;letter-spacing:.05em}.ep-quest-morph picture{display:block;margin:6px auto}.ep-quest-morph img{display:block;max-width:100%;width:auto;max-height:clamp(70px,18vh,160px);object-fit:contain;margin:auto}.ep-quest-morph p{font:500 11px/1.4 system-ui,sans-serif;color:#e6eaff;margin:4px auto}.ep-quest-morph a{color:#c5bbff;text-decoration:underline}.ep-quest-morph summary:focus-visible,.ep-quest-morph a:focus-visible{outline:2px solid #ffe14d;outline-offset:2px}@media(prefers-reduced-motion:reduce){.ep-quest-morph img{max-height:52px}}</style>
 <link rel="stylesheet" href="assets/chart-theme.css?v=chart-3">
-<link rel="stylesheet" href="assets/pirates-in-motion.css?v=1">
-<script src="assets/pirates-in-motion.js?v=1" defer></script>
+<link rel="stylesheet" href="assets/pirates-in-motion.css?v=2">
 </head>
 <body>
 
@@ -45,51 +44,17 @@
           Experimental mathematics
         </p>
         <h1>Pirates <em>in Motion</em></h1>
-        <p class="voyage-deck">How far can a simple rule take you? Trace a sequence, find prime pairs or watch a power tower settle.</p>
+        <p class="voyage-deck">Every number from 2 to 512 takes a seat at the banquet. Follow the Collatz rule to see which one arrives last.</p>
         <div class="voyage-actions">
           <a class="voyage-start" href="interactive/"><span><span class="voyage-verb">Explore </span>experiments</span> <span aria-hidden="true">→</span></a>
           <button type="button" data-open-pirate-map hidden><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17m6-14v17"/></svg>Pirate map</button>
         </div>
       </div>
-      <figure class="jump-chart" aria-labelledby="jump-name">
-        <figcaption>
-          <a id="jump-name" href="recaman/">Recamán’s sequence <span aria-hidden="true">↗</span></a>
-          <output aria-live="off" id="jump-equation" for="jump-step"></output>
-        </figcaption>
-        <svg class="jump-plot" viewBox="0 0 600 320" role="img" aria-labelledby="jump-description">
-          <title id="jump-description">Arcs connect successive positions in Recamán’s sequence.</title>
-          <defs>
-            <pattern id="jump-grid" width="24" height="24" x="24" y="16" patternUnits="userSpaceOnUse">
-              <path d="M24 0H0V24" fill="none" stroke="#dde5f5" stroke-width="1"/>
-            </pattern>
-            <linearGradient id="jump-ink" x1="0" x2="1" y1="0" y2=".2" gradientUnits="objectBoundingBox">
-              <stop stop-color="#1745a8"/><stop offset="1" stop-color="#7746ce"/>
-            </linearGradient>
-          </defs>
-          <rect width="600" height="320" fill="url(#jump-grid)"/>
-          <path d="M8 160H592m-6-5 6 5-6 5" stroke="#8695b6" fill="none"/>
-          <g id="jump-arcs" fill="none" stroke="url(#jump-ink)" stroke-width="2" stroke-linecap="round"></g>
-          <g aria-hidden="true" id="jump-ticks" fill="#435579" stroke="white" stroke-width="5" paint-order="stroke" font-family="ui-monospace, monospace" font-size="14"></g>
-          <g id="jump-ship" aria-hidden="true" visibility="hidden">
-            <path d="M-20 -11Q0 -8 21 -13L13 -3H-12Z" fill="#172345" stroke="white" stroke-width="2" stroke-linejoin="round"/>
-            <path d="M-3 -11V-46" stroke="#172345" stroke-width="2.5"/>
-            <path d="M-1 -41 14 -38 0 -34Z" fill="#e57600"/>
-            <path d="M0 -34 15 -16 -1 -14ZM-6 -31Q-17 -24 -16 -15L-6 -14Z" fill="#ffbf24" stroke="#182548" stroke-width="1.7" stroke-linejoin="round"/>
-            <circle cy="0" r="5" fill="#ffae00" stroke="#182548" stroke-width="2.5"/>
-          </g>
-        </svg>
-        <div class="jump-controls" hidden>
-          <button type="button" id="jump-play" aria-label="Play sequence" title="Play sequence">
-            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="currentColor"><path d="M5 2 18 10 5 18Z"/></svg>
-          </button>
-          <label for="jump-step">Step <b aria-hidden="true" id="jump-count">58</b></label>
-          <input id="jump-step" type="range" min="1" max="64" value="58" aria-describedby="jump-rule">
-          <button type="button" id="jump-reset" aria-label="Restart at step one" title="Restart at step one">
-            <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg>
-          </button>
-        </div>
-        <p id="jump-rule">Start at 0. Jump back by the step number. If you’d go below 0 or revisit a number, jump forward instead.</p>
-      </figure>
+      <a class="banquet-preview" href="interactive/?topic=banquet-after-conquest">
+        <img src="assets/banquet-sphere.webp" width="900" height="772" fetchpriority="high"
+             alt="Collatz paths on the dinner sphere at step 46, with the table marked by blue rings.">
+        <span>The Banquet after Conquest <span aria-hidden="true">↗</span></span>
+      </a>
     </div>
   </header>
 
@@ -143,7 +108,7 @@
     <section aria-labelledby="research-title">
       <div class="voyage-row"><h2 id="research-title">Research log</h2><a href="#atlas">Full atlas →</a></div>
       <ul class="voyage-log">
-        <li><a href="atlas/entries/recaman-finite-gaps.html">Where does Recamán leave gaps?<small>Finite experiment</small></a></li>
+        <li><a href="interactive/?topic=riemann-hypersphere">Riemann hypersphere<small>Interactive 15</small></a></li>
         <li><a href="atlas/proofs/mixed-tower-criterion.html">When do mixed towers converge?<small>Checked in Lean</small></a></li>
         <li><a href="atlas/proofs/alternating-towers.html">Why are there two phases?<small>Written proof</small></a></li>
       </ul>
@@ -151,7 +116,7 @@
     <section aria-labelledby="chest-title">
       <div class="voyage-row"><h2 id="chest-title">Pirate chest</h2><a href="#pirate-chest">Open chest →</a></div>
       <ul class="voyage-links">
-        <li><a href="#research-films">Math films</a></li>
+        <li><a href="#research-films">Zeta and Catalan</a></li>
         <li><a href="#xo2-atlantis">XO₂ Atlantis</a></li>
         <li><a href="#exact-results">Exact results</a></li>
         <li><a href="#research-notes">Research notes</a></li>
@@ -1661,7 +1626,7 @@ new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&auto&&!playing&
 (function(){
 var sectionTitles = {
  'home': 'Pirates in Motion', 'exact-results': 'Exact results', 'flagships': 'Project results',
- 'research-films': 'Math films', 'home-proofs': 'Selected proofs', 'site-map': 'Search the site',
+ 'research-films': 'Zeta and Catalan', 'home-proofs': 'Selected proofs', 'site-map': 'Search the site',
  'research-notes': 'Research notes', 'xo2-atlantis': 'XO₂ Atlantis', 'research-paths': 'Open questions',
  'atlas': 'Research atlas', 'goldbach': 'Goldbach’s pairs', 'collatz': 'Collatz flights',
  'towers': 'Alternating towers', 'buried-chat-stories': 'Pirate chest',
