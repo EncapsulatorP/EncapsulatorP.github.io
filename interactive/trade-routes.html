@@ -5,32 +5,83 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <title>The Tessellated Trade Routes · folding the treasure maps · EncapsulatorP</title>
-  <meta name="description" content="Every shape met in the interactive views is a square treasure map with a gluing pattern. A Hilbert route tiles the map; fold it into a Fermat surface, torus, Klein bottle, Möbius band, drum, spinning top, Collatz dinner top or Burgers funnel, and find which of the eight flips closes the route into a round trip.">
+  <meta name="description" content="Fold a Hilbert route onto nine shapes or follow a Morton Z curve across twin Hopf suns. Trade horizontal and vertical energy with a Teichmüller stretch.">
   <link rel="icon" href="../assets/favicon-32.png">
   <link rel="stylesheet" href="shared.css?v=fit-1">
   <link rel="stylesheet" href="riemann-optative.css?v=oc-2">
-  <script src="trade-routes.js?v=tr-6" defer></script>
+  <link rel="stylesheet" href="hopf-suns.css?v=1">
+  <script src="carry-drift-math.js" defer></script>
+  <script src="trade-routes.js?v=tr-7" defer></script>
 </head>
 <body>
 <main class="ix-exhibit oc-exhibit">
-  <header class="ix-header"><div><p class="ix-kicker">Interactive · 17 · Hilbert routes × gluing patterns</p><h1>The Tessellated Trade Routes</h1><p>Each shape found in the interactive views is one square treasure map with a rule for how its edges meet. A Hilbert route visits every cell of the map once. Fold the map and the four corner ports slide together and hide; pick one of the eight flips of the route and see whether the ship comes home.</p></div><div class="ix-signature">Zolton · Claude<small>Concept by Zolton · ports from views 2 to 16<br>Exact tilings · chosen placements</small></div></header>
+  <header class="ix-header"><div><p class="ix-kicker">Interactive · 17 · Hilbert routes × Hopf suns</p><h1>The Tessellated Trade Routes</h1><p>Fold a Hilbert route to bring the ship home, or choose Hopf suns and sail a Z curve. Can you balance the two suns without changing the area of the map?</p></div><div class="ix-signature">Zolton · Claude<small>Concept by Zolton · ports from views 2 to 16<br>Exact tilings · chosen placements</small></div></header>
   <div class="oc-lab" id="tr-lab">
     <section class="oc-stage">
       <div class="oc-toolbar">
+        <div class="oc-group route-modes" role="group" aria-label="Kind of route"><span class="cap">Routes</span>
+          <button type="button" data-mode="hilbert" class="chip on">Hilbert, on a shape</button><button type="button" data-mode="unit" class="chip" title="Erdős unit distances">One day’s sail</button>
+          <button type="button" data-mode="hopf" class="chip">Hopf suns</button>
+        </div>
+        <button class="chip" type="button" id="sunSail">Sail</button>
         <div class="oc-group" role="group" aria-label="Shape" id="portPills"></div>
-        <div class="oc-group" role="group" aria-label="Kind of route"><span class="cap">Routes</span>
-          <button type="button" data-mode="hilbert" class="chip on">Hilbert, on a shape</button><button type="button" data-mode="unit" class="chip" title="Erdős unit distances">One day’s sail</button></div>
-        <div class="oc-group" role="group" aria-label="View">
+        <div class="oc-group" id="foldTools" role="group" aria-label="View">
           <button type="button" id="btnPlay" class="chip on">❚❚ Sailing</button><button type="button" id="btnAuto" class="chip on" title="Fold and unfold on a loop">Fold loop</button>
           <button type="button" id="btnPorts" class="chip on" title="The four corners of the map">Ports</button><button type="button" id="btnGrid" class="chip on">Tiling</button>
           <button type="button" id="btnSkip" class="chip" title="Chord from cell n − 1 to cell n + 2, for every n">Skip chords</button><button type="button" id="btnP3" class="chip" title="n − 1 to n + 2 ports on the shape, joined within a day’s sail">Ports in 3D</button>
         </div>
       </div>
       <div id="trStage" style="position:relative;flex:1;min-height:0;overflow:hidden"><canvas id="trCanvas" style="position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none" aria-label="A Hilbert route on a folding map"></canvas></div>
+      <div class="sun-controls">
+        <div class="sun-shares">
+          <div><span>Horizontal</span><strong id="sunX"></strong></div>
+          <div><span>Vertical</span><strong id="sunY"></strong></div>
+        </div>
+        <div class="sun-tune">
+          <div class="sun-line">
+            <label for="sunStretch">Teichmüller stretch <b class="mono" id="sunT"></b></label>
+            <button type="button" class="chip" id="sunBalance">Balance</button>
+            <button type="button" class="chip" id="sunReset">Reset</button>
+          </div>
+          <input id="sunStretch" aria-describedby="sunTip" type="range" min="-1" max="1" step="0.001" value="0">
+          <p id="sunTip">Slide left to stretch vertically or right to stretch horizontally. Balance finds the lowest total energy.</p>
+        </div>
+      </div>
       <div class="oc-stats" id="unitStats" style="display:none"><span>Erdős unit-distance problem: how many pairs of n ports can be exactly one day’s sail apart?</span></div>
       <div class="oc-stats" id="hilbertStats"><span>route <b id="statClosed">—</b></span><span>length <b id="statLen">—</b></span><span>longest ÷ shortest step <b id="statStretch">—</b></span><span>ports <b id="statPorts">—</b></span><span>V − E + F <b id="statChi">—</b></span></div>
     </section>
     <aside class="oc-rail">
+      <div class="card sun-card">
+        <div class="top"><h2>Hopf suns</h2><span class="oc-tag ch">Route model</span></div>
+        <p>The pink line marks the current leg. The second sun shows the same route turned a quarter turn. The two outer arcs show each axis’s share of the energy.</p>
+        <div class="sun-options">
+          <label>Route<select id="sunKind"><option value="z">Morton Z</option><option value="hilbert">Hilbert</option></select></label>
+          <label>Grid<select id="sunOrder"><option value="1">2 × 2</option><option value="2">4 × 4</option><option value="3" selected>8 × 8</option><option value="4">16 × 16</option><option value="5">32 × 32</option></select></label>
+          <label>Cargo<select id="sunBase"><option value="0">Uniform</option><option value="5">Lift · p = 5</option><option value="7">Lift · p = 7</option><option value="11">Lift · p = 11</option><option value="13">Lift · p = 13</option></select></label>
+        </div>
+        <div class="sun-chart">
+          <canvas id="sunMap" width="296" height="296" role="img" aria-label="The stretched route before projecting onto the suns"></canvas>
+          <div>
+            <div class="sun-line"><label for="sunLeg">Leg</label><b class="mono" id="sunCount"></b></div>
+            <input id="sunLeg" type="range" min="1" max="63" value="1" step="1">
+            <div class="mono" id="sunJump"></div>
+            <button type="button" class="chip" id="sunNext">Next jump</button>
+          </div>
+        </div>
+        <p id="sunCargo"></p>
+      </div>
+      <div class="card sun-card">
+        <div class="top"><h3>Energy ledger</h3><span class="oc-tag">All legs</span></div>
+        <dl class="sun-ledger">
+          <div><dt>Horizontal Eₓ</dt><dd id="sunEx"></dd></div>
+          <div><dt>Vertical Eᵧ</dt><dd id="sunEy"></dd></div>
+          <div><dt>Total Eₓ + Eᵧ</dt><dd id="sunTotal"></dd></div>
+          <div><dt>Fixed Eₓ × Eᵧ</dt><dd id="sunProduct"></dd></div>
+        </dl>
+        <p id="sunSaving" role="status"></p>
+        <p>Each leg costs its load times its squared length on the stretched map. Drag the suns to rotate the view without changing the cost.</p>
+        <a href="riemann-hypersphere-deductions.html#hopf-suns">How the trade works ↗</a>
+      </div>
       <div class="card">
         <div class="top"><span class="cap">1. Fold the map</span><span class="mono" id="valFold">100%</span></div>
         <input id="sliderFold" type="range" min="0" max="1" step="0.01" value="1" aria-label="Fold">
@@ -71,7 +122,9 @@
   </div>
   <details class="ix-notes" open><summary>What is exact, what is chosen &amp; sources</summary>
     <ul>
-      <li><strong>The route (exact).</strong> The Hilbert route of order k visits each of the 4<sup>k</sup> cells of a 2<sup>k</sup> × 2<sup>k</sup> map once, moving between side-by-side cells, from the bottom-left corner cell to the bottom-right one. It is built by pattern and flip: each order is four copies of the previous one, two of them transposed. Checked for k = 1..6.</li>
+      <li><strong>Hopf suns.</strong> Morton order reads the column and row from alternate bits. The ship visits every cell once and pays for every jump. We measure energy as the sum of squared step components in grid units, with optional cargo weights. The rings show percentages of this total. This energy is a route cost.</li>
+      <li><strong>Two uses of Teichmüller.</strong> The stretch multiplies horizontal distances by e<sup>t</sup> and vertical distances by e<sup>−t</sup>. The cargo menu separately uses digits of the p-adic lift of 2 from <a href="carry-drift.html">Carry drift</a>. We chose how these digits price the legs. <a href="riemann-hypersphere-deductions.html#hopf-suns">See the derivation and a worked example.</a></li>
+      <li><strong>The Hilbert route (exact).</strong> The Hilbert route of order k visits each of the 4<sup>k</sup> cells of a 2<sup>k</sup> × 2<sup>k</sup> map once, moving between side-by-side cells, from the bottom-left corner cell to the bottom-right one. It is built by pattern and flip: each order is four copies of the previous one, two of them transposed. Checked for k = 1..6.</li>
       <li><strong>Gluing patterns (exact).</strong> Torus: both pairs of edges meet straight. Klein bottle: one pair flipped. Möbius band: one pair flipped, the other free. Drum and Burgers funnel: one pair straight, the other free. Spinning top: one pair straight, the other two edges each pinched to a point. Fermat surface: each edge folded onto itself about its midpoint, which is how a paper square closes into an octahedron.</li>
       <li><strong>Closing flips (exact).</strong> A flip closes the route when its last cell is a neighbour of its first across a seam. Of the eight flips: Fermat surface 8, torus 8, Klein bottle 4 (the transposed ones), drum, spinning top and funnel 4, Möbius band 0. The route’s two ends always share a side of the map, and the Möbius seam joins a corner cell to the diagonally opposite one, so no flip can close it. The counts are the same for every order 2..6.</li>
       <li><strong>Collatz dinner top (exact rim, chosen cones).</strong> The eighth port is the spinning top of views 15 and 16: 3n + 1 under the Standard rule, each orbit point placed by its values five steps apart. Its rim is the parity ring of two odd steps in five, at height tanh(1.02·(3 − 2·log₂3)) = −0.172, and its tips are the two poles. The faint dots are the orbit points of seeds 2..160 on the unit sphere; 63% of them lie within 0.05 of a parity ring, 21% on the rim ring itself. The straight cones between rim and tips are the fitted shape, a choice. It is glued like the spinning top, so its counts are the same: 4 closing flips, 2 ports, V − E + F = 2.</li>

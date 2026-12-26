@@ -1,0 +1,66 @@
+/* Only view 17 switches modes. Keep its folding controls intact between visits. */
+#tr-lab:not(.solar) :is(.sun-controls,.sun-card,#sunSail),
+#tr-lab.solar :is(#portPills,#foldTools,.oc-rail > .card:not(.sun-card)) { display: none; }
+#tr-lab .route-modes { order: -1; }
+#tr-lab [data-mode="hopf"] { border-color: #d79c34; }
+#tr-lab [data-mode="hopf"].on { color: #412908; background: #ffda73; }
+#tr-lab.solar .oc-toolbar { justify-content: space-between; }
+#tr-lab.solar .chip { min-height: 32px; font-size: 12px; }
+#tr-lab.solar .oc-rail { min-width: 0; }
+#tr-lab.solar #trStage { min-height: 180px; }
+#tr-lab.solar input[type=range] { display: block; margin: 4px 0; height: 24px; cursor: pointer; }
+#tr-lab.solar :is(input,button,select):focus-visible { outline: 3px solid #6c46c4; outline-offset: 2px; }
+#tr-lab.solar .sun-card { padding: 14px; }
+#tr-lab.solar :is(h2,h3,dl,dd) { margin: 0; }
+#tr-lab.solar h2 { font: 600 24px/1.15 Georgia,serif; letter-spacing: -.025em; }
+#tr-lab.solar h3 { font-size: 15px; }
+#tr-lab.solar p { margin: 6px 0 0; font-size: 12.5px; line-height: 1.48; color: var(--mut); }
+.sun-card a { display: inline-block; margin-top: 8px; color: var(--blue); }
+.sun-shares { display: grid; grid-template-columns: 1fr 1fr; text-align: center; margin-bottom: 15px; }
+.sun-shares > div { color: #9c440b; }
+.sun-shares > div + div { color: #4733a0; }
+.sun-shares span { display: block; font-size: 12px; font-weight: 600; }
+.sun-shares strong { display: block; font: 600 clamp(23px,2.7vw,34px)/1.2 Georgia,serif; font-variant-numeric: tabular-nums; }
+.sun-tune { padding: 12px 18px; background: #fafbff; border-top: 1px solid var(--line); }
+.sun-line { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.sun-line label { margin-right: auto; font-weight: 600; }
+#tr-lab.solar #sunStretch { height: 30px; accent-color: #2549a9; }
+#tr-lab.solar #sunTip { margin-top: 0; }
+.sun-options { display: flex; gap: 8px; margin: 12px 0; flex-wrap: wrap; }
+.sun-options label { flex: 1 1 78px; font-size: 12px; font-weight: 600; }
+.sun-options label:last-child { flex-basis: 100px; }
+#tr-lab.solar select { display: block; margin-top: 3px; width: 100%; padding: 5px 2px; min-height: 34px; font-size: 12px; }
+.sun-chart { display: grid; grid-template-columns: minmax(0, 1fr) minmax(122px, 1fr); gap: 12px; align-items: center; }
+#sunMap { width: 100%; max-width: 164px; height: auto; display: block; border-radius: 10px; background: #f6f7fc; }
+#sunJump { font-size: 12px; line-height: 1.7; white-space: pre-line; }
+#sunNext { margin-top: 6px; }
+.sun-ledger { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 6px 0; }
+.sun-ledger dt { font-size: 12px; color: var(--mut); }
+.sun-ledger dd { font: 600 15px/1.5 ui-monospace,monospace; overflow-wrap: anywhere; }
+.sun-ledger div:first-child dd { color: #9c440b; }
+.sun-ledger div:nth-child(2) dd { color: #4733a0; }
+#tr-lab.solar #sunSaving { padding: 7px 10px; background: #fff5d6; color: #603806; border-radius: 7px; }
+@media (max-width: 980px) {
+  #tr-lab.solar { grid-template-columns: minmax(0, 1fr); }
+  #tr-lab.solar .oc-stage { height: auto; }
+  #tr-lab.solar #trStage { flex: none !important; height: clamp(180px, 50vw, 385px); }
+  #tr-lab.solar .oc-rail { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,320px),1fr)); }
+  #tr-lab.solar .chip { min-height: 36px; }
+}
+@media (max-width: 560px) {
+  #tr-lab.solar .oc-toolbar { gap: 6px; padding: 8px; }
+  #tr-lab.solar .route-modes { display: grid; grid-template-columns: repeat(3,1fr); width: 100%; }
+  #tr-lab.solar .route-modes .cap { display: none; }
+  #tr-lab.solar .route-modes .chip { height: 100%; padding: 5px; line-height: 1.3; }
+  #tr-lab.solar :is(.sun-card,.sun-tune) { padding: 10px; }
+  #tr-lab.solar .oc-rail { padding: 5px; }
+  .sun-tune .sun-line label { width: 100%; }
+  .sun-tune .sun-line button { flex: 1; }
+  .sun-chart { gap: 6px; }
+  .sun-shares { margin-bottom: 10px; }
+}
+@media (max-width: 320px) {
+  .sun-card .top { flex-wrap: wrap; }
+  .sun-card .oc-tag { white-space: nowrap; }
+  #sunJump { font-size: 11px; }
+}

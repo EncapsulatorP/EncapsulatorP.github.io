@@ -2,7 +2,7 @@
 const assert = require('assert'), fs = require('fs'), path = require('path');
 const src = fs.readFileSync(path.join(__dirname, 'trade-routes.js'), 'utf8');
 const math = src.slice(src.indexOf('/*MATH-BEGIN*/'), src.indexOf('/*MATH-END*/')), M = {};
-new Function('M', math + ';Object.assign(M,{hilbertCell,FLIPS,route,PORTS,neighbours,closes,closingFlips,tessellation,place,routeMetrics,DINNER_RIM,DINNER_RIM13,dinnerGuests,ring,isLength,embed,normElement,candidates,ROUTE_LIBRARY,bestRoutes,KNOWN_MAX,skipChords,sailWindow,portsOnShape});')(M);
+new Function('M', math + ';Object.assign(M,{hilbertCell,FLIPS,route,PORTS,neighbours,closes,closingFlips,tessellation,place,routeMetrics,DINNER_RIM,DINNER_RIM13,dinnerGuests,ring,isLength,embed,normElement,candidates,ROUTE_LIBRARY,bestRoutes,KNOWN_MAX,skipChords,sailWindow,portsOnShape,mortonCell,solarRoute,solarEnergy,hopfSun});')(M);
 const port = id => M.PORTS.find(p => p.id === id);
 // the route: every cell once, side-by-side moves, corner to corner along the bottom, for every flip
 for (let k = 1; k <= 6; k++) for (const fl of M.FLIPS) {
@@ -14,6 +14,53 @@ for (let k = 1; k <= 6; k++) for (const fl of M.FLIPS) {
 // pattern and flip: order k + 1 is four copies of order k, the first and last transposed
 for (let k = 1; k <= 5; k++) { const N = 1 << k, a = M.route(k, M.FLIPS[0]), b = M.route(k + 1, M.FLIPS[0]), Q = N * N;
   for (let d = 0; d < Q; d++) { assert.deepStrictEqual(b[d], [a[d][1], a[d][0]]); assert.deepStrictEqual(b[Q + d], [a[d][0], a[d][1] + N]); assert.deepStrictEqual(b[2 * Q + d], [a[d][0] + N, a[d][1] + N]); assert.deepStrictEqual(b[3 * Q + d], [2 * N - 1 - a[d][1], N - 1 - a[d][0]]); } }
+// Hopf suns. Construct Morton order by copying whole quadrants, independently of bit interleaving.
+const carry = require('./carry-drift-math.js');
+const near = (a, b) => assert.ok(Math.abs(a - b) <= 1e-12 * Math.max(1, Math.abs(b)), `${a} ≠ ${b}`);
+let quadrant = [[0, 0]];
+for (let k = 1; k <= 5; k++) {
+  const h = 2 ** (k - 1), size = 4 ** k;
+  quadrant = [[0, 0], [h, 0], [0, h], [h, h]].flatMap(([u, v]) => quadrant.map(([x, y]) => [x + u, y + v]));
+  assert.deepStrictEqual(Array.from({ length: size }, (_, i) => M.mortonCell(k, i)), quadrant);
+  for (const p of [null, 3, 5, 7, 11, 13]) {
+    const digits = p && carry.lifts(p)[2].slice(0, k);
+    if (p) {
+      const base = BigInt(p), q = base ** BigInt(k);
+      assert.strictEqual(carry.valueOf(digits, p), carry.powmod(2n, q / base, q));
+    }
+    // The number of trailing zeros in the base-four step index is the trading level.
+    const costs = Array.from({ length: size - 1 }, (_, i) => 1 + (p ? digits[(i + 1).toString(4).match(/0*$/)[0].length] : 0));
+    for (const kind of ['z', 'hilbert']) {
+      const cells = kind === 'z' ? quadrant : M.route(k, M.FLIPS[0]);
+      const r = M.solarRoute(k, kind, digits);
+      assert.deepStrictEqual(r.cells, cells);
+      assert.deepStrictEqual(r.weights, costs);
+      const sum = axis => costs.reduce((s, w, i) => s + w * (cells[i + 1][axis] - cells[i][axis]) ** 2, 0);
+      const A = sum(0), B = sum(1);
+      assert.deepStrictEqual([r.A, r.B], [A, B]);
+      if (kind === 'z' && k === 3 && !p) assert.deepStrictEqual([A, B], [143, 47]);
+      if (kind === 'z' && k === 3 && p === 5) assert.deepStrictEqual([A, B], [385, 129]);
+      const best = Math.log(B / A) / 4;
+      for (const t of [-1, 0, 1, best, best - 0.01, best + 0.01]) {
+        const e = M.solarEnergy(A, B, t);
+        near(e.x, A * Math.exp(t) ** 2); near(e.y, B / Math.exp(t) ** 2);
+        near(e.x * e.y, A * B); near(e.total, e.x + e.y);
+        near(e.share, e.x / e.total); near(e.balance, best);
+        if (t === best) { near(e.share, 0.5); near(e.total, 2 * Math.sqrt(A * B)); }
+        else if (Math.abs(t - best) > 1e-6) assert.ok(e.total > 2 * Math.sqrt(A * B));
+      }
+    }
+  }
+}
+// Both cameras lie on S². Inverse stereographic coordinates recover the two orientations.
+for (const [x, y] of [[0, 0], [1, 0], [0, 1], [-0.25, 0.75], [2, -3]]) {
+  for (const axis of ['x', 'y']) {
+    const [u, v, z] = M.hopfSun(x, y, axis);
+    near(Math.hypot(u, v, z), 1);
+    near(u / (1 - z), axis === 'x' ? x : y);
+    near(v / (1 - z), axis === 'x' ? y : -x);
+  }
+}
 // neighbours are mutual on every shape
 for (const p of M.PORTS) for (const N of [4, 8]) for (let x = 0; x < N; x++) for (let y = 0; y < N; y++) for (const c of M.neighbours(p, N, x, y)) assert.ok(M.neighbours(p, N, c[0], c[1]).some(d => d[0] === x && d[1] === y));
 // closing flips, the same for every order
