@@ -15,7 +15,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><meta property="og:image" content="https://encapsulatorp.com/assets/logo-encapsulatorp-512.png">
 <link rel="stylesheet" href="assets/home.css?v=featured-1">
 <link rel="stylesheet" href="assets/home-films.css?v=chambers-1">
-<meta name="description" content="Explore the Collatz dinner sphere, Goldbach pairs and alternating towers. Find interactive mathematics, open questions and proofs from EncapsulatorP.">
+<meta name="description" content="Compare three Collatz rules, test a prediction for mixed power towers and explore how five lights produce a symmetry of the Golay code.">
 <script src="assets/pq-wordmark.js?v=motion-2" defer></script>
 <link rel="stylesheet" href="assets/site-directory.css?v=titles-1">
 <link rel="stylesheet" href="assets/plan-colour.css?v=1">
@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="assets/route-colour.css?v=1">
 <style>.ep-quest-morph{margin:12px auto;max-width:680px;padding:8px 12px;border-radius:14px;background:#142139;color:#f6f5ff;border:1px solid #8054b5;text-align:center}.ep-quest-morph summary{cursor:pointer;font:600 12px/1.5 system-ui,sans-serif;color:#c5bbff;letter-spacing:.05em}.ep-quest-morph picture{display:block;margin:6px auto}.ep-quest-morph img{display:block;max-width:100%;width:auto;max-height:clamp(70px,18vh,160px);object-fit:contain;margin:auto}.ep-quest-morph p{font:500 11px/1.4 system-ui,sans-serif;color:#e6eaff;margin:4px auto}.ep-quest-morph a{color:#c5bbff;text-decoration:underline}.ep-quest-morph summary:focus-visible,.ep-quest-morph a:focus-visible{outline:2px solid #ffe14d;outline-offset:2px}@media(prefers-reduced-motion:reduce){.ep-quest-morph img{max-height:52px}}</style>
 <link rel="stylesheet" href="assets/chart-theme.css?v=chart-3">
-<link rel="stylesheet" href="assets/pirates-in-motion.css?v=2">
+<link rel="stylesheet" href="assets/pirates-in-motion.css?v=3">
 </head>
 <body>
 
@@ -34,94 +34,124 @@
   <header class="hero voyage">
     <div class="wrap voyage-layout">
       <div class="voyage-intro">
-        <p class="voyage-label">
-          <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
-            <circle cx="16" cy="16" r="11.5" fill="none" stroke="currentColor"/>
-            <path fill="#e78a08" d="m6 6 10 6 10-6-6 10 6 10-10-6-10 6 6-10z"/>
+        <a class="voyage-label" href="interactive/">
+          <svg aria-hidden="true" viewBox="0 0 32 32" width="25" height="25">
+            <circle cx="16" cy="16" r="12" fill="none" stroke="currentColor"/>
+            <path fill="#e98309" d="m6 6 10 6 10-6-6 10 6 10-10-6-10 6 6-10z"/>
             <path fill="currentColor" d="m16 0 3 13 13 3-13 3-3 13-3-13-13-3 13-3z"/>
             <circle cx="16" cy="16" r="2" fill="white"/>
           </svg>
-          Experimental mathematics
-        </p>
+          Interactive mathematics <span aria-hidden="true">↗</span>
+        </a>
         <h1>Pirates <em>in Motion</em></h1>
-        <p class="voyage-deck">Every number from 2 to 512 takes a seat at the banquet. Follow the Collatz rule to see which one arrives last.</p>
+        <h2>What changes at the sixth bit?</h2>
+        <p class="voyage-deck">Take three steps under each Collatz rule. Matching the last five binary digits for every input takes the same polynomial degree for all three rules. One more digit breaks the tie.</p>
+        <table class="voyage-degrees">
+          <caption>Minimum polynomial degree · even inputs are halved</caption>
+          <thead><tr><th scope="col">Odd step</th><th scope="col">5 bits</th><th scope="col">6 bits</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">(3n ± 1) / 2</th><td>24</td><td>24</td></tr>
+            <tr><th scope="row">(5n + 1) / 2</th><td>24</td><td><strong>28</strong></td></tr>
+          </tbody>
+        </table>
         <div class="voyage-actions">
-          <a class="voyage-start" href="interactive/"><span><span class="voyage-verb">Explore </span>experiments</span> <span aria-hidden="true">→</span></a>
-          <button type="button" data-open-pirate-map hidden><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17m6-14v17"/></svg>Pirate map</button>
+          <a class="voyage-start" href="atlas/collatz-mahler.html">Test another depth <span aria-hidden="true">→</span></a>
+          <a href="atlas/collatz-mahler.html#evidence-and-scope">Lean verification <span aria-hidden="true">↗</span></a>
         </div>
       </div>
       <a class="banquet-preview" href="interactive/?topic=banquet-after-conquest">
         <img src="assets/banquet-sphere.webp" width="900" height="772" fetchpriority="high"
-             alt="Collatz paths on the dinner sphere at step 46, with the table marked by blue rings.">
-        <span>The Banquet after Conquest <span aria-hidden="true">↗</span></span>
+             alt="511 Collatz paths on the Dinner sphere at step 46. Blue rings mark the cycle.">
+        <span><b>The Banquet after Conquest <span aria-hidden="true">↗</span></b>511 paths on the Dinner sphere</span>
       </a>
     </div>
   </header>
 
-  <section class="wrap voyage-picks" aria-labelledby="voyage-picks-title">
+  <section class="wrap voyage-research" aria-labelledby="research-title">
     <div class="voyage-row">
-      <h2 id="voyage-picks-title">Choose a course</h2>
-      <a href="#site-map"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>Search the site</a>
+      <h2 id="research-title">Research questions</h2>
+      <a href="#research-paths">More open questions <span aria-hidden="true">→</span></a>
     </div>
-    <div class="course-grid">
-      <a class="course" href="#goldbach">
-        <svg viewBox="0 0 340 112" class="course-art" role="img" aria-label="Six arcs join the six prime pairs that sum to 100.">
-          <path d="M16 91H324M170 10V99" stroke="currentColor" opacity=".35" stroke-dasharray="3 4"/>
-          <g stroke="currentColor" fill="none" stroke-width="2">
-            <path d="M29 91a141 75 0 0 1 282 0 M53 91a117 62 0 0 1 234 0 M71 91a99 53 0 0 1 198 0 M107 91a63 34 0 0 1 126 0 M143 91a27 15 0 0 1 54 0 M161 91a9 5 0 0 1 18 0"/>
-          </g>
-          <g fill="currentColor">
-            <circle cx="29" cy="91" r="3"/><circle cx="311" cy="91" r="3"/><circle cx="53" cy="91" r="3"/><circle cx="287" cy="91" r="3"/>
-            <circle cx="71" cy="91" r="3"/><circle cx="269" cy="91" r="3"/><circle cx="143" cy="91" r="3"/><circle cx="197" cy="91" r="3"/>
-            <circle cx="161" cy="91" r="3"/><circle cx="179" cy="91" r="3"/>
-          </g>
-          <path d="M107 91a63 34 0 0 1 126 0" stroke="#df7600" stroke-width="3" fill="none"/>
-          <g fill="#df7600"><circle cx="107" cy="91" r="4"/><circle cx="233" cy="91" r="4"/></g>
-        </svg>
-        <h3>Goldbach’s pairs</h3>
-        <p>Six prime pairs add up to 100. What changes when you move the centre?</p>
-      </a>
-      <a class="course" href="#tr-collatz-flight">
-        <svg viewBox="0 0 340 112" class="course-art" role="img" aria-label="The Collatz flight of 27 on a logarithmic scale.">
-          <path d="M20 24H320M20 60H320M20 96H320" stroke="currentColor" opacity=".3" stroke-dasharray="3 4"/>
-          <path d="M20,66.5 22.7,56.6 25.4,62.8 28.1,52.9 30.8,59.1 33.5,65.3 36.2,55.4 38.9,61.6 41.6,51.7 44.3,57.9 47,48 49.7,54.2 52.4,44.3 55.1,50.5 57.8,40.7 60.5,46.9 63.2,53.1 65.9,43.3 68.6,49.5 71.4,55.7 74.1,45.8 76.8,52 79.5,42.1 82.2,48.3 84.9,54.5 87.6,44.7 90.3,50.9 93,41 95.7,47.2 98.4,37.4 101.1,43.6 103.8,49.8 106.5,40 109.2,46.2 111.9,36.3 114.6,42.5 117.3,32.7 120,38.9 122.7,29.1 125.4,35.3 128.1,41.5 130.8,31.6 133.5,37.8 136.2,44 138.9,50.2 141.6,40.4 144.3,46.6 147,36.7 149.7,42.9 152.4,33.1 155.1,39.3 157.8,45.5 160.5,35.7 163.2,41.9 165.9,32 168.6,38.2 171.4,44.4 174.1,34.6 176.8,40.8 179.5,31 182.2,37.2 184.9,27.3 187.6,33.5 190.3,23.7 193,29.9 195.7,20.1 198.4,26.3 201.1,16.4 203.8,22.6 206.5,28.8 209.2,35 211.9,25.2 214.6,31.4 217.3,21.6 220,27.8 222.7,18 225.4,24.2 228.1,14.3 230.8,20.5 233.5,26.7 236.2,32.9 238.9,39.1 241.6,29.3 244.3,35.5 247,41.7 249.7,31.9 252.4,38.1 255.1,44.3 257.8,34.4 260.5,40.6 263.2,46.8 265.9,53 268.6,59.2 271.4,49.4 274.1,55.6 276.8,61.8 279.5,68 282.2,58 284.9,64.2 287.6,54.3 290.3,60.5 293,50.6 295.7,56.8 298.4,63 301.1,69.2 303.8,75.4 306.5,81.6 309.2,71.2 311.9,77.4 314.6,83.6 317.3,89.8 320,96" stroke="currentColor" fill="none" stroke-width="2.2" stroke-linejoin="round"/>
-          <circle cx="228.1" cy="14.3" r="4.5" fill="#ec8700" stroke="white" stroke-width="1.5"/>
-        </svg>
-        <h3>Collatz flights</h3>
-        <p>Start at 27 and climb as high as 9,232 before reaching 1. Try another seed.</p>
-      </a>
-      <a class="course" href="#towers">
-        <svg viewBox="0 0 340 112" class="course-art" role="img" aria-label="Upper and lower phases of the alternating power tower as the base increases from 1 to 1.6.">
-          <path d="M20 52H320M20 10V102" stroke="currentColor" opacity=".4" stroke-dasharray="3 4"/>
-          <g stroke="currentColor" fill="none" stroke-width="2.5">
-            <path d="M20,52 30,53.7 40,55.4 50,57.1 60,58.7 70,60.4 80,62 90,63.6 100,65.2 110,66.7 120,68.2 130,69.7 140,71.1 150,72.5 160,73.8 170,75.1 180,76.4 190,77.6 200,78.8 210,80 220,81.1 230,82.2 240,83.3 250,84.3 260,85.3 270,86.3 280,87.2 290,88.1 300,89 310,89.9 320,90.7"/><circle cx="320" cy="90.7" r="4" fill="currentColor"/>
-            <path d="M20,52 30,50.3 40,48.7 50,47.2 60,45.8 70,44.4 80,43.1 90,41.8 100,40.6 110,39.5 120,38.5 130,37.5 140,36.6 150,35.7 160,34.9 170,34.1 180,33.4 190,32.7 200,32.1 210,31.5 220,31 230,30.5 240,30 250,29.5 260,29.1 270,28.7 280,28.4 290,28 300,27.7 310,27.5 320,27.2"/><circle cx="320" cy="27.2" r="4" fill="currentColor"/>
-          </g>
-        </svg>
-        <h3>Alternating towers</h3>
-        <p>Flip the sign at each level. Watch the tower settle into two distinct phases.</p>
-      </a>
+    <div class="research-grid">
+      <article class="research-note" data-study="frequency">
+        <p class="study-label">Mixed towers <span>Proposed law</span></p>
+        <h3>Can a faster oscillation make a tower settle?</h3>
+        <figure>
+          <svg viewBox="0 0 320 106" role="img" aria-label="Predicted gamma falls from 1.116 at one radian per level to 0.726 at 2.5 radians, crossing the threshold of one.">
+            <path d="M20 56 H300" class="axis"/>
+            <path d="M60 56H216" stroke="currentColor" stroke-width="3"/>
+            <path d="M169 15V85" class="threshold"/>
+            <circle cx="60" cy="56" r="5.5" fill="currentColor"/>
+            <circle cx="216" cy="56" r="5.5" fill="#db7200"/>
+            <g text-anchor="middle"><text x="60" y="38">0.726</text><text x="216" y="38">1.116</text>
+              <text x="60" y="82" class="axis-note">2.5 rad</text><text x="216" y="82" class="axis-note">1 rad</text>
+              <text x="169" y="99" class="axis-note">γ = 1</text></g>
+          </svg>
+          <figcaption>Predicted γ · radians per level</figcaption>
+        </figure>
+        <p>Let the limits on pairs of levels oscillate. At the same amplitude, a faster rhythm pushes γ below 1. The prediction then says every allowed tower converges.</p>
+        <p class="study-limit">Lean checks the core criterion. The frequency prediction has numerical support through 65,536 pairs.</p>
+        <a href="atlas/proofs/mixed-tower-criterion.html#mixed-towers-frequency">Examine the prediction <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="research-note" data-study="symmetry">
+        <p class="study-label">Five cells <span>Exact comparison</span></p>
+        <h3>Can the cycles hide a broken symmetry?</h3>
+        <figure>
+          <svg viewBox="0 0 320 106" role="img" aria-label="All 4,096 words remain in the code under the original motion. After the swap, 1,024 remain.">
+            <text x="12" y="23" class="axis-note">Original</text><text x="308" y="23" text-anchor="end">4,096</text>
+            <rect x="12" y="32" width="296" height="11" rx="2" fill="currentColor"/>
+            <text x="12" y="70" class="axis-note">Swap 16 and 17</text><text x="308" y="70" text-anchor="end">1,024</text>
+            <rect x="12" y="79" width="296" height="11" rx="2" fill="#ded9f2"/>
+            <rect x="12" y="79" width="74" height="11" rx="2" fill="currentColor"/>
+          </svg>
+          <figcaption>Words that stay in the Golay code</figcaption>
+        </figure>
+        <p>Five lights generate a motion on 24 positions. Swap labels 16 and 17 in the motion alone. The cycle lengths stay the same, yet only a quarter of the codewords survive.</p>
+        <p class="study-limit">With the original labels, shifted Rules 90 and 150 both preserve the code. How do their motions differ?</p>
+        <a href="atlas/grassmannian-15/">Try the five-cell lab <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="research-note" data-study="rank">
+        <p class="study-label">Recamán <span>Finite result</span></p>
+        <h3>Will depth 13 break the pattern?</h3>
+        <figure>
+          <svg viewBox="0 0 320 106" role="img" aria-label="At depth seven, 256 rows give rank 221. At 402 rows, all 255 columns are independent.">
+            <text x="14" y="23" class="axis-note">256 rows</text><text x="306" y="23" text-anchor="end" class="axis-note">402 rows</text>
+            <text x="14" y="58" class="big-stat">221</text><text x="306" y="58" class="big-stat" text-anchor="end">255</text>
+            <path d="M92 48H226m-9-8 9 8-9 8" fill="none" stroke="currentColor" stroke-width="2"/>
+            <rect x="14" y="79" width="292" height="11" rx="2" fill="currentColor" opacity=".24"/>
+            <rect x="14" y="79" width="253.07" height="11" rx="2" fill="currentColor"/>
+            <path d="M267 75V94" stroke="#a45600" stroke-width="1.5"/>
+          </svg>
+          <figcaption>Independent columns out of 255 at depth 7</figcaption>
+        </figure>
+        <p>Line up samples of Recamán’s up and down steps. Two columns agree for 25,489 rows. One more row reveals the difference.</p>
+        <p class="study-limit">All 8,191 columns through depth 12 are independent. At depth 13, the test grows to 16,383 columns.</p>
+        <a href="atlas/grassmannian.html#two-rules">Inspect the rank table <span aria-hidden="true">→</span></a>
+      </article>
     </div>
   </section>
 
   <div class="wrap voyage-shelves">
-    <section aria-labelledby="research-title">
-      <div class="voyage-row"><h2 id="research-title">Research log</h2><a href="#atlas">Full atlas →</a></div>
-      <ul class="voyage-log">
-        <li><a href="interactive/?topic=riemann-hypersphere">Riemann hypersphere<small>Interactive 15</small></a></li>
-        <li><a href="atlas/proofs/mixed-tower-criterion.html">When do mixed towers converge?<small>Checked in Lean</small></a></li>
-        <li><a href="atlas/proofs/alternating-towers.html">Why are there two phases?<small>Written proof</small></a></li>
+    <section aria-labelledby="voyage-explore-title">
+      <div class="voyage-row"><h2 id="voyage-explore-title">Experiments</h2><button type="button" data-open-pirate-map hidden><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17m6-14v17"/></svg>Pirate map</button></div>
+      <ul>
+        <li><a href="interactive/?topic=riemann-hypersphere">Riemann hypersphere</a></li>
+        <li><a href="interactive/?topic=carry-drift">Carry drift</a></li>
+        <li><a href="#goldbach">Goldbach pairs</a></li>
+        <li><a href="#tr-collatz-flight">Collatz flights</a></li>
+        <li><a href="#towers">Alternating towers</a></li>
+        <li><a href="interactive/?topic=proof-chambers">Proof chambers</a></li>
       </ul>
     </section>
-    <section aria-labelledby="chest-title">
-      <div class="voyage-row"><h2 id="chest-title">Pirate chest</h2><a href="#pirate-chest">Open chest →</a></div>
-      <ul class="voyage-links">
-        <li><a href="#research-films">Zeta and Catalan</a></li>
-        <li><a href="#xo2-atlantis">XO₂ Atlantis</a></li>
+    <section aria-labelledby="voyage-archive-title">
+      <div class="voyage-row"><h2 id="voyage-archive-title">Research library</h2><a href="#site-map">Search the site <span aria-hidden="true">→</span></a></div>
+      <ul>
+        <li><a href="proofs/">Proof library</a></li>
+        <li><a href="#atlas">Full atlas</a></li>
         <li><a href="#exact-results">Exact results</a></li>
         <li><a href="#research-notes">Research notes</a></li>
-        <li><a href="proofs/">Proof library</a></li>
-        <li><a href="#research-paths">Open questions</a></li>
+        <li><a href="#pirate-chest">Pirate chest</a></li>
+        <li><a href="atlas/dyadic-classification.html">Dyadic classification</a></li>
       </ul>
     </section>
   </div>

@@ -3,6 +3,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -35,6 +36,38 @@ assert not re.search(r"math[ -]films", source + shell + str(HOME_ROOMS), re.I)
 links = [a.attrs["href"] for a in home.find(tag="a", attr="href")]
 assert links[0] == "interactive/" and "proofs/" in links
 assert {"interactive/?topic=riemann-hypersphere", "#goldbach", "#towers", "#tr-collatz-flight", "#site-map"} <= set(links)
+# Keep the published comparison tied to the same depth and bit settings as the calculator.
+degrees = home.find(tag="table", attr="class", value="voyage-degrees")[0]
+assert [h.text() for h in degrees.find(tag="th", attr="scope", value="col")][1:] == ["5 bits", "6 bits"]
+assert [[int(d.text()) for d in row.find(tag="td")] for row in degrees.find(tag="tbody")[0].find(tag="tr")] == [
+    [8 * ((b + 1) // 2) for b in (5, 6)], [4 * (b + 1) for b in (5, 6)]
+]
+assert "atlas/collatz-mahler.html" in links
+studies = {n.attrs["data-study"]: n for n in home.find(tag="article", attr="data-study")}
+assert set(studies) == {"frequency", "symmetry", "rank"}
+for note in studies.values():
+    assert note.find(tag="a", attr="href") and note.find(tag="svg", attr="aria-label")
+
+def record(path):
+    return json.loads((ROOT / "atlas" / path).read_text(encoding="utf-8"))
+
+def chart(study):
+    return studies[study].find(tag="svg")[0].text(scripts=True)
+
+predictions = record("mixed-tower-checks.json")["oscillation"]["frequency"]
+for theta in ("1 rad", "2.5 rad"):
+    case = next(row for row in predictions if row["theta"] == theta)
+    assert case["alpha"] == 2 and case["beta"] == 1
+    assert format(case["predicted"], ".3f") in chart("frequency")
+assert "Proposed" in studies["frequency"].text()
+golay = record("grassmannian-15/golay.json")
+for value in (sum(golay["weights"].values()), golay["negative_retained"]):
+    assert format(value, ",") in chart("symmetry")
+ranks = record("grassmannian-15/ranks.json")["profiles"]
+for value in (ranks[7]["rank"]["256"], ranks[7]["first_full_width"], ranks[7]["directions"]):
+    assert str(value) in chart("rank")
+for value in (ranks[12]["directions"], ranks[12]["first_full_width"] - 1, 2**14 - 1):
+    assert format(value, ",") in studies["rank"].text()
 assert len(home_twelve()) == 12
 assert not rooms["exact-results"].find(attr="id", value="flagships")
 
@@ -53,5 +86,13 @@ for href in links + [h for _, h, _ in HOME_ROOMS]:
     if href.startswith("#"):
         assert aliases.get(href[1:]) in rooms, href
     else:
-        assert (ROOT / href.partition("?")[0]).exists(), href
+        target = urlsplit(href)
+        path = ROOT / target.path
+        assert path.exists(), href
+        if target.fragment:
+            assert path.is_file(), href
+            page = Document(path.read_text(encoding="utf-8")).root
+            assert len(page.find(attr="id", value=target.fragment)) == 1, href
+        for topic in parse_qs(target.query).get("topic", []):
+            assert f"id: '{topic}'" in registry and (ROOT / "interactive" / (topic + ".html")).is_file(), href
 print("Homepage, navigation, search rooms and exact-results source passed.")
