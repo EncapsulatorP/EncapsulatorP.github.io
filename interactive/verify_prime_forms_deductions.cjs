@@ -85,7 +85,8 @@ function retained(t, word, kR, kE, rawHeights) {
   return r;
 }
 // B2 holds for every field: the lattice at many times, units and knots, and 200 random fields
-const WORD_MS = '299792458000000000';                     // integer part plus nine decimals, m/s
+// The exhibit's digit window: the integer part, then up to nine decimals. c in m/s is an integer, so the word is its nine digits.
+const WORD_MS = String(C);
 for (let i = 0; i < 400; i++) retained(i * 0.173, WORD_MS, 0.55 + (i % 131) * 0.01, 0.25 + (i % 201) * 0.01, i % 2 === 1);
 let seed = 12345; const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
 for (let i = 0; i < 200; i++) { let f = Float64Array.from({ length: 1024 }, rnd), side = 32; for (let k = 0; k < 3; k++) { const g = coarsen(f, side); close(variance(f), variance(g) + withinBlock(f, side), 1e-13, 'B2 random'); f = g; side /= 2; } }
@@ -144,6 +145,9 @@ for (let r = 1.01; r <= 3.0001; r += 0.01) for (const e of [0.25, 0.7, 1, 2.25])
 for (let r = -5; r <= 5; r += 0.25) close(4 * r ** 3 - 27 * r - 27, (r - 3) * (2 * r + 3) ** 2, 1e-9, 'D4 factorisation');
 // orbits: settle on ±√((r−1)/e) for 1 < r < 2; a two-cycle just above r = 2
 for (const r of [1.05, 1.22, 1.5, 1.85, 1.99]) { let x = 0.2; for (let i = 0; i < 200000; i++) x = knot(x, r, 0.7); close(x, Math.sqrt((r - 1) / 0.7), 1e-6, 'D2 attraction'); }
+// at r = 2 the slope is −1 and the level still attracts: with η = √e·ξ, f(f(1 + δ)) − 1 = δ − 16δ³ − …
+for (const d of [1e-2, -1e-2, 3e-3, -3e-3]) { const f = z => 2 * z - z ** 3, two = f(f(1 + d)) - 1; close(two, d - 16 * d ** 3, 200 * Math.abs(d) ** 4, 'D2 second iterate at r = 2'); assert.ok(Math.abs(two) < Math.abs(d)); }
+{ let x = 0.9 / Math.sqrt(0.7); for (let i = 0; i < 4e6; i++) x = knot(x, 2, 0.7); assert.ok(Math.abs(Math.abs(x) - 1 / Math.sqrt(0.7)) < 5e-4, 'D2 attraction at r = 2'); }
 { let x = 0.2; for (let i = 0; i < 100000; i++) x = knot(x, 2.1, 0.7); const y = knot(x, 2.1, 0.7); assert.ok(Math.abs(y - x) > 0.1); close(knot(y, 2.1, 0.7), x, 1e-9, 'D2 two-cycle'); }
 out.knotDefault = { root: +Math.sqrt(0.22 / 0.70).toFixed(6), multiplier: +(3 - 2 * 1.22).toFixed(2) };
 

@@ -156,7 +156,7 @@ PRIME_FORMS = [
     ("Light loop", "e6", "A loop that rests on W(g)/g", "x ↦ e^(−g·x) · slope −W(g) · settles ⇔ g ≤ e",
      "The feedback loop has one rest level, W(g)/g, and reaches it exactly up to g = e. At g = 1 the rest level is Ω and each pass shrinks the error by the factor Ω."),
     ("Mirror knot", "d2", "The knot’s slope is 3 − 2r", "ξ ↦ rξ − eξ³ · 4r³ − 27r − 27 = (r − 3)(2r + 3)²",
-     "The mirror levels ±√((r − 1)/e) attract exactly for 1 < r < 2, whatever e is, and the knot stays in its box exactly up to r = 3."),
+     "The mirror levels ±√((r − 1)/e) attract exactly for 1 < r ≤ 2, whatever e is, and the knot stays in its box exactly up to r = 3."),
     ("Units of c", "a5", "42 for the inch, 154 for the nautical mile", "ord₁₂₇(10) = 42 · ord₄₆₃(10) = 154",
      "Written in inches, feet, yards or miles the speed of light repeats every 42 digits, and in nautical miles every 154, because the inch brings 127 and the nautical mile 463."),
     ("Lattice", "b2", "Coarse-graining only removes variance", "Var(layer k) = Var(layer k + 1) + variance inside the blocks",

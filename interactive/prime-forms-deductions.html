@@ -67,17 +67,17 @@ node interactive/verify_prime_forms_deductions.cjs</div>
 h_A = height of digit (x + 3y) ÷ 3,   h_B = height of digit (5x + 7y) ÷ 3
 wave = ½ + ½·sin(1.15t + 0.42x − 0.37y + a·cos(0.8t + 0.22·(7x ⊕ 11y)))
 Layer k replaces every 2ᵏ × 2ᵏ block by its average, k = 0, 1, 2, 3</div>
-  <p>The digits cycle through the integer part of c in the chosen unit plus nine decimals. The amplitude a is the knot level √((r − 1)/e) of <a href="#d1">D1</a> for r &gt; 1 and 0.25 otherwise. The scale names on the layers (10⁻³⁵ m to 10⁰ m) are Gemini’s labels for the tour; the arithmetic is block averaging.</p>
+  <p>The digits cycle through the integer part of c in the chosen unit followed by up to nine decimals; in m/s that is the nine digits 299792458. The amplitude a is the knot level √((r − 1)/e) of <a href="#d1">D1</a> for r &gt; 1 and 0.25 otherwise. The scale names on the layers (10⁻³⁵ m to 10⁰ m) are Gemini’s labels for the tour; the arithmetic is block averaging.</p>
   <h3 id="b2">B2. Variance retained can only fall, layer by layer <span class="st p">Proved here</span></h3>
   <p>Take one layer and group its cells into 2 × 2 blocks with means m<sub>B</sub>. For a block with values v<sub>1</sub>…v<sub>4</sub>, ¼Σv<sub>i</sub>² = m<sub>B</sub>² + ¼Σ(v<sub>i</sub> − m<sub>B</sub>)². Averaging over the blocks, and using that equal blocks keep the overall mean,</p>
   <div class="eq">Var(layer k) = Var(layer k + 1) + mean over blocks of the variance inside each block</div>
   <p>Both terms are non-negative. So the readout “variance retained” starts at 100%, never rises with k, and drops strictly at every layer unless each block is already constant. The part removed at a layer is exactly the detail inside its blocks. This holds for every field, whatever seeds it.</p>
   <p class="chk">Check: the identity is asserted to 10⁻¹³ on the lattice at 400 settings of time, knot and cap, and on 200 random fields.</p>
   <h3 id="b3">B3. The numbers on the opening frame <span class="st c">Finite computation</span></h3>
-  <p>m/s, knot r = 1.22 and e = 0.70, cap on. At t = 0 the layers retain 100%, 58.7%, 33.3% and 5.8% of the variance. Over 0 ≤ t ≤ 200 (steps of 0.01) layer 1 stays in 55.3–60.8%, layer 2 in 25.8–36.0% and layer 3 in 0.4–14.1%. The tour card’s 64.2% at layer 1 is a frame of the c3.2z page at its own settings.</p>
+  <p>m/s, knot r = 1.22 and e = 0.70, cap on. At t = 0 the layers retain 100%, 63.2%, 41.8% and 10.4% of the variance. Over 0 ≤ t ≤ 200 (steps of 0.01) layer 1 stays in 60.2–66.1%, layer 2 in 38.1–45.0% and layer 3 in 1.5–20.1%. The tour card’s 64.2% at layer 1 lies in that range.</p>
   <h3 id="b4">B4. “Information lost” <span class="st h">Chosen</span></h3>
   <div class="eq">information lost = log₂(1024 / cells) + ½·log₂(1 / variance retained)</div>
-  <p>Gemini’s readout. The first term is 2k bits for the index of a cell inside its block. The second is the entropy difference between two Gaussians with those variances; applying it to this field is a modelling choice. At t = 0 it reads 0, 2.38, 4.79 and 8.05 bits. By B2 it never falls with k.</p>
+  <p>Gemini’s readout. The first term is 2k bits for the index of a cell inside its block. The second is the entropy difference between two Gaussians with those variances; applying it to this field is a modelling choice. At t = 0 it reads 0, 2.33, 4.63 and 7.63 bits. By B2 it never falls with k.</p>
 
   <h2 id="c">C. Recamán wall trees and dedup</h2>
   <h3 id="c1">C1. Four wall codes sort every step <span class="st h">Chosen</span></h3>
@@ -99,14 +99,14 @@ Layer k replaces every 2ᵏ × 2ᵏ block by its average, k = 0, 1, 2, 3</div>
   <div class="eq">ξ ↦ rξ − eξ³,   e &gt; 0</div>
   <p>ξ = rξ − eξ³ means ξ = 0 or eξ² = r − 1. The map is odd, so the two nonzero levels are mirror images and exist exactly for r &gt; 1.</p>
   <h3 id="d2">D2. The slope there is 3 − 2r, whatever e is <span class="st p">Proved here</span></h3>
-  <p>The derivative is r − 3eξ². At ξ = 0 it is r; at ±√((r − 1)/e) it is r − 3(r − 1) = 3 − 2r. So the mirror pair attracts exactly for 1 &lt; r &lt; 2, fastest at r = 3/2 where the slope is 0, and hands over to a two-cycle at r = 2. The default r = 1.22, e = 0.70 gives ±0.560612 with slope 0.56.</p>
+  <p>The derivative is r − 3eξ². At ξ = 0 it is r; at ±√((r − 1)/e) it is r − 3(r − 1) = 3 − 2r. So the mirror pair attracts at a geometric rate for 1 &lt; r &lt; 2, fastest at r = 3/2 where the slope is 0. At r = 2 the slope is −1 and the pair still attracts, more slowly: with η = √e·ξ, two steps from 1 + δ land at 1 + δ − 16δ³ + O(δ⁴). The pair attracts exactly for 1 &lt; r ≤ 2, and a two-cycle takes over above 2. The default r = 1.22, e = 0.70 gives ±0.560612 with slope 0.56.</p>
   <h3 id="d3">D3. e only sets the scale <span class="st p">Proved here</span></h3>
   <p>Put η = √e·ξ. Then η ↦ rη − η³. Every statement about the knot depends on r alone; e stretches the picture by 1/√e.</p>
   <h3 id="d4">D4. The knot stays in its box exactly up to r = 3 <span class="st p">Proved here</span></h3>
   <p>The points ±√((r + 1)/e) are exchanged by the map, since rξ − eξ³ = −ξ there. Between them the map turns at ξ = ±√(r/(3e)), where it reaches ±(2r/3)·√(r/(3e)). That stays inside the interval when 4r³/27 ≤ r + 1, and</p>
   <div class="eq">4r³ − 27r − 27 = (r − 3)(2r + 3)²</div>
   <p>so for r &gt; 0 the interval is mapped into itself exactly when r ≤ 3. The sliders stop at 1.85.</p>
-  <p class="chk">Check: D1–D4 on a grid 1.01 ≤ r ≤ 3 with four values of e; orbits settle on the mirror level for r = 1.05, 1.22, 1.5, 1.85, 1.99 and on a two-cycle at r = 2.1.</p>
+  <p class="chk">Check: D1–D4 on a grid 1.01 ≤ r ≤ 3 with four values of e; orbits settle on the mirror level for r = 1.05, 1.22, 1.5, 1.85, 1.99 and, slowly, at r = 2, and on a two-cycle at r = 2.1.</p>
 
   <h2 id="e">E. Ω layers and the light loop</h2>
   <h3 id="e1">E1. Every prime layer fixes Ω <span class="st p">Proved here</span></h3>
