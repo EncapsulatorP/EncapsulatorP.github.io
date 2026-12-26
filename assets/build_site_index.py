@@ -148,6 +148,29 @@ def home_twelve() -> list[str]:
     return cards
 
 
+PRIME_FORMS = [
+    ("Ω layers", "e2", "One fixed point, many stabilities", "T_p(Ω) = Ω · attracts ⇔ p < e^(1/Ω) ≈ 5.83",
+     "Every prime layer Ω·p^(Ω−x) fixes Ω = W(1). Repeated alone, the layers 2, 3 and 5 settle on it; from 7 on the orbit circles it in a two-cycle."),
+    ("Ω layers", "e3", "A pair forgets its order, until the curvature", "Ω²·ln p·ln q · κ = Ω²·ln p·ln q·(ln q − ln p)",
+     "Two layers have the same multiplier in either order, and 5 → 7 sits at 1.0074, just past one. The orders differ by κ in curvature, which a small drive turns into a second harmonic."),
+    ("Light loop", "e6", "A loop that rests on W(g)/g", "x ↦ e^(−g·x) · slope −W(g) · settles ⇔ g ≤ e",
+     "The feedback loop has one rest level, W(g)/g, and reaches it exactly up to g = e. At g = 1 the rest level is Ω and each pass shrinks the error by the factor Ω."),
+    ("Mirror knot", "d2", "The knot’s slope is 3 − 2r", "ξ ↦ rξ − eξ³ · 4r³ − 27r − 27 = (r − 3)(2r + 3)²",
+     "The mirror levels ±√((r − 1)/e) attract exactly for 1 < r ≤ 2, whatever e is, and the knot stays in its box exactly up to r = 3."),
+    ("Units of c", "a5", "42 for the inch, 154 for the nautical mile", "ord₁₂₇(10) = 42 · ord₄₆₃(10) = 154",
+     "Written in inches, feet, yards or miles the speed of light repeats every 42 digits, and in nautical miles every 154, because the inch brings 127 and the nautical mile 463."),
+    ("Lattice", "b2", "Coarse-graining only removes variance", "Var(layer k) = Var(layer k + 1) + variance inside the blocks",
+     "Each averaging layer removes exactly the detail inside its blocks, so the variance retained starts at 100% and never rises, for any seed."),
+]
+
+
+def prime_forms() -> list[str]:
+    return [f'<article class="sx-card sx-proved"><p class="sx-status">{esc(kind)}</p>'
+            f'<h3><a href="../interactive/prime-forms-deductions.html#{anchor}">{esc(title)}</a></h3>'
+            f'<p class="sx-formula">{esc(formula)}</p><p>{esc(text)}</p></article>'
+            for kind, anchor, title, formula, text in PRIME_FORMS]
+
+
 def build_treasures() -> str:
     twelve = home_twelve()
     assert len(twelve) >= 10, f"expected the home page's exact results, found {len(twelve)}"
@@ -172,9 +195,12 @@ def build_treasures() -> str:
             + (f'<code>{esc(e["keyFormula"])}</code>' if e.get("keyFormula") else "") + "</li>" for e in items)
         rows.append(f'<div class="sx-family"><h3>{esc(family)}</h3><ul>{links}</ul></div>')
     body = "\n".join([
-        '<nav class="sx-jump" aria-label="On this page"><a href="#twelve">Twelve exact results</a><a href="#flagships">Flagships</a>'
+        '<nav class="sx-jump" aria-label="On this page"><a href="#twelve">Twelve exact results</a><a href="#prime-forms">Prime Forms</a><a href="#flagships">Flagships</a>'
         f'<a href="#exact">All {len(exact)} exact entries</a></nav>',
         section("twelve", "Twelve exact results", "Each has a statement, a proof and a check you can run.", twelve),
+        section("prime-forms", "Prime Forms: six exact results",
+                'From the c3.2z tour of lattice, knot, Ω layers and detector. Every derivation and its check is on the '
+                '<a href="../interactive/prime-forms-deductions.html">deductions page</a>.', prime_forms()),
         section("flagships", "Flagships", "The projects carried furthest, with what was proved or computed and how to reproduce it.", flags),
         f'<section class="sx-section" id="exact" aria-labelledby="exact-title"><div class="sx-head"><h2 id="exact-title">All {len(exact)} exact entries</h2>'
         '<p>Every atlas entry whose statement is exact, by family.</p></div>'
