@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two rules, one eta product · EncapsulatorP</title>
+<style>
+:root{--ink:#181831;--violet:#503dbe;--hair:#dfdfed;--muted:#505471;--gold:#ffda4d;--orange:#fc862e;--paper:#fff;--lav:#f3f2fc;--mono:ui-monospace,Consolas,monospace;color:var(--ink);font:16px/1.57 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}body{margin:0 auto;padding:0 clamp(15px,4vw,56px);max-width:1180px}button,select,input{font:inherit;accent-color:var(--violet);max-width:100%}button,select,input[type=number]{border:1px solid #cdcee1;padding:9px 14px;background:white;border-radius:8px;color:var(--ink);font-size:.92rem;font-weight:600}button,select{cursor:pointer}button:hover,select:hover{border-color:var(--violet)}:focus-visible{outline:3px solid #7c5ee8;outline-offset:3px}input[type=range]{width:100%;margin:12px 0;min-height:26px}button[aria-pressed=true]{background:var(--gold);border-color:var(--gold)}a{color:var(--violet);text-underline-offset:3px}nav,header,footer,.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.apart,header,footer{justify-content:space-between}header{padding:19px 0;border-bottom:1px solid var(--hair)}.brand{font:bold 1.32rem Georgia,serif;letter-spacing:-.05em}.brand b{color:var(--violet)}.brand:before{content:'';display:inline-block;width:19px;height:14px;transform:skewX(-24deg);margin-right:12px;background:linear-gradient(to right,var(--gold) 38%,#fff 38% 50%,var(--orange) 50%)}.eyebrow,small,dt,.tag{font:650 .74rem/1.5 var(--mono);letter-spacing:.064em;text-transform:uppercase;color:var(--muted)}.tag{border-radius:5px;padding:4px 7px;color:#553b0b;background:#fff2c1}.mast{margin:33px 0 23px}.mast p{max-width:780px;font-size:1.07rem;color:#424765;margin:12px 0}h1,h2,h3{font:normal 2rem/1.12 Georgia,serif;letter-spacing:-.036em;margin:0 0 13px}h1{font-size:clamp(2.3rem,6.15vw,4.9rem);letter-spacing:-.056em}em{color:var(--violet)}h3{font-size:1.5rem}nav{padding:12px 0;border-block:1px solid var(--hair);margin-bottom:27px}nav button{flex:1 1 auto;border:1px solid transparent;padding:10px}.lead{display:grid;grid-template-columns:1.08fr 1fr;gap:26px;align-items:center}section,article{margin-bottom:32px}p{margin:10px 0 16px}.box{padding:21px;border:1px solid var(--hair);border-radius:14px;min-width:0}figure{margin:0;min-width:0;background:#13152e;border-radius:16px;color:white;padding:14px}figcaption{color:#dfdef8;font-size:.85rem;padding:1px 10px 7px}.dark{background:#161833;color:white}.dark small{color:#ccc8f8}.dark strong{color:#ffdb62}.dark em{color:#cdc2ff}svg{width:100%;height:auto;display:block}dl{margin:18px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}dd{font:normal 1.65rem/1.35 Georgia;margin:3px 0 0}dt{font-size:.69rem}dd,td,th,output{overflow-wrap:anywhere}.notes{font-size:.9rem;color:var(--muted)}.insight{background:#fff8e9;border-left:4px solid var(--orange);padding:16px 21px;border-radius:0 13px 13px 0;margin:22px 0}.formula,pre{font:1.2rem/1.55 Georgia,serif;padding:16px 19px;background:var(--lav);border-radius:12px;overflow-wrap:anywhere;margin:16px 0}.math{font:1.16rem/1.54 Georgia,serif}pre,code{font:0.94rem/1.6 var(--mono)}pre{white-space:pre-wrap}.paper{max-width:860px;margin:auto}.paper h3{margin-top:29px;border-top:1px solid var(--hair);padding-top:24px}.paper p{line-height:1.69}.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.two>div,.lead>div{min-width:0}.big{font:2.2rem/1.1 Georgia,serif;margin:8px 0}.grid{margin:20px 0}table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{padding:10px 8px;border-bottom:1px solid var(--hair);text-align:left}th{font-size:.79rem;color:var(--muted)}tr:last-child td{border-bottom:0}tbody tr:hover{background:var(--lav)}.mini{margin-top:20px}.mini button{font-size:.8rem;padding:7px 11px}.symbol{font:600 .86rem var(--mono);background:var(--lav);color:#4937a2;display:inline-block;padding:4px 7px;border-radius:6px}.A{color:#873c04;background:#fff0d0}.B{color:#244ca4;background:#edf2ff}.hot{color:var(--violet);font-weight:bold}.hist{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}.hist div{background:var(--lav);border-radius:9px;padding:12px 14px}.hist b{display:block;font-size:1.2rem}footer{margin:30px 0;padding:16px 0;border-top:1px solid var(--hair);font-size:.84rem;color:var(--muted)}.tabular{font:600 1.1rem var(--mono);color:var(--violet)}.inline{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.inline input{width:120px}.tight{margin-bottom:4px}.dark .formula{background:#242448;color:white}summary{cursor:pointer;color:var(--violet);font-weight:650}.rule{margin:25px 0 13px;border-top:1px solid var(--hair);padding-top:20px}
+@media(max-width:760px){.lead,.two{grid-template-columns:1fr;gap:16px}.mast{margin-top:24px}nav{gap:4px}nav button{font-size:.82rem;padding:8px 7px}h2{font-size:1.65rem}figure{padding:8px}.box{padding:15px}.hist{grid-template-columns:repeat(2,1fr)}dl{gap:8px}dd{font-size:1.24rem}th,td{padding:8px 3px}table{font-size:.83rem}.paper pre{font-size:.8rem}.formula{font-size:1.1rem}.eyebrow{font-size:.68rem}}
+@media print{[hidden]{display:block!important}nav,button,footer,input{display:none}body{font-size:11pt;padding:0}.box,figure,tr,.formula{break-inside:avoid}article,section{break-before:page}section:first-of-type{break-before:auto}h2,h3{break-after:avoid}*{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div class="brand">Encapsulator<b>P</b></div><div class="eyebrow">Grassmannian studies &nbsp; / &nbsp; 15</div></header>
+<div class="mast"><h1>Two rules, <em>one eta product.</em></h1>
+<p>Five cells give two distinct symmetries of a 24-point code. Their modular fingerprints agree. The inverse flight of 137 supplies a separate test on the same binary planes.</p></div>
+<nav aria-label="Views">
+<button data-view="orbit" aria-pressed="true">01 &nbsp; Orbit</button>
+<button data-view="flight" aria-pressed="false">02 &nbsp; Seed 137</button>
+<button data-view="form" aria-pressed="false">03 &nbsp; Modular lift</button>
+<button data-view="rank" aria-pressed="false">04 &nbsp; Recamán</button>
+<button data-view="proof" aria-pressed="false">05 &nbsp; Proofs</button>
+</nav>
+<noscript>The proof text is visible below. The data views use local JavaScript.</noscript>
+<main>
+<section id="orbit">
+<div class="lead">
+<figure><svg id="atlas" viewBox="0 0 480 398" role="img" aria-label="One point fixed and three rotating sets of lengths 15, 5 and 3"></svg><figcaption>Amber marks the image of one starting point in each orbit. The numbers identify the 24 coordinates. The rings give the permutation of the underlying labels.</figcaption></figure>
+<div>
+<p class="eyebrow">Exact construction · five cells</p>
+<h2>The missing symmetry is a shift.</h2>
+<p>Use the 16 even-parity states. Add five orbits of Rule 150 and three orbits of the shift on the nonzero states. Advance one cell after each update.</p>
+<div class="row"><button id="rule150" aria-pressed="true">Shift + Rule 150</button><button id="rule90" aria-pressed="false">Shift + Rule 90</button></div>
+<div class="row apart mini"><label for="step">Power of the motion</label><output class="tabular" id="power"></output></div>
+<input type="range" min="0" max="15" value="1" id="step">
+<div class="row apart"><button id="back">− 1</button><span class="symbol" id="cycle"></span><button id="advance">+ 1</button></div>
+<dl><div><dt>Fixed labels</dt><dd id="fixed"></dd></div><div><dt>Fixed words</dt><dd id="words"></dd></div><div><dt>Fixed octads</dt><dd id="octads"></dd></div></dl>
+<div id="poly" class="formula"></div>
+</div></div>
+<div class="insight"><b>Same cycles, different classes.</b> On five cells, shifting after Rule 90 gives the eleventh power of the shifted Rule 150 motion. The two generators have different minimal polynomials over the binary field. The four-cell version of Rule 90 still squares to zero.</div>
+<div class="two">
+<div class="box"><small>Golay test · exact</small><h3 class="big">4,096 of 4,096</h3><p>Every binary word in the constructed code remains in it. The order-15 motion therefore belongs to M₂₄, the permutation group of the extended Golay code.</p></div>
+<div class="box"><small>Same cycles · altered labelling</small><h3 class="big">1,024 of 4,096</h3><p>Swap the labels 16 and 17 in the permutation alone. Its cycle lengths and eta product are unchanged, but the original code fails the symmetry test.</p></div>
+</div>
+</section>
+<section id="flight" hidden>
+<div class="two">
+<div>
+<p class="eyebrow">A new statistic · exact integer input</p>
+<h2>Three places for a prime to land</h2>
+<p>Split the four logarithmic heights by prime factorization. For each prime, centre its exponents, take the wedge with the flight direction and remove its common integer factor. Its six parity bits pick out one of three planes.</p>
+<div class="inline"><label for="seed">Seed m = 6t + 5</label><input type="number" id="seed" min="5" max="599999" step="6" value="137"><button id="compute">Evaluate</button></div>
+<div class="row mini" id="examples"></div>
+<p id="error" role="status" class="notes"></p>
+<div id="values" class="formula"></div>
+<p id="answer" class="hot" role="status"></p>
+</div>
+<div class="box">
+<h3>Prime contributions</h3>
+<div id="prime-table"></div>
+<p class="notes">Each four-digit tuple lists valuations in increasing order of the halving count k = 1, 3, 5, 7. The real logarithms themselves stay over the reals.</p>
+</div></div>
+<h3 class="rule">From three binary planes to three octad splits</h3>
+<div id="plane-table"></div>
+<p class="notes">The last column gives one half of a split of the eight added labels. The other half is its complement. This lab uses one of the 15 compatible identifications. A alone is invariant under Rule 150 for the stated cell order.</p>
+<div class="insight"><b>All three planes occur for about 5.403% of this family.</b> The exact natural density is 277006591 / 5126940000. The count below covers the first 100,000 eligible seeds. The proof derives the frequency from the three possible shared primes, 3, 5 and 7.</div>
+<div class="hist" id="hits"></div>
+</section>
+<section id="form" hidden>
+<p class="eyebrow">Published identification · computed coefficients</p>
+<h2>What the permutation forces</h2>
+<div class="two">
+<div class="box"><small>The level-15 newform</small>
+<p class="math">η<sub>g</sub>(τ) = η(τ) η(3τ) η(5τ) η(15τ)</p>
+<p>The sum of cycle lengths is 24, so the product begins with q. Four factors give weight two. The resulting form is <a href="https://www.lmfdb.org/ModularForm/GL2/Q/holomorphic/15/2/a/a/">LMFDB 15.2.a.a</a>.</p>
+<div class="formula">q − q² − q³ − q⁴ + q⁵ + q⁶ + 3q⁸ + q⁹ − q¹⁰ + …</div>
+</div>
+<div class="box dark"><small>The actual graded trace</small>
+<p class="math">Q<sub>g</sub>(q) = q / η<sub>g</sub>(τ)</p>
+<p>Put the 24 permutation coordinates in every positive grade and take their symmetric algebra. The trace at g counts fixed monomials. This representation is explicitly constructed for the experiment.</p>
+<div class="formula">1 + q + 2q² + 4q³ + 6q⁴ + 10q⁵ + 17q⁶ + …</div>
+</div>
+</div>
+<div class="box mini"><div class="row apart"><label for="degree">Coefficient of q<sup>n</sup></label><output id="which" class="tabular"></output></div>
+<input type="range" id="degree" min="1" max="20" value="2">
+<div class="row apart"><span>Newform &nbsp; <b class="tabular" id="an"></b></span><span>Graded trace &nbsp; <b class="tabular" id="tn"></b></span></div>
+<h3 class="rule">First Fourier–Jacobi coefficient</h3>
+<p>For the published 15AB lift, the first coefficient in the second modular variable is η<sub>g</sub> φ<sub>−2,1</sub>. The selected q-term is a Laurent polynomial in y = exp(2πiz).</p>
+<div class="formula" id="fj"></div><p id="moments" class="notes"></p>
+</div>
+<div class="insight"><b>The boundary.</b> The permutation selects the known pair of classes 15A and 15B. Wang and Williams supply the weight-zero meromorphic Borcherds product using Jacobi inputs for 15AB, 5A, 3A and 1A. This display computes the leading Fourier–Jacobi coefficient through q²⁰. The remaining lift uses additional published data.</div>
+</section>
+<section id="rank" hidden>
+<p class="eyebrow">Finite rank certificates · 134,217,728 Recamán steps</p>
+<h2>The defect dissolves as the window grows.</h2>
+<div class="two"><div>
+<p>The horizontal axis is the number D of observed entries per subsequence, shown on a logarithmic scale. The height gives the share of independent binary directions through depth j. All widths are free of padding.</p>
+<div class="row apart"><label for="depth">Kernel depth</label><output class="tabular" id="j"></output></div>
+<input type="range" id="depth" min="5" max="12" value="7">
+<dl><div><dt>At D = 256</dt><dd id="small-r"></dd></div><div><dt>Full rank</dt><dd id="full-r"></dd></div><div><dt>First full D</dt><dd id="full-d"></dd></div></dl>
+<p id="last" class="notes"></p>
+</div><figure><svg id="chart" viewBox="0 0 490 272" role="img" aria-label="Rank as a share of all dyadic directions at sampled observation widths"></svg><figcaption>Each dot is a measured rank. Gold marks the first full width. Connecting segments guide the eye.</figcaption></figure></div>
+<div class="insight"><b>The exact consequence.</b> Full rank at a finite width proves that the infinite subsequences considered are independent. The dimension increments through depth 12 are exactly 1, 2, 4, …, 4096. Nothing here proves the continuation beyond those grades.</div>
+<h3>Which controls explain 221?</h3>
+<p>Each model uses 500 runs with exactly 525 slips in 32,768 decisions. The comparison uses depth 7 and width 256. A slip means that two adjacent decisions are equal.</p>
+<div id="controls"></div>
+<p>The rank looks low when we randomize slip locations. Once we preserve local clustering by rotating the slip pattern inside each block, the observed rank is one above the control median. These are empirical comparisons under four different models.</p>
+<details><summary>All first full widths and final dependencies</summary><div id="full-table"></div><p class="notes">Each pair (i,r) denotes the column with entries b(1 + 2ⁱ t + r). The listed columns sum to zero modulo two until the final row of the indicated prefix.</p></details>
+</section>
+<!--proof-->
+</main>
+<footer><span>EncapsulatorP · Research prototype · 24 December 2026</span><span>All computations and data are local.</span></footer>
+<script id="study" type="application/json">DATA_PLACEHOLDER</script>
+<script>
+/*logic*/
+</script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<article class="paper" id="proof">
+<p class="eyebrow">Derivation &amp; verification / 24 December 2026</p>
+<h2>What follows from the rules?</h2>
+<p>Here we separate a finite group construction, an arithmetic statistic defined for this study, a known modular lift and a finite measurement. No originality or peer-review claim is attached to the construction. The labels A, B, C below refer to planes. They are unrelated to the letters in the Mathieu class names.</p>
+
+<h3>1. A binary ring, two conjugacy classes</h3>
+<p>Label the five cells 0 to 4. Let S send cell i to i + 1 cyclically. Write M = I + S + S⁻¹ for Rule 150 and N = S + S⁻¹ for Rule 90. On the four-dimensional even-parity space H, the sum I + S + S² + S³ + S⁴ vanishes. In characteristic two this is M² + M + I. Thus M has order three and fixes no nonzero element of H. The nonidentity powers of S fix only constant words on five cells, and only zero among those lies in H. Here N = M² on H. This statement concerns five cells. On a four-cell ring N² = S² + S⁻² = 0.</p>
+<p>Choose a moving frame, one cell of spatial shift after each update. This is an explicit modelling choice. For g = SM on H we have g⁶ = S, g¹⁰ = M. If gʲ fixes a nonzero point, both Sʲ and Mʲ fix it, forcing 15 to divide j. Therefore H minus zero is one orbit. The quotient sets below are sets of orbits, not quotient vector spaces.</p>
+<div class="formula">X = H ⊔ (H<sup>×</sup>/⟨M⟩) ⊔ (H<sup>×</sup>/⟨S⟩) &nbsp; · &nbsp; |X| = 16 + 5 + 3 = 24</div>
+<p>The induced permutation has cycles of lengths 1, 15, 5 and 3. Moving Rule 90 gives SN = g¹¹. We use this same 24-point set for both. The 15-cycle alone does not specify a code. The construction below supplies the missing compatibility.</p>
+
+<h3>2. An explicit extended Golay code</h3>
+<p>Identify H with four binary coordinates by appending their parity as cell 4. On the 16 points use the truth tables of polynomials of degree at most two, modulo affine tables. Call this six-dimensional space W. On the extra eight points take the even-weight words modulo the all-ones word, giving another six-dimensional space V. On each quotient Q is half the Hamming weight modulo two. For W, adding an affine word leaves Q unchanged since its weight is divisible by four and its dot product with a quadratic word is zero. For V, complementation also leaves Q unchanged.</p>
+<p>In the order 01, 02, 03, 12, 13, 23 of quadratic monomials, Q(a,b,c,d,e,f) = af + be + cd. Thus its 35 nonzero singular points form the binary Klein quadric. A two-plane P in H has a degree-two indicator whose quadratic part represents its annihilator. The 35 such indicators map to 35 distinct four-versus-four splits of the octad. Primal Plücker coordinates and the dual quadratic coefficients are recorded separately in the data.</p>
+<p>Let φ map W to V, preserve Q and commute with g. To find all such linear maps, choose a vector whose first six iterates form a basis of W. Each possible image in V specifies at most one map. The calculation checks all 64 choices and finds <b>15</b> equivariant isometries. A choice is needed. The display uses the first in the enumeration in golay.py.</p>
+<div class="formula">C<sub>φ</sub> = { (f,v) ∈ RM(2,4) × Even(8) &nbsp; | &nbsp; [v] = φ([f]) }</div>
+<p>There are 11 degrees of freedom in f plus one for the choice between complementary v. The total weight is divisible by four. For affine f the minimum nonzero total weight is eight. For non-affine f with Q = 0, the f part has weight at least four and v has weight four. With Q = 1 the minimum weights are six and two, as one can also verify directly on all quadratic tables. The resulting binary [24,12,8] code is the extended Golay code up to relabelling. Its permutation group is M₂₄. This is the classical recognition result in <a href="https://arxiv.org/pdf/1107.3834#page=10">Taormina and Wendland, §2</a>. The program also enumerates every codeword for every glue.</p>
+<p>One generator matrix, in hexadecimal with the least significant bit at coordinate 0, is</p>
+<pre>00ffff  00aaaa  00cccc  00f0f0  00ff00  ff0000
+278888  6aa0a0  74aa00  3cc0c0  69cc00  33f000</pre>
+<p>Its weight enumerator is 1 + 759x⁸ + 2576x¹² + 759x¹⁶ + x²⁴. In the same numbering g is</p>
+<pre>(0) (1 4 15 12 5 11 3 9 14 8 10 7 6 2 13)
+(16 18 20 17 19) (21 22 23)</pre>
+<p>As a control, conjugate this permutation by swapping labels 16 and 17 while leaving the code fixed. Cycle lengths stay identical. Only 1,024 words still land in this code. That control would preserve a correspondingly relabelled code.</p>
+<p><b>Why the two motions are distinguishable.</b> Each fixes just one octad as a set, the extra eight points. Any conjugator in the code group must preserve it and the unique fixed coordinate 0. The subcode supported on the other 16 points is the affine truth-table code. A permutation preserving it fixes the space of affine functions. Pulling back the four coordinate functions shows the permutation is affine, hence linear if it fixes zero. On these four coordinates g has minimal polynomial x⁴ + x + 1, while g¹¹ has x⁴ + x³ + 1. The program checks both identities on all points and exhibits a cyclic basis. Thus the motions cannot be conjugate there. They represent the two classes 15A and 15B as an unordered pair. No convention choosing the letter is required.</p>
+
+<h3>3. The inverse-flight pencil</h3>
+<p>Take m = 6t + 5 for nonnegative integers t, with exponents 1, 3, 5, 7. Let xᵢ = (m 2<sup>2i+1</sup> − 1)/3 for i = 0,…,3. The centred exponent vector is u = (−3,−1,1,3). Centring the logarithmic heights gives a vector in the sum-zero hyperplane, as is u. Shearing by a multiple of u changes no plane. All of these planes lie in the same projective pencil through u inside the hyperplane. This incidence already explains common linear Plücker relations. A special divisor in an orthogonal modular domain needs further lattice and perpendicularity data.</p>
+<p>For each prime p dividing one or more xᵢ, let z<sub>p</sub> be the four integer valuations. For an integer vector z put</p>
+<div class="formula">W(z) = u ∧ (4z − (Σzᵢ)1). &nbsp; W(log x) = Σ<sub>p</sub> (log p) W(z<sub>p</sub>).</div>
+<p>The second equation is an equality of real bivectors <em>before</em> any normalization. For a nonzero integer wedge divide all six entries by their positive gcd, then reduce modulo two. This defines a new statistic on each prime separately. We never take real logarithms modulo two. Taking the primitive vector prevents an artificial zero caused by clearing the centring denominator. The wedge equation and the two integral incidence equations survive reduction, so the result is one of three planes in a binary pencil.</p>
+<p>Embed this four-coordinate space in H in the displayed order. Its sum-zero locus has parity cell 4 equal to zero. The reduction of u has its first four cells equal to one. Among the three planes containing that vector in that locus, the unique M-stable one is A. It contains u modulo two and its M-image, with first four bits 0110. This uniqueness depends on the indicated cell ordering.</p>
+<table><thead><tr><th>Plane</th><th>Plücker bits</th><th>Points as masks</th><th>Primes at 137</th></tr></thead><tbody>
+<tr><td>A</td><td>110011</td><td>0, 6, 9, 15</td><td>5</td></tr>
+<tr><td>B</td><td>011110</td><td>0, 3, 12, 15</td><td>7</td></tr>
+<tr><td>C</td><td>101101</td><td>0, 5, 10, 15</td><td>3, 13, 73, 167, 487</td></tr>
+</tbody></table>
+<p>The rational limiting plane has second direction given by centring (64,16,4,1). Its primitive wedge is (13,2,−15,5,8,7), giving C. The labels A, B, C describe individual prime contributions. They do not classify the logarithmic plane as a rational plane.</p>
+
+<h3>4. Deriving the seed frequency</h3>
+<p>Write x₀ = 4t + 3 and xᵢ₊₁ = 4xᵢ + 1. A prime shared across a gap d divides (4ᵈ − 1)/3. For d = 1, 2, 3 these numbers are 1, 5, 21. So the only shared primes are 5 at distance two and 3 or 7 at distance three. Each has minimum shared valuation one. Every prime occurring at a single position gives C. At least one such prime exists because the two middle entries are coprime, exceed one, and only 5 could be shared for either middle entry.</p>
+<p>Let h be the larger of the two valuations when a prime is shared. Substitution into W gives the complete table below. One finite proof uses both orientations of (1,h) on the allowed pairs and h = 1,…,16. At least one component of W is nonzero modulo 16 in each case. Since W is linear, those remainders determine the power of two in its content and the resulting six bits for every h. The odd part of the content leaves their parity unchanged.</p>
+<table><thead><tr><th>Shared positions</th><th>A</th><th>B</th><th>C</th></tr></thead><tbody>
+<tr><td>0,2 or 1,3</td><td>h ≡ 1 mod 8</td><td>h ≡ 5 mod 8</td><td>all others</td></tr>
+<tr><td>0,3</td><td>h ≡ 3 mod 4</td><td>h ≡ 1 mod 4</td><td>all others</td></tr>
+</tbody></table>
+<p>For each allowed pair the probability of sharing p is 1/p in natural density, since every xᵢ is linear in t with invertible slope modulo p. For 5 there are two disjoint choices. Conditional on sharing, each coordinate is divisible by p² on one of p refinements, and these two refinements are disjoint. The chance of h = 1 is (p−2)/p. For h ≥ 2 the chance is 2(p−1)/pʰ. Summing the geometric progressions gives these unconditional probabilities of contributing A or B.</p>
+<table><thead><tr><th>p</th><th>aₚ</th><th>bₚ</th></tr></thead><tbody>
+<tr><td>3</td><td>1/20</td><td>7/60</td></tr><tr><td>5</td><td>29297/122070</td><td>25/24414</td></tr><tr><td>7</td><td>1/200</td><td>143/1400</td></tr>
+</tbody></table>
+<p>The Chinese remainder theorem gives independence across the three primes for any finite truncation. The omitted tails tend to zero by the displayed geometric law. Since C always occurs, inclusion–exclusion gives the fraction of seeds hitting all three planes.</p>
+<div class="formula">1 − ∏(1−aₚ) − ∏(1−bₚ) + ∏(1−aₚ−bₚ) = 277006591 / 5126940000.</div>
+<p>The frequency is a consequence of the chosen valuation statistic. The comparison with 100,000 seeds checks implementation. The frequency does not establish a special status for 137 or a claim about a physical constant.</p>
+
+<h3>5. A genuine graded trace and the modular boundary</h3>
+<p>Let V be the complex permutation representation on the 24 labels. Put one copy of V in each positive grade n and form the symmetric algebra of their direct sum. The trace of g on it is</p>
+<div class="formula">∏<sub>n≥1</sub> det(I − qⁿg)<sup>−1</sup> = ∏<sub>n≥1, d|15</sub>(1 − q<sup>nd</sup>)<sup>−1</sup> = q / η<sub>g</sub>(τ).</div>
+<p>Each cycle of length d contributes 1 − q<sup>nd</sup> to the determinant. The eta-product shift is (1+3+5+15)/24 = 1. The positive eta product is the known weight-two newform <a href="https://www.lmfdb.org/ModularForm/GL2/Q/holomorphic/15/2/a/a/">15.2.a.a</a>. The reciprocal with its grading shift is the trace just constructed. Neither expression was fitted to the Recamán ranks.</p>
+<p><a href="https://arxiv.org/pdf/2208.00574#page=3">Wang and Williams, Theorem 1.3</a> gives a meromorphic Borcherds product of weight 4/2 − 2 = 0 on U(15) ⊕ U ⊕ A₁, with their conventions. The input Jacobi forms for powers 1, 3, 5, 15 are indexed by 15AB, 5A, 3A, 1A respectively. These are additional mathematical data from the published theory. Their equation (3.2) gives the first Fourier–Jacobi coefficient η<sub>g</sub> φ<sub>−2,1</sub>. The software expands that coefficient through q²⁰. It does not compute the whole Siegel product or derive the Mathieu mock modular module from the automaton.</p>
+
+<h3>6. Which Recamán quantity survives?</h3>
+<p>Use the atlas convention b₁ = 1 and bᵢ = 0 for a legal subtraction, 1 for an upward step. Stack columns b<sub>1+2ⁱt+r</sub> for 0 ≤ i ≤ j and 0 ≤ r &lt; 2ⁱ, restricting rows to 0 ≤ t &lt; D. Write Rⱼ(D) for binary rank and Dⱼ for the least D achieving 2<sup>j+1</sup>−1. The experiment generates 134,217,728 decisions without padding. It finds all 8,191 columns independent at j = 12. A full-rank finite restriction certifies that the infinite columns are independent. Consequently the first thirteen coefficients of the untruncated dimension-increment series agree exactly with 1/(1−2q). The calculation says nothing about depth 13 and beyond.</p>
+<p>At widths below Dⱼ, the final relation in ranks.json vanishes through row Dⱼ−2 and fails at row Dⱼ−1. For j = 11 and 12 the same pair gives the final obstruction. The two sequences b<sub>2048t+488</sub> and b<sub>2048t+490</sub> agree for 25,489 samples. On the following row the decisions at steps 52,201,960 and 52,201,962 are 0 and 1. A second implementation verifies this pair directly.</p>
+<p>At D = 256, j = 7 the matrix uses only the first 32,768 bits. Our controls fix the first bit and the exact count of 525 slips in this prefix. This differs from the older atlas simulation using the estimated rate in a longer run. Uniformly moving the slips erases clustering. The local shuffle fixes counts in successive blocks of 128 transition positions. The gap permutation holds the endpoints and multiset of inter-slip distances fixed. Independent circular shifts within each block preserve its cyclic pattern. The final block has 127 positions. All counts are descriptive for these resampling choices.</p>
+<p>For any finite integer series with constant term one we can recursively choose integer Euler exponents. After cancelling the earlier factors, the coefficient at each new degree fixes the next exponent. Thus finding a factorization on the same prefix supplies no independent evidence of a Borcherds lift. Here the action predicted an eta product before any coefficient comparison.</p>
+<h3>References and scope</h3>
+<ul>
+<li><a href="https://github.com/EncapsulatorP/EncapsulatorP.github.io/blob/0b24f8fab5ee99b9f3a92bada4a34906043315e8/atlas/grassmannian.html">EncapsulatorP Grassmannian room</a> and <a href="https://github.com/EncapsulatorP/recaman/blob/056452f/scripts/recaman_grassmannian_tower.py">Recamán convention</a>.</li>
+<li>A. Taormina and K. Wendland, <a href="https://arxiv.org/abs/1107.3834">The overarching finite symmetry group of Kummer surfaces in the Mathieu group M₂₄</a>, §2 and appendix A.</li>
+<li>H. Wang and B. Williams, <a href="https://arxiv.org/abs/2208.00574">Mathieu moonshine and Borcherds products</a>, Theorem 1.3, Corollary 3.1 and <a href="https://arxiv.org/pdf/2208.00574#page=19">appendix A, 15A/15B</a>.</li>
+<li><a href="https://www.lmfdb.org/ModularForm/GL2/Q/holomorphic/15/2/a/a/">LMFDB 15.2.a.a</a>, eta expression and Fourier expansion.</li>
+</ul>
+</article>
