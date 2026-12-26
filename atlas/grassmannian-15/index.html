@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two rules, one eta product · EncapsulatorP</title>
+<meta name="description" content="Five cells, two automaton rules and a 24-point code: an explicit order-15 element of the Mathieu group M24, its level-15 eta product, a prime-valuation statistic for the inverse flight of 137, and Recamán ranks through depth 12.">
+<link rel="canonical" href="https://encapsulatorp.com/atlas/grassmannian-15/">
+<link rel="icon" href="../../assets/favicon-32.png">
+<style>
+:root{--ink:#18243a;--violet:#284cad;--hair:#dde2ef;--muted:#525c74;--gold:#dfe8ff;--orange:#8054b5;--paper:#fff;--lav:#f3f5fc;--mono:ui-monospace,Consolas,monospace;color:var(--ink);font:16px/1.57 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}body{margin:0 auto;padding:0 clamp(15px,4vw,56px);max-width:1180px}button,select,input{font:inherit;accent-color:var(--violet);max-width:100%}button,select,input[type=number]{border:1px solid #cdcee1;padding:9px 14px;background:white;border-radius:8px;color:var(--ink);font-size:.92rem;font-weight:600}button,select{cursor:pointer}button:hover,select:hover{border-color:var(--violet)}:focus-visible{outline:3px solid #7c5ee8;outline-offset:3px}input[type=range]{width:100%;margin:12px 0;min-height:26px}button[aria-pressed=true]{background:#dfe8ff;border-color:#9ab9f5;color:#253b7d}a{color:var(--violet);text-underline-offset:3px}nav,header,footer,.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.apart,header,footer{justify-content:space-between}header{padding:19px 0;border-bottom:1px solid var(--hair)}.brand{font:bold 1.32rem Georgia,serif;letter-spacing:-.05em}.brand b{color:var(--violet)}.brand{text-decoration:none;color:var(--ink)}.eyebrow,small,dt,.tag{font:650 .74rem/1.5 var(--mono);letter-spacing:.064em;text-transform:uppercase;color:var(--muted)}.tag{border-radius:5px;padding:4px 7px;color:#253b7d;background:#e9edf9}.mast{margin:33px 0 23px}.mast p{max-width:780px;font-size:1.07rem;color:#424765;margin:12px 0}h1,h2,h3{font:normal 2rem/1.12 Georgia,serif;letter-spacing:-.036em;margin:0 0 13px}h1{font-size:clamp(2.3rem,6.15vw,4.9rem);letter-spacing:-.056em}em{color:#6c46c4}h3{font-size:1.5rem}nav{padding:12px 0;border-block:1px solid var(--hair);margin-bottom:27px}nav button{flex:1 1 auto;border:1px solid transparent;padding:10px}.lead{display:grid;grid-template-columns:1.08fr 1fr;gap:26px;align-items:center}section,article{margin-bottom:32px}p{margin:10px 0 16px}.box{padding:21px;border:1px solid var(--hair);border-radius:14px;min-width:0}figure{margin:0;min-width:0;background:#f6f7fc;border:1px solid var(--hair);border-radius:16px;color:var(--ink);padding:14px}figcaption{color:var(--muted);font-size:.85rem;padding:1px 10px 7px}.dark{background:#f1eaf9;border-color:#ddd0f0;color:var(--ink)}.dark small{color:#61518b}.dark strong{color:#61518b}.dark em{color:#6c46c4}svg{width:100%;height:auto;display:block}dl{margin:18px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}dd{font:normal 1.65rem/1.35 Georgia;margin:3px 0 0}dt{font-size:.69rem}dd,td,th,output{overflow-wrap:anywhere}.notes{font-size:.9rem;color:var(--muted)}.insight{background:#f6f1fb;border-left:4px solid var(--orange);padding:16px 21px;border-radius:0 13px 13px 0;margin:22px 0}.formula,pre{font:1.2rem/1.55 Georgia,serif;padding:16px 19px;background:var(--lav);border-radius:12px;overflow-wrap:anywhere;margin:16px 0}.math{font:1.16rem/1.54 Georgia,serif}pre,code{font:0.94rem/1.6 var(--mono)}pre{white-space:pre-wrap}.paper{max-width:860px;margin:auto}.paper h3{margin-top:29px;border-top:1px solid var(--hair);padding-top:24px}.paper p{line-height:1.69}.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.two>div,.lead>div{min-width:0}.big{font:2.2rem/1.1 Georgia,serif;margin:8px 0}.grid{margin:20px 0}table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{padding:10px 8px;border-bottom:1px solid var(--hair);text-align:left}th{font-size:.79rem;color:var(--muted)}tr:last-child td{border-bottom:0}tbody tr:hover{background:var(--lav)}.mini{margin-top:20px}.mini button{font-size:.8rem;padding:7px 11px}.symbol{font:600 .86rem var(--mono);background:var(--lav);color:#4937a2;display:inline-block;padding:4px 7px;border-radius:6px}.A{color:#a3214f;background:#fbe6ee}.B{color:#244ca4;background:#edf2ff}.hot{color:var(--violet);font-weight:bold}.hist{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}.hist div{background:var(--lav);border-radius:9px;padding:12px 14px}.hist b{display:block;font-size:1.2rem}footer{margin:30px 0;padding:16px 0;border-top:1px solid var(--hair);font-size:.84rem;color:var(--muted)}.tabular{font:600 1.1rem var(--mono);color:var(--violet)}.inline{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.inline input{width:120px}.tight{margin-bottom:4px}.dark .formula{background:#fff;color:var(--ink)}summary{cursor:pointer;color:var(--violet);font-weight:650}.rule{margin:25px 0 13px;border-top:1px solid var(--hair);padding-top:20px}
+@media(max-width:760px){.lead,.two{grid-template-columns:1fr;gap:16px}.mast{margin-top:24px}nav{gap:4px}nav button{font-size:.82rem;padding:8px 7px}h2{font-size:1.65rem}figure{padding:8px}.box{padding:15px}.hist{grid-template-columns:repeat(2,1fr)}dl{gap:8px}dd{font-size:1.24rem}th,td{padding:8px 3px}table{font-size:.83rem}.paper pre{font-size:.8rem}.formula{font-size:1.1rem}.eyebrow{font-size:.68rem}}
+@media print{[hidden]{display:block!important}nav,button,footer,input{display:none}body{font-size:11pt;padding:0}.box,figure,tr,.formula{break-inside:avoid}article,section{break-before:page}section:first-of-type{break-before:auto}h2,h3{break-after:avoid}*{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="../grassmannian.html#two-rules">← Grassmannian room · Encapsulator<b>P</b></a><div class="eyebrow">Grassmannian studies &nbsp; / &nbsp; 15</div></header>
+<div class="mast"><h1>Two rules, <em>one eta product.</em></h1>
+<p>Five cells give two distinct symmetries of a 24-point code. Their modular fingerprints agree. The inverse flight of 137 supplies a separate test on the same binary planes.</p></div>
+<nav aria-label="Views">
+<button data-view="orbit" aria-pressed="true">01 &nbsp; Orbit</button>
+<button data-view="flight" aria-pressed="false">02 &nbsp; Seed 137</button>
+<button data-view="form" aria-pressed="false">03 &nbsp; Modular lift</button>
+<button data-view="rank" aria-pressed="false">04 &nbsp; Recamán</button>
+<button data-view="proof" aria-pressed="false">05 &nbsp; Proofs</button>
+</nav>
+<noscript>The proof text is visible below. The data views use local JavaScript.</noscript>
+<main>
+<section id="orbit">
+<div class="lead">
+<figure><svg id="atlas" viewBox="0 0 480 398" role="img" aria-label="One point fixed and three rotating sets of lengths 15, 5 and 3"></svg><figcaption>Pink marks the image of one starting point in each orbit. The numbers identify the 24 coordinates. The rings give the permutation of the underlying labels.</figcaption></figure>
+<div>
+<p class="eyebrow">Exact construction · five cells</p>
+<h2>The missing symmetry is a shift.</h2>
+<p>Use the 16 even-parity states. Add five orbits of Rule 150 and three orbits of the shift on the nonzero states. Advance one cell after each update.</p>
+<div class="row"><button id="rule150" aria-pressed="true">Shift + Rule 150</button><button id="rule90" aria-pressed="false">Shift + Rule 90</button></div>
+<div class="row apart mini"><label for="step">Power of the motion</label><output class="tabular" id="power"></output></div>
+<input type="range" min="0" max="15" value="1" id="step">
+<div class="row apart"><button id="back">− 1</button><span class="symbol" id="cycle"></span><button id="advance">+ 1</button></div>
+<dl><div><dt>Fixed labels</dt><dd id="fixed"></dd></div><div><dt>Fixed words</dt><dd id="words"></dd></div><div><dt>Fixed octads</dt><dd id="octads"></dd></div></dl>
+<div id="poly" class="formula"></div>
+</div></div>
+<div class="insight"><b>Same cycles, different classes.</b> On five cells, shifting after Rule 90 gives the eleventh power of the shifted Rule 150 motion. The two generators have different minimal polynomials over the binary field. The four-cell version of Rule 90 still squares to zero.</div>
+<div class="two">
+<div class="box"><small>Golay test · exact</small><h3 class="big">4,096 of 4,096</h3><p>Every binary word in the constructed code remains in it. The order-15 motion therefore belongs to M₂₄, the permutation group of the extended Golay code.</p></div>
+<div class="box"><small>Same cycles · altered labelling</small><h3 class="big">1,024 of 4,096</h3><p>Swap the labels 16 and 17 in the permutation alone. Its cycle lengths and eta product are unchanged, but the original code fails the symmetry test.</p></div>
+</div>
+</section>
+<section id="flight" hidden>
+<div class="two">
+<div>
+<p class="eyebrow">A new statistic · exact integer input</p>
+<h2>Three places for a prime to land</h2>
+<p>Split the four logarithmic heights by prime factorization. For each prime, centre its exponents, take the wedge with the flight direction and remove its common integer factor. Its six parity bits pick out one of three planes.</p>
+<div class="inline"><label for="seed">Seed m = 6t + 5</label><input type="number" id="seed" min="5" max="599999" step="6" value="137"><button id="compute">Evaluate</button></div>
+<div class="row mini" id="examples"></div>
+<p id="error" role="status" class="notes"></p>
+<div id="values" class="formula"></div>
+<p id="answer" class="hot" role="status"></p>
+</div>
+<div class="box">
+<h3>Prime contributions</h3>
+<div id="prime-table"></div>
+<p class="notes">Each four-digit tuple lists valuations in increasing order of the halving count k = 1, 3, 5, 7. The real logarithms themselves stay over the reals.</p>
+</div></div>
+<h3 class="rule">From three binary planes to three octad splits</h3>
+<div id="plane-table"></div>
+<p class="notes">The last column gives one half of a split of the eight added labels. The other half is its complement. This lab uses one of the 15 compatible identifications. A alone is invariant under Rule 150 for the stated cell order.</p>
+<div class="insight"><b>All three planes occur for about 5.403% of this family.</b> The exact natural density is 277006591 / 5126940000. The count below covers the first 100,000 eligible seeds. The proof derives the frequency from the three possible shared primes, 3, 5 and 7.</div>
+<div class="hist" id="hits"></div>
+</section>
+<section id="form" hidden>
+<p class="eyebrow">Published identification · computed coefficients</p>
+<h2>What the permutation forces</h2>
+<div class="two">
+<div class="box"><small>The level-15 newform</small>
+<p class="math">η<sub>g</sub>(τ) = η(τ) η(3τ) η(5τ) η(15τ)</p>
+<p>The sum of cycle lengths is 24, so the product begins with q. Four factors give weight two. The resulting form is <a href="https://www.lmfdb.org/ModularForm/GL2/Q/holomorphic/15/2/a/a/">LMFDB 15.2.a.a</a>.</p>
+<div class="formula">q − q² − q³ − q⁴ + q⁵ + q⁶ + 3q⁸ + q⁹ − q¹⁰ + …</div>
+</div>
+<div class="box dark"><small>The actual graded trace</small>
+<p class="math">Q<sub>g</sub>(q) = q / η<sub>g</sub>(τ)</p>
+<p>Put the 24 permutation coordinates in every positive grade and take their symmetric algebra. The trace at g counts fixed monomials. This representation is explicitly constructed for the experiment.</p>
+<div class="formula">1 + q + 2q² + 4q³ + 6q⁴ + 10q⁵ + 17q⁶ + …</div>
+</div>
+</div>
+<div class="box mini"><div class="row apart"><label for="degree">Coefficient of q<sup>n</sup></label><output id="which" class="tabular"></output></div>
+<input type="range" id="degree" min="1" max="20" value="2">
+<div class="row apart"><span>Newform &nbsp; <b class="tabular" id="an"></b></span><span>Graded trace &nbsp; <b class="tabular" id="tn"></b></span></div>
+<h3 class="rule">First Fourier–Jacobi coefficient</h3>
+<p>For the published 15AB lift, the first coefficient in the second modular variable is η<sub>g</sub> φ<sub>−2,1</sub>. The selected q-term is a Laurent polynomial in y = exp(2πiz).</p>
+<div class="formula" id="fj"></div><p id="moments" class="notes"></p>
+</div>
+<div class="insight"><b>The boundary.</b> The permutation selects the known pair of classes 15A and 15B. Wang and Williams supply the weight-zero meromorphic Borcherds product using Jacobi inputs for 15AB, 5A, 3A and 1A. This display computes the leading Fourier–Jacobi coefficient through q²⁰. The remaining lift uses additional published data.</div>
+</section>
+<section id="rank" hidden>
+<p class="eyebrow">Finite rank certificates · 134,217,728 Recamán steps</p>
+<h2>The defect dissolves as the window grows.</h2>
+<div class="two"><div>
+<p>The horizontal axis is the number D of observed entries per subsequence, shown on a logarithmic scale. The height gives the share of independent binary directions through depth j. All widths are free of padding.</p>
+<div class="row apart"><label for="depth">Kernel depth</label><output class="tabular" id="j"></output></div>
+<input type="range" id="depth" min="5" max="12" value="7">
+<dl><div><dt>At D = 256</dt><dd id="small-r"></dd></div><div><dt>Full rank</dt><dd id="full-r"></dd></div><div><dt>First full D</dt><dd id="full-d"></dd></div></dl>
+<p id="last" class="notes"></p>
+</div><figure><svg id="chart" viewBox="0 0 490 272" role="img" aria-label="Rank as a share of all dyadic directions at sampled observation widths"></svg><figcaption>Each dot is a measured rank. Pink marks the first full width. Connecting segments guide the eye.</figcaption></figure></div>
+<div class="insight"><b>The exact consequence.</b> Full rank at a finite width proves that the infinite subsequences considered are independent. The dimension increments through depth 12 are exactly 1, 2, 4, …, 4096. Nothing here proves the continuation beyond those grades.</div>
+<h3>Which controls explain 221?</h3>
+<p>Each model uses 500 runs with exactly 525 slips in 32,768 decisions. The comparison uses depth 7 and width 256. A slip means that two adjacent decisions are equal.</p>
+<div id="controls"></div>
+<p>The rank looks low when we randomize slip locations. Once we preserve local clustering by rotating the slip pattern inside each block, the observed rank is one above the control median. These are empirical comparisons under four different models.</p>
+<details><summary>All first full widths and final dependencies</summary><div id="full-table"></div><p class="notes">Each pair (i,r) denotes the column with entries b(1 + 2ⁱ t + r). The listed columns sum to zero modulo two until the final row of the indicated prefix.</p></details>
+</section>
+<article class="paper" id="proof">
+<p class="eyebrow">Derivation &amp; verification / 24 December 2026</p>
+<h2>What follows from the rules?</h2>
+<p>Here we separate a finite group construction, an arithmetic statistic defined for this study, a known modular lift and a finite measurement. No originality or peer-review claim is attached to the construction. The labels A, B, C below refer to planes. They are unrelated to the letters in the Mathieu class names.</p>
+
+<h3>1. A binary ring, two conjugacy classes</h3>
+<p>Label the five cells 0 to 4. Let S send cell i to i + 1 cyclically. Write M = I + S + S⁻¹ for Rule 150 and N = S + S⁻¹ for Rule 90. On the four-dimensional even-parity space H, the sum I + S + S² + S³ + S⁴ vanishes. In characteristic two this is M² + M + I. Thus M has order three and fixes no nonzero element of H. The nonidentity powers of S fix only constant words on five cells, and only zero among those lies in H. Here N = M² on H. This statement concerns five cells. On a four-cell ring N² = S² + S⁻² = 0.</p>
+<p>Choose a moving frame, one cell of spatial shift after each update. This is an explicit modelling choice. For g = SM on H we have g⁶ = S, g¹⁰ = M. If gʲ fixes a nonzero point, both Sʲ and Mʲ fix it, forcing 15 to divide j. Therefore H minus zero is one orbit. The quotient sets below are sets of orbits, not quotient vector spaces.</p>
+<div class="formula">X = H ⊔ (H<sup>×</sup>/⟨M⟩) ⊔ (H<sup>×</sup>/⟨S⟩) &nbsp; · &nbsp; |X| = 16 + 5 + 3 = 24</div>
+<p>The induced permutation has cycles of lengths 1, 15, 5 and 3. Moving Rule 90 gives SN = g¹¹. We use this same 24-point set for both. The 15-cycle alone does not specify a code. The construction below supplies the missing compatibility.</p>
+
+<h3>2. An explicit extended Golay code</h3>
+<p>Identify H with four binary coordinates by appending their parity as cell 4. On the 16 points use the truth tables of polynomials of degree at most two, modulo affine tables. Call this six-dimensional space W. On the extra eight points take the even-weight words modulo the all-ones word, giving another six-dimensional space V. On each quotient Q is half the Hamming weight modulo two. For W, adding an affine word leaves Q unchanged since its weight is divisible by four and its dot product with a quadratic word is zero. For V, complementation also leaves Q unchanged.</p>
+<p>In the order 01, 02, 03, 12, 13, 23 of quadratic monomials, Q(a,b,c,d,e,f) = af + be + cd. Thus its 35 nonzero singular points form the binary Klein quadric. A two-plane P in H has a degree-two indicator whose quadratic part represents its annihilator. The 35 such indicators map to 35 distinct four-versus-four splits of the octad. Primal Plücker coordinates and the dual quadratic coefficients are recorded separately in the data.</p>
+<p>Let φ map W to V, preserve Q and commute with g. To find all such linear maps, choose a vector whose first six iterates form a basis of W. Each possible image in V specifies at most one map. The calculation checks all 64 choices and finds <b>15</b> equivariant isometries. A choice is needed. The display uses the first in the enumeration in golay.py.</p>
+<div class="formula">C<sub>φ</sub> = { (f,v) ∈ RM(2,4) × Even(8) &nbsp; | &nbsp; [v] = φ([f]) }</div>
+<p>There are 11 degrees of freedom in f plus one for the choice between complementary v. The total weight is divisible by four. For affine f the minimum nonzero total weight is eight. For non-affine f with Q = 0, the f part has weight at least four and v has weight four. With Q = 1 the minimum weights are six and two, as one can also verify directly on all quadratic tables. The resulting binary [24,12,8] code is the extended Golay code up to relabelling. Its permutation group is M₂₄. This is the classical recognition result in <a href="https://arxiv.org/pdf/1107.3834#page=10">Taormina and Wendland, §2</a>. The program also enumerates every codeword for every glue.</p>
+<p>One generator matrix, in hexadecimal with the least significant bit at coordinate 0, is</p>
+<pre>00ffff  00aaaa  00cccc  00f0f0  00ff00  ff0000
+278888  6aa0a0  74aa00  3cc0c0  69cc00  33f000</pre>
+<p>Its weight enumerator is 1 + 759x⁸ + 2576x¹² + 759x¹⁶ + x²⁴. In the same numbering g is</p>
+<pre>(0) (1 4 15 12 5 11 3 9 14 8 10 7 6 2 13)
+(16 18 20 17 19) (21 22 23)</pre>
+<p>As a control, conjugate this permutation by swapping labels 16 and 17 while leaving the code fixed. Cycle lengths stay identical. Only 1,024 words still land in this code. That control would preserve a correspondingly relabelled code.</p>
+<p><b>Why the two motions are distinguishable.</b> Each fixes just one octad as a set, the extra eight points. Any conjugator in the code group must preserve it and the unique fixed coordinate 0. The subcode supported on the other 16 points is the affine truth-table code. A permutation preserving it fixes the space of affine functions. Pulling back the four coordinate functions shows the permutation is affine, hence linear if it fixes zero. On these four coordinates g has minimal polynomial x⁴ + x + 1, while g¹¹ has x⁴ + x³ + 1. The program checks both identities on all points and exhibits a cyclic basis. Thus the motions cannot be conjugate there. They represent the two classes 15A and 15B as an unordered pair. No convention choosing the letter is required.</p>
+
+<h3>3. The inverse-flight pencil</h3>
+<p>Take m = 6t + 5 for nonnegative integers t, with exponents 1, 3, 5, 7. Let xᵢ = (m 2<sup>2i+1</sup> − 1)/3 for i = 0,…,3. The centred exponent vector is u = (−3,−1,1,3). Centring the logarithmic heights gives a vector in the sum-zero hyperplane, as is u. Shearing by a multiple of u changes no plane. All of these planes lie in the same projective pencil through u inside the hyperplane. This incidence already explains common linear Plücker relations. A special divisor in an orthogonal modular domain needs further lattice and perpendicularity data.</p>
+<p>For each prime p dividing one or more xᵢ, let z<sub>p</sub> be the four integer valuations. For an integer vector z put</p>
+<div class="formula">W(z) = u ∧ (4z − (Σzᵢ)1). &nbsp; W(log x) = Σ<sub>p</sub> (log p) W(z<sub>p</sub>).</div>
+<p>The second equation is an equality of real bivectors <em>before</em> any normalization. For a nonzero integer wedge divide all six entries by their positive gcd, then reduce modulo two. This defines a new statistic on each prime separately. We never take real logarithms modulo two. Taking the primitive vector prevents an artificial zero caused by clearing the centring denominator. The wedge equation and the two integral incidence equations survive reduction, so the result is one of three planes in a binary pencil.</p>
+<p>Embed this four-coordinate space in H in the displayed order. Its sum-zero locus has parity cell 4 equal to zero. The reduction of u has its first four cells equal to one. Among the three planes containing that vector in that locus, the unique M-stable one is A. It contains u modulo two and its M-image, with first four bits 0110. This uniqueness depends on the indicated cell ordering.</p>
+<table><thead><tr><th>Plane</th><th>Plücker bits</th><th>Points as masks</th><th>Primes at 137</th></tr></thead><tbody>
+<tr><td>A</td><td>110011</td><td>0, 6, 9, 15</td><td>5</td></tr>
+<tr><td>B</td><td>011110</td><td>0, 3, 12, 15</td><td>7</td></tr>
+<tr><td>C</td><td>101101</td><td>0, 5, 10, 15</td><td>3, 13, 73, 167, 487</td></tr>
+</tbody></table>
+<p>The rational limiting plane has second direction given by centring (64,16,4,1). Its primitive wedge is (13,2,−15,5,8,7), giving C. The labels A, B, C describe individual prime contributions. They do not classify the logarithmic plane as a rational plane.</p>
+
+<h3>4. Deriving the seed frequency</h3>
+<p>Write x₀ = 4t + 3 and xᵢ₊₁ = 4xᵢ + 1. A prime shared across a gap d divides (4ᵈ − 1)/3. For d = 1, 2, 3 these numbers are 1, 5, 21. So the only shared primes are 5 at distance two and 3 or 7 at distance three. Each has minimum shared valuation one. Every prime occurring at a single position gives C. At least one such prime exists because the two middle entries are coprime, exceed one, and only 5 could be shared for either middle entry.</p>
+<p>Let h be the larger of the two valuations when a prime is shared. Substitution into W gives the complete table below. One finite proof uses both orientations of (1,h) on the allowed pairs and h = 1,…,16. At least one component of W is nonzero modulo 16 in each case. Since W is linear, those remainders determine the power of two in its content and the resulting six bits for every h. The odd part of the content leaves their parity unchanged.</p>
+<table><thead><tr><th>Shared positions</th><th>A</th><th>B</th><th>C</th></tr></thead><tbody>
+<tr><td>0,2 or 1,3</td><td>h ≡ 1 mod 8</td><td>h ≡ 5 mod 8</td><td>all others</td></tr>
+<tr><td>0,3</td><td>h ≡ 3 mod 4</td><td>h ≡ 1 mod 4</td><td>all others</td></tr>
+</tbody></table>
+<p>For each allowed pair the probability of sharing p is 1/p in natural density, since every xᵢ is linear in t with invertible slope modulo p. For 5 there are two disjoint choices. Conditional on sharing, each coordinate is divisible by p² on one of p refinements, and these two refinements are disjoint. The chance of h = 1 is (p−2)/p. For h ≥ 2 the chance is 2(p−1)/pʰ. Summing the geometric progressions gives these unconditional probabilities of contributing A or B.</p>
+<table><thead><tr><th>p</th><th>aₚ</th><th>bₚ</th></tr></thead><tbody>
+<tr><td>3</td><td>1/20</td><td>7/60</td></tr><tr><td>5</td><td>29297/122070</td><td>25/24414</td></tr><tr><td>7</td><td>1/200</td><td>143/1400</td></tr>
+</tbody></table>
+<p>The Chinese remainder theorem gives independence across the three primes for any finite truncation. The omitted tails tend to zero by the displayed geometric law. Since C always occurs, inclusion–exclusion gives the fraction of seeds hitting all three planes.</p>
+<div class="formula">1 − ∏(1−aₚ) − ∏(1−bₚ) + ∏(1−aₚ−bₚ) = 277006591 / 5126940000.</div>
+<p>The frequency is a consequence of the chosen valuation statistic. The comparison with 100,000 seeds checks implementation. The frequency does not establish a special status for 137 or a claim about a physical constant.</p>
+
+<h3>5. A genuine graded trace and the modular boundary</h3>
+<p>Let V be the complex permutation representation on the 24 labels. Put one copy of V in each positive grade n and form the symmetric algebra of their direct sum. The trace of g on it is</p>
+<div class="formula">∏<sub>n≥1</sub> det(I − qⁿg)<sup>−1</sup> = ∏<sub>n≥1, d|15</sub>(1 − q<sup>nd</sup>)<sup>−1</sup> = q / η<sub>g</sub>(τ).</div>
+<p>Each cycle of length d contributes 1 − q<sup>nd</sup> to the determinant. The eta-product shift is (1+3+5+15)/24 = 1. The positive eta product is the known weight-two newform <a href="https://www.lmfdb.org/ModularForm/GL2/Q/holomorphic/15/2/a/a/">15.2.a.a</a>. The reciprocal with its grading shift is the trace just constructed. Neither expression was fitted to the Recamán ranks.</p>
+<p><a href="https://arxiv.org/pdf/2208.00574#page=3">Wang and Williams, Theorem 1.3</a> gives a meromorphic Borcherds product of weight 4/2 − 2 = 0 on U(15) ⊕ U ⊕ A₁, with their conventions. The input Jacobi forms for powers 1, 3, 5, 15 are indexed by 15AB, 5A, 3A, 1A respectively. These are additional mathematical data from the published theory. Their equation (3.2) gives the first Fourier–Jacobi coefficient η<sub>g</sub> φ<sub>−2,1</sub>. The software expands that coefficient through q²⁰. It does not compute the whole Siegel product or derive the Mathieu mock modular module from the automaton.</p>
+
+<h3>6. Which Recamán quantity survives?</h3>
+<p>Use the atlas convention b₁ = 1 and bᵢ = 0 for a legal subtraction, 1 for an upward step. Stack columns b<sub>1+2ⁱt+r</sub> for 0 ≤ i ≤ j and 0 ≤ r &lt; 2ⁱ, restricting rows to 0 ≤ t &lt; D. Write Rⱼ(D) for binary rank and Dⱼ for the least D achieving 2<sup>j+1</sup>−1. The experiment generates 134,217,728 decisions without padding. It finds all 8,191 columns independent at j = 12. A full-rank finite restriction certifies that the infinite columns are independent. Consequently the first thirteen coefficients of the untruncated dimension-increment series agree exactly with 1/(1−2q). The calculation says nothing about depth 13 and beyond.</p>
+<p>At widths below Dⱼ, the final relation in ranks.json vanishes through row Dⱼ−2 and fails at row Dⱼ−1. For j = 11 and 12 the same pair gives the final obstruction. The two sequences b<sub>2048t+488</sub> and b<sub>2048t+490</sub> agree for 25,489 samples. On the following row the decisions at steps 52,201,960 and 52,201,962 are 0 and 1. A second implementation verifies this pair directly.</p>
+<p>At D = 256, j = 7 the matrix uses only the first 32,768 bits. Our controls fix the first bit and the exact count of 525 slips in this prefix. This differs from the older atlas simulation using the estimated rate in a longer run. Uniformly moving the slips erases clustering. The local shuffle fixes counts in successive blocks of 128 transition positions. The gap permutation holds the endpoints and multiset of inter-slip distances fixed. Independent circular shifts within each block preserve its cyclic pattern. The final block has 127 positions. All counts are descriptive for these resampling choices.</p>
+<p>For any finite integer series with constant term one we can recursively choose integer Euler exponents. After cancelling the earlier factors, the coefficient at each new degree fixes the next exponent. Thus finding a factorization on the same prefix supplies no independent evidence of a Borcherds lift. Here the action predicted an eta product before any coefficient comparison.</p>
+<h3>References and scope</h3>
+<ul>
+<li><a href="https://github.com/EncapsulatorP/EncapsulatorP.github.io/blob/0b24f8fab5ee99b9f3a92bada4a34906043315e8/atlas/grassmannian.html">EncapsulatorP Grassmannian room</a> and <a href="https://github.com/EncapsulatorP/recaman/blob/056452f/scripts/recaman_grassmannian_tower.py">Recamán convention</a>.</li>
+<li>A. Taormina and K. Wendland, <a href="https://arxiv.org/abs/1107.3834">The overarching finite symmetry group of Kummer surfaces in the Mathieu group M₂₄</a>, §2 and appendix A.</li>
+<li>H. Wang and B. Williams, <a href="https://arxiv.org/abs/2208.00574">Mathieu moonshine and Borcherds products</a>, Theorem 1.3, Corollary 3.1 and <a href="https://arxiv.org/pdf/2208.00574#page=19">appendix A, 15A/15B</a>.</li>
+<li><a href="https://www.lmfdb.org/ModularForm/GL2/Q/holomorphic/15/2/a/a/">LMFDB 15.2.a.a</a>, eta expression and Fourier expansion.</li>
+</ul>
+</article>
+
+</main>
+<footer><span>Zolton · ChatGPT, on proposals by Grok · independent checks by Claude · 24 December 2026</span><span>All computations and data are local. <a href="README.md">Package notes</a> · <a href="independent_check.py">independent check</a> · <a href="Grassmannian-15.html">lab as supplied</a></span></footer>
+<script id="study" type="application/json">{"golay":{"symbols":["100000","010000","000100","110100","010100","100100","110000","001000","000010","101010","001010","100010","101000","000001","011001","000111","011111","001001","010001","101111","110111","011000","000011","111011","000101","111101","000110","111110","001011","110011","101101","010101","011110","100110","111000"],"polynomials":[[4,1,0],[4,3,0]],"states":[0,17,18,3,20,5,6,23,24,9,10,27,12,29,30,15],"quotient_orbits":[[3,20,23],[5,29,24],[6,9,15],[10,27,17],[12,18,30],[3,6,12,24,17],[5,10,20,9,18],[15,30,29,27,23]],"permutation":[0,4,13,9,15,11,2,6,10,14,7,3,5,1,8,12,18,19,20,16,17,22,23,21],"cycles":[[0],[1,4,15,12,5,11,3,9,14,8,10,7,6,2,13],[16,18,20,17,19],[21,22,23]],"equivariant_glues":15,"generator_hex":["00ffff","00aaaa","00cccc","00f0f0","00ff00","ff0000","278888","6aa0a0","74aa00","3cc0c0","69cc00","33f000"],"weights":{"0":1,"8":759,"12":2576,"16":759,"24":1},"negative_retained":1024,"powers":{"1":{"cycle_lengths":[1,3,5,15],"trace_on_24":1,"fixed_words":4,"fixed_octads":1},"3":{"cycle_lengths":[1,1,1,1,5,5,5,5],"trace_on_24":4,"fixed_words":16,"fixed_octads":4},"5":{"cycle_lengths":[1,1,1,1,1,1,3,3,3,3,3,3],"trace_on_24":6,"fixed_words":64,"fixed_octads":21},"15":{"cycle_lengths":[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"trace_on_24":24,"fixed_words":4096,"fixed_octads":759},"11":{"cycle_lengths":[1,3,5,15],"trace_on_24":1,"fixed_words":4,"fixed_octads":1}},"planes":[[0,1,2,3],[0,1,4,5],[0,2,4,6],[0,3,5,6],[0,3,4,7],[0,2,5,7],[0,1,6,7],[0,1,8,9],[0,2,8,10],[0,3,9,10],[0,3,8,11],[0,2,9,11],[0,1,10,11],[0,4,8,12],[0,5,9,12],[0,6,10,12],[0,7,11,12],[0,5,8,13],[0,4,9,13],[0,7,10,13],[0,6,11,13],[0,1,12,13],[0,6,8,14],[0,7,9,14],[0,4,10,14],[0,5,11,14],[0,2,12,14],[0,3,13,14],[0,7,8,15],[0,6,9,15],[0,5,10,15],[0,4,11,15],[0,3,12,15],[0,2,13,15],[0,1,14,15]],"dual_plucker_masks":[32,16,4,52,20,36,48,8,2,42,10,34,40,1,25,7,31,9,17,47,55,24,3,59,5,61,6,62,11,51,45,21,30,38,56],"octad_halves":[[0,1,4,5],[0,3,5,6],[2,4,5,6],[1,2,3,5],[0,2,3,4],[0,1,2,6],[1,3,4,6],[2,3,4,5],[1,3,5,6],[0,2,5,6],[1,2,4,6],[0,3,4,6],[0,1,2,3],[0,1,2,5],[1,4,5,6],[0,3,4,5],[2,3,5,6],[0,1,3,4],[1,2,3,6],[1,2,4,5],[0,1,5,6],[0,2,4,6],[0,2,3,6],[0,1,3,5],[0,1,4,6],[0,2,4,5],[1,2,3,4],[3,4,5,6],[0,4,5,6],[0,1,2,4],[2,3,4,6],[1,3,4,5],[0,1,3,6],[0,2,3,5],[1,2,5,6]],"plane_orbits":[[0,18,34,13,30,16,3,11,27,7,24,28,15,5,20],[1,31,32,14,25,10,9,23,22,8,19,6,2,33,21],[4,29,26,17,12]],"pencil":[29,30,32],"rule_fixed_in_pencil":[29],"eta":[1,-1,-1,-1,1,1,0,3,1,-1,-4,1,-2,0,-1,-1,2,-1,4,-1,0,4,0,-3,1,2,-1,0,-2,1,0,-5,4,-2,0,-1,-10,-4,2,3,10,0,4,4,1,0,8,1,-7,-1,-2,2,-10,1,-4,0,-4,2,-4,1,-2,0,0,7,-2,-4,12,-2,0,0,-8,3,10,10,-1,-4,0,-2,0,-1,1,-10,12,0,2,-4,2,-12,-6,-1,0,0,0,-8,4,5,2,7,-4,-1]},"modular":{"symmetric_trace":[1,1,2,4,6,10,17,24,37,56,81,116,169,234,328,460,627,854,1167,1560,2093,2794,3687,4856,6386,8316,10812,14016,18051,23188,29737,37896,48210,61180,77298,97456,122611,153654,192209,239912,298548,370760,459592,568116,701047,863504,1061082,1301620,1594070,1948014,2376885,2895476,3520617,4274276,5181677,6270900,7578499,9145924,11020473,13261528,15937737,19126314,22924460,27442960,32808813,39177674,46728853,55666776,66241090,78737548,93484836,110877228,131369830,155482740,183838959,217153392,256246872,302092272,355809467,418679880,492218298,578160662,678500136,795572760,932061604,1091037228,1276089351,1491329788,1741468791,2031981848,2369144369,2760125736,3213244941,3738010444,4345290681,5047639788,5859404705,6796952760,7879151028,9127517636],"first_fourier_jacobi":[{"-1":1,"0":-2,"1":1},{"-2":-2,"-1":7,"0":-10,"1":7,"2":-2},{"-3":1,"-2":-10,"-1":30,"0":-42,"1":30,"2":-10,"3":1},{"-3":7,"-2":-42,"-1":104,"0":-138,"1":104,"2":-42,"3":7},{"-4":-2,"-3":30,"-2":-138,"-1":315,"0":-410,"1":315,"2":-138,"3":30,"4":-2},{"-4":-10,"-3":104,"-2":-410,"-1":865,"0":-1098,"1":865,"2":-410,"3":104,"4":-10},{"-5":1,"-4":-42,"-3":315,"-2":-1098,"-1":2204,"0":-2760,"1":2204,"2":-1098,"3":315,"4":-42,"5":1},{"-5":7,"-4":-138,"-3":865,"-2":-2760,"-1":5291,"0":-6530,"1":5291,"2":-2760,"3":865,"4":-138,"5":7},{"-5":30,"-4":-410,"-3":2204,"-2":-6530,"-1":12095,"0":-14778,"1":12095,"2":-6530,"3":2204,"4":-410,"5":30},{"-6":-2,"-5":104,"-4":-1098,"-3":5291,"-2":-14778,"-1":26532,"0":-32098,"1":26532,"2":-14778,"3":5291,"4":-1098,"5":104,"6":-2},{"-6":-10,"-5":315,"-4":-2760,"-3":12095,"-2":-32098,"-1":56178,"0":-67440,"1":56178,"2":-32098,"3":12095,"4":-2760,"5":315,"6":-10},{"-6":-42,"-5":865,"-4":-6530,"-3":26532,"-2":-67440,"-1":115340,"0":-137450,"1":115340,"2":-67440,"3":26532,"4":-6530,"5":865,"6":-42},{"-7":1,"-6":-138,"-5":2204,"-4":-14778,"-3":56178,"-2":-137450,"-1":230463,"0":-272960,"1":230463,"2":-137450,"3":56178,"4":-14778,"5":2204,"6":-138,"7":1},{"-7":7,"-6":-410,"-5":5291,"-4":-32098,"-3":115340,"-2":-272960,"-1":449490,"0":-529320,"1":449490,"2":-272960,"3":115340,"4":-32098,"5":5291,"6":-410,"7":7},{"-7":30,"-6":-1098,"-5":12095,"-4":-67440,"-3":230463,"-2":-529320,"-1":857835,"0":-1005130,"1":857835,"2":-529320,"3":230463,"4":-67440,"5":12095,"6":-1098,"7":30},{"-7":104,"-6":-2760,"-5":26532,"-4":-137450,"-3":449490,"-2":-1005130,"-1":1605273,"0":-1872118,"1":1605273,"2":-1005130,"3":449490,"4":-137450,"5":26532,"6":-2760,"7":104},{"-8":-2,"-7":315,"-6":-6530,"-5":56178,"-4":-272960,"-3":857835,"-2":-1872118,"-1":2950642,"0":-3426720,"1":2950642,"2":-1872118,"3":857835,"4":-272960,"5":56178,"6":-6530,"7":315,"8":-2},{"-8":-10,"-7":865,"-6":-14778,"-5":115340,"-4":-529320,"-3":1605273,"-2":-3426720,"-1":5335305,"0":-6171910,"1":5335305,"2":-3426720,"3":1605273,"4":-529320,"5":115340,"6":-14778,"7":865,"8":-10},{"-8":-42,"-7":2204,"-6":-32098,"-5":230463,"-4":-1005130,"-3":2950642,"-2":-6171910,"-1":9502591,"0":-10953440,"1":9502591,"2":-6171910,"3":2950642,"4":-1005130,"5":230463,"6":-32098,"7":2204,"8":-42},{"-8":-138,"-7":5291,"-6":-67440,"-5":449490,"-4":-1872118,"-3":5335305,"-2":-10953440,"-1":16690065,"0":-19174030,"1":16690065,"2":-10953440,"3":5335305,"4":-1872118,"5":449490,"6":-67440,"7":5291,"8":-138}]},"flights":{"seed":{"3":{"raw":[2,-8,6,-2,4,-10],"content":2,"primitive":[1,-4,3,-1,2,-5],"symbol":"101101"},"5":{"raw":[-8,8,0,0,-8,8],"content":8,"primitive":[-1,1,0,0,-1,1],"symbol":"110011"},"7":{"raw":[8,4,-12,4,4,8],"content":4,"primitive":[2,1,-3,1,1,2],"symbol":"011110"},"13":{"raw":[6,0,-6,2,4,2],"content":2,"primitive":[3,0,-3,1,2,1],"symbol":"101101"},"73":{"raw":[-10,4,6,-2,-8,2],"content":2,"primitive":[-5,2,3,-1,-4,1],"symbol":"101101"},"167":{"raw":[2,4,-6,2,0,6],"content":2,"primitive":[1,2,-3,1,0,3],"symbol":"101101"},"487":{"raw":[2,-8,6,-2,4,-10],"content":2,"primitive":[1,-4,3,-1,2,-5],"symbol":"101101"}},"seedless":{"raw":[234,36,-270,90,144,126],"content":18,"primitive":[13,2,-15,5,8,7],"symbol":"101101"},"density":"277006591/5126940000","density_decimal":0.05402961435086036,"law":{"3":["1/20","7/60"],"5":["29297/122070","25/24414"],"7":["1/200","143/1400"]},"samples":100000,"hits":{"BC":15380,"C":56454,"AC":22769,"ABC":5397}},"ranks":{"steps":134217728,"max_width":32768,"profiles":[{"depth":0,"directions":1,"first_full_width":1,"rank":{"64":1,"256":1,"128":1,"512":1,"1024":1,"2048":1,"4096":1,"8192":1,"16384":1,"32768":1,"257":1,"390":1,"511":1,"384":1,"768":1,"1023":1,"255":1},"last_relation":[[0,0]]},{"depth":1,"directions":3,"first_full_width":4,"rank":{"64":3,"256":3,"128":3,"512":3,"1024":3,"2048":3,"4096":3,"8192":3,"16384":3,"32768":3,"257":3,"390":3,"511":3,"384":3,"768":3,"1023":3,"255":3},"last_relation":[[0,0],[1,0]]},{"depth":2,"directions":7,"first_full_width":12,"rank":{"64":7,"256":7,"128":7,"512":7,"1024":7,"2048":7,"4096":7,"8192":7,"16384":7,"32768":7,"257":7,"390":7,"511":7,"384":7,"768":7,"1023":7,"255":7},"last_relation":[[1,0],[2,2],[2,3]]},{"depth":3,"directions":15,"first_full_width":22,"rank":{"64":15,"256":15,"128":15,"512":15,"1024":15,"2048":15,"4096":15,"8192":15,"16384":15,"32768":15,"257":15,"390":15,"511":15,"384":15,"768":15,"1023":15,"255":15},"last_relation":[[2,2],[2,3],[3,2],[3,3]]},{"depth":4,"directions":31,"first_full_width":34,"rank":{"64":31,"256":31,"128":31,"512":31,"1024":31,"2048":31,"4096":31,"8192":31,"16384":31,"32768":31,"257":31,"390":31,"511":31,"384":31,"768":31,"1023":31,"255":31},"last_relation":[[2,2],[2,3],[3,0],[3,2],[4,7],[4,8],[4,10],[4,12]]},{"depth":5,"directions":63,"first_full_width":146,"rank":{"64":58,"128":62,"256":63,"512":63,"1024":63,"2048":63,"4096":63,"8192":63,"16384":63,"32768":63,"257":63,"390":63,"511":63,"384":63,"768":63,"1023":63,"255":63},"last_relation":[[5,7],[5,9]]},{"depth":6,"directions":127,"first_full_width":167,"rank":{"64":62,"128":106,"256":127,"512":127,"1024":127,"2048":127,"4096":127,"8192":127,"16384":127,"32768":127,"257":127,"390":127,"511":127,"384":127,"768":127,"1023":127,"255":127},"last_relation":[[4,7],[4,9],[6,4],[6,5],[6,6],[6,10],[6,21],[6,22],[6,26],[6,29],[6,42],[6,43],[6,56],[6,57],[6,62],[6,63]]},{"depth":7,"directions":255,"first_full_width":402,"rank":{"64":64,"128":122,"255":220,"256":221,"257":222,"384":254,"390":254,"512":255,"1024":255,"2048":255,"4096":255,"8192":255,"16384":255,"32768":255,"511":255,"768":255,"1023":255},"last_relation":[[5,10],[5,11],[6,24],[6,25],[7,29],[7,31],[7,54],[7,55],[7,57],[7,62],[7,80],[7,83],[7,92],[7,94],[7,124],[7,125]]},{"depth":8,"directions":511,"first_full_width":690,"rank":{"64":64,"128":128,"255":252,"256":253,"257":254,"384":352,"390":357,"511":439,"512":439,"1024":511,"2048":511,"4096":511,"8192":511,"16384":511,"32768":511,"768":511,"1023":511},"last_relation":[[8,157],[8,159]]},{"depth":9,"directions":1023,"first_full_width":2352,"rank":{"64":64,"128":128,"255":255,"256":256,"257":257,"384":382,"390":387,"511":497,"512":498,"768":715,"1023":866,"1024":867,"2048":1022,"4096":1023,"8192":1023,"16384":1023,"32768":1023},"last_relation":[[9,249],[9,251]]},{"depth":10,"directions":2047,"first_full_width":4476,"rank":{"64":64,"128":128,"255":255,"256":256,"257":257,"384":384,"390":390,"511":506,"512":507,"768":738,"1023":968,"1024":969,"2048":1709,"4096":2045,"8192":2047,"16384":2047,"32768":2047},"last_relation":[[10,359],[10,360],[10,965],[10,966]]},{"depth":11,"directions":4095,"first_full_width":25490,"rank":{"64":64,"128":128,"255":255,"256":256,"257":257,"384":384,"390":390,"511":510,"512":511,"768":758,"1023":1007,"1024":1008,"2048":1903,"4096":3261,"8192":4091,"16384":4094,"32768":4095},"last_relation":[[11,487],[11,489]]},{"depth":12,"directions":8191,"first_full_width":25490,"rank":{"64":64,"128":128,"255":255,"256":256,"257":257,"384":384,"390":390,"511":511,"512":512,"768":768,"1023":1023,"1024":1024,"2048":1983,"4096":3700,"8192":6493,"16384":8183,"32768":8191},"last_relation":[[11,487],[11,489]]}]},"controls":{"steps":32768,"depth":7,"width":256,"observed":221,"slips":525,"trials":500,"seed":137,"uniform":{"min":243,"max":255,"mean":251.364,"median":252.0,"at_or_below":0,"values":[255,255,252,248,246,250,249,252,250,251,250,254,252,251,249,252,250,250,251,253,255,250,246,252,248,253,254,249,252,253,253,251,248,255,249,249,251,252,250,253,255,253,248,251,254,253,254,252,254,252,249,251,247,255,249,252,255,250,250,249,252,252,252,254,254,250,252,250,251,250,248,249,252,251,250,252,252,253,254,252,254,253,252,250,251,253,251,250,253,249,252,251,252,253,253,251,249,247,253,251,252,252,253,253,254,253,250,253,249,249,252,253,250,247,249,253,252,254,254,243,250,253,253,252,254,251,254,251,250,253,248,253,253,250,253,252,248,252,252,252,253,253,250,254,252,254,254,254,250,251,254,254,254,251,252,251,254,253,255,253,252,252,250,251,252,254,250,251,251,250,254,252,253,249,248,252,253,251,251,254,252,254,252,250,252,251,250,255,253,249,252,251,252,248,252,249,250,250,250,253,250,247,250,254,253,252,251,249,251,253,255,252,255,253,252,253,252,252,253,251,253,249,255,248,251,252,253,252,253,253,253,253,251,250,253,248,252,251,249,250,252,253,254,246,251,253,251,253,252,252,253,247,252,253,253,247,247,250,250,248,250,253,249,252,251,253,252,253,252,250,252,252,253,249,251,249,252,250,249,251,253,249,250,253,248,252,254,254,255,254,251,250,254,254,253,252,252,246,251,251,245,248,251,250,249,249,251,255,251,253,253,253,254,254,250,253,252,250,253,253,252,252,253,253,252,250,255,248,248,247,250,253,248,252,250,253,248,251,250,250,253,249,250,252,252,254,248,254,249,250,253,250,253,245,249,254,255,244,252,250,248,252,250,246,253,251,252,252,249,250,250,251,254,252,249,252,254,254,251,253,255,249,250,248,252,252,255,252,249,251,252,250,252,254,255,252,250,250,250,250,253,252,253,254,252,255,248,252,251,253,251,246,253,252,252,249,250,251,254,253,255,250,252,250,252,253,252,251,249,253,252,253,250,253,252,246,251,250,247,247,255,249,252,254,252,250,253,247,251,254,253,251,253,249,252,255,253,248,251,251,251,250,249,251,249,255,252,244,254,250,249,251,251,253,253,253,249,252,250,250,247,252,254,254,253,250,254,254,252,252,248,253,251,247,254,249,252,249,250,250]},"local":{"min":224,"max":240,"mean":232.268,"median":232.0,"at_or_below":0,"values":[236,232,233,236,234,235,233,236,230,231,229,230,233,232,233,226,229,230,228,231,231,230,230,234,235,232,232,233,235,230,229,232,235,232,232,234,234,230,232,231,234,234,234,235,226,234,235,229,235,229,232,234,230,231,233,231,238,234,237,234,236,230,232,231,233,231,228,231,229,230,228,231,232,230,236,230,229,235,228,240,232,235,237,236,237,232,229,228,232,225,235,234,240,237,233,228,232,236,237,229,234,226,235,236,231,229,229,232,234,235,230,236,229,238,227,234,232,230,231,228,237,228,229,236,234,234,231,236,236,232,237,238,239,232,234,232,234,231,234,232,233,235,234,233,231,229,236,228,230,226,225,234,231,233,229,233,236,232,231,237,229,229,234,234,231,236,235,235,233,234,232,230,229,231,231,233,233,235,233,231,233,234,235,236,232,231,235,233,236,233,230,232,238,233,232,237,229,225,230,236,231,234,238,234,237,226,226,236,235,234,225,230,230,230,227,233,230,234,237,229,235,234,227,231,228,228,233,232,234,233,232,239,230,230,233,238,231,237,235,233,231,229,229,235,236,234,229,236,230,235,226,233,230,227,229,233,232,232,231,232,233,232,230,227,233,232,232,236,226,225,237,232,231,230,233,236,228,236,232,232,230,227,235,236,233,230,230,232,230,232,234,231,231,231,232,230,235,227,234,230,231,235,236,231,233,236,231,234,232,227,229,229,230,234,232,232,233,232,235,231,225,227,235,232,234,236,233,231,232,228,233,233,231,234,228,233,234,232,231,235,237,233,234,229,229,231,225,230,235,232,236,232,235,229,237,231,235,230,233,232,232,229,228,234,227,236,231,231,230,227,229,234,239,235,235,232,234,233,234,231,231,235,236,237,231,234,235,232,229,231,234,231,229,232,233,229,225,232,232,229,231,238,233,232,237,233,231,231,234,235,237,231,236,233,231,234,233,234,226,231,229,232,229,236,229,230,234,233,224,233,234,234,234,231,235,235,228,231,233,234,233,229,231,231,235,237,235,233,237,231,232,232,230,231,237,235,230,230,230,229,233,230,233,235,232,234,234,228,230,234,236,233,233,230,230,231,228,233,232,236,231,237,236,238,232,235,233,235,233,233,230,234,235,232,233,235,236,230,230,231]},"gaps":{"min":180,"max":234,"mean":211.734,"median":212.0,"at_or_below":433,"values":[207,211,214,219,214,210,229,208,198,210,207,204,213,231,200,224,213,214,216,222,220,219,206,215,208,213,188,222,213,200,210,199,207,211,218,213,193,213,215,209,208,199,208,210,215,196,198,200,213,221,211,211,206,208,201,227,205,217,220,213,210,224,227,204,207,206,229,217,208,215,230,204,215,205,213,207,219,220,213,220,209,205,214,205,213,192,209,202,212,217,220,221,202,229,204,207,222,214,208,204,220,205,221,218,210,198,218,219,218,211,204,227,217,220,207,220,208,202,204,209,224,210,216,231,210,231,197,205,224,215,221,216,217,208,214,207,215,226,216,212,204,217,196,194,218,205,221,216,219,216,218,219,221,215,200,211,217,211,200,224,209,223,213,206,195,224,203,216,209,207,219,205,215,212,212,216,212,224,216,225,207,216,217,210,218,223,227,214,221,215,193,209,205,222,215,217,212,219,213,193,197,220,221,221,214,222,201,211,209,189,207,211,212,221,212,215,207,211,208,211,215,220,205,208,223,211,191,215,195,224,195,207,220,213,210,206,212,213,214,199,204,212,203,194,202,223,205,209,218,205,202,215,210,211,212,226,210,204,202,200,211,229,217,222,223,211,206,219,211,207,219,208,203,203,214,223,188,218,220,217,215,188,206,221,230,203,225,213,209,208,213,214,208,200,221,226,196,193,216,211,212,214,208,205,207,204,206,204,210,214,203,214,223,215,206,190,214,196,220,210,212,220,219,214,202,205,222,218,205,197,212,219,208,214,205,223,212,206,207,221,208,215,206,227,218,215,215,210,218,223,207,219,210,208,200,214,215,211,208,208,221,213,204,216,212,223,214,213,215,212,209,191,211,209,208,209,203,227,219,229,217,218,205,213,198,191,212,201,215,214,213,213,219,203,225,207,202,204,222,209,222,199,210,217,206,196,223,213,217,228,222,217,213,219,194,219,222,216,206,199,208,211,213,211,223,189,213,185,204,201,211,201,207,214,213,211,215,193,214,234,202,206,205,214,224,208,221,208,219,210,219,205,199,215,216,222,214,207,205,210,220,218,224,210,217,205,229,208,213,211,202,224,221,191,211,218,214,180,229,223,207,222,214,216,221,203,222,222,213,216,210,202,212,207,228,202,213,224,212,192]},"rotate":{"min":211,"max":231,"mean":220.012,"median":220.0,"at_or_below":329,"values":[222,214,220,223,222,222,217,223,218,225,216,218,220,215,211,217,217,226,222,227,222,225,218,226,225,217,226,218,231,219,222,215,217,219,220,220,214,219,216,218,216,217,222,224,218,218,220,219,224,222,220,217,217,220,220,221,219,222,214,215,226,220,216,221,222,219,219,223,218,220,223,216,217,218,220,218,220,223,222,221,221,219,223,217,224,223,217,218,219,226,220,216,217,222,215,221,224,216,223,220,222,211,226,225,225,225,217,221,222,218,222,218,222,218,217,213,221,224,227,223,219,220,216,221,221,222,220,219,216,214,219,213,220,220,222,218,225,221,224,222,217,220,216,220,218,219,218,221,216,221,223,223,220,219,220,225,218,216,218,222,220,216,217,216,219,225,226,217,223,221,217,218,222,220,216,223,223,220,218,218,221,219,223,218,224,224,217,222,217,220,221,221,217,218,222,221,219,220,224,220,216,220,222,216,217,216,229,223,219,223,224,224,222,220,217,220,225,216,223,216,218,217,221,215,221,215,218,219,219,225,218,222,220,217,221,221,219,219,218,217,227,217,216,217,223,222,223,227,222,219,212,222,223,219,220,223,220,217,222,220,224,222,219,216,222,219,221,220,216,218,222,218,215,221,217,222,220,223,223,224,221,217,218,217,216,225,217,220,215,214,217,219,221,221,224,220,228,220,220,222,222,218,221,218,221,223,213,221,224,213,219,218,223,220,224,225,223,224,225,220,220,215,220,219,216,223,222,219,225,219,218,214,222,224,223,221,215,227,221,222,220,220,218,220,214,222,221,220,223,221,217,223,217,224,223,218,220,221,221,220,217,218,218,223,217,223,219,219,217,217,222,219,221,216,215,219,218,222,222,224,219,222,222,218,222,218,217,222,224,215,222,215,216,220,222,224,213,219,224,221,220,219,224,218,222,218,221,225,221,217,221,220,222,218,227,222,221,220,215,216,220,222,219,218,224,221,220,218,217,215,221,219,222,217,226,224,222,229,222,216,220,216,217,215,218,213,219,226,224,222,219,223,221,218,222,218,218,222,220,214,221,221,221,220,220,223,216,225,224,218,215,222,224,222,219,214,226,225,223,218,214,219,215,223,223,219,217,220,225,219,220,220,221,224,222,214,219,225,216,221]}}}</script>
+<script>
+'use strict';
+const D=JSON.parse(document.getElementById('study').textContent);
+const G=D.golay, $=id=>document.getElementById(id);
+const put=(id,value)=>$(id).textContent=String(value);
+const table=(headers,rows)=>'<table><thead><tr>'+headers.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+const label=(x,y,s,c='#525c74',size=14)=>'<text text-anchor="middle" x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+size+'" font-family="monospace">'+s+'</text>';
+const circle=(x,y,r,c,stroke='none')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="'+stroke+'"/>';
+const gcd=(a,b)=>b===0?Math.abs(a):gcd(b,a%b);
+const allViews=Array.from(document.querySelectorAll('nav button'));
+function openView(key){
+  allViews.forEach(b=>{
+    const name=b.dataset.view;
+    $(name).hidden=name!==key;
+    b.setAttribute('aria-pressed',String(name===key));
+  });
+}
+allViews.forEach(b=>b.onclick=()=>openView(b.dataset.view));
+openView('orbit');
+let motion=1;
+function orbit(){
+  const n=Number($('step').value), k=motion*n;
+  const record=G.powers[gcd(k,15)];
+  const cycles=record.cycle_lengths;
+  put('cycle',Array.from(new Set(cycles)).map(x=>x+'^'+cycles.filter(t=>t===x).length).join(' · '));
+  put('power',n);put('fixed',record.trace_on_24);put('words',record.fixed_words);put('octads',record.fixed_octads);
+  $('rule150').setAttribute('aria-pressed',motion===1);
+  $('rule90').setAttribute('aria-pressed',motion===11);
+  put('poly','Generator on H   ·   '+(motion===1?'x⁴ + x + 1':'x⁴ + x³ + 1'));
+  let svg='';
+  for(const cycle of G.cycles){
+    const count=cycle.length,r={1:0,15:169,5:112,3:57}[count];
+    if(r)svg+=circle(240,199,r,'none','#c5ccdd');
+    for(let i=0;i<count;i++){
+      const a=2*Math.PI*i/count-Math.PI/2;
+      const x=240+r*Math.cos(a),y=199+r*Math.sin(a);
+      const isImage=i===k%count, fixed=k%count===0;
+      svg+=circle(x,y,17,isImage?'#e0457f':fixed?'#dfe8ff':'#284cad',fixed?'#e0457f':'#284cad');
+      svg+=label(x,y+5,cycle[i],fixed&&!isImage?'#18243a':'#fff');
+    }
+  }
+  $('atlas').innerHTML=svg;
+}
+$('rule90').onclick=()=>{motion=11;orbit();};
+$('rule150').onclick=()=>{motion=1;orbit();};
+$('back').onclick=()=>{$('step').value=(Number($('step').value)+15)%16;orbit();};
+$('advance').onclick=()=>{$('step').value=(Number($('step').value)+1)%16;orbit();};
+$('step').oninput=orbit;
+const codes={110011:'A','011110':'B',101101:'C'};
+const badge=c=>'<span class="symbol '+codes[c]+'">'+codes[c]+' · '+c+'</span>';
+function primal(z){
+  const v=z.map(x=>4*x-z.reduce((s,t)=>s+t,0)),u=[-3,-1,1,3],w=[];
+  for(let i=0;i<4;i++)for(let j=i+1;j<4;j++)w.push(u[i]*v[j]-u[j]*v[i]);
+  const d=w.reduce(gcd,0);
+  return w.map(x=>Math.abs(x/d)%2).join('');
+}
+function analyse(m){
+  const values=[1,3,5,7].map(k=>(m*2**k-1)/3);
+  const factors=new Map();
+  values.forEach((x,i)=>{
+    function take(p){
+      if(!factors.has(p))factors.set(p,[0,0,0,0]);
+      while(x%p===0){factors.get(p)[i]++;x/=p;}
+    }
+    for(let p=2;p*p<=x;p++)if(x%p===0)take(p);
+    if(x>1)take(x);
+  });
+  const rows=[...factors].sort(([a],[b])=>a-b).map(([p,z])=>[p,z,primal(z)]);
+  const cover=[...new Set(rows.map(row=>codes[row[2]]))].sort();
+  return {rows,values,cover};
+}
+function flight(){
+  const m=Number($('seed').value);
+  const valid=Number.isInteger(m)&&m>=5&&m<=599999&&m%6===5;
+  put('error',valid?'':'Enter an integer of the form 6t + 5 from 5 through 599999.');
+  if(!valid){for(const id of ['answer','values','prime-table'])put(id,'');return;}
+  const {rows,values,cover}=analyse(m);
+  put('values','m = '+m+'   →   '+values.join(' · '));
+  put('answer',cover.join(' + ')+'   /   '+cover.length+' of 3 planes represented');
+  $('prime-table').innerHTML=table(['Prime','Valuations','Primitive bits'],rows.map(([p,z,c])=>[p,'('+z.join(', ')+')',badge(c)]));
+}
+$('seed').onchange=flight;$('compute').onclick=flight;
+for(const m of [5,11,17,137,1001]){
+  const b=document.createElement('button');
+  b.textContent=String(m);b.onclick=()=>{$('seed').value=m;flight();};$('examples').append(b);
+}
+$('plane-table').innerHTML=table(['Plane','State masks','Orbit size','Four octad labels'],
+ G.pencil.map(i=>[badge(G.symbols[i]),G.planes[i].join(', '),G.plane_orbits.find(x=>x.includes(i)).length,G.octad_halves[i].map(x=>x+16).join(', ')]).sort((x,y)=>x[0].localeCompare(y[0])));
+$('hits').innerHTML=['C','AC','BC','ABC'].map(x=>'<div><small>'+x.split('').join(' + ')+'</small><b>'+D.flights.hits[x].toLocaleString('en')+'</b></div>').join('');
+function modular(){
+  const n=Number($('degree').value),row=D.modular.first_fourier_jacobi[n-1];
+  put('which','n = '+n);put('an',G.eta[n-1]);put('tn',D.modular.symmetric_trace[n]);
+  const powers=Object.keys(row).map(Number).sort((a,b)=>a-b);
+  $('fj').innerHTML=powers.map((k,i)=>{
+    const x=row[k],sign=x<0?' − ':i?' + ':'';
+    return sign+(Math.abs(x)===1&&k?'':Math.abs(x))+(k===0?'':k===1?'y':'y<sup>'+k+'</sup>');
+  }).join('');
+  put('moments','At y = 1 the sum is '+powers.reduce((s,k)=>s+row[k],0)+'. Half the second moment in the y-exponent is '+powers.reduce((s,k)=>s+k*k*row[k]/2,0)+', matching the newform coefficient.');
+}
+$('degree').oninput=modular;
+const pairs=entry=>entry.last_relation.map(([i,r])=>'('+i+', '+r+')').join(' ');
+function rank(){
+  const j=Number($('depth').value),data=D.ranks.profiles[j],w=data.first_full_width,size=data.directions;
+  put('j',j);put('small-r',data.rank[256]);put('full-r',size);put('full-d',w.toLocaleString('en'));
+  put('last',j>=11?'The last two columns to separate come from depth 11. At steps 52,201,960 and 52,201,962 their bits are 0 and 1.':'The last relation involves '+data.last_relation.length+' columns and disappears at width '+w+'.');
+  const points=Object.entries(data.rank).map(([d,r])=>[Number(d),r]);
+  points.push([w-1,size-1],[w,size]);points.sort((a,b)=>a[0]-b[0]);
+  const X=v=>55+(Math.log2(v)-6)*45,Y=r=>227-189*r/size;
+  let svg='';
+  for(const q of [0,.5,1]){
+    const y=Y(q*size);
+    svg+='<path d="M55 '+y+' h405" stroke="#dde2ef"/>'+label(25,y+5,100*q+'%');
+  }
+  for(const x of [64,256,1024,4096,32768])svg+=label(X(x),251,x);
+  svg+='<polyline fill="none" stroke="#6c46c4" stroke-width="3" points="'+points.map(([x,y])=>X(x)+','+Y(y)).join(' ')+'"/>';
+  for(const [x,y] of points)svg+=circle(X(x),Y(y),3.6,'#6c46c4');
+  svg+=circle(X(w),Y(size),7,'#e0457f')+label(X(w),19,w,'#e0457f',16);
+  $('chart').innerHTML=svg;
+}
+$('depth').oninput=rank;
+$('full-table').innerHTML=table(['j','D','Final relation, summed modulo 2'],D.ranks.profiles.map(e=>[e.depth,e.first_full_width,pairs(e)]));
+$('controls').innerHTML=table(['Slip placement','Rank range','Median','Rank ≤ 221'],[['uniform','Uniform'],['local','Within blocks'],['gaps','Reordered gaps'],['rotate','Rotated blocks']].map(([k,t])=>{
+  const v=D.controls[k];return [t,v.min+'–'+v.max,v.median,v.at_or_below+' / 500'];
+}));
+orbit();flight();modular();rank();
+
+</script>
+</body>
+</html>
