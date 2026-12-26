@@ -28,6 +28,8 @@ The live views had drifted from Gemini’s instruments: dark teal panels, thin p
 
 Source: Gemini (Neon), tab 1 of <code>c3_2z_living_spec_prime_forms.html</code>. The 32 × 32 field is v = clamp(0.42 h<sub>A</sub> + 0.22 h<sub>B</sub> + 0.36 wave), seeded by the prime-factor tower heights of the digits of c in the chosen unit and by the Odd Mirror Knot amplitude √((r − 1)/e). Layers 0–3 average 1×1 to 8×8 blocks. The Hopf panel uses ṙ = μr − r³; with the digit wired in, μ = bias + 0.30 × (height − 2). Rules, ranges and defaults are unchanged; layer names are kept as Gemini’s labels and are not a physical renormalization.
 
+- **Deductions.** The derivations for all five Prime Forms screens (digit towers and unit periods, lattice variance, Recamán walls and dedup, the odd mirror knot, Ω layers and the light loop, the Hopf detector) are on the [deductions page](../interactive/prime-forms-deductions.html), labelled proved here, finite computation, chosen or open. Check: `node interactive/verify_prime_forms_deductions.cjs`.
+
 ## Complex tetration
 
 Recovered source: <code>gemini-code-1795274340354.html</code>. Original defaults: N = 64 updates, p = 0.08, σ = 0.015, M = 24 and c = 1.32 + 0.38i. The rectangle remains Re c in [−3.2, 3.8], Im c in [−2.6, 2.6]. The real presets remain e^(−e) and e^(1/e).

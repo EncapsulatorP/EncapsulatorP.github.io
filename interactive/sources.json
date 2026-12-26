@@ -228,6 +228,7 @@
       "evidenceClass": "Defined coarse-graining · exact normal form",
       "boundary": "Layer names are illustrative labels, not a physical renormalization; information lost is a heuristic readout. The Hopf panel is the exact normal form r' = mu r - r^3 with stable cycle radius sqrt(mu).",
       "originalTopicScript": "sources/gemini-rg-lattice-hopf-original.js.txt",
+      "deductions": "prime-forms-deductions.html",
       "adaptation": [
         "Port tab 1 of the c3.2z workspace (drawRG, dimensionState, renderDimension, paintDimension) with its constants, unit tree, ranges and defaults unchanged.",
         "Bring the knot r/e and third-layer controls that drive the lattice into the same exhibit.",
