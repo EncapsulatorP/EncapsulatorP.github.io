@@ -44,7 +44,7 @@
   ];
   const topicsById = new Map(topics.map(topic => [topic.id, topic]));
   const topicsByNumber = new Map(topics.map(topic => [topic.number, topic]));
-  const featured = ['8', '9', '10', '15', '15b', '16', '1', '19'].map(number => topicsByNumber.get(number));
+  const featured = ['20', '19', '18', '17', '16', '15', '15b', '9', '8', '1'].map(number => topicsByNumber.get(number));
   const legacyTopics = topics.filter(topic => !featured.includes(topic));
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
   function requestedTopic() {
