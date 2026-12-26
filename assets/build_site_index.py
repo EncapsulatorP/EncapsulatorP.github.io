@@ -159,7 +159,7 @@ def build_treasures() -> str:
             href = "../index.html" + href
         elif not href.startswith("http"):
             href = "../" + href
-        flags.append(card(f["statusLine"], "proved" if f["status"] == "proved" else "computed", f["title"], href, esc(f["result"])))
+        flags.append(card(f["statusLine"], "proved" if f["status"] in ("proved", "lean") else "computed", f["title"], href, esc(f["result"])))
     entries = json.loads((ROOT / "atlas/catalog.json").read_text(encoding="utf-8"))["entries"]
     exact = [e for e in entries if e["status"] == "exact"]
     families: dict[str, list[dict]] = {}

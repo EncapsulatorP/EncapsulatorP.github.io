@@ -1,9 +1,10 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-23",
+  "asOf": "2026-12-26",
   "purpose": "One record per flagship project. The homepage strip and the organization README table are generated from this file by planning/build_flagships.py. Repository purposes, ranks and routes stay in roadmap.json; atlas statements stay in atlas/catalog.json. This file only adds the status line, tested range, baseline and reproduction command for the flagships.",
   "labels": {
     "proved": "Proved",
+    "lean": "Checked in Lean",
     "computed": "Computed",
     "open": "Open"
   },
@@ -18,41 +19,52 @@
       "baseline": "A proof has no baseline. The decimal check is a second route to the same numbers.",
       "reproduce": "python3 atlas/reproduce.py",
       "reproduceIn": "EncapsulatorP.github.io",
-      "repositories": ["EncapsulatorP.github.io", "Some_playful_boundary_paths_and_brun_twin_prime_sign_flipping_towers"],
-      "atlasEntries": ["alternating-tower-convergence", "tower-envelope"],
+      "repositories": [
+        "EncapsulatorP.github.io",
+        "Some_playful_boundary_paths_and_brun_twin_prime_sign_flipping_towers"
+      ],
+      "atlasEntries": [
+        "alternating-tower-convergence",
+        "tower-envelope"
+      ],
       "href": "atlas/entries/alternating-tower-convergence.html",
       "source": "https://github.com/EncapsulatorP/EncapsulatorP.github.io/blob/main/atlas/mathematical-notes.md#alternating-real-towers"
     },
     {
-      "id": "goldbach-diagnostics",
-      "title": "Goldbach diagnostics: exact counts against a calibrated model",
-      "status": "computed",
-      "statusLine": "Computed · every even N up to 100,000",
-      "result": "Exact unordered Goldbach pair counts by integer number-theoretic transform, tested against brute force on small ranges. Against the calibrated Hardy–Littlewood model the normalized residual has mean −0.038 and standard deviation 1.01.",
-      "tested": "Even N ≤ 100,000. The residual still drifts with log N (slope about −0.129) and its class means across N mod 30 are spread by about 1.12.",
-      "baseline": "Reciprocal-log density convolution times the singular-series factor, with a two-parameter correction h·exp(α + β/log N).",
-      "reproduce": "python -m unittest discover -s tests -v && python scripts/shattering_mirrors.py --max-n 100000",
-      "reproduceIn": "goldbach_busy_collatz",
-      "scope": "The Goldbach conjecture itself is open.",
-      "repositories": ["goldbach_busy_collatz"],
-      "atlasEntries": ["goldbach-power-two-spine"],
-      "href": "#goldbach",
-      "source": "https://github.com/EncapsulatorP/goldbach_busy_collatz/blob/main/RESULTS.md"
+      "id": "mixed-towers",
+      "title": "Mixed power towers: a convergence criterion under caps",
+      "status": "lean",
+      "statusLine": "Checked in Lean · written proof, outside review pending",
+      "result": "A mixed tower alternates bases aᵢ > 1 > bᵢ > 0. Under caps Pᵢ, every tower converges exactly when a computable sum Bₙ grows without bound, and the width is Bₙ^(−1/2) up to absolute constants. The critical constant cap is P∗ = (3 − 2√2)·e^(2√2) ≈ 2.9028.",
+      "tested": "The criterion, the two-sided width bound, the sharp threshold and the width limit at the critical cap compile in Lean 4.24.0 against a pinned Mathlib with only the standard axioms. The numbers are recomputed by separate code in double precision.",
+      "baseline": "A proof has no baseline. The independent numerical checks are diagnostics and carry no interval certificates.",
+      "reproduce": "python3 atlas/verify_mixed_towers.py --check",
+      "reproduceIn": "EncapsulatorP.github.io",
+      "scope": "The Lean source sits in a private repository for now. The frequency law for oscillating caps is a proposed law with numerical support.",
+      "repositories": [
+        "EncapsulatorP.github.io"
+      ],
+      "atlasEntries": [],
+      "href": "atlas/proofs/mixed-tower-criterion.html",
+      "source": "https://github.com/EncapsulatorP/EncapsulatorP.github.io/blob/main/atlas/verify_mixed_towers.py"
     },
     {
-      "id": "prime-tower-diagnostics",
-      "title": "Prime-tower diagnostics: p-adic heights at prime indices",
-      "status": "computed",
-      "statusLine": "Computed · N = 50,000, 5,108 prime indices",
-      "result": "For A_n = (6n)!/((3n)!(n!)³), the p-adic heights taken at prime indices have mean cross-base correlation 0.1164, against 0.0923 ± 0.0057 for uniform controls and 0.0949 ± 0.0044 for residue-matched controls.",
-      "tested": "N = 50,000 after a warm-up of 100, 300 resamples per control. Monte Carlo p = 0.0033, the smallest value 300 resamples can give.",
-      "baseline": "Uniformly drawn index sets and index sets matched on residue class.",
-      "reproduce": "python3 scripts/prime_index_dependence_test.py",
-      "reproduceIn": "prime-tower-diagnostics",
-      "repositories": ["prime-tower-diagnostics"],
+      "id": "collatz-mahler",
+      "title": "Collatz in two norms: exact minimum degrees",
+      "status": "lean",
+      "statusLine": "Checked in Lean · degree laws for 3n ± 1 and 5n + 1",
+      "result": "After r shortcut steps, with q = 2^r, the least degree of a polynomial with integer binomial coordinates that matches the iterate modulo 2^b is q·⌈b/2⌉ for (3n ± 1)/2 and (q/2)(b + 1) for (5n + 1)/2. At depth three all three rules need degree 24 for five bits; for six bits, 5n + 1 needs 28.",
+      "tested": "Lean 4.24.0 receipt in atlas/collatz-mahler-receipt.json. The check script recomputes with exact integers: 4,593 witness settings and 273 minimum degrees.",
+      "baseline": "A proof has no baseline. The exact difference-table calculation is a second route to the same degrees.",
+      "reproduce": "node atlas/verify_collatz_mahler.cjs",
+      "reproduceIn": "EncapsulatorP.github.io",
+      "scope": "Orbit convergence is a separate, open question. The dyadic classification is a research draft with provisional priority.",
+      "repositories": [
+        "EncapsulatorP.github.io"
+      ],
       "atlasEntries": [],
-      "href": "https://github.com/EncapsulatorP/prime-tower-diagnostics#readme",
-      "source": "https://github.com/EncapsulatorP/prime-tower-diagnostics/blob/main/results.md"
+      "href": "atlas/collatz-mahler.html",
+      "source": "https://github.com/EncapsulatorP/EncapsulatorP.github.io/blob/main/atlas/CollatzMahler.lean"
     },
     {
       "id": "recaman",
@@ -65,10 +77,49 @@
       "reproduce": "python scripts/analyze_hole_mechanisms.py --check",
       "reproduceIn": "recaman",
       "scope": "Whether any catalogued value stays unvisited forever is open; the catalogue is Benjamin Chaffin's published list.",
-      "repositories": ["recaman"],
+      "repositories": [
+        "recaman"
+      ],
       "atlasEntries": [],
       "href": "#recaman",
       "source": "https://github.com/EncapsulatorP/recaman/blob/main/wiki/Findings.md"
+    },
+    {
+      "id": "prime-tower-diagnostics",
+      "title": "Prime-tower diagnostics: p-adic heights at prime indices",
+      "status": "computed",
+      "statusLine": "Computed · N = 50,000, 5,108 prime indices",
+      "result": "For A_n = (6n)!/((3n)!(n!)³), the p-adic heights taken at prime indices have mean cross-base correlation 0.1164, against 0.0923 ± 0.0057 for uniform controls and 0.0949 ± 0.0044 for residue-matched controls.",
+      "tested": "N = 50,000 after a warm-up of 100, 300 resamples per control. Monte Carlo p = 0.0033, the smallest value 300 resamples can give.",
+      "baseline": "Uniformly drawn index sets and index sets matched on residue class.",
+      "reproduce": "python3 scripts/prime_index_dependence_test.py",
+      "reproduceIn": "prime-tower-diagnostics",
+      "repositories": [
+        "prime-tower-diagnostics"
+      ],
+      "atlasEntries": [],
+      "href": "https://github.com/EncapsulatorP/prime-tower-diagnostics#readme",
+      "source": "https://github.com/EncapsulatorP/prime-tower-diagnostics/blob/main/results.md"
+    },
+    {
+      "id": "goldbach-diagnostics",
+      "title": "Goldbach diagnostics: exact counts against a calibrated model",
+      "status": "computed",
+      "statusLine": "Computed · every even N up to 100,000",
+      "result": "Exact unordered Goldbach pair counts by integer number-theoretic transform, tested against brute force on small ranges. Against the calibrated Hardy–Littlewood model the normalized residual has mean −0.038 and standard deviation 1.01.",
+      "tested": "Even N ≤ 100,000. The residual still drifts with log N (slope about −0.129) and its class means across N mod 30 are spread by about 1.12.",
+      "baseline": "Reciprocal-log density convolution times the singular-series factor, with a two-parameter correction h·exp(α + β/log N).",
+      "reproduce": "python -m unittest discover -s tests -v && python scripts/shattering_mirrors.py --max-n 100000",
+      "reproduceIn": "goldbach_busy_collatz",
+      "scope": "The Goldbach conjecture itself is open.",
+      "repositories": [
+        "goldbach_busy_collatz"
+      ],
+      "atlasEntries": [
+        "goldbach-power-two-spine"
+      ],
+      "href": "#goldbach",
+      "source": "https://github.com/EncapsulatorP/goldbach_busy_collatz/blob/main/RESULTS.md"
     }
   ]
 }

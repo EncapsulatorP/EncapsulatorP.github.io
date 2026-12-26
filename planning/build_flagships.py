@@ -21,6 +21,9 @@ FIELDS = ("id", "title", "status", "statusLine", "result", "tested", "baseline",
           "reproduce", "reproduceIn", "repositories", "href", "source")
 
 
+COUNT_WORDS = {4: "Four", 5: "Five", 6: "Six", 7: "Seven", 8: "Eight"}
+
+
 def require(ok, message):
     if not ok:
         raise ValueError(message)
@@ -71,7 +74,7 @@ def render_html(data):
         ".fl-card{display:flex;flex-direction:column;gap:8px;padding:18px;border:1px solid #d5d9e6;border-left:4px solid #8054b5;border-radius:12px;background:#fff}"
         ".fl-card.fl-proved{border-left-color:#284cad}.fl-card.fl-open{border-left-style:dashed}"
         ".fl-status{margin:0;font:700 11.5px/1.35 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#61518b}"
-        ".fl-proved .fl-status{color:#284cad}.fl-card h3{margin:0;font-size:18px;line-height:1.25}.fl-card h3 a{color:#18243a;text-decoration:none}"
+        ".fl-card.fl-lean{border-left-color:#284cad}.fl-proved .fl-status,.fl-lean .fl-status{color:#284cad}.fl-card h3{margin:0;font-size:18px;line-height:1.25}.fl-card h3 a{color:#18243a;text-decoration:none}"
         ".fl-card h3 a:hover,.fl-card h3 a:focus-visible{text-decoration:underline}.fl-card p{margin:0;font-size:14.5px;line-height:1.5;color:#4e586a}"
         ".fl-card dl{margin:4px 0 0;display:grid;grid-template-columns:auto 1fr;gap:5px 10px;font-size:13.5px;line-height:1.45;color:#4e586a}"
         ".fl-card dt{font:600 11px/1.6 system-ui,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:#61518b}.fl-card dd{margin:0;min-width:0}"
@@ -81,7 +84,7 @@ def render_html(data):
     )
     return (
         f'{START}\n<div class="fl" id="flagships" aria-labelledby="flagships-title">{style}'
-        f'<p class="kick" id="flagships-title">Four flagships · status as of {esc(data["asOf"])}</p>'
+        f'<p class="kick" id="flagships-title">{COUNT_WORDS.get(len(cards), str(len(cards)))} flagships · status as of {esc(data["asOf"])}</p>'
         f'<div class="fl-grid">\n' + "\n".join(cards) + f'\n</div></div>\n{END}'
     )
 
