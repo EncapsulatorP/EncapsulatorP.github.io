@@ -11,9 +11,8 @@ jobs:
       issues: write
       pull-requests: write
     steps:
-    - name: 'Auto-assign issue'
-      uses: pozil/auto-assign-issue@v1
-      with:
-          repo-token: ${{ secrets.GITHUB_TOKEN }}
-          assignees: kugguk2022
-          numOfAssignee: 1
+    - name: Auto-assign issue or pull request
+      env:
+        GH_TOKEN: ${{ github.token }}
+        NUMBER: ${{ github.event.issue.number || github.event.pull_request.number }}
+      run: gh api --method POST "repos/${GITHUB_REPOSITORY}/issues/${NUMBER}/assignees" -f 'assignees[]=kugguk2022'
