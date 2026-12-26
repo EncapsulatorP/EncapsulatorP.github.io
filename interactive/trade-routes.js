@@ -162,6 +162,47 @@ function skipChords(port, k, flip, n) {
 function portsOnShape(port, k, flip, n, m) { const N = 1 << k, cells = route(k, flip), L = cells.length, out = []; for (let j = 0; j < m; j++) { const c = cells[Math.min(L - 1, Math.floor((j + 0.5) * L / m))]; out.push({ uv: [(c[0] + 0.5) / N, (c[1] + 0.5) / N], p: place(port, (c[0] + 0.5) / N, (c[1] + 0.5) / N, n) }); } return out; }
 function sailRoutes(pts, d) { const E = []; for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) if (Math.hypot(pts[i].p[0] - pts[j].p[0], pts[i].p[1] - pts[j].p[1], pts[i].p[2] - pts[j].p[2]) <= d) E.push([i, j]); return E; }
 function sailWindow(port, k, flip, n, ports, d) { return [ports - 1, ports, ports + 1, ports + 2].map(m => { const pts = portsOnShape(port, k, flip, n, m), E = sailRoutes(pts, d), deg = pts.map(() => 0); for (const [i, j] of E) { deg[i]++; deg[j]++; } return { m, pts, edges: E, routes: E.length, lonely: deg.filter(v => v === 0).length }; }); }
+
+// The low bit of a base-four quadrant chooses x. Rows start at the top.
+function mortonCell(k, d) {
+  let x = 0, y = 0;
+  for (let i = 0; i < k; ++i, d >>= 2) {
+    x |= (d & 1) << i;
+    y |= ((d >> 1) & 1) << i;
+  }
+  return [x, y];
+}
+
+// Every leg is counted, including the long Morton jumps. No return leg.
+// j is the number of the destination cell, starting at zero.
+function solarRoute(k, kind, digits) {
+  const cell = kind === 'z' ? mortonCell : hilbertCell;
+  const cells = Array.from({ length: 4 ** k }, (_, d) => cell(k, d));
+  const weights = [];
+  let A = 0, B = 0;
+  for (let j = 1; j < cells.length; ++j) {
+    let r = 0;
+    for (let q = j; q % 4 === 0; q /= 4) ++r;
+    const weight = digits ? 1 + digits[r] : 1;
+    weights.push(weight);
+    A += weight * (cells[j][0] - cells[j - 1][0]) ** 2;
+    B += weight * (cells[j][1] - cells[j - 1][1]) ** 2;
+  }
+  return { cells, weights, A, B };
+}
+
+function solarEnergy(A, B, t) {
+  const x = A * Math.exp(2 * t), y = B * Math.exp(-2 * t);
+  return { x, y, total: x + y, share: x / (x + y), balance: Math.log(B / A) / 4 };
+}
+
+// Hopf image of (w,1) / sqrt(1+|w|²). In the second view, rotate w by -i
+// so that each sun puts its own axis across the screen before camera rotation.
+function hopfSun(x, y, axis) {
+  const u = axis === 'x' ? x : y, v = axis === 'x' ? y : -x;
+  const r2 = u * u + v * v, den = 1 + r2;
+  return [2 * u / den, 2 * v / den, (r2 - 1) / den];
+}
 /*MATH-END*/
 
 const $ = id => document.getElementById(id), canvas = $('trCanvas'), ctx = canvas.getContext('2d'), stage = $('trStage'), lab = $('tr-lab');
@@ -194,7 +235,7 @@ let cam = null;
 const project = q => { const x1 = q[0] * cam.cY - q[2] * cam.sY, z1 = q[0] * cam.sY + q[2] * cam.cY, y2 = q[1] * cam.cP - z1 * cam.sP, z2 = q[1] * cam.sP + z1 * cam.cP, p = 3.6 / (3.6 + z2); return [cam.cx + x1 * cam.R * p, cam.cy - y2 * cam.R * p]; };
 // ---- unit-length routes: search the library, rank it, draw the chosen configuration
 function startRouteSearch() {
-  state.mode = 'unit'; document.querySelectorAll('[data-mode]').forEach(x => x.classList.toggle('on', x.dataset.mode === 'unit')); syncMode();
+  state.mode = 'unit'; syncMode();
   state.unitRows = ROUTE_LIBRARY.map(e => ({ entry: e, best: null, tried: 0 })); state.unitPick = null; $('btnRoutes').textContent = 'Searching…';
   state.unitJob = (function* () { for (const row of state.unitRows) for (const T of row.entry.scales) { const r = buildRoutes(row.entry, state.unitN, T); row.tried++; if (!row.best || r.edges.length > row.best.edges.length) row.best = r; state.unitPick = row; yield; } })();
   state.dirty = true; wake();
@@ -217,9 +258,245 @@ function drawUnit(w, h) {
   ctx.fillStyle = C.ink; ctx.fillText(`${p.entry.name}: ${P.length} ports, ${p.best.edges.length} routes of exactly one day’s sail` + (p.best.T > 1 ? ` (lattice step 1/√${p.best.T})` : ''), 24, 28);
   ctx.fillStyle = C.mut; ctx.font = '600 10px ui-monospace, monospace'; ctx.fillText('every line has length exactly 1 · colour shows its direction', 24, 44);
 }
-function syncMode() { const unit = state.mode === 'unit'; $('hilbertStats').style.display = unit ? 'none' : ''; $('unitStats').style.display = unit ? '' : 'none'; $('portPills').style.opacity = unit ? 0.45 : 1; }
+// The two suns share a route and a clock, independent of the folding map.
+const sun = {
+  t: 0, yaw: -0.24, pitch: 0.22, playing: !reduceMotion, progress: 0,
+  route: null, cache: null, current: -1
+};
+const sunMap = $('sunMap'), mapCtx = sunMap.getContext('2d');
+const energyFormat = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 });
+const energyText = n => energyFormat.format(n);
+function loadCargo() {
+  const k = +$('sunOrder').value, kind = $('sunKind').value, p = +$('sunBase').value;
+  const digits = p ? window.CarryDrift.lifts(p)[2].slice(0, k) : null;
+  sun.route = solarRoute(k, kind, digits);
+  sun.N = 2 ** k;
+  sun.progress = 0;
+  $('sunLeg').max = sun.route.weights.length;
+  $('sunNext').hidden = kind !== 'z';
+  $('sunCargo').textContent = digits
+    ? 'Lift of 2, low digits first · ' + digits.join(' · ') + '. Count the base-4 carries on this leg. Skip that many digits and add one to the next digit for the load.'
+    : 'Each leg carries one unit. Try a lift to change the price of crossing between blocks.';
+  updateSuns();
+}
+
+function updateSuns() {
+  if (!sun.route) return loadCargo();
+  const { A, B, cells } = sun.route;
+  const { x, y, total, share } = solarEnergy(A, B, sun.t);
+  const sx = Math.exp(sun.t), sy = 1 / sx;
+  sun.points = cells.map(([i, j]) => [((2 * i + 1) / sun.N - 1) * sx, (1 - (2 * j + 1) / sun.N) * sy]);
+  sun.share = share;
+  const tenths = Math.round(share * 1000);
+  $('sunX').textContent = (tenths / 10).toFixed(1) + '%';
+  $('sunY').textContent = ((1000 - tenths) / 10).toFixed(1) + '%';
+  $('sunStretch').value = sun.t;
+  $('sunT').textContent = 't = ' + sun.t.toFixed(3);
+  $('sunEx').textContent = energyText(x);
+  $('sunEy').textContent = energyText(y);
+  $('sunTotal').textContent = energyText(total);
+  $('sunProduct').textContent = energyText(A * B);
+  const min = 2 * Math.sqrt(A * B);
+  $('sunSaving').textContent = Math.abs(x - y) < total * 1e-10
+    ? 'Balanced. Both axes cost ' + energyText(x) + ' each. This is the minimum.'
+    : 'Minimum ' + energyText(min) + ' · Balance cuts the total by ' + (100 * (1 - min / total)).toFixed(2) + '%.';
+  $('sunSail').textContent = sun.playing ? 'Pause ship' : 'Sail';
+  sun.current = -1;
+  sun.cache = null;
+  state.dirty = true;
+}
+
+function pickLeg(index) {
+  sun.playing = false;
+  sun.progress = index + 0.5;
+  $('sunSail').textContent = 'Sail';
+  sun.current = -1;
+  state.dirty = true;
+}
+for (const id of ['sunKind', 'sunOrder', 'sunBase']) $(id).addEventListener('change', loadCargo);
+$('sunStretch').addEventListener('input', e => { sun.t = +e.target.value; updateSuns(); });
+$('sunBalance').addEventListener('click', () => {
+  const { A, B } = sun.route;
+  sun.t = solarEnergy(A, B, 0).balance;
+  updateSuns();
+});
+$('sunReset').addEventListener('click', () => {
+  sun.t = 0; sun.yaw = -0.24; sun.pitch = 0.22; sun.progress = 0;
+  updateSuns();
+});
+$('sunLeg').addEventListener('input', e => pickLeg(+e.target.value - 1));
+$('sunNext').addEventListener('click', () => {
+  const { cells, weights } = sun.route;
+  for (let step = 1; step <= weights.length; ++step) {
+    const i = (Math.floor(sun.progress) + step) % weights.length;
+    if (Math.abs(cells[i][0] - cells[i + 1][0]) + Math.abs(cells[i][1] - cells[i + 1][1]) > 1) {
+      pickLeg(i); break;
+    }
+  }
+});
+$('sunSail').addEventListener('click', () => {
+  sun.playing = !sun.playing;
+  $('sunSail').textContent = sun.playing ? 'Pause ship' : 'Sail';
+  state.dirty = true;
+});
+
+// Two oblique views of the Hopf base sphere. Depth, before the last
+// orthographic projection, determines which parts of the track are faint.
+const sunColours = [
+  { axis: 'x', rim: '#ea8111', ink: '#8b3505', core: '#fff6a6', edge: '#ffb12f', glow: '#ffbc36' },
+  { axis: 'y', rim: '#644acc', ink: '#332179', core: '#e0e8ff', edge: '#a18af9', glow: '#a08aff' }
+];
+const TAU = 2 * Math.PI;
+function sunView(cx, cy, R, colour) {
+  const ca = Math.cos(sun.yaw), sa = Math.sin(sun.yaw);
+  const cb = Math.cos(sun.pitch), sb = Math.sin(sun.pitch);
+  function project3(x, y, z) {
+    const u = ca * x + sa * z, v = ca * z - sa * x;
+    return [cx + R * u, cy - R * (cb * y - sb * v), sb * y + cb * v];
+  }
+  const chart = (x, y) => project3(...hopfSun(x, y, colour.axis));
+  return { cx, cy, R, colour, chart, project3 };
+}
+
+function drawSun(g, view, share) {
+  const { cx, cy, R, colour: c, chart, project3 } = view;
+  const arc = (r, f = 1) => { g.beginPath(); g.arc(cx, cy, r * R, -TAU / 4, TAU * (f - 0.25)); };
+  g.save();
+  const glow = g.createRadialGradient(cx, cy, 0.93 * R, cx, cy, 1.43 * R);
+  glow.addColorStop(0, c.glow + '80'); glow.addColorStop(1, c.glow + '00');
+  arc(1.43); g.fillStyle = glow; g.fill();
+  g.strokeStyle = c.rim; g.globalAlpha = 0.28 + 0.5 * share;
+  g.lineWidth = 1;
+  g.beginPath();
+  for (let i = 0; i < 120; ++i) {
+    const a = TAU * i / 120, dx = R * Math.cos(a), dy = R * Math.sin(a);
+    const ray = 1.14 + (i % 10 === 0 ? 0.105 : i % 5 === 0 ? 0.065 : 0.013) * (0.6 + share);
+    g.moveTo(cx + 1.115 * dx, cy + 1.115 * dy);
+    g.lineTo(cx + ray * dx, cy + ray * dy);
+  }
+  g.stroke(); g.globalAlpha = 1;
+  g.lineWidth = Math.max(2.5, R * 0.035);
+  arc(1.064); g.strokeStyle = c.rim + '38'; g.stroke();
+  arc(1.064, share); g.strokeStyle = c.rim; g.stroke();
+  const skin = g.createRadialGradient(cx - R * 0.34, cy - R * 0.41, 0, cx, cy, R);
+  skin.addColorStop(0, '#fff'); skin.addColorStop(0.55, c.core); skin.addColorStop(1, c.edge);
+  arc(1); g.fillStyle = skin; g.fill(); g.clip();
+  g.lineWidth = 0.75; g.strokeStyle = c.ink + '39';
+  g.beginPath();
+  for (let i = -5; i <= 5; ++i) {
+    const a = i * Math.PI / 12;
+    for (let q = 0; q <= 96; ++q) {
+      const b = TAU * q / 96;
+      const p = project3(Math.cos(a) * Math.cos(b), Math.sin(a), Math.cos(a) * Math.sin(b));
+      if (q === 0 || p[2] > 0) g.moveTo(p[0], p[1]); else g.lineTo(p[0], p[1]);
+    }
+  }
+  g.stroke();
+  // Sample each straight leg before the nonlinear map. Splitting at
+  // depth zero avoids drawing long jumps as chords through the sun.
+  const paths = [new Path2D(), new Path2D()];
+  let prev = chart(...sun.points[0]);
+  for (let i = 1; i < sun.points.length; ++i) {
+    const a = sun.points[i - 1], b = sun.points[i];
+    const n = Math.max(2, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) * 26));
+    for (let j = 1; j <= n; ++j) {
+      const pt = chart(a[0] + (b[0] - a[0]) * j / n, a[1] + (b[1] - a[1]) * j / n);
+      const path = paths[Number(pt[2] + prev[2] <= 0)];
+      path.moveTo(prev[0], prev[1]); path.lineTo(pt[0], pt[1]);
+      prev = pt;
+    }
+  }
+  g.lineCap = 'round';
+  g.lineWidth = Math.max(0.85, Math.min(2.35, R * 0.135 / sun.N));
+  g.globalAlpha = 0.23; g.strokeStyle = c.ink; g.stroke(paths[0]);
+  g.globalAlpha = 0.94; g.stroke(paths[1]);
+  g.restore();
+}
+
+function makeSunChart(w, h) {
+  const R = Math.min(w * 0.189, h * 0.365);
+  const views = sunColours.map((c, i) => sunView(w * (0.25 + i * 0.5), h / 2, R, c));
+  // Keep the static geometry off the animation path. Rebuild on resize,
+  // rotation, stretch and route changes, never on a sailing tick.
+  const layer = document.createElement('canvas');
+  layer.width = canvas.width; layer.height = canvas.height;
+  const g = layer.getContext('2d');
+  g.setTransform(ctx.getTransform());
+  views.forEach((v, i) => drawSun(g, v, i ? 1 - sun.share : sun.share));
+
+  const flat = document.createElement('canvas');
+  const side = flat.width = flat.height = sunMap.width;
+  const scale = side * 0.445 / Math.exp(Math.abs(sun.t));
+  const flatPoint = (x, y) => [side / 2 + x * scale, side / 2 - y * scale];
+  const m = flat.getContext('2d');
+  m.lineWidth = 1; m.strokeStyle = '#ccd5ec'; m.beginPath();
+  const X = Math.exp(sun.t), Y = 1 / X;
+  for (let j = 0; j <= sun.N; ++j) {
+    const f = 2 * j / sun.N - 1;
+    m.moveTo(...flatPoint(f * X, -Y)); m.lineTo(...flatPoint(f * X, Y));
+    m.moveTo(...flatPoint(-X, f * Y)); m.lineTo(...flatPoint(X, f * Y));
+  }
+  m.stroke(); m.strokeStyle = '#244896'; m.lineWidth = sun.N > 16 ? 1.35 : 3;
+  m.beginPath();
+  for (const p of sun.points) m.lineTo(...flatPoint(...p));
+  m.stroke();
+  return { layer, views, flat, flatPoint, w, h };
+}
+function drawSuns(w, h) {
+  const old = sun.cache;
+  if (!old || w !== old.w || h !== old.h || canvas.width !== old.layer.width || canvas.height !== old.layer.height)
+    sun.cache = makeSunChart(w, h);
+  const { layer, views, flat, flatPoint } = sun.cache;
+  ctx.save(); ctx.resetTransform(); ctx.drawImage(layer, 0, 0); ctx.restore();
+  const i = Math.floor(sun.progress), f = sun.progress - i;
+  const a = sun.points[i], b = sun.points[i + 1];
+  const along = u => [a[0] + u * (b[0] - a[0]), a[1] + u * (b[1] - a[1])];
+  const { cells, weights } = sun.route;
+  if (i !== sun.current) {
+    sun.current = i;
+    $('sunLeg').value = i + 1;
+    $('sunCount').textContent = (i + 1) + ' / ' + weights.length;
+    const dx = cells[i + 1][0] - cells[i][0], dy = cells[i][1] - cells[i + 1][1];
+    const cost = weights[i] * ((dx * Math.exp(sun.t)) ** 2 + (dy * Math.exp(-sun.t)) ** 2);
+    $('sunJump').textContent = 'Δx ' + dx + ' · Δy ' + dy + '\nLoad ×' + weights[i] + '\nCost ' + energyText(cost);
+  }
+  mapCtx.clearRect(0, 0, flat.width, flat.height);
+  mapCtx.drawImage(flat, 0, 0);
+  function marker(g, chart, r) {
+    const pos = chart(...along(f));
+    g.save();
+    g.lineWidth = r * 0.7; g.strokeStyle = '#ed426f'; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(...chart(...a).slice(0, 2));
+    for (let j = 1; j <= 28; ++j) g.lineTo(...chart(...along(j / 28)).slice(0, 2));
+    g.stroke();
+    g.fillStyle = '#142445'; g.strokeStyle = 'white'; g.lineWidth = r * 0.35;
+    g.beginPath(); g.arc(pos[0], pos[1], r, 0, TAU); g.fill(); g.stroke();
+    g.restore();
+  }
+  marker(mapCtx, flatPoint, 8);
+  for (const view of views) marker(ctx, view.chart, Math.max(3.3, Math.min(6, view.R * 0.045)));
+}
+
+function syncMode() {
+  const mode = state.mode, solar = mode === 'hopf';
+  lab.classList.toggle('solar', solar);
+  if (solar) lab.querySelector('.oc-rail').scrollTop = 0;
+  $('hilbertStats').style.display = mode === 'hilbert' ? '' : 'none';
+  $('unitStats').style.display = mode === 'unit' ? '' : 'none';
+  $('portPills').style.opacity = mode === 'unit' ? 0.45 : 1;
+  canvas.setAttribute('aria-label', solar ? 'Two Hopf views of a single route. Outer arcs show horizontal and vertical energy shares.' :
+    mode === 'unit' ? 'Unit distance routes between ports' : 'A Hilbert route on a folding map');
+  document.querySelectorAll('[data-mode]').forEach(b => {
+    b.classList.toggle('on', b.dataset.mode === mode);
+    b.setAttribute('aria-pressed', String(b.dataset.mode === mode));
+  });
+  if (solar) updateSuns();
+  state.dirty = true;
+  wake();
+}
 function render() {
   const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return; ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h);
+  if (state.mode === 'hopf') { drawSuns(w, h); return; }
   if (state.mode === 'unit') { drawUnit(w, h); return; }
   const turn = state.fold, yaw = state.yaw * turn, pitch = state.pitch * turn;
   cam = { cY: Math.cos(yaw), sY: Math.sin(yaw), cP: Math.cos(pitch), sP: Math.sin(pitch), R: Math.min(w, h) * 0.36 * state.zoom, cx: w / 2, cy: h / 2 };
@@ -246,14 +523,20 @@ function wake() { if (active() && !raf) { state.last = 0; raf = requestAnimation
 function frame(ts) {
   raf = 0; if (!active()) return; const dt = state.last ? Math.min(0.05, (ts - state.last) / 1000) : 0; state.last = ts;
   if (state.unitJob) stepRouteSearch();
-  if (state.playing) { state.ship = (state.ship + dt * 0.06) % 1; if (!state.dragging && state.fold > 0.5) state.yaw += dt * 0.2;
+  if (state.mode === 'hopf') {
+    if (sun.playing) {
+      const legs = sun.route.weights.length;
+      sun.progress = (sun.progress + dt * Math.min(legs / 12, 12)) % legs;
+      state.dirty = true;
+    }
+  } else if (state.playing) { state.ship = (state.ship + dt * 0.06) % 1; if (!state.dragging && state.fold > 0.5) state.yaw += dt * 0.2;
     if (state.auto) { state.clock += dt; const c = state.clock % 14; state.fold = c < 3 ? 0 : c < 6 ? (c - 3) / 3 : c < 12 ? 1 : 1 - (c - 12) / 2; $('sliderFold').value = state.fold; $('valFold').textContent = Math.round(100 * state.fold) + '%'; }
     state.dirty = true; }
   if (state.dirty) { render(); state.dirty = false; } raf = requestAnimationFrame(frame);
 }
 $('portPills').innerHTML = PORTS.map((p, i) => `<button type="button" class="pill${i ? '' : ' on'}" data-port="${p.id}">${p.name}</button>`).join('');
 $('flipChips').innerHTML = FLIPS.map((f, i) => `<button type="button" class="chip${i ? '' : ' on'}" data-flip="${f.id}" title="${f.name}">${f.name}</button>`).join('');
-document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => { document.querySelectorAll('[data-mode]').forEach(x => x.classList.toggle('on', x === b)); state.mode = b.dataset.mode; syncMode(); state.dirty = true; }));
+document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => { state.mode = b.dataset.mode; syncMode(); }));
 $('btnRoutes').addEventListener('click', startRouteSearch);
 const fmt = v => v.toLocaleString('en-US');
 $('btnSkip').addEventListener('click', e => { state.skip = !state.skip; e.target.classList.toggle('on', state.skip); state.dirty = true; });
@@ -262,7 +545,7 @@ document.querySelectorAll('[data-p3]').forEach((b, i) => b.addEventListener('cli
 $('sliderP3n').addEventListener('input', e => { state.p3n = +e.target.value; refresh(); });
 $('sliderP3d').addEventListener('input', e => { state.p3d = +e.target.value; refresh(); });
 $('sliderUnitN').addEventListener('input', e => { state.unitN = +e.target.value; $('valUnitN').textContent = state.unitN; });
-document.querySelectorAll('[data-port]').forEach(b => b.addEventListener('click', () => { state.mode = 'hilbert'; document.querySelectorAll('[data-mode]').forEach(x => x.classList.toggle('on', x.dataset.mode === 'hilbert')); syncMode(); document.querySelectorAll('[data-port]').forEach(x => x.classList.toggle('on', x === b)); state.port = PORTS.find(p => p.id === b.dataset.port); refresh(); }));
+document.querySelectorAll('[data-port]').forEach(b => b.addEventListener('click', () => { state.mode = 'hilbert'; syncMode(); document.querySelectorAll('[data-port]').forEach(x => x.classList.toggle('on', x === b)); state.port = PORTS.find(p => p.id === b.dataset.port); refresh(); }));
 document.querySelectorAll('[data-flip]').forEach(b => b.addEventListener('click', () => { state.flip = FLIPS.find(f => f.id === b.dataset.flip); refresh(); }));
 $('btnFind').addEventListener('click', () => { const c = closingFlips(state.port, state.k); if (c.length) state.flip = FLIPS.find(f => f.id === c[(c.indexOf(state.flip.id) + 1) % c.length]); refresh(); });
 $('sliderK').addEventListener('input', e => { state.k = +e.target.value; refresh(); }); $('sliderN').addEventListener('input', e => { state.n = +e.target.value; refresh(); });
@@ -273,9 +556,15 @@ $('btnPorts').addEventListener('click', e => { state.ports = !state.ports; e.tar
 $('btnGrid').addEventListener('click', e => { state.grid = !state.grid; e.target.classList.toggle('on', state.grid); state.dirty = true; });
 let px = 0, py = 0;
 canvas.addEventListener('pointerdown', e => { canvas.setPointerCapture(e.pointerId); state.dragging = true; px = e.clientX; py = e.clientY; });
-canvas.addEventListener('pointermove', e => { if (!state.dragging) return; state.yaw += (e.clientX - px) * 0.008; state.pitch = Math.max(-1.42, Math.min(1.42, state.pitch + (e.clientY - py) * 0.008)); px = e.clientX; py = e.clientY; state.dirty = true; });
+canvas.addEventListener('pointermove', e => { if (!state.dragging) return;
+  if (state.mode === 'hopf') {
+    sun.yaw += (e.clientX - px) * 0.01;
+    sun.pitch = Math.max(-1.5, Math.min(1.5, sun.pitch + (e.clientY - py) * 0.01));
+    px = e.clientX; py = e.clientY; sun.cache = null; state.dirty = true; return;
+  }
+  state.yaw += (e.clientX - px) * 0.008; state.pitch = Math.max(-1.42, Math.min(1.42, state.pitch + (e.clientY - py) * 0.008)); px = e.clientX; py = e.clientY; state.dirty = true; });
 const drop = () => { state.dragging = false; }; canvas.addEventListener('pointerup', drop); canvas.addEventListener('pointercancel', drop);
-canvas.addEventListener('wheel', e => { e.preventDefault(); state.zoom = Math.max(0.5, Math.min(2.6, state.zoom * (e.deltaY < 0 ? 1.08 : 0.92))); state.dirty = true; }, { passive: false });
+canvas.addEventListener('wheel', e => { if (state.mode === 'hopf') return; e.preventDefault(); state.zoom = Math.max(0.5, Math.min(2.6, state.zoom * (e.deltaY < 0 ? 1.08 : 0.92))); state.dirty = true; }, { passive: false });
 new ResizeObserver(resize).observe(stage); document.addEventListener('visibilitychange', wake);
 if ('IntersectionObserver' in window) new IntersectionObserver(e => { inView = e[0].isIntersecting; wake(); }, { rootMargin: '120px 0px' }).observe(lab);
 window.addEventListener('message', event => {
@@ -286,5 +575,6 @@ window.addEventListener('message', event => {
 if (embedded) { const announce = () => window.parent.postMessage({ type: 'atlas-interactive-size', height: Math.ceil(document.body.getBoundingClientRect().height) + 2 }, location.origin); new ResizeObserver(announce).observe(document.body); window.addEventListener('load', announce); window.parent.postMessage({ type: 'atlas-interactive-ready' }, location.origin); }
 window.addEventListener('pageshow', () => { if (!embedded) { remoteActive = true; wake(); } else window.parent.postMessage({ type: 'atlas-interactive-ready' }, location.origin); });
 $('btnPlay').classList.toggle('on', state.playing); $('btnPlay').textContent = state.playing ? '❚❚ Sailing' : '▶ Sail'; $('btnAuto').classList.toggle('on', state.auto);
+if (new URLSearchParams(location.search).get('mode') === 'hopf') state.mode = 'hopf';
 syncMode(); refresh(); resize(); wake();
 }());
