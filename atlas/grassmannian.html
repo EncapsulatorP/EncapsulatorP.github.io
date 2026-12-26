@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="One Grassmannian room: exact inverse-flight planes, finite-field shadows, Recamán rank towers with matched controls, and Newton basin triangulation.">
+<meta name="description" content="One Grassmannian room: an order-15 element of the Mathieu group M24 from two automaton rules, exact inverse-flight planes, finite-field shadows, Recamán rank towers with matched controls, and Newton basin triangulation.">
 <link rel="canonical" href="https://encapsulatorp.com/atlas/grassmannian.html">
 <title>Grassmannian · EncapsulatorP</title>
 <link rel="stylesheet" href="../assets/atlas-reader.css?v=reading-3">
@@ -18,6 +18,10 @@
 .gr-board b{display:block;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#253b7d;margin-bottom:6px}
 .gr-tag{display:inline-block;font-size:12px;font-weight:600;border-radius:50px;padding:3px 11px;margin:0 0 6px;border:1px solid #cbd9f7;background:#e9edf9;color:#284cad}
 .gr-tag[data-k=measured]{border-color:#ddd0f0;background:#f1eaf9;color:#61518b}
+.gr-tag[data-k=new]{border-color:#f3c3d5;background:#fbe6ee;color:#a3214f}
+.gr-new{border:1px solid #d9d0ee;border-top:4px solid #8054b5;border-image:linear-gradient(90deg,#284cad,#8054b5,#e0457f) 1;background:linear-gradient(180deg,#f7f5fd 0,#fff 220px);padding:22px clamp(14px,3vw,28px) 18px;margin-block:28px}
+.gr-spot{border:1px solid #d9d0ee;border-left:4px solid #8054b5;border-radius:0 12px 12px 0;background:#f7f5fd;padding:14px 18px;margin:18px 0;font-size:16px;line-height:1.55}
+.gr-spot b{color:#253b7d}
 .gr-tag[data-k=open]{border-color:#f0dcc0;background:#fdf5e8;color:#8a5a14}
 .gr-eq{font-family:'Cambria Math','DejaVu Sans Mono',ui-monospace,monospace;font-size:15.5px;line-height:1.9;white-space:pre;overflow-x:auto;background:#f9faff;color:#243963;border:1px solid #e0e6f4;border-left:3px solid #284cad;border-radius:0 8px 8px 0;padding:16px 18px;margin:24px 0;max-width:100%}
 .gr-scroll{max-width:100%;overflow-x:auto}
@@ -66,13 +70,15 @@
 <section class="reader-section" id="what-stands">
 <h2>What stands</h2>
 <p>Which patterns survive a change of coordinates? The first two cards give exact results. The other two report measurements from specific runs.</p>
+<p class="gr-spot"><b>New in this room.</b> Five cells and two automaton rules give an explicit order-15 element of the Mathieu group M₂₄. Its eta product is the level-15 newform, and the Recamán ranks are now complete through depth 12. <a href="#two-rules">Two rules, one eta product</a></p>
 <ul class="gr-board">
 <li><b>Exact</b>The alpha-decoupled inverse flight of 137 is a true point of Gr(2,4) on the Klein quadric, with explicit Plücker coordinates. An exact ladder of inverse powers of two opens the plane; the margin ε enters its frame as the linear term (log 2 + ε)·k. <a href="#inverse-flights">Inverse flights</a></li>
 <li><b>Exact</b>Rule 150 on five cells has order three and splits F₂⁵ into a fixed line and the even-parity hyperplane. Rule 90 on four cells squares to zero. <a href="#finite-fields">Finite fields</a></li>
-<li><b>Measured, with matched control</b>The Recamán obstruction stream has GF(2) rank 221 at depth 7. Random bits give 255. Alternation with phase slips at the same rate gives 227–252 in 200 trials, never 221. <a href="#recaman">Recamán shadows</a></li>
+<li><b>Measured, with matched control</b>The Recamán obstruction stream has GF(2) rank 221 at depth 7 in a 256-row window. Random bits give 255. Alternation with phase slips at the same rate gives 227–252 in 200 trials, never 221. Wider windows reach full rank at every depth through 12. <a href="#recaman">Recamán shadows</a> · <a href="#two-rules">full width</a></li>
 <li><b>Measured</b>Adaptive triangulation of the Newton basins of z³ − 1 counts boundary cells growing as 2^(1.37·depth), against the published boundary dimension 1.429. <a href="#newton">Newton</a></li>
 </ul>
 <nav class="gr-toc" aria-label="Subsections"><h3>In this room</h3><ol>
+<li><a href="#two-rules"><strong>Two rules, one eta product</strong> · new</a></li>
 <li><a href="#foundations">Foundations</a></li>
 <li><a href="#inverse-flights">Inverse flights</a></li>
 <li><a href="#alpha">Alpha margin &amp; prime towers</a></li>
@@ -85,6 +91,46 @@
 <li><a href="#sources">Sources &amp; checks</a></li>
 </ol></nav>
 </section>
+
+<section class="reader-section gr-new" id="two-rules">
+<h2>Two rules, one eta product</h2>
+<p><span class="gr-tag" data-k="new">New · 24 December 2026</span> <span class="gr-tag">Exact</span></p>
+<p>Take the ring of five lights from <a href="#finite-fields">Finite fields</a> and move one cell along after every update. On the 16 even-parity patterns this shifted Rule 150 has order 15 and carries the 15 nonzero patterns around in a single cycle. Its orbits supply 24 points, those 24 points carry an extended Golay code, and the motion preserves the code. So five cells and one rule give an explicit element of the Mathieu group M₂₄.</p>
+<figure style="margin:22px 0"><svg viewBox="0 0 480 400" role="img" aria-label="The 24 points: one fixed point at the centre and three rings of 3, 5 and 15 points, each ring one cycle of the motion" style="display:block;width:100%;max-width:460px;height:auto;margin:0 auto"><circle cx="240.0" cy="200.0" r="15" fill="#e0457f"/><text x="240.0" y="204.5" text-anchor="middle" font-size="12.5" font-family="ui-monospace,monospace" fill="#fff">0</text><circle cx="240" cy="200" r="170" fill="none" stroke="#c5ccdd"/><circle cx="240.0" cy="30.0" r="15" fill="#284cad"/><text x="240.0" y="34.5" text-anchor="middle" font-size="12.5" font-family="ui-monospace,monospace" fill="#fff">1</text><circle cx="309.1" cy="44.7" r="15" fill="#284cad"/><text x="309.1" y="49.2" text-anchor="middle" font-size="12.5" font-family="ui-monospace,monospace" fill="#fff">4</text><circle cx="366.3" cy="86.2" r="15" fill="#284cad"/><text x="366.3" y="90.7" text-anchor="middle" font-size="12.5" font-family="ui-monospace,monospace" fill="#fff">15</text><circle cx="401.7" cy="147.5" r="15" fill="#284cad"/><text x="401.7" y="152.0" text-anchor="middle" font-size="12.5" font-family="ui-monospace,monospace" fill="#fff">12</text><circle cx="409.1" cy="217.8" r="15" fill="#284cad"/><text x="409.1" y="222.3" text-anchor="middle" font-size="12.5" font-family="ui-monospace,monospace" fill="#fff">5</text><circle cx="387.2" cy="285.0" r="15" fill="#284cad"/><text x="387.2" y="289.5" text-anchor="middle" font-size="12.5" font-family="ui-monospace,monospace" fill="#fff">11</text><circle cx="339.9" cy="337.5" r="15" fill="#284cad"/><text x="339.9" y="342.0" text-anchor="middle" font-size="12.5" font-family="ui-monospace,monospace" fill="#fff">3</text><circle cx="275.3" cy="366.3" r="15" fill="#284cad"/><text x="275.3" y="370.8" text-anchor="middle" font-size="12.5" font-family="ui-monospace,monospace" fill="#fff">9</text><circle cx="204.7" cy="366.3" r="15" fill="#284cad"/><text x="204.7" y="370.8" text-anchor="middle" font-size="12.5" font-family="ui-monospace,monospace" fill="#fff">14</text><circle cx="140.1" cy="337.5" r="15" fill="#284cad"/><text x="140.1" y="342.0" text-anchor="middle" font-size="12.5" font-family="ui-monospace,monospace" fill="#fff">8</text><circle cx="92.8" cy="285.0" r="15" fill="#284cad"/><text x="92.8" y="289.5" text-anchor="middle" font-size="12.5" font-family="ui-monospace,monospace" fill="#fff">10</text><circle cx="70.9" cy="217.8" r="15" fill="#284cad"/><text x="70.9" y="222.3" text-anchor="middle" font-size="12.5" font-family="ui-monospace,monospace" fill="#fff">7</text><circle cx="78.3" cy="147.5" r="15" fill="#284cad"/><text x="78.3" y="152.0" text-anchor="middle" font-size="12.5" font-family="ui-monospace,monospace" fill="#fff">6</text><circle cx="113.7" cy="86.2" r="15" fill="#284cad"/><text x="113.7" y="90.7" text-anchor="middle" font-size="12.5" font-family="ui-monospace,monospace" fill="#fff">2</text><circle cx="170.9" cy="44.7" r="15" fill="#284cad"/><text x="170.9" y="49.2" text-anchor="middle" font-size="12.5" font-family="ui-monospace,monospace" fill="#fff">13</text><circle cx="240" cy="200" r="112" fill="none" stroke="#c5ccdd"/><circle cx="240.0" cy="88.0" r="15" fill="#8054b5"/><text x="240.0" y="92.5" text-anchor="middle" font-size="12.5" font-family="ui-monospace,monospace" fill="#fff">16</text><circle cx="346.5" cy="165.4" r="15" fill="#8054b5"/><text x="346.5" y="169.9" text-anchor="middle" font-size="12.5" font-family="ui-monospace,monospace" fill="#fff">18</text><circle cx="305.8" cy="290.6" r="15" fill="#8054b5"/><text x="305.8" y="295.1" text-anchor="middle" font-size="12.5" font-family="ui-monospace,monospace" fill="#fff">20</text><circle cx="174.2" cy="290.6" r="15" fill="#8054b5"/><text x="174.2" y="295.1" text-anchor="middle" font-size="12.5" font-family="ui-monospace,monospace" fill="#fff">17</text><circle cx="133.5" cy="165.4" r="15" fill="#8054b5"/><text x="133.5" y="169.9" text-anchor="middle" font-size="12.5" font-family="ui-monospace,monospace" fill="#fff">19</text><circle cx="240" cy="200" r="56" fill="none" stroke="#c5ccdd"/><circle cx="240.0" cy="144.0" r="15" fill="#2f8fd8"/><text x="240.0" y="148.5" text-anchor="middle" font-size="12.5" font-family="ui-monospace,monospace" fill="#fff">21</text><circle cx="288.5" cy="228.0" r="15" fill="#2f8fd8"/><text x="288.5" y="232.5" text-anchor="middle" font-size="12.5" font-family="ui-monospace,monospace" fill="#fff">22</text><circle cx="191.5" cy="228.0" r="15" fill="#2f8fd8"/><text x="191.5" y="232.5" text-anchor="middle" font-size="12.5" font-family="ui-monospace,monospace" fill="#fff">23</text></svg><figcaption style="font-size:14px;color:#525c74;text-align:center;margin-top:8px">The 24 points. Centre: the all-off pattern. Outer ring: the 15 nonzero even-parity patterns. Middle ring: the five orbits of Rule 150. Inner ring: the three orbits of the shift. One step of the motion turns every ring by one place.</figcaption></figure>
+<pre class="gr-eq">S : cell i → i + 1          M = I + S + S⁻¹  (Rule 150)          g = S·M
+on even parity H :  g⁶ = S,  g¹⁰ = M,  order 15
+X = H ⊔ (H minus 0)/⟨M⟩ ⊔ (H minus 0)/⟨S⟩          |X| = 16 + 5 + 3 = 24
+cycle shape of g on X :  1 · 3 · 5 · 15
+η(τ)·η(3τ)·η(5τ)·η(15τ) = q − q² − q³ − q⁴ + q⁵ + q⁶ + 3q⁸ + q⁹ − q¹⁰ − 4q¹¹ + …</pre>
+<p>Every element of M₂₄ has an eta product read off from its cycle shape. For this one it is the weight-two newform of level 15, <a href="https://www.lmfdb.org/ModularForm/GL2/Q/holomorphic/15/2/a/a/">LMFDB 15.2.a.a</a>. What the automaton contributes is the element itself, written down from two local rules.</p>
+<ul class="gr-board">
+<li><b>Exact · the code</b>All 4,096 words of the constructed code stay in the code under g. Its weights are 1 + 759x⁸ + 2576x¹² + 759x¹⁶ + x²⁴, the extended Golay code. Swap two of the 24 labels in g and only 1,024 words survive, with the same cycle shape.</li>
+<li><b>Exact · the second rule</b>Shifted Rule 90 on five cells is g¹¹. It has the same cycle shape and a different minimal polynomial on H: x⁴ + x³ + 1 against x⁴ + x + 1. The two rules land in the two classes 15A and 15B of M₂₄.</li>
+<li><b>Exact · seed 137</b>Split the inverse flight of 137 prime by prime. Each prime selects one of three binary planes: 5 gives A, 7 gives B, and 3, 13, 73, 167, 487 give C. Seeds 6t + 5 that show all three have natural density 277006591 / 5126940000, about 5.403%. The first 100,000 seeds contain 5,397.</li>
+<li><b>Exact through depth 12 · Recamán</b>With wide enough windows all 8,191 dyadic subsequences of the obstruction stream are independent over F₂. The dimension series agrees with 1/(1 − 2q) through q¹². The last pair to separate agrees for 25,489 rows.</li>
+</ul>
+<h3>The three planes of a flight</h3>
+<p>For m = 6t + 5 the four inverse-flight predecessors are xᵢ = (m·2^(2i+1) − 1)/3. For each prime p take the four exponents of p in x₀ … x₃, centre them, wedge with the flight direction (−3, −1, 1, 3), divide the six entries by their common factor and reduce modulo two. The result is always one of three planes through the flight direction. The statistic is defined for this study; it uses integer exponents only, and the real logarithms stay over the reals.</p>
+<div class="gr-scroll"><table><thead><tr><th>Plane</th><th>Plücker bits</th><th>Primes at seed 137</th><th>Note</th></tr></thead><tbody>
+<tr><td>A</td><td>110011</td><td>5</td><td>the one plane of the three that Rule 150 keeps</td></tr>
+<tr><td>B</td><td>011110</td><td>7</td><td></td></tr>
+<tr><td>C</td><td>101101</td><td>3, 13, 73, 167, 487</td><td>every prime that divides a single xᵢ lands here</td></tr>
+</tbody></table></div>
+<p>Only 3, 5 and 7 can divide two of the xᵢ, which is why the density is a finite product over those three primes.</p>
+<h3>Recamán at full width</h3>
+<p>The rank table in <a href="#recaman">Recamán shadows</a> uses 256 rows. Widening the window finishes the picture: each depth reaches full rank at a finite width, and a full-rank finite window proves that the infinite columns are independent.</p>
+<div class="gr-scroll"><table class="gr-num"><thead><tr><th>Depth j</th><th>Full rank 2^(j+1) − 1</th><th>Rank at 256 rows</th><th>First width with full rank</th></tr></thead><tbody><tr><td>5</td><td>63</td><td>63</td><td>146</td></tr><tr><td>6</td><td>127</td><td>127</td><td>167</td></tr><tr><td>7</td><td>255</td><td>221</td><td>402</td></tr><tr><td>8</td><td>511</td><td>253</td><td>690</td></tr><tr><td>9</td><td>1,023</td><td>256</td><td>2,352</td></tr><tr><td>10</td><td>2,047</td><td>256</td><td>4,476</td></tr><tr><td>11</td><td>4,095</td><td>256</td><td>25,490</td></tr><tr><td>12</td><td>8,191</td><td>256</td><td>25,490</td></tr></tbody></table></div>
+<p>At depths 11 and 12 the last dependence is one pair of subsequences, b(2048t + 488) and b(2048t + 490). They agree for 25,489 rows and then differ at steps 52,201,960 and 52,201,962. The 221 at depth 7 is the rank of the first 256 rows. Matched controls with exactly 525 slips in those 32,768 steps place it as follows.</p>
+<div class="gr-scroll"><table class="gr-num"><thead><tr><th>Control, 500 runs each</th><th>Rank range</th><th>Median</th><th>Runs at or below 221</th></tr></thead><tbody><tr><td>Slips placed uniformly</td><td>243–255</td><td>252</td><td>0 of 500</td></tr><tr><td>Slips shuffled within blocks of 128</td><td>224–240</td><td>232</td><td>0 of 500</td></tr><tr><td>Gaps between slips reordered</td><td>180–234</td><td>212</td><td>433 of 500</td></tr><tr><td>Slip pattern rotated within each block</td><td>211–231</td><td>220</td><td>329 of 500</td></tr></tbody></table></div>
+<p>Keeping the local clustering of the slips brings the controls to the observed rank. The quantity that carries information about Recamán is the width at which each depth becomes full, and how long the last dependence lasts.</p>
+<h3>The published lift</h3>
+<p><span class="gr-tag" data-k="measured">Published theorem</span></p>
+<p>For the pair of classes 15A and 15B, Wang and Williams prove that the infinite product built from the twisted elliptic genera is a meromorphic Borcherds product on U(15) ⊕ U ⊕ A₁. The lab expands the leading Fourier–Jacobi coefficient it cites from that paper, η_g·φ₋₂,₁, through q²⁰. That theorem belongs to them and to Mathieu moonshine; this section supplies an explicit element of the class it concerns. The construction here has had no outside reader yet, and priority has not been assessed.</p>
+<div class="gr-lab" style="padding:10px"><iframe src="grassmannian-15/index.html" title="Two rules, one eta product: the lab" loading="lazy" style="display:block;width:100%;height:min(86vh,900px);border:0;border-radius:8px;background:#fff"></iframe>
+<p style="margin:10px 6px 2px;font-size:14px"><a href="grassmannian-15/index.html">Open the lab on its own page ↗</a> · five views: the orbit, seed explorer, modular coefficients, Recamán ranks, and the proofs.</p></div>
+<p style="font-size:14.5px;color:#525c74">Zolton · ChatGPT, on proposals by Grok. Independent checks by Claude: a separate script rebuilds the permutation from the two rules, regenerates all 4,096 codewords, recomputes the eta product and the 100,000-seed count; a separate C program reproduces every rank and width in the table above, including the 25,489-row pair. <a href="#sources">Sources &amp; checks</a></p>
+</section>
+
 
 <section class="reader-section" id="foundations">
 <h2>Foundations</h2>
@@ -198,6 +244,7 @@ image = kernel = { (a, b, a, b) }</pre>
 <tr><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><td>1</td><td>3</td><td>3</td><td>2–3</td><td>2</td></tr><tr><td>2</td><td>7</td><td>7</td><td>5–7</td><td>2</td></tr><tr><td>3</td><td>15</td><td>15</td><td>11–15</td><td>2</td></tr><tr><td>4</td><td>31</td><td>31</td><td>26–31</td><td>2</td></tr><tr><td>5</td><td>63</td><td>63</td><td>56–63</td><td>2</td></tr><tr><td>6</td><td>127</td><td>127</td><td>114–127</td><td>2</td></tr>
 <tr><td><b>7</b></td><td><b>221</b></td><td>253–255</td><td>227–252 (mean 241)</td><td>2</td></tr></tbody></table></div>
 <p>The slip-matched column is new: alternation broken by random slips at the measured rate, 200 trials, shown as the range. It answers the obvious objection that a near-alternating stream is bound to have low rank. Alternation alone explains the drop from 255 to about 241 at depth 7. Recamán differs from the matched streams in both directions: it keeps full rank through depth 6, where they sometimes fall short, and at depth 7 it lands at 221, below all 200 of them. The slips are not placed at random, and the rank sees it.</p>
+<p><strong>Full width, 24 December.</strong> These ranks belong to the 256-row window. At 402 rows depth 7 reaches the full 255, and every depth through 12 becomes full at a finite width. Controls that keep the local clustering of the slips have median 220, level with the observed 221. The table and the controls are in <a href="#two-rules">Two rules, one eta product</a>.</p>
 <h3>Branch planes</h3>
 <p>Candidates aₙ₋₁ − n are split into taken and blocked, encoded by 14 arithmetic features, and the top 8 principal directions of each class are compared by chordal distance. The verdict depends on the run length, and both runs are correct:</p>
 <div class="gr-scroll"><table class="gr-num"><thead><tr><th>Steps</th><th>Taken vs blocked</th><th>Shuffled labels (95th pct)</th><th>Shuffled within bit-length (95th pct)</th></tr></thead><tbody>
@@ -219,6 +266,7 @@ random bits  1 + 2q + … + 64q⁶ + 128q⁷ + …
              (1/(1 − 2q) up to the cap)
 alternation  1 + q</pre>
 <p>The first coefficient where Recamán leaves the free series 1/(1 − 2q) is q⁷: 94 instead of 128 (the 256-bit vectors would allow 128). A 2-automatic stream would have a polynomial Q. The measurement at depth j uses at least 256·2ʲ steps. The data here do not determine the coefficient of q⁸.</p>
+<p><strong>Update, 24 December.</strong> The 94 comes from the 256-bit cut. With windows wide enough the coefficients are 128, 256, … , 4096: the series agrees with 1/(1 − 2q) through q¹². The room also has its first instance with a group action and a modular form attached: the order-15 element of M₂₄ in <a href="#two-rules">Two rules, one eta product</a>, whose graded trace on 24 coordinates is q divided by its eta product.</p>
 </section>
 
 <section class="reader-section" id="newton">
@@ -267,6 +315,7 @@ N′(z) = ⅔·(z³ − 1)/z³</pre>
 <tr><td>"Remainder-matched control"</td><td>The repository's term is residue-matched.</td></tr>
 <tr><td>Newton page: two canvases, no number, no Grassmannian</td><td>Rebuilt around a measurement, the Gr(1,2) reading and the collatz_lift results.</td></tr>
 <tr><td>"Grassmannian Moonshine" with Q(q) and Eₙ undefined</td><td>Kept as a named format with one explicit series.</td></tr>
+<tr><td>Recamán series leaving 1/(1 − 2q) at q⁷ with 94 (added 24 December)</td><td>An effect of the 256-row window. All 8,191 directions through depth 12 are independent at full width; 221 stands as the rank of the first 256 rows.</td></tr>
 <tr><td>Rule 150, Rule 90, parity law, continued fraction, reciprocal series</td><td>All confirmed, by exhaustive enumeration where finite. Added: the full list of 14 invariant subspaces of Rule 150.</td></tr>
 </tbody></table></div>
 </section>
@@ -279,6 +328,8 @@ N′(z) = ⅔·(z³ − 1)/z³</pre>
 <li>Cocycles and prime-indexed dependence: <a href="https://github.com/EncapsulatorP/prime-tower-diagnostics/blob/23450b6b5ed6024c662cae23d3e0644a3ed8510b/results.md">prime-tower-diagnostics results</a></li>
 <li>Collatz lift zeros: <a href="https://github.com/EncapsulatorP/collatz_lift/blob/7134ef3e85474810575209c436be8b6b16e8c5f2/results.md">collatz_lift results</a></li>
 <li>Newton boundary dimension 1.429: <a href="https://arxiv.org/abs/2611.15626">Basin Adjacency Graphs, arXiv:2611.15626</a>, §IV.A</li>
+<li>Two rules, one eta product: <a href="grassmannian-15/index.html">the lab</a> · <a href="grassmannian-15/README.md">package notes and conventions</a> · construction <a href="grassmannian-15/golay.py">golay.py</a>, <a href="grassmannian-15/flights.py">flights.py</a>, <a href="grassmannian-15/modular.py">modular.py</a>, <a href="grassmannian-15/recaman.py">recaman.py</a>, <a href="grassmannian-15/controls.py">controls.py</a>, with saved outputs beside them · independent checks <a href="grassmannian-15/independent_check.py">independent_check.py</a> and <a href="grassmannian-15/recaman_rank_check.c">recaman_rank_check.c</a> · <a href="grassmannian-15/Grassmannian-15.html">the lab as supplied</a></li>
+<li>Mathieu classes and the Borcherds product: H. Wang and B. Williams, <a href="https://arxiv.org/abs/2208.00574">Mathieu moonshine and Borcherds products, arXiv:2208.00574</a> · the Golay code and M₂₄: A. Taormina and K. Wendland, <a href="https://arxiv.org/abs/1107.3834">The overarching finite symmetry group of Kummer surfaces in the Mathieu group M₂₄, arXiv:1107.3834</a> · the newform: <a href="https://www.lmfdb.org/ModularForm/GL2/Q/holomorphic/15/2/a/a/">LMFDB 15.2.a.a</a></li>
 <li>Atlas entry: <a href="entries/grassmannian-shear-invariance.html">A shear changes the frame, not the Grassmannian shadow</a></li>
 <li>The eight earlier pages are kept unchanged under <a href="../qa/grassmannian-moonshine.html">qa/</a>.</li>
 </ul>
