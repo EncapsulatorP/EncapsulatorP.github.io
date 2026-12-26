@@ -91,12 +91,15 @@ for (let i = 0; i < 400; i++) retained(i * 0.173, WORD_MS, 0.55 + (i % 131) * 0.
 let seed = 12345; const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
 for (let i = 0; i < 200; i++) { let f = Float64Array.from({ length: 1024 }, rnd), side = 32; for (let k = 0; k < 3; k++) { const g = coarsen(f, side); close(variance(f), variance(g) + withinBlock(f, side), 1e-13, 'B2 random'); f = g; side /= 2; } }
 // B4: the opening frame (m/s, r = 1.22, e = 0.70, cap on, t = 0), then its range over one long run
-out.latticeT0 = retained(0, WORD_MS, 1.22, 0.70, false).map(v => +(100 * v).toFixed(1));
+const exactT0 = retained(0, WORD_MS, 1.22, 0.70, false);
+out.latticeT0 = exactT0.map(v => +(100 * v).toFixed(1));
 const range = [[1, 0], [1, 0], [1, 0], [1, 0]];
 for (let i = 0; i <= 20000; i++) retained(i * 0.01, WORD_MS, 1.22, 0.70, false).forEach((v, k) => { range[k][0] = Math.min(range[k][0], v); range[k][1] = Math.max(range[k][1], v); });
 out.latticeRange = range.map(r => r.map(v => +(100 * v).toFixed(1)));
-// B3: the readout "information lost" = log2(1024/cells) + ½·log2(1/retained)
-out.infoLostT0 = out.latticeT0.map((p, k) => +(2 * k + 0.5 * Math.log2(100 / p)).toFixed(2));
+// B4: the exhibit's readout, from unrounded fractions: log2(1024/cells) + ½·log2(1/max(0.01, retained)), 0 at layer 0
+const infoLost = (v, k) => k === 0 ? 0 : 2 * k + Math.max(0, -0.5 * Math.log2(Math.max(0.01, v)));
+out.infoLostT0 = exactT0.map((v, k) => +infoLost(v, k).toFixed(2));
+assert.strictEqual(infoLost(0.001, 3), 6 + 0.5 * Math.log2(100));          // the 1% floor caps the second term at 3.32 bits
 
 /* ---------- C. Recamán walls and the three dedup protocols ---------- */
 function run(id, n) {
@@ -223,10 +226,31 @@ for (const mu of [-0.6, -0.1, 0, 0.18, 0.48, 0.6]) for (const r0 of [0.05, 0.4, 
 { const R = Math.sqrt(0.18), pts = Array.from({ length: 720 }, (_, i) => [R * Math.cos(i * Math.PI / 360), R * Math.sin(i * Math.PI / 360)]);
   const wind = pts.reduce((a, p, i) => { const q = pts[(i + 1) % 720]; let d = Math.atan2(q[1], q[0]) - Math.atan2(p[1], p[0]); if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI; return a + d; }, 0) / (2 * Math.PI);
   close(wind, 1, 1e-9, 'both quadratures wind once');
-  const line = pts.map(p => p[0]); close(Math.max(...line) - Math.min(...line), 2 * R, 1e-12, 'mirror sum spans a segment');
+  const line = pts.map(p => p[0] + p[0]); close(Math.max(...line), 2 * R, 1e-12, 'mirror sum z + z̄ = 2R cos φ'); close(Math.min(...line), -2 * R, 1e-12, 'mirror sum spans [−2R, 2R]');
   const power = pts.map(p => p[0] ** 2 + p[1] ** 2); assert.ok(Math.max(...power) - Math.min(...power) < 1e-15); }
 // F4: the wired pump. Final digit of c in m/s is 8: capped height 2, uncapped 3.
 close(0.18 + 0.30 * (Math.min(2, HEIGHT[8]) - 2), 0.18, 0, 'F4 capped'); close(0.18 + 0.30 * (HEIGHT[8] - 2), 0.48, 1e-15, 'F4 uncapped');
+
+/* ---------- The numbers printed on the page, compared one by one ---------- */
+const PAGE = {
+  latticeT0: [100, 63.2, 41.8, 10.4], latticeRange: [[100, 100], [60.2, 66.1], [38.1, 45], [1.5, 20.1]], infoLostT0: [0, 2.33, 4.63, 7.63],
+  recaman: { 64: [4, 2, 45.3, 35.9, 18.8, 4, 4], 256: [39, 3, 48, 29.3, 22.7, 19, 26], 1024: [176, 5, 49.3, 28.4, 22.3, 19, 156], 4096: [717, 5, 49.8, 30.1, 20.1, 19, 674], 16384: [4170, 8, 50, 29.8, 20.2, 19, 2356] },
+  knotDefault: { root: 0.560612, multiplier: 0.56 }, order2: { 127: 7, 463: 231 }, logistic: { 127: 7, 463: 231 },
+  omega: { singleThreshold: 5.8312, pairThreshold: 3.109, kappa57: 0.33895, rest57: [0.503136, 0.567143, 0.827107], rest57slopes: [0.9906, 0.9668], twoCycles: { 7: [0.127425, 1.334436], 11: [0.012998, 2.141784] } },
+  pairs: { '2→3': [0.2449, -0.064, -0.1633, 0.567143, 0.567143], '2→7': [0.4338, 0.0312, -0.5123, 0.567143, 0.567143], '3→5': [0.5687, -0.0545, -0.345, 0.567143, 0.567143], '3→7': [0.6876, 0.0783, -0.5044, 0.567143, 0.567143],
+    '5→7': [1.0074, 0.168, -0.171, 0.827107, 0.628683], '5→11': [1.2413, 0.7191, -0.2596, 1.86929, 1.086311], '7→11': [1.5009, 1.0512, 0.3729, 2.047194, 1.5339] },
+  loop: { 0.25: [0.815553, -0.2039], 0.5: [0.703467, -0.3517], 1: [0.567143, -0.5671], 2: [0.426303, -0.8526], 2.5: [0.383435, -0.9586], 2.7183: [0.367879, -1], 3: [0.34997, -1.0499] },
+  gains: { 2: 0.5307, 3: 0.3349, 5: 0.2286, 7: 0.1891, '2,7': 0.3064, '3,5': 0.2754 },
+};
+assert.deepStrictEqual(out.latticeT0, PAGE.latticeT0); assert.deepStrictEqual(out.latticeRange, PAGE.latticeRange); assert.deepStrictEqual(out.infoLostT0, PAGE.infoLostT0);
+for (const [n, row] of Object.entries(PAGE.recaman)) { const r = out.recaman[n]; assert.deepStrictEqual([r.standardDup, r.standardMaxMult, r.free, r.floor, r.memory, r.minVoid, r.cappedDup], row, 'Recamán row ' + n); }
+assert.deepStrictEqual(out.knotDefault, PAGE.knotDefault); assert.deepStrictEqual(out.order2, PAGE.order2); assert.deepStrictEqual(out.logistic, PAGE.logistic);
+for (const k of ['singleThreshold', 'pairThreshold', 'kappa57', 'rest57', 'rest57slopes']) assert.deepStrictEqual(out.omega[k], PAGE.omega[k], k);
+for (const p of [7, 11]) assert.deepStrictEqual(out.omega.twoCycles[p], PAGE.omega.twoCycles[p]);
+for (const [k, row] of Object.entries(PAGE.pairs)) { const r = out.omega.pairs[k]; assert.deepStrictEqual([r.multiplier, r.curvPQ, r.curvQP, r.endPQ, r.endQP], row, 'pair ' + k); }
+for (const [g, row] of Object.entries(PAGE.loop)) { const r = out.loop[g]; assert.deepStrictEqual([r.rest, +r.slope.toFixed(4)], row, 'loop g=' + g); }
+assert.deepStrictEqual(out.gains, PAGE.gains);
+close(Math.sqrt(0.18), 0.4243, 5e-5, 'F4 radius'); close(Math.sqrt(0.48), 0.6928, 5e-5, 'F4 radius, third layer');
 
 if (PRINT) console.log(JSON.stringify(out, null, 1));
 console.log('Prime Forms deductions: all checks passed (digit towers, 13 unit systems, lattice variance, Recamán protocols to n = 16384, mirror knot, Ω layers, light loop, gains, Hopf).');

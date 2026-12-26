@@ -33,7 +33,7 @@
   <h2>How to check</h2>
   <div class="eq">git clone https://github.com/EncapsulatorP/EncapsulatorP.github.io
 node interactive/verify_prime_forms_deductions.cjs</div>
-  <p>The script restates each rule in a few lines and asserts every number on this page; it needs only Node and takes a few seconds. Add <code>--print</code> to list the numbers. Whole-number statements use exact integers; the rest are double precision with the tolerance written beside each assertion. The source page is <a href="https://github.com/EncapsulatorP/c3._2z/blob/main/index.html">c3._2z/index.html</a>, and Gemini’s lattice script is kept unchanged as <a href="sources/gemini-rg-lattice-hopf-original.js.txt">supplied</a>. Problems and counterexamples: <a href="https://github.com/EncapsulatorP/EncapsulatorP.github.io/issues">open an issue</a>.</p>
+  <p>The script restates each rule in a few lines, derives the numbers and compares them one by one with the values printed on this page; it needs only Node and takes a few seconds. Add <code>--print</code> to list the numbers. Whole-number statements use exact integers; the rest are double precision with the tolerance written beside each assertion. The source page is <a href="https://github.com/EncapsulatorP/c3._2z/blob/main/index.html">c3._2z/index.html</a>, and Gemini’s lattice script is kept unchanged as <a href="sources/gemini-rg-lattice-hopf-original.js.txt">supplied</a>. Problems and counterexamples: <a href="https://github.com/EncapsulatorP/EncapsulatorP.github.io/issues">open an issue</a>.</p>
 
   <h2 id="a">A. Digit towers and unit systems</h2>
   <h3 id="a1">A1. The digit rule <span class="st h">Chosen</span></h3>
@@ -76,8 +76,8 @@ Layer k replaces every 2ᵏ × 2ᵏ block by its average, k = 0, 1, 2, 3</div>
   <h3 id="b3">B3. The numbers on the opening frame <span class="st c">Finite computation</span></h3>
   <p>m/s, knot r = 1.22 and e = 0.70, cap on. At t = 0 the layers retain 100%, 63.2%, 41.8% and 10.4% of the variance. Over 0 ≤ t ≤ 200 (steps of 0.01) layer 1 stays in 60.2–66.1%, layer 2 in 38.1–45.0% and layer 3 in 1.5–20.1%. The tour card’s 64.2% at layer 1 lies in that range.</p>
   <h3 id="b4">B4. “Information lost” <span class="st h">Chosen</span></h3>
-  <div class="eq">information lost = log₂(1024 / cells) + ½·log₂(1 / variance retained)</div>
-  <p>Gemini’s readout. The first term is 2k bits for the index of a cell inside its block. The second is the entropy difference between two Gaussians with those variances; applying it to this field is a modelling choice. At t = 0 it reads 0, 2.33, 4.63 and 7.63 bits. By B2 it never falls with k.</p>
+  <div class="eq">information lost = log₂(1024 / cells) + ½·log₂(1 / max(0.01, variance retained)),   0 at layer 0</div>
+  <p>Gemini’s readout. The first term is 2k bits for the index of a cell inside its block. The second is the entropy difference between two Gaussians with those variances; applying it to this field is a modelling choice, and the 1% floor caps it at 3.32 bits. At t = 0 it reads 0, 2.33, 4.63 and 7.63 bits. By B2 it never falls with k.</p>
 
   <h2 id="c">C. Recamán wall trees and dedup</h2>
   <h3 id="c1">C1. Four wall codes sort every step <span class="st h">Chosen</span></h3>
@@ -159,7 +159,7 @@ F_pq″(Ω) − F_qp″(Ω) = Ω²·ln p·ln q·(ln q − ln p) = κ</div>
   <p>The approach to the circle is exponential at rate 2μ; exactly at μ = 0 the decay is algebraic.</p>
   <p class="chk">Check: a fourth-order integration against the closed form to 10⁻⁹ for six values of μ and three starts.</p>
   <h3 id="f3">F3. The detector chooses what is seen; the attractor stays the same <span class="st p">Proved here</span></h3>
-  <p>For μ &gt; 0 the attractor is the circle (R cos φ, R sin φ). Both quadratures show the circle itself, which winds once around the centre: one visible hole. The coherent mirror sum keeps one coordinate, R cos φ, whose image is the segment [−R, R]: one dimension, no hole. Power only reads R², constant on the cycle: a single point. The hole in the display is a property of the projection. With a detection floor f the circle is resolved when R &gt; f.</p>
+  <p>For μ &gt; 0 the attractor is the circle (R cos φ, R sin φ). Both quadratures show the circle itself, which winds once around the centre: one visible hole. The coherent mirror sum adds the field to its mirror image, z + z̄ = 2R cos φ, whose image is the segment [−2R, 2R]: one dimension, no hole. Power only reads R², constant on the cycle: a single point. The hole in the display is a property of the projection. With a detection floor f the circle is resolved when R &gt; f.</p>
   <h3 id="f4">F4. Wiring the last digit into the pump <span class="st h">Chosen</span></h3>
   <p>μ = bias + 0.30·(height − 2), with the height of the unit’s final integer digit. In m/s that digit is 8: under the cap its height is 2 and μ equals the bias (0.18 by default); with the third layer restored its height is 3 and μ = 0.48, so the radius grows from 0.4243 to 0.6928.</p>
 
