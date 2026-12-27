@@ -5,12 +5,25 @@
 <style>.atlas-shell{max-width:900px}.atlas-shell p{margin:.8em 0}.atlas-shell h2{font-size:1.25rem;margin-top:2rem}.atlas-shell h3{font-size:1.05rem;margin-top:1.6rem}.atlas-shell pre{padding:16px;border:1px solid #d7deeb;border-radius:8px;background:#f5f7fc;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}.atlas-shell code{font-size:.88rem}.atlas-shell nav{border-bottom:1px solid #d7deeb;padding-bottom:12px}</style></head>
 <body><main class="atlas-shell"><nav><a href="../interactive/index.html?topic=zeta-branching">Zeta branching</a><a href="../interactive/zeta-natural-folding.html">3D lab</a><a href="zeta-natural-folding.md">Markdown source</a></nav>
 <h1>Zeta natural folding: an explicit no-fold region</h1>
-<p><strong>Evidence:</strong> written analytical proof under stated assumptions; exact rational
-arithmetic checks for the constants; finite numerical illustrations. Not a
-Lean-kernel certificate and not a claim of general mathematical priority.</p>
+<p><strong>Evidence:</strong> analytical estimates, exact rational checks, and directed
+interval proof of the global real critical exponent. Finite geometry
+illustrations are separate. No Lean-kernel attestation or priority claim.</p>
 <p><a href="../interactive/zeta-natural-folding.html">Interactive natural-fold surface</a> ·
 <a href="../interactive/zeta-boundary-atlas.html">Boundary atlas</a> ·
 <a href="zeta-branch-pairing.md">Branch pairing</a></p>
+<h2>Global critical exponent</h2>
+<p>For the real default kernel on s&gt;1, the global threshold is the unique
+α* for which a negative B_s exists exactly when 0&lt;α&lt;α*.
+The directed interval certificate and analytic exterior bounds give</p>
+<pre><code>0.42064860945642361063288 ≤ α* ≤ 0.42064860945642361063302.
+</code></pre>
+<p>At α* the sole equality μ=1 occurs at s*≈1.2090350357311478235;
+all other states satisfy μ&lt;1. Above α*, μ&lt;1 everywhere. Below α*,
+some state satisfies μ&gt;1. Thus the gap to 0.434 is closed for
+the specified real kernel (not the complex sheets).</p>
+<p><a href="../proofs/zeta-branch-pairing/global-cusp-certificate.md">Global proof and certificate</a> ·
+<a href="../proofs/zeta-branch-pairing/global-cusp-certificate.json">Certificate output</a> ·
+<a href="../proofs/zeta-branch-pairing/GlobalCritical.lean">Conditional Lean reduction</a></p>
 <h2>1. The fold gate</h2>
 <p>Fix the repository defaults a=0, λ=1, N=3, α&gt;0. For <strong>real s&gt;1</strong> put</p>
 <pre><code>r(s)=1/(1+exp(ζ(s)))
@@ -98,11 +111,10 @@ unique fixed point and convergence from every real nonnegative seed.
 For every α&gt;0, independently of the contraction bound, the real map
 is increasing for b&gt;1, so periods greater than one are impossible
 on this real invariant domain.</p>
-<p>The theorem improves the earlier sufficient bound 4/(e²−1)≈0.62607.
-The local interval cusp α≈0.42064860945642361063 remains distinct:
-0.434 is <strong>not</strong> the exact critical alpha, and global uniqueness of the
-cusp is still open. The interval from that local cusp to 0.434 is an
-exclusion-proof target, not a proven global classification.</p>
+<p>The elementary sufficient bound improves 4/(e²−1)≈0.62607 to 0.434.
+The global interval proof above sharpens it to the implicitly defined
+critical exponent α*, including the unique equality point. The 0.434
+argument is retained as an independent rational-only constant check.</p>
 <h2>3. Complex and geometric qualifications</h2>
 <p>The pole-preimage condition is z^α=1−b on a specified logarithm
 sheet. For b&gt;1, principal-sheet arguments satisfy α arg(z)=(2k+1)π.
@@ -118,13 +130,13 @@ page plots ζ(s) and a geometrically coupled ζ(1−s) path, with
 a simulated finite t sweep. Its fit distance is not an orbit-return
 residual. It is deliberately labelled <strong>exploratory geometry</strong>.</p>
 <h2>Reproduce</h2>
-<pre><code>python3 proofs/zeta-branch-pairing/verify_fold_exclusion.py
+<pre><code>python3 proofs/zeta-branch-pairing/global_cusp_interval.py
+python3 proofs/zeta-branch-pairing/verify_fold_exclusion.py
 node interactive/verify_zeta_perpendicular_lift.cjs
 node interactive/verify_zeta_natural_folding.cjs
 node interactive/verify_zeta_optional_labs.cjs
 </code></pre>
 <p>The rational proof checks are separate from the sampled numerical and
-DOM tests. Lean formalization of the analytic estimates is future work.</p>
-
+DOM tests. The Lean reduction retains the analytic estimates as explicit hypotheses; it is not an unconditional Lean proof.</p>
 <p><a href="../proofs/zeta-branch-pairing/verify_fold_exclusion.py">Exact rational verification script</a> · <a href="../interactive/zeta-complementary-escape.html">Complementary fit and time sweep</a></p>
 </main></body></html>
