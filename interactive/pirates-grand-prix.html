@@ -48,7 +48,8 @@ details{margin-top:14px;border-top:1px solid var(--line);padding:18px 0 5px}summ
 <details><summary>Why all five follow the same line</summary><p>Let the previous low arrival be <i>h</i> at step <i>s</i>. If <i>h−1</i> is blocked and the next two subtraction tests after three additions succeed, the five moves are +++−−. At <i>s+5</i> the value is <i>X=h+s−3</i>. The new Q sequence begins at <i>h−9</i>. The first successful Q at index <i>k</i> gives</p>
 <div class="formula">b = h − 9 − 3k &nbsp; · &nbsp; e = s + 6 + 2k<br>3e + 2b = 3s + 2h = 1,182,535,420,906,764</div>
 <p>All values here share remainder zero modulo three. In each row the visited set confirms the necessary blocked and open tests. The identity alone cannot select a future hole.</p><div class="tablewrap"><table><thead><tr><th>From</th><th>To</th><th>k</th><th>Step gap</th><th>First hit</th></tr></thead><tbody id="ledger"></tbody></table></div></details>
-<details><summary>What Lean proves and what we computed</summary><p>For a positive target h and cutoff N ≥ h, Lean proves that any later hit is equivalent to a successful ordinary descent or a stride-three test starting at N or at a later phase reversal. If h was open and h+1 had already appeared by N−2, with N ≥ h+3, only the stride-three case remains.</p><p>Lean also derives the five first hits from a single prefix certificate. Two integer programs agree through 10¹⁵. The prefix facts themselves were checked by computation outside Lean. The particular starting point was identified retrospectively. No conclusion about all integers is implied.</p>
+<details><summary>What Lean proves and what we computed</summary><p>For a positive target h and cutoff N ≥ h, Lean proves that any later hit is equivalent to a successful ordinary descent or a stride-three test starting at N or at a later phase reversal. If h was open and h+1 had already appeared by N−2, with N ≥ h+3, only the stride-three case remains.</p><p>Lean now derives the history from zero. It verifies both visited intervals for each jump and stops at 394,178,473,627,800. The five first hits then follow from that one history. The large checks use compiled Lean (<code>native_decide</code>), which adds trust in the compiler. The first visit to 19 at step 99,734 also has a kernel-only check.</p>
+<p>These five numbers are exactly the holes below 10,164 from step 325,374,625,245 through step 394,178,473,629,475, inclusive. The band becomes complete at 394,178,473,633,984. Coverage of all integers remains open. <a href="https://github.com/EncapsulatorP/recaman/tree/791b303f72d16a8465de590d81cf2e8a2fede916/outputs/five_holes">See the interval table and evidence ↗</a></p>
 <p>Allan Wilks previously computed the sequence to 10¹⁵. <a href="https://link.springer.com/article/10.1007/s00283-023-10266-6">Sloane reports the same first visit to 2,406</a>. Here we replay the events and explain their order.</p></details>
 </div>
 <div id="gp" hidden>
@@ -77,7 +78,8 @@ details{margin-top:14px;border-top:1px solid var(--line);padding:18px 0 5px}summ
 <nav class="group" aria-label="Explore the evidence">
 <a href="../">EncapsulatorP</a>
 <a href="recaman-ghost-limbs.html">Ghost limbs</a>
-<a href="../proofs/recaman-returns/RecamanReturns.lean" download>Lean proof ↓</a>
+<a href="../proofs/recaman-returns/RecamanReturns.lean" download>Return criterion ↓</a>
+<a href="https://github.com/EncapsulatorP/recaman/tree/791b303f72d16a8465de590d81cf2e8a2fede916/lean">Full Lean proof and audit ↗</a>
 <a href="../proofs/recaman-returns/results/prefix.csv" download>Prefix data ↓</a>
 <a href="https://github.com/EncapsulatorP/EncapsulatorP.github.io/tree/main/proofs/recaman-returns">Replay code and notes ↗</a>
 <a href="https://github.com/EncapsulatorP/EncapsulatorP.github.io/blob/4f3cbdec124b747b4f078ceca9093f1e767c92ed/atlas/mathematical-notes.md#paired-cancellation">Original paired equations ↗</a>

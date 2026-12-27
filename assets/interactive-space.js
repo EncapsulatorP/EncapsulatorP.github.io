@@ -46,9 +46,9 @@
       title: 'Pirates Grand Prix — The Recamán Challenge', glyph: '3n + 2h',
       label: 'Exact return criterion · finite replay',
       summary: 'Follow five missing numbers through their first visits. Then use the four gaps between arrivals to set the links in a 44-lap Hamiltonian experiment.',
-      boundary: 'Lean proves the return criterion. The five specific visits depend on a prefix checked by integer replay. The five-site model uses the gaps and has no effect on the sequence.',
+      boundary: 'Lean proves the return rule and derives the five visits from zero. The large checks use compiled Lean. The five-site experiment uses the gaps and has no effect on the sequence.',
       roomHref: new URL('recaman-ghost-limbs.html', base).href, roomLabel: 'Recamán · Ghost limbs',
-      sourceHref: new URL('../proofs/recaman-returns/RecamanReturns.lean', base).href, sourceLabel: 'Lean source ↗'
+      sourceHref: 'https://github.com/EncapsulatorP/recaman/tree/791b303f72d16a8465de590d81cf2e8a2fede916/lean', sourceLabel: 'Full Lean project ↗'
     }
   ];
   const topicsById = new Map(topics.map(topic => [topic.id, topic]));
