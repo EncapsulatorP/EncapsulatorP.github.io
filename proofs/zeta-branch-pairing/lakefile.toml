@@ -1,6 +1,6 @@
 name = "zeta_branch_pairing"
 version = "0.1.0"
-defaultTargets = ["BranchPairing"]
+defaultTargets = ["BranchPairing", "CuspReduction"]
 
 [[require]]
 name = "mathlib"
@@ -9,3 +9,6 @@ rev = "v4.19.0"
 
 [[lean_lib]]
 name = "BranchPairing"
+
+[[lean_lib]]
+name = "CuspReduction"
