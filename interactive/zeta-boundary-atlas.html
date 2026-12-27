@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Bifurcation Boundary Atlas · Zeta branching · EncapsulatorP</title>
+<link rel="icon" href="../assets/favicon-32.png">
+<link rel="stylesheet" href="zeta-boundary-atlas.css?v=1">
+<script src="zeta-branching-math.js?v=zeta-1" defer></script>
+<script src="zeta-branching-analysis.js?v=branch-pairing-1" defer></script>
+<script src="zeta-boundary-ghost.js?v=1" defer></script>
+<script src="zeta-boundary-attractors.js?v=1" defer></script>
+<script src="zeta-boundary-atlas-data.js?v=1" defer></script>
+<script src="zeta-boundary-atlas.js?v=1" defer></script>
+</head><body><main class="atlas-shell"><nav><a href="zeta-branching.html">← Zeta branching</a><a href="index.html?topic=zeta-branching">Interactive atlas</a></nav>
+<div id="zeta-boundary-lab">
+
+  <h1>Bifurcation Boundary Atlas</h1>
+  <p class="z-subtitle">A continuous α control for the zeta-induced translation family. Select a point to explore the branch cross-section and its gaps.</p>
+  <div class="z-row">
+    <div class="viz-row">
+      <button type="button" class="btn" id="zbb-full" aria-pressed="true">Full domain</button>
+      <button type="button" class="btn" id="zbb-cusp" aria-pressed="false">Cusp detail</button>
+    </div>
+    <button type="button" class="btn" id="zbb-bistable">Hidden branches preset</button>
+  </div>
+  <div class="z-controls">
+    <div class="z-slider">
+      <label class="form-label" for="zbb-alpha">Exponent α <output id="zbb-av" class="tabular-nums">0.350</output></label>
+      <input class="form-range" id="zbb-alpha" type="range" min="0.25" max="2" step="0.001" value="0.35">
+    </div>
+    <div class="z-slider">
+      <label class="form-label" for="zbb-b">Shift b <output id="zbb-bv" class="tabular-nums">1.060</output></label>
+      <input class="form-range" id="zbb-b" type="range" min="-1.2" max="2.5" step="0.001" value="1.06">
+    </div>
+  </div>
+  <div class="z-pair">
+    <section class="z-plot">
+      <h2>α continuum · branching</h2>
+      <svg id="zbb-map" class="z-map z-figure" role="img" aria-label="Parameter plane. Sampled attractor periods, fixed-point fold curves, two-cycle pole-touch curves and pole line. Click or tap to select b and alpha."></svg>
+    <div class="z-legend text-small" id="zbb-period-key"></div>
+    <div class="z-legend text-small" style="margin-top:5px">
+      <span class="z-key"><span class="z-line" style="color:var(--foreground)"></span> Fixed-point folds</span>
+      <span class="z-key"><span class="z-line z-dash" style="color:var(--foreground)"></span> Two-cycle pole-touch limits</span>
+      <span class="z-key"><span class="z-line z-dot" style="color:var(--red)"></span> b = 1 pole boundary</span>
+    </div>
+    <p class="text-small text-muted" style="margin-top:5px">Color: final orbit period from one seed (248 steps). Curves: numerical traces of analytical equations.</p>
+    </section>
+    <section class="z-plot">
+      <h2 id="zbb-gap-title">Fold gap · Δb</h2>
+      <div class="viz-row">
+        <button type="button" class="btn" id="zbb-fold-gap" aria-pressed="true">Fold gap</button>
+        <button type="button" class="btn" id="zbb-pole-gap" aria-pressed="false">Pole jump</button>
+        <button type="button" class="btn" id="zbb-ghost-mode" aria-pressed="false">Ghost limbs</button>
+      </div>
+      <svg id="zbb-gap" class="z-map z-figure" role="img" aria-label="Linked alpha gap graph, or lifted inverse ghost limbs in the complex plane."></svg>
+      <p class="text-small text-muted" id="zbb-gap-detail" aria-live="polite"></p>
+    </section>
+  </div>
+  <hr>
+  <div class="z-row">
+    <h2>Selected α cross-section</h2>
+    <div class="viz-row">
+      <button class="btn" id="zbb-linear" type="button" aria-pressed="false">Linear x</button>
+      <button class="btn" id="zbb-log" type="button" aria-pressed="true">Log₁₀ x</button>
+    </div>
+  </div>
+  <svg id="zbb-slice" class="z-slice z-figure" role="img" aria-label="At selected alpha, numerical orbit samples and equation-derived fixed and two-cycle branches; dashed segments indicate repelling branches."></svg>
+  <div class="z-legend text-small">
+    <span class="z-key"><span class="z-swatch" style="background:var(--muted-foreground);opacity:.7"></span> Orbit samples</span>
+    <span class="z-key"><span class="z-line" style="color:var(--orange)"></span> Fixed points</span>
+    <span class="z-key"><span class="z-line" style="color:var(--purple)"></span> Two-cycle pairs</span>
+    <span class="z-key"><span class="z-line z-dash" style="color:var(--foreground)"></span> Repelling / neutral estimate</span>
+  </div>
+  <div id="zbb-selected" aria-live="polite">
+    <div class="z-row"><span id="zbb-orbit-status">Calculating selected point…</span><span id="zbb-root-count" class="text-small"></span></div>
+    <div id="zbb-roots" class="z-roots text-small tabular-nums"></div>
+  </div>
+  <section class="z-explanation">
+    <h2>Search for gap-matching attractors</h2>
+    <p>Beyond b = 1, the positive real map is increasing and admits no nontrivial real periodic cycles. The upper real band x &gt; 0.3607233… cannot be an attractor there. Complex cycles might exist, so search the principal sheet from 225 seeds. Rank any resolved nonreal cycles by their closest distance to the target real gap band (not by visual resemblance alone).</p>
+    <div><button class="btn" type="button" id="zbb-attractor-search">Search complex cycles at selected α, b</button></div>
+    <output id="zbb-attractor-result" class="text-small tabular-nums" aria-live="polite">Not yet searched. Finite diagnostic: period ≤ 16, 200 steps, multiplier &lt; 0.98; a negative result does not exclude other basins.</output>
+  </section>
+  <section class="z-explanation">
+    <h2>Real and complex kernels</h2>
+    <p>Let P<sub>N</sub>(r) = r + r² + … + r<sup>N</sup>. For real s ≠ 1, G<sub>ℝ</sub>(s) = P<sub>N</sub>(λ/(1 + exp(ζ(s)))). The positive real map is x<sub>n+1</sub> = G<sub>ℝ</sub>(b + x<sub>n</sub><sup>α</sup>), x ≥ 0 (a = 0, first sheet). The atlas uses N = 3 and λ = 1.</p>
+    <p>For complex w, G<sub>ℂ</sub>(w) = P<sub>N</sub>(λ/(1 + exp(ζ(w)))), with complex exponential, not exp(Re ζ). Exclude w = 1 and 1 + exp(ζ(w)) = 0. The complex iteration is z ↦ G<sub>ℂ</sub>(b + exp(α Log<sub>θ</sub>(z−a))) on a chosen logarithm sheet. G itself has no α; α sets its input coordinate. The real restriction coincides with G<sub>ℝ</sub>.</p>
+    <p>Ghost limbs: for 0 &lt; r &lt; 1, use ζ(w<sub>k</sub>) = log((1−r)/r) + 2πik, then z<sub>k</sub> = exp(Log<sub>lift</sub>(w<sub>k</sub>−b)/α). Every route maps to P<sub>3</sub>(r); the ζ-value is unchanged under a coherent change of α. At b = 1, |z<sub>k</sub>| scales like |2πk|<sup>−1/α</sup> as |k| grows. For a fixed α, an actual displacement δz instead changes ζ by ζ′(w)αz<sup>α−1</sup>δz to first order. The lifted angles displayed can lie outside the principal sheet; a ghost is not a new real attractor.</p>
+    <p><strong>Local interval cusp:</strong> α ∈ [0.42064860945642361063288, 0.42064860945642361063302]. The fold gap closes here locally; no global exclusion of other folds is asserted. <a href="../proofs/zeta-branch-pairing/cusp-certificate.md">Interval argument</a> · <a href="../proofs/zeta-branch-pairing/CuspReduction.lean">Lean proof obligations</a> · <a href="../atlas/zeta-branch-pairing.md">Derivation and scope</a>.</p>
+  </section>
+  <p class="text-small text-muted">Defaults: N = 3, λ = 1; seed x₀ = 0.7137. Finite root bracketing may miss tangent or nearly coincident roots. Log view clips below 10⁻³⁰.</p>
+</div>
+</main></body></html>
