@@ -2,7 +2,7 @@
 
 **Evidence:** analytical estimates, exact rational checks, and directed
 interval proof of the global real critical exponent. Finite geometry
-illustrations are separate. No Lean-kernel attestation or priority claim.
+illustrations are separate. The conditional Lean reduction compiled in [pinned CI](https://github.com/EncapsulatorP/EncapsulatorP.github.io/actions/runs/52098209662); the analytic premises are not kernel-verified. No priority claim.
 
 [Interactive natural-fold surface](../interactive/zeta-natural-folding.html) ·
 [Boundary atlas](../interactive/zeta-boundary-atlas.html) ·
