@@ -85,7 +85,61 @@ def build_proofs() -> str:
              "Exact Newton degrees on dyadic classes", "../atlas/dyadic-classification.html",
              "For integer-valued maps that are affine on each class modulo 2<sup>r</sup>, with an odd increment on at least one class, the least Newton degrees "
              "modulo 2 and 4 determine those modulo every power of two. Two more bits add exactly 2<sup>r</sup>.",
-             '<p class="sx-more"><a href="../atlas/collatz-mahler.html">Calculator: 3n + 1, 3n − 1 and 5n + 1</a></p>'),
+             '<p class="sx-more"><a href="../atlas/collatz-mahler.html">Calculator: 3n + 1, 3n − 1 and 5n + 1</a> · '
+             '<a href="../atlas/CollatzMahler.lean">Lean source</a></p>'),
+        card("Standalone Lean 4.19.0, Std only · 27 theorems on the standard axioms · prefix facts computed outside Lean", "lean",
+             "Recamán returns from frozen prefixes", "../interactive/pirates-grand-prix.html",
+             "For a positive target h and a cutoff N ≥ h, any later visit to h is equivalent to a successful ordinary descent or a "
+             "stride-three test starting at N or at a later phase reversal. The five first visits of the Grand Prix follow from one prefix certificate.",
+             '<p class="sx-more"><a href="../proofs/recaman-returns/RecamanReturns.lean">Lean source</a> · '
+             '<a href="../proofs/recaman-returns/README.md">How to rerun it</a></p>'),
+        card("Lean 4 with Mathlib · no sorry, no custom axioms · built in pinned CI", "lean",
+             "Zeta branch pairing: the algebraic core", "../atlas/zeta-branch-pairing.md",
+             "For the step s ↦ b + T(s): two-cycles are exactly the solutions of the pairing identity, in both directions, with the fixed-parameter "
+             "transfer, the finite-cycle sum, the reflection conjugacy and the specialization to Mathlib’s real-axis zeta kernel away from the pole.",
+             '<p class="sx-more"><a href="../proofs/zeta-branch-pairing/BranchPairing.lean">Lean source</a> · '
+             '<a href="../interactive/zeta-branching.html">Zeta branching</a></p>'),
+    ]
+    reductions = [
+        card("Reduction checked in Lean · analytic bounds are stated hypotheses, certified by directed intervals outside Lean", "conditional",
+             "The local cusp of the zeta-induced map", "../proofs/zeta-branch-pairing/cusp-certificate.md",
+             "For B(s, a) = s − exp(a·u(s)), slope and curvature vanish together exactly when a = −q′/q² and one scalar residual is zero. "
+             "Given the box certificate, the residual has one zero in the box and the cusp exponent lies in a 23-digit interval.",
+             '<p class="sx-more"><a href="../proofs/zeta-branch-pairing/CuspReduction.lean">Lean source</a></p>'),
+        card("Reduction checked in Lean · global certificate not yet constructed in Lean", "conditional",
+             "The exact critical exponent α*", "../proofs/zeta-branch-pairing/global-cusp-certificate.md",
+             "A negative slope of the fixed-point shift exists exactly for positive exponents below α*. Lean proves that such a threshold is unique, "
+             "and, from the stated global certificate, that it exists inside the enclosure with one unit-multiplier point.",
+             '<p class="sx-more"><a href="../proofs/zeta-branch-pairing/GlobalCritical.lean">Lean source</a> · '
+             '<a href="../atlas/zeta-natural-folding.html">Natural folding note</a></p>'),
+    ]
+    proposals = [
+        card("Proposal · four Lean targets · finite check for 3 ≤ m < 200,000", "review",
+             "The twin-prime Möbius filter", "../index.html#lemmas",
+             "μ(pq) = 1 for distinct primes; μ(m²) = 0 for m ≥ 2; for m ≥ 3, Ω(m² − 1) = 2 exactly when m − 1 and m + 1 are both prime; "
+             "and the corollary that twin primes give the adjacent pattern (+1, 0).",
+             '<p class="sx-more"><a href="https://github.com/EncapsulatorP/EncapsulatorP.github.io/blob/main/lemmas/LEMMAS.md">Statements and targets</a></p>'),
+        card("Proposal · identities with finite checks · the correlation bound is open", "review",
+             "Prime-pair coefficient identities", "../index.html#coordinate-primer",
+             "G(N) = [z^N] P_N(z)² for Goldbach and T(X) = [z²] P_{X+2}(z)·P_X(z⁻¹) for twin primes, with the centre and half-gap coordinates. "
+             "The identities are the Lean targets; they do not prove either conjecture.",
+             '<p class="sx-more"><a href="https://github.com/EncapsulatorP/EncapsulatorP.github.io/blob/main/lemmas/ROADMAP.md">Statements</a></p>'),
+        card("Proposal · written proof in the note · Lean statement not yet written", "review",
+             "Never-stopping Collatz flights", "../atlas/zeta-collatz-abc.md",
+             "For a slope 1 ≤ θ ≤ log₂3 and every J, the integer x_J(θ) below 2^(⌊Jθ⌋+1) that follows the Beatty halving word stays above its "
+             "start for J blocks, because 2^⌊jθ⌋ &lt; 3^j. Targets: existence and uniqueness of x_J, the bound, and the cases −1 and −5.",
+             '<p class="sx-more"><a href="../interactive/zeta-branching.html">Fly it on the Klein bottle</a></p>'),
+        card("Proposal · obligations named in the Lean files", "review",
+             "Construct the cusp certificates inside Lean", "../proofs/zeta-branch-pairing/README.md",
+             "The two reductions above take their analytic bounds as hypotheses: continuity, strict monotonicity, signs at the box ends and the "
+             "exponent bounds. The directed-interval scripts certify them today; the proposal is to build them in the proof kernel."),
+        card("Proposal · roadmap E52 · exact local result written in the source", "review",
+             "The prime-layer order identity", "../index.html#roadmap",
+             "The local analytic result of the c3.2z source, proposed for a source-faithful formalization. It is not a reported Lean certificate."),
+        card("Proposals · roadmap E07, E09, E36, E38, E41 · none implemented", "review",
+             "Routes that should end in a certificate", "../index.html#roadmap",
+             "Goldbach proof fixtures, exact identity certificates from Diophantus, a small modular-bijection proof, Rupert witnesses with proof "
+             "obligations, and finite Recamán claims with preserved meaning, each routed through Validatron’s optional Lean replay."),
     ]
     written_order = ["alternating-towers", "logistic-quarter-turn", "logistic-collapse-vanishing", "dyadic-remainder",
                      "prime-polynomial-counts", "palindrome-counting", "fractional-exponential-maps",
@@ -116,11 +170,16 @@ def build_proofs() -> str:
     used = set(written_order) | {"schanuel-zeta-family", "proof-review"}
     missing = sorted(set(notes) - used)
     assert not missing, f"proof notes not placed on the Proofs page: {missing}"
-    total = len(lean) + len(written) + len(conditional)
+    total = 2 + len(written) + len(conditional)   # the two Lean-checked written proofs, the notes and the conditional one
     body = "\n".join([
-        '<nav class="sx-jump" aria-label="On this page"><a href="#lean">Checked in Lean</a><a href="#written">Written proofs</a>'
+        '<nav class="sx-jump" aria-label="On this page"><a href="#lean">Checked in Lean</a><a href="#lean-reductions">Lean reductions</a>'
+        '<a href="#lean-proposals">Lean proposals</a><a href="#written">Written proofs</a>'
         '<a href="#conditional">Conditional</a><a href="#reviews">Reviews</a><a href="#live">Proofs you can operate</a></nav>',
-        section("lean", "Checked in Lean", "Written arguments whose core statements also compile in Lean 4 against Mathlib.", lean),
+        section("lean", "Checked in Lean", "Statements that compile in Lean 4. Each card says which toolchain, which axioms and what stays outside Lean.", lean),
+        section("lean-reductions", "Lean reductions with stated hypotheses",
+                "The reduction compiles; the analytic estimates it rests on are explicit hypotheses, certified by other means.", reductions),
+        section("lean-proposals", "Lean proposals",
+                "Statements proposed for formalization. None is machine-checked yet; a certificate counts only with source file, toolchain version and a successful build.", proposals),
         section("written", "Written proofs", "Each note states its result, gives the argument in full and says what it leaves open.", written),
         section("conditional", "Conditional", "Proved under a named hypothesis.", conditional),
         section("reviews", "Reviews and the full collection", "Where the arguments were checked against each other.", reviews),
@@ -128,7 +187,8 @@ def build_proofs() -> str:
     ])
     return page("proofs", "Proofs", "Every written proof on EncapsulatorP in one place: status, statement and a link to the full text.",
                 "One place for every proof", "Proofs.",
-                f"{total} written proofs, each with its status and a link to the full text. "
+                f"{total} written proofs, each with its status and a link to the full text, with the Lean work first: "
+                f"{len(lean)} checked, {len(reductions)} reductions and {len(proposals)} proposals. "
                 'The statements themselves are collected under <a href="../treasures/">Treasures</a>.', body)
 
 
@@ -171,6 +231,22 @@ def prime_forms() -> list[str]:
             for kind, anchor, title, formula, text in PRIME_FORMS]
 
 
+LEAN_TREASURES = [
+    f'<article class="sx-card sx-lean"><p class="sx-status">{esc(kind)}</p><h3><a href="{href}">{esc(title)}</a></h3>'
+    f'<p class="sx-formula">{esc(formula)}</p><p>{esc(text)}</p></article>'
+    for kind, href, title, formula, text in [
+        ("Mixed power towers", "../atlas/proofs/mixed-tower-criterion.html", "A convergence criterion under caps", "converges ⇔ Bₙ → ∞",
+         "The criterion, the two-sided width bound and the sharp threshold compile in Lean 4.24.0."),
+        ("Collatz in two norms", "../atlas/dyadic-classification.html", "Newton degrees on dyadic classes", "D₍b+2₎ = D₍b₎ + 2ʳ",
+         "The degrees modulo 2 and 4 determine those modulo every power of two."),
+        ("Recamán", "../interactive/pirates-grand-prix.html", "Returns from frozen prefixes", "later visit ⇔ descent or stride-three test",
+         "Standalone Lean 4.19.0; the prefix facts are computed outside Lean."),
+        ("Zeta branching", "../atlas/zeta-branch-pairing.md", "Branch pairing, the algebraic core", "two-cycle ⇔ pairing identity",
+         "Both directions, with the reflection conjugacy; no sorry and no custom axioms."),
+    ]
+]
+
+
 def build_treasures() -> str:
     twelve = home_twelve()
     assert len(twelve) >= 10, f"expected the home page's exact results, found {len(twelve)}"
@@ -195,12 +271,14 @@ def build_treasures() -> str:
             + (f'<code>{esc(e["keyFormula"])}</code>' if e.get("keyFormula") else "") + "</li>" for e in items)
         rows.append(f'<div class="sx-family"><h3>{esc(family)}</h3><ul>{links}</ul></div>')
     body = "\n".join([
-        '<nav class="sx-jump" aria-label="On this page"><a href="#twelve">Twelve exact results</a><a href="#prime-forms">Prime Forms</a><a href="#flagships">Flagships</a>'
+        '<nav class="sx-jump" aria-label="On this page"><a href="#twelve">Twelve exact results</a><a href="#prime-forms">Prime Forms</a><a href="#lean">Checked in Lean</a><a href="#flagships">Flagships</a>'
         f'<a href="#exact">All {len(exact)} exact entries</a></nav>',
         section("twelve", "Twelve exact results", "Each has a statement, a proof and a check you can run.", twelve),
         section("prime-forms", "Prime Forms: six exact results",
                 'From the c3.2z tour of lattice, knot, Ω layers and detector. Every derivation and its check is on the '
                 '<a href="../interactive/prime-forms-deductions.html">deductions page</a>.', prime_forms()),
+        section("lean", "Checked in Lean", 'Exact statements that compile in Lean 4. The reductions and the proposals are on the '
+                '<a href="../proofs/#lean">Proofs page</a>.', LEAN_TREASURES),
         section("flagships", "Flagships", "The projects carried furthest, with what was proved or computed and how to reproduce it.", flags),
         f'<section class="sx-section" id="exact" aria-labelledby="exact-title"><div class="sx-head"><h2 id="exact-title">All {len(exact)} exact entries</h2>'
         '<p>Every atlas entry whose statement is exact, by family.</p></div>'
