@@ -5,7 +5,20 @@ The first is an exact integer recurrence. The second uses a chosen coupling
 from four waiting times into a five-site Hamiltonian. Open [the interactive lab](../../interactive/pirates-grand-prix.html)
 in a browser to explore both. Its calculations run offline. The standalone Lean file uses Std alone.
 
-## Reproduction
+## Check the five visits from zero
+
+The [Lean project in the Recamán repository](https://github.com/EncapsulatorP/recaman/tree/791b303f72d16a8465de590d81cf2e8a2fede916/lean) discharges the
+`Snapshot canon` premise of this standalone file. From that checkout, enter
+`lean/`, run `lake build` and then `lake env lean Audit.lean`. No C++ output
+or prefix file is required. The large computations use `native_decide`
+and depend on `Lean.ofReduceBool` under Lean 4.19.0. The general jump
+proof and the first-visit example for 19 use standard logical axioms alone.
+
+[Exact intervals and the proof boundary](https://github.com/EncapsulatorP/recaman/tree/791b303f72d16a8465de590d81cf2e8a2fede916/outputs/five_holes)
+cover all positive values through 10,163. The table distinguishes the five
+first visits from the diagnostic reversal counts computed here.
+
+## Reproduce the standalone criterion and C++ diagnostics
 
 Use Lean 4.19.0 on PATH and Python 3.10 or later. From `proofs/recaman-returns/` in the checkout run
 
@@ -122,8 +135,8 @@ quantity of the entire orbit.
 - `restart`, `cascade` and `time_law` give the restart and time law.
   `five_from_one_prefix` has the explicit premise `Snapshot canon`.
   That premise fixes two old positions and five sets of occupancy checks,
-  all at the same prefix. The replay verifies it outside Lean. No Lean
-  theorem here asserts that Snapshot canon holds unconditionally.
+  all at the same prefix. The C++ replay checks them separately. The
+  linked Lean project proves `snapshot_canon` and `five_hits` from zero.
 
 ### Replay evidence
 
