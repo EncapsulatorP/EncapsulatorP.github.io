@@ -97,7 +97,7 @@ function proofs() {
 }
 function hub() {
   const name='proof-chambers', html=read('interactive/index.html');
-  const order=['carry-drift',name,'thirty-six-officers','trade-routes','banquet-after-conquest','riemann-hypersphere','riemann-optative','zeta-branching','logistic','rg-lattice-hopf'];
+  const order=['pirates-grand-prix','carry-drift',name,'thirty-six-officers','trade-routes','banquet-after-conquest','riemann-hypersphere','riemann-optative','zeta-branching','logistic','rg-lattice-hopf'];
   const fallback=html.split('<noscript>')[1].split('<details>')[0];
   assert.deepEqual([...fallback.matchAll(/href="([a-z-]+)\.html"/g)].map(m=>m[1]),order);
   for(const route of ['/interactive/?topic='+name,'/index.html#interactive?topic='+name]) {
@@ -128,9 +128,9 @@ function hub() {
     assert.equal(picker.children.at(-1).label,'Legacy interactives');
     assert.equal(picker.children.at(-1).children.length,11);
     assert.ok(!picker.children.at(-1).children.some(o=>o.value===name));
-    assert.equal(chips.length,10);
-    assert.equal(chips[1].getAttribute('aria-selected'),'true');
-    assert.equal(mount.querySelector('.is-count').textContent,'2 / 10');
+    assert.equal(chips.length,order.length);
+    assert.equal(chips[order.indexOf(name)].getAttribute('aria-selected'),'true');
+    assert.equal(mount.querySelector('.is-count').textContent,'3 / 11');
     const frame=mount.querySelector('iframe');
     assert.equal(new URL(frame.src).pathname,'/interactive/proof-chambers.html');
     assert.match(frame.getAttribute('sandbox'),/allow-downloads/);
@@ -145,7 +145,12 @@ function hub() {
     next.click();assert.equal(picker.value,'thirty-six-officers');
     chips[0].handlers.keydown[0]({key:'End',preventDefault(){}});
     assert.equal(picker.value,'rg-lattice-hopf');
-    next.click();assert.equal(picker.value,'carry-drift');
+    next.click();assert.equal(picker.value,'pirates-grand-prix');
+    const race=mount.querySelector('iframe');
+    assert.equal(new URL(race.src).pathname,'/interactive/pirates-grand-prix.html');
+    assert.match(race.getAttribute('sandbox'),/allow-downloads/);
+    assert.match(read('interactive/pirates-grand-prix.html'),/<main class="ix-exhibit">/);
+    assert.match(location.href,/topic=pirates-grand-prix/);
     prev.click();assert.equal(picker.value,'rg-lattice-hopf');
   }
   console.log('PASS hub, home and fallback order, newest-first tabs, two deep links, legacy separation, frame loading and downloads');
