@@ -189,15 +189,28 @@
       const a = safeNum(p.dre, 0) - state.alpha, b = z.im;          // Re ζ′(s) = ∂Im ζ/∂t
       discArr[i] = safeNum(4 * a * a * a + 27 * b * b, 0);
     }
-    const breakpoints = [t0w];
-    for (let i = 2; i < NUM_SAMPLES - 2; i++) {
-      const cur = zetaVals[i].abs;
-      if (cur < zetaVals[i - 1].abs && cur <= zetaVals[i + 1].abs && cur < 0.72) {
-        const tVal = t0w + (i / (NUM_SAMPLES - 1)) * T_SPAN;
-        if (tVal - breakpoints[breakpoints.length - 1] > 2.2) breakpoints.push(tVal);
-      }
+    // Breakpoints of the sigmoid windows: local minima of |ζ| below 0.72 on the global sample lattice,
+    // keeping the deepest within 2.2 of each other. The rule looks only at ζ near t (the search runs
+    // half a lap past both ends), so two laps give the same blend at their common boundary.
+    const step = T_SPAN / (NUM_SAMPLES - 1), PAD = Math.round(24 / step), first = Math.max(-PAD, -Math.round(t0w / step));
+    const absAt = [];
+    for (let g = first; g < NUM_SAMPLES + PAD; g++) {
+      if (g >= 0 && g < NUM_SAMPLES) { absAt.push(zetaVals[g].abs); continue; }
+      const p = F.zetaPair(state.sigma, t0w + g * step);
+      absAt.push(clamp8(p.re, p.im).abs);
     }
-    breakpoints.push(t1w);
+    const minima = [];
+    for (let k = 2; k < absAt.length - 2; k++) {
+      const cur = absAt[k];
+      if (cur < absAt[k - 1] && cur <= absAt[k + 1] && cur < 0.72) minima.push({ t: t0w + (first + k) * step, abs: cur });
+    }
+    const breakpoints = [t0w + first * step];
+    for (const m of minima) {
+      if (m.t - breakpoints[0] <= 2.2 && breakpoints[0] === 0) continue;                      // too close to the true start t = 0
+      if (minima.some(o => o !== m && Math.abs(o.t - m.t) <= 2.2 && (o.abs < m.abs || (o.abs === m.abs && o.t < m.t)))) continue;
+      breakpoints.push(m.t);
+    }
+    breakpoints.push(t0w + (NUM_SAMPLES - 1 + PAD) * step);
 
     for (let i = 0; i < NUM_SAMPLES; i++) {
       const tVal = t0w + (i / (NUM_SAMPLES - 1)) * T_SPAN, z = zetaVals[i], zd = dualVals[i];

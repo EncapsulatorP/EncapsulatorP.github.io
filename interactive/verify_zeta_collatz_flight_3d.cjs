@@ -193,6 +193,16 @@ assert.match(nodes['view-note'].textContent, /Klein bottle/);
 tick(70 * 3); finite();
 assert.ok(geometries.some(g => g.drawRange && g.drawRange[1] === 360));          // ghost of the previous lap
 assert.ok(Number(nodes['stat-t'].textContent) > 96);
+{ // rendered seam: the ghost of the lap just flown ends where the current lap starts, for ζ and for the flight
+  const arrays = len => geometries.map(g => g.attributes.position).filter(a => a && a.array.length === len);
+  const [zNow, , zGhost] = arrays(360 * 3), [fGhost, fNow] = arrays(512 * 3);
+  const ghostLen = geometries.find(g => g.attributes.position === fGhost).drawRange[1];
+  for (let c = 0; c < 3; c++) {
+    near(zGhost.array[359 * 3 + c], zNow.array[c], 1e-4);
+    near(fGhost.array[(ghostLen - 1) * 3 + c], fNow.array[c], 1e-4);
+  }
+  assert.ok(Math.hypot(zNow.array[0], zNow.array[2]) > 3);     // on the bottle, not at the origin
+}
 groups['.view-btn'][0].events.click(); tick(3); finite();
 // the #klein address opens straight on the bottle with the never-stopping flight
 const hashed = { ...win, location: { hash: '#klein' }, events: {}, addEventListener(k, f) { this.events[k] = f; } }; hashed.window = hashed;
