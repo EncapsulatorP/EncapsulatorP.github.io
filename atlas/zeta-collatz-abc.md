@@ -83,3 +83,13 @@ Stopping times of ordinary integers are therefore unbounded along x_1, x_2, …,
 **ζ at any height.** The 3D lab evaluates ζ(σ+it), ζ′(σ+it) and ζ(1−σ+it) by Euler–Maclaurin with ⌈|t|/2⌉+16 terms and six Bernoulli corrections. Against mpmath (40 digits) the error is below 5·10⁻⁹ for t ≤ 70 and below 5·10⁻⁷ at t = 5000 and 20000 in double precision. The sigmoid windows, the lift of the orbit and the shared coordinate t remain display choices, as above.
 
 `node interactive/verify_zeta_collatz_flight_3d.cjs` checks the zeta references, agreement of the exact abc data with `zeta-collatz-abc-math.js` on seeds 2–3000, the guard 2^⌊jθ⌋ < 3^j for j ≤ 3000, the proposition for J ≤ 40 at four slopes (exact replay, stopping time, landing on 1), the identities for −1 and −5, the laps, the lazy panel, and the application code under a Three.js/DOM double. Browser rendering was checked once by hand in headless Chromium (software WebGL), all three flight modes, several laps.
+
+## Klein bottle view: the flight without a seam
+
+In the straight view each lap replaces the last. The Klein bottle view removes that cut. A point (p, q) of the lab's cross-section at height t is placed at longitude U = 2πt/48 in a frame that makes half a twist per turn:
+
+`R = a + s·(p·cos U/2 − q·sin U/2),   K(U, p, q) = (R·cos U,  s·(p·sin U/2 + q·cos U/2),  R·sin U).`
+
+Then K(U+2π, p, q) = K(U, −p, −q) exactly, and with (p, q) = (sin v, sin 2v) this is the figure-8 immersion of the Klein bottle, whose gluing is K(u+2π, v) = K(u, −v). So the end of one lap and the start of the next are the same point of space, with the frame reversed: a climb drawn outward on one lap is drawn as a plunge one turn later, and "above" has no meaning that survives a full turn. The faint curves are the lap just flown.
+
+For a never-stopping flight the height drawn is h = log₂(size against the start) with the drift j(log₂3 − θ) removed. At block j it equals the fractional part of jθ, it stays in [0, 1 + log₂3), and it is the same number on both sides of a lap seam. Together with the continuity of ζ in t this makes the never-stopping flight one unbroken curve that winds round the bottle for as long as it is flown and, since ζ does not repeat, never closes. The bottle is a display frame; nothing here says ζ or the Collatz map lives on a Klein bottle. The check file verifies the two identities and the seam equality of h for 60 laps at four slopes.

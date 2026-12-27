@@ -21,7 +21,7 @@
 
   const state = {
     sigma: 0.50, beta: 4.0, eta: 0.65, alpha: 0.0, qThreshold: 1.00,
-    mode: 'stop', n0: 27, theta: F.LOG2_3, lap: 0, stepBase: 0,
+    mode: 'stop', view: 'line', n0: 27, theta: F.LOG2_3, lap: 0, stepBase: 0,
     flightPlaying: true, flightSpeed: 1.0, flightProgress: 0.0,
     showDual: true, showCusps: true, showCollatz: true, showSpikes: true
   };
@@ -37,6 +37,18 @@
 
   function tStart() { return state.mode === 'stop' ? 0 : state.lap * T_SPAN; }
   function tToZ(tVal) { return ((tVal - tStart()) / T_SPAN - 0.5) * 20.0; }
+  // Straight view: (p, q) across, t along. Klein view: the same (p, q) in the half-twisting frame
+  // of a figure-8 Klein bottle, one lap of t per turn, so a lap ends where the next one starts.
+  const KLEIN_A = 7.5, KLEIN_S = 0.6;
+  function place(arr, i, p, q, tVal) {
+    p = safeNum(p, 0); q = safeNum(q, 0);
+    if (state.view === 'klein') {
+      const k = F.kleinPoint(2 * Math.PI * tVal / T_SPAN, p, q, KLEIN_A, KLEIN_S);
+      arr[i * 3] = k[0]; arr[i * 3 + 1] = k[1]; arr[i * 3 + 2] = k[2];
+    } else { arr[i * 3] = p; arr[i * 3 + 1] = q; arr[i * 3 + 2] = tToZ(tVal); }
+  }
+  const zLogLocal = new Float32Array(NUM_SAMPLES), tmp3 = [0, 0, 0];
+  let straightGuides = [], bottle, ghostZeta, ghostFlight, ghostZetaPos, ghostFlightPos;
 
   function initScene() {
     const container = $('canvas-container');
@@ -61,9 +73,27 @@
     const grid = new THREE.GridHelper(32, 32, COLORS.gridMain, COLORS.gridSub);
     grid.position.y = -3.6;
     scene.add(grid);
+    straightGuides.push(grid);
     const axisGeom = new THREE.BufferGeometry();
     axisGeom.setAttribute('position', new THREE.BufferAttribute(new Float32Array([-10, 0, 0, 10, 0, 0, 0, -3.6, 0, 0, 6.5, 0, 0, 0, -14, 0, 0, 14]), 3));
-    scene.add(new THREE.LineSegments(axisGeom, new THREE.LineBasicMaterial({ color: COLORS.axis, transparent: true, opacity: 0.35 })));
+    const axes = new THREE.LineSegments(axisGeom, new THREE.LineBasicMaterial({ color: COLORS.axis, transparent: true, opacity: 0.35 }));
+    scene.add(axes);
+    straightGuides.push(axes);
+
+    // Figure-8 Klein bottle, drawn as a light wireframe: rings of the cross-section and the lines that carry them round.
+    const RINGS = 48, SEG = 40, wire = [];
+    const surf = (u, v) => F.kleinPoint(u, 3.3 * Math.sin(v), 1.9 * Math.sin(2 * v), KLEIN_A, KLEIN_S);
+    for (let i = 0; i < RINGS; i++) for (let j = 0; j < SEG; j++) {
+      const u0 = 2 * Math.PI * i / RINGS, u1 = 2 * Math.PI * (i + 1) / RINGS, v0 = 2 * Math.PI * j / SEG, v1 = 2 * Math.PI * (j + 1) / SEG;
+      wire.push(...surf(u0, v0), ...surf(u0, v1));
+      if (j % 4 === 0) wire.push(...surf(u0, v0), ...surf(u1, v0));
+    }
+    const bottleGeom = new THREE.BufferGeometry();
+    bottleGeom.setAttribute('position', new THREE.BufferAttribute(new Float32Array(wire), 3));
+    bottle = new THREE.LineSegments(bottleGeom, new THREE.LineBasicMaterial({ color: 0x7C3AED, transparent: true, opacity: 0.3 }));
+    bottle.frustumCulled = false;
+    bottle.visible = false;
+    scene.add(bottle);
 
     const line = (pos, material) => {
       const g = new THREE.BufferGeometry();
@@ -94,6 +124,12 @@
     for (let i = 0; i < MAX_CUSPS; i++) { const m = new THREE.Mesh(octGeom, octMat); m.visible = false; cuspMarkersGroup.add(m); cuspMeshes.push(m); }
     scene.add(cuspMarkersGroup);
 
+    // The lap just flown, kept faint: on the bottle it lies on the reversed side of the lap being flown.
+    ghostZetaPos = new Float32Array(NUM_SAMPLES * 3);
+    ghostZeta = line(ghostZetaPos, new THREE.LineBasicMaterial({ color: COLORS.zlog, transparent: true, opacity: 0.28 }));
+    ghostFlightPos = new Float32Array(MAX_COLLATZ_STEPS * 3);
+    ghostFlight = line(ghostFlightPos, new THREE.LineBasicMaterial({ color: COLORS.collatz, transparent: true, opacity: 0.3 }));
+    ghostZeta.geometry.setDrawRange(0, 0); ghostFlight.geometry.setDrawRange(0, 0);
     collatzPos = new Float32Array(MAX_COLLATZ_STEPS * 3);
     collatzLine = line(collatzPos, new THREE.LineBasicMaterial({ color: COLORS.collatz, linewidth: 2 }));
 
@@ -153,15 +189,28 @@
       const a = safeNum(p.dre, 0) - state.alpha, b = z.im;          // Re ζ′(s) = ∂Im ζ/∂t
       discArr[i] = safeNum(4 * a * a * a + 27 * b * b, 0);
     }
-    const breakpoints = [t0w];
-    for (let i = 2; i < NUM_SAMPLES - 2; i++) {
-      const cur = zetaVals[i].abs;
-      if (cur < zetaVals[i - 1].abs && cur <= zetaVals[i + 1].abs && cur < 0.72) {
-        const tVal = t0w + (i / (NUM_SAMPLES - 1)) * T_SPAN;
-        if (tVal - breakpoints[breakpoints.length - 1] > 2.2) breakpoints.push(tVal);
-      }
+    // Breakpoints of the sigmoid windows: local minima of |ζ| below 0.72 on the global sample lattice,
+    // keeping the deepest within 2.2 of each other. The rule looks only at ζ near t (the search runs
+    // half a lap past both ends), so two laps give the same blend at their common boundary.
+    const step = T_SPAN / (NUM_SAMPLES - 1), PAD = Math.round(24 / step), first = Math.max(-PAD, -Math.round(t0w / step));
+    const absAt = [];
+    for (let g = first; g < NUM_SAMPLES + PAD; g++) {
+      if (g >= 0 && g < NUM_SAMPLES) { absAt.push(zetaVals[g].abs); continue; }
+      const p = F.zetaPair(state.sigma, t0w + g * step);
+      absAt.push(clamp8(p.re, p.im).abs);
     }
-    breakpoints.push(t1w);
+    const minima = [];
+    for (let k = 2; k < absAt.length - 2; k++) {
+      const cur = absAt[k];
+      if (cur < absAt[k - 1] && cur <= absAt[k + 1] && cur < 0.72) minima.push({ t: t0w + (first + k) * step, abs: cur });
+    }
+    const breakpoints = [t0w + first * step];
+    for (const m of minima) {
+      if (m.t - breakpoints[0] <= 2.2 && breakpoints[0] === 0) continue;                      // too close to the true start t = 0
+      if (minima.some(o => o !== m && Math.abs(o.t - m.t) <= 2.2 && (o.abs < m.abs || (o.abs === m.abs && o.t < m.t)))) continue;
+      breakpoints.push(m.t);
+    }
+    breakpoints.push(t0w + (NUM_SAMPLES - 1 + PAD) * step);
 
     for (let i = 0; i < NUM_SAMPLES; i++) {
       const tVal = t0w + (i / (NUM_SAMPLES - 1)) * T_SPAN, z = zetaVals[i], zd = dualVals[i];
@@ -177,14 +226,10 @@
         weightSum += wk;
       }
       const finalRe = weightSum > 1e-6 ? accRe / weightSum : z.re, finalIm = weightSum > 1e-6 ? accIm / weightSum : z.im;
-      const zCoord = tToZ(tVal);
-      zLogPos[i * 3] = safeNum(finalRe * scaleXY, 0);
-      zLogPos[i * 3 + 1] = safeNum(finalIm * scaleXY * 0.72, 0);
-      zLogPos[i * 3 + 2] = zCoord;
+      zLogLocal[i] = safeNum(finalRe * scaleXY, 0);
+      place(zLogPos, i, finalRe * scaleXY, finalIm * scaleXY * 0.72, tVal);
       zLogAbsArr[i] = safeNum(Math.hypot(finalRe, finalIm), 0);
-      dualPos[i * 3] = safeNum(-zd.re * scaleXY, 0);
-      dualPos[i * 3 + 1] = safeNum(-zd.im * scaleXY * 0.72, 0);
-      dualPos[i * 3 + 2] = zCoord;
+      place(dualPos, i, -zd.re * scaleXY, -zd.im * scaleXY * 0.72, tVal);
     }
 
     const cDual = new THREE.Color(COLORS.dual), cBg = new THREE.Color(COLORS.bg), tmp = new THREE.Color();
@@ -192,9 +237,7 @@
       const u = k / (ESCAPE_STEPS - 1), tVal = t1w + u * 22.0;
       const p = F.zetaPair(state.sigma, tVal), zd = clamp8(p.mre, -p.mim);
       const peel = Math.pow(u, 1.4) * (1.1 + state.eta * 0.8);
-      escapePos[k * 3] = safeNum(-zd.re * scaleXY + Math.cos(tVal * 0.25) * peel, 0);
-      escapePos[k * 3 + 1] = safeNum(-zd.im * scaleXY * 0.72 + Math.sin(tVal * 0.25) * peel * 0.7, 0);
-      escapePos[k * 3 + 2] = tToZ(tVal);
+      place(escapePos, k, -zd.re * scaleXY + Math.cos(tVal * 0.25) * peel, -zd.im * scaleXY * 0.72 + Math.sin(tVal * 0.25) * peel * 0.7, tVal);
       tmp.copy(cDual).lerp(cBg, Math.pow(u, 1.2));
       escapeCol[k * 3] = tmp.r; escapeCol[k * 3 + 1] = tmp.g; escapeCol[k * 3 + 2] = tmp.b;
     }
@@ -211,8 +254,14 @@
         cuspMeshes[cuspCount].position.set(cx, cy, cz);
         cuspMeshes[cuspCount].visible = true;
         const off = cuspCount * 6;
-        cuspFoldPos[off] = cx; cuspFoldPos[off + 1] = -3.6; cuspFoldPos[off + 2] = cz;
-        cuspFoldPos[off + 3] = cx; cuspFoldPos[off + 4] = cy + 1.85; cuspFoldPos[off + 5] = cz;
+        if (state.view === 'klein') {               // a spoke from the bottle's core circle to the marker
+          place(tmp3, 0, 0, 0, t0w + (i / (NUM_SAMPLES - 1)) * T_SPAN);
+          cuspFoldPos[off] = tmp3[0]; cuspFoldPos[off + 1] = tmp3[1]; cuspFoldPos[off + 2] = tmp3[2];
+          cuspFoldPos[off + 3] = cx; cuspFoldPos[off + 4] = cy; cuspFoldPos[off + 5] = cz;
+        } else {
+          cuspFoldPos[off] = cx; cuspFoldPos[off + 1] = -3.6; cuspFoldPos[off + 2] = cz;
+          cuspFoldPos[off + 3] = cx; cuspFoldPos[off + 4] = cy + 1.85; cuspFoldPos[off + 5] = cz;
+        }
         cuspCount++;
       }
     }
@@ -249,26 +298,28 @@
     let maxQ = 0.0, spikeIdx = 0;
 
     for (let i = 0; i < len; i++) {
-      const n = values[i], u = len > 1 ? i / (len - 1) : 0, tVal = tStart() + u * T_SPAN, zCoord = tToZ(tVal);
+      const n = values[i], u = len > 1 ? i / (len - 1) : 0, tVal = tStart() + u * T_SPAN;
       const isOdd = (n % 2 !== 0 && n !== 1);
       const zIdx = Math.min(NUM_SAMPLES - 1, Math.floor(u * (NUM_SAMPLES - 1)));
       const lg = Math.log2(Math.max(n, 1));
-      const liftY = never ? ((lg - minLog) / Math.max(maxLog - minLog, 1e-9)) * 4.2 - 0.6 : (lg / maxLog) * 4.8 - 1.2;
-      const lateralX = zLogPos[zIdx * 3] * 0.45 + (isOdd ? 2.25 : -1.85);
-      collatzPos[i * 3] = safeNum(lateralX, 0); collatzPos[i * 3 + 1] = safeNum(liftY, 0); collatzPos[i * 3 + 2] = zCoord;
+      // never-stopping flights use their own continuous height, so a lap seam shows no jump
+      const liftY = never ? (lapInfo.heights[i] / (1 + F.LOG2_3)) * 4.2 - 0.6 : (lg / maxLog) * 4.8 - 1.2;
+      const localX = zLogLocal[zIdx] * 0.45 + (isOdd ? 2.25 : -1.85);
+      place(collatzPos, i, localX, liftY, tVal);
+      const lateralX = collatzPos[i * 3], worldY = collatzPos[i * 3 + 1], zCoord = collatzPos[i * 3 + 2];
 
       let abc = null;
       // On a never-stopping lap the last value only closes the path: its outgoing step belongs to the next lap.
       if (isOdd && !(never && i === len - 1)) {
         abc = F.oddData(n);
         if (abc.q > maxQ) maxQ = abc.q;
-        oddDotPool[i].position.set(lateralX, liftY, zCoord);
+        oddDotPool[i].position.set(lateralX, worldY, zCoord);
         oddDotPool[i].visible = true;
         if (F.spike(abc, state.qThreshold)) {
           activeSpikeItems.push({ step: state.stepBase + i, n, abc });
           if (spikeIdx < MAX_SPIKES) {
             const sp = spikePool[spikeIdx], excess = Math.max(0.02, abc.q - state.qThreshold), pillarHeight = 1.0 + Math.min(excess * 7.5, 4.2);
-            sp.holder.position.set(lateralX, liftY, zCoord);
+            sp.holder.position.set(lateralX, worldY, zCoord);
             sp.pillar.scale.set(1, pillarHeight, 1);
             sp.pillar.position.y = pillarHeight * 0.5;
             sp.marker.position.y = pillarHeight;
@@ -280,7 +331,7 @@
           }
         }
       }
-      collatzCoords.push({ x: lateralX, y: liftY, z: zCoord, n, isOdd, tVal, abc, step: state.stepBase + i });
+      collatzCoords.push({ x: lateralX, y: worldY, z: zCoord, n, isOdd, tVal, abc, step: state.stepBase + i });
     }
     collatzLine.geometry.setDrawRange(0, len);
     collatzLine.geometry.attributes.position.needsUpdate = true;
@@ -320,11 +371,19 @@
     cuspFoldLines.visible = state.showCusps; cuspMarkersGroup.visible = state.showCusps;
     collatzLine.visible = state.showCollatz; travelerSphere.visible = state.showCollatz; oddDotsGroup.visible = state.showCollatz;
     spikesGroup.visible = state.showSpikes;
+    const klein = state.view === 'klein';
+    for (const g of straightGuides) g.visible = !klein;
+    bottle.visible = klein;
+    ghostZeta.visible = klein; ghostFlight.visible = klein && state.showCollatz;
   }
 
   function rebuildAll() { rebuildZetaAndCusps(); rebuildCollatzAndSpikes(); }
-  function restart() { state.lap = 0; state.stepBase = 0; state.flightProgress = 0.0; rebuildAll(); }
+  function clearGhost() { ghostZeta.geometry.setDrawRange(0, 0); ghostFlight.geometry.setDrawRange(0, 0); }
+  function restart() { state.lap = 0; state.stepBase = 0; state.flightProgress = 0.0; clearGhost(); rebuildAll(); }
   function nextLap() {
+    ghostZetaPos.set(zLogPos); ghostFlightPos.set(collatzPos);
+    ghostZeta.geometry.setDrawRange(0, NUM_SAMPLES); ghostFlight.geometry.setDrawRange(0, collatzCoords.length);
+    ghostZeta.geometry.attributes.position.needsUpdate = true; ghostFlight.geometry.attributes.position.needsUpdate = true;
     state.stepBase += collatzCoords.length - (state.mode === 'never' ? 1 : 0);
     state.lap += 1;
     rebuildAll();
@@ -407,6 +466,22 @@
   function thetaOf(raw) { return raw === 'max' ? F.LOG2_3 : Math.max(1, Math.min(F.LOG2_3, safeNum(parseFloat(raw), F.LOG2_3))); }
   function thetaKey() { return state.theta >= F.LOG2_3 - 1e-9 ? 'max' : String(state.theta); }
 
+  function homeCamera() {
+    if (state.view === 'klein') camera.position.set(0, 13.5, 21); else camera.position.set(11.5, 8.2, 16.5);
+    controls.target.set(0, 0, 0);
+    controls.update();
+  }
+  function setView(view) {
+    state.view = view;
+    mark('.view-btn', 'view', view);
+    $('view-note').textContent = view === 'klein'
+      ? 'One lap of t is one turn of a figure-8 Klein bottle. The frame makes half a twist per turn, so a lap ends exactly where the next begins, on the reversed side: what climbed now plunges. The faint curves are the lap just flown.'
+      : 'Straight view: t runs along the axis and each lap replaces the last.';
+    clearGhost();
+    rebuildAll();
+    applyVisibility();
+    homeCamera();
+  }
   function setMode(mode) {
     state.mode = mode;
     mark('.mode-btn', 'mode', mode);
@@ -463,7 +538,8 @@
     for (const [id, key] of [['toggle-dual', 'showDual'], ['toggle-cusps', 'showCusps'], ['toggle-collatz', 'showCollatz'], ['toggle-spikes', 'showSpikes']]) {
       $(id).addEventListener('change', (e) => { state[key] = e.target.checked; applyVisibility(); });
     }
-    $('btn-reset-view').addEventListener('click', () => { camera.position.set(11.5, 8.2, 16.5); controls.target.set(0, 0, 0); controls.update(); });
+    $('btn-reset-view').addEventListener('click', homeCamera);
+    document.querySelectorAll('.view-btn').forEach((btn) => btn.addEventListener('click', () => setView(btn.dataset.view)));
   }
 
   window.addEventListener('load', function () {
@@ -472,6 +548,7 @@
       bindUI();
       rebuildAll();
       applyVisibility();
+      if (/klein/.test(window.location ? window.location.hash : '')) { setMode('never'); setView('klein'); }
       animate();
     } catch (err) {
       console.error('Initialization failed:', err);
