@@ -16,10 +16,11 @@ lake env lean CuspReduction.lean
 lake env lean GlobalCritical.lean
 ```
 
-Inspect the printed axiom dependencies. Do not mark as kernel-verified until
-these commands succeed. The present editing environment lacks Lean/Elan and
-the available Validatron corpus is fixture-only, so no real kernel attestation
-has been obtained. The analytic Cantor construction, pole bounds and numerical
+Inspect the printed axiom dependencies. The pinned Lean build and a fresh
+check of GlobalCritical.lean succeeded in [GitHub CI](https://github.com/EncapsulatorP/EncapsulatorP.github.io/actions/runs/52098209662) at commit c53cd7e32d956d21fb9a97b8101384f144b9a589.
+The new conditional theorems and uniqueness report only propext, Classical.choice,
+and Quot.sound. There is no sorryAx. This attests the Lean reduction, not a
+construction of its analytic certificate hypotheses. The analytic Cantor construction, pole bounds and numerical
 folds are outside this Lean source's proof scope.
 
 ## Local cusp follow-up
