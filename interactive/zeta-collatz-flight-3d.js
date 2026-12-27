@@ -258,7 +258,8 @@
       collatzPos[i * 3] = safeNum(lateralX, 0); collatzPos[i * 3 + 1] = safeNum(liftY, 0); collatzPos[i * 3 + 2] = zCoord;
 
       let abc = null;
-      if (isOdd) {
+      // On a never-stopping lap the last value only closes the path: its outgoing step belongs to the next lap.
+      if (isOdd && !(never && i === len - 1)) {
         abc = F.oddData(n);
         if (abc.q > maxQ) maxQ = abc.q;
         oddDotPool[i].position.set(lateralX, liftY, zCoord);
@@ -369,6 +370,11 @@
       radEl.textContent = p0.abc.rad;
       qEl.textContent = p0.abc.q.toFixed(3);
       qEl.className = F.spike(p0.abc, state.qThreshold) ? 'font-mono-tech font-bold text-rose-600' : 'font-mono-tech font-bold text-slate-800';
+    } else if (p0.isOdd) {
+      parityEl.textContent = 'Odd · re-lift';
+      parityEl.className = 'px-1.5 py-0.5 rounded bg-slate-200 text-slate-700 font-mono-tech text-[9px] font-semibold';
+      tripleEl.textContent = '(next lap)'; radEl.textContent = '—'; qEl.textContent = '—';
+      qEl.className = 'font-mono-tech font-bold text-slate-400';
     } else {
       parityEl.textContent = 'Even n/2';
       parityEl.className = 'px-1.5 py-0.5 rounded bg-cyan-100 text-cyan-800 font-mono-tech text-[9px] font-semibold';

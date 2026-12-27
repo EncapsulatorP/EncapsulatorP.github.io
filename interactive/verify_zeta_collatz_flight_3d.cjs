@@ -85,7 +85,8 @@ for (const theta of [1, 1.3, 1.5, M.LOG2_3]) for (const k of [0, 1, 2, 50, 1000,
   assert.equal(lap.values.length, 1 + lap.halvings.length + lap.M);
   assert.equal(lap.firstBlock, k * M.LAP_BLOCKS + 1);
   assert.deepEqual(lap.halvings, M.word(theta, k * M.LAP_BLOCKS, M.LAP_BLOCKS));
-  for (const n of lap.values) if (n % 2 === 1) { const d = M.oddData(n); assert.ok(d.v <= 2 || n === lap.values.at(-1)); maxQ = Math.max(maxQ, d.q); }
+  // every performed odd step has v = a_j ∈ {1, 2}; the last value only closes the lap
+  lap.values.slice(0, -1).filter(n => n % 2 === 1).forEach((n, j) => { const d = M.oddData(n); assert.equal(d.v, lap.halvings[j]); maxQ = Math.max(maxQ, d.q); });
 }
 assert.ok(maxQ < 1);       // observed on these laps only; not a theorem
 assert.throws(() => M.word(1.6, 0, 4)); assert.throws(() => M.oddData(4)); assert.throws(() => M.orbit(1));
@@ -112,6 +113,7 @@ panel.open = true; panel.toggle(); assert.equal(frames, 2);
 // 5. The lab page is self-hosted, and its code runs under a Three.js/DOM double.
 const child = read('zeta-collatz-flight-3d.html'), js = read('zeta-collatz-flight-3d.js'), css = read('zeta-collatz-flight-3d.css');
 assert.doesNotMatch(child, /https?:\/\//);
+assert.match(child, /Fold \(4a³\+27b²=0\)/); assert.doesNotMatch(child, /Cusp \(4a³/); // discriminant crossings are folds
 assert.match(child, /script-src 'self'/); assert.match(child, /vendor\/three-r146\.min\.js/);
 for (const m of child.matchAll(/class="([^"]+)"/g)) for (const c of m[1].split(/\s+/)) {
   if (/^(mode-btn|theta-btn|preset-btn|hidden|glass-panel|panel-scroll|font-mono-tech|accent-(teal|orange|amber|crimson))$/.test(c)) continue;
@@ -157,7 +159,7 @@ tick(70 * 6); finite();
 assert.ok(Number(nodes['stat-t'].textContent) > 5 * 48); assert.match(nodes['val-orbit-len'].textContent, /lap [67]$/);
 assert.ok(Number(nodes['stat-step'].textContent) > 5 * 56);
 groups['.theta-btn'][1].events.click(); tick(2);
-assert.equal(nodes['hud-n0'].textContent, 'N(θ = 1.500)'); assert.ok(Number(nodes['stat-t'].textContent) < 48);
+assert.equal(nodes['hud-n0'].textContent, 'N(θ = 1.500)'); assert.equal(nodes['stat-max-q'].textContent, '0.507'); // lap endpoint excluded assert.ok(Number(nodes['stat-t'].textContent) < 48);
 nodes['btn-flight-reset'].events.click(); tick(1); assert.equal(nodes['stat-collatz-n'].textContent, String(2 ** 34 - 5));
 // relay: the next seed takes off
 groups['.mode-btn'][1].events.click(); tick(70 * 3); finite();
