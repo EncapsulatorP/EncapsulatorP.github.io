@@ -1,0 +1,28 @@
+
+    #zeta-natural-lab{display:grid;gap:calc(var(--font-size-base)*.8)}
+    #zeta-natural-lab .zi-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(210px,270px);gap:16px;align-items:start}
+    #zeta-natural-lab .zi-view{min-width:0;display:grid;gap:6px}
+    #zeta-natural-lab .zi-side{display:grid;gap:10px;min-width:0}
+    #zeta-natural-lab .zi-field{display:grid;gap:3px}
+    #zeta-natural-lab .zi-field label{display:flex;justify-content:space-between;gap:5px}
+    #zeta-natural-lab .zi-field input{width:100%}
+    #zeta-natural-lab .zi-stack{position:relative;min-width:0}
+    #zeta-natural-lab canvas{width:100%;display:block}
+    #zeta-natural-lab #zi-scene{height:440px;touch-action:none;cursor:grab}
+    #zeta-natural-lab #zi-scene:active{cursor:grabbing}
+    #zeta-natural-lab #zi-plane{height:255px;touch-action:none}
+    #zeta-natural-lab .zi-hud{position:absolute;top:8px;left:9px;pointer-events:none;background:var(--background);padding:3px 5px}
+    #zeta-natural-lab .zi-key{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+    #zeta-natural-lab .zi-key span{display:inline-flex;align-items:center;gap:5px}
+    #zeta-natural-lab .zi-key i{display:inline-block;width:19px;border-top:3px solid currentColor}
+    #zeta-natural-lab .zi-key i.dash{border-top-style:dashed}
+    #zeta-natural-lab .zi-camera{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+    #zeta-natural-lab [hidden]{display:none!important}
+    @media(max-width:700px){#zeta-natural-lab .zi-main{grid-template-columns:1fr}#zeta-natural-lab .zi-side{grid-template-columns:repeat(2,minmax(0,1fr))}#zeta-natural-lab .zi-side .zi-wide{grid-column:1/-1}#zeta-natural-lab #zi-scene{height:340px}}
+    @media(max-width:410px){#zeta-natural-lab .zi-side{grid-template-columns:1fr}#zeta-natural-lab #zi-scene{height:325px}}
+  
+#zeta-natural-lab .btn-primary{background:#263b68;color:#fff;border-color:#263b68}
+#zeta-natural-lab .zi-field h2{margin:0}
+#zeta-natural-lab .form-check{display:inline-flex;align-items:center;gap:4px}
+#zeta-natural-lab .zi-key{font-size:12px}
+#zeta-natural-lab .zi-side{padding-top:5px}
