@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Zeta–Logistic Cusp &amp; Shared Collatz Flight · abc Quality Lab · EncapsulatorP</title>
+<meta name="description" content="A Collatz flight beside the zeta–logistic curve in 3D, with the abc quality of every odd step. Three flights: the ordinary one that lands on 1, a relay, and the never-stopping 2-adic flights.">
+<link rel="icon" href="../assets/favicon-32.png">
+<link rel="stylesheet" href="zeta-collatz-flight-3d.css?v=1">
+<script defer src="vendor/three-r146.min.js"></script>
+<script defer src="vendor/OrbitControls-r146.js"></script>
+<script defer src="zeta-collatz-neverstop-math.js?v=1"></script>
+<script defer src="zeta-collatz-flight-3d.js?v=2"></script>
+</head>
+<body>
+  <!-- 3D Viewport -->
+  <div id="canvas-container" aria-label="Interactive 3D geometry"></div>
+  <noscript><p>JavaScript is required for the 3D lab.</p></noscript>
+
+  <!-- WebGL Fallback -->
+  <div id="webgl-fallback" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-50 p-6">
+    <div class="glass-panel max-w-md w-full rounded-2xl p-6 text-center">
+      <div class="w-12 h-12 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center mx-auto mb-3 font-bold text-lg">!</div>
+      <h2 class="text-base font-semibold text-slate-900 mb-1">WebGL Renderer Unavailable</h2>
+      <p id="webgl-fallback-msg" class="text-xs text-slate-600 leading-relaxed">
+        Unable to initialize Three.js WebGL context. Please enable hardware acceleration or use a modern browser.
+      </p>
+    </div>
+  </div>
+
+  <!-- Top-Left Live HUD & abc Quality Readout -->
+  <div class="fixed top-3 left-3 sm:top-4 sm:left-4 z-20 flex flex-col gap-2 pointer-events-none max-w-[calc(100vw-4.5rem)]">
+    <!-- Title Card -->
+    <div class="glass-panel pointer-events-auto rounded-xl px-3.5 py-2.5">
+      <h1 class="text-xs sm:text-sm font-semibold tracking-tight text-slate-900 leading-tight">
+        Zeta–Logistic Cusp
+        <span class="text-slate-400 font-normal mx-1">&amp;</span>
+        <span class="text-amber-600">Collatz Flight</span>
+        <span class="text-slate-400 font-normal mx-1">·</span>
+        <span class="text-rose-600">abc Quality Lab</span>
+      </h1>
+      <p class="text-[10px] sm:text-[11px] text-slate-500 font-mono-tech mt-0.5">
+        𝒵<sub>log</sub>(s) · s = <span id="hud-sigma">0.50</span> + it · n₀ = <span id="hud-n0">27</span>
+      </p>
+    </div>
+
+    <!-- Live Collatz & abc Telemetry Card -->
+    <div class="glass-panel pointer-events-auto rounded-xl px-3 py-2 flex flex-col gap-1.5 text-[10px] sm:text-[11px]">
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+        <div class="flex items-center gap-1">
+          <span class="text-slate-500">Step:</span>
+          <span id="stat-step" class="font-mono-tech font-semibold text-slate-900">0/111</span>
+        </div>
+        <div class="flex items-center gap-1 border-l border-slate-200 pl-2.5">
+          <span class="w-2 h-2 rounded-full bg-amber-600"></span>
+          <span class="text-slate-500">n:</span>
+          <span id="stat-collatz-n" class="font-mono-tech font-semibold text-amber-700">27</span>
+          <span id="stat-parity" class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 font-mono-tech text-[9px] font-semibold">Odd 3n+1</span>
+        </div>
+        <div class="flex items-center gap-1 border-l border-slate-200 pl-2.5">
+          <span class="text-slate-500">t:</span>
+          <span id="stat-t" class="font-mono-tech font-semibold text-blue-700">0.00</span>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-slate-200/80 pt-1.5">
+        <div class="flex items-center gap-1">
+          <span class="text-slate-500">Triple:</span>
+          <span id="stat-triple" class="font-mono-tech font-semibold text-slate-800">(1, 81, 82)</span>
+        </div>
+        <div class="flex items-center gap-1 border-l border-slate-200 pl-2.5">
+          <span class="text-slate-500">rad:</span>
+          <span id="stat-rad" class="font-mono-tech font-semibold text-slate-700">246</span>
+        </div>
+        <div class="flex items-center gap-1 border-l border-slate-200 pl-2.5">
+          <span class="text-slate-500">q(n):</span>
+          <span id="stat-q" class="font-mono-tech font-bold text-slate-800">0.800</span>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-slate-200/80 pt-1.5">
+        <div class="flex items-center gap-2.5">
+          <span class="text-slate-500">max q: <span id="stat-max-q" class="font-mono-tech font-semibold text-rose-600">0.000</span></span>
+          <span class="text-slate-500">Spikes: <span id="stat-spike-count" class="font-mono-tech font-semibold text-rose-600">0</span></span>
+        </div>
+        <button
+          id="btn-toggle-table"
+          type="button"
+          class="px-2 py-0.5 rounded bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-medium text-[10px] transition cursor-pointer"
+        >
+          Top Spikes ▾
+        </button>
+      </div>
+      <div class="border-t border-slate-200/80 pt-1.5 text-slate-500">Flight: <span id="stat-lift" class="font-mono-tech text-slate-700">lands on 1 and replays</span></div>
+    </div>
+
+    <!-- Toggleable Top abc Compression Spikes Table -->
+    <div id="spikes-table-panel" class="hidden glass-panel pointer-events-auto rounded-xl p-2.5 max-h-56 overflow-y-auto panel-scroll w-80 sm:w-96">
+      <div class="flex items-center justify-between mb-1.5">
+        <span class="text-[10px] font-semibold uppercase tracking-wider text-rose-700">Top abc Compression Spikes (q &gt; threshold)</span>
+        <span id="table-threshold-badge" class="font-mono-tech text-[10px] text-slate-500">q &gt; 1.00</span>
+      </div>
+      <table class="w-full text-[10px] font-mono-tech border-collapse">
+        <thead>
+          <tr class="text-slate-500 border-b border-slate-200 text-left">
+            <th class="py-1 pr-1.5">#</th>
+            <th class="py-1 pr-1.5">n</th>
+            <th class="py-1 pr-1.5">(1, 3n, 3n+1)</th>
+            <th class="py-1 pr-1.5">rad</th>
+            <th class="py-1 text-right">q(n)</th>
+          </tr>
+        </thead>
+        <tbody id="spikes-table-body" class="divide-y divide-slate-100"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Top-Right Collapsible Floating Glassmorphic Control Panel -->
+  <div class="fixed top-3 right-3 sm:top-4 sm:right-4 z-30 flex flex-col items-end gap-2">
+    <button
+      id="btn-toggle-panel"
+      type="button"
+      class="glass-panel rounded-xl px-3 py-2 text-xs font-semibold text-slate-800 hover:bg-white transition flex items-center gap-1.5 cursor-pointer"
+    >
+      <span>Controls</span>
+      <svg id="panel-chevron" class="w-3.5 h-3.5 text-slate-500 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+      </svg>
+    </button>
+
+    <div
+      id="control-panel"
+      class="glass-panel panel-scroll w-72 sm:w-80 max-h-[calc(100vh-5rem)] overflow-y-auto rounded-2xl p-3.5 flex flex-col gap-3 text-xs"
+    >
+      <!-- Zeta-Logistic Parameters -->
+      <div class="flex flex-col gap-2">
+        <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Zeta–Logistic Parameters</div>
+        <div>
+          <div class="flex justify-between mb-1">
+            <label for="slider-sigma" class="font-medium text-slate-700">Sigma (Re s)</label>
+            <span id="val-sigma" class="font-mono-tech font-semibold text-blue-700">0.50</span>
+          </div>
+          <input id="slider-sigma" type="range" min="0.10" max="0.90" step="0.01" value="0.50" />
+        </div>
+        <div>
+          <div class="flex justify-between mb-1">
+            <label for="slider-beta" class="font-medium text-slate-700">Logistic steepness β</label>
+            <span id="val-beta" class="font-mono-tech font-semibold text-blue-700">4.0</span>
+          </div>
+          <input id="slider-beta" type="range" min="1.0" max="10.0" step="0.1" value="4.0" />
+        </div>
+        <div>
+          <div class="flex justify-between mb-1">
+            <label for="slider-eta" class="font-medium text-slate-700">Coupling η</label>
+            <span id="val-eta" class="font-mono-tech font-semibold text-cyan-800">0.65</span>
+          </div>
+          <input id="slider-eta" class="accent-teal" type="range" min="0.00" max="1.00" step="0.01" value="0.65" />
+        </div>
+        <div>
+          <div class="flex justify-between mb-1">
+            <label for="slider-alpha" class="font-medium text-slate-700">Cusp offset α</label>
+            <span id="val-alpha" class="font-mono-tech font-semibold text-orange-600">0.00</span>
+          </div>
+          <input id="slider-alpha" class="accent-orange" type="range" min="-2.00" max="2.00" step="0.05" value="0.00" />
+        </div>
+      </div>
+
+      <!-- abc Quality Spike Threshold -->
+      <div class="bg-rose-50/75 border border-rose-200/90 rounded-xl p-2.5 flex flex-col gap-1.5">
+        <div class="flex justify-between items-center">
+          <label for="slider-q-thresh" class="text-[10px] font-semibold uppercase tracking-wider text-rose-800">abc Spike Threshold</label>
+          <span id="val-q-thresh" class="font-mono-tech font-bold text-rose-700">1.00</span>
+        </div>
+        <input id="slider-q-thresh" class="accent-crimson" type="range" min="0.40" max="1.25" step="0.01" value="1.00" />
+        <p class="text-[10px] text-rose-700/80 leading-snug">
+          Highlights odd steps where q(n) = ln(3n+1)/ln(rad) exceeds the threshold. At 1.00 the test is exact: 2^(v−1)·m/rad(m) &gt; rad(3n) for 3n+1 = 2^v·m.
+        </p>
+      </div>
+
+      <!-- Shared Collatz Flight -->
+      <div class="bg-amber-50/75 border border-amber-200/90 rounded-xl p-2.5 flex flex-col gap-2">
+        <div class="flex items-center justify-between">
+          <span class="text-[10px] font-semibold uppercase tracking-wider text-amber-900">Shared Collatz Flight</span>
+          <span id="val-orbit-len" class="font-mono-tech text-[10px] text-amber-800">111 steps</span>
+        </div>
+
+        <div class="flex flex-wrap gap-1" role="group" aria-label="Flight mode">
+          <button type="button" data-mode="stop" aria-pressed="true" class="mode-btn px-2 py-0.5 rounded bg-amber-600 text-white font-mono-tech text-[10px] font-semibold cursor-pointer">Stops at 1</button>
+          <button type="button" data-mode="relay" aria-pressed="false" class="mode-btn px-2 py-0.5 rounded bg-white text-amber-900 border border-amber-300 hover:bg-amber-100 font-mono-tech text-[10px] font-semibold cursor-pointer">Relay</button>
+          <button type="button" data-mode="never" aria-pressed="false" class="mode-btn px-2 py-0.5 rounded bg-white text-amber-900 border border-amber-300 hover:bg-amber-100 font-mono-tech text-[10px] font-semibold cursor-pointer">Never stops</button>
+        </div>
+        <p id="mode-note" class="text-[10px] text-amber-900/80 leading-snug">The ordinary flight: n₀ lands on 1 and the lap replays.</p>
+
+        <div id="row-theta" class="hidden flex flex-col gap-1.5">
+          <div class="flex justify-between text-[11px] text-amber-900">
+            <label for="slider-theta" class="font-medium">Halvings per odd step θ</label>
+            <span id="val-theta" class="font-mono-tech font-semibold">log₂3</span>
+          </div>
+          <input id="slider-theta" class="accent-amber" type="range" min="1" max="1.584962500721156" step="any" value="1.584962500721156" />
+          <div class="flex flex-wrap gap-1">
+            <button type="button" data-theta="1" aria-pressed="false" class="theta-btn px-2 py-0.5 rounded bg-white text-amber-900 border border-amber-300 hover:bg-amber-100 font-mono-tech text-[10px] font-semibold cursor-pointer">θ = 1 · −1</button>
+            <button type="button" data-theta="1.5" aria-pressed="false" class="theta-btn px-2 py-0.5 rounded bg-white text-amber-900 border border-amber-300 hover:bg-amber-100 font-mono-tech text-[10px] font-semibold cursor-pointer">θ = 3/2 · −5</button>
+            <button type="button" data-theta="max" aria-pressed="true" class="theta-btn px-2 py-0.5 rounded bg-amber-600 text-white font-mono-tech text-[10px] font-semibold cursor-pointer">θ = log₂3 · hover</button>
+          </div>
+        </div>
+
+        <div id="row-seed" class="flex items-center gap-1.5">
+          <label for="input-n0" class="text-[11px] font-medium text-amber-900 whitespace-nowrap">n₀:</label>
+          <input
+            id="input-n0"
+            type="number"
+            min="2"
+            max="100000"
+            value="27"
+            class="w-full px-2 py-1 rounded-lg border border-amber-300 bg-white text-slate-900 font-mono-tech text-xs focus:outline-none focus:ring-2 focus:ring-amber-500"
+          />
+          <button
+            id="btn-apply-n0"
+            type="button"
+            class="px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-medium text-[11px] cursor-pointer"
+          >
+            Go
+          </button>
+        </div>
+
+        <div id="row-presets" class="flex flex-wrap gap-1">
+          <button type="button" data-n0="27" class="preset-btn px-2 py-0.5 rounded bg-amber-600 text-white font-mono-tech text-[10px] font-semibold cursor-pointer">27</button>
+          <button type="button" data-n0="31" class="preset-btn px-2 py-0.5 rounded bg-white text-amber-900 border border-amber-300 hover:bg-amber-100 font-mono-tech text-[10px] font-semibold cursor-pointer">31</button>
+          <button type="button" data-n0="41" class="preset-btn px-2 py-0.5 rounded bg-white text-amber-900 border border-amber-300 hover:bg-amber-100 font-mono-tech text-[10px] font-semibold cursor-pointer">41</button>
+          <button type="button" data-n0="63" class="preset-btn px-2 py-0.5 rounded bg-white text-amber-900 border border-amber-300 hover:bg-amber-100 font-mono-tech text-[10px] font-semibold cursor-pointer">63</button>
+          <button type="button" data-n0="73" class="preset-btn px-2 py-0.5 rounded bg-white text-amber-900 border border-amber-300 hover:bg-amber-100 font-mono-tech text-[10px] font-semibold cursor-pointer">73</button>
+          <button type="button" data-n0="97" class="preset-btn px-2 py-0.5 rounded bg-white text-amber-900 border border-amber-300 hover:bg-amber-100 font-mono-tech text-[10px] font-semibold cursor-pointer">97</button>
+          <button type="button" data-n0="127" class="preset-btn px-2 py-0.5 rounded bg-white text-amber-900 border border-amber-300 hover:bg-amber-100 font-mono-tech text-[10px] font-semibold cursor-pointer">127</button>
+        </div>
+
+        <div class="flex items-center gap-1.5 pt-0.5">
+          <button
+            id="btn-flight-play"
+            type="button"
+            class="flex-1 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-medium text-[11px] transition cursor-pointer"
+          >
+            Pause Flight
+          </button>
+          <button
+            id="btn-flight-reset"
+            type="button"
+            class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-amber-100 text-amber-900 border border-amber-300 font-medium text-[11px] transition cursor-pointer"
+          >
+            Reset
+          </button>
+        </div>
+
+        <div>
+          <div class="flex justify-between text-[10px] text-amber-900 mb-0.5">
+            <span>Flight Speed</span>
+            <span id="val-speed" class="font-mono-tech font-semibold">1.0×</span>
+          </div>
+          <input id="slider-speed" class="accent-amber" type="range" min="0.2" max="4.0" step="0.1" value="1.0" />
+        </div>
+      </div>
+
+      <!-- Layer Toggles -->
+      <div class="border-t border-slate-200/80 pt-2.5 flex flex-col gap-2">
+        <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Layers</div>
+        <div class="grid grid-cols-2 gap-1.5 text-[11px]">
+          <label class="flex items-center gap-1.5 cursor-pointer text-slate-700">
+            <input id="toggle-dual" type="checkbox" checked class="accent-cyan-700" />
+            <span>Dual ζ(1−s)</span>
+          </label>
+          <label class="flex items-center gap-1.5 cursor-pointer text-slate-700">
+            <input id="toggle-cusps" type="checkbox" checked class="accent-orange-600" />
+            <span>Fold Markers</span>
+          </label>
+          <label class="flex items-center gap-1.5 cursor-pointer text-slate-700">
+            <input id="toggle-collatz" type="checkbox" checked class="accent-amber-600" />
+            <span>Collatz Flight</span>
+          </label>
+          <label class="flex items-center gap-1.5 cursor-pointer text-slate-700">
+            <input id="toggle-spikes" type="checkbox" checked class="accent-rose-600" />
+            <span>abc Spikes</span>
+          </label>
+        </div>
+        <button
+          id="btn-reset-view"
+          type="button"
+          class="mt-1 w-full py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-medium text-[11px] transition cursor-pointer"
+        >
+          Reset Camera
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom-Left Compact Legend -->
+  <div class="fixed bottom-3 left-3 sm:bottom-4 sm:left-4 z-20 glass-panel rounded-xl px-3 py-1.5 flex flex-wrap items-center gap-x-3.5 gap-y-1 text-[10px] sm:text-[11px] text-slate-600 pointer-events-auto">
+    <div class="flex items-center gap-1.5">
+      <span class="inline-block w-3.5 h-0.5 rounded bg-blue-700"></span>
+      <span>𝒵<sub>log</sub>(s)</span>
+    </div>
+    <div class="flex items-center gap-1.5">
+      <span class="inline-block w-3.5 h-0.5 rounded bg-cyan-700"></span>
+      <span>Dual ζ(1−s)</span>
+    </div>
+    <div class="flex items-center gap-1.5">
+      <span class="inline-block w-2.5 h-2.5 rotate-45 bg-orange-600"></span>
+      <span>Fold (4a³+27b²=0)</span>
+    </div>
+    <div class="flex items-center gap-1.5">
+      <span class="inline-block w-3.5 h-0.5 rounded bg-amber-600"></span>
+      <span>Collatz</span>
+    </div>
+    <div class="flex items-center gap-1.5">
+      <span class="inline-block w-2.5 h-2.5 rounded-full bg-rose-600"></span>
+      <span>abc Spike (q &gt; thresh)</span>
+    </div>
+  </div>
+</body>
+</html>

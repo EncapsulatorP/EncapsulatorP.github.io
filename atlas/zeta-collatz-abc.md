@@ -59,3 +59,27 @@ The uploaded prototype also used finite Euler-accelerated eta with N=18 and clip
 ## Reproduce
 
 `node interactive/verify_zeta_collatz_abc.cjs` checks the independent numerical reference values, fold/cusp classification, exact finite cohort and quality decisions, alignment comparator, and UI execution under a canvas/DOM double. Open [the local interactive](../interactive/zeta-collatz-abc-lab.html) to inspect all controls. Actual browser rendering was not verified in the execution environment. No Lean certificate or literature-priority claim is asserted for this note.
+
+## The never-stopping flight (3D lab)
+
+The [3D lab](../interactive/zeta-collatz-flight-3d.html), shown on the [zeta branching page](../interactive/zeta-branching.html) beneath the optional 3D experiment, adds a flight with infinite stopping time, so the flight can keep running beside ζ lap after lap.
+
+**Definition.** Write a flight as blocks: one odd step n → 3n+1 followed by a_j ≥ 1 halvings. After j blocks, with A_j = a_1+…+a_j,
+
+`2^(A_j) · n_j = 3^j · n_0 + S_j,   S_j = Σ_{i<j} 3^(j−1−i) · 2^(A_i).`
+
+For a slope 1 ≤ θ ≤ log₂3 take the Beatty word A_j = ⌊jθ⌋, that is a_j = ⌊jθ⌋ − ⌊(j−1)θ⌋ ∈ {1, 2}. The never-stopping flight N(θ) is the unique 2-adic integer whose blocks follow this word. It exists and is unique because the congruence 3^J·x + S_J ≡ 2^(A_J) (mod 2^(A_J+1)) has exactly one solution x_J for each J (3^J is invertible), and the solutions are compatible as J grows.
+
+**Proposition (elementary).** For every J ≥ 1 the positive integer x_J(θ) < 2^(A_J+1) stays above its start for its first J blocks, so its stopping time is larger than J + A_J. Proof: ⌊jθ⌋ ≤ jθ ≤ j·log₂3, with equality impossible for j ≥ 1 because 2^a = 3^j has no solution, so 2^(A_j) < 3^j and n_j = (3^j·x_J + S_j)/2^(A_j) > x_J for 1 ≤ j ≤ J; the values inside a block are larger than the value that ends it. ∎
+
+Stopping times of ordinary integers are therefore unbounded along x_1, x_2, …, and the limit N(θ) has infinite stopping time in ℤ₂. This is the classical 2-adic picture of the 3x+1 map (every parity word is realised by exactly one 2-adic integer); it says nothing about whether a positive integer can have infinite stopping time. If N(θ) were itself a positive integer it would be a Collatz counterexample. Every truncation tested does land on 1.
+
+**Two slopes are old friends.** θ = 1 gives a_j = 1 always, N(1) = −1 (the cycle −1 → −2 → −1) and x_J = 2^(J+1) − 1. θ = 3/2 gives the word 1, 2, 1, 2, …, N(3/2) = −5 (the cycle −5 → −14 → −7 → −20 → −10 → −5) and x_J = 2^(A_J+1) − 5 for J ≥ 2: 11, 27, 123, 251, 1019, … So 27 = 2⁵ − 5 is the five-bit shadow of −5, and its long flight starts by copying that cycle. θ = log₂3 is the lowest never-stopping Beatty flight: there 3^j/2^(A_j) stays between 1 and 2, so the flight hovers. Its first truncations agree with those of −5 (3, 11, 27, 123, 251, 1019) and then part: 3067, 7163, 23547, …
+
+**Display.** Lap k covers t ∈ [48k, 48k+48] and blocks 22k+1 … 22k+22. The lap shows the smallest positive integer that follows those 22 blocks exactly (the orbit point of N(θ) reduced mod 2^(M+1), M the halvings of the lap), so every value is below 2⁵³ and every radical is exact. Consecutive laps are consecutive blocks of one 2-adic flight; the integers shown are re-lifted at each lap. "Relay" is the other way to keep going: each seed lands on 1 and the next integer takes off.
+
+**abc on a never-stopping flight.** By the exact criterion above, q(n) > 1 needs 2^(v−1)·m/rad(m) > rad(3n). On a Beatty flight v ≤ 2 at every step, so a spike would need m/rad(m) > rad(3n)/2. On the first 400 hover laps the largest quality found is q ≈ 0.601 (lap 1, n = 16491568123). High quality at an odd step is a deep chute of halvings; a never-stopping flight is one that never takes a deep chute. This is an observation on finite laps, not a bound.
+
+**ζ at any height.** The 3D lab evaluates ζ(σ+it), ζ′(σ+it) and ζ(1−σ+it) by Euler–Maclaurin with ⌈|t|/2⌉+16 terms and six Bernoulli corrections. Against mpmath (40 digits) the error is below 5·10⁻⁹ for t ≤ 70 and below 5·10⁻⁷ at t = 5000 and 20000 in double precision. The sigmoid windows, the lift of the orbit and the shared coordinate t remain display choices, as above.
+
+`node interactive/verify_zeta_collatz_flight_3d.cjs` checks the zeta references, agreement of the exact abc data with `zeta-collatz-abc-math.js` on seeds 2–3000, the guard 2^⌊jθ⌋ < 3^j for j ≤ 3000, the proposition for J ≤ 40 at four slopes (exact replay, stopping time, landing on 1), the identities for −1 and −5, the laps, the lazy panel, and the application code under a Three.js/DOM double. Browser rendering was checked once by hand in headless Chromium (software WebGL), all three flight modes, several laps.

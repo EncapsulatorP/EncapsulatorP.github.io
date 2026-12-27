@@ -13,6 +13,7 @@
   <script src="zeta-branching-analysis.js?v=branch-pairing-1" defer></script>
   <script src="zeta-branching.js?v=branch-pairing-1" defer></script>
   <script src="zeta-optional-labs.js?v=1" defer></script>
+  <script src="zeta-shared-flight-panel.js?v=1" defer></script>
 </head>
 <body>
 <main class="ix-exhibit zb-exhibit">
@@ -83,6 +84,12 @@
     <p>Explore the uploaded geometry alongside the iterated map. The lift, saddle loops and coupled ζ(1−s) path are visual constructions, not recovered invariant attractors. Time is swept over a bounded numerical window. The time sweep plays automatically; close this panel to stop and release the renderer.</p>
     <p><a href="zeta-complementary-escape.html" target="_top" rel="noopener noreferrer">Open full view ↗</a> · <a href="zeta-natural-folding.html" target="_top" rel="noopener noreferrer">Natural / forbidden fold lab ↗</a> · <a href="../atlas/zeta-natural-folding.html" target="_top" rel="noopener noreferrer">Research note ↗</a> · <a href="recaman-ghost-limbs.html" target="_top" rel="noopener noreferrer">Recamán rejected-step ghost explorer ↗</a></p>
     <div id="zb-complementary-host"></div>
+  </details>
+  <details class="zb-branch-panel" id="zb-flight-panel" open>
+    <summary>Optional 3D experiment · shared Collatz flight, abc quality and the never-stopping flight</summary>
+    <p>A Collatz flight runs beside the zeta–logistic curve, and every odd step n → 3n+1 is read as the abc triple (1, 3n, 3n+1) with its exact quality q(n). Choose <strong>Never stops</strong> to fly a 2-adic flight that never comes back below its start: one odd step, then ⌊(j+1)θ⌋ − ⌊jθ⌋ halvings, for a slope 1 ≤ θ ≤ log₂3. At θ = 1 it is the cycle of −1, at θ = 3/2 the cycle of −5, and their finite shadows are the integers 2<sup>k</sup> − 1 and 3, 11, 27, 123, 251, … Each lap covers 48 units of t, and the next lap follows. The flight and ζ share a display coordinate, not a proved relation. The lab starts when it scrolls into view; close this panel to stop it.</p>
+    <p><a href="zeta-collatz-flight-3d.html" target="_top" rel="noopener noreferrer">Open full view ↗</a> · <a href="zeta-collatz-abc-lab.html" target="_top" rel="noopener noreferrer">Fold atlas and finite cohort (2D lab) ↗</a> · <a href="../atlas/zeta-collatz-abc.md" target="_top" rel="noopener noreferrer">Research note ↗</a></p>
+    <div id="zb-flight-host"></div>
   </details>
   <details class="zb-branch-panel" id="zb-branch-panel" open>
     <summary>Branch pairing · hidden points, mirror iterates and inverse Cantor diagnostic</summary>
