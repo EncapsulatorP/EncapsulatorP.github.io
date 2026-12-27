@@ -91,10 +91,10 @@ noncomputable def qpReal (s : ℝ) : ℝ := deriv qReal s
 noncomputable def alphaReal (s : ℝ) : ℝ := exponent (qReal s) (qpReal s)
 noncomputable def HReal (s : ℝ) : ℝ := residual (uReal s) (qReal s) (qpReal s)
 
-def sLower : ℝ := 12090350357311478234982324 / 10^25
-def sUpper : ℝ := 12090350357311478234982326 / 10^25
-def aLower : ℝ := 42064860945642361063288 / 10^23
-def aUpper : ℝ := 42064860945642361063302 / 10^23
+noncomputable def sLower : ℝ := 12090350357311478234982324 / 10^25
+noncomputable def sUpper : ℝ := 12090350357311478234982326 / 10^25
+noncomputable def aLower : ℝ := 42064860945642361063288 / 10^23
+noncomputable def aUpper : ℝ := 42064860945642361063302 / 10^23
 
 /-- Obligations discharged by analytic interval methods outside Lean today.
 These are local hypotheses, not declared axioms or kernel attestations. -/

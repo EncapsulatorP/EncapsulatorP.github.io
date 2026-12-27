@@ -4,11 +4,11 @@ const path = require('node:path');
 const vm = require('node:vm');
 const read = name => fs.readFileSync(path.join(__dirname,name),'utf8');
 const parent = read('zeta-branching.html');
-assert.match(parent, /<\/section>\s*<details class="zb-branch-panel" id="zb-complementary-panel">/);
+assert.match(parent, /<\/section>\s*<details class="zb-branch-panel" id="zb-complementary-panel" open>/);
 assert.ok(parent.indexOf('id="zb-complementary-panel"') < parent.indexOf('id="zb-branch-panel"'));
 assert.ok(!parent.includes('src="zeta-complementary-escape.html"'));
 assert.match(parent,/frame-src 'self'/);
-const panel={open:false,addEventListener(k,f){this.toggle=f}};
+const panel={open:true,addEventListener(k,f){this.toggle=f}};
 const host={firstElementChild:null,append(x){this.firstElementChild=x},replaceChildren(){this.firstElementChild=null}};
 let frames=0;
 const mockFrame=()=>({style:{},attrs:{},setAttribute(k,v){this.attrs[k]=v}});
@@ -16,8 +16,7 @@ vm.runInNewContext(read('zeta-optional-labs.js'), {document:{
   getElementById(id){return id==='zb-complementary-panel'?panel:host},
   createElement(tag){assert.equal(tag,'iframe');frames++;return mockFrame()}
 }});
-assert.equal(frames,0);
-panel.open=true;panel.toggle();assert.equal(frames,1);
+assert.equal(frames,1); // default visible
 assert.equal(host.firstElementChild.src,'zeta-complementary-escape.html');
 assert.equal(host.firstElementChild.attrs.sandbox,'allow-scripts');
 panel.toggle();assert.equal(frames,1);
@@ -25,7 +24,7 @@ panel.open=false;panel.toggle();assert.equal(host.firstElementChild,null);
 panel.open=true;panel.toggle();assert.equal(frames,2);
 const child=read('zeta-complementary-escape.html'),js=read('zeta-complementary-escape.js');
 assert.match(child,/Exploratory geometry · not an attracting-cycle or infinite-escape proof/);
-assert.match(child,/Fit distance/);assert.match(child,/t₀ ≤ 256/);
+assert.match(child,/Fit distance/);assert.match(child,/Pause Escape/);assert.match(child,/t₀ ≤ 256/);
 assert.doesNotMatch(child,/cdn.tailwindcss|fonts.googleapis/);
 assert.match(child,/three\.js\/r128\/three\.min\.js/);
 assert.match(child,/three@0\.128\.0/);
@@ -65,8 +64,10 @@ const input=(id,value)=>nodes[id].events.input({target:{value}});
 input('slider-sigma','0.61'); // simulated bubbled event marks dirty when playback begins
 nodes['btn-morph-play'].events.click({target:nodes['btn-morph-play']});tick();
 assert.equal(nodes['hud-sigma'].textContent,'0.61');assert.notEqual(nodes['stat-angle'].textContent,'90°');
+for(let i=0;i<5;i++)tick();assert.ok(Number(nodes['stat-t'].textContent)>0); // autoplay
 nodes['btn-escape-play'].events.click({target:nodes['btn-escape-play']});
-for(let i=0;i<5;i++)tick();assert.ok(Number(nodes['stat-t'].textContent)>0);
+tick();const paused=nodes['stat-t'].textContent;tick();assert.equal(nodes['stat-t'].textContent,paused);
+nodes['btn-escape-play'].events.click({target:nodes['btn-escape-play']});tick();assert.ok(Number(nodes['stat-t'].textContent)>Number(paused));
 nodes['btn-escape-reset'].events.click();tick();assert.equal(nodes['stat-t'].textContent,'0.00');
 for(const g of geometries)for(const a of Object.values(g.attributes))assert.ok(Array.from(a.array).every(Number.isFinite));
 assert.ok(geometries.filter(g=>g.drawRange).length>=4);

@@ -67,7 +67,7 @@
         morphDir: -1,
         coupling: 0.72,
         dualityBlend: 0.0,
-        escapePlaying: false,
+        escapePlaying: true,
         escapeTime: 0.0,
         escapeRate: 1.0,
         escapeVelocity: 0.0,

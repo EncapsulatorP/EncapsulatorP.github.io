@@ -1,12 +1,29 @@
 # Zeta natural folding: an explicit no-fold region
 
-**Evidence:** written analytical proof under stated assumptions; exact rational
-arithmetic checks for the constants; finite numerical illustrations. Not a
-Lean-kernel certificate and not a claim of general mathematical priority.
+**Evidence:** analytical estimates, exact rational checks, and directed
+interval proof of the global real critical exponent. Finite geometry
+illustrations are separate. The conditional Lean reduction compiled in [pinned CI](https://github.com/EncapsulatorP/EncapsulatorP.github.io/actions/runs/52098209662); the analytic premises are not kernel-verified. No priority claim.
 
 [Interactive natural-fold surface](../interactive/zeta-natural-folding.html) ·
 [Boundary atlas](../interactive/zeta-boundary-atlas.html) ·
 [Branch pairing](zeta-branch-pairing.md)
+
+## Global critical exponent
+
+For the real default kernel on s>1, the global threshold is the unique
+α* for which a negative B_s exists exactly when 0<α<α*.
+The directed interval certificate and analytic exterior bounds give
+
+    0.42064860945642361063288 ≤ α* ≤ 0.42064860945642361063302.
+
+At α* the sole equality μ=1 occurs at s*≈1.2090350357311478235;
+all other states satisfy μ<1. Above α*, μ<1 everywhere. Below α*,
+some state satisfies μ>1. Thus the gap to 0.434 is closed for
+the specified real kernel (not the complex sheets).
+
+[Global proof and certificate](../proofs/zeta-branch-pairing/global-cusp-certificate.md) ·
+[Certificate output](../proofs/zeta-branch-pairing/global-cusp-certificate.json) ·
+[Conditional Lean reduction](../proofs/zeta-branch-pairing/GlobalCritical.lean)
 
 ## 1. The fold gate
 
@@ -117,11 +134,10 @@ For every α>0, independently of the contraction bound, the real map
 is increasing for b>1, so periods greater than one are impossible
 on this real invariant domain.
 
-The theorem improves the earlier sufficient bound 4/(e²−1)≈0.62607.
-The local interval cusp α≈0.42064860945642361063 remains distinct:
-0.434 is **not** the exact critical alpha, and global uniqueness of the
-cusp is still open. The interval from that local cusp to 0.434 is an
-exclusion-proof target, not a proven global classification.
+The elementary sufficient bound improves 4/(e²−1)≈0.62607 to 0.434.
+The global interval proof above sharpens it to the implicitly defined
+critical exponent α*, including the unique equality point. The 0.434
+argument is retained as an independent rational-only constant check.
 
 ## 3. Complex and geometric qualifications
 
@@ -142,10 +158,11 @@ residual. It is deliberately labelled **exploratory geometry**.
 
 ## Reproduce
 
+    python3 proofs/zeta-branch-pairing/global_cusp_interval.py
     python3 proofs/zeta-branch-pairing/verify_fold_exclusion.py
     node interactive/verify_zeta_perpendicular_lift.cjs
     node interactive/verify_zeta_natural_folding.cjs
     node interactive/verify_zeta_optional_labs.cjs
 
 The rational proof checks are separate from the sampled numerical and
-DOM tests. Lean formalization of the analytic estimates is future work.
+DOM tests. The Lean reduction retains the analytic estimates as explicit hypotheses; it is not an unconditional Lean proof.

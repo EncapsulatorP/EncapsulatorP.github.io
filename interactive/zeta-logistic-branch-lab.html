@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zeta–logistic branch laboratory</title>
+<style>
+:root{--ink:#17243f;--muted:#68758b;--line:#dce3ed;--blue:#325bb7;--violet:#7751bb;--orange:#c47712;--cyan:#16869b;--paper:#f4f7fc}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:14px/1.5 system-ui,-apple-system,sans-serif}main{max-width:1420px;margin:auto;padding:26px clamp(14px,3vw,38px) 36px}h1{font-size:clamp(26px,4vw,39px);margin:0;line-height:1.1;letter-spacing:-.04em}h2{font-size:19px;letter-spacing:-.025em;margin:0}h3{font-size:15px;margin:0}p{margin:8px 0;color:var(--muted)}.lead{max-width:80ch;font-size:15px}.layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;margin:16px 0}.panel{border:1px solid var(--line);border-radius:15px;overflow:hidden;min-width:0;background:#fff}.panel-header{padding:16px 18px 10px}.panel-header p{font-size:12px;margin:4px 0}.canvas-wrap{position:relative;background:linear-gradient(180deg,#f9fbff,#fff);border-top:1px solid #e7ecf4;border-bottom:1px solid #e7ecf4}canvas{width:100%;height:345px;display:block;touch-action:pan-y}#surface{height:385px;touch-action:none;cursor:grab}#surface:active{cursor:grabbing}#cross{height:385px}.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end;margin:20px 0;border:1px solid var(--line);padding:16px;border-radius:14px;background:#f8faff}.control label{display:flex;justify-content:space-between;gap:6px;align-items:baseline;font-size:13px;font-weight:650;min-height:24px}output{font-variant-numeric:tabular-nums;color:var(--blue)}input[type=range]{width:100%;accent-color:var(--blue);margin:9px 0 0}input[type=checkbox]{accent-color:var(--blue)}button{font:inherit;font-weight:600;border:1px solid #ccd6e7;background:white;color:var(--ink);border-radius:8px;padding:8px 12px;cursor:pointer}button:hover{background:#edf3ff}button.primary{color:#fff;background:var(--blue);border-color:var(--blue)}button:focus-visible,input:focus-visible{outline:2px solid var(--orange);outline-offset:3px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.checks{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px}.legend{display:flex;gap:15px;flex-wrap:wrap;padding:11px 16px;font-size:12px;color:var(--muted)}.dot{width:9px;height:9px;display:inline-block;border-radius:50%;margin-right:5px}.line{display:inline-block;width:20px;height:3px;vertical-align:middle;margin-right:5px}.readout{padding:12px 16px;min-height:76px;background:#f9fbff;font-variant-numeric:tabular-nums;font-size:13px}.readout strong{color:var(--ink)}.stats{display:grid;gap:10px;grid-template-columns:repeat(4,minmax(0,1fr));padding:13px 16px;border-bottom:1px solid var(--line)}.stat{border-left:2px solid var(--line);padding-left:10px;min-width:0}.stat:first-child{border-color:var(--orange)}.stat small{display:block;color:var(--muted);font-size:11px}.stat b{font-size:17px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.formula{font-family:ui-monospace,Consolas,monospace;background:#f4f7fc;color:var(--ink);padding:12px;border-radius:8px;overflow-wrap:anywhere;font-size:13px;margin:10px 0}.note{border-left:3px solid var(--orange);padding:9px 14px;background:#fff9ee;border-radius:0 9px 9px 0;margin:16px 0;color:#594b36}.section-title{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:25px}.small{font-size:12px}.two{grid-template-columns:repeat(2,minmax(0,1fr))}details{border:1px solid var(--line);border-radius:12px;padding:14px;margin:16px 0}summary{font-weight:650;cursor:pointer}.data{font-variant-numeric:tabular-nums}a{color:var(--blue)}@media(max-width:820px){.layout{grid-template-columns:1fr}.controls{grid-template-columns:repeat(2,minmax(0,1fr))}#surface,#cross{height:330px}canvas{height:310px}}@media(max-width:480px){.controls{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}#surface,#cross{height:290px}}
+</style>
+</head>
+<body><main>
+<nav class="small" aria-label="Related research"><a href="../#exact-results">Ideas in motion</a> · <a href="zeta-branching.html">Zeta branching</a> · <a href="recaman-ghost-limbs.html">Recamán ghost limbs</a></nav>
+<h1>Zeta–logistic branch laboratory</h1>
+<p class="lead">Two constructions from the same right-real zeta kernel: exact transport of logistic dynamics and a coupled shift map with a numerical cusp. All computations are local. The Riemann zeta function itself is unchanged.</p>
+<div class="controls">
+<div class="control"><label for="alpha">Zeta exponent α <output id="alphaOut">0.50</output></label><input id="alpha" type="range" min=".1" max="2" step=".01" value=".5"></div>
+<div class="control"><label for="rho">Logistic parameter ρ <output id="rhoOut">3.80</output></label><input id="rho" type="range" min="1" max="4" step=".005" value="3.8"></div>
+<div class="row"><button id="doubling">Period doubling</button><button id="chaos" class="primary">Populate chaos</button><button id="resetView">Reset view</button></div>
+</div>
+<div class="layout">
+<section class="panel">
+<div class="panel-header"><h2>Continuous branch surface</h2><p>Drag to rotate. Horizontal ρ; depth α; height compactified zeta state y=(s−1)/s.</p><div class="checks"><label><input type="checkbox" id="mesh" checked>Equation-derived surfaces</label><label><input type="checkbox" id="population" checked>Finite logistic orbit samples</label></div></div>
+<div class="canvas-wrap"><canvas id="surface" aria-label="Three-dimensional zeta transported fixed and period-two branch surfaces, with finite logistic orbit samples"></canvas></div>
+<div class="legend"><span><i class="line" style="background:var(--blue)"></i>Fixed branch</span><span><i class="line" style="background:var(--orange)"></i>Two-cycle pair</span><span><i class="dot" style="background:var(--cyan)"></i>Finite orbit samples</span></div>
+<div class="readout" id="surfaceReadout"></div>
+</section>
+<section class="panel">
+<div class="panel-header"><h2>Populated α cross-section</h2><p>Equation-derived branches overlaid on finite logistic iterates; click the plot to select ρ.</p></div>
+<div class="canvas-wrap"><canvas id="cross" aria-label="Bifurcation diagram of logistic iterations transported into compactified zeta state at selected alpha"></canvas></div>
+<div class="legend"><span><i class="line" style="background:var(--blue)"></i>Attracting fixed branch</span><span><i class="line" style="background:var(--violet)"></i>Repelling equations</span><span><i class="line" style="background:var(--orange)"></i>Two-cycle</span></div>
+<div class="readout" id="pairReadout"></div>
+</section>
+</div>
+<div class="section-title"><h2>Coupled zeta–logistic cusp</h2><span class="small">Numerical local calculation, not a global cusp certificate</span></div>
+<p>Use a separate gain κ for the coupled map T(s)=b+κPα(s)(1−Pα(s)), so κ need not lie in the classical logistic interval [0,4].</p>
+<div class="controls two">
+<div class="control"><label for="gain">Coupling gain κ <output id="gainOut">1.10</output></label><input id="gain" type="range" min=".1" max="16" step=".001" value="1.1"></div>
+<div class="control"><label for="shift">Shift b <output id="shiftOut">1.110</output></label><input id="shift" type="range" min="1.001" max="2.5" step=".0001" value="1.11"></div>
+<div class="row"><button id="atCusp">Numerical cusp preset</button><button id="pastCusp">Open folds</button><button id="cycle" class="primary">Attracting coupled pair</button><label class="small"><input type="checkbox" id="zoom" checked> Cusp detail</label></div>
+<div class="small" id="scope"></div>
+</div>
+<section class="panel"><div class="stats">
+<div class="stat"><small>Cusp state s*</small><b id="cs">—</b></div><div class="stat"><small>Critical gain κ*</small><b id="ck">—</b></div><div class="stat"><small>Critical shift b*</small><b id="cb">—</b></div><div class="stat"><small>B‴ at cusp</small><b id="ct">—</b></div>
+</div>
+<div class="layout" style="margin:0;gap:0"><div>
+<div class="panel-header"><h2>Fixed-point branches and iterates</h2><p>b(s)=s−κhα(s). Solid: |T′|&lt;1; dashed: |T′|≥1. Click to set b.</p></div><div class="canvas-wrap"><canvas id="cuspPlot" aria-label="Coupled fixed point curve and finite orbit diagram over shift b"></canvas></div>
+<div class="legend"><span><i class="line" style="background:var(--blue)"></i>Attracting fixed</span><span><i class="line" style="background:var(--violet)"></i>Non-attracting fixed</span><span><i class="dot" style="background:var(--cyan)"></i>Orbit samples</span><span><i class="dot" style="background:var(--orange)"></i>Cusp at κ*</span></div>
+</div><div style="border-left:1px solid var(--line)">
+<div class="panel-header"><h2>Selected orbit and pairing</h2><p>Exact map evaluated numerically at the selected parameter. Last 40 of 900 iterations.</p></div><div class="canvas-wrap"><canvas id="orbit" aria-label="Selected coupled map orbit versus iteration index"></canvas></div><div class="readout" id="coupledReadout"></div>
+</div></div>
+</section>
+<details open><summary>Definitions and what the construction establishes</summary>
+<p>Let r=1/(1+exp(ζ(s))), G=r+r²+r³, and U=G(∞)=r∞+r∞²+r∞³ where r∞=1/(1+e). On real s&gt;1, G is strictly increasing from 0 to U, making Pα=(G/U)^α an invertible continuous coordinate for α&gt;0.</p>
+<div class="formula">Transported map: Zα,ρ = Pα⁻¹ ∘ [ρp(1−p)] ∘ Pα, 0≤ρ≤4.<br>Exact fixed p=1−1/ρ (ρ&gt;1); exact two-cycle p±=(ρ+1 ± √((ρ−3)(ρ+1)))/(2ρ), ρ&gt;3.<br>At ρ=3 they coalesce; the pair multiplier is −ρ²+2ρ+4.</div>
+<p>At ρ=4 an image can reach p=1, which means s=∞; compactified y=(s−1)/s makes the endpoint continuous. The surface consists of parametric periodic branches plus finite orbit samples, not one holomorphic zeta function over the complex plane. Stability of the transported branches follows by real smooth conjugacy in the interior.</p>
+<div class="formula">Coupled map: h=Pα(1−Pα), T=b+κh. Fixed shift B=s−κh.<br>Pairing: C=s+κh(s); C(s−)=C(s+) and b=s−+s+−C(s−).<br>Cusp: h″(s*)=0, κ*=1/h′(s*), b*=s*−κ*h(s*).<br>Nondegenerate when h′(s*)&gt;0 and −κ*h‴(s*)≠0. B′=B″=0.</div>
+<p>Pairing is an equivalence for a distinct real two-cycle at the reconstructed b; stability additionally requires |κ²h′(s−)h′(s+)|&lt;1. For the coupled map b&gt;1 and κ&gt;0, every forward state is in [b,b+κ/4]. The displayed cusp root and cycle values use floating-point Euler–Maclaurin evaluation with differentiated coefficients; no interval/global or Lean certificate is asserted for this new map. Finite orbit clouds do not establish a complete attractor classification.</p>
+</details>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), TAU=Math.PI*2, R=1/(1+Math.E), U=R*(1+R+R*R), LOGU=Math.log(U);
+const EM=[1/12,-1/720,1/30240,-1/1209600,1/47900160,-691/1307674368000,1/74724249600,-3617/10670622842880000];
+const M=32, logs=Array.from({length:M+1},(_,i)=>i?Math.log(i):0), lm=logs[M];
+const K=4096, logits=new Float64Array(K+1), ys=new Float64Array(K+1);
+function zeta(s){
+ if(s>54)return 1;
+ let z=0;for(let n=1;n<M;n++)z+=Math.exp(-s*logs[n]);
+ const t=Math.exp(-s*lm);z+=M*t/(s-1)+t/2;let a=s*t/M;
+ for(let i=0;i<EM.length;i++){z+=EM[i]*a;let k=i+1;a*=((s+2*k-1)*(s+2*k))/(M*M)}
+ return z;
+}
+function logg(s){if(s<=1)return -Infinity;if(!Number.isFinite(s)||s>54)return LOGU;const z=zeta(s);const ex=Math.exp(-z),r=ex/(1+ex);return -z+Math.log1p(-r*r*r)}
+function pReal(s,a){return Math.min(1,Math.exp(a*(logg(s)-LOGU)))}
+function hReal(s,a){const p=pReal(s,a);return p*(1-p)}
+function compact(s){return Number.isFinite(s)?1-1/s:1}
+function uncompact(y){return y>=1?Infinity:1/(1-y)}
+// Monotone inverse table in a bounded height coordinate. It resolves the pole and infinity without clipping s.
+for(let i=0;i<=K;i++){let y=i/K;ys[i]=y;logits[i]=i===0?-Infinity:i===K?0:Math.min(0,logg(uncompact(y))-LOGU);if(i&&logits[i]<logits[i-1])logits[i]=logits[i-1]}
+function transportedY(p,a,refine=false){
+ if(p<=0)return 0;if(p>=1)return 1;const target=Math.log(p)/a;
+ let lo=0,hi=K;while(hi-lo>1){let m=(lo+hi)>>1;if(logits[m]<target)lo=m;else hi=m}
+ let l=ys[lo],r=ys[hi];if(refine){for(let j=0;j<48;j++){let m=(l+r)/2;if(logg(uncompact(m))-LOGU<target)l=m;else r=m}return (l+r)/2}
+ if(!Number.isFinite(logits[lo]))return 1/(1+Math.max(1,-target-LOGU)); // y≈s−1 very near the pole
+ const den=logits[hi]-logits[lo];return den>0?l+(r-l)*(target-logits[lo])/den:(l+r)/2;
+}
+function pairP(r){if(r<3)return null;const d=Math.sqrt(Math.max(0,(r-3)*(r+1)));return [(r+1-d)/(2*r),(r+1+d)/(2*r)]}
+function logisticTail(r,n=68,burn=600,p=.41387){for(let i=0;i<burn;i++)p=r*p*(1-p);const out=[];for(let i=0;i<n;i++){p=r*p*(1-p);out.push(p)}return out}
+const logisticRows=Array.from({length:401},(_,i)=>{const r=1+3*i/400;return {r,tail:logisticTail(r,58)}});
+const srows=Array.from({length:55},(_,i)=>{const r=1+3*i/54;return {r,tail:logisticTail(r,12)}});
+// Numeric normalized Taylor coefficients (not interval arithmetic).
+const J=x=>[x,0,0,0],add=(a,b)=>a.map((x,i)=>x+b[i]),neg=a=>a.map(x=>-x),sub=(a,b)=>add(a,neg(b)),scale=(a,k)=>a.map(x=>x*k);
+function mul(a,b){return a.map((_,n)=>{let z=0;for(let j=0;j<=n;j++)z+=a[j]*b[n-j];return z})}
+function inv(a){const y=[1/a[0],0,0,0];for(let n=1;n<4;n++)for(let j=1;j<=n;j++)y[n]-=a[j]*y[n-j]/a[0];return y}
+function expj(a){const y=[Math.exp(a[0]),0,0,0];for(let n=1;n<4;n++)for(let j=1;j<=n;j++)y[n]+=j*a[j]*y[n-j]/n;return y}
+function logj(a){const v=inv(a),y=[Math.log(a[0]),0,0,0];for(let n=1;n<4;n++)for(let j=1;j<=n;j++)y[n]+=j*a[j]*v[n-j]/n;return y}
+function zetaJet(s){if(s>54)return J(1);const S=[s,1,0,0];let z=J(0);for(let n=1;n<M;n++)z=add(z,expj(scale(S,-logs[n])));const t=expj(scale(S,-lm));z=add(z,add(scale(mul(t,inv(sub(S,J(1)))),M),scale(t,.5)));let a=scale(mul(S,t),1/M);for(let i=0;i<EM.length;i++){z=add(z,scale(a,EM[i]));let k=i+1;a=scale(mul(mul(a,add(S,J(2*k-1))),add(S,J(2*k))),1/(M*M))}return z}
+function hjet(s,a){const z=zetaJet(s),ex=expj(neg(z)),r=mul(ex,inv(add(J(1),ex)));const u=sub(add(neg(z),logj(sub(J(1),mul(mul(r,r),r)))),J(LOGU));const p=expj(scale(u,a));return mul(p,sub(J(1),p))}
+function localCusp(a){let l=1+.03*a,old=hjet(l,a)[2];let left=null,right=null;for(let i=1;i<=110;i++){const x=1+a*(.03+1.5*i/110),v=hjet(x,a);if(old>0&&v[2]<=0&&v[1]>0){left=l;right=x;break}old=v[2];l=x}if(left===null)return null;for(let i=0;i<55;i++){let m=(left+right)/2;if(hjet(m,a)[2]>0)left=m;else right=m}const s=(left+right)/2,h=hjet(s,a),k=1/h[1],b=s-k*h[0];return {s,k,b,third:-k*6*h[3],h2:2*h[2],mixed:-h[1]}}
+const state={a:.5,rho:3.8,k:1.1,b:1.11,yaw:-.70,pitch:.44,cusp:localCusp(.5)};
+const c={blue:'#325bb7',orange:'#c47712',violet:'#7751bb',cyan:'#16869b',ink:'#17243f',muted:'#718199',line:'#dce3ed'};
+const fmt=(x,n=6)=>Number.isFinite(x)?x.toFixed(n):'∞';
+function setup(canvas){const rect=canvas.getBoundingClientRect(),w=Math.max(1,Math.round(rect.width)),h=Math.max(1,Math.round(rect.height)),d=Math.min(2,window.devicePixelRatio||1);if(canvas.width!==Math.round(w*d)||canvas.height!==Math.round(h*d)){canvas.width=Math.round(w*d);canvas.height=Math.round(h*d)}const g=canvas.getContext('2d');g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);return {g,w,h}}
+function stroke(g,ps,color,width=1,dash=[]){if(ps.length<2)return;g.beginPath();g.moveTo(...ps[0]);for(let i=1;i<ps.length;i++)g.lineTo(...ps[i]);g.strokeStyle=color;g.lineWidth=width;g.setLineDash(dash);g.stroke();g.setLineDash([])}
+function text(g,t,x,y,align='left',color=c.muted){g.fillStyle=color;g.font='11px system-ui,sans-serif';g.textAlign=align;g.fillText(t,x,y)}
+function point(g,x,y,r,color){g.beginPath();g.arc(x,y,r,0,TAU);g.fillStyle=color;g.fill()}
+function polygon(g,ps,color){g.beginPath();g.moveTo(ps[0][0],ps[0][1]);for(let i=1;i<ps.length;i++)g.lineTo(ps[i][0],ps[i][1]);g.closePath();g.fillStyle=color;g.fill()}
+function surface(){
+ const {g,w,h}=setup($('surface')),ca=Math.cos(state.yaw),sa=Math.sin(state.yaw),cp=Math.cos(state.pitch),sp=Math.sin(state.pitch),sc=Math.min(w/3.25,h/2.85);
+ function P(r,a,z){const x=(r-2.5)/1.5,y=(a-1.05)/.95,zz=1.65*(z-.45);const xx=ca*x-sa*y,yy=sa*x+ca*y;return [w*.52+sc*xx,h*.53+sc*(sp*yy-cp*zz),cp*yy+sp*zz]}
+ const floor=[];for(let i=0;i<7;i++){let r=1+i*.5;floor.push([P(r,.1,0),P(r,2,0)])}for(let i=0;i<5;i++){let a=.1+i*1.9/4;floor.push([P(1,a,0),P(4,a,0)])}floor.forEach(q=>stroke(g,q.map(p=>p.slice(0,2)),c.line,.8));
+ const faces=[];
+ function sheet(start,end,branch,col){const Rn=36,An=16,Q=[];for(let j=0;j<=An;j++){const a=.1+j*1.9/An;const row=[];for(let i=0;i<=Rn;i++){const r=start+i*(end-start)/Rn;row.push(P(r,a,transportedY(branch(r),a)))}Q.push(row)}
+ for(let j=0;j<An;j++)for(let i=0;i<Rn;i++){let p=[Q[j][i],Q[j+1][i],Q[j+1][i+1],Q[j][i+1]];faces.push({p,z:p.reduce((s,x)=>s+x[2],0)/4,col})}}
+ if($('mesh').checked){sheet(1,4,r=>1-1/r,'rgba(50,91,183,.15)');sheet(3,4,r=>pairP(r)[0],'rgba(196,119,18,.18)');sheet(3,4,r=>pairP(r)[1],'rgba(119,81,187,.16)');faces.sort((a,b)=>a.z-b.z);for(const f of faces){polygon(g,f.p,f.col);stroke(g,[...f.p,f.p[0]].map(p=>p.slice(0,2)),'rgba(134,150,181,.2)',.4)}}
+ if($('population').checked){const pts=[];for(let j=0;j<=10;j++){let a=.1+j*1.9/10;for(const row of srows)for(const p of row.tail)pts.push(P(row.r,a,transportedY(p,a)))}pts.sort((a,b)=>a[2]-b[2]);for(const p of pts)point(g,p[0],p[1],.95,'rgba(22,134,155,.34)')}
+ function slice(l,r,fn,color,dash=[]){let pts=[];for(let i=0;i<=120;i++){let x=l+(r-l)*i/120;pts.push(P(x,state.a,transportedY(fn(x),state.a)).slice(0,2))}stroke(g,pts,'rgba(255,255,255,.8)',4);stroke(g,pts,color,2,dash)}
+ slice(1,3,r=>1-1/r,c.blue);slice(3,4,r=>1-1/r,c.violet,[4,3]);for(let j=0;j<2;j++)slice(3,4,r=>pairP(r)[j],c.orange);
+ const p=P(state.rho,state.a,0),v=P(state.rho,state.a,1);stroke(g,[p.slice(0,2),v.slice(0,2)],c.orange,1,[4,4]);for(const x of logisticTail(state.rho,24)) {const q=P(state.rho,state.a,transportedY(x,state.a));point(g,q[0],q[1],2.5,c.cyan)}
+ const axes=[[P(1,.1,0),P(4,.1,0),'ρ'],[P(1,.1,0),P(1,2,0),'α'],[P(1,.1,0),P(1,.1,1),'y']];
+ axes.forEach(([a,b,t])=>{stroke(g,[a.slice(0,2),b.slice(0,2)],c.muted,1.2);text(g,t,b[0],b[1]-5,'center',c.ink)});
+ text(g,'y=0 → s=1; y=1 → s=∞',12,17);text(g,'Selected α = '+fmt(state.a,2),12,h-12,'left',c.ink);
+ $('surfaceReadout').innerHTML='<strong>α = '+fmt(state.a,2)+' · ρ = '+fmt(state.rho,3)+'</strong><br>Vary α to move between continuous sheets. The cyan points are finite logistic iterations in the zeta coordinate.';
+}
+let crossMap,cuspMap;
+function axes(g,w,h,xlo,xhi,ylo,yhi,xlabel,ylabel){const l=51,r=14,t=22,b=35,W=w-l-r,H=h-t-b,X=x=>l+W*(x-xlo)/(xhi-xlo),Y=y=>t+H*(yhi-y)/(yhi-ylo);
+ for(let i=0;i<=5;i++){let y=ylo+(yhi-ylo)*i/5;stroke(g,[[l,Y(y)],[w-r,Y(y)]],c.line,.8);text(g,fmt(y,2),l-7,Y(y)+4,'right')}
+ for(let i=0;i<=5;i++){let x=xlo+(xhi-xlo)*i/5;stroke(g,[[X(x),t],[X(x),h-b]],c.line,.8);text(g,fmt(x,2),X(x),h-b+15,'center')}
+ text(g,xlabel,l+W/2,h-4,'center',c.ink);text(g,ylabel,l,t-8,'left',c.ink);return {X,Y,l,r,t,b,W,H,xlo,xhi,ylo,yhi}}
+function clipPlot(g,p){g.save();g.beginPath();g.rect(p.l,p.t,p.W,p.H);g.clip()}
+function cross(){
+ const {g,w,h}=setup($('cross')),p=axes(g,w,h,1,4,0,1,'Logistic parameter ρ','Compact zeta state y');crossMap=p;clipPlot(g,p);
+ if($('population').checked){g.fillStyle='rgba(22,134,155,.26)';for(const row of logisticRows)for(const q of row.tail)g.fillRect(p.X(row.r)-.5,p.Y(transportedY(q,state.a))-.5,1.25,1.25)}
+ function curve(l,r,fn,color,dash=[]){const pts=[];for(let i=0;i<=230;i++){let x=l+(r-l)*i/230;pts.push([p.X(x),p.Y(transportedY(fn(x),state.a))])}stroke(g,pts,color,1.8,dash)}
+ curve(1,3,r=>1-1/r,c.blue);curve(3,4,r=>1-1/r,c.violet,[4,3]);for(let j=0;j<2;j++){curve(3,1+Math.sqrt(6),r=>pairP(r)[j],c.orange);curve(1+Math.sqrt(6),4,r=>pairP(r)[j],c.violet,[4,3])}
+ stroke(g,[[p.X(state.rho),p.t],[p.X(state.rho),p.t+p.H]],c.orange,1.4,[4,3]);g.restore();
+ const q=pairP(state.rho);if(q){const s=q.map(x=>uncompact(transportedY(x,state.a,true))),mu=-(state.rho**2)+2*state.rho+4;$('pairReadout').innerHTML='<strong>'+ (state.rho===3?'Coalesced pair':'Equation-derived two-cycle')+'</strong> · p−='+fmt(q[0],5)+', p+='+fmt(q[1],5)+'<br>s−='+fmt(s[0],6)+', s+='+fmt(s[1],6)+' · multiplier '+fmt(mu,5)+' ('+(Math.abs(mu)<1?'attracting':'not strictly attracting')+')';}
+ else{const s=uncompact(transportedY(1-1/state.rho,state.a,true));$('pairReadout').innerHTML='<strong>Nonzero fixed branch (ρ&gt;1)</strong>: s='+fmt(s,6)+' · multiplier '+fmt(2-state.rho,4)+'<br>The two-cycle branches meet at ρ=3.'}
+}
+function hlookup(s,a){const y=compact(s),i=Math.max(0,Math.min(K-1,Math.floor(y*K))),f=y*K-i;let lo=logits[i],hi=logits[i+1];if(!Number.isFinite(lo))return hReal(s,a);let q=Math.exp(a*(lo+(hi-lo)*f));q=Math.min(1,q);return q*(1-q)}
+function cuspPlot(){
+ const {g,w,h}=setup($('cuspPlot')),a=state.a,k=state.k,cs=state.cusp,detail=$('zoom').checked;
+ const xlo=detail&&cs?Math.max(1.001,cs.b-.065):1.001,xhi=detail&&cs?Math.min(2.5,cs.b+.105):2.5,ylo=detail&&cs?Math.max(1,cs.s-.11):1,yhi=detail&&cs?cs.s+.35:2.5+k/4+.05;
+ const p=axes(g,w,h,xlo,xhi,ylo,yhi,'Shift b','Real state s');cuspMap=p;clipPlot(g,p);
+ if($('population').checked){g.fillStyle='rgba(22,134,155,.30)';for(let i=0;i<=145;i++){let b=xlo+(xhi-xlo)*i/145;if(b<=1)continue;let s=b+.113;for(let j=0;j<400;j++)s=b+k*hlookup(s,a);for(let j=0;j<40;j++){s=b+k*hlookup(s,a);if(s>=ylo&&s<=yhi)g.fillRect(p.X(b)-.6,p.Y(s)-.6,1.2,1.2)}}}
+ let prev=null,prevStable=null;const start=Math.max(1.00001,ylo),end=yhi;
+ for(let i=0;i<=650;i++){let s=start+(end-start)*i/650,jet=hjet(s,a),b=s-k*jet[0],stable=Math.abs(k*jet[1])<1,xy=[p.X(b),p.Y(s)];if(prev)stroke(g,[prev,xy],stable&&prevStable?c.blue:c.violet,1.8,stable&&prevStable?[]:[2,2]);prev=xy;prevStable=stable}
+ if(cs&&cs.b>=xlo&&cs.b<=xhi&&cs.s>=ylo&&cs.s<=yhi){point(g,p.X(cs.b),p.Y(cs.s),5,c.orange);text(g,'cusp at κ*',p.X(cs.b)+8,p.Y(cs.s)-7,'left',c.orange)}
+ stroke(g,[[p.X(state.b),p.t],[p.X(state.b),p.t+p.H]],c.orange,1.4,[4,3]);g.restore();
+ $('scope').textContent=detail?'Zoom: local cusp neighborhood; full domain may contain other branches.':'Full displayed shift interval b ∈ [1.001,2.5].';
+}
+function orbit(){
+ const {g,w,h}=setup($('orbit')),a=state.a,k=state.k,b=state.b,F=s=>b+k*hReal(s,a);let s=b+.113,tail=[];for(let i=0;i<900;i++){s=F(s);if(i>=860)tail.push(s)}
+ let lo=Math.min(...tail),hi=Math.max(...tail);const pad=Math.max((hi-lo)*.1,.003);lo-=pad;hi+=pad;const p=axes(g,w,h,861,900,lo,hi,'Iteration n','Real state s');stroke(g,tail.map((q,i)=>[p.X(861+i),p.Y(q)]),c.blue,1.5);for(let i=0;i<tail.length;i++)point(g,p.X(861+i),p.Y(tail[i]),2,c.cyan);
+ const x=tail.at(-2),y=tail.at(-1),err=Math.max(Math.abs(F(x)-y),Math.abs(F(y)-x)),delta=Math.abs(y-x);
+ if(delta>1e-5&&err<1e-7){const m=Math.min(x,y),n=Math.max(x,y),C=s=>s+k*hReal(s,a),mu=k*k*hjet(m,a)[1]*hjet(n,a)[1];$('coupledReadout').innerHTML='<strong>Numerical two-cycle</strong> · '+fmt(m,9)+' ↔ '+fmt(n,9)+'<br>C−='+fmt(C(m),9)+' · C+='+fmt(C(n),9)+' · reconstructed b='+fmt(m+n-C(m),9)+'<br>Return residual '+err.toExponential(2)+' · multiplier '+fmt(mu,7);}
+ else if(delta<1e-7){$('coupledReadout').innerHTML='<strong>Numerical fixed-point convergence</strong> · s≈'+fmt(y,9)+'<br>|F(s)−s|='+Math.abs(F(y)-y).toExponential(2)+' · local multiplier '+fmt(k*hjet(y,a)[1],6);}
+ else $('coupledReadout').innerHTML='<strong>No period-1/2 detected in this finite tail</strong><br>Last states '+fmt(x,7)+' → '+fmt(y,7)+' · two-step residual '+err.toExponential(2)+'. This alone does not certify chaos.';
+}
+function outputs(){
+ $('alphaOut').textContent=fmt(state.a,2);$('rhoOut').textContent=fmt(state.rho,3);$('gainOut').textContent=fmt(state.k,6);$('shiftOut').textContent=fmt(state.b,7);
+ const cs=state.cusp;$('cs').textContent=cs?fmt(cs.s,9):'—';$('ck').textContent=cs?fmt(cs.k,9):'—';$('cb').textContent=cs?fmt(cs.b,9):'—';$('ct').textContent=cs?fmt(cs.third,6):'—';
+}
+let pending=false;function redraw(){if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;outputs();surface();cross();cuspPlot();orbit()})}
+function setInput(id,v){$(id).value=String(v)}
+$('alpha').addEventListener('input',e=>{state.a=+e.target.value;state.cusp=localCusp(state.a);redraw()});
+$('rho').addEventListener('input',e=>{state.rho=+e.target.value;redraw()});
+$('gain').addEventListener('input',e=>{state.k=+e.target.value;redraw()});
+$('shift').addEventListener('input',e=>{state.b=+e.target.value;redraw()});
+for(const id of ['mesh','population','zoom'])$(id).addEventListener('change',redraw);
+$('doubling').onclick=()=>{state.rho=3;setInput('rho',3);redraw()};
+$('chaos').onclick=()=>{state.rho=3.96;setInput('rho',3.96);$('population').checked=true;redraw()};
+$('resetView').onclick=()=>{state.yaw=-.70;state.pitch=.44;redraw()};
+function useCusp(open){const q=state.cusp;if(!q)return;state.k=q.k*(open?1.18:1);state.b=open?q.s-state.k*hReal(q.s,state.a):q.b;state.b=Math.max(1.001,Math.min(2.5,state.b));setInput('gain',state.k);setInput('shift',state.b);$('zoom').checked=true;redraw()}
+$('atCusp').onclick=()=>useCusp(false);$('pastCusp').onclick=()=>useCusp(true);
+$('cycle').onclick=()=>{state.a=.5;state.cusp=localCusp(.5);state.k=10;state.b=1.15;setInput('alpha',.5);setInput('gain',10);setInput('shift',1.15);$('zoom').checked=false;redraw()};
+$('cross').addEventListener('pointerdown',e=>{if(!crossMap)return;const x=e.clientX-$('cross').getBoundingClientRect().left;state.rho=Math.min(4,Math.max(1,1+3*(x-crossMap.l)/crossMap.W));setInput('rho',state.rho);redraw()});
+$('cuspPlot').addEventListener('pointerdown',e=>{if(!cuspMap)return;const x=e.clientX-$('cuspPlot').getBoundingClientRect().left;state.b=Math.min(2.5,Math.max(1.001,cuspMap.xlo+(cuspMap.xhi-cuspMap.xlo)*(x-cuspMap.l)/cuspMap.W));setInput('shift',state.b);redraw()});
+let drag=null;$('surface').addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];$('surface').setPointerCapture(e.pointerId)});$('surface').addEventListener('pointermove',e=>{if(!drag)return;state.yaw+=(e.clientX-drag[0])*.008;state.pitch=Math.max(-.2,Math.min(1.2,state.pitch+(e.clientY-drag[1])*.006));drag=[e.clientX,e.clientY];surface()});for(const event of ['pointerup','pointercancel','lostpointercapture'])$('surface').addEventListener(event,()=>drag=null);
+window.addEventListener('resize',redraw);redraw();
+</script>
+</body></html>
