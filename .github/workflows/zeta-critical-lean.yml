@@ -1,0 +1,45 @@
+name: Zeta critical exponent certificates
+on:
+  pull_request:
+    paths:
+      - 'proofs/zeta-branch-pairing/**'
+      - '.github/workflows/zeta-critical-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  intervals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Reproduce directed local and global interval certificates
+        run: |
+          python3 proofs/zeta-branch-pairing/cusp_interval.py > /tmp/local-cusp.json
+          python3 proofs/zeta-branch-pairing/global_cusp_interval.py > /tmp/global-cusp.json
+          cmp /tmp/global-cusp.json proofs/zeta-branch-pairing/global-cusp-certificate.json
+          python3 proofs/zeta-branch-pairing/verify_fold_exclusion.py
+  lean-reduction:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Build pinned Lean and Mathlib reduction sources
+        uses: leanprover/lean-action@7a11232ed62ab94aa303df7ff411305f4e40e544
+        with:
+          lake-package-directory: proofs/zeta-branch-pairing
+          auto-config: 'false'
+          build: 'true'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'true'
+          use-github-cache: 'false'
+      - name: Inspect proof dependencies; certificate hypotheses remain conditional
+        working-directory: proofs/zeta-branch-pairing
+        run: |
+          lake env lean GlobalCritical.lean | tee /tmp/zeta-axioms.log
+          if grep -E 'sorryAx|uses .sorry.' /tmp/zeta-axioms.log; then exit 1; fi
