@@ -40,8 +40,10 @@ applied to B_s=0 yields a smooth α(s) locally; at the cusp
 α'(s*)=0 and α''(s*)=−B_sss/B_sα<0 for **this fold curve**.
 This proves a local maximum exponent at which the two nearby folds
 coalesce. The auxiliary A(s) above is not that fold curve away
-from the cusp; its A' is nonzero. No exclusion of other cusps or
-folds on all s>1, other λ,N or the complex sheets is asserted.
+from the cusp; its A' is nonzero. This local certificate alone does not exclude other cusps or folds. The
+separate [global proof](global-cusp-certificate.md) establishes the largest
+real critical exponent for the default kernel; other λ,N and complex sheets
+are outside both certificates.
 
 ## Rigorous Euler–Maclaurin derivative remainder
 
@@ -91,7 +93,7 @@ toolchain) the derivative relations, scalar reduction, unique-zero
 criterion, and a conditional theorem for the explicit box using
 Mathlib's true zeta kernel. The interval/analytic hypotheses of
 `BoxCertificate` are transparent proof obligations, not axioms.
-To obtain an unconditional Lean theorem, the next task is to formalize
-the Euler–Maclaurin derivative remainder and directed interval verifier
-inside Lean and construct that certificate. In particular, do not
+An unconditional Lean theorem requires formalization of the Euler–Maclaurin
+derivative remainder and directed interval verifier inside Lean and construction
+of that certificate. In particular, do not
 replace it with an oracle, `sorry`, `admit`, or a decimal equality.
