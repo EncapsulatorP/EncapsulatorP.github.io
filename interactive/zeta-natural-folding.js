@@ -4,7 +4,7 @@ const root=document.getElementById('zeta-natural-lab'),$=id=>root.querySelector(
 const AC=.4206486094564236,SC=1.2090350357311478;
 let mode='natural',alpha=.35,naturalAlpha=.35,foldAlpha=.35,poleAlpha=2,sigma=.5,tmax=40,threshold=.38,selection=.35,morph=1,surface=true,ghost=true,hinges=true,model=null,phase=null;
 let yaw=.62,pitch=.49,zoom=1,pan=[0,0],anim=null,frame=null,phaseGeometry=null,planeHits=[];
-const A=window.ZetaBranchingAnalysis,SB0=1.025,SB1=1.52,AB0=.02,AB1=.85,EXCLUDE=217/500;
+const A=window.ZetaBranchingAnalysis,SB0=1.025,SB1=1.52,AB0=.02,AB1=.85,EXCLUDE=.420648609456424;
 let nat=null,natPlane=null;
 const scene=$('zi-scene'),plane=$('zi-plane');
 const clamp=(v,l,h)=>Math.max(l,Math.min(h,v)),mix=(a,b,t)=>a+(b-a)*t;
@@ -73,7 +73,7 @@ function natPlaneDraw(c){
  for(const a of [.1,.3,.5,.7]){stroke(ctx,[[left,Y(a)],[left+pw,Y(a)]],c.border,.75);label(ctx,[left-6,Y(a)],a.toFixed(1),c.muted,'right');}
  ctx.strokeStyle=c.border;ctx.strokeRect(left,top,pw,ph);
  stroke(ctx,[[left,Y(EXCLUDE)],[left+pw,Y(EXCLUDE)]],c.muted,1.5,[4,3]);
- label(ctx,[left+5,top+10],'α ≥ 0.434',c.fg,'left');
+ label(ctx,[left+5,top+10],'α ≥ 0.420649 (rounded)',c.fg,'left');
  if(ghost)for(const r of nat.ridge)splitCurve(r,pts=>stroke(ctx,pts.map(q=>[X(q.s),Y(q.a)]),c.b,2.5));
  stroke(ctx,[[left,Y(alpha)],[left+pw,Y(alpha)]],c.a,1.5,[4,3]);
  if(hinges)circle(ctx,[X(SC),Y(AC)],4.4,c.bg,c.hinge,2);
@@ -194,8 +194,8 @@ function readout(){
   $('zi-gate-mu').textContent='μ ≈ '+q.mu.toPrecision(6)+' · B′ ≈ '+(1-q.mu).toPrecision(5)+' · B″ ≈ '+curvature.toPrecision(4);
   $('zi-gate-vars').textContent='L ≈ '+q.ell.toPrecision(5)+' · q ≈ '+q.q.toPrecision(5)+' · b ≈ '+q.b.toFixed(6);
   $('zi-gate-cap').textContent='max over α of μ ≈ '+q.cap.toPrecision(6)+(roots.length?' · fold α ≈ '+roots.map(a=>a.toFixed(5)).join(', '):' · no α root estimated');
-  $('zi-gate-verdict').textContent=glob?'Excluded globally on s > 1 (analytic bound α ≥ '+EXCLUDE.toFixed(6)+').':cap?'Locally excluded for all α by estimated envelope < 1.':Math.abs(q.mu-1)<1e-5?'Near a numerical fold/cusp candidate (μ ≈ 1).':'Regular point in the sampled model (μ ≠ 1).';
-  $('zi-status').textContent='Cusp marker: α ≈ '+AC.toFixed(9)+' · shaded upper region: analytic sufficient exclusion · right shaded region: numerical local envelope exclusion.';
+  $('zi-gate-verdict').textContent=glob?'Excluded globally on s > 1 (global interval bound α ≥ '+EXCLUDE.toFixed(15)+').':cap?'Locally excluded for all α by estimated envelope < 1.':Math.abs(q.mu-1)<1e-5?'Near a numerical fold/cusp candidate (μ ≈ 1).':'Regular point in the sampled model (μ ≠ 1).';
+  $('zi-status').textContent='Cusp marker: α ≈ '+AC.toFixed(9)+' · shaded upper region: global interval exclusion · right shaded region: numerical local envelope exclusion.';
   return;
  }
  $('zi-pv').textContent=mode==='phase'?chosen().toFixed(2):chosen().toFixed(mode==='pole'?3:9);$('zi-mv').textContent=Math.round(morph*100)+'%';
@@ -226,7 +226,7 @@ function changeMode(m){stop();mode=m;for(const k of ['natural','pole','fold','cu
  $('zi-play').addEventListener('click',()=>play('parameter'));$('zi-mplay').addEventListener('click',()=>play('morph'));
  $('zi-center').addEventListener('click',()=>{stop();selection=mode==='natural'?2*(SC-SB0)/(SB1-SB0)-1:mode==='phase'?(phase.segments.find(s=>s.gap)?.pts[0].t??0)*2/tmax-1:0;$('zi-param').value=String(Math.round(selection*100));schedule();});
  $('zi-critical').addEventListener('click',()=>{stop();alpha=AC;naturalAlpha=AC;selection=2*(SC-SB0)/(SB1-SB0)-1;$('zi-alpha').value=String(alpha);$('zi-param').value=String(selection*100);rebuild();});
- $('zi-forbid').addEventListener('click',()=>{stop();alpha=.45;naturalAlpha=alpha;$('zi-alpha').value=String(alpha);rebuild();});
+ $('zi-forbid').addEventListener('click',()=>{stop();alpha=.421;naturalAlpha=alpha;$('zi-alpha').value=String(alpha);rebuild();});
  $('zi-surface').addEventListener('change',e=>{surface=e.target.checked;schedule();});$('zi-ghost').addEventListener('change',e=>{ghost=e.target.checked;schedule();});$('zi-hinges').addEventListener('change',e=>{hinges=e.target.checked;schedule();});
  $('zi-iso').addEventListener('click',()=>camera(.62,.49));$('zi-reset').addEventListener('click',()=>camera(.62,.49));$('zi-complex').addEventListener('click',()=>camera(-PI/2,0));$('zi-sideview').addEventListener('click',()=>camera(0,0));$('zi-in').addEventListener('click',()=>{zoom=clamp(zoom*1.22,.5,4);schedule();});$('zi-out').addEventListener('click',()=>{zoom=clamp(zoom/1.22,.5,4);schedule();});$('zi-azminus').addEventListener('click',()=>{yaw-=PI/9;schedule();});$('zi-azplus').addEventListener('click',()=>{yaw+=PI/9;schedule();});
  const pointers=new Map();
