@@ -130,6 +130,7 @@ panel.open = true; panel.toggle(); assert.equal(frames, 2);
 // 5. The lab page is self-hosted, and its code runs under a Three.js/DOM double.
 const child = read('zeta-collatz-flight-3d.html'), js = read('zeta-collatz-flight-3d.js'), css = read('zeta-collatz-flight-3d.css');
 assert.doesNotMatch(child, /https?:\/\//);
+assert.match(child, /Helium · Astra · Fable — Zolton/); assert.match(parent, /Helium · Astra · Fable — Zolton/);
 assert.match(child, /Fold \(4a³\+27b²=0\)/); assert.doesNotMatch(child, /Cusp \(4a³/); // discriminant crossings are folds
 assert.match(child, /script-src 'self'/); assert.match(child, /vendor\/three-r146\.min\.js/);
 for (const m of child.matchAll(/class="([^"]+)"/g)) for (const c of m[1].split(/\s+/)) {
