@@ -21,7 +21,7 @@
     frame.style.border = '1px solid #d7deeb';
     frame.style.borderRadius = '12px';
     frame.style.display = 'block';
-    frame.src = 'zeta-collatz-flight-3d.html';
+    frame.src = 'zeta-collatz-flight-3d.html#klein';   // opens on the Klein bottle with the never-stopping flight
     host.append(frame);
   }
   if (!near) {
