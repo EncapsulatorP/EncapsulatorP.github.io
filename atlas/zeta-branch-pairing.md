@@ -4,6 +4,8 @@
 hypotheses; finite numerical fold/cusp experiment. No claim about zeta zeros,
 gravitational lensing, global uniqueness, or novelty of the general theory.
 
+[Follow-up: Zeta natural folding — explicit no-fold theorem and 3D experiments](zeta-natural-folding.html).
+
 ## Real and complex kernels (do not mix the coordinates)
 
 Let P_N(r)=Σ_{j=1}^N r^j with N≥1, λ>0. The real restriction is

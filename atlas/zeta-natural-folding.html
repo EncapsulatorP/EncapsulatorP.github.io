@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Zeta natural folding · EncapsulatorP</title><link rel="stylesheet" href="../interactive/zeta-boundary-atlas.css">
+<style>.atlas-shell{max-width:900px}.atlas-shell p{margin:.8em 0}.atlas-shell h2{font-size:1.25rem;margin-top:2rem}.atlas-shell h3{font-size:1.05rem;margin-top:1.6rem}.atlas-shell pre{padding:16px;border:1px solid #d7deeb;border-radius:8px;background:#f5f7fc;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}.atlas-shell code{font-size:.88rem}.atlas-shell nav{border-bottom:1px solid #d7deeb;padding-bottom:12px}</style></head>
+<body><main class="atlas-shell"><nav><a href="../interactive/index.html?topic=zeta-branching">Zeta branching</a><a href="../interactive/zeta-natural-folding.html">3D lab</a><a href="zeta-natural-folding.md">Markdown source</a></nav>
+<h1>Zeta natural folding: an explicit no-fold region</h1>
+<p><strong>Evidence:</strong> written analytical proof under stated assumptions; exact rational
+arithmetic checks for the constants; finite numerical illustrations. Not a
+Lean-kernel certificate and not a claim of general mathematical priority.</p>
+<p><a href="../interactive/zeta-natural-folding.html">Interactive natural-fold surface</a> ·
+<a href="../interactive/zeta-boundary-atlas.html">Boundary atlas</a> ·
+<a href="zeta-branch-pairing.md">Branch pairing</a></p>
+<h2>1. The fold gate</h2>
+<p>Fix the repository defaults a=0, λ=1, N=3, α&gt;0. For <strong>real s&gt;1</strong> put</p>
+<pre><code>r(s)=1/(1+exp(ζ(s)))
+G(s)=r+r²+r³
+L(s)=−log G(s), q(s)=G&#39;(s)/G(s)
+B(s,α)=s−G(s)^α, μ(s,α)=αq(s)exp(−αL(s)).
+</code></pre>
+<p>Here 0&lt;G(s)&lt;exp(−ζ(s))&lt;1, q&gt;0, and B_s=1−μ. The fixed-point
+curve is (b,x)=(B(s,α),G(s)). At a regular point B_s≠0 there is
+locally one branch by the inverse function theorem. A nondegenerate
+fold requires B_s=0, B_ss≠0. The cusp requires B_s=B_ss=0 together
+with the nondegeneracy and unfolding conditions B_sss≠0, B_sα≠0.</p>
+<p>For fixed s, the maximum of μ over all α&gt;0 is exactly</p>
+<pre><code>M(s)=q(s)/(e L(s)), attained at α=1/L(s).
+</code></pre>
+<p>Thus M&lt;1 excludes a fold at this state for **every** α. If M=1
+there is one exponent satisfying μ=1, and if M&gt;1 there are two:</p>
+<pre><code>α₋=−W₀(−L/q)/L, α₊=−W₋₁(−L/q)/L.
+</code></pre>
+<p>These are solutions of the first derivative condition, not automatically
+nondegenerate folds. A tangency in the α direction is not a cusp in s.
+Numerical values of M and the ridge are shown as estimates in the lab.</p>
+<h2>2. Written theorem: α ≥ 217/500 = 0.434 excludes all real folds on s&gt;1</h2>
+<p>For every real s&gt;1 and α≥217/500, we have 0&lt;μ(s,α)&lt;1.
+Consequently B_s&gt;0 throughout s&gt;1. For b&gt;1 the real nonnegative
+iteration has exactly one fixed point, and every real nonnegative
+starting point converges to it. This assertion is only for the
+specified kernel and real positive dynamics; no complex analogue or
+claim about the Riemann hypothesis follows.</p>
+<h3>Step A. Bound the logarithmic derivative</h3>
+<p>Write z=ζ(s)&gt;1. The geometric sum gives
+G=e^(−z)(1−r³). Differentiating and using r&#39;&gt;0 yields</p>
+<pre><code>0&lt;q=−ζ&#39;−3r²r&#39;/(1−r³)&lt;−ζ&#39;,  L&gt;z.
+</code></pre>
+<p>For the unimodal function f(x)=log(x)x^(−s), x≥1, the sum of
+its values on the positive integers is at most its integral plus its
+maximum (compare unit intervals on each monotone side of the maximum).
+Thus</p>
+<pre><code>−ζ&#39;(s) ≤ 1/(s−1)² + 1/(es) &lt; 1/(s−1)² + d,
+</code></pre>
+<p>where d=46/125=0.368&gt;1/e. All series involved are absolutely
+convergent at s&gt;1.</p>
+<p>Trapezoidal integration of the convex function x^(−s) shows
+ζ(s)≥1/(s−1)+1/2. Moreover, for 1&lt;s≤2 its second derivative on
+[1,2] dominates that of x^(−1). Indeed,
+s(s+1)x^(1−s)≥s(s+1)2^(1−s)≥2, since
+1/s+1/(s+1)−log 2&gt;0 for 1≤s≤2.
+The first trapezoidal excess is therefore at least
+3/4−log 2&gt;1/20. Consequently</p>
+<pre><code>z &gt; 1/(s−1)+c,  c=11/20, for 1&lt;s≤2.
+</code></pre>
+<p>For s≥2, z&lt;2 by the integral comparison for the decreasing
+Dirichlet summand, including at s=2. Use c=1/2 in that case.</p>
+<h3>Step B. Exclude all α above the new threshold</h3>
+<p>For either applicable c, the preceding bounds imply</p>
+<pre><code>μ &lt; α[(z−c)²+d] exp(−αz).
+</code></pre>
+<p>For z≤18/5 and 1&lt;s≤2 use the maximum over all α:
+[(z−c)²+d]/(ez). This function is increasing for z≥1, because
+c²+d&lt;1. Evaluating at z=18/5 gives an upper bound below 0.989.
+For s≥2 use c=1/2 and z&lt;2, obtaining a bound below 0.482.
+These inequalities follow from e&gt;Σ(k=0..7)1/k!.</p>
+<p>It remains to consider z≥18/5, which entails s&lt;2. Put
+a₀=217/500. Since a₀z&gt;1, α exp(−αz) is decreasing for α≥a₀.
+The upper bound is therefore at most</p>
+<pre><code>a₀(y²+d) exp(−a₀(y+c)),  y=z−c≥61/20.
+</code></pre>
+<p>Its derivative has the sign of P(y)=2y−a₀(y²+d). On
+y≥61/20, P strictly decreases. Its unique zero lies between
+l=4527/1000 and u=452701/100000 (the polynomial has opposite
+signs at these rational endpoints). The maximum is bounded above by</p>
+<pre><code>a₀(u²+d) / Σ(k=0..12)[(a₀(l+c))^k/k!] &lt; 1.
+</code></pre>
+<p>The last inequality is an <strong>exact rational check</strong>; its numerical
+value is about 0.999793. The included Python script checks the
+rational arithmetic, not floating-point samples of ζ. Hence μ&lt;1
+throughout s&gt;1 for α≥217/500, as claimed.</p>
+<h3>Step C. The dynamical consequence</h3>
+<p>The state coordinate s=b+x^α conjugates the real nonnegative
+iteration to T(s)=b+G(s)^α. For b&gt;1, its forward image lies in
+the compact interval [b,b+U^α], U=P₃(1/(1+e)). On that
+interval the derivative μ is continuous and strictly between 0 and
+1, giving a uniform contraction. Banach&#39;s theorem supplies the
+unique fixed point and convergence from every real nonnegative seed.
+For every α&gt;0, independently of the contraction bound, the real map
+is increasing for b&gt;1, so periods greater than one are impossible
+on this real invariant domain.</p>
+<p>The theorem improves the earlier sufficient bound 4/(e²−1)≈0.62607.
+The local interval cusp α≈0.42064860945642361063 remains distinct:
+0.434 is <strong>not</strong> the exact critical alpha, and global uniqueness of the
+cusp is still open. The interval from that local cusp to 0.434 is an
+exclusion-proof target, not a proven global classification.</p>
+<h2>3. Complex and geometric qualifications</h2>
+<p>The pole-preimage condition is z^α=1−b on a specified logarithm
+sheet. For b&gt;1, principal-sheet arguments satisfy α arg(z)=(2k+1)π.
+If 0&lt;α&lt;1 there is no such principal-sheet route; if α=2, the two
+routes are perpendicular, z=±i√(b−1). These are preimages of a
+singularity, not attracting cycles. A simple zero of ζ does not
+break an analytic phase curve. Threshold masks, geometric hinges,
+complementary fits and finite-height time scans are separate
+explorations and do not establish invariant attractors or infinite
+escape.</p>
+<p>The optional uploaded phase-scan interactive on the original zeta
+page plots ζ(s) and a geometrically coupled ζ(1−s) path, with
+a simulated finite t sweep. Its fit distance is not an orbit-return
+residual. It is deliberately labelled <strong>exploratory geometry</strong>.</p>
+<h2>Reproduce</h2>
+<pre><code>python3 proofs/zeta-branch-pairing/verify_fold_exclusion.py
+node interactive/verify_zeta_perpendicular_lift.cjs
+node interactive/verify_zeta_natural_folding.cjs
+node interactive/verify_zeta_optional_labs.cjs
+</code></pre>
+<p>The rational proof checks are separate from the sampled numerical and
+DOM tests. Lean formalization of the analytic estimates is future work.</p>
+
+<p><a href="../proofs/zeta-branch-pairing/verify_fold_exclusion.py">Exact rational verification script</a> · <a href="../interactive/zeta-complementary-escape.html">Complementary fit and time sweep</a></p>
+</main></body></html>

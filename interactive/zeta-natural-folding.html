@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Natural folding and exclusion · Zeta branching · EncapsulatorP</title>
+<link rel="icon" href="../assets/favicon-32.png"><link rel="stylesheet" href="zeta-boundary-atlas.css?v=1">
+<link rel="stylesheet" href="zeta-natural-folding.css?v=1">
+<script src="zeta-branching-math.js?v=zeta-1" defer></script><script src="zeta-branching-analysis.js?v=branch-pairing-1" defer></script><script src="zeta-perpendicular-lift.js?v=1" defer></script><script src="zeta-natural-folding.js?v=1" defer></script>
+</head><body><main class="atlas-shell"><nav><a href="zeta-branching.html">← Zeta branching</a><a href="zeta-boundary-atlas.html">Boundary atlas</a><a href="../atlas/zeta-natural-folding.html">Research note</a></nav>
+<div id="zeta-natural-lab">
+  
+  <h1>Zeta · Branch Continuation Lab</h1>
+  <div class="viz-row" role="group" aria-label="Geometry mode">
+    <button id="zi-natural" class="btn" type="button" aria-pressed="true">Natural / forbidden</button>
+    <button id="zi-pole" class="btn" type="button" aria-pressed="false">Pole saddle</button>
+    <button id="zi-fold" class="btn" type="button" aria-pressed="false">Fixed-point fold</button>
+    <button id="zi-cusp" class="btn" type="button" aria-pressed="false">Cubic cusp</button>
+    <button id="zi-phase" class="btn" type="button" aria-pressed="false">Zeta phase scan</button>
+  </div>
+  <div class="zi-main">
+    <div class="zi-view">
+      <div class="zi-stack">
+        <canvas id="zi-scene" role="img" aria-label="Interactive three-dimensional branch geometry. Drag to orbit, shift drag to pan, pinch or wheel to zoom."></canvas>
+        <div class="zi-hud text-small tabular-nums" id="zi-hud">Real fixed-point surface</div>
+      </div>
+      <div class="zi-camera" role="group" aria-label="Camera controls">
+        <button class="btn" id="zi-iso" type="button">3D</button>
+        <button class="btn" id="zi-complex" type="button">Complex plane</button>
+        <button class="btn" id="zi-sideview" type="button">Side</button>
+        <button class="btn" id="zi-out" type="button" aria-label="Zoom out">−</button>
+        <button class="btn" id="zi-in" type="button" aria-label="Zoom in">+</button>
+        <button class="btn" id="zi-azminus" type="button" aria-label="Rotate left">↶</button>
+        <button class="btn" id="zi-azplus" type="button" aria-label="Rotate right">↷</button>
+        <button class="btn" id="zi-reset" type="button">Reset view</button>
+      </div>
+      <div class="zi-key text-small">
+        <span><i style="color:var(--viz-series-1)"></i><span id="zi-key1">Before break</span></span>
+        <span><i style="color:var(--viz-series-2)"></i><span id="zi-key2">After break</span></span>
+        <span><i id="zi-key3-line" class="dash" style="color:var(--viz-series-2)"></i><span id="zi-key3">Other sheet / morph</span></span>
+        <span>○ Selected parameter</span>
+      </div>
+      <p class="text-small text-muted" id="zi-status" aria-live="polite"></p>
+    </div>
+    <div class="zi-side">
+      <div class="zi-field" id="zi-alpha-wrap">
+        <label class="form-label" for="zi-alpha">Exponent α <output id="zi-av" class="tabular-nums">0.350000</output></label>
+        <input class="form-range" type="range" min=".25" max="2" step=".01" value="2" id="zi-alpha">
+      </div>
+      <div class="zi-field" id="zi-sigma-wrap" hidden>
+        <label class="form-label" for="zi-sigma">Real part σ <output id="zi-sv" class="tabular-nums">0.50</output></label>
+        <input class="form-range" type="range" min=".10" max="1.50" step=".01" value=".50" id="zi-sigma">
+      </div>
+      <div class="zi-field" id="zi-tmax-wrap" hidden>
+        <label class="form-label" for="zi-tmax">Imaginary height <output id="zi-tv" class="tabular-nums">40</output></label>
+        <input class="form-range" type="range" min="10" max="60" step="1" value="40" id="zi-tmax">
+      </div>
+      <div class="zi-field" id="zi-thresh-wrap" hidden>
+        <label class="form-label" for="zi-thresh">Gap threshold |ζ| <output id="zi-hv" class="tabular-nums">0.38</output></label>
+        <input class="form-range" type="range" min=".08" max="1.2" step=".02" value=".38" id="zi-thresh">
+      </div>
+      <div class="zi-field">
+        <label class="form-label" for="zi-param"><span id="zi-param-name">Shift b</span><output class="tabular-nums" id="zi-pv">1.35</output></label>
+        <input class="form-range" id="zi-param" type="range" min="-100" max="100" step="1" value="35">
+        <div class="viz-row"><button class="btn btn-primary" id="zi-play" type="button">Play crossing</button><button class="btn" id="zi-center" type="button">At break</button></div>
+      </div>
+      <div class="zi-field" id="zi-morph-wrap">
+        <label class="form-label" for="zi-morph">Visual fold <output class="tabular-nums" id="zi-mv">100%</output></label>
+        <input class="form-range" id="zi-morph" type="range" min="0" max="100" step="1" value="100">
+        <div><button class="btn" id="zi-mplay" type="button">Play morph</button></div>
+      </div>
+      <div id="zi-gate-detail" class="zi-wide zi-field text-small tabular-nums" aria-live="polite">
+        <div id="zi-gate-mu"></div><div id="zi-gate-vars"></div><div id="zi-gate-cap"></div><div id="zi-gate-verdict"></div>
+        <div class="viz-row"><button class="btn" id="zi-critical" type="button">Cusp preset</button><button class="btn" id="zi-forbid" type="button">Excluded α</button></div>
+      </div>
+      <div class="viz-row zi-wide">
+        <label class="form-check" id="zi-surface-wrap"><input class="form-check-input" id="zi-surface" type="checkbox" checked><span class="form-check-label">Surface</span></label>
+        <label class="form-check"><input class="form-check-input" id="zi-ghost" type="checkbox" checked><span class="form-check-label" id="zi-ghost-label">Fold ridge</span></label>
+        <label class="form-check"><input class="form-check-input" id="zi-hinges" type="checkbox" checked><span class="form-check-label">Hinges</span></label>
+      </div>
+      <section class="zi-wide zi-field">
+        <h2 id="zi-plane-title">Fold-permission plane</h2>
+        <canvas id="zi-plane" role="img" aria-label="True complex-plane branch or phase trace, with selected points. Click a branch to select its parameter."></canvas>
+      </section>
+    </div>
+  </div>
+</div>
+<p style="margin-top:16px">For the specified real kernel (λ=1, N=3), α ≥ 0.434 rigorously excludes folds on s &gt; 1; the cusp at α ≈ 0.420648609 is locally enclosed, not globally classified. The 3D pole, fixed-point fold and cusp modes are analytical or numerical loci; visual morphs and phase-scan hinges are illustrative. <a href="../atlas/zeta-natural-folding.html">Read the proof and evidence boundaries.</a></p></main></body></html>
