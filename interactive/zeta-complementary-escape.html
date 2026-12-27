@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Zeta 3D Branching — Perpendicular Continuation, Complementary Fit &amp; Time Sweep</title>
+<link rel="stylesheet" href="zeta-complementary-escape.css?v=1">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script defer src="zeta-branching-math.js?v=zeta-1"></script>
+<script defer src="zeta-complementary-escape.js?v=1"></script>
+</head>
+<body>
+  <!-- 3D Viewport Container -->
+  <div id="canvas-container" aria-label="Interactive 3D geometry"></div>
+  <noscript><p>JavaScript is required for the 3D lab.</p></noscript>
+
+  <!-- WebGL Fallback Message (hidden unless init fails) -->
+  <div id="webgl-fallback" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-50 p-6">
+    <div class="glass-panel max-w-md w-full rounded-2xl p-6 text-center">
+      <div class="w-12 h-12 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center mx-auto mb-3 font-bold text-lg">!</div>
+      <h2 class="text-base font-semibold text-slate-900 mb-1">WebGL Renderer Unavailable</h2>
+      <p id="webgl-fallback-msg" class="text-xs text-slate-600 leading-relaxed">
+        Your browser or device could not initialize a 3D WebGL context. Please enable hardware acceleration or try a modern desktop/mobile browser.
+      </p>
+    </div>
+  </div>
+
+  <!-- Top-Left Minimal Live Telemetry HUD -->
+  <div class="fixed top-3 left-3 sm:top-4 sm:left-4 z-20 flex flex-col gap-2 pointer-events-none max-w-[calc(100vw-4.5rem)]">
+    <div class="glass-panel pointer-events-auto rounded-xl px-3.5 py-2.5">
+      <h1 class="text-xs sm:text-sm font-semibold tracking-tight text-slate-900 leading-tight">
+        Zeta 3D Branching
+        <span class="text-slate-400 font-normal mx-1">—</span>
+        <span class="text-orange-600">90° Lift</span>,
+        <span class="text-cyan-700">Dual fit</span>
+        <span class="text-slate-400 font-normal mx-0.5">&amp;</span>
+        <span class="text-cyan-600">Time sweep</span>
+      </h1>
+      <p class="text-[10px] sm:text-[11px] text-slate-500 font-mono-tech mt-0.5">
+        ζ(s) · s = <span id="hud-sigma">0.50</span> + it · t ∈ [<span id="hud-t0">0.0</span>, <span id="hud-t1">48.0</span>]
+      </p>
+      <p class="evidence-label">Exploratory geometry · not an attracting-cycle or infinite-escape proof. Thresholds are numerical; coordinates are clipped for display.</p>
+    </div>
+
+    <!-- Compact Telemetry Strip -->
+    <div class="glass-panel pointer-events-auto rounded-xl px-3 py-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] sm:text-[11px]">
+      <div class="flex items-center gap-1.5">
+        <span class="w-2 h-2 rounded-full bg-blue-700"></span>
+        <span class="text-slate-500">Gaps:</span>
+        <span id="stat-gaps" class="font-mono-tech font-semibold text-orange-600">0</span>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <span class="w-2 h-2 rounded-full bg-orange-600"></span>
+        <span class="text-slate-500">Fold:</span>
+        <span id="stat-angle" class="font-mono-tech font-semibold text-orange-700">90°</span>
+      </div>
+      <div class="flex items-center gap-1.5 border-l border-slate-200 pl-2.5">
+        <span class="w-2 h-2 rounded-full bg-cyan-600"></span>
+        <span class="text-slate-500">Fit distance:</span>
+        <span id="stat-residual" class="font-mono-tech font-semibold text-cyan-800">0.000</span>
+      </div>
+      <div class="flex items-center gap-1.5 border-l border-slate-200 pl-2.5">
+        <span class="text-slate-500">t:</span>
+        <span id="stat-t" class="font-mono-tech font-semibold text-cyan-700">0.00</span>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <span class="text-slate-500">dt/dτ:</span>
+        <span id="stat-vel" class="font-mono-tech font-semibold text-slate-800">0.00</span>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <span class="text-slate-500">Horizon:</span>
+        <span id="stat-horizon" class="font-mono-tech font-semibold text-slate-700">1.00×</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top-Right Collapsible Floating Control Panel -->
+  <div class="fixed top-3 right-3 sm:top-4 sm:right-4 z-30 flex flex-col items-end gap-2">
+    <button
+      id="btn-toggle-panel" aria-expanded="true" aria-controls="control-panel"
+      type="button"
+      class="glass-panel rounded-xl px-3 py-2 text-xs font-semibold text-slate-800 hover:bg-white transition flex items-center gap-1.5 cursor-pointer"
+    >
+      <span>Controls</span>
+      <svg id="panel-chevron" class="w-3.5 h-3.5 text-slate-500 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+      </svg>
+    </button>
+
+    <div
+      id="control-panel"
+      class="glass-panel panel-scroll w-72 sm:w-80 max-h-[calc(100vh-5rem)] overflow-y-auto rounded-2xl p-3.5 flex flex-col gap-3 text-xs"
+    >
+      <!-- Mode Selector -->
+      <div>
+        <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Branching Mode</div>
+        <div class="grid grid-cols-1 gap-1.5">
+          <button type="button" data-mode="phase" class="mode-btn px-2.5 py-1.5 rounded-lg text-left font-medium border transition cursor-pointer bg-blue-700 text-white border-blue-700">
+            Zeta Phase Scan
+          </button>
+          <button type="button" data-mode="zero-lift" class="mode-btn px-2.5 py-1.5 rounded-lg text-left font-medium border transition cursor-pointer bg-white text-slate-700 border-slate-200 hover:border-orange-300">
+            Zero-Gap Lift (geometric)
+          </button>
+          <button type="button" data-mode="branch-fold" class="mode-btn px-2.5 py-1.5 rounded-lg text-left font-medium border transition cursor-pointer bg-white text-slate-700 border-slate-200 hover:border-orange-300">
+            Branch-Cut Fold (visual model)
+          </button>
+        </div>
+      </div>
+
+      <!-- Critical Strip Parameters -->
+      <div class="border-t border-slate-200/80 pt-2.5 flex flex-col gap-2">
+        <div>
+          <div class="flex justify-between mb-1">
+            <label for="slider-sigma" class="font-medium text-slate-700">Real part σ</label>
+            <span id="val-sigma" class="font-mono-tech font-semibold text-blue-700">0.50</span>
+          </div>
+          <input id="slider-sigma" type="range" min="0.10" max="0.90" step="0.01" value="0.50" />
+        </div>
+        <div>
+          <div class="flex justify-between mb-1">
+            <label for="slider-threshold" class="font-medium text-slate-700">Gap Threshold |ζ(s)|</label>
+            <span id="val-threshold" class="font-mono-tech font-semibold text-slate-700">0.42</span>
+          </div>
+          <input id="slider-threshold" type="range" min="0.12" max="1.20" step="0.02" value="0.42" />
+        </div>
+      </div>
+
+      <!-- 90° Perpendicular Continuation -->
+      <div class="bg-orange-50/70 border border-orange-200/80 rounded-xl p-2.5 flex flex-col gap-2">
+        <div class="flex items-center justify-between">
+          <span class="text-[10px] font-semibold uppercase tracking-wider text-orange-900">90° Fold Progress</span>
+          <span id="val-morph" class="font-mono-tech font-semibold text-orange-700">100%</span>
+        </div>
+        <input id="slider-morph" class="accent-orange" type="range" min="0" max="1" step="0.01" value="1" />
+        <button
+          id="btn-morph-play"
+          type="button"
+          class="w-full py-1.5 rounded-lg bg-orange-600 hover:bg-orange-700 text-white font-medium text-[11px] transition cursor-pointer"
+        >
+          Play Morph
+        </button>
+      </div>
+
+      <!-- Complementary Fitting Attractor -->
+      <div class="bg-cyan-50/60 border border-cyan-200/80 rounded-xl p-2.5 flex flex-col gap-2">
+        <div class="text-[10px] font-semibold uppercase tracking-wider text-cyan-900">Complementary fit ζ(1−s)</div>
+        <div>
+          <div class="flex justify-between mb-1">
+            <label for="slider-coupling" class="font-medium text-cyan-900">Coupling Strength</label>
+            <span id="val-coupling" class="font-mono-tech font-semibold text-cyan-800">0.72</span>
+          </div>
+          <input id="slider-coupling" class="accent-cyan" type="range" min="0" max="1" step="0.01" value="0.72" />
+        </div>
+        <div>
+          <div class="flex justify-between mb-1">
+            <label for="slider-blend" class="font-medium text-cyan-900">Duality Blend</label>
+            <span id="val-blend" class="font-mono-tech font-semibold text-cyan-800">0.00π</span>
+          </div>
+          <input id="slider-blend" class="accent-cyan" type="range" min="0" max="2" step="0.02" value="0.00" />
+        </div>
+      </div>
+
+      <!-- Infinite Time Escape -->
+      <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 flex flex-col gap-2">
+        <div class="flex items-center justify-between">
+          <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-700">Finite time sweep (t₀ ≤ 256)</span>
+          <label class="flex items-center gap-1 text-[10px] font-medium text-slate-600 cursor-pointer">
+            <input id="toggle-auto-rotate" type="checkbox" class="accent-blue-700 cursor-pointer" />
+            <span>Orbit</span>
+          </label>
+        </div>
+        <div class="flex gap-1.5">
+          <button
+            id="btn-escape-play"
+            type="button"
+            class="flex-1 py-1.5 rounded-lg bg-cyan-700 hover:bg-cyan-800 text-white font-medium text-[11px] transition cursor-pointer"
+          >
+            Play Escape
+          </button>
+          <button
+            id="btn-escape-reset"
+            type="button"
+            class="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-medium text-[11px] transition cursor-pointer"
+          >
+            Reset t₀
+          </button>
+        </div>
+        <div>
+          <div class="flex justify-between mb-1">
+            <label for="slider-escape-rate" class="font-medium text-slate-700">Escape Rate</label>
+            <span id="val-escape-rate" class="font-mono-tech font-semibold text-cyan-700">1.0×</span>
+          </div>
+          <input id="slider-escape-rate" class="accent-cyan" type="range" min="0.2" max="5.0" step="0.1" value="1.0" />
+        </div>
+        <div>
+          <div class="flex justify-between mb-1">
+            <label for="slider-horizon" class="font-medium text-slate-700">Horizon Scale (Lin ↔ Log)</label>
+            <span id="val-horizon" class="font-mono-tech font-semibold text-slate-700">0.55</span>
+          </div>
+          <input id="slider-horizon" class="accent-cyan" type="range" min="0" max="1" step="0.01" value="0.55" />
+        </div>
+      </div>
+
+      <!-- Layer Toggles & View Reset -->
+      <div class="border-t border-slate-200/80 pt-2 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+        <label class="flex items-center gap-1.5 cursor-pointer text-slate-700">
+          <input id="toggle-primary" type="checkbox" checked class="accent-blue-700" />
+          <span>ζ(s)</span>
+        </label>
+        <label class="flex items-center gap-1.5 cursor-pointer text-slate-700">
+          <input id="toggle-attractor" type="checkbox" checked class="accent-cyan-700" />
+          <span>Dual</span>
+        </label>
+        <label class="flex items-center gap-1.5 cursor-pointer text-slate-700">
+          <input id="toggle-bridges" type="checkbox" checked class="accent-orange-600" />
+          <span>Bridges</span>
+        </label>
+        <button
+          id="btn-reset-view"
+          type="button"
+          class="px-2.5 py-1 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-medium cursor-pointer"
+        >
+          Reset View
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom-Left Compact Legend -->
+  <div class="fixed bottom-3 left-3 sm:bottom-4 sm:left-4 z-20 glass-panel rounded-xl px-3 py-1.5 flex flex-wrap items-center gap-x-3.5 gap-y-1 text-[10px] sm:text-[11px] text-slate-600 pointer-events-auto">
+    <div class="flex items-center gap-1.5">
+      <span class="inline-block w-3.5 h-0.5 rounded bg-blue-700"></span>
+      <span>Primary ζ(s)</span>
+    </div>
+    <div class="flex items-center gap-1.5">
+      <span class="inline-block w-3.5 h-0.5 rounded bg-orange-600"></span>
+      <span>90° Lift / Loop model</span>
+    </div>
+    <div class="flex items-center gap-1.5">
+      <span class="inline-block w-3.5 h-0.5 rounded bg-cyan-600"></span>
+      <span>Dual ζ(1−s) &amp; Escape</span>
+    </div>
+    <div class="flex items-center gap-1.5">
+      <span class="inline-block w-3.5 h-0 border-t border-dashed border-orange-500"></span>
+      <span>Fit Bridge</span>
+    </div>
+  </div>
+
+</body></html>
