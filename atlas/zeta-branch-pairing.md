@@ -169,7 +169,7 @@ sufficiently large k, not that the finite displayed k is certified,
 nor that all image gaps or the full Julia set are Cantor sets.
 The finite visualization samples inverse containment, separation and
 forward residuals. A uniform interval certificate for concrete
-parameters and a rigorous dimension estimate are next experiments.
+parameters and a rigorous dimension estimate remain undetermined.
 
 ## Zeta ghost routes and retrieved limb morphology
 
