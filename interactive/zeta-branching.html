@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <title>Zeta branching · the XO₂ kernel as an iterated map · EncapsulatorP</title>
   <meta name="description" content="The zeta_branching kernel run live as an iterated map: turn the branch cut through every layer, follow single orbits to their resting point or cycle, and slide the shift b until ζ's pole meets the real axis.">
   <link rel="icon" href="../assets/favicon-32.png">
@@ -12,6 +12,7 @@
   <script src="zeta-branching-math.js?v=zeta-1" defer></script>
   <script src="zeta-branching-analysis.js?v=branch-pairing-1" defer></script>
   <script src="zeta-branching.js?v=branch-pairing-1" defer></script>
+  <script src="zeta-optional-labs.js?v=1" defer></script>
 </head>
 <body>
 <main class="ix-exhibit zb-exhibit">
@@ -77,6 +78,12 @@
       </details>
     </aside>
   </section>
+  <details class="zb-branch-panel" id="zb-complementary-panel">
+    <summary>Optional 3D experiment · perpendicular continuation, complementary fit and time sweep</summary>
+    <p>Explore the uploaded geometry alongside the iterated map. The lift, saddle loops and coupled ζ(1−s) path are visual constructions, not recovered invariant attractors. Time is swept over a bounded numerical window. This WebGL view loads only when expanded.</p>
+    <p><a href="zeta-complementary-escape.html" target="_top" rel="noopener noreferrer">Open full view ↗</a> · <a href="zeta-natural-folding.html" target="_top" rel="noopener noreferrer">Natural / forbidden fold lab ↗</a> · <a href="../atlas/zeta-natural-folding.html" target="_top" rel="noopener noreferrer">Research note ↗</a></p>
+    <div id="zb-complementary-host"></div>
+  </details>
   <details class="zb-branch-panel" id="zb-branch-panel" open>
     <summary>Branch pairing · hidden points, mirror iterates and inverse Cantor diagnostic</summary>
     <p><a href="zeta-boundary-atlas.html">Open the Bifurcation Boundary Atlas — α continuum, linked gaps and complex ghost limbs</a></p>
