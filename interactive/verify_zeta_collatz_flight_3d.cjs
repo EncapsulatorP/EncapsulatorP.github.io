@@ -91,6 +91,23 @@ for (const theta of [1, 1.3, 1.5, M.LOG2_3]) for (const k of [0, 1, 2, 50, 1000,
 assert.ok(maxQ < 1);       // observed on these laps only; not a theorem
 assert.throws(() => M.word(1.6, 0, 4)); assert.throws(() => M.oddData(4)); assert.throws(() => M.orbit(1));
 
+// 3e. Klein frame: one turn reverses the frame, two turns restore it; (sin v, sin 2v) is the figure-8 bottle.
+for (const U of [0, 0.7, 2.9, 5.5]) for (const [p, q] of [[1, 0], [0.3, -2], [-1.7, 0.4]]) {
+  const k = M.kleinPoint(U, p, q, 7.5, 0.6), turn = M.kleinPoint(U + 2 * Math.PI, -p, -q, 7.5, 0.6), two = M.kleinPoint(U + 4 * Math.PI, p, q, 7.5, 0.6);
+  for (let i = 0; i < 3; i++) { near(k[i], turn[i], 1e-12); near(k[i], two[i], 1e-12); }
+}
+for (const v of [0.4, 1.9, 4.4]) {             // K(u + 2π, v) = K(u, −v): the gluing of the Klein bottle
+  const a = M.kleinPoint(1.1 + 2 * Math.PI, Math.sin(v), Math.sin(2 * v), 3, 1), b = M.kleinPoint(1.1, Math.sin(-v), Math.sin(-2 * v), 3, 1);
+  for (let i = 0; i < 3; i++) near(a[i], b[i], 1e-12);
+}
+// 3f. Heights: bounded, and equal on both sides of every lap seam, so the flight is seamless on the bottle.
+for (const theta of [1, 1.3, 1.5, M.LOG2_3]) for (let k = 0; k < 60; k++) {
+  const a = M.lap(theta, k), b = M.lap(theta, k + 1);
+  assert.equal(a.heights.length, a.values.length);
+  assert.ok(a.heights.every(h => h > -1e-9 && h < 1 + M.LOG2_3));
+  near(a.heights.at(-1), b.heights[0], 1e-9);
+}
+
 // 4. Parent page and lazy panel.
 const parent = read('zeta-branching.html');
 assert.ok(parent.indexOf('id="zb-complementary-panel"') < parent.indexOf('id="zb-flight-panel"'));
@@ -105,7 +122,7 @@ vm.runInNewContext(read('zeta-shared-flight-panel.js'), {
 });
 assert.equal(frames, 0);                                  // nothing is fetched before the panel is near
 observer([{ isIntersecting: true }]);
-assert.equal(frames, 1); assert.equal(host.firstElementChild.src, 'zeta-collatz-flight-3d.html');
+assert.equal(frames, 1); assert.equal(host.firstElementChild.src, 'zeta-collatz-flight-3d.html#klein');
 assert.equal(host.firstElementChild.attrs.sandbox, 'allow-scripts');
 panel.open = false; panel.toggle(); assert.equal(host.firstElementChild, null);
 panel.open = true; panel.toggle(); assert.equal(frames, 2);
@@ -116,7 +133,7 @@ assert.doesNotMatch(child, /https?:\/\//);
 assert.match(child, /Fold \(4a³\+27b²=0\)/); assert.doesNotMatch(child, /Cusp \(4a³/); // discriminant crossings are folds
 assert.match(child, /script-src 'self'/); assert.match(child, /vendor\/three-r146\.min\.js/);
 for (const m of child.matchAll(/class="([^"]+)"/g)) for (const c of m[1].split(/\s+/)) {
-  if (/^(mode-btn|theta-btn|preset-btn|hidden|glass-panel|panel-scroll|font-mono-tech|accent-(teal|orange|amber|crimson))$/.test(c)) continue;
+  if (/^(view-btn|mode-btn|theta-btn|preset-btn|hidden|glass-panel|panel-scroll|font-mono-tech|accent-(teal|orange|amber|crimson))$/.test(c)) continue;
   assert.ok(css.includes('.' + c.replace(/[^\w-]/g, ch => '\\' + ch)), 'missing utility ' + c);
 }
 const noop = () => {};
@@ -128,7 +145,7 @@ class Node {
 }
 const nodes = {};
 for (const [, id] of child.matchAll(/\bid="([^"]+)"/g)) nodes[id] = new Node();
-const groups = { '.mode-btn': ['stop', 'relay', 'never'].map(mode => Object.assign(new Node(), { dataset: { mode } })), '.theta-btn': ['1', '1.5', 'max'].map(theta => Object.assign(new Node(), { dataset: { theta } })), '.preset-btn': ['27', '97'].map(n0 => Object.assign(new Node(), { dataset: { n0 } })) };
+const groups = { '.view-btn': ['line', 'klein'].map(view => Object.assign(new Node(), { dataset: { view } })), '.mode-btn': ['stop', 'relay', 'never'].map(mode => Object.assign(new Node(), { dataset: { mode } })), '.theta-btn': ['1', '1.5', 'max'].map(theta => Object.assign(new Node(), { dataset: { theta } })), '.preset-btn': ['27', '97'].map(n0 => Object.assign(new Node(), { dataset: { n0 } })) };
 const geometries = [];
 const vec = () => ({ set(...v) { v.forEach(x => assert.ok(Number.isFinite(x))); } });
 class Geometry { constructor() { this.attributes = {}; geometries.push(this); } setAttribute(k, v) { this.attributes[k] = v; } setDrawRange(s, n) { this.drawRange = [s, n]; } rotateX() {} }
@@ -169,6 +186,18 @@ nodes['btn-flight-play'].events.click({ target: nodes['btn-flight-play'] }); tic
 const held = nodes['stat-t'].textContent; tick(5); assert.equal(nodes['stat-t'].textContent, held);
 // exact threshold and a lower one
 nodes['slider-q-thresh'].events.input({ target: { value: '0.40' } }); assert.ok(Number(nodes['stat-spike-count'].textContent) > 0);
+// Klein bottle view: every buffer stays finite, laps leave a ghost, and a lap seam does not move the traveller
+nodes['btn-flight-play'].events.click({ target: nodes['btn-flight-play'] });
+groups['.mode-btn'][2].events.click(); groups['.view-btn'][1].events.click();
+assert.match(nodes['view-note'].textContent, /Klein bottle/);
+tick(70 * 3); finite();
+assert.ok(geometries.some(g => g.drawRange && g.drawRange[1] === 360));          // ghost of the previous lap
+assert.ok(Number(nodes['stat-t'].textContent) > 96);
+groups['.view-btn'][0].events.click(); tick(3); finite();
+// the #klein address opens straight on the bottle with the never-stopping flight
+const hashed = { ...win, location: { hash: '#klein' }, events: {}, addEventListener(k, f) { this.events[k] = f; } }; hashed.window = hashed;
+vm.runInNewContext(js, hashed); hashed.events.load();
+assert.match(nodes['stat-lift'].textContent, /^blocks 1–22/); assert.match(nodes['view-note'].textContent, /Klein bottle/);
 // missing renderer shows the fallback
 const bare = { ...win, THREE: undefined, events: {}, addEventListener(k, f) { this.events[k] = f; }, console: { error: noop } }; bare.window = bare;
 vm.runInNewContext(js, bare); bare.events.load(); assert.equal(nodes['webgl-fallback'].hidden, false);

@@ -164,15 +164,30 @@
   function lap(theta, index, blocks) {
     const J = blocks || LAP_BLOCKS, halvings = word(theta, index * J, J), l = lift(halvings);
     let n = Number(l.value);
-    const values = [n];
+    // heights: log₂ of the flight's size against its start, with the drift j(log₂3 − θ) removed.
+    // At block j it is the fractional part of jθ, so it is the same number on both sides of a lap seam.
+    let h = index * J * theta - beattyA(theta, index * J);
+    const values = [n], heights = [h];
     for (const a of halvings) {
-      n = 3 * n + 1; values.push(n);
-      for (let h = 0; h < a; h++) { n /= 2; values.push(n); }
+      n = 3 * n + 1; h += theta; values.push(n); heights.push(h);
+      for (let k = 0; k < a; k++) { n /= 2; h -= 1; values.push(n); heights.push(h); }
     }
     if (!values.every(Number.isSafeInteger) || Math.max(...values) > (SAFE - 1) / 3) throw new RangeError('lap leaves the exact range');
-    return { values, halvings, shadow: l.value, M: l.M, firstBlock: index * J + 1, lastBlock: (index + 1) * J };
+    return { values, heights, halvings, shadow: l.value, M: l.M, firstBlock: index * J + 1, lastBlock: (index + 1) * J };
   }
 
-  const api = { zeta, zetaPair, terms, rad, oddData, spike, orbit, MAX_STEPS, LOG2_3, beattyA, word, inverseMod2k, lift, follows, truncation, stoppingTime, lap, LAP_BLOCKS };
+  // ------------------------------------------------------------------
+  // 5. Figure-8 Klein bottle frame.
+  //    A point (p, q) of the cross-section plane at longitude U sits at
+  //    R = a + s (p cos U/2 − q sin U/2),  (R cos U, s (p sin U/2 + q cos U/2), R sin U).
+  //    One full turn reverses the frame:  K(U + 2π, p, q) = K(U, −p, −q).
+  //    With (p, q) = (sin v, sin 2v) this is the figure-8 immersion of the Klein bottle.
+  // ------------------------------------------------------------------
+  function kleinPoint(U, p, q, a, s) {
+    const c = Math.cos(U / 2), d = Math.sin(U / 2), R = a + s * (p * c - q * d);
+    return [R * Math.cos(U), s * (p * d + q * c), R * Math.sin(U)];
+  }
+
+  const api = { kleinPoint, zeta, zetaPair, terms, rad, oddData, spike, orbit, MAX_STEPS, LOG2_3, beattyA, word, inverseMod2k, lift, follows, truncation, stoppingTime, lap, LAP_BLOCKS };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.NeverStopFlight = api;
 })(typeof self !== 'undefined' ? self : this);

@@ -7,8 +7,8 @@
 <link rel="stylesheet" href="zeta-collatz-flight-3d.css?v=1">
 <script defer src="vendor/three-r146.min.js"></script>
 <script defer src="vendor/OrbitControls-r146.js"></script>
-<script defer src="zeta-collatz-neverstop-math.js?v=1"></script>
-<script defer src="zeta-collatz-flight-3d.js?v=2"></script>
+<script defer src="zeta-collatz-neverstop-math.js?v=2"></script>
+<script defer src="zeta-collatz-flight-3d.js?v=3"></script>
 </head>
 <body>
   <!-- 3D Viewport -->
@@ -255,6 +255,16 @@
           </div>
           <input id="slider-speed" class="accent-amber" type="range" min="0.2" max="4.0" step="0.1" value="1.0" />
         </div>
+      </div>
+
+      <!-- View -->
+      <div class="border-t border-slate-200/80 pt-2.5 flex flex-col gap-1.5">
+        <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-500">View</div>
+        <div class="flex flex-wrap gap-1" role="group" aria-label="View">
+          <button type="button" data-view="line" aria-pressed="true" class="view-btn px-2 py-0.5 rounded bg-amber-600 text-white font-mono-tech text-[10px] font-semibold cursor-pointer">Straight</button>
+          <button type="button" data-view="klein" aria-pressed="false" class="view-btn px-2 py-0.5 rounded bg-white text-amber-900 border border-amber-300 hover:bg-amber-100 font-mono-tech text-[10px] font-semibold cursor-pointer">Klein bottle</button>
+        </div>
+        <p id="view-note" class="text-[10px] text-slate-500 leading-snug">Straight view: t runs along the axis and each lap replaces the last.</p>
       </div>
 
       <!-- Layer Toggles -->
