@@ -35,3 +35,19 @@
 .ix-embedded .zb-lab{margin-top:0}
 @media(max-width:900px){.zb-lab{grid-template-columns:1fr}.zb-stage{height:auto;display:flex;flex-direction:column;background:#fff}.zb-stage::before{content:"";display:block;height:clamp(300px,calc(var(--zb-fit)*.62),560px);flex:none}.zb-layer{inset:0 0 auto 0;height:clamp(300px,calc(var(--zb-fit)*.62),560px)}.zb-caption{position:static;max-width:none;border:0;border-top:1px solid #dfe3f1;border-radius:0;background:#fff;font-size:11.5px;padding:9px 12px}.zb-diagram{flex:0 0 120px}}
 @media(max-width:420px){.zb-modes button{font-size:10.5px;padding:6px 9px}.zb-presets{grid-template-columns:repeat(2,1fr)}}
+
+.zb-analysis-toggle{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--ix-ink);font-weight:650}
+.zb-analysis-toggle input{accent-color:#a65300}
+.zb-legend{display:flex;flex-wrap:wrap;gap:5px 9px;font-size:9.5px;color:var(--ix-muted)}
+.zb-key::before{display:inline-block;content:"";width:12px;border-top:2px solid;margin-right:4px;vertical-align:middle}
+.zb-key.orbit::before{border-color:#284cad}.zb-key.fixed::before{border-color:#a65300}.zb-key.cycle::before{border-color:#8048ac}.zb-key.unstable::before{border-color:#a65300;border-top-style:dashed}
+.zb-branch-panel{margin-top:20px;border:1px solid var(--ix-line);border-radius:14px;background:var(--ix-surface);padding:14px;color:var(--ix-ink)}
+.zb-branch-panel summary{font-weight:700;cursor:pointer}
+.zb-branch-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:14px}
+.zb-branch-grid section{min-width:0;border:1px solid var(--ix-line);border-radius:10px;padding:12px;background:#fff}
+.zb-branch-grid h2{font-size:16px;margin:0 0 5px}.zb-branch-grid p{margin:5px 0 9px;font-size:12px;line-height:1.5}
+.zb-analysis-canvas{display:block;width:100%;height:232px;border:1px solid #dce1ec;border-radius:7px}
+.zb-analysis-button{font:600 12px system-ui,sans-serif;background:#fff7e7;border:1px solid #dbad59;color:#713f04;border-radius:8px;padding:8px;margin-bottom:8px;cursor:pointer}
+.zb-analysis-output{display:block;white-space:pre-wrap;font:11.5px/1.55 ui-monospace,monospace;padding:8px 0;overflow-wrap:anywhere}
+.zb-analysis-note{font-size:11px;color:var(--ix-muted);line-height:1.5}
+@media(max-width:760px){.zb-branch-grid{grid-template-columns:1fr}.zb-analysis-canvas{height:210px}}

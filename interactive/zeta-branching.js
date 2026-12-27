@@ -4,6 +4,7 @@
  */
 (function () {
   'use strict';
+  const A = window.ZetaBranchingAnalysis;
   const M = window.ZetaBranching, lab = document.getElementById('zb-lab');
   if (!M || !lab) return;
   const embedded = window.parent !== window;
@@ -247,9 +248,116 @@ void main() {
   /* ---------- the map on the positive real axis: attractor against the shift b ---------- */
   const diagram = $('zb-diagram'), B_LO = -1.2, B_HI = 2.5;
   let diagramData = null, diagramJob = 0;
+  const analytic = $('zb-analytic'), panel = $('zb-branch-panel');
+  let analytical = null, analyticKey = '', panelKey = '', panelTimer, surfaceKey = '', surfaceData = [];
+  const realParams = () => ({a:0,cut:0,b:state.b,alpha:state.alpha,N:state.N,lam:state.lam});
+  function refreshAnalysis() {
+    if (!A) return;
+    const p = realParams(), key = [p.alpha,p.N,p.lam].join('/');
+    if (key === analyticKey) return;
+    analyticKey=key;
+    analytical={fixed:A.fixedCurves(p), pairs:A.pairCurves(p)};
+  }
+  function segment(c, q, r, project, color, stable, width=1.7) {
+    if(!q||!r||!Number.isFinite(q.b)||!Number.isFinite(r.b)||Math.abs(q.b-r.b)>.18)return;
+    const u=project(q),v=project(r);
+    if(!u.every(Number.isFinite)||!v.every(Number.isFinite))return;
+    c.strokeStyle=color;c.lineWidth=width;c.setLineDash(stable?[]:[3,3]);
+    c.beginPath();c.moveTo(...u);c.lineTo(...v);c.stroke();
+  }
+  function drawBranchLines(c, project, pairs=true) {
+    if(!analytical)return;
+    for(const curve of analytical.fixed)for(let i=1;i<curve.length;i++)
+      segment(c,curve[i-1],curve[i],project,'#a65300',Math.abs(curve[i].mu)<1);
+    if(pairs)for(let i=1;i<analytical.pairs.length;i++){
+      const q=analytical.pairs[i-1],r=analytical.pairs[i];
+      if(!q||!r)continue;
+      for(const side of ['left','right'])segment(c,{b:q.b,...q[side]},{b:r.b,...r[side]},project,'#8048ac',Math.abs(r.mu)<1,1.5);
+    }
+    c.setLineDash([]);
+  }
+  function canvasSetup(id) {
+    const el=$(id), w=el.clientWidth, h=el.clientHeight;
+    if(!w||!h)return null;
+    const ratio=Math.min(window.devicePixelRatio||1,2);
+    if(el.width!==Math.round(w*ratio)||el.height!==Math.round(h*ratio)){el.width=Math.round(w*ratio);el.height=Math.round(h*ratio);}
+    const c=el.getContext('2d');if(!c)return null;
+    c.setTransform(ratio,0,0,ratio,0,0);c.clearRect(0,0,w,h);c.font='10px system-ui';c.fillStyle='#52617a';
+    return {c,w,h};
+  }
+  const logHeight=g=>Math.max(-30,Math.min(Math.log10(Math.max(seriesTop(),1)),g.log/Math.LN10));
+  function logPlot() {
+    const z=canvasSetup('zb-log-branches');if(!z)return;
+    const {c,w,h}=z, X=b=>32+(b-B_LO)/(B_HI-B_LO)*(w-44), max=Math.log10(Math.max(seriesTop(),1)), Y=y=>h-23-(y+30)/(max+30)*(h-35);
+    c.strokeStyle='#dce2ef';c.lineWidth=1;
+    for(const y of [-30,-20,-10,0]){c.beginPath();c.moveTo(32,Y(y));c.lineTo(w-12,Y(y));c.stroke();c.fillText('10^'+y,2,Y(y)+3);}
+    for(const b of [-1.2,0,1,2.5])c.fillText(b.toString(),X(b)-8,h-7);
+    c.save();c.beginPath();c.rect(32,8,w-44,h-31);c.clip();
+    drawBranchLines(c,q=>[X(q.b),Y(logHeight(q))]);
+    c.strokeStyle='#e0457f';c.setLineDash([4,4]);c.beginPath();c.moveTo(X(1),8);c.lineTo(X(1),h-23);c.stroke();
+    c.setLineDash([]);c.strokeStyle='#5860a1';c.beginPath();c.moveTo(X(state.b),8);c.lineTo(X(state.b),h-23);c.stroke();
+    c.restore();
+  }
+  function surfacePlot(p) {
+    const z=canvasSetup('zb-surface');if(!z)return;
+    const {c,w,h}=z,key=[p.N,p.lam].join('/');
+    if(key!==surfaceKey){surfaceKey=key;surfaceData=[];for(let i=0;i<=14;i++){const a=.25+i*1.75/14;surfaceData.push({a,curves:A.fixedCurves({...p,alpha:a},200)});}}
+    const X=(b,a)=>38+(b-B_LO)/(B_HI-B_LO)*(w-110)+(a-.25)/1.75*58;
+    const Y=(g,a)=>h-24-(logHeight(g)+30)/(30+Math.log10(Math.max(seriesTop(),1)))*(h-65)-(a-.25)/1.75*32;
+    c.save();c.beginPath();c.rect(28,6,w-35,h-25);c.clip();
+    for(const slice of [...surfaceData,{a:p.alpha,curves:analytical.fixed}]){
+      const selected=slice.curves===analytical.fixed;
+      for(const curve of slice.curves)for(let i=1;i<curve.length;i++){
+        const q=curve[i-1],r=curve[i];if(q.b<B_LO||q.b>B_HI||r.b<B_LO||r.b>B_HI)continue;
+        segment(c,q,r,g=>[X(g.b,slice.a),Y(g,slice.a)],selected?'#a65300':'#8e9ecb',Math.abs(r.mu)<1,selected?2:0.85);
+      }
+    }
+    c.restore();c.setLineDash([]);c.fillText('b: −1.2',34,h-7);c.fillText('2.5',w-84,h-7);c.fillText('α 2',w-28,h-43);c.fillText('log x',4,12);
+  }
+  function drawCantors(p) {
+    const z=canvasSetup('zb-cantor');if(!z)return;
+    const {c,w,h}=z,res=A.cantors(p,state.depth),out=$('zb-cantor-status');
+    if(!res){c.fillText('Choose 0 ≤ b < 0.95 and a positive pole inside the output range.',8,h/2);out.textContent='No sampled inverse disk for these parameters.';return;}
+    const {pole,radius,k,levels,maxError}=res,scale=Math.min(w,h)*.44/radius;
+    const X=x=>w/2+(x-pole)*scale,Y=y=>h/2-y*scale;
+    c.strokeStyle='#dbe2ef';c.beginPath();c.arc(X(pole),Y(0),radius*scale,0,Math.PI*2);c.stroke();
+    c.beginPath();c.moveTo(8,Y(0));c.lineTo(w-8,Y(0));c.moveTo(X(pole),8);c.lineTo(X(pole),h-8);c.stroke();
+    c.fillStyle='#db5682';c.fillRect(X(pole)-2,Y(0)-2,4,4);
+    for(let d=0;d<levels.length;d++){c.fillStyle=d===levels.length-1?'#a65300':'#8090bc';for(const q of levels[d]){c.beginPath();c.arc(X(q[0]),Y(q[1]),d===0?3:2,0,Math.PI*2);c.fill();}}
+    c.fillStyle='#52617a';c.fillText('local inverse disk · pole at center',8,13);
+    const end=levels[levels.length-1], distinct=new Set(end.map(q=>q.map(v=>v.toPrecision(14)).join(','))).size;
+    out.textContent='k = ±'+k+' · '+end.length+' words at depth '+levels.length+' · '+distinct+' distinct rounded coordinates · worst sampled |F(preimage) − target| = '+maxError.toExponential(2);
+  }
+  function updatePanel() {
+    if(!A||!panel.open)return;
+    refreshAnalysis();
+    const p=realParams(), roots=A.fixedAt(p.b,p);
+    logPlot();surfacePlot(p);drawCantors(p);
+    $('zb-fixed-list').textContent='b = '+p.b.toFixed(3)+' · '+roots.length+' bracketed fixed roots'+(roots.length?'\n'+roots.map(q=>'x = '+(q.x>0?q.x.toExponential(5):'exp('+q.log.toPrecision(6)+')')+' · μ ≈ '+q.mu.toPrecision(4)+' · '+(Math.abs(q.mu)<1?'attracting':'repelling / neutral')).join('\n'):'')+'\nFinite sampling may miss tangent or extremely close roots.';
+    const iter=A.mirrorSequence(.7137,p.b,p,Math.max(2,state.depth+1));
+    $('zb-mirror-links').textContent='n  side  sₙ          R(sₙ)\n'+iter.map((q,i)=>i+'  '+q.side+'     '+q.s.toPrecision(6).padEnd(12)+' '+q.m.toPrecision(6)).join('\n');
+    const delta=.01, rec=A.recovery(p.b,p,delta), cap=A.rightCap(p);
+    $('zb-recovery').textContent='Right-side ceiling: '+cap.toPrecision(6)+'\n'+(p.b>=1?'Lifted recovery at s = 0.99: |z| = '+rec.radius.toPrecision(5)+', lifted arg/π = '+(rec.theta/Math.PI).toPrecision(5)+', G(s) ≈ '+rec.x.toPrecision(5)+' (one step, not an attractor).':'Pole on axis at x = '+(1-p.b)**(1/p.alpha)+'; s→1⁻ gives G→'+A.top(p).toPrecision(5)+'.');
+  }
+  function schedulePanel(force=false) {
+    if(!A||!panel.open)return;
+    const key=[state.alpha,state.b,state.N,state.lam,state.depth].join('/');
+    if(!force&&key===panelKey)return;panelKey=key;
+    clearTimeout(panelTimer);panelTimer=setTimeout(updatePanel,100);
+  }
+  if(A){
+    analytic.addEventListener('change',drawDiagram);
+    panel.addEventListener('toggle',()=>schedulePanel(true));
+    $('zb-hidden-preset').addEventListener('click',()=>{
+      setPlaying(false);Object.assign(state,{alpha:.35,b:1.06,cut:0,N:3,lam:1});
+      syncFields();recomputeOrbit();describe();clearTimeout(diagramTimer);diagramTimer=setTimeout(buildDiagram,60);invalidate();
+    });
+    new ResizeObserver(()=>schedulePanel(true)).observe(panel);
+  }
   const seriesTop = () => { let s = 0, t = 1; for (let n = 0; n < state.N; n++) { t *= state.lam; s += t; } return s; };
   function buildDiagram() {
     const job = ++diagramJob, cols = Math.max(60, Math.round(diagram.clientWidth)), data = new Array(cols), p = { a: 0, alpha: state.alpha, N: state.N, lam: state.lam, cut: 0, b: 0 };
+    refreshAnalysis(); schedulePanel();
     let col = 0;
     (function chunk() {
       if (job !== diagramJob) return;
@@ -270,6 +378,14 @@ void main() {
     const top = seriesTop() * 1.04, X = b => (b - B_LO) / (B_HI - B_LO) * w, Y = x => h - 14 - x / top * (h - 20);
     c.fillStyle = '#284cad';
     if (diagramData) for (let i = 0; i < diagramData.done; i++) { const px = (i + 0.5) / diagramData.cols * w; diagramData.data[i].forEach(x => c.fillRect(px - 0.6, Y(x) - 0.6, 1.3, 1.3)); }
+    if(A && analytical && analytic.checked){
+      c.save();c.beginPath();c.rect(0,0,w,h-14);c.clip();
+      const p=realParams(), cap=A.rightCap(p), lower=A.sum(p.lam/2,p.N);
+      c.fillStyle='#e89a2215';
+      c.fillRect(X(0),Y(lower),X(1)-X(0),Y(cap)-Y(lower));
+      c.fillRect(X(1),Y(seriesTop()),X(B_HI)-X(1),Y(cap)-Y(seriesTop()));
+      drawBranchLines(c,q=>[X(q.b),Y(q.x)]);c.restore();
+    }
     c.setLineDash([4, 3]); c.strokeStyle = '#e0457f'; c.lineWidth = 1.2; c.beginPath(); c.moveTo(X(1), 0); c.lineTo(X(1), h - 12); c.stroke(); c.setLineDash([]);
     c.strokeStyle = '#6c46c4'; c.lineWidth = 2; c.beginPath(); c.moveTo(X(state.b), 0); c.lineTo(X(state.b), h - 12); c.stroke();
     c.font = '600 9.5px ui-monospace,monospace'; c.fillStyle = '#525c74'; c.textBaseline = 'bottom'; c.textAlign = 'left'; c.fillText('b = ' + B_LO, 2, h); c.textAlign = 'right'; c.fillText(String(B_HI), w - 2, h);
@@ -333,6 +449,7 @@ void main() {
     readPull.textContent = verdict.kind === 'wall' ? 'faster than any fixed ratio' : verdict.multiplier === undefined ? '–' : (verdict.multiplier < 1e-12 ? '< 10⁻¹²' : verdict.multiplier.toPrecision(4)) + (verdict.multiplier < 1 ? ' · attracting' : ' · repelling');
     const ps = poles(); readPole.textContent = ps.length ? ps.slice(0, 2).map(p => 'z = ' + cx(p[0], p[1], 4)).join(' ; ') + (ps.length > 2 ? ' ; +' + (ps.length - 2) : '') : 'on another sheet';
     readView.textContent = '×' + (HOME.half / state.half).toPrecision(3) + ' at ' + cx(state.cx, state.cy, 3);
+    schedulePanel();
     const wrapped = ((state.cut % TAU) + TAU) % TAU; sheetNote.hidden = !(wrapped > Math.PI + 1e-9);
   }
 

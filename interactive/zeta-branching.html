@@ -8,9 +8,10 @@
   <meta name="description" content="The zeta_branching kernel run live as an iterated map: turn the branch cut through every layer, follow single orbits to their resting point or cycle, and slide the shift b until ζ's pole meets the real axis.">
   <link rel="icon" href="../assets/favicon-32.png">
   <link rel="stylesheet" href="shared.css?v=fit-1">
-  <link rel="stylesheet" href="zeta-branching.css?v=zeta-1">
+  <link rel="stylesheet" href="zeta-branching.css?v=branch-pairing-1">
   <script src="zeta-branching-math.js?v=zeta-1" defer></script>
-  <script src="zeta-branching.js?v=zeta-1" defer></script>
+  <script src="zeta-branching-analysis.js?v=branch-pairing-1" defer></script>
+  <script src="zeta-branching.js?v=branch-pairing-1" defer></script>
 </head>
 <body>
 <main class="ix-exhibit zb-exhibit">
@@ -56,7 +57,9 @@
       </div>
 
       <div class="zb-diagram"><canvas id="zb-diagram" aria-label="Where orbits on the positive real axis end up, for each shift b. Drag to choose b."></canvas></div>
-      <p class="zb-hint">Real-axis orbits against b. Drag to choose b. At the dashed line, b = 1, ζ’s pole meets the axis.</p>
+      <label class="zb-analysis-toggle"><input type="checkbox" id="zb-analytic" checked> Equation-derived fixed points and two-cycles</label>
+      <div class="zb-legend"><span class="zb-key orbit">Orbit samples</span><span class="zb-key fixed">Fixed</span><span class="zb-key cycle">Two-cycle</span><span class="zb-key unstable">Repelling (dashed)</span></div>
+      <p class="zb-hint">Real-axis orbits against b. Drag to choose b. At the dashed line, b = 1, ζ’s pole meets the axis. Light orange marks analytically excluded real-image bands.</p>
       <p class="zb-hint zb-sheet" id="zb-sheet" hidden>The cut has swept past the positive axis, so the plane now uses the next sheet there. This diagram stays on the first sheet.</p>
 
       <dl class="zb-readouts">
@@ -74,6 +77,38 @@
       </details>
     </aside>
   </section>
+  <details class="zb-branch-panel" id="zb-branch-panel" open>
+    <summary>Branch pairing · hidden points, mirror iterates and inverse Cantor diagnostic</summary>
+    <div class="zb-branch-grid">
+      <section>
+        <h2>Hidden fixed points</h2>
+        <p>The equation b = s − G(s)<sup>α</sup> includes repelling roots and roots missed by the orbit seed. The log-scale view separates tiny branches (clipped below 10⁻³⁰).</p>
+        <button type="button" class="zb-analysis-button" id="zb-hidden-preset">Bistability: α = 0.35, b = 1.06</button>
+        <canvas id="zb-log-branches" class="zb-analysis-canvas" role="img" aria-label="Log-scale equation-derived fixed point curves including repelling segments"></canvas>
+        <output id="zb-fixed-list" class="zb-analysis-output" aria-live="polite"></output>
+      </section>
+      <section>
+        <h2>Overlapping α slices</h2>
+        <p>Equation-derived fixed-point surface sampled in α; horizontal shift, exponent, and log-height. Orange is the selected α.</p>
+        <canvas id="zb-surface" class="zb-analysis-canvas" role="img" aria-label="Projected fixed-point surface over b and alpha on logarithmic height"></canvas>
+        <p class="zb-analysis-note">Curves are parameterized, not fitted. The projection may overlap; it does not assert a surface topology or completeness of sampled folds. Default N = 3, λ = 1: numerical cusp candidate α ≈ 0.420649, b ≈ 1.104836.</p>
+      </section>
+      <section>
+        <h2>Forward links and pole mirror</h2>
+        <p>s → b + G(s)<sup>α</sup>. Reflecting with R(s) = 2 − s gives a conjugate iteration R∘T∘R, not a symmetry of ζ. L/R labels indicate the pole side. The two-cycle level pairing itself is an involution.</p>
+        <output id="zb-mirror-links" class="zb-analysis-output"></output>
+        <output id="zb-recovery" class="zb-analysis-output"></output>
+      </section>
+      <section>
+        <h2>Complex inverse branches</h2>
+        <p>Two inverse branches near the positive pole preimage, using ζ(s) = Log(λ/r − 1) ± 2πki. Compositions form a finite binary preimage tree. The depth slider controls the word length.</p>
+        <canvas id="zb-cantor" class="zb-analysis-canvas" role="img" aria-label="Finite complex preimage tree near the pole"></canvas>
+        <output id="zb-cantor-status" class="zb-analysis-output"></output>
+        <p class="zb-analysis-note">Sampled containment and forward residual checks, not an interval certificate. Deep words can coalesce at machine precision. The existence argument is separate from this rendering.</p>
+      </section>
+    </div>
+    <p class="zb-analysis-note"><a href="../atlas/zeta-branch-pairing.md">Branch-pairing derivation and evidence boundaries</a> · <a href="../proofs/zeta-branch-pairing/BranchPairing.lean">Lean source (algebraic core)</a></p>
+  </details>
   <noscript><p>The plane and the diagram need JavaScript. The rule and the notes below remain readable.</p></noscript>
 
   <details class="ix-notes" open><summary>The rule, what is exact &amp; sources</summary>
@@ -81,8 +116,8 @@
     <ul>
       <li><strong>The kernel.</strong> This is <code>xo2_kernel</code> and <code>xo2_recursion</code> from the repository, with its defaults a = 0, b = 1.25, α = ½, N = 3, λ = 1. The power uses the repository’s rule for the cut: the phase jumps on the ray arg(z − a) = cut + π, drawn dashed. Turning the cut by 2π at α = ½ carries every point from the sheet +√z to the sheet −√z.</li>
       <li><strong>Checked against the repository.</strong> The double-precision port matches the Python kernel (mpmath) on 61 × 61 grids for seven parameter sets at depths 1, 2 and 4, to a relative difference below 10⁻⁶ everywhere except the two grid points that sit exactly on ζ’s pole. Where the Python code overflows to NaN, this page uses the limit of r instead: 0 when Re ζ → +∞, λ when Re ζ → −∞.</li>
-      <li><strong>Orbits.</strong> Tap a point and its orbit is computed for 240 steps in double precision. With the repository defaults, all 6,561 starting points of an 81 × 81 grid over the square shown came to rest at the same point, z* = 0.08548, with pull |f′(z*)| = 0.486: each step keeps just under half of the remaining distance. So the depth pictures are the transient of one global contraction, and “Last step” shows it: its bands approach the level curves of the linearizing (Kœnigs) coordinate of z*.</li>
-      <li><strong>The pole as a wall.</strong> ζ has its pole at s = 1, which in the z plane sits where (z − a)<sup>α</sup> = 1 − b (the crossed ring). On the positive real axis, f is real and stays between 0 and λ + … + λ<sup>N</sup>, so the axis carries a one-dimensional map of its own. For b &gt; 1 the pole is off the axis and the diagram shows one resting point. At b = 1 the pole arrives at z = 0; for b &lt; 1 it sits on the axis at x = (1 − b)<sup>1/α</sup>, where f jumps from its top value to 0, and the single point gives way to cycles: period 2 near b = 0.3, period 3 near b = 0.7, longer ones in between.</li>
+      <li><strong>Orbits.</strong> Tap a point and its orbit is computed for 240 steps in double precision. With the repository defaults, all 6,561 starting points of an 81 × 81 grid over the square shown came to rest at the same point, z* = 0.08548, with pull |f′(z*)| = 0.486: each step keeps just under half of the remaining distance. This finite grid is consistent with a common attractor, not a proof of global contraction, and “Last step” shows it: its bands approach the level curves of the linearizing (Kœnigs) coordinate of z*.</li>
+      <li><strong>The pole as a wall.</strong> ζ has its pole at s = 1, which in the z plane sits where (z − a)<sup>α</sup> = 1 − b (the crossed ring). On the positive real axis, f is real and stays between 0 and λ + … + λ<sup>N</sup>, so the axis carries a one-dimensional map of its own. For b &gt; 1 the pole is off the positive axis; the original orbit diagram shows the attractor reached by its one seed, not all fixed points. For small α the equation-derived curves reveal additional branches. At b = 1 the pole arrives at z = 0; for b &lt; 1 it sits on the axis at x = (1 − b)<sup>1/α</sup>, where f jumps from its top value to 0, and crossing cycles can occur: period 2 near b = 0.3, period 3 near b = 0.7, longer ones in between.</li>
       <li><strong>Precision of the picture.</strong> The plane is drawn on the graphics card in single precision with an Euler–Maclaurin sum for ζ (20 to 384 terms, growing with |s|) and the functional equation for Re s &lt; 0. Pale lavender marks pixels whose orbit asks for ζ beyond |s| = 768, outside what that sum resolves; tapped orbits there are still computed in double precision. It agrees with the double-precision picture to the eye at the scales offered here; deep zooms near the cut and the pole are the first places where single precision shows. Readouts never use the graphics card.</li>
       <li><strong>Still open.</strong> The grid result is a finite computation. A proof that every starting point reaches z* at the default parameters, and a description of the cycle windows for b &lt; 1, are the natural next treasures.</li>
     </ul>
