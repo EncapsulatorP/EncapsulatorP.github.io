@@ -1,8 +1,8 @@
 # Global real critical exponent of the default zeta kernel
 
 **Evidence:** analytical proof with directed-decimal interval arithmetic on a
-compact domain, exact rational tail inequalities. Lean reduction source is
-conditional and has no kernel attestation. The theorem is for real s>1,
+compact domain, exact rational tail inequalities. The conditional Lean reduction
+compiled in [pinned CI](https://github.com/EncapsulatorP/EncapsulatorP.github.io/actions/runs/52098209662); its analytic certificate hypotheses are not yet kernel-verified. The theorem is for real s>1,
 a=0, N=3, λ=1 only. It does not classify complex-sheet attractors.
 
 Let z=ζ(s), r=(1+exp z)⁻¹, G=r+r²+r³, u=log G, L=−u,
@@ -145,4 +145,6 @@ property, proves its uniqueness and reduces its existence and enclosure
 to an explicit GlobalCertificate (including analytic tails, monotonicity
 and the local box). The interval proof supplies independent evidence for
 those obligations; **it has not constructed GlobalCertificate inside Lean**.
-No unconditional kernel theorem or priority claim is made.
+The CI build and fresh Lean check passed with only propext, Classical.choice
+and Quot.sound; no sorryAx. No unconditional analytic kernel theorem or priority
+claim is made.
