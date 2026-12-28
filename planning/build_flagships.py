@@ -21,7 +21,7 @@ FIELDS = ("id", "title", "status", "statusLine", "result", "tested", "baseline",
           "reproduce", "reproduceIn", "repositories", "href", "source")
 
 
-COUNT_WORDS = {4: "Four", 5: "Five", 6: "Six", 7: "Seven", 8: "Eight"}
+COUNT_WORDS = {3: "Three", 4: "Four", 5: "Five", 6: "Six", 7: "Seven", 8: "Eight"}
 
 
 def require(ok, message):

@@ -16,7 +16,6 @@ const rooms = [
     ['collatz', 'Collatz', '#collatz'],
     ['towers', 'Towers', '#towers'],
     ['cabinet', 'Curious Cabinet', '#cabinet'],
-    ['recaman', 'Recamán', 'recaman/'],
     ['interactive', 'Interactive exhibits', 'interactive/'],
     ['research-films', 'Zeta and Catalan', '#research-films'],
     ['xo2-atlantis', 'XO₂ Atlantis', '#xo2-atlantis'],

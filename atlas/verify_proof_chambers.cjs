@@ -126,7 +126,7 @@ function hub() {
     const picker=mount.querySelector('select'), chips=mount.querySelectorAll('.is-chip');
     assert.deepEqual(picker.children.slice(0,-1).map(o=>o.value),order);
     assert.equal(picker.children.at(-1).label,'Legacy interactives');
-    assert.equal(picker.children.at(-1).children.length,11);
+    assert.equal(picker.children.at(-1).children.length,5);
     assert.ok(!picker.children.at(-1).children.some(o=>o.value===name));
     assert.equal(chips.length,order.length);
     assert.equal(chips[order.indexOf(name)].getAttribute('aria-selected'),'true');

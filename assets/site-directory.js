@@ -15,7 +15,7 @@
   ]);
   const titles = new Map([
     ['/', 'Home'], ['/treasures/', 'Treasures · exact results and flagships'], ['/proofs/', 'Proofs · every written proof'], ['/map/', 'Site map'], ['/atlas/README.html', 'Complete atlas reader'],
-    ['/interactive/', 'Interactive exhibits'], ['/recaman/', 'Recamán explorer'],
+    ['/interactive/', 'Interactive exhibits'],
     ['/treasure-hunt/', 'Proof Board'], ['/treasure-hunt/quest/', 'Flying cubic quest'], ['/treasure-hunt/swallow-duels/', 'The swallow duels'],
     ['/evidence/', 'Evidence index'],
     ['/atlas/proofs/alternating-towers.html', 'Alternating real towers · Picard iteration']
