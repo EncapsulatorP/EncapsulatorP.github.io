@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-26",
+  "asOf": "2026-12-28",
   "purpose": "One record per flagship project. The homepage strip and the organization README table are generated from this file by planning/build_flagships.py. Repository purposes, ranks and routes stay in roadmap.json; atlas statements stay in atlas/catalog.json. This file only adds the status line, tested range, baseline and reproduction command for the flagships.",
   "labels": {
     "proved": "Proved",
@@ -65,61 +65,6 @@
       "atlasEntries": [],
       "href": "atlas/collatz-mahler.html",
       "source": "https://github.com/EncapsulatorP/EncapsulatorP.github.io/blob/main/atlas/CollatzMahler.lean"
-    },
-    {
-      "id": "recaman",
-      "title": "Recamán: how the early holes are missed",
-      "status": "computed",
-      "statusLine": "Computed · 10,000,000 steps",
-      "result": "All 103 catalogue values at or below 10,000,000 are traced through the exact recurrence: 23 were offered as an addition and bypassed by a legal subtraction, 80 were never offered on either branch. The process bit is almost alternating, with same-bit phase slips at rate 0.001084.",
-      "tested": "10,000,000 steps. The Θ₃ wheel and the baseline predict alike on this run (|Δq| = 0.000011), so the phase slips are the live signal.",
-      "baseline": "198 adjacent non-catalogue values for the mechanism trace, and chronological holdouts for the predictors.",
-      "reproduce": "python scripts/analyze_hole_mechanisms.py --check",
-      "reproduceIn": "recaman",
-      "scope": "Whether any catalogued value stays unvisited forever is open; the catalogue is Benjamin Chaffin's published list.",
-      "repositories": [
-        "recaman"
-      ],
-      "atlasEntries": [],
-      "href": "#recaman",
-      "source": "https://github.com/EncapsulatorP/recaman/blob/main/wiki/Findings.md"
-    },
-    {
-      "id": "prime-tower-diagnostics",
-      "title": "Prime-tower diagnostics: p-adic heights at prime indices",
-      "status": "computed",
-      "statusLine": "Computed · N = 50,000, 5,108 prime indices",
-      "result": "For A_n = (6n)!/((3n)!(n!)³), the p-adic heights taken at prime indices have mean cross-base correlation 0.1164, against 0.0923 ± 0.0057 for uniform controls and 0.0949 ± 0.0044 for residue-matched controls.",
-      "tested": "N = 50,000 after a warm-up of 100, 300 resamples per control. Monte Carlo p = 0.0033, the smallest value 300 resamples can give.",
-      "baseline": "Uniformly drawn index sets and index sets matched on residue class.",
-      "reproduce": "python3 scripts/prime_index_dependence_test.py",
-      "reproduceIn": "prime-tower-diagnostics",
-      "repositories": [
-        "prime-tower-diagnostics"
-      ],
-      "atlasEntries": [],
-      "href": "https://github.com/EncapsulatorP/prime-tower-diagnostics#readme",
-      "source": "https://github.com/EncapsulatorP/prime-tower-diagnostics/blob/main/results.md"
-    },
-    {
-      "id": "goldbach-diagnostics",
-      "title": "Goldbach diagnostics: exact counts against a calibrated model",
-      "status": "computed",
-      "statusLine": "Computed · every even N up to 100,000",
-      "result": "Exact unordered Goldbach pair counts by integer number-theoretic transform, tested against brute force on small ranges. Against the calibrated Hardy–Littlewood model the normalized residual has mean −0.038 and standard deviation 1.01.",
-      "tested": "Even N ≤ 100,000. The residual still drifts with log N (slope about −0.129) and its class means across N mod 30 are spread by about 1.12.",
-      "baseline": "Reciprocal-log density convolution times the singular-series factor, with a two-parameter correction h·exp(α + β/log N).",
-      "reproduce": "python -m unittest discover -s tests -v && python scripts/shattering_mirrors.py --max-n 100000",
-      "reproduceIn": "goldbach_busy_collatz",
-      "scope": "The Goldbach conjecture itself is open.",
-      "repositories": [
-        "goldbach_busy_collatz"
-      ],
-      "atlasEntries": [
-        "goldbach-power-two-spine"
-      ],
-      "href": "#goldbach",
-      "source": "https://github.com/EncapsulatorP/goldbach_busy_collatz/blob/main/RESULTS.md"
     }
   ]
 }

@@ -21,7 +21,7 @@ EXCLUDE_FILES = {"404.html", "paper-atlas-preview.html", "reading-room-preview.h
 HOME_ROOMS = [
     ("Pirates in Motion", "#home", "Collatz and Mahler degrees, mixed power towers, five-cell symmetry, Recamán rank and the Dinner sphere"),
     ("Zeta and Catalan", "#research-films", "Zeta branching, Catalan and the interactive exhibits"),
-    ("Project results", "#flagships", "Reproducible checks for towers, Goldbach, prime indices and Recamán"),
+    ("Project results", "#flagships", "Alternating towers, mixed power towers and Collatz degree laws"),
     ("Research notes", "#research-notes", "Coordinate primer, identities, asymptotics and kernels"),
     ("XO₂ Atlantis", "#xo2-atlantis", "XO2, Goldbach, Catalan and zeta"),
     ("Open questions", "#research-paths", "Counterexamples and finite experiments"),

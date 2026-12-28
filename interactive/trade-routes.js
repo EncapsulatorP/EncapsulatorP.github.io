@@ -29,7 +29,7 @@ const PORTS = [
   { id: 'fermat', name: 'Fermat surface', lr: 'fold', bt: 'fold', word: 'each edge folded onto itself', from: [['riemann-hypersphere.html', '15 · Riemann sphere'], ['../atlas/entries/fermat-paths.html', 'Atlas · Fermat paths']] },
   { id: 'torus', name: 'Torus', lr: 'straight', bt: 'straight', word: 'both pairs straight', from: [['twin-torus.html', 'Twin primes on a torus'], ['goldbach-involutions.html', 'Goldbach involutions']] },
   { id: 'klein', name: 'Klein bottle (figure-8)', lr: 'flip', bt: 'straight', word: 'one pair flipped, one straight', from: [['goldbach-involutions.html', 'Goldbach involutions'], ['logistic.html', 'Logistic swallows']] },
-  { id: 'mobius', name: 'Möbius band', lr: 'flip', bt: 'free', word: 'one pair flipped, one free', from: [['recaman-obstructions.html', 'Recamán holes & Möbius'], ['riemann-hypersphere.html', '15 · Möbius ribbons']] },
+  { id: 'mobius', name: 'Möbius band', lr: 'flip', bt: 'free', word: 'one pair flipped, one free', from: [['riemann-hypersphere.html', '15 · Möbius ribbons']] },
   { id: 'drum', name: 'Drum', lr: 'straight', bt: 'free', word: 'one pair straight, one free', from: [['riemann-hypersphere.html', '15 · Parity drum']] },
   { id: 'top', name: 'Spinning top', lr: 'straight', bt: 'pinch', word: 'one pair straight, two edges pinched', from: [['riemann-hypersphere.html', '15 · Spinning top']] },
   { id: 'dinner', name: 'Collatz dinner top', lr: 'straight', bt: 'pinch', word: 'one pair straight, two edges pinched', from: [['banquet-after-conquest.html', '16 · Dinner on a spinning top'], ['riemann-hypersphere.html', '15 · Spinning top']] },
