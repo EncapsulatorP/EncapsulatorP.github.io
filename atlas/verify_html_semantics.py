@@ -1189,7 +1189,8 @@ class Verifier:
             ("Evidence", ("evidence/index.html", "")),
         ]
         home_routes = [
-            *routes[:5],
+            *routes[:4],
+            ("Atlas", ("atlas/README.html", "")),
             ("Grassmannian Moonshine", ("atlas/grassmannian-moonshine.html", "")),
             *routes[5:],
         ]

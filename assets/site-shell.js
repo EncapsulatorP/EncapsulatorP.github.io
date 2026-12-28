@@ -4,7 +4,7 @@ const sections = [
   ['treasures', 'Treasures', 'treasures/'],
   ['interactive', 'Interactive', 'interactive/'],
   ['proofs', 'Proofs', 'proofs/'],
-  ['atlas', 'Atlas', '#atlas'],
+  ['atlas', 'Atlas', 'atlas/README.html'],
   ['map', 'Map', 'map/'],
   ['evidence', 'Evidence', 'evidence/']
 ];
@@ -23,7 +23,9 @@ const rooms = [
     ['research-paths', 'Open questions', '#research-paths']
   ]],
   ['Read and follow the work', [
+    ['atlas-orbit', 'Atlas orbit', '#atlas'],
     ['atlas-contents', 'Atlas contents', 'atlas/README.html#contents'],
+    ['treasure-hunt', 'Treasure Hunt', 'treasure-hunt/'],
     ['buried-chat-stories', 'Pirate Chest', '#pirate-chest'],
     ['paper-table', 'Paper workbench', '#paper-table'],
     ['lemmas', 'Hibernating Lemmas', '#lemmas'],
@@ -39,8 +41,7 @@ function currentLocation(root) {
   const path = location.pathname.slice(root.pathname.length).replace(/index\.html$/, '');
   if (path === 'map/' || path === 'evidence/') return { page: path.slice(0, -1) };
   if (path === 'treasures/' || path === 'proofs/') return { page: path.slice(0, -1) };
-  // The quest and the duels are treasures to play; every written proof belongs to Proofs.
-  if (path.startsWith('treasure-hunt/')) return { page: path === 'treasure-hunt/' ? 'proofs' : 'treasures' };
+  if (path.startsWith('treasure-hunt/')) return { room: 'treasure-hunt' };
   if (/^atlas\/(proofs\/|proof-review-board|treasure-hunt-guide|dyadic-classification|collatz-mahler)/.test(path)) return { page: 'proofs' };
   if (path.startsWith('planning/')) return { room: 'pirates-plan' };
   if (path.startsWith('atlas/')) return { page: 'atlas' };
@@ -52,7 +53,8 @@ function currentLocation(root) {
     return { page: 'atlas', room: fragment === 'paper-atlas' ? 'paper-table' : fragment };
   }
   const active = document.querySelector('main > .page.on')?.dataset.page;
-  if (!active || active === 'home' || active === 'atlas') return { page: active || 'home' };
+  if (active === 'atlas') return { room: 'atlas-orbit' };
+  if (!active || active === 'home') return { page: 'home' };
   if (active === 'home-proofs') return { page: 'proofs' };
   if (active === 'exact-results' || active === 'flagships') return { page: 'treasures' };
   return { room: active };
@@ -158,7 +160,7 @@ export async function mountSiteShell(assets) {
     links.setAttribute('aria-label', 'Footer');
     for (const [label, path] of [
       ['Home', './'], ['Treasures', 'treasures/'], ['Interactive', 'interactive/'],
-      ['Proofs', 'proofs/'], ['Atlas', '#atlas'], ['Reading edition', 'atlas/README.html'],
+      ['Proofs', 'proofs/'], ['Atlas', 'atlas/README.html'], ['Treasure Hunt', 'treasure-hunt/'],
       ['Evidence', 'evidence/'], ['Site map', 'map/']
     ]) {
       const a = document.createElement('a');

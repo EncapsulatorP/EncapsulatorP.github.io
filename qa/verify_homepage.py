@@ -2,13 +2,15 @@
 import json
 import re
 import sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import parse_qs, urljoin, urlsplit
+from urllib.robotparser import RobotFileParser
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from assets.build_site_index import home_twelve
-from assets.build_sitemap import HOME_ROOMS
+from assets.build_sitemap import BASE, HOME_ROOMS, collect, indexable
 from atlas.verify_html_semantics import Document
 
 source = (ROOT / "index.html").read_text(encoding="utf-8")
@@ -34,7 +36,27 @@ for topic in ("banquet-after-conquest", "riemann-hypersphere"):
 shell = (ROOT / "assets/site-shell.js").read_text(encoding="utf-8")
 assert not re.search(r"math[ -]films", source + shell + str(HOME_ROOMS), re.I)
 links = [a.attrs["href"] for a in home.find(tag="a", attr="href")]
-assert links[0] == "interactive/" and "proofs/" in links
+# The first screen needs ordinary links even if the shared header and router never run.
+routes = {
+    "Atlas": "atlas/README.html",
+    "Proofs": "proofs/",
+    "Interactive Tools": "interactive/",
+    "Treasure Hunt": "treasure-hunt/",
+}
+hero = home.find(tag="header", attr="class", value="hero voyage")[0]
+nav, = hero.find(tag="nav", attr="class", value="voyage-routes")
+assert [a.find(tag="b")[0].text() for a in nav.find(tag="a")] == list(routes)
+assert links[:4] == [a.attrs["href"] for a in nav.find(tag="a")] == list(routes.values())
+assert "['atlas', 'Atlas', 'atlas/README.html']" in shell and "'#atlas'" in shell
+assert str(len(json.loads((ROOT / "atlas/catalog.json").read_text())["entries"])) in nav.text()
+for route in ["", *routes.values()]:
+    page = ROOT / route
+    if page.is_dir():
+        page /= "index.html"
+    raw = page.read_text(encoding="utf-8")
+    assert indexable(raw, BASE + route), route
+    canonical, = Document(raw).root.find(tag="link", attr="rel", value="canonical")
+    assert canonical.attrs["href"] == BASE + route, route
 assert {"interactive/?topic=riemann-hypersphere", "#goldbach", "#towers", "#tr-collatz-flight", "#site-map"} <= set(links)
 # Keep the published comparison tied to the same depth and bit settings as the calculator.
 degrees = home.find(tag="table", attr="class", value="voyage-degrees")[0]
@@ -95,4 +117,24 @@ for href in links + [h for _, h, _ in HOME_ROOMS]:
             assert len(page.find(attr="id", value=target.fragment)) == 1, href
         for topic in parse_qs(target.query).get("topic", []):
             assert f"id: '{topic}'" in registry and (ROOT / "interactive" / (topic + ".html")).is_file(), href
-print("Homepage, navigation, search rooms and exact-results source passed.")
+# One public URL per listing, with a crawlable path Home -> Map -> page.
+robots = RobotFileParser()
+robots.parse((ROOT / "robots.txt").read_text().splitlines())
+assert BASE + "sitemap.xml" in robots.site_maps()
+urls = [n.text for n in ET.parse(ROOT / "sitemap.xml").findall("{*}url/{*}loc")]
+assert len(urls) == len(set(urls)), "Duplicate sitemap entry"
+assert set(urls) == {BASE + path for path, _ in collect()} == {urljoin(BASE, p) for p in data["titles"]}
+assert {BASE, *(BASE + p for p in routes.values())} <= set(urls)
+assert all(robots.can_fetch("Googlebot", url) for url in urls)
+assert not indexable('<META content="follow, noindex" name="ROBOTS">', BASE)
+assert not indexable('<meta http-equiv="Refresh" content="0;url=elsewhere">', BASE)
+assert not indexable('<link href="/elsewhere" rel="canonical">', BASE)
+assert all(p not in data["titles"] for p in (
+    "/atlas/grassmannian-15/study.html", "/atlas/grassmannian-15/Grassmannian-15.html",
+    "/atlas/logistic-collapse-vanishing.html", "/interactive/recaman.html"))
+assert doc.find(tag="a", attr="href", value="map/")
+directory = Document((ROOT / "map/index.html").read_text()).root
+listing, = directory.find(attr="data-directory-groups")
+published = [urljoin(BASE + "map/", link.attrs["href"]) for link in listing.find(tag="a")]
+assert sorted(published) == sorted(urls), "Regenerate the HTML and XML maps together"
+print(f"Homepage, four entry links, room navigation and {len(urls)} sitemap destinations passed.")

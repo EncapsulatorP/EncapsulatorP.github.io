@@ -56,3 +56,16 @@
 @media(max-width:700px){.is-space{padding-top:10px}.is-signature{white-space:normal}.is-overview{grid-template-columns:1fr;gap:2px}}
 .site-shell-ready .is-standalone-body .is-space,.is-standalone-body .is-space{padding-block-start:12px!important}
 .page[data-page="interactive"]>.sec{padding-top:8px!important}
+
+/* Keep direct exhibit links usable even before the topic picker loads. */
+.is-directory {
+  max-width: 1120px;
+  margin: 0 auto 24px;
+  padding: 14px var(--site-gutter, 20px);
+  color: var(--atlas-ink, #18243a);
+  font: 15px/1.5 system-ui, sans-serif;
+}
+.is-directory summary { color: var(--atlas-accent, #284cad); font-size: 15px; cursor: pointer; }
+.is-directory ul { padding-inline-start: 20px; columns: 2 290px; }
+.is-directory li { break-inside: avoid; }
+.is-directory a { display: inline-block; padding-block: 8px; color: var(--atlas-accent, #284cad); }

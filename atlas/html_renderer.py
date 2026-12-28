@@ -567,10 +567,16 @@ def render_document(source: Path, output: Path, *, status: str | None = None,
         contents_html = (f'<details class="reader-contents" data-reader-reveal><summary>Contents · {len(pages)} sections</summary>'
                          f'<ol>{toc}</ol></details>')
         reader_top = "\n".join((toolbar, fallback, contents_html, "</header>"))
+    # Keep both reading copies and their anchors, but give Google one proof URL.
+    canonical = output.relative_to(ROOT).as_posix()
+    if document in FORWARDS:
+        canonical = (output.parent / FORWARDS[document]).relative_to(ROOT).as_posix()
+    elif canonical == "atlas/logistic-collapse-vanishing.html":
+        canonical = "atlas/proofs/logistic-collapse-vanishing.html"
     output.write_text(f'''<!doctype html>
 <html lang="en"><head>{forward_head(document)}<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="{esc(description)}">
-<meta name="color-scheme" content="light"><link rel="canonical" href="https://encapsulatorp.com/{esc(output.relative_to(ROOT).as_posix())}">
+<meta name="color-scheme" content="light"><link rel="canonical" href="https://encapsulatorp.com/{esc(canonical)}">
 <title>{html.escape(data['title'])} · EncapsulatorP</title>
 {prepaint}
 <link rel="stylesheet" href="{esc(css)}"><link rel="stylesheet" href="{esc(reveal_css)}">

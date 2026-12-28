@@ -1,21 +1,26 @@
-"""Build sitemap.xml and assets/site-titles.json (real page titles + home rooms for /map/).
+"""Build sitemap.xml, assets/site-titles.json and the HTML links on /map/.
 
 Run from the repository root:  python3 assets/build_sitemap.py
 Redirect stubs, QA pages, previews and 404 are left out of both maps.
 """
 from __future__ import annotations
 
-import datetime as dt
 import html
+import json
 import pathlib
 import re
+from html.parser import HTMLParser
+from urllib.parse import urljoin
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASE = "https://encapsulatorp.com/"
-TODAY = dt.date.today().isoformat()
 
 EXCLUDE_PREFIX = ("qa/", ".git/", "node_modules/")
-EXCLUDE_FILES = {"404.html", "paper-atlas-preview.html", "reading-room-preview.html"}
+EXCLUDE_FILES = {
+    "404.html", "paper-atlas-preview.html", "reading-room-preview.html",
+    # Lab template and offline export. Its published page is /atlas/grassmannian-15/.
+    "atlas/grassmannian-15/study.html", "atlas/grassmannian-15/Grassmannian-15.html",
+}
 
 # Rooms that live on the home page as hash routes.
 HOME_ROOMS = [
@@ -41,7 +46,7 @@ HOME_ROOMS = [
 ]
 
 GROUPS = [
-    ("Main routes", lambda r: r.count("/") <= 1 and not r.startswith("atlas/")),
+    ("Main routes", lambda r: "/" not in r.rstrip("/")),
     ("Interactive exhibits", lambda r: r.startswith("interactive/")),
     ("Atlas · written proofs", lambda r: r.startswith("atlas/proofs/")),
     ("Atlas · entries", lambda r: r.startswith("atlas/entries/")),
@@ -52,8 +57,32 @@ GROUPS = [
 ]
 
 
-def is_redirect(text: str) -> bool:
-    return 'http-equiv="refresh"' in text or bool(re.search(r"<body>\s*<p>\s*<a[^>]*>[^<]*</a>\s*</p>\s*<script>location\.replace", text))
+class PageHead(HTMLParser):
+    """Read directives regardless of attribute order, spacing or capitalization."""
+    def __init__(self):
+        super().__init__()
+        self.skip = False
+        self.canonical = None
+
+    def handle_starttag(self, tag, attrs):
+        values = {key: value or "" for key, value in attrs}
+        if tag == "meta":
+            if values.get("http-equiv", "").lower() == "refresh":
+                self.skip = True
+            if values.get("name", "").lower() in {"robots", "googlebot"}:
+                directives = re.split(r"[,\s]+", values.get("content", "").lower())
+                if {"none", "noindex"}.intersection(directives):
+                    self.skip = True
+        if tag == "link" and "canonical" in values.get("rel", "").lower().split():
+            self.canonical = values.get("href")
+
+
+def indexable(text: str, url: str) -> bool:
+    head = PageHead()
+    head.feed(re.split(r"</head>|<body\b", text, 1, re.I)[0])
+    if head.skip or (head.canonical and urljoin(url, head.canonical) != url):
+        return False
+    return not re.search(r"<body>\s*<p>\s*<a[^>]*>[^<]*</a>\s*</p>\s*<script>location\.replace", text)
 
 
 def title_of(text: str, fallback: str) -> str:
@@ -63,7 +92,7 @@ def title_of(text: str, fallback: str) -> str:
 
 
 def url_of(rel: str) -> str:
-    return rel[: -len("index.html")] if rel.endswith("index.html") else rel
+    return rel[: -len("index.html")] if pathlib.PurePosixPath(rel).name == "index.html" else rel
 
 
 def collect():
@@ -73,10 +102,27 @@ def collect():
         if rel in EXCLUDE_FILES or rel.startswith(EXCLUDE_PREFIX) or "/vendor/" in rel:
             continue
         text = p.read_text(errors="ignore")
-        if is_redirect(text) or 'name="robots" content="noindex"' in text:
+        if not indexable(text, BASE + url_of(rel)):
             continue
         pages.append((url_of(rel), title_of(text, rel)))
     return pages
+
+
+def write_html_map(data):
+    """Provide the full directory before search JS runs, including on a failed fetch."""
+    path = ROOT / "map" / "index.html"
+    start, end = "<!-- begin generated links -->", "<!-- end generated links -->"
+    before, remainder = path.read_text(encoding="utf-8").split(start)
+    _, after = remainder.split(end)
+    lines = []
+    for group, paths in data["groups"].items():
+        lines.append(f'<section class="site-directory-group"><h3>{html.escape(group)}</h3><ul>')
+        for route in paths:
+            title = html.escape(data["titles"][route])
+            lines.append(f'  <li><a href="..{html.escape(route)}">{title}</a></li>')
+        lines.append('</ul></section>')
+    path.write_text(before + start + "\n      " + "\n      ".join(lines) + "\n      " + end + after,
+                    encoding="utf-8")
 
 
 def build():
@@ -88,7 +134,6 @@ def build():
                 grouped[name].append((url, title))
                 break
 
-    import json
     data = {
         "titles": {"/" + u: t for u, t in pages},
         "rooms": [{"title": t, "path": "/" + h, "note": d} for t, h, d in HOME_ROOMS],
@@ -96,12 +141,12 @@ def build():
     }
     data["titles"]["/"] = "Home"
     (ROOT / "assets" / "site-titles.json").write_text(json.dumps(data, ensure_ascii=False, indent=1))
-    total = len(pages) + len(HOME_ROOMS)
+    write_html_map(data)
 
-    prio = lambda u: "1.0" if u == "" else "0.9" if u.count("/") == 1 and u.endswith("/") else "0.6" if u.startswith(("interactive/", "atlas/proofs/")) else "0.5"
-    urls = [("", "1.0")] + [(u, prio(u)) for u, _ in pages if u != ""]
+    # No reliable per-page edit dates are recorded. Never use the build date for lastmod.
+    urls = sorted({url for url, _ in pages})
     xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    xml += [f"  <url><loc>{BASE}{u}</loc><lastmod>{TODAY}</lastmod><priority>{p}</priority></url>" for u, p in urls]
+    xml += [f"  <url><loc>{html.escape(BASE + url)}</loc></url>" for url in urls]
     xml.append("</urlset>\n")
     (ROOT / "sitemap.xml").write_text("\n".join(xml))
     print(f"titles: {len(pages)} pages + {len(HOME_ROOMS)} rooms, sitemap.xml: {len(urls)} urls")
