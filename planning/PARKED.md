@@ -8,7 +8,12 @@ interactive views are added while it is parked.
 - Three flagship results in `planning/flagships.json`: alternating towers (proved),
   mixed towers (checked in Lean), Collatz in two norms (checked in Lean).
 - 139 HTML pages, 32 interactive views, 99 sitemap URLs.
-- Page measurement on every page through one file, `assets/site-analytics.js`.
+- Page measurement through one file, `assets/site-analytics.js`, on 98 pages:
+  home, treasures, proofs, atlas, map, evidence and the Interactive hub.
+- Not measured: 29 pages whose own Content Security Policy blocks outside scripts
+  (28 standalone interactive and deduction pages, and
+  `treasure-hunt/swallow-duels/`). They carry no tag. Opening an exhibit through
+  the Interactive hub is still counted on the hub page.
 
 ## The one activity allowed while parked
 
@@ -23,7 +28,9 @@ A reply from outside on that note. Without one, the site stays parked.
 
 Read the page views per section collected since parking, and the reply (or none)
 to the note. Sections with visitors or an outside response are kept in the menu;
-the others are unlinked, with their files kept in the repository.
+the others are unlinked, with their files kept in the repository. The 29
+unmeasured pages are not judged on page views: no data for them is not the same
+as no visitors.
 
 ## Baseline for the review
 
