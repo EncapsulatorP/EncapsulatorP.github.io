@@ -130,7 +130,7 @@ function hub() {
     assert.ok(!picker.children.at(-1).children.some(o=>o.value===name));
     assert.equal(chips.length,order.length);
     assert.equal(chips[order.indexOf(name)].getAttribute('aria-selected'),'true');
-    assert.equal(mount.querySelector('.is-count').textContent,'2 / 10');
+    assert.equal(mount.querySelector('.is-count').textContent,(order.indexOf(name)+1)+' / '+order.length);
     const frame=mount.querySelector('iframe');
     assert.equal(new URL(frame.src).pathname,'/interactive/proof-chambers.html');
     assert.match(frame.getAttribute('sandbox'),/allow-downloads/);
@@ -145,7 +145,8 @@ function hub() {
     next.click();assert.equal(picker.value,'thirty-six-officers');
     chips[0].handlers.keydown[0]({key:'End',preventDefault(){}});
     assert.equal(picker.value,'rg-lattice-hopf');
-    next.click();assert.equal(picker.value,'carry-drift');
+    next.click();assert.equal(picker.value,order[0]);
+    assert.doesNotMatch(mount.querySelector('iframe').getAttribute('sandbox'),/allow-downloads/);
     prev.click();assert.equal(picker.value,'rg-lattice-hopf');
   }
   console.log('PASS hub, home and fallback order, newest-first tabs, two deep links, legacy separation, frame loading and downloads');

@@ -245,17 +245,8 @@
     "requestPolicy": "No runtime network calls; exhibit CSP connect-src none.",
     "originalSourcePolicy": "Only original topic scripts are published as text; the remote scaffold is retained in the supplied uploads, not executed here."
   },
-  "publicViews": 22,
+  "publicViews": 21,
   "additionalViews": [
-    {
-      "topic": "pirates-grand-prix",
-      "route": "pirates-grand-prix.html",
-      "authors": "Zolton · GPT / Codex",
-      "evidenceClass": "Exact return criterion · finite replay · experimental coupling",
-      "source": "../proofs/recaman-returns/RecamanReturns.lean",
-      "reference": "https://link.springer.com/article/10.1007/s00283-023-10266-6",
-      "verification": "python3 proofs/recaman-returns/verify.py --full"
-    },
     {
       "topic": "proof-chambers",
       "route": "proof-chambers.html",
