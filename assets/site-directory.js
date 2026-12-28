@@ -15,8 +15,8 @@
   ]);
   const titles = new Map([
     ['/', 'Home'], ['/treasures/', 'Treasures · exact results and flagships'], ['/proofs/', 'Proofs · every written proof'], ['/map/', 'Site map'], ['/atlas/README.html', 'Complete atlas reader'],
-    ['/interactive/', 'Interactive exhibits'],
-    ['/treasure-hunt/', 'Proof Board'], ['/treasure-hunt/quest/', 'Flying cubic quest'], ['/treasure-hunt/swallow-duels/', 'The swallow duels'],
+    ['/interactive/', 'Interactive Tools · experiments'],
+    ['/treasure-hunt/', 'Treasure Hunt · quests and proof board'], ['/treasure-hunt/quest/', 'Flying cubic quest'], ['/treasure-hunt/swallow-duels/', 'The swallow duels'],
     ['/evidence/', 'Evidence index'],
     ['/atlas/proofs/alternating-towers.html', 'Alternating real towers · Picard iteration']
   ]);
@@ -134,6 +134,7 @@
     })
     .then(() => {
       if (!routes.length) throw new Error('Sitemap has no routes');
+      query.closest('label').hidden = false;
       addFilter('all', 'All');
       for (const [key, label] of labels) {
         if (routes.some(route => route.group === key)) addFilter(key, label);
@@ -150,9 +151,10 @@
     })
     .catch(() => {
       count.textContent = 'Search is unavailable.';
+      if (groups.querySelector('a')) return; // Keep the published HTML map.
       const link = document.createElement('a');
-      link.href = new URL('sitemap.xml', siteRoot);
-      link.textContent = 'Open the XML sitemap';
+      link.href = new URL('map/', siteRoot);
+      link.textContent = 'Browse all pages';
       groups.replaceChildren(link);
     });
 })();

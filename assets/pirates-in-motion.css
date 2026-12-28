@@ -38,10 +38,10 @@ body:has([data-page="home"].on) { background: #fff; }
   letter-spacing: .09em;
   text-transform: uppercase;
   text-decoration: none;
-  min-height: 40px;
+  min-height: 30px;
 }
 #main-content .voyage h1 {
-  margin: 6px 0 24px;
+  margin: 6px 0 18px;
   color: var(--ink);
   font: 700 clamp(46px, 6.05vw, 74px)/1.04 var(--atlas-serif);
   letter-spacing: -.058em;
@@ -51,6 +51,50 @@ body:has([data-page="home"].on) { background: #fff; }
   font-weight: 400;
   white-space: nowrap;
   background: none;
+}
+.voyage-routes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(12px, 2vw, 26px);
+  margin-bottom: 24px;
+}
+.voyage-routes a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 72px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--rule);
+  color: var(--blue);
+  font: 600 17px/1.35 var(--atlas-sans);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.voyage-routes a:nth-child(-n+2) { border-top: 1px solid var(--rule); }
+.voyage-routes a:nth-child(even) { color: #6039ae; }
+.voyage-routes svg {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.voyage-routes small {
+  display: block;
+  margin-top: 2px;
+  font: 400 14px/1.4 var(--atlas-sans);
+  color: var(--soft);
+}
+.voyage-routes a:is(:hover, :focus-visible) { background: var(--paper); }
+@media (max-width: 500px), (min-width: 791px) and (max-width: 960px) {
+  .voyage-routes a { font-size: 15px; flex-direction: column; align-items: flex-start; gap: 4px; }
+  .voyage-routes small { font-size: 13px; }
+  .voyage-routes svg { width: 25px; height: 25px; }
+}
+@media (max-width: 360px) {
+  .voyage-routes a { font-size: 14px; }
+  .voyage-routes small { font-size: 12px; }
 }
 .voyage-intro h2, .voyage-row h2, .research-note h3 {
   font: 600 clamp(25px, 2.25vw, 29px)/1.15 var(--atlas-serif);
@@ -127,7 +171,7 @@ body:has([data-page="home"].on) { background: #fff; }
 }
 .voyage-row button[hidden] { display: none; }
 .voyage-row :is(a,button):hover, .research-note > a:hover, .voyage-shelves li a:hover,
-.voyage-actions a:not(.voyage-start):hover, .banquet-preview:hover b, #main-content .voyage-label:hover {
+.voyage-actions a:not(.voyage-start):hover, .banquet-preview:hover b, .voyage-routes a:hover b {
   text-decoration: underline;
   text-underline-offset: .22em;
 }
@@ -247,6 +291,15 @@ body:has([data-page="home"].on) { background: #fff; }
   .voyage-shelves ul { gap: 0 10px; }
   .voyage-actions a { font-size: 13px; }
   .banquet-preview { width: min(100%, 268px); }
+}
+
+/* Keep all four choices in view on a phone turned sideways. */
+@media (max-height: 460px) and (min-width: 480px) {
+  #main-content .voyage.hero { padding-block-start: 10px; }
+  #main-content .voyage-label, .voyage-routes small { display: none; }
+  #main-content .voyage h1 { font-size: 34px; margin: 0 0 8px; }
+  .voyage-routes a { flex-direction: row; align-items: center; gap: 7px; min-height: 50px; font-size: 14px; }
+  .voyage-routes svg { width: 23px; height: 23px; }
 }
 
 /* Preserve the shared styles for the existing rooms. */

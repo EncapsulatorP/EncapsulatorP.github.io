@@ -98,7 +98,7 @@ function proofs() {
 function hub() {
   const name='proof-chambers', html=read('interactive/index.html');
   const order=['carry-drift',name,'thirty-six-officers','trade-routes','banquet-after-conquest','riemann-hypersphere','riemann-optative','zeta-branching','logistic','rg-lattice-hopf'];
-  const fallback=html.split('<noscript>')[1].split('<details>')[0];
+  const fallback=html.split('<details class="is-ledger is-directory">')[1].split('<details>')[0];
   assert.deepEqual([...fallback.matchAll(/href="([a-z-]+)\.html"/g)].map(m=>m[1]),order);
   for(const route of ['/interactive/?topic='+name,'/index.html#interactive?topic='+name]) {
     const {doc,root,win}=makeDom();
