@@ -87,12 +87,6 @@ def build_proofs() -> str:
              "modulo 2 and 4 determine those modulo every power of two. Two more bits add exactly 2<sup>r</sup>.",
              '<p class="sx-more"><a href="../atlas/collatz-mahler.html">Calculator: 3n + 1, 3n − 1 and 5n + 1</a> · '
              '<a href="../atlas/CollatzMahler.lean">Lean source</a></p>'),
-        card("Standalone Lean 4.19.0, Std only · 27 theorems on the standard axioms · prefix facts computed outside Lean", "lean",
-             "Recamán returns from frozen prefixes", "../interactive/pirates-grand-prix.html",
-             "For a positive target h and a cutoff N ≥ h, any later visit to h is equivalent to a successful ordinary descent or a "
-             "stride-three test starting at N or at a later phase reversal. The five first visits of the Grand Prix follow from one prefix certificate.",
-             '<p class="sx-more"><a href="../proofs/recaman-returns/RecamanReturns.lean">Lean source</a> · '
-             '<a href="../proofs/recaman-returns/README.md">How to rerun it</a></p>'),
         card("Lean 4 with Mathlib · no sorry, no custom axioms · built in pinned CI", "lean",
              "Zeta branch pairing: the algebraic core", "../atlas/zeta-branch-pairing.md",
              "For the step s ↦ b + T(s): two-cycles are exactly the solutions of the pairing identity, in both directions, with the fixed-parameter "
@@ -239,8 +233,6 @@ LEAN_TREASURES = [
          "The criterion, the two-sided width bound and the sharp threshold compile in Lean 4.24.0."),
         ("Collatz in two norms", "../atlas/dyadic-classification.html", "Newton degrees on dyadic classes", "D₍b+2₎ = D₍b₎ + 2ʳ",
          "The degrees modulo 2 and 4 determine those modulo every power of two."),
-        ("Recamán", "../interactive/pirates-grand-prix.html", "Returns from frozen prefixes", "later visit ⇔ descent or stride-three test",
-         "Standalone Lean 4.19.0; the prefix facts are computed outside Lean."),
         ("Zeta branching", "../atlas/zeta-branch-pairing.md", "Branch pairing, the algebraic core", "two-cycle ⇔ pairing identity",
          "Both directions, with the reflection conjugacy; no sorry and no custom axioms."),
     ]
