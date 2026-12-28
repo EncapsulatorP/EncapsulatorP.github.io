@@ -45,8 +45,9 @@
         const goldbachPairs = []; // { p, q, type: 'double-twin' | 'single-twin' | 'standard' }
         const twinPairs = [];     // { p, p2, isDoubleTwin, hasGoldbach }
 
-        // All twin prime pairs (p, p+2) strictly inside [3, 2N - 3]
-        for (let p = 3; p <= twoN - 5; p += 2) {
+        // All twin prime pairs (p, p+2) below 2N. The last admissible pair ends at 2N - 1,
+        // whose mirror is 1 (neither prime nor composite), so it can never be a double twin.
+        for (let p = 3; p + 2 < twoN; p += 2) {
           if (isPrime[p] && isPrime[p + 2]) {
             const q1 = twoN - p;
             const q2 = twoN - (p + 2);
