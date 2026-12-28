@@ -40,20 +40,11 @@
       boundary: 'The identities and the count law are exact and classical. The stream tables are measurements with a fixed seed and nominal standard errors. The return depth of the multinomial tower is measured, with no closed form claimed.',
       roomHref: new URL('../atlas/entries/padic-drift.html', base).href, roomLabel: 'Atlas entry: Listen to the carries',
       sourceHref: new URL('carry-drift-math.js', base).href, sourceLabel: 'Arithmetic source ↗'
-    },
-    {
-      id: 'pirates-grand-prix', number: '21', author: 'Zolton · GPT / Codex',
-      title: 'Pirates Grand Prix — The Recamán Challenge', glyph: '3n + 2h',
-      label: 'Exact return criterion · finite replay',
-      summary: 'Follow five missing numbers through their first visits. Then use the four gaps between arrivals to set the links in a 44-lap Hamiltonian experiment.',
-      boundary: 'Lean proves the return rule and derives the five visits from zero. The large checks use compiled Lean. The five-site experiment uses the gaps and has no effect on the sequence.',
-      roomHref: new URL('recaman-ghost-limbs.html', base).href, roomLabel: 'Recamán · Ghost limbs',
-      sourceHref: 'https://github.com/EncapsulatorP/recaman/tree/791b303f72d16a8465de590d81cf2e8a2fede916/lean', sourceLabel: 'Full Lean project ↗'
     }
   ];
   const topicsById = new Map(topics.map(topic => [topic.id, topic]));
   const topicsByNumber = new Map(topics.map(topic => [topic.number, topic]));
-  const featured = ['21', '20', '19', '18', '17', '16', '15', '15b', '9', '8', '1'].map(number => topicsByNumber.get(number));
+  const featured = ['20', '19', '18', '17', '16', '15', '15b', '9', '8', '1'].map(number => topicsByNumber.get(number));
   const legacyTopics = topics.filter(topic => !featured.includes(topic));
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
   function requestedTopic() {
@@ -136,7 +127,6 @@
     ledger.append(el('p', '', 'Goldbach involutions is Neon’s laboratory, with the gluing corrected and pattern checks added by Claude, on a concept by Zolton.'));
     ledger.append(el('p', '', 'View 19, Proof chambers, opens with Arakelov arithmetic. Its source notes link the arithmetic Chow formulas to Bruinier, Burgos Gil and Kühn and the other three chambers to their atlas proofs.'));
     ledger.append(el('p', '', 'View 20, the Carry drift lab, is Zolton’s p-adic packet construction built with Claude. The matched controls, the tower link and the height landscape follow an outline from Grok. Its identities are classical and credited on the page.'));
-    ledger.append(el('p', '', 'View 21, Pirates Grand Prix, is a Recamán challenge by Zolton and GPT / Codex. It pairs a reproducible integer replay with an experimental five-site Hamiltonian.'));
     const ledgerLinks = el('div', 'is-links'), notes = el('a', '', 'Adaptation notes ↗'), manifest = el('a', '', 'Complete source inventory ↗'), deductions = el('a', '', 'Riemann hypersphere: deductions & checks ↗'), periodThree = el('a', '', 'Period-three window (original view) ↗');
     notes.href = new URL('../atlas/gemini-interactive-notes.md', base).href; manifest.href = new URL('sources.json', base).href; periodThree.href = new URL('logistic-period-three.html', base).href; deductions.href = new URL('riemann-hypersphere-deductions.html', base).href; ledgerLinks.append(notes, manifest, deductions, periodThree); ledger.append(ledgerLinks);
     const related = el('p', 'is-links is-related'), duels = el('a', '', 'The swallow duels · Treasure Hunt ↗');
@@ -176,7 +166,7 @@
       const exhibit = el('iframe', 'is-frame');
       exhibit.title = (selected.author || 'Gemini') + ' · ' + selected.title;
       const sandbox = 'allow-scripts allow-same-origin allow-top-navigation-by-user-activation';
-      exhibit.setAttribute('sandbox', (chambers || selected.id === 'pirates-grand-prix') ? sandbox + ' allow-downloads' : sandbox);
+      exhibit.setAttribute('sandbox', chambers ? sandbox + ' allow-downloads' : sandbox);
       exhibit.style.display = 'none';
       exhibit.src = source.href;
       exhibit.addEventListener('load', () => {
