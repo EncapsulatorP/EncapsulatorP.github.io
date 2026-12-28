@@ -15,6 +15,9 @@ import pathlib
 import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+import sys
+sys.path.insert(0, str(ROOT / "tools"))
+import link_markdown  # noqa: E402
 esc = html.escape
 
 MENU = [("Home", "../"), ("Treasures", "../treasures/"), ("Interactive", "../interactive/"),
@@ -208,7 +211,7 @@ PRIME_FORMS = [
     ("Ω layers", "e3", "A pair forgets its order, until the curvature", "Ω²·ln p·ln q · κ = Ω²·ln p·ln q·(ln q − ln p)",
      "Two layers have the same multiplier in either order, and 5 → 7 sits at 1.0074, just past one. The orders differ by κ in curvature, which a small drive turns into a second harmonic."),
     ("Light loop", "e6", "A loop that rests on W(g)/g", "x ↦ e^(−g·x) · slope −W(g) · settles ⇔ g ≤ e",
-     "The feedback loop has one rest level, W(g)/g, and reaches it exactly up to g = e. At g = 1 the rest level is Ω and each pass shrinks the error by the factor Ω."),
+     "The feedback loop has one rest level, W(g)/g, and reaches it exactly up to g = e. At g = 1 the rest level is Ω and each pass shrinks a small error by a factor that tends to Ω."),
     ("Mirror knot", "d2", "The knot’s slope is 3 − 2r", "ξ ↦ rξ − eξ³ · 4r³ − 27r − 27 = (r − 3)(2r + 3)²",
      "The mirror levels ±√((r − 1)/e) attract exactly for 1 < r ≤ 2, whatever e is, and the knot stays in its box exactly up to r = 3."),
     ("Units of c", "a5", "42 for the inch, 154 for the nautical mile", "ord₁₂₇(10) = 42 · ord₄₆₃(10) = 154",
@@ -286,6 +289,7 @@ def main() -> None:
     for slug, text in (("proofs", build_proofs()), ("treasures", build_treasures())):
         out = ROOT / slug / "index.html"
         out.parent.mkdir(exist_ok=True)
+        text, _ = link_markdown.rewrite(f"{slug}/index.html", text)  # .md is served raw; link GitHub's rendered view
         out.write_text(text, encoding="utf-8")
         print(f"{slug}/index.html: {len(text):,} characters")
 

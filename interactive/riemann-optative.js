@@ -17,12 +17,14 @@ function repunitIdentities() {
   const rows = [];
   for (let k = 2; k <= 6; k++) rows.push({ family: 'Base 3 tower', rule: '3·R(k−1, 3) + 1 = R(k, 3)', seed: repunit(3, k - 1), steps: 'C', result: collatzOdd(repunit(3, k - 1)), target: repunit(3, k), label: `R(${k}, 3)` });
   for (let m = 1; m <= 5; m++) rows.push({ family: 'Base 4 collapse', rule: '3·R(m, 4) + 1 = 4^m', seed: repunit(4, m), steps: 'C', result: collatzOdd(repunit(4, m)), target: 4n ** BigInt(m), label: `4^${m}` });
-  for (let m = 1; m <= 5; m++) rows.push({ family: 'Mersenne in one step', rule: '3·(2·R(m, 4)) + 1 = R(2m+1, 2)', seed: 2n * repunit(4, m), steps: 'C', result: collatzOdd(2n * repunit(4, m)), target: repunit(2, 2 * m + 1), label: `R(${2 * m + 1}, 2)` });
+  for (let m = 1; m <= 5; m++) rows.push({ family: 'Mersenne by one affine step', rule: '3·(2·R(m, 4)) + 1 = R(2m+1, 2)', seed: 2n * repunit(4, m), steps: 'C', result: collatzOdd(2n * repunit(4, m)), target: repunit(2, 2 * m + 1), label: `R(${2 * m + 1}, 2)` });
   for (const m of [1, 2, 3]) for (const j of [1, 2, 3]) { const R = repunit(2, 2 * j + 1), x = (4n ** BigInt(m) * R - 1n) / 3n, s = syracuse(x);
     rows.push({ family: 'Odd seed to Mersenne', rule: 'T((4^m·R(2j+1, 2) − 1)/3) = R(2j+1, 2)', seed: x, steps: `T, v = ${s.v}`, result: s.value, target: R, label: `R(${2 * j + 1}, 2)`, odd: x % 2n === 1n, v: s.v, expectV: 2 * m }); }
-  for (let m = 1; m <= 4; m++) { const k = 3 * m + 1, n = 10n * (10n ** BigInt(3 * m) - 1n) / 27n; rows.push({ family: 'Decimal in one step', rule: '3·(10(10^(3m) − 1)/27) + 1 = R(3m+1, 10)', seed: n, steps: 'C', result: collatzOdd(n), target: repunit(10, k), label: `R(${k}, 10)` }); }
+  for (let m = 1; m <= 4; m++) { const k = 3 * m + 1, n = 10n * (10n ** BigInt(3 * m) - 1n) / 27n; rows.push({ family: 'Decimal by one affine step', rule: '3·(10(10^(3m) − 1)/27) + 1 = R(3m+1, 10)', seed: n, steps: 'C', result: collatzOdd(n), target: repunit(10, k), label: `R(${k}, 10)` }); }
   for (const k of [4, 13, 22]) { const R = repunit(10, k), x0 = (8n * R - 5n) / 9n, a = syracuse(x0), b = syracuse(a.value);
     rows.push({ family: 'Decimal in two Syracuse steps', rule: 'T²((8·R(k, 10) − 5)/9) = R(k, 10), k ≡ 4 (mod 9)', seed: x0, steps: `T, T (v = ${a.v}, ${b.v})`, result: b.value, target: R, label: `R(${k}, 10)`, odd: x0 % 2n === 1n, word: [a.v, b.v] }); }
+  // A is the affine map n ↦ 3n + 1. It is the Collatz odd step C only on an odd seed; an even seed is halved instead.
+  for (const r of rows) if (r.steps === 'C' && r.seed % 2n === 0n) { r.steps = 'A · seed even'; r.affineOnly = true; }
   return rows;
 }
 // 3n + 1 = R(k, b) has a solution exactly when b^k = b (mod 3(b - 1)); the least such k >= 2 for a base.

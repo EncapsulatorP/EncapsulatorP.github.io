@@ -52,7 +52,7 @@
   }
   /* The triple of one packet. `at` and `length` select a window of `digits`.
    * Returns {zero:true} for the zero packet. delta is Infinity only when the
-   * unit is exactly +1 or -1 written out in full (U = 1 inside a window). */
+   * unit is exactly 1; a unit that agrees with its lift past the cached digits gets its exact depth. */
   function packet(digits, p, at = 0, length = digits.length - at) {
     let j = 0;
     while (j < length && digits[at + j] === 0) j++;
@@ -67,7 +67,16 @@
       if (u !== lift[k]) break;
       k++;
     }
-    return { zero: false, r: j, label, delta: k === DEPTH ? Infinity : k, unitLength: length - j };
+    let delta = k;
+    if (k === DEPTH) {
+      // The cache holds DEPTH digits of the lift. Past it, read the depth off the unit itself:
+      // v_p(U^(p-1) - 1) for odd p, v_2(U - 1) or v_2(U + 1) for p = 2. Only U = 1 never parts.
+      const bp = BigInt(p), U = valueOf(digits.slice(at + j, at + length), p);
+      let gap = p === 2 ? (label === 1 ? U - 1n : U + 1n) : U ** BigInt(p - 1) - 1n;
+      if (gap === 0n) delta = Infinity;
+      else { delta = 0; while (gap % bp === 0n) { gap /= bp; delta++; } }
+    }
+    return { zero: false, r: j, label, delta, unitLength: length - j };
   }
   function unitDigits(digits, p) {
     let j = 0; while (j < digits.length && digits[j] === 0) j++;

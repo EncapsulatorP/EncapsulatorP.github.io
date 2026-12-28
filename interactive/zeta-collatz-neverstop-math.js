@@ -114,7 +114,25 @@
   //    back below its start. Exactly one 2-adic integer follows a given word.
   // ------------------------------------------------------------------
   const LOG2_3 = Math.log2(3);
-  function beattyA(theta, j) { return Math.floor(j * theta); }
+  /* Exact floors. A decimal slope such as 1.4 is read as the rational it was typed as,
+     since Math.floor(45 * 1.4) is 62 while ⌊45·7/5⌋ = 63. The critical slope uses log₂3
+     to 160 binary places and refuses any index where that precision cannot decide the floor. */
+  const FIX = 160n, LOG2_3_FIX = 2316425289912052156459349012948135070413798762147n, DEN = 1000000000n;
+  function slopeParts(theta, j) {               // jθ as [integer part, fraction in [0, 1)]
+    if (!Number.isSafeInteger(j) || j < 0) throw new RangeError('block index must be a non-negative safe integer');
+    const J = BigInt(j);
+    if (theta === LOG2_3) {
+      const lo = J * LOG2_3_FIX, hi = lo + J, one = 1n << FIX;
+      if (lo >> FIX !== hi >> FIX) throw new RangeError('index too close to an integer multiple for 160-bit log₂3');
+      return [Number(lo >> FIX), Number((lo & (one - 1n)) >> (FIX - 53n)) / 2 ** 53];
+    }
+    const num = Math.round(theta * 1e9);
+    if (Math.abs(theta - num / 1e9) > 1e-12) throw new RangeError('slope must be log₂3 or a decimal with at most nine places');
+    const prod = J * BigInt(num);
+    return [Number(prod / DEN), Number(prod % DEN) / 1e9];
+  }
+  function beattyA(theta, j) { return slopeParts(theta, j)[0]; }
+  function phase(theta, j) { return slopeParts(theta, j)[1]; }
   function word(theta, from, count) {
     if (!(theta >= 1 && theta <= LOG2_3)) throw new RangeError('slope must lie in [1, log2 3]');
     const out = [];
@@ -164,9 +182,11 @@
   function lap(theta, index, blocks) {
     const J = blocks || LAP_BLOCKS, halvings = word(theta, index * J, J), l = lift(halvings);
     let n = Number(l.value);
-    // heights: log₂ of the flight's size against its start, with the drift j(log₂3 − θ) removed.
-    // At block j it is the fractional part of jθ, so it is the same number on both sides of a lap seam.
-    let h = index * J * theta - beattyA(theta, index * J);
+    // heights: the phase of the halving schedule. At block j it is the fractional part of jθ, so it is
+    // the same number on both sides of a lap seam. It is not the log of the integers shown: the
+    // drift-adjusted log height of a lap is this phase minus the lap's starting phase, plus
+    // Σ log₂(1 + 1/(3n)) over its odd steps (below 5·10⁻⁶ bits for every 22-block lap).
+    let h = phase(theta, index * J);
     const values = [n], heights = [h];
     for (const a of halvings) {
       n = 3 * n + 1; h += theta; values.push(n); heights.push(h);
@@ -188,6 +208,6 @@
     return [R * Math.cos(U), s * (p * d + q * c), R * Math.sin(U)];
   }
 
-  const api = { kleinPoint, zeta, zetaPair, terms, rad, oddData, spike, orbit, MAX_STEPS, LOG2_3, beattyA, word, inverseMod2k, lift, follows, truncation, stoppingTime, lap, LAP_BLOCKS };
+  const api = { kleinPoint, zeta, zetaPair, terms, rad, oddData, spike, orbit, MAX_STEPS, LOG2_3, beattyA, phase, word, inverseMod2k, lift, follows, truncation, stoppingTime, lap, LAP_BLOCKS };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.NeverStopFlight = api;
 })(typeof self !== 'undefined' ? self : this);
