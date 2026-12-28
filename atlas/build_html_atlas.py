@@ -80,7 +80,7 @@ def shell(title, description, content, config, depth=1, canonical="README.html",
 <script src="{prefix}assets/pq-wordmark.js?v=violet-unify-1" defer></script>
 <script src="{prefix}assets/atlas-reveal.js?v=reading-3" defer></script>
 <script src="{prefix}assets/atlas-reader-init.js?v=reading-2" defer></script>
-</head>
+<script async src="/assets/site-analytics.js"></script></head>
 <body data-reader-status="{esc(config.get('status', 'collection'))}">
 <a class="reader-skip" data-reader-chrome href="#reader-content">Skip to the document</a>
 <header class="reader-header">

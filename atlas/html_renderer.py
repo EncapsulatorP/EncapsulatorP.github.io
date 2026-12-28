@@ -575,7 +575,7 @@ def render_document(source: Path, output: Path, *, status: str | None = None,
 {prepaint}
 <link rel="stylesheet" href="{esc(css)}"><link rel="stylesheet" href="{esc(reveal_css)}">
 <script src="{esc(wordmark_js)}?v=violet-unify-1" defer></script>
-</head><body class="atlas-reader" data-reader-status="{esc(status)}">
+<script async src="/assets/site-analytics.js"></script></head><body class="atlas-reader" data-reader-status="{esc(status)}">
 <a class="reader-skip" data-reader-chrome href="#reader-content">Skip to the complete text</a>
 <div class="reader-shell"><header class="reader-header">
 <a class="reader-brand" data-reader-chrome href="{esc(site_href(HOME, output))}"><img src="{esc(config['logoSrc'])}" alt="EncapsulatorP" width="64" height="64"></a>

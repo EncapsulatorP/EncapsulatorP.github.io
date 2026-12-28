@@ -269,7 +269,7 @@ def convert(raw, output, assets, *, repository="local", source_path="document.pd
     hydrate = """(function(){var n=document.getElementById('reader-config');var c=JSON.parse(n.textContent);c.logoSrc=document.getElementById(c.logoDomId).src;c.gifBlocks.forEach(function(b){if(b.imageDomId)b.image=document.getElementById(b.imageDomId).src});n.textContent=JSON.stringify(c).replace(/</g,'\\\\u003c');}());"""
     scripts = "\n".join(assets[name].replace("</script", "<\\/script") for name in ("atlas-gif.js", "atlas-reveal.js?v=unify-1"))
     markup = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>{esc(title)} · complete reading edition</title>
-<style>{PENDING_CSS}</style><script>{BOOT}</script><style id="reader-styles">{assets['atlas-reader.css']}\n{assets['atlas-reveal.css']}\n{EXTRA_CSS}</style></head>
+<style>{PENDING_CSS}</style><script>{BOOT}</script><style id="reader-styles">{assets['atlas-reader.css']}\n{assets['atlas-reveal.css']}\n{EXTRA_CSS}</style><script async src="/assets/site-analytics.js"></script></head>
 <body data-reader-status="{esc(status)}"><div class="reader-shell"><header class="import-header">
 <div class="import-brand" data-reader-chrome><img id="reader-logo" src="{logo}" width="56" height="56" alt="EncapsulatorP logo"><span>ENCAPSULATORP · READING ROOM</span></div>
 <p class="import-status" data-reader-chrome>{esc(LABELS[status])} · {len(doc)} complete pages</p><h1 class="import-title" data-reader-reveal>{esc(title)}</h1><p class="import-scope" data-reader-reveal>{esc(scope)}</p>
