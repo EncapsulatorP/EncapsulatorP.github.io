@@ -226,7 +226,7 @@ The same change adds Interactive to the top menu beside Treasure Hunt and a star
 - **Adjusted from the supplied files.** One-step repunits exist in every base (the first table listed 3 ∤ b and b = 3). The depth-1 rule goes by n mod 3 (10 is even and has m = 2). 1009 is the Mordell-class preset (169 mod 840); 73 is outside those classes. The exhibit plots S itself, since the average of S and 1 − S is ½ for every number. A seed with no gate witness shows that in words. Site paper palette in place of the dark theme.
 - **Hub.** Listed as 15b after view 15; the main count stays 15.
 - **Checked.** `node interactive/verify_riemann_optative.cjs`; derivations in section G of the [deductions page](../interactive/riemann-hypersphere-deductions.html#g).
-- **Still open.** Collatz, Erdős–Straus, the Riemann hypothesis.
+- **Still open.** Collatz, Erdős–Straus. The Riemann hypothesis has a Lean proof (Alpöge, 20 November 2026); nothing here uses it.
 
 **15b, later the same day: multi-k gates and a Lyapunov search.** Gemini’s [multi-k atlas](../interactive/sources/gemini-multi-k-witness-mordell-atlas-original.html.txt) and its [analysis](../interactive/sources/gemini-multi-k-witness-mordell-analysis.md.txt) are added to 15b: a k selector (4, 5, 6, 7), a cross-k table, the witness triangle, the share-at-depth-0 curve and the Mordell-840 fold.
 

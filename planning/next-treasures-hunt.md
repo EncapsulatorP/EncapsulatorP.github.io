@@ -1621,7 +1621,7 @@ Preserve the owner’s “overlappings and vanishings” and 6=3·2 questions wi
 
 - Mathematical dependencies are shown separately from repo names. An existing-code edge means an inspected import or computational dependency, with any unresolved checkout explicitly recorded. Existing navigation links have their own separate type.
 - The initial inventory reviewed every README and tree plus selected core files; it did not rerun all repository test suites or certify all published results.
-- The Riemann hypothesis is not assumed proved in this plan. A numerical window or an uploaded proposed proof may point toward the missing brane lemma; it is still to be proved.
+- The Riemann hypothesis has a Lean proof (Alpöge, 20 November 2026); this plan does not use it. A numerical window or an uploaded proposed proof may point toward the missing brane lemma; that lemma is still to be proved.
 - Schanuel-conditional statements stay conditional. Mahler results at algebraic inputs do not automatically transfer to the recovered transcendental ladder.
 - Cardinality, ambient dimension, support dimension, convex-hull dimension and an estimated fractal dimension are different quantities. The intended meaning of 6=3·2 must be named per construction.
 - A finite search miss means no witness was found within that search. Non-Rupert geometry, an absolute Recamán hole, or a universal Diophantine obstruction remain open possibilities.
