@@ -396,8 +396,9 @@ def build_kernels() -> str:
              "second derivative 1/e at e, so a = 1/(2e) and e − xₙ ∼ 2e/n."),
         card("Hand derivation · agrees with the proved collapse rate", "proved", "Slope −1: approach like n^(−1/2)",
              "../atlas/proofs/logistic-collapse-vanishing.html",
-             "For f(x) = −x + a·x² + b·x³ the second iterate is x − 2(a² + b)·x³ up to fourth order, so the distance "
-             "behaves like (4(a² + b)·n)^(−1/2). The logistic two-cycle at r = 1 + √6 is this case."),
+             "For f(x) = −x + a·x² + b·x³ with a² + b > 0 the second iterate is x − 2(a² + b)·x³ up to fourth order. "
+             "After n applications of f, from a small nonzero start, the distance behaves like (2(a² + b)·n)^(−1/2). "
+             "The logistic two-cycle at r = 1 + √6 is this case."),
     ]
     body = "\n".join([
         '<nav class="sx-jump" aria-label="On this page"><a href="#kernels">Three kernels</a><a href="#bridge">Bridge K1–K2</a>'
