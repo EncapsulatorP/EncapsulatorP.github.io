@@ -7,14 +7,19 @@ A Lean 4 file connecting the two-leg displacement law to the lag-13 ring of the
 
 ## What is checked
 
-1. **Two legs.** A pair AB moves the legs by (−4, +2) and a pair BA by (+2, −4). With n pairs and
+1. **Mixed pairs only.** A pair AB moves the legs by (−4, +2) and a pair BA by (+2, −4). With n pairs and
    D = #AB − #BA the displacement is (−n − 3D, −n + 3D). The second leg is fixed exactly when 3D = n,
-   that is #AB = 2·#BA, and this boundary exists for every n = 3k. D and n have the same parity
-   when every pair is AB or BA. The original model also has AA and BB pairs, which contribute zero;
-   with those, D has the parity of n exactly when their number is even. See
-   [`proofs/lag-13`](../lag-13/README.md) for the original model and the fuller treatment.
+   that is #AB = 2·#BA, and this boundary exists for every n = 3k. Here `parity_of_D` proves
+   that D has the parity of #AB + #BA. At n = 60 the neighbours of 20 are 18 and 22.
+   In the [original model](../lag-13/README.md), z = #AA + #BB counts the pairs that each
+   shift both histories by −1 and add zero to D. Then **D ≡ n − z (mod 2)**.
+   At n = 60 the neighbours are 19 and 21 when z may vary. The
+   [parity proof](../lag-13/lean/ParityAudit.lean) gives both witnesses and proves that
+   D and n have the same parity exactly when z is even.
 2. **No exact Collatz boundary.** 2^e = 3^j has no solution with j ≥ 1. Among windows with e halvings,
-   j ≥ 1 triplings and e + j ≤ 30, the unique nearest miss is (8, 5): lag 13, with 2⁸ − 3⁵ = 13.
+   j ≥ 1 triplings and e + j ≤ 30, (8, 5) uniquely minimises the absolute log ratio
+   |e − j·log₂3|. Lean compares the larger of 2ᵉ/3ʲ and 3ʲ/2ᵉ by cross-multiplication.
+   The integer gap at lag 13 is 2⁸ − 3⁵ = 13.
    (19, 12) at lag 31 is the next record.
 3. **The ring on every orbit.** For the Standard map, a window with j ≥ 1 odd steps and e halvings
    satisfies 3^j·x < 2^e·x′. At lag 13 with five odd steps: 243·x < 256·x′. Seed 237 has such a window

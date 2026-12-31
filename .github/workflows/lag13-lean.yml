@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'proofs/lag-13/**'
+      - 'proofs/two-leg-lag13/**'
+      - 'interactive/riemann-hypersphere-deductions.html'
       - '.github/workflows/lag13-lean.yml'
   workflow_dispatch:
 permissions:
@@ -35,8 +37,9 @@ jobs:
           lint: 'false'
           use-mathlib-cache: 'true'
           use-github-cache: 'false'
+      - name: Check the mixed-pair model with its own pinned Lean
+        working-directory: proofs/two-leg-lag13
+        run: lean -DwarningAsError=true TwoLegLag13.lean
       - name: Recheck every module with warnings as errors and audit axioms
         working-directory: proofs/lag-13/lean
-        run: lake env python3 verify.py | tee /tmp/lag13-verify.log
-      - name: Summary
-        run: tail -n 3 /tmp/lag13-verify.log
+        run: lake env python3 verify.py

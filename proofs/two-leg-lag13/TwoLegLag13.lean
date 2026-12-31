@@ -3,11 +3,11 @@
   ------------------------------------
   Three layers, Lean 4 core only (no Mathlib, no `sorry`, no extra axioms).
 
-  Layer 1  The two-leg displacement law and its exact boundary 3·D = n.
-  Layer 2  The Collatz counterpart of that boundary, 2^e = 3^j, has no
-           solution; the nearest miss with e + j ≤ 30 is (e, j) = (8, 5),
-           which is lag 13, and the miss is 2^8 − 3^5 = 13.
-  Layer 3  Along every Standard Collatz orbit, a window with j odd steps
+  Layer 1  Mixed pairs AB and BA only. The second leg is fixed when 3·D = n.
+  Layer 2  With j ≥ 1 there is no solution to 2^e = 3^j. Among e + j ≤ 30
+           with j ≥ 1, (8, 5) minimises the larger of 2^e/3^j and 3^j/2^e.
+           The integer gap there is 2^8 − 3^5 = 13.
+  Layer 3  Along every Standard Collatz orbit, a window with j ≥ 1 odd steps
            and e halvings satisfies 3^j · x < 2^e · x'. For lag 13 with
            five odd steps this is 243·x < 256·x', the ring of the
            spinning top.
@@ -53,13 +53,14 @@ theorem not_both_fixed (a b : Int) (hn : 0 < a + b) :
 /-- D = 20 (40 pairs AB, 20 pairs BA): displacement (−120, 0). -/
 theorem row_D20 : dx 40 20 = -120 ∧ dy 40 20 = 0 := by decide
 
-/-- D = 22 and D = 18 are the nearest admissible neighbours when n = 60
-    (D has the parity of n): (−126, 6) and (−114, −6). -/
+/-- Among 60 mixed pairs the nearest scores to 20 on either side are 18 and 22.
+    With AA and BB allowed, 19 and 21 are also attainable. -/
 theorem rows_D18_D22 :
     (dx 39 21 = -114 ∧ dy 39 21 = -6) ∧ (dx 41 19 = -126 ∧ dy 41 19 = 6) := by decide
 
-/-- D and n always have the same parity, so D = 19 and D = 21 cannot occur
-    with exactly sixty pairs. -/
+/-- D has the parity of the mixed-pair count a + b. Here n = a + b.
+    In the full model with z copies of AA or BB, a + b = n − z.
+    See TwoLeg.score_length_parity_iff in ../lag-13/lean/ParityAudit.lean. -/
 theorem parity_of_D (a b : Int) : (a - b) % 2 = (a + b) % 2 := by omega
 
 /-- The boundary is a whole family: n = 3k, D = k for every k. -/
@@ -99,7 +100,7 @@ theorem no_exact_balance (e j : Nat) (h : 2 ^ e = 3 ^ j) : e = 0 ∧ j = 0 := by
 /-- The miss at (8, 5) is thirteen. -/
 theorem miss_is_thirteen : 2 ^ 8 - 3 ^ 5 = 13 ∧ 8 + 5 = 13 := by decide
 
-/-- Strictly farther from 1 than 256 : 243. -/
+/-- The larger of the ratio and its reciprocal strictly exceeds 256/243. -/
 def strictlyFarther (e j : Nat) : Bool :=
   if 3 ^ j ≤ 2 ^ e then 256 * 3 ^ j < 243 * 2 ^ e else 256 * 2 ^ e < 243 * 3 ^ j
 
@@ -227,8 +228,9 @@ theorem windows_below_ring : 243 * 89 < 256 * 88 ∧ 243 * 142 < 256 * 137 := by
 
 /-! ## The contrast, in one statement -/
 
-/-- Two legs have an exact boundary for every size 3k; Collatz windows have
-    none, and lag 13 is where they first come within 13 parts in 256. -/
+/-- The second leg can be fixed at every size 3k. With j ≥ 1, the powers
+    do not balance exactly. The final conjunct gives the integer gap at lag 13.
+    The separate theorem lag13_is_nearest_miss compares ratios. -/
 theorem contrast :
     (∀ k : Int, dy (2 * k) k = 0) ∧
     (∀ e j : Nat, 1 ≤ j → 2 ^ e ≠ 3 ^ j) ∧
