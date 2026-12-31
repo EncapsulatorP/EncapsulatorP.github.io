@@ -9,7 +9,10 @@ A Lean 4 file connecting the two-leg displacement law to the lag-13 ring of the
 
 1. **Two legs.** A pair AB moves the legs by (−4, +2) and a pair BA by (+2, −4). With n pairs and
    D = #AB − #BA the displacement is (−n − 3D, −n + 3D). The second leg is fixed exactly when 3D = n,
-   that is #AB = 2·#BA, and this boundary exists for every n = 3k. D and n have the same parity.
+   that is #AB = 2·#BA, and this boundary exists for every n = 3k. D and n have the same parity
+   when every pair is AB or BA. The original model also has AA and BB pairs, which contribute zero;
+   with those, D has the parity of n exactly when their number is even. See
+   [`proofs/lag-13`](../lag-13/README.md) for the original model and the fuller treatment.
 2. **No exact Collatz boundary.** 2^e = 3^j has no solution with j ≥ 1. Among windows with e halvings,
    j ≥ 1 triplings and e + j ≤ 30, the unique nearest miss is (8, 5): lag 13, with 2⁸ − 3⁵ = 13.
    (19, 12) at lag 31 is the next record.

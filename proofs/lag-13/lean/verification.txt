@@ -1,0 +1,317 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+
+ Histories.lean c1667ccb73845cb68731e72310ba86364d41ea6359d34714481fea46e8a6e3d8
+'Histories.approximation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Histories.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Histories.invariant_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Histories.unit_eigen_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Histories.unit_eigen_trivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+ ShiftPowers.lean ba54575541c384dc5b04dd904a330c2617dae4accf8750a3c1bc379ce08f1144
+'Histories.lag_add' depends on axioms: [propext, Quot.sound]
+'Histories.lag_zero' depends on axioms: [propext, Quot.sound]
+'Histories.continuous_lag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Histories.cut_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Histories.cut_escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Histories.lag_invariant_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Histories.lag_eigen_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Histories.lag_eigen_trivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+ Schedule.lean c8de37f2550e2c3adcd65ca2f5fede50cb0fabe2e69ecf9297e2a44ee51c3c92
+'TwoLeg.score_cons' depends on axioms: [propext, Quot.sound]
+'TwoLeg.unpack_length' depends on axioms: [propext, Quot.sound]
+'TwoLeg.pack_even' depends on axioms: [propext, Quot.sound]
+'TwoLeg.play_pair' depends on axioms: [propext, Quot.sound]
+'TwoLeg.word_comp' depends on axioms: [propext, Quot.sound]
+'TwoLeg.play_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoLeg.even_normal_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoLeg.short_pair_lags' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoLeg.six_step_freeze' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoLeg.witness_length' depends on axioms: [propext, Quot.sound]
+'TwoLeg.witness_play' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoLeg.odd_normal_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoLeg.odd_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+ Returns.lean b506bb7b6e034bddb526d28d4ad3779dd9175fce48b60db1765f37b5fb9c3d9c
+'Histories.returnIndex' depends on axioms: [propext, Quot.sound]
+'Histories.returnIndex_add' depends on axioms: [propext, Quot.sound]
+'Histories.returnIndex_fin' depends on axioms: [propext, Quot.sound]
+'Histories.fixed_read' depends on axioms: [propext, Quot.sound]
+'Histories.fixedLagEquiv' depends on axioms: [propext, Quot.sound]
+'Histories.fixed_lag_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Histories.fixedPairEquiv' depends on axioms: [propext, Quot.sound]
+'Histories.fixed_pair_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+ Stationary.lean adb3d2440e1f5e497a0d174d14955d0fce626096d870942839c4bf55ef9af39f
+'Histories.histories_uncountable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Histories.fixed_pair_embedding_injective' depends on axioms: [propext, Quot.sound]
+'Histories.fixed_pair_uncountable' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+ TwoLeg.lean 67b4846f4d195a1038acff002a425ac03a9282b37950c376751819c5be92928c
+'TwoLeg.keep_invariant' depends on axioms: [propext, Quot.sound]
+'TwoLeg.onto_block' depends on axioms: [propext, Quot.sound]
+'TwoLeg.eigen_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoLeg.block_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoLeg.moving_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoLeg.moving_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoLeg.factors_through_keep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoLeg.block_eigen_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoLeg.reversal' does not depend on any axioms
+'TwoLeg.mirror_twice' depends on axioms: [propext, Quot.sound]
+'TwoLeg.square_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoLeg.mirror_rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoLeg.alternating_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoLeg.alternating_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoLeg.mirror_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoLeg.witness_eigen_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+ Boundary.lean a7e85a1a75bc789bf79b8b3558beff8b6ea24baf0e0904dd89606d48147b13c2
+'TwoLeg.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoLeg.never_both' depends on axioms: [propext, Quot.sound]
+'TwoLeg.total_lag' depends on axioms: [propext, Quot.sound]
+'TwoLeg.word_iterates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoLeg.off_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoLeg.on_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoLeg.off_boundary_rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoLeg.odd_rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoLeg.play_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoLeg.witness_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoLeg.witness_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoLeg.witness_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+ Growth.lean 123a1fcfca7db6b7285ea964b9337454049bc9c9896f4c7c29668b6f1e661214
+'TopLag.step_pos' depends on axioms: [propext, Quot.sound]
+'TopLag.hop_pos' depends on axioms: [propext, Quot.sound]
+'TopLag.split_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopLag.hop_laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopLag.weight_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopLag.growth_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopLag.growth_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopLag.growth_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopLag.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+ HopfRead.lean a67bb2b1199a1970a624e4872f507ebe7b54dca20c4ed19b6b046c95673f3a95
+'TopLag.inverse_tanh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopLag.logRatio_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopLag.readRatio_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopLag.tanh_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopLag.shell_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopLag.readRatio_shell' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+ Rare.lean ffd8f28da84bc8f5e2c0931343ec12271f702c04d20c8f93853af8a979c0e707
+'TopLag.odds_head' depends on axioms: [propext, Quot.sound]
+'TopLag.odds_tail_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopLag.even_window_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopLag.odd_window_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopLag.lag13_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopLag.three_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopLag.rare_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopLag.rare_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+ Envelope.lean fe3d4bd6e6126433e6a6dae3759e53f9748008a8fd563aefa941e00cdba55f3d
+'TopLag.odds_sum' depends on axioms: [propext]
+'TopLag.iter_positive' depends on axioms: [propext, Quot.sound]
+'TopLag.envelope_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopLag.envelope_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopLag.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopLag.failure_at_nineteen' depends on axioms: [propext]
+
+ Aim.lean aea8d3e7c155b8b8d773d4d8e66e209d0f1cfa6af6dd7c03f7d74354cd53c3da
+'TopLag.source_ratio_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopLag.source_height_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopLag.source_decreases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopLag.source_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopLag.nearest_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopLag.tanh_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopLag.tanh_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopLag.nearest_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopLag.odd_window_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopLag.optimum_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+ Decode.lean 6a4e85707f013815e81cfbdc407111e664be41c8af019017a0b03d650d72846d
+'TopLag.growth_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopLag.robust_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopLag.decode_robust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopLag.decode_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopLag.decode_heights' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+ Driver.lean 4ad6767f7d4e9d5d4e5e8211b10c8ef136ba8caf0ad9e4ce4426284700c7ed78
+'TopLag.iter_pos' depends on axioms: [propext, Quot.sound]
+'TopLag.pairs_length' depends on axioms: [propext]
+'TopLag.score_pair' depends on axioms: [propext, Quot.sound]
+'TopLag.pairs_score' depends on axioms: [propext, Quot.sound]
+'TopLag.odds_concat' depends on axioms: [propext]
+'TopLag.telescoping' depends on axioms: [propext, Quot.sound]
+'TopLag.driver_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopLag.three_bias' depends on axioms: [propext, Quot.sound]
+'TopLag.freeze_three_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopLag.odds_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopLag.horizon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopLag.rim_horizon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopLag.last_freeze' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopLag.last_rim_freeze' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopLag.frozen_uncountable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopLag.driver_rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopLag.lag13_rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+ Crossing.lean 19537c2df0141a93638e694aa892eef966d67b13465fe87234b808191cfb1060
+'TopLag.read_bias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopLag.from_shells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopLag.read_freeze' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopLag.right_freezes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopLag.left_freezes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopLag.nonconstant_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopLag.continuous_invariants_from_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopLag.five_outcomes' does not depend on any axioms
+'TopLag.off_rim_freeze' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopLag.rare_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+ RingRead.lean a8008e27cc443e258bf307388a9c87b70c28beed6870824231051496cc6f9e34
+'TopLag.count_of_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopLag.count_fails_19' depends on axioms: [propext]
+'TopLag.lag23_collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+ ParityLaw.lean 2447dcc92b31adfe1f7f26c36da74e7a9641fb5dfa2430ac90c1293ed39c52dd
+'TopLag.predict_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopLag.freezeMass_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopLag.freezeMass_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopLag.freezeMass_lag13' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+ ParityPartition.lean 2dc3c10721c89895674609861e14dcd5b9bd326e03f341673b7030b0be8b5a3b
+'TopLag.unit_iff_odd3' depends on axioms: [propext]
+'TopLag.conditionalOdd_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopLag.partitionMass_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopLag.partitionMass_lag13' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+ TopThirteen.lean 2c4a051129449451db6d553d0684d1ece47bcb154a1ff0dabc98db1a755a4435
+'TopLag.recover_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopLag.recover_driver' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopLag.top13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopLag.top13_rare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopLag.all_depths_lag13' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+ Actual.lean c4f5badaecebf3119c87b37c3d440c04df94fea3dc8eae20fd472e17218a82a1
+'TopLag.oe_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopLag.top_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopLag.later_gap' depends on axioms: [propext, Quot.sound]
+'TopLag.actual_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopLag.actual_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopLag.actual_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+ FractalSchedules.lean ad3515bed4257a8ffad634c573781984121a18e6a61fa74f1bfd480db80b5046
+'FractalSchedules.shift_add' depends on axioms: [propext, Quot.sound]
+'FractalSchedules.shift_zero' depends on axioms: [Quot.sound]
+'FractalSchedules.global_shift' depends on axioms: [propext, Quot.sound]
+'FractalSchedules.reversed' does not depend on any axioms
+'FractalSchedules.undone' depends on axioms: [propext, Quot.sound]
+'FractalSchedules.mirror' does not depend on any axioms
+'FractalSchedules.square' depends on axioms: [propext, Quot.sound]
+'FractalSchedules.involution_iff' depends on axioms: [propext, Quot.sound]
+'FractalSchedules.translate_equal' does not depend on any axioms
+'FractalSchedules.schedule' depends on axioms: [propext, Quot.sound]
+'FractalSchedules.even_preserves' depends on axioms: [propext, Quot.sound]
+'FractalSchedules.global_x' depends on axioms: [propext, Quot.sound]
+'FractalSchedules.global_y' depends on axioms: [propext, Quot.sound]
+'FractalSchedules.freeze_iff' depends on axioms: [propext, Quot.sound]
+'FractalSchedules.freeze_requires_three' depends on axioms: [propext, Quot.sound]
+'FractalSchedules.no_global_return' depends on axioms: [propext, Quot.sound]
+'FractalSchedules.rare_witness' depends on axioms: [propext, Quot.sound]
+'FractalSchedules.periodic_exception' depends on axioms: [propext, Quot.sound]
+'FractalSchedules.tuned_schedule' depends on axioms: [propext, Quot.sound]
+'FractalSchedules.tuned_iff' depends on axioms: [propext, Quot.sound]
+'FractalSchedules.travel_dvd' depends on axioms: [propext, Quot.sound]
+'FractalSchedules.earliest' depends on axioms: [propext, Quot.sound]
+'FractalSchedules.diagonal_iff' depends on axioms: [propext, Quot.sound]
+'FractalSchedules.at_first' depends on axioms: [propext, Quot.sound]
+'FractalSchedules.explicit_first' depends on axioms: [propext, Quot.sound]
+
+ Original.lean 762af5fe05855345f7f2d346f1fae17dfd6f37394addb7a732f68927f6ec788a
+'TopLag.score_agrees' depends on axioms: [propext, Quot.sound]
+'TopLag.action_agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopLag.original_driver' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TopLag.original_one_neutral' does not depend on any axioms
+'TopLag.original_19' depends on axioms: [propext, Quot.sound]
+'TopLag.original_21' depends on axioms: [propext, Quot.sound]
+'TopLag.original_at_lag13' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+ ParityAudit.lean 6ce2ce3cb4a7a0c666257f40c3c1c3622942ccb62514b78c1bac2c8288f88410
+'TwoLeg.pair_partition' depends on axioms: [propext, Quot.sound]
+'TwoLeg.score_parity' depends on axioms: [propext, Quot.sound]
+'TwoLeg.score_length_parity_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoLeg.score_bound' depends on axioms: [propext, Quot.sound]
+'TwoLeg.audit_counts' depends on axioms: [propext, Quot.sound]
+'TwoLeg.score_reachable_with_equal' depends on axioms: [propext, Quot.sound]
+'TwoLeg.score_reachable' depends on axioms: [propext, Quot.sound]
+'TwoLeg.score_reachable_mixed' depends on axioms: [propext, Quot.sound]
+'TwoLeg.audit_off_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoLeg.audit_19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoLeg.audit_21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoLeg.audit_18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoLeg.audit_22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoLeg.audit_20_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+ Audit.lean eef4287260b6216ec721d8a9c2b778f6e3bf0a113eff2d502715930bc6669292
+TopLag.top13 {s : ℝ} (hs : 0 < s) {x : ℕ} (hx : 0 < x) :
+  (∃ f, Continuous f ∧ (∀ (z : TwoLeg.Y), f (TopLag.driver 13 3 x z) = f z) ∧ ∃ u v, f u ≠ f v) ↔
+    |↑(TopLag.readCount 13 s (TopLag.observe s 13 x)) - ↑(TopLag.readCount 13 s (TopLag.observe s 13 (TopLag.hop x)))| =
+      1
+TopLag.all_depths_lag13 {s : ℝ} (hs : 0 < s) (n : ℕ) {x : ℕ} (hx : 0 < x) :
+  TopLag.recover s 13 n (TopLag.observe s 13 x) (TopLag.observe s 13 (TopLag.step^[n] x)) = TopLag.driver 13 n x
+TopLag.from_shells {s R₀ R₃ : ℝ} (μ : ℝ) (hs : 0 < s) (hr : 0 < R₀) (hr' : 0 < R₃) (τ : ℕ) {x : ℕ} (hx : 0 < x) :
+  TopLag.fromHeights s (TopLag.shellY s μ R₀ ↑x ↑(TopLag.step^[τ] x) / R₀)
+      (TopLag.shellY s μ R₃ ↑(TopLag.hop x) ↑(TopLag.hop (TopLag.step^[τ] x)) / R₃) =
+    TopLag.driver τ 3 x
+TopLag.decode_robust {x y : ℕ} (hx : 0 < x) (hy : 0 < y) {z : ℝ} (hl : 3 * TopLag.ratio x y ≤ 4 * z)
+  (hu : 3 * z ≤ 4 * TopLag.ratio x y) : TopLag.decode z = TopLag.bias x y
+TopLag.continuous_invariants_from_height {s : ℝ} (hs : 0 < s) (τ : ℕ) {x : ℕ} (hx : 0 < x) :
+  (∃ f, Continuous f ∧ (∀ (z : TwoLeg.Y), f (TopLag.driver τ 3 x z) = f z) ∧ ∃ u v, f u ≠ f v) ↔
+    |TopLag.decode
+          (TopLag.readRatio s (TopLag.height s ↑x ↑(TopLag.step^[τ] x))
+            (TopLag.height s ↑(TopLag.hop x) ↑(TopLag.hop (TopLag.step^[τ] x))))| =
+      1
+TopLag.optimum_iff {s : ℝ} (hs : 0 < s) (k x : ℕ) :
+  (0 < x ∧
+      TopLag.topRise k x ∧
+        ∀ (i y : ℕ), 0 < y → TopLag.topRise i y → |TopLag.sourceHeight s k| ≤ |TopLag.sourceHeight s i|) ↔
+    2 * k + 3 = 13 ∧ x % 1024 = 1016
+TopLag.rare_family (k x : ℕ) :
+  TopLag.odds (2 * k + 3) x = k ∧ TopLag.odds (2 * k + 3) (TopLag.hop x) = k + 2 ↔ 2 ^ (k + 5) ∣ x + 8
+TopLag.rare_action {x : ℕ} (hx : x % 1024 = 1016) : TopLag.driver 13 3 x = TwoLeg.block 3 (-9)
+TopLag.freezeMass_contract (k : ℕ) : TopLag.freezeMass (k + 1) - 11 / 24 = -1 / 2 * (TopLag.freezeMass k - 11 / 24)
+TopLag.partitionMass_lag13 : TopLag.partitionMass 11 = 30039 / 65536
+TopLag.horizon {τ n x : ℕ} (h : TopLag.frozen τ n x) : n ≤ 3 * ((τ + 1) / 2)
+TopLag.rim_horizon {n x : ℕ} (hj : TopLag.odds 13 x = 5) (h : TopLag.frozen 13 n x) : n ≤ 15
+TopLag.last_freeze :
+  TopLag.odds 13 2078079 = 7 ∧
+    TopLag.odds 13 (TopLag.step^[21] 2078079) = 0 ∧ TopLag.driver 13 21 2078079 = TwoLeg.block (-42) 0
+TopLag.last_rim_freeze :
+  TopLag.odds 13 46025 = 5 ∧
+    TopLag.odds 13 (TopLag.step^[15] 46025) = 0 ∧ TopLag.driver 13 15 46025 = TwoLeg.block (-30) 0
+TopLag.lag13_rigid {n x : ℕ} (hn : 21 < n) {f : TwoLeg.Y → ℂ} {c : ℂ} (hc : Continuous f) (hne : ∃ z, f z ≠ 0)
+  (he : ∀ (z : TwoLeg.Y), f (TopLag.driver 13 n x z) = c * f z) :
+  c = 1 ∧ ∀ (z : TwoLeg.Y), f z = f (Histories.empty, Histories.empty)
+TopLag.lag23_collision (s : ℝ) :
+  TopLag.odds 23 3 = 8 ∧
+    TopLag.odds 23 39 = 9 ∧ TopLag.height s 3 ↑(TopLag.step^[23] 3) = TopLag.height s 39 ↑(TopLag.step^[23] 39)
+TopLag.actual_min {s : ℝ} (hs : 0 < s) {k x : ℕ} (hp : 0 < x) (hr : TopLag.topRise k x) (hne : ¬(k = 5 ∧ x = 1016)) :
+  |TopLag.height s 1016 971| < |TopLag.height s ↑x ↑(TopLag.step^[2 * k + 3] x)|
+TopLag.actual_witness : TopLag.topRise 5 1016 ∧ TopLag.step^[13] 1016 = 971
+TopLag.score_agrees (l : List (TwoLeg.Move × TwoLeg.Move)) :
+  FractalSchedules.imbalance (TopLag.asOriginal l) = TwoLeg.score l
+TopLag.action_agrees (l : List (TwoLeg.Move × TwoLeg.Move)) :
+  FractalSchedules.play (TopLag.asOriginal l) = TwoLeg.play (TwoLeg.unpack l)
+TopLag.original_19 :
+  ∃ l, l.length = 60 ∧ FractalSchedules.imbalance l = 19 ∧ FractalSchedules.play l = TwoLeg.block (-117) (-3)
+TopLag.original_21 :
+  ∃ l, l.length = 60 ∧ FractalSchedules.imbalance l = 21 ∧ FractalSchedules.play l = TwoLeg.block (-123) 3
+TopLag.original_at_lag13 {s : ℝ} (hs : 0 < s) (n : ℕ) {x : ℕ} (hx : 0 < x) :
+  TopLag.recover s 13 n (TopLag.observe s 13 x) (TopLag.observe s 13 (TopLag.step^[n] x)) =
+    FractalSchedules.play (TopLag.asOriginal (TopLag.pairs n x (TopLag.step^[13] x)))
+TwoLeg.score_length_parity_iff (P : List (TwoLeg.Move × TwoLeg.Move)) :
+  TwoLeg.score P % 2 = ↑P.length % 2 ↔ Even (TwoLeg.equalCount P)
+TwoLeg.score_reachable_with_equal (n w : ℕ) (d : ℤ) :
+  (∃ P, P.length = n ∧ TwoLeg.equalCount P = w ∧ TwoLeg.score P = d) ↔ d.natAbs + w ≤ n ∧ d % 2 = (↑n - ↑w) % 2
+TwoLeg.score_reachable_mixed (n : ℕ) (d : ℤ) :
+  (∃ P, P.length = n ∧ TwoLeg.equalCount P = 0 ∧ TwoLeg.score P = d) ↔ d.natAbs ≤ n ∧ d % 2 = ↑n % 2
+PASS. 201 theorem declarations, 24 modules including the import check.
+Zero admissions. No project axioms. All reported dependencies within ['Classical.choice', 'Quot.sound', 'propext']

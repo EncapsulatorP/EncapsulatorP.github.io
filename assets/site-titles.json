@@ -102,6 +102,7 @@
   "/map/": "Map",
   "/planning/room.html": "Pirates Plan",
   "/proofs/": "Proofs",
+  "/proofs/lag-13/Lag-13.html": "One rim, five exits · lag 13 at depth three",
   "/treasure-hunt/": "Treasure Hunt · Mathematical quests and proofs",
   "/treasure-hunt/quest/": "Zebracorn crew · the flat tangent hides a cubic",
   "/treasure-hunt/swallow-duels/": "The swallow duels · twin-prime swallows on T² → K²",
@@ -212,6 +213,7 @@
    "/interactive/",
    "/map/",
    "/proofs/",
+   "/proofs/lag-13/Lag-13.html",
    "/treasure-hunt/",
    "/treasures/"
   ],

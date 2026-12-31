@@ -1,0 +1,32 @@
+import Original
+import ParityAudit
+import TopThirteen
+import Actual
+
+#check TopLag.top13
+#check TopLag.all_depths_lag13
+#check TopLag.from_shells
+#check TopLag.decode_robust
+#check TopLag.continuous_invariants_from_height
+#check TopLag.optimum_iff
+#check TopLag.rare_family
+#check TopLag.rare_action
+#check TopLag.freezeMass_contract
+#check TopLag.partitionMass_lag13
+#check TopLag.horizon
+#check TopLag.rim_horizon
+#check TopLag.last_freeze
+#check TopLag.last_rim_freeze
+#check TopLag.lag13_rigid
+#check TopLag.lag23_collision
+#check TopLag.actual_min
+#check TopLag.actual_witness
+
+#check TopLag.score_agrees
+#check TopLag.action_agrees
+#check TopLag.original_19
+#check TopLag.original_21
+#check TopLag.original_at_lag13
+#check TwoLeg.score_length_parity_iff
+#check TwoLeg.score_reachable_with_equal
+#check TwoLeg.score_reachable_mixed
