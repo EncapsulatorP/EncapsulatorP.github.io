@@ -44,3 +44,5 @@
 .sx-foot{margin-top:44px;padding:22px 0 34px;border-top:1px solid var(--atlas-line);font-size:.9rem;color:var(--atlas-muted)}
 .sx-family p{margin:0 0 8px;color:var(--atlas-muted);font-size:.93rem}
 .sx-note{display:block;margin-top:2px;color:var(--atlas-muted);font-size:.88rem}
+.sx-plate{margin:0 0 18px}.sx-plate img{display:block;width:100%;height:auto;border:1px solid var(--atlas-line);border-radius:12px;background:var(--atlas-paper)}
+.sx-plate figcaption{margin-top:8px;max-width:78ch;font-size:.9rem;line-height:1.5;color:var(--atlas-muted)}

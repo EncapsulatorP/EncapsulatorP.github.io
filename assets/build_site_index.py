@@ -280,7 +280,7 @@ def build_treasures() -> str:
             + (f'<code>{esc(e["keyFormula"])}</code>' if e.get("keyFormula") else "") + "</li>" for e in items)
         rows.append(f'<div class="sx-family"><h3>{esc(family)}</h3><ul>{links}</ul></div>')
     body = "\n".join([
-        '<nav class="sx-jump" aria-label="On this page"><a href="#twelve">Twelve exact results</a><a href="#prime-forms">Prime Forms</a><a href="#lean">Checked in Lean</a><a href="#flagships">Flagships</a>'
+        '<nav class="sx-jump" aria-label="On this page"><a href="#twelve">Twelve exact results</a><a href="#prime-forms">Prime Forms</a><a href="#lean">Checked in Lean</a><a href="#prime-phases">Khinchin</a><a href="#flagships">Flagships</a>'
         f'<a href="#exact">All {len(exact)} exact entries</a><a href="../kernels/">Kernel map</a></nav>',
         section("twelve", "Twelve exact results", "Each has a statement, a proof and a check you can run.", twelve),
         section("prime-forms", "Prime Forms: six exact results",
@@ -288,6 +288,24 @@ def build_treasures() -> str:
                 '<a href="../interactive/prime-forms-deductions.html">deductions page</a>.', prime_forms()),
         section("lean", "Checked in Lean", 'Exact statements that compile in Lean 4. The reductions and the proposals are on the '
                 '<a href="../proofs/#lean">Proofs page</a>.', LEAN_TREASURES),
+        '<section class="sx-section" id="prime-phases" aria-labelledby="prime-phases-title"><div class="sx-head">'
+        '<h2 id="prime-phases-title">Pirates against the crown: Khinchin’s constant</h2>'
+        '<p>Zolton · GPT, 31 December 2026. A prediction fixed before the scan, then measured.</p></div>'
+        '<figure class="sx-plate"><a href="prime-phases.svg"><img src="prime-phases.svg" width="1600" height="1192" loading="lazy" '
+        'alt="Eight scatter plots of folded prime phases. Khinchin’s constant against its 5, 8, 9, 10 and 12 term approximations: the rank correlation rises from 0.0004 to 0.9998."></a>'
+        '<figcaption>Each point is one prime. The 12-term approximation of K nearly reproduces K’s phase on these 76,122 primes, '
+        'while in the limit any two distinct truncations are independent.</figcaption></figure>'
+        '<div class="sx-grid">' + "".join([
+            card("Predicted, then measured · two independent programs", "computed", "The first sign change lands within 0.0014%",
+                 "../treasure-hunt/proof-of-annoyance/#crossing",
+                 "For the 13-term approximation the running cosine sum over the primes first turns nonpositive at 540,852,167. "
+                 "The weighted prediction, with no fitted parameter, was 540,859,905. Six truncations, 8 to 13 terms, all within 0.17%."),
+            card("Conditional · 138 Lean theorems · two inputs from Schanuel’s statement", "conditional", "At most one truncation can depend on K",
+                 "../treasure-hunt/proof-of-annoyance/#limits",
+                 "Take the primes to infinity first and neighbouring approximations are independent: mean square gap 1/6. "
+                 "Add terms first and the gap is 0.",
+                 '<p class="sx-more"><a href="../proofs/proof-of-annoyance/KhinchinAudit.lean">Lean source</a></p>'),
+        ]) + '</div></section>',
         section("flagships", "Flagships", "The projects carried furthest, with what was proved or computed and how to reproduce it.", flags),
         f'<section class="sx-section" id="exact" aria-labelledby="exact-title"><div class="sx-head"><h2 id="exact-title">All {len(exact)} exact entries</h2>'
         '<p>Every atlas entry whose statement is exact, by family.</p></div>'
