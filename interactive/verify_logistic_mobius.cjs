@@ -48,5 +48,10 @@ for (let q = 1; q <= 12; q++) { const o = LM.radii(q, LM.rmaxQ(q), 6000, 128); o
 for (const [q, p] of [[4, 2], [6, 2], [6, 3], [12, 8]]) { const g = gcd(p, q), r = 1 + 1 / q; let z = [LM.critQ(q), 0]; for (let i = 0; i < 20000; i++) z = LM.fz(q, p, r, z[0], z[1]);
   const z0 = z; let per = 0; for (let i = 1; i <= q && !per; i++) { z = LM.fz(q, p, r, z[0], z[1]); if (Math.hypot(z[0] - z0[0], z[1] - z0[1]) < 1e-9) per = i; }
   ok(per === q / g, 'non-coprime step: cycle length q/gcd for q = ' + q + ', p = ' + p); }
+// Cycle count with radial period m: gcd(p, q) * gcd(m, q / gcd(p, q)) cycles of m q / count points each.
+for (const [q, p] of [[4, 2], [4, 1], [6, 1], [6, 2], [5, 2], [8, 2]]) { const r = 1 + 2.2 / q, m = LM.radii(q, r, 60000, 128).period, g = gcd(p, q), cyc = g * gcd(m, q / g);
+  let z = [LM.critQ(q), 0]; for (let i = 0; i < 60000; i++) z = LM.fz(q, p, r, z[0], z[1]);
+  const z0 = z; let per = 0; for (let i = 1; i <= 2 * q && !per; i++) { z = LM.fz(q, p, r, z[0], z[1]); if (Math.hypot(z[0] - z0[0], z[1] - z0[1]) < 1e-8) per = i; }
+  ok(m === 2 && per === m * q / cyc, 'cycle length after doubling, q = ' + q + ', p = ' + p + ' (got ' + per + ')'); }
 { ok(Math.abs(LM.rmaxQ(1) - 4) < 1e-12, 'r_max = 4 at q = 1'); ok(LM.radii(1, 2.9, 60000, 128).period === 1 && LM.radii(1, 3.2, 60000, 128).period === 2, 'q = 1 doubles at r = 3'); }
 console.log('ALL OK (' + n + ' checks)');

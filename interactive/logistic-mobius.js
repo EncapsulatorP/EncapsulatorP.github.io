@@ -154,7 +154,7 @@ if (typeof document !== 'undefined') (() => {
     const name = q === 1 ? 'point' : q === 2 ? 'segment' : 'regular ' + q + '-gon'; let msg;
     if (q === 1) msg = 'q = 1 is the logistic map itself. ';
     else msg = '';
-    const gc = (a, b) => b ? gc(b, a % b) : a, g = q > 1 ? gc(p, q) : 1, part = q / g, split = g > 1 ? ' The step shares the factor ' + g + ' with q, so the attractor is ' + g + ' separate cycles, each on ' + part + ' of the spokes' + (part === 2 ? ' (a segment).' : ' (a regular ' + part + '-gon).') : '';
+    const gc = (a, b) => b ? gc(b, a % b) : a, g = q > 1 ? gc(p, q) : 1, m = o.period || 1, cyc = g * gc(m, q / g), split = o.period && cyc > 1 ? ' The attractor is ' + cyc + ' separate cycles of ' + (m * q / cyc) + ' points each.' : '';
     if (o.period === 1) msg += (g > 1 ? 'The vertices of one ' : 'One ') + name + ', radius ' + o.seq[0].toFixed(4) + ' (exact value (1 − 1/r)^(1/q) = ' + Math.pow(1 - 1 / r, 1 / q).toFixed(4) + ')' + (g === 1 && p > 1 && p < q - 1 ? ', visited in steps of ' + p + ' as a star.' : '.') + split;
     else if (o.period) msg += o.period + ' nested ' + name + 's: the radius has period ' + o.period + '.' + split;
     else msg += 'No period up to 64 found: chaotic bands, or a radius still settling next to a doubling point.' + (q > 1 ? ' Every point sits on one of the ' + q + ' spokes.' : '');
