@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <title>Logistic strips · polygons on a Möbius band · EncapsulatorP</title>
+  <meta name="description" content="The logistic bifurcation diagram on a Möbius strip tiled by digit fractals (Wansun triangles, carpet, pentagon, hexagon, octagon), with a fit search, an escape-time fill of each split, and branching into q arms off the real axis.">
+  <link rel="icon" href="../assets/favicon-32.png">
+  <link rel="stylesheet" href="shared.css?v=fit-1">
+  <style>
+    .lm h2{font:500 22px/1.25 Georgia,serif;margin:34px 0 8px}
+    .lm p,.lm li{font-size:14px;line-height:1.7}
+    .lm .bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:12px 0}
+    .lm .bar label{font-size:13px;color:var(--ix-muted)}
+    .lm .bar output{font:600 13px ui-monospace,monospace;min-width:3ch}
+    .lm button,.lm select{border:1px solid var(--ix-line);background:var(--ix-surface);color:var(--ix-ink);border-radius:8px;padding:7px 12px;font-size:13px;cursor:pointer}
+    .lm button[aria-pressed=true]{background:var(--ix-accent);color:#fff;border-color:var(--ix-accent)}
+    .lm canvas{display:block;width:100%;background:var(--ix-stage);border:1px solid var(--ix-line);border-radius:12px;touch-action:none}
+    #strip{height:520px;cursor:grab}#poly{height:440px}
+    .lm .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+    .lm .stats div{background:var(--ix-surface);border:1px solid var(--ix-line);border-radius:10px;padding:9px 12px}
+    .lm .stats small{display:block;font-size:11.5px;color:var(--ix-muted)}.lm .stats strong{font:500 22px Georgia,serif}
+    .lm .key{font-size:12.5px;color:var(--ix-muted)}.lm .key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 5px 0 12px;vertical-align:baseline}
+    .lm .st{display:inline-block;font:700 9.5px/1 ui-monospace,monospace;letter-spacing:.07em;text-transform:uppercase;border-radius:999px;padding:4px 8px;margin-left:6px;vertical-align:middle}
+    .lm .p{background:#e3eafc;color:#284cad}.lm .c{background:#ece6fa;color:#6c46c4}.lm .h{background:#fdf0d8;color:#8a5a00}
+    .lm .eq{font:13px/1.7 ui-monospace,monospace;background:var(--ix-surface);border:1px solid var(--ix-line);border-radius:8px;padding:8px 12px;margin:6px 0;overflow-x:auto;white-space:pre-wrap}
+    .lm table{border-collapse:collapse;font-size:13px;margin:8px 0}.lm th,.lm td{border:1px solid var(--ix-line);padding:5px 10px;text-align:left}.lm th{background:var(--ix-surface)}
+  </style>
+</head>
+<body>
+<main class="ix-exhibit lm">
+  <header class="ix-header"><div><p class="ix-kicker">Interactive · logistic map × digit fractals</p><h1>Logistic strips</h1><p>The logistic bifurcation diagram wrapped on a Möbius band whose surface is a digit fractal: the <a href="wansun.html">Wansun</a> triangles, or a square, pentagon, hexagon or octagon. Search for the alignment where the attractor sits most, or least, on the shape. Then leave the real axis and watch the map branch into q arms instead of two.</p></div><div class="ix-signature">Zolton · Claude<small>31 December 2026</small></div></header>
+
+  <h2>1 · The strip</h2>
+  <div class="bar">
+    <label for="shape">Shape</label><select id="shape"><option value="wansun">Wansun (two triangles)</option><option value="triangle">Triangle</option><option value="carpet">Square (carpet)</option><option value="pentagon">Pentagon (lattice)</option><option value="hexagon">Hexagon</option><option value="octagon">Octagon</option></select>
+    <label for="depth">Depth</label><input type="range" id="depth" min="4" max="7" step="1" value="6"><output id="depthOut" for="depth"></output>
+    <label for="start">Start r</label><input type="range" id="start" min="2.6" max="3.55" step="0.01" value="2.8"><output id="startOut" for="start"></output>
+    <label for="twist">Half twists</label><input type="range" id="twist" min="0" max="3" step="1" value="1"><output id="twistOut" for="twist"></output>
+  </div>
+  <div class="bar">
+    <button id="flip" aria-pressed="false">Flip x</button><button id="rev" aria-pressed="false">Reverse r</button><button id="frac" aria-pressed="false">Split fractal</button>
+    <button id="best">Find best fit</button><button id="worst">Find worst fit</button><button id="spin">Pause</button>
+  </div>
+  <div class="stats">
+    <div><small>Fit, as lift over chance</small><strong id="fitLift">–</strong></div>
+    <div><small>Attractor on the shape</small><strong id="fitHit">–</strong></div>
+    <div><small>Chance level</small><strong id="fitChance">–</strong></div>
+    <div><small>Cells on the shape</small><strong id="fitCells" style="font-size:16px">–</strong></div>
+  </div>
+  <canvas id="strip" tabindex="0" role="img" aria-label="Logistic attractor over a digit-fractal Möbius strip"></canvas>
+  <p class="key"><i style="background:#0f8a6a;margin-left:0"></i>shape cells<i style="background:#6c46c4"></i>attractor on the shape<i style="background:#c2410c"></i>attractor off the shape<i style="background:#284cad"></i>split point that never escapes<i style="background:#d99a1c"></i>split point that escapes. Drag or use the arrow keys to turn the strip.</p>
+  <p id="searchOut" aria-live="polite" aria-atomic="true" style="min-height:24px"></p>
+
+  <h2>2 · Branching along other axes</h2>
+  <div class="bar">
+    <label for="q">Arms q</label><input type="range" id="q" min="2" max="8" step="1" value="5"><output id="qOut" for="q"></output>
+    <label for="s">Distance past the branch point</label><input type="range" id="s" min="-0.4" max="1.2" step="0.02" value="0.6"><output id="sOut" for="s"></output>
+  </div>
+  <canvas id="poly" role="img" aria-label="Orbit around the fixed point in the complex plane"></canvas>
+  <p id="polyOut" aria-live="polite" aria-atomic="true" style="min-height:24px"></p>
+
+  <h2>What is deduced, and what is chosen</h2>
+  <p><span class="st p">Proved here</span> holds for all inputs. <span class="st c">Finite computation</span> exact for the stated sizes, reproduced by the check. <span class="st h">Chosen</span> a design decision of this page.</p>
+
+  <p><strong>Every lattice polygon can appear, by one rule.</strong> <span class="st p">Proved here</span> Fix a prime p and a set D of digit pairs in {0..p−1}². Put P(x,y) = Σ<sub>(a,b)∈D</sub> xᵃyᵇ. In characteristic p, P(x,y)ᵖ = P(xᵖ,yᵖ), so</p>
+  <div class="eq">P^((pᵏ−1)/(p−1)) = P(x,y) · P(xᵖ,yᵖ) · … · P(x^(pᵏ⁻¹), y^(pᵏ⁻¹))   (mod p)</div>
+  <p>Base-p expansions are unique, so the monomials of the right side are exactly the cells (u,z) whose digit pairs all lie in D, each with coefficient 1. The pattern has |D|ᵏ cells, dimension log<sub>p</sub>|D|, and its outline is the convex hull of D scaled by pᵏ. The Wansun triangle is the case p = 2, D = {00, 10, 11}: the rule z AND u = z. The octagon uses digits base 4 with coefficients mod 2, where P⁴ = P(x⁴,y⁴) holds for the same reason.</p>
+  <table><tr><th>Shape</th><th>Base</th><th>Digit pairs</th><th>Dimension</th></tr>
+    <tr><td>Triangle, Wansun</td><td>2</td><td>3</td><td>log₂3 ≈ 1.585</td></tr>
+    <tr><td>Square (carpet)</td><td>3</td><td>8</td><td>log₃8 ≈ 1.893</td></tr>
+    <tr><td>Pentagon (lattice)</td><td>3</td><td>5</td><td>log₃5 ≈ 1.465</td></tr>
+    <tr><td>Hexagon</td><td>3</td><td>6</td><td>log₃6 ≈ 1.631</td></tr>
+    <tr><td>Octagon</td><td>4</td><td>8</td><td>log₄8 = 1.5</td></tr></table>
+  <p><strong>What is impossible this way.</strong> <span class="st p">Proved here</span> The outline is a polygon with vertices on the integer grid. No regular pentagon, heptagon or octagon has all its vertices on a lattice, so those cannot come from any congruence pattern of this kind; the pentagon and octagon here are lattice ones.</p>
+  <p><strong>The logistic map does branch along other axes.</strong> <span class="st p">Proved here</span> For z ↦ λz(1−z) the fixed point 1 − 1/λ has multiplier 2 − λ. On the real axis that multiplier leaves the unit circle only at −1, which is period doubling: two arms. Off the real axis it can leave at e^(2πi/q), at λ = 2 − e^(2πi/q), and there a q-cycle is born: q arms. Section 2 follows λ = 2 − (1+s)e^(2πi/q).</p>
+  <p><strong>Those q arms form a q-gon, and it is not regular.</strong> <span class="st c">Finite computation</span> For q = 2..8 the attractor at s = 0.3/q² to 1.2/q² is a q-cycle, and its vertex radii differ by 24% to 58%. The polygon becomes regular only in the limit at the branch point.</p>
+  <p><strong>The fit score.</strong> <span class="st h">Chosen</span> r from Start r to 4 runs along the strip and x across it. The score is the share of attractor points on a shape cell, averaged over r, divided by the share of cells on the shape. 1.00× is chance. The search tries 96 start values, each with x flipped or not and r reversed or not. A best fit that moves when Depth changes is an accident of the grid.</p>
+  <p><strong>The split fractal.</strong> <span class="st h">Chosen</span> Between sibling branches of period 2 to 16, the position across the gap is read as the imaginary part of λ, and each point is coloured by the escape time of the critical point ½. The height of the slice shrinks with the period.</p>
+  <p><strong>The half twist.</strong> <span class="st p">Proved here</span> With one half twist, a full turn sends x to 1 − x, and f(x) = f(1 − x) for the logistic map.</p>
+  <p class="key">Check: <code>node interactive/verify_logistic_mobius.cjs</code></p>
+</main>
+<script src="logistic-mobius.js"></script>
+</body>
+</html>

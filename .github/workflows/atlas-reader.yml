@@ -52,3 +52,5 @@ jobs:
           node --check assets/atlas-reader-init.js
           node --check assets/research-atlas.js
           node --check treasure-hunt/hunt.js
+      - name: Check the logistic strips mathematics
+        run: node interactive/verify_logistic_mobius.cjs
