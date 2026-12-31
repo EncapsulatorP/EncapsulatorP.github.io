@@ -3,13 +3,14 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <title>Recamán · Rejected steps and ghost limbs · EncapsulatorP</title>
 <link rel="stylesheet" href="../assets/atlas-palette.css?v=paper-tabs">
-<link rel="stylesheet" href="../assets/site-frame.css?v=1">
+<link rel="stylesheet" href="../assets/site-frame.css?v=2">
 <link rel="stylesheet" href="zeta-boundary-atlas.css?v=1"><link rel="stylesheet" href="recaman-ghost-limbs.css?v=1">
 <script src="recaman-ghost-math.js?v=1" defer></script><script src="recaman-ghost-limbs.js?v=1" defer></script>
 </head><body><div class="sf-band"><div class="sf-top" role="banner"><a class="sf-brand" href="../"><img src="../assets/logo-encapsulatorp-96.png" alt="" width="27" height="27">EncapsulatorP</a><nav class="is-standalone-nav" aria-label="Site navigation"><a href="../">Home</a><a href="../treasures/">Treasures</a><a href="../interactive/">Interactive</a><a href="../proofs/">Proofs</a><a href="../atlas/README.html">Atlas</a><a href="../map/">Map</a><a href="../evidence/">Evidence</a></nav></div></div>
 <main class="atlas-shell"><nav><a href="zeta-branching.html">← Zeta branching</a><a href="zeta-natural-folding.html">Natural-fold lab</a></nav>
+<p class="sf-kicker">Mermaids’ wake &nbsp;/&nbsp; Recamán</p>
 <h1>Recamán · Rejected steps and ghost limbs</h1>
-<p class="rg-intro">A break is a rejected subtraction. We separate the nonpositive wall from an already-visited value, and retain the rejected endpoint as a counterfactual coordinate. Standard Recamán is unchanged.</p>
+<p class="rg-intro">A break is a subtraction the sequence refuses. Two things cause it: the wall at zero, or a value already visited. Each refused endpoint is kept here as a ghost limb beside the standard sequence.</p>
 <div class="rg-stats"><div><small>Steps measured</small><strong id="rg-total">250,000</strong></div><div><small>Rejected</small><strong id="rg-rejected"></strong></div><div><small>Nonpositive wall</small><strong id="rg-wall"></strong></div><div><small>Visited collision</small><strong id="rg-collision"></strong></div></div>
 <section class="rg-card"><h2>When do breaks occur?</h2><p>Each of 250 bins covers 1,000 consecutive steps. Select a bin or move the step slider to inspect the exact events.</p>
 <svg id="rg-timeline" viewBox="0 0 800 120" role="img" aria-label="Recamán rejection timeline with wall and collision counts per thousand steps"></svg>
@@ -21,5 +22,5 @@
 <div class="rg-grid"><section class="rg-card"><h2>Real orbit and rejected endpoints</h2><svg id="rg-orbit" viewBox="0 0 420 300" role="img" aria-label="Local Recamán real orbit with rejected endpoints"></svg><p id="rg-readout" aria-live="polite"></p></section>
 <section class="rg-card"><h2>Perpendicular ghost route</h2><svg id="rg-route" viewBox="0 0 420 300" role="img" aria-label="Normalized complex semicircle between the accepted and rejected candidate"></svg>
 <label for="rg-angle">Lift angle <output id="rg-angle-out">90°</output></label><input id="rg-angle" type="range" min="0" max="180" value="90" step="1"><div class="viz-row"><button id="rg-perp" class="btn">90° hinge</button><button id="rg-ghost" class="btn">Rejected endpoint</button></div><p id="rg-route-out" aria-live="polite"></p></section></div>
-<section class="rg-card"><h2>Exact geometric correspondence</h2><p>For a rejected subtraction at step n, the accepted endpoint is aₙ₋₁+n and the ghost endpoint is aₙ₋₁−n. The constant-radius lift zₙ(θ)=aₙ₋₁+n exp(iθ), 0≤θ≤π, links them. Its normalized coordinate (zₙ−aₙ₋₁)/n occupies a unit semicircle. The perpendicular point is aₙ₋₁+in. This is a shadow of a memory-dependent integer recurrence, not a new orbit, an invariant attractor, or analytical continuation of the zeta function.</p></section>
+<section class="rg-card"><h2>Exact geometric correspondence</h2><p>For a rejected subtraction at step n, the accepted endpoint is aₙ₋₁+n and the ghost endpoint is aₙ₋₁−n. The constant-radius lift zₙ(θ)=aₙ₋₁+n exp(iθ), 0≤θ≤π, links them. Its normalized coordinate (zₙ−aₙ₋₁)/n occupies a unit semicircle. The perpendicular point is aₙ₋₁+in. Every ghost limb is exact integer arithmetic on the standard Recamán sequence.</p></section>
 <footer><a href="zeta-complementary-escape.html">Compare with the zeta complementary-fit geometry</a></footer></main></body></html>

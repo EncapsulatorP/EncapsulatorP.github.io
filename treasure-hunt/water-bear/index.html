@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0a1830">
+<meta name="theme-color" content="#f4f5fa">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
 <title>Pirate Water Bear · Can eight legs survive the complex seas? · EncapsulatorP</title>
 <meta name="description" content="Sail through Collatz, branched zeta and the Mandelbrot set. Test sixteen water bear silhouettes, catch a coordinate trick and find the mathematics that survives.">
@@ -11,13 +11,13 @@
 <link rel="icon" href="../../assets/favicon-32.png">
 <link rel="stylesheet" href="../../assets/atlas-palette.css?v=paper-tabs">
 <link rel="stylesheet" href="../../assets/site-frame.css?v=1">
-<link rel="stylesheet" href="voyage.css">
+<link rel="stylesheet" href="voyage.css?v=paper-1">
 <script defer src="sightings.js"></script>
 <script defer src="voyage.js"></script>
 </head>
 <body>
 <a href="#voyage" class="skip">Skip to the quest</a>
-<div class="sf-band sf-deep"><div class="sf-top" role="banner"><a class="sf-brand" href="../../"><img src="../../assets/logo-encapsulatorp-96.png" alt="" width="27" height="27">EncapsulatorP</a><nav class="is-standalone-nav" aria-label="Site navigation"><a href="../../">Home</a><a href="../../treasures/">Treasures</a><a href="../../interactive/">Interactive</a><a href="../../proofs/">Proofs</a><a href="../../atlas/README.html">Atlas</a><a href="../../map/">Map</a><a href="../../evidence/">Evidence</a></nav></div></div>
+<div class="sf-band"><div class="sf-top" role="banner"><a class="sf-brand" href="../../"><img src="../../assets/logo-encapsulatorp-96.png" alt="" width="27" height="27">EncapsulatorP</a><nav class="is-standalone-nav" aria-label="Site navigation"><a href="../../">Home</a><a href="../../treasures/">Treasures</a><a href="../../interactive/">Interactive</a><a href="../../proofs/">Proofs</a><a href="../../atlas/README.html">Atlas</a><a href="../../map/">Map</a><a href="../../evidence/">Evidence</a></nav></div></div>
 <header><nav aria-label="Site"><a href="../">← Proof board &amp; quests</a><a href="../../map/">Map</a></nav></header>
 <main>
 <div class="mast">
@@ -31,7 +31,7 @@
   </g>
   <path d="M15 78Q24 71 33 78T51 78T69 78T87 78T105 78M26 89Q35 82 44 89T62 89T80 89" fill="none" stroke="#7dc9ff" stroke-width="3"/>
  </svg>
- <div><p class="eyebrow">Treasure hunt &nbsp; / &nbsp; The complex seas</p>
+ <div><p class="eyebrow">Pirates against the crown &nbsp; / &nbsp; The complex seas</p>
  <h1>Pirate Water Bear</h1>
  <p class="lead">The captain swears those eight legs are seaworthy. Change the chart. See what floats.</p></div>
 </div>
@@ -84,9 +84,9 @@
 <tbody id="ledger-body"></tbody></table></div>
 <p>Each wind is a reversible change of coordinates on the complex sphere. In a centred frame with half-width 1 and half-height ½ we use</p>
 <p class="eq">h(u) = 0.8u / (1 + τu) &nbsp; · &nbsp; τ = 0, +0.2, −0.2</p>
-<p>For each new pixel we sample the old binary silhouette at h⁻¹(v) = v/(0.8 − τv). No sampled foreground centre leaves the frame. The calm view uses the identity. These are stress tests of a picture under replotting. Neither wind maps the Collatz dynamics onto zeta. We picked these winds after trying several charts.</p>
+<p>For each new pixel we sample the old binary silhouette at h⁻¹(v) = v/(0.8 − τv). No sampled foreground centre leaves the frame. The calm view uses the identity. Each wind replots the same picture; the dynamics underneath stay put. We chose these winds after trying several charts.</p>
 <p>Collatz uses C(z) = z + ¼ − (z/2 + ¼) cos(πz). The window has width 2.4/390 about 390 − 1/(390.5π²). Foreground stays inside |Im z| ≤ 4 and |Re z| ≤ 10⁸ for samples 0 through 69. Zeta uses |F iterated d times| &lt; 1 on [−2.5, 1.5] × [−1, 1] with a = cut = 0, λ = 1 and N = 3.</p>
-<p>Count the upper-half foreground per column. Smooth using a Gaussian with σ = 1.8% of frame width for Collatz or 0.8% for zeta. The minimum prominences are 12% and 5% of the maximum respectively. We kept the earlier survey’s body and spacing tests. The fine rule was chosen after seeing zeta. Counts are exploratory and specific to these masks.</p>
+<p>Count the upper-half foreground per column. Smooth using a Gaussian with σ = 1.8% of frame width for Collatz or 0.8% for zeta. The minimum prominences are 12% and 5% of the maximum respectively. We kept the earlier survey’s body and spacing tests. The fine rule was set after seeing zeta. The counts are for these 16 masks.</p>
 </details>
 <details id="proof"><summary>02 &nbsp; Make eight legs from a rectangle <span>Exact proof</span></summary>
 <p>A conjugacy relabels each point so taking a step and then relabelling gives the same answer as relabelling first and taking the new step. Here the original map L(z) = ¾z shrinks the open rectangle R = { |Re z| &lt; π, |Im z| &lt; 1 } into itself. For 0 ≤ t ≤ 1 take</p>
@@ -94,15 +94,15 @@
 <p>Throughout the closed rectangle, |Hₜ′ − 1| ≤ cosh(4)/32 &lt; 1. Integrating along the segment from z to w bounds |Hₜ(w) − Hₜ(z) − (w − z)| strictly below |w − z| for distinct points. Thus Hₜ is injective with nonzero derivative, and Gₜ is genuinely conjugate to L on the image.</p>
 <p>The vertical sides stay vertical. On the top and bottom edges the new coordinates are</p>
 <p class="eq">X = x − t cosh(4) sin(4x)/128<br>Y = ±[1 − t sinh(4) cos(4x)/128].</p>
-<p>X is strictly increasing. At t = 0 the thickness is constant. For every t &gt; 0 there are exactly four strict interior maxima at x = ±π/4, ±3π/4. Yet Gₜ′(0) = ¾ throughout. Run the chart backwards and all four pairs vanish. <strong>Counting paired bumps is not a conjugacy invariant.</strong> This example counts continuous maxima. A pixel detector may miss a shallow bump or count a flat plateau as one peak.</p>
+<p>X is strictly increasing. At t = 0 the thickness is constant. For every t &gt; 0 there are exactly four strict interior maxima at x = ±π/4, ±3π/4. Yet Gₜ′(0) = ¾ throughout. Run the chart backwards and all four pairs vanish. <strong>A change of chart can grow four pairs of legs or erase them.</strong> The four maxima here are exact.</p>
 </details>
 <details id="cycles"><summary>03 &nbsp; The treasure that survives <span>Local dynamics</span></summary>
 <p>The multiplier is the product of derivatives around one cycle. A holomorphic coordinate change with a holomorphic inverse preserves it by the chain rule. Near a periodic point, Koenigs’ theorem linearizes a first-return map with 0 &lt; |μ| &lt; 1 to w ↦ μw. Equal multipliers therefore give a local analytic conjugacy of those returns.</p>
 <p><strong>Period two.</strong> For C, the orbit 1 → 2 → 1 has derivative product (3/2)(1/2) = ¾. For Q<sub>c</sub>(z) = z² + c, the two genuine period-two points satisfy z² + z + c + 1 = 0, so the product of derivatives is 4(c + 1). At c = −13/16 it equals ¾ exactly.</p>
 <p>The zeta family here uses the principal power off the negative real axis, with a = 0.</p>
 <p class="eq">r = λ / (1 + exp(ζ(z<sup>α</sup> + b))) &nbsp; · &nbsp; F(z) = r + r² + … + r<sup>N</sup></p>
-<p><strong>Third ship, different rigging.</strong> For α = ¼, λ = 1.2, N = 8 the interval check brackets a shift −0.131685397740632 &lt; b &lt; −0.131685397740631 with a real two-cycle of multiplier exactly ¾. This tuned example is outside the crew list.</p>
-<p><strong>The original bear.</strong> At α = ½, b = 0.70, λ = 1, N = 3, the cycle near 0.247123 → 0.003467 → 2.841406 has period three and μ ≈ 0.06558268383523. A matching quadratic parameter lies in (−1.754272429162371, −1.754272429162370). Each bracket proves existence by interval bounds and opposite signs. Its endpoints are not the exact solution.</p>
+<p><strong>Third ship, different rigging.</strong> For α = ¼, λ = 1.2, N = 8 the interval check brackets a shift −0.131685397740632 &lt; b &lt; −0.131685397740631 with a real two-cycle of multiplier exactly ¾. This tuned ship sails outside the crew list.</p>
+<p><strong>The original bear.</strong> At α = ½, b = 0.70, λ = 1, N = 3, the cycle near 0.247123 → 0.003467 → 2.841406 has period three and μ ≈ 0.06558268383523. A matching quadratic parameter lies in (−1.754272429162371, −1.754272429162370). Each bracket proves the solution lies inside it, by interval bounds and opposite signs.</p>
 <p><strong>Where the charts end.</strong> The original three-cycle cannot be carried to a two-cycle by conjugacy. Its multiplier also differs. At z = 0.09 the original zeta map has one-sided limits 3 and 0, so the full picture crosses a discontinuity. C has an attracting fixed point at 0. Both finite fixed points of Q at −13/16 repel, with derivatives 1 ± √17/2. No global conjugacy of these two plane maps can carry that attracting point across.</p>
 <p>A Mandelbrot pixel varies <em>c</em> with initial point 0. A Collatz or zeta pixel varies the initial point. The seahorse’s apparent feet are a visual comparison in the parameter plane.</p>
 </details>

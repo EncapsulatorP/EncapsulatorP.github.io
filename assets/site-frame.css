@@ -13,3 +13,4 @@ html.ix-embedded .sf-band{display:none}
 @media(max-width:600px){.sf-top{padding-block:8px}.sf-top .sf-brand{font-size:17px}}
 @media print{.sf-band{display:none}}
 .sf-top a:hover{text-decoration:none}
+.sf-kicker{margin:0 0 6px;font:600 11px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--atlas-violet)}

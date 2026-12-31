@@ -18,7 +18,7 @@
 <script async src="/assets/site-analytics.js"></script></head>
 <body>
 <div class="sf-band"><div class="sf-top" role="banner"><a class="sf-brand" href="../../"><img src="../../assets/logo-encapsulatorp-96.png" alt="" width="27" height="27">EncapsulatorP</a><nav class="is-standalone-nav" aria-label="Site navigation"><a href="../../">Home</a><a href="../../treasures/">Treasures</a><a href="../../interactive/">Interactive</a><a href="../../proofs/">Proofs</a><a href="../../atlas/README.html">Atlas</a><a href="../../map/">Map</a><a href="../../evidence/">Evidence</a></nav></div></div>
-<header><a class="brand" href="../grassmannian.html#two-rules">← Grassmannian room</a><div class="eyebrow">Grassmannian studies &nbsp; / &nbsp; 15</div></header>
+<header><a class="brand" href="../grassmannian.html#two-rules">← Grassmannian room</a><div class="eyebrow">The crown’s 24 jewels &nbsp; / &nbsp; Grassmannian 15</div></header>
 <div class="mast"><h1>Two rules, <em>one eta product.</em></h1>
 <p>Five cells give two distinct symmetries of a 24-point code. Their modular fingerprints agree. The inverse flight of 137 supplies a separate test on the same binary planes.</p></div>
 <nav aria-label="Views">
@@ -121,9 +121,9 @@
 
 <h3>1. A binary ring, two conjugacy classes</h3>
 <p>Label the five cells 0 to 4. Let S send cell i to i + 1 cyclically. Write M = I + S + S⁻¹ for Rule 150 and N = S + S⁻¹ for Rule 90. On the four-dimensional even-parity space H, the sum I + S + S² + S³ + S⁴ vanishes. In characteristic two this is M² + M + I. Thus M has order three and fixes no nonzero element of H. The nonidentity powers of S fix only constant words on five cells, and only zero among those lies in H. Here N = M² on H. This statement concerns five cells. On a four-cell ring N² = S² + S⁻² = 0.</p>
-<p>Choose a moving frame, one cell of spatial shift after each update. This is an explicit modelling choice. For g = SM on H we have g⁶ = S, g¹⁰ = M. If gʲ fixes a nonzero point, both Sʲ and Mʲ fix it, forcing 15 to divide j. Therefore H minus zero is one orbit. The quotient sets below are sets of orbits, not quotient vector spaces.</p>
+<p>Choose a moving frame, one cell of spatial shift after each update. This is an explicit modelling choice. For g = SM on H we have g⁶ = S, g¹⁰ = M. If gʲ fixes a nonzero point, both Sʲ and Mʲ fix it, forcing 15 to divide j. Therefore H minus zero is one orbit. The quotient sets below are sets of orbits.</p>
 <div class="formula">X = H ⊔ (H<sup>×</sup>/⟨M⟩) ⊔ (H<sup>×</sup>/⟨S⟩) &nbsp; · &nbsp; |X| = 16 + 5 + 3 = 24</div>
-<p>The induced permutation has cycles of lengths 1, 15, 5 and 3. Moving Rule 90 gives SN = g¹¹. We use this same 24-point set for both. The 15-cycle alone does not specify a code. The construction below supplies the missing compatibility.</p>
+<p>The induced permutation has cycles of lengths 1, 15, 5 and 3. Moving Rule 90 gives SN = g¹¹. We use this same 24-point set for both. The code comes from the 15-cycle together with the compatibility built below.</p>
 
 <h3>2. An explicit extended Golay code</h3>
 <p>Identify H with four binary coordinates by appending their parity as cell 4. On the 16 points use the truth tables of polynomials of degree at most two, modulo affine tables. Call this six-dimensional space W. On the extra eight points take the even-weight words modulo the all-ones word, giving another six-dimensional space V. On each quotient Q is half the Hamming weight modulo two. For W, adding an affine word leaves Q unchanged since its weight is divisible by four and its dot product with a quadratic word is zero. For V, complementation also leaves Q unchanged.</p>
@@ -151,7 +151,7 @@
 <tr><td>B</td><td>011110</td><td>0, 3, 12, 15</td><td>7</td></tr>
 <tr><td>C</td><td>101101</td><td>0, 5, 10, 15</td><td>3, 13, 73, 167, 487</td></tr>
 </tbody></table>
-<p>The rational limiting plane has second direction given by centring (64,16,4,1). Its primitive wedge is (13,2,−15,5,8,7), giving C. The labels A, B, C describe individual prime contributions. They do not classify the logarithmic plane as a rational plane.</p>
+<p>The rational limiting plane has second direction given by centring (64,16,4,1). Its primitive wedge is (13,2,−15,5,8,7), giving C. The labels A, B, C describe individual prime contributions, one prime at a time.</p>
 
 <h3>4. Deriving the seed frequency</h3>
 <p>Write x₀ = 4t + 3 and xᵢ₊₁ = 4xᵢ + 1. A prime shared across a gap d divides (4ᵈ − 1)/3. For d = 1, 2, 3 these numbers are 1, 5, 21. So the only shared primes are 5 at distance two and 3 or 7 at distance three. Each has minimum shared valuation one. Every prime occurring at a single position gives C. At least one such prime exists because the two middle entries are coprime, exceed one, and only 5 could be shared for either middle entry.</p>
@@ -166,13 +166,13 @@
 </tbody></table>
 <p>The Chinese remainder theorem gives independence across the three primes for any finite truncation. The omitted tails tend to zero by the displayed geometric law. Since C always occurs, inclusion–exclusion gives the fraction of seeds hitting all three planes.</p>
 <div class="formula">1 − ∏(1−aₚ) − ∏(1−bₚ) + ∏(1−aₚ−bₚ) = 277006591 / 5126940000.</div>
-<p>The frequency is a consequence of the chosen valuation statistic. The comparison with 100,000 seeds checks implementation. The frequency does not establish a special status for 137 or a claim about a physical constant.</p>
+<p>The frequency is a consequence of the chosen valuation statistic. The comparison with 100,000 seeds checks implementation. It holds for every seed m = 6t + 5, and 137 is one of them.</p>
 
 <h3>5. A genuine graded trace and the modular boundary</h3>
 <p>Let V be the complex permutation representation on the 24 labels. Put one copy of V in each positive grade n and form the symmetric algebra of their direct sum. The trace of g on it is</p>
 <div class="formula">∏<sub>n≥1</sub> det(I − qⁿg)<sup>−1</sup> = ∏<sub>n≥1, d|15</sub>(1 − q<sup>nd</sup>)<sup>−1</sup> = q / η<sub>g</sub>(τ).</div>
 <p>Each cycle of length d contributes 1 − q<sup>nd</sup> to the determinant. The eta-product shift is (1+3+5+15)/24 = 1. The positive eta product is the known weight-two newform <a href="https://www.lmfdb.org/ModularForm/GL2/Q/holomorphic/15/2/a/a/">15.2.a.a</a>. The reciprocal with its grading shift is the trace just constructed. Neither expression was fitted to the Recamán ranks.</p>
-<p><a href="https://arxiv.org/pdf/2208.00574#page=3">Wang and Williams, Theorem 1.3</a> gives a meromorphic Borcherds product of weight 4/2 − 2 = 0 on U(15) ⊕ U ⊕ A₁, with their conventions. The input Jacobi forms for powers 1, 3, 5, 15 are indexed by 15AB, 5A, 3A, 1A respectively. These are additional mathematical data from the published theory. Their equation (3.2) gives the first Fourier–Jacobi coefficient η<sub>g</sub> φ<sub>−2,1</sub>. The software expands that coefficient through q²⁰. It does not compute the whole Siegel product or derive the Mathieu mock modular module from the automaton.</p>
+<p><a href="https://arxiv.org/pdf/2208.00574#page=3">Wang and Williams, Theorem 1.3</a> gives a meromorphic Borcherds product of weight 4/2 − 2 = 0 on U(15) ⊕ U ⊕ A₁, with their conventions. The input Jacobi forms for powers 1, 3, 5, 15 are indexed by 15AB, 5A, 3A, 1A respectively. These are additional mathematical data from the published theory. Their equation (3.2) gives the first Fourier–Jacobi coefficient η<sub>g</sub> φ<sub>−2,1</sub>. The software expands that coefficient through q²⁰. The software’s part is that one coefficient, expanded through q²⁰.</p>
 
 <h3>6. Which Recamán quantity survives?</h3>
 <p>Use the atlas convention b₁ = 1 and bᵢ = 0 for a legal subtraction, 1 for an upward step. Stack columns b<sub>1+2ⁱt+r</sub> for 0 ≤ i ≤ j and 0 ≤ r &lt; 2ⁱ, restricting rows to 0 ≤ t &lt; D. Write Rⱼ(D) for binary rank and Dⱼ for the least D achieving 2<sup>j+1</sup>−1. The experiment generates 134,217,728 decisions without padding. It finds all 8,191 columns independent at j = 12. A full-rank finite restriction certifies that the infinite columns are independent. Consequently the first thirteen coefficients of the untruncated dimension-increment series agree exactly with 1/(1−2q). The calculation says nothing about depth 13 and beyond.</p>
