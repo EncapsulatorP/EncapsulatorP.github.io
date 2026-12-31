@@ -1,7 +1,9 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Proof of Annoyance · Can an LLM be annoyed by irrational questions? · EncapsulatorP</title>
+<!doctype html><html lang="en" class="sf-type"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Proof of Annoyance · Can an LLM be annoyed by irrational questions? · EncapsulatorP</title>
 <meta name="description" content="Compare two irrational rotations on primes. Test 511 zero correlations, reveal the 512th and inspect the Lean proof and Khinchin limit assumptions.">
 <meta name="theme-color" content="#091323">
 <link rel="canonical" href="https://encapsulatorp.com/treasure-hunt/proof-of-annoyance/">
+<link rel="stylesheet" href="../../assets/atlas-palette.css?v=paper-tabs">
+<link rel="stylesheet" href="../../assets/site-frame.css?v=1">
 <style>
 :root{color-scheme:dark;--ink:#f0f5ff;--mut:#abbed4;--sky:#81caff;--amber:#ffb95c;--bg:#091323;--edge:#283b53;--panel:#112139}*{box-sizing:border-box}
 body{margin:auto;background:var(--bg);max-width:1140px;padding:24px clamp(16px,4vw,50px) 50px;font:17px/1.5 Inter,system-ui,sans-serif;color:var(--ink)}
@@ -36,8 +38,8 @@ p.reply{margin:0;color:var(--amber);font-size:18px;font-weight:600}
 :focus-visible{outline:2px solid #ffbd60;outline-offset:3px}
 @media(max-width:720px){.instrument{grid-template-columns:1fr}.instrument figure{padding:10px}#dial{max-width:230px}.ask{padding:16px}.overture .row{gap:13px}.overture h1{font-size:clamp(32px,7vw,46px)}.wide{display:none}header nav{gap:14px}header a{font-size:14px}#result{min-height:4em}p.reply{font-size:16px}.askstats small{font-size:13px}}
 </style></head>
-<body><header><a class="ep" href="https://encapsulatorp.com/">Encapsulator<span>P</span></a>
-<nav aria-label="More on EncapsulatorP"><a href="https://encapsulatorp.com/treasure-hunt/">← Proof board &amp; quests</a><a href="#proof">Lean proof</a><a href="#window">Prime map</a></nav></header>
+<body><div class="sf-band sf-deep"><div class="sf-top" role="banner"><a class="sf-brand" href="../../"><img src="../../assets/logo-encapsulatorp-96.png" alt="" width="27" height="27">EncapsulatorP</a><nav class="is-standalone-nav" aria-label="Site navigation"><a href="../../">Home</a><a href="../../treasures/">Treasures</a><a href="../../interactive/">Interactive</a><a href="../../proofs/">Proofs</a><a href="../../atlas/README.html">Atlas</a><a href="../../map/">Map</a><a href="../../evidence/">Evidence</a></nav></div></div>
+<header><nav aria-label="More on EncapsulatorP"><a href="https://encapsulatorp.com/treasure-hunt/">← Proof board &amp; quests</a><a href="#proof">Lean proof</a><a href="#window">Prime map</a><a href="#crossing">Sign change</a></nav></header>
 <main>
 <div class="overture">
 <div class="eyebrow">Proof of Annoyance &nbsp; / &nbsp; Prime polarity</div>
@@ -127,6 +129,18 @@ p.reply{margin:0;color:var(--amber);font-size:18px;font-weight:600}
 </tbody></table></div>
 <p><small>The first four rows use the classical prime Fourier law. The local Lean proof of the last row also takes two consequences of complex Schanuel as inputs. The last row averages the squared difference between the two scores for A<sub>m</sub> and A<sub>m+1</sub>.</small></p>
 <details><summary>Where can an exception hide?</summary><p>For a fixed irrational coefficient y, its dependent partners are exactly r + sy with rational r and nonzero rational s. They form a countable dense set. A family of irrational coefficients with disjoint such sets can have at most one dependent member for any target. Under the two transcendence inputs, the positive approximants form such a family.</p><p>For any irrational x the approximants x − 1/(m+1) instead have an exceptional pair at every index. Strict convergence alone cannot guarantee independence.</p></details>
+</section>
+<section id="crossing"><div class="eyebrow">05 &nbsp; / &nbsp; Extended experiment</div><h2>The first sign change, predicted</h2>
+<p>For each truncation A<sub>m</sub>, take every prime from 2 onward and record the first prime at which the running sum of cos(2πpδ<sub>m</sub>) becomes nonpositive. Two predictions with no fitted parameter are compared with it: the simple scale 1/(2δ<sub>m</sub>), and the first root of the same integral weighted by 1/ln t.</p>
+<div class="scroll"><table><thead><tr><th>Terms m</th><th>Simple scale</th><th>Weighted root</th><th>First crossing</th><th>Error vs root</th></tr></thead><tbody>
+<tr><td>8</td><td>326,879</td><td>347,111</td><td class="pos">346,529</td><td>0.168%</td></tr>
+<tr><td>9</td><td>1,454,806</td><td>1,532,284</td><td class="pos">1,531,217</td><td>0.070%</td></tr>
+<tr><td>10</td><td>6,407,296</td><td>6,707,319</td><td class="pos">6,706,591</td><td>0.011%</td></tr>
+<tr><td>11</td><td>27,978,961</td><td>29,149,449</td><td class="pos">29,147,399</td><td>0.0070%</td></tr>
+<tr><td>12</td><td>121,308,831</td><td>125,899,028</td><td class="pos">125,894,009</td><td>0.0040%</td></tr>
+<tr><td>13</td><td>522,791,484</td><td>540,859,905</td><td class="pos">540,852,167</td><td>0.0014%</td></tr>
+</tbody></table></div>
+<p><small>The 13-term prediction was fixed before that range was scanned; the crossing came after 28,390,795 primes. A segmented-sieve Python run and an unsegmented C++ run with long-double sums gave the same six crossing primes and counts. Both share the high-precision inputs for δ<sub>m</sub>. This is the crossing of one Fourier average, a numerical result separate from the limit argument above.</small></p>
 </section>
 </main><footer>Sources &nbsp;·&nbsp; <a href="https://github.com/EncapsulatorP/prime-polarity">Prime Polarity</a> &nbsp;·&nbsp; <a href="https://arxiv.org/pdf/1701.00101#page=18">Prime Fourier law</a> &nbsp;·&nbsp; <a href="https://arxiv.org/pdf/1801.09160#page=24">Reduced residue sums</a> &nbsp;·&nbsp; <a href="https://www.davidhbailey.com/dhbpapers/khinchine.pdf#page=2">Khinchin series</a> &nbsp;·&nbsp; <a href="https://math.mit.edu/~drew/schanuel/">Schanuel verification</a></footer>
 <script>
