@@ -289,7 +289,7 @@
 #interactives[open] > summary { background: var(--atlas-selection); }
 .tr-catalog { margin-top: 20px; padding: 18px 22px; border: 1px solid var(--atlas-line); background: var(--atlas-surface); border-radius: 8px; }
 .tr-catalog label { font-weight: 550; }
-.tr-catalog input { border: 1px solid #b8c2d9; border-radius: 6px; max-width: 100%; padding: 9px 12px; margin-inline: 10px; font-size: 1rem; }
+.tr-catalog input { width: min(22rem, 40vw); font-weight: 400; border: 1px solid #b8c2d9; border-radius: 6px; max-width: 100%; padding: 9px 12px; margin-inline: 10px; font-size: 1rem; }
 #lab-count { font-size: .88rem; color: var(--atlas-muted); }
 .lab-groups { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,224px),1fr)); gap: 16px; }
 .lab-groups h3 { font: 600 1.18rem var(--atlas-serif); margin: 20px 0 8px; }

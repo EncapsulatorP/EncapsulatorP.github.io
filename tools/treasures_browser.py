@@ -31,6 +31,7 @@ def check(browser):
     for width in (320, 390, 768, 1090, 1440):
         page.set_viewport_size({"width": width, "height": 910})
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
+        assert page.locator("#lab-query").bounding_box()["width"] >= 210, width
     for term, url in [("Klein bottle", "zeta-collatz-flight-3d.html"), ("2-leg", "Lag-13.html"),
                       ("Sun Wan", "wansun.html"), ("Moebius polygon", "logistic-mobius.html#q3")]:
         page.fill("#lab-query", term)
