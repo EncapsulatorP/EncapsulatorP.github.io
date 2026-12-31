@@ -96,10 +96,11 @@ def build_proofs() -> str:
              "transfer, the finite-cycle sum, the reflection conjugacy and the specialization to Mathlib’s real-axis zeta kernel away from the pole.",
              '<p class="sx-more"><a href="../proofs/zeta-branch-pairing/BranchPairing.lean">Lean source</a> · '
              '<a href="../interactive/zeta-branching.html">Zeta branching</a></p>'),
-        card("Lean 4 core library · no sorry, no native_decide · 12 theorems", "lean",
+        card("Lean 4 core library · no sorry, no native_decide · 19 theorems", "lean",
              "Kernel bridge: the repunit flight is a slope at a fixed point", "../kernels/#bridge",
              "The shortcut step fixes −1 and is exactly linear around it, −1 + 2t ↦ −1 + 3t. So 2^k − 1 flies along "
-             "3^j·2^(k−j) − 1, and the exact power of two in its distance to −1 drops by one at each step.",
+             "3^j·2^(k−j) − 1, and the exact power of two in its distance to −1 drops by one at each step. "
+             "The inverse flight has the same form around −1/3.",
              '<p class="sx-more"><a href="../proofs/kernel-bridge/KernelBridge.lean">Lean source</a> · '
              '<a href="../kernels/">Kernel map</a></p>'),
     ]
@@ -300,6 +301,7 @@ KERNELS = [
      [("Two alternating phases, one convergent construction", "atlas/entries/alternating-tower-convergence.html", "u = c^(−v) · v = c^u"),
       ("A sharp ceiling, and two bases for one remainder", "atlas/entries/tower-envelope.html", "v_max = exp(W₀(1/e))"),
       ("The ordinary tower that slows down near e", "atlas/entries/critical-tower.html", "e − xₙ ∼ 2e / n"),
+      ("Mixed power towers: a convergence criterion", "atlas/proofs/mixed-tower-criterion.html", "√n·Δₙ → √(12/c) · a² + b = c/6"),
       ("Carry a perturbation back through a power tower", "atlas/entries/logarithmic-transport.html", ""),
       ("Omega Stability · the connected thread", "atlas/entries/omega-stability.html", ""),
       ("Reverse two prime layers; change the second harmonic", "atlas/entries/prime-layer-waves.html", ""),
@@ -316,6 +318,8 @@ KERNELS = [
       ("Exact Newton degrees on dyadic classes", "atlas/dyadic-classification.html", "D₍b+2₎ = D₍b₎ + 2ʳ"),
       ("A binary repunit hands its first flight to a power of three", "atlas/entries/binary-repunit-flight.html", "Sʲ(2ᵏ − 1) = 3ʲ·2ᵏ⁻ʲ − 1"),
       ("Never-stopping Collatz flights", "interactive/zeta-collatz-flight-3d.html", "2^⌊jθ⌋ < 3^j"),
+      ("The alpha-decoupled flight plane", "atlas/grassmannian.html#inverse-flights", "3nₖ + 1 = m·2ᵏ · nₖ₊₂ = 4nₖ + 1"),
+      ("A shear changes the frame, not the Grassmannian shadow", "atlas/entries/grassmannian-shear-invariance.html", "u ∧ (v + εu) = u ∧ v"),
       ("Two legs and the lag-13 ring", "interactive/riemann-hypersphere-deductions.html#b5b", "2⁸ − 3⁵ = 13"),
       ("Prime towers made of carries", "atlas/entries/factorial-valuations.html", ""),
       ("Carry drift lab", "interactive/carry-drift.html", ""),
@@ -328,14 +332,6 @@ KERNELS = [
       ("A square next door to every twin-prime product", "atlas/entries/twin-mobius.html", "Ω(m² − 1) = 2 ⇔ m − 1, m + 1 prime"),
       ("Where twins can meet a power-of-two centre", "atlas/entries/goldbach-power-two-spine.html", "d ≡ 3 (mod 6)"),
       ("Forty-eight arithmetic lanes", "atlas/entries/wheel-210.html", "")]),
-]
-KERNEL_OPEN = [
-    ("Mixed power towers: a convergence criterion", "atlas/proofs/mixed-tower-criterion.html",
-     "Its width B_n^(−1/2) has the K1 exponent. To place it in K1, reduce its proof to the slope −1 form."),
-    ("The alpha-decoupled flight plane", "atlas/grassmannian.html#inverse-flights",
-     "Built from inverse Collatz branches, so K2 is the likely home. To place it, write the plane in two-adic coordinates."),
-    ("A shear changes the frame, not the Grassmannian shadow", "atlas/entries/grassmannian-shear-invariance.html",
-     "Goes wherever the flight plane goes."),
 ]
 KERNEL_ALONE = [
     ("Catalan’s constant at the centre of a beta disk", "atlas/entries/beta-catalan-disk.html"),
@@ -388,6 +384,14 @@ def build_kernels() -> str:
              "../proofs/kernel-bridge/KernelBridge.lean",
              "The distance to −1 is 3^j·2^(k−j). Its size grows by 3/2 at each step, and its exact power of two drops by one. "
              "The same slope is read in the real norm and in the two-adic norm."),
+        card("Checked in Lean · core library, no sorry", "lean", "The inverse flight is linear around −1/3",
+             "../proofs/kernel-bridge/KernelBridge.lean",
+             "The odd predecessors of m satisfy 3n + 1 = m·2^k. Two more halvings send n to 4n + 1, which fixes −1/3 and "
+             "multiplies 3n + 1 by exactly 4. So 91, 365, 1461, 5845 lead to 137, and 3n ≡ −1 modulo 2^k."),
+        card("Hand derivation from the Lean-checked form", "proved", "The fixed point opens the flight plane",
+             "../atlas/grassmannian.html#inverse-flights",
+             "Since nₖ = −1/3 + (m/3)·2^k, the correction of the flight plane is r(k) = log(nₖ / (nₖ + 1/3)). "
+             "The slope gives the linear term, which the shear removes; the offset −1/3 of the fixed point gives the second direction of the plane."),
     ]
     forms = [
         card("Hand derivation · agrees with the proved tower law", "proved", "Slope +1: approach like 1/n",
@@ -399,20 +403,22 @@ def build_kernels() -> str:
              "For f(x) = −x + a·x² + b·x³ with a² + b > 0 the second iterate is x − 2(a² + b)·x³ up to fourth order. "
              "After n applications of f, from a small nonzero start, the distance behaves like (2(a² + b)·n)^(−1/2). "
              "The logistic two-cycle at r = 1 + √6 is this case."),
+        card("Computed · agrees with the proved width constant to 12 digits", "computed", "Mixed towers are the slope −1 form",
+             "../atlas/proofs/mixed-tower-criterion.html",
+             "In u = x^(−1/√2) the critical pair has slope −1 and a² + b = c/6, which gives √n·Δₙ → √(12/c) = 0.98907…. "
+             "For changing pairs, step 4 of the written proof is the same cubic loss with a multiplier Mᵢ at each pair. "
+             'Run <code>python3 proofs/kernel-bridge/mixed_tower_normal_form.py</code>.'),
     ]
     body = "\n".join([
         '<nav class="sx-jump" aria-label="On this page"><a href="#kernels">Three kernels</a><a href="#bridge">Bridge K1–K2</a>'
-        '<a href="#forms">Two normal forms</a><a href="#open">To place next</a><a href="#alone">Standing alone</a></nav>',
+        '<a href="#forms">Normal forms</a><a href="#alone">Standing alone</a></nav>',
         f'<section class="sx-section" id="kernels" aria-labelledby="kernels-title"><div class="sx-head"><h2 id="kernels-title">Three kernels</h2>'
         f'<p>{placed} exact results, each under the mechanism that produces it.</p></div><div class="sx-families">{groups}</div></section>',
         section("bridge", "The bridge between K1 and K2",
-                'The repunit flight is a K1 statement read in the two-adic norm. Run <code>lean proofs/kernel-bridge/KernelBridge.lean</code> '
+                'The repunit flight and the inverse flight are K1 statements read in the two-adic norm, at the fixed points −1 and −1/3. Run <code>lean proofs/kernel-bridge/KernelBridge.lean</code> '
                 '(Lean 4.19.0). The Mahler degree laws stay in K2 beside it. '
                 '<a href="../proofs/kernel-bridge/README.md">Notes</a>.', bridge),
-        section("forms", "Two normal forms behind K1", "Derived by hand from the Taylor expansion at the fixed point; not machine-checked.", forms),
-        f'<section class="sx-section" id="open" aria-labelledby="open-title"><div class="sx-head"><h2 id="open-title">To place next</h2>'
-        '<p>Each has a likely kernel and one step that would settle it.</p></div><div class="sx-families"><div class="sx-family"><ul>'
-        + "".join(li(t, h, "", n) for t, h, n in KERNEL_OPEN) + "</ul></div></div></section>",
+        section("forms", "Normal forms behind K1", "The first two are derived by hand from the Taylor expansion at the fixed point; the third is computed. None is machine-checked.", forms),
         f'<section class="sx-section" id="alone" aria-labelledby="alone-title"><div class="sx-head"><h2 id="alone-title">Standing alone</h2>'
         f'<p>{len(KERNEL_ALONE)} exact results that hold by themselves. One kernel for everything would need the prime-pair counts '
         'written as a trace of a transfer operator; that step is open.</p></div><div class="sx-families"><div class="sx-family"><ul>'
