@@ -1,0 +1,26 @@
+/* Reach chart: rings by clicks from Home, dots sized by PageRank. */
+.rc-figure{margin:18px 0 8px;padding:10px;background:var(--atlas-surface);border:1px solid var(--atlas-line);border-radius:16px}
+.rc-chart{display:block;width:100%;height:auto}
+.rc-ring{fill:none;stroke:var(--atlas-line);stroke-dasharray:3 6}
+.rc-ringlab{paint-order:stroke;stroke:var(--atlas-surface);stroke-width:5px;font:600 11px/1 ui-monospace,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;fill:var(--atlas-muted);text-anchor:middle}
+.rc-edge{stroke:#9ab9f5;stroke-width:.7;opacity:.55}
+.rc-node{fill:var(--atlas-accent);stroke:#fff;stroke-width:1.2;cursor:pointer}
+.rc-node:hover{fill:var(--atlas-violet)}
+.rc-tricky{fill:#e0457f}
+.rc-far{fill:var(--atlas-violet)}
+.rc-tricky.rc-far{fill:#e0457f}
+.rc-lab{font:600 12px/1 system-ui,sans-serif;fill:var(--atlas-ink);text-anchor:middle;paint-order:stroke;stroke:var(--atlas-surface);stroke-width:4px;pointer-events:none}
+.rc-key{display:flex;flex-wrap:wrap;gap:8px 22px;margin:22px 0 0;font-size:14px;color:var(--atlas-muted)}
+.rc-key span{display:inline-flex;align-items:center;gap:8px}
+.rc-dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--atlas-accent)}
+.rc-dot-tricky{background:#e0457f}.rc-dot-far{background:var(--atlas-violet)}
+.rc-how{max-width:78ch;font-size:13.5px;color:var(--atlas-muted)}
+.rc-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--atlas-line)}
+.rc-list li{display:grid;grid-template-columns:minmax(0,1fr) 120px 92px;gap:6px 14px;align-items:center;padding:8px 2px;border-bottom:1px solid var(--atlas-line);font-size:14.5px}
+.rc-list li>a{grid-column:1;min-width:0}
+.rc-chip{grid-column:1;justify-self:start;padding:2px 8px;border-radius:999px;background:#fbe6ee;color:#a3214f;font:600 11px/1.5 ui-monospace,Consolas,monospace;letter-spacing:.06em;text-transform:uppercase}
+.rc-note{grid-column:1;font-size:12.5px;color:var(--atlas-muted)}
+.rc-meta{grid-column:2;grid-row:1;height:6px;border-radius:3px;background:var(--atlas-tint);overflow:hidden}
+.rc-meta i{display:block;height:100%;background:var(--atlas-accent)}
+.rc-num{grid-column:3;grid-row:1;text-align:right;font:12px/1 ui-monospace,Consolas,monospace;color:var(--atlas-muted);white-space:nowrap}
+@media(max-width:640px){.rc-list li{grid-template-columns:minmax(0,1fr) 78px}.rc-meta{display:none}.rc-num{grid-column:2}.rc-lab{font-size:15px}}

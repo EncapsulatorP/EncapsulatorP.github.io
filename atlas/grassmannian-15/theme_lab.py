@@ -36,5 +36,21 @@ rep('<title>Two rules, one eta product · EncapsulatorP</title>',
     '<title>Two rules, one eta product · EncapsulatorP</title>\n<meta name="description" content="Five cells, two automaton rules and a 24-point code: an explicit order-15 element of the Mathieu group M24, its level-15 eta product, a prime-valuation statistic for the inverse flight of 137, and Recamán ranks through depth 12.">\n<link rel="canonical" href="https://encapsulatorp.com/atlas/grassmannian-15/">\n<link rel="icon" href="../../assets/favicon-32.png">')
 rep('<footer><span>EncapsulatorP · Research prototype · 24 December 2026</span><span>All computations and data are local.</span></footer>',
     '<footer><span>Zolton · ChatGPT, on proposals by Grok · independent checks by Claude · 24 December 2026</span><span>All computations and data are local. <a href="README.md">Package notes</a> · <a href="independent_check.py">independent check</a> · <a href="Grassmannian-15.html">lab as supplied</a></span></footer>')
+# site header, palette file and serif headline, as on the other standalone pages
+rep('<html lang="en">', '<html lang="en" class="sf-type">')
+rep('<style>', '<link rel="stylesheet" href="../../assets/atlas-palette.css?v=paper-tabs">\n<link rel="stylesheet" href="../../assets/site-frame.css?v=1">\n<style>')
+rep('<body>\n', '<body>\n<div class="sf-band"><div class="sf-top" role="banner"><a class="sf-brand" href="../../"><img src="../../assets/logo-encapsulatorp-96.png" alt="" width="27" height="27">EncapsulatorP</a><nav class="is-standalone-nav" aria-label="Site navigation"><a href="../../">Home</a><a href="../../treasures/">Treasures</a><a href="../../interactive/">Interactive</a><a href="../../proofs/">Proofs</a><a href="../../atlas/README.html">Atlas</a><a href="../../map/">Map</a><a href="../../evidence/">Evidence</a></nav></div></div>\n')
+rep('← Grassmannian room · Encapsulator<b>P</b></a><div class="eyebrow">Grassmannian studies &nbsp; / &nbsp; 15</div>',
+    '← Grassmannian room</a><div class="eyebrow">The crown’s 24 jewels &nbsp; / &nbsp; Grassmannian 15</div>')
+# plain statements in place of the "does not" sentences
+rep('The quotient sets below are sets of orbits, not quotient vector spaces.', 'The quotient sets below are sets of orbits.')
+rep('The 15-cycle alone does not specify a code. The construction below supplies the missing compatibility.',
+    'The code comes from the 15-cycle together with the compatibility built below.')
+rep('The labels A, B, C describe individual prime contributions. They do not classify the logarithmic plane as a rational plane.',
+    'The labels A, B, C describe individual prime contributions, one prime at a time.')
+rep('The frequency does not establish a special status for 137 or a claim about a physical constant.',
+    'The frequency is the density over the whole family m = 6t + 5; 137 is one seed that hits all three planes.')
+rep('It does not compute the whole Siegel product or derive the Mathieu mock modular module from the automaton.',
+    'The software’s part is that one coefficient, expanded through q²⁰.')
 Path('index.html').write_text(s, encoding='utf-8')
 print('index.html written,', len(s), 'characters')
