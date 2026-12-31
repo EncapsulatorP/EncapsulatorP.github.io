@@ -16,6 +16,16 @@ The shortcut step on odd integers is x ↦ (3x + 1)/2, written without division 
 4. **Two norms.** The distance to −1 after j steps is 3^j·2^m. It is divisible by 2^m and not by 2^(m+1), and
    twice the next distance is three times the current one.
 5. **Worked case.** 31 → 47 → 71 → 107 → 161 → 242 = 3⁵ − 1.
+6. **The inverse flight.** The odd predecessors of m satisfy 3n + 1 = m·2^k. The map n ↦ 4n + 1 fixes −1/3 only,
+   multiplies 3n + 1 by exactly 4, and takes the predecessor with k halvings to the one with k + 2. Hence
+   3n ≡ −1 modulo 2^k. Worked case: 91, 365, 1461, 5845 for m = 137.
+
+## The mixed-tower check
+
+`mixed_tower_normal_form.py` (Python, standard library, double precision) expands the critical repeating pair of the
+[mixed-tower criterion](https://encapsulatorp.com/atlas/proofs/mixed-tower-criterion.html) in the coordinate
+u = x^(−1/√2). It finds slope −1 and a² + b = c/6 with c = 4(1 + λ∗)e^(2λ∗s∗), which gives the width constant
+√(12/c) = 0.9890730646 of that page. It is a numerical check, not a proof.
 
 ## Scope
 
@@ -23,8 +33,10 @@ The shortcut step on odd integers is x ↦ (3x + 1)/2, written without division 
   which is how it joins the fixed-point results for towers and the logistic map on the Kernel map.
 - The two normal forms on the Kernel map (slope +1 gives 1/n, slope −1 gives n^(−1/2)) are hand derivations.
   They are not in this file.
-- The file covers the ladder from a repunit down to 3^k − 1. It makes no statement about the orbit after that,
-  and the Collatz conjecture is not used.
+- The file covers the ladder from a repunit down to 3^k − 1 and the predecessors of one odd number. It makes no
+  statement about the orbit after that, and the Collatz conjecture is not used.
+- That the fixed point −1/3 opens the Grassmannian flight plane is a hand derivation from item 6, written on the
+  Kernel map. It is not in the Lean file.
 
 ## Reproduce
 
@@ -32,5 +44,9 @@ The shortcut step on odd integers is x ↦ (3x + 1)/2, written without division 
 lean KernelBridge.lean        # Lean 4.19.0, core library, a few seconds
 ```
 
-12 theorems, no `sorry`, no `native_decide`. `repunit_flight`, `distance_two_power` and `linear_at_minus_one`
-depend on `propext` and `Quot.sound` only.
+19 theorems, no `sorry`, no `native_decide`. `repunit_flight`, `distance_two_power`, `linear_at_minus_one` and
+`pred_step` depend on `propext` and `Quot.sound` only.
+
+```sh
+python3 mixed_tower_normal_form.py   # Python 3.10+, no packages
+```

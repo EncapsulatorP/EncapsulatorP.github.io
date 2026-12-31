@@ -14,9 +14,12 @@
   4. Two norms: the distance to −1 after j steps is 3^j · 2^(k−j). Its exact
      power of two is k − j, one less at each step, while its size grows by 3/2.
 
-  This places the repunit flight (2-adic kernel) under the same mechanism as
-  the real fixed-point results (slope at a fixed point). It says nothing about
-  what an orbit does after it leaves the repunit ladder.
+  5. The inverse flight has the same form at the fixed point −1/3 of
+     n ↦ 4n + 1: the predecessors (m·2^k − 1)/3 satisfy 3n + 1 = m·2^k.
+
+  This places the repunit flight and the inverse flight (2-adic kernel) under
+  the same mechanism as the real fixed-point results (slope at a fixed point).
+  It says nothing about what an orbit does after it leaves the repunit ladder.
 -/
 
 namespace KernelBridge
@@ -109,8 +112,56 @@ theorem repunit_31 :
     step 31 47 ∧ step 47 71 ∧ step 71 107 ∧ step 107 161 ∧ step 161 242 := by
   unfold step; decide
 
+/-! ## The inverse flight: the same mechanism at the fixed point −1/3
+
+  The odd predecessors of an odd m under the accelerated map are the integers
+  n with 3·n + 1 = m·2^k. Two more halvings send n to 4n + 1. That map fixes
+  −1/3, written here without division: the quantity 3n + 1, three times the
+  distance to −1/3, is multiplied by exactly 4.
+-/
+
+/-- n is the predecessor of m with k halvings: 3·n + 1 = m·2^k. -/
+def pred (m : Int) (k : Nat) (n : Int) : Prop := 3 * n + 1 = m * ((2 ^ k : Nat) : Int)
+
+/-- Exact linearization at −1/3: under n ↦ 4n + 1 the quantity 3n + 1 is
+    multiplied by 4, for every integer n. -/
+theorem linear_at_minus_third (n : Int) : 3 * (4 * n + 1) + 1 = 4 * (3 * n + 1) := by omega
+
+/-- −1/3 is the only fixed point of n ↦ 4n + 1: x = 4x + 1 ⇔ 3x = −1. -/
+theorem fixed_minus_third (x : Int) : 3 * x = 3 * (4 * x + 1) ↔ 3 * x + 1 = 0 := by omega
+
+/-- The growth law: if n is the predecessor with k halvings, then 4n + 1 is
+    the predecessor with k + 2 halvings. -/
+theorem pred_step (m n : Int) (k : Nat) (h : pred m k n) : pred m (k + 2) (4 * n + 1) := by
+  unfold pred at *
+  have e : ((2 ^ (k + 2) : Nat) : Int) = 4 * ((2 ^ k : Nat) : Int) := by
+    have : 2 ^ (k + 2) = 4 * 2 ^ k := by
+      rw [Nat.pow_succ, Nat.pow_succ]; omega
+    rw [this]; simp
+  rw [e, ← Int.mul_assoc, Int.mul_comm m 4, Int.mul_assoc, ← h]
+  omega
+
+/-- The predecessor is unique. -/
+theorem pred_unique (m n n' : Int) (k : Nat) (h : pred m k n) (h' : pred m k n') : n = n' := by
+  unfold pred at *; omega
+
+/-- Two norms, the 2-adic side: 3·n ≡ −1 modulo 2^k, so the predecessors
+    approach −1/3 as k grows. -/
+theorem pred_near_minus_third (m n : Int) (k : Nat) (h : pred m k n) :
+    ((2 ^ k : Nat) : Int) ∣ 3 * n + 1 := by
+  unfold pred at h; rw [h]; exact Int.dvd_mul_left _ _
+
+/-- Worked case, seed 137: predecessors 91, 365, 1461, 5845 at k = 1, 3, 5, 7. -/
+theorem pred_137 : pred 137 1 91 ∧ pred 137 3 365 ∧ pred 137 5 1461 ∧ pred 137 7 5845 := by
+  unfold pred; decide
+
+/-- The same four numbers through the growth law. -/
+theorem pred_137_chain : 4 * 91 + 1 = (365 : Int) ∧ 4 * 365 + 1 = (1461 : Int) ∧ 4 * 1461 + 1 = (5845 : Int) := by
+  decide
+
 end KernelBridge
 
 #print axioms KernelBridge.repunit_flight
 #print axioms KernelBridge.distance_two_power
 #print axioms KernelBridge.linear_at_minus_one
+#print axioms KernelBridge.pred_step
