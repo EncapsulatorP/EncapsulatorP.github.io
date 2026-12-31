@@ -120,12 +120,18 @@ def lean_groups(root: Path) -> list[dict]:
 
     prime = "proofs/proof-of-annoyance/KhinchinAudit.lean"
     prime_record = "proofs/proof-of-annoyance/verification.json"
-    receipt(prime, prime_record)
+    verification = receipt(prime, prime_record)
+    theorems = set(verification["theorems"])
+    if len(theorems) != 138 or not {
+        "Breakers.half_shift", "Breakers.quarter_circle", "Phase.khinchin_atMostOne",
+        "Phase.khinchin_joint", "Phase.folded_orders",
+    } <= theorems:
+        raise ValueError("Review the named results in the Khinchin record")
     group(78, "prime-phases", "primes", "How many approximations can depend on Khinchin’s constant?",
-          "Conditional · saved Lean replay",
-          "At most one truncation can depend on K, given the prime Fourier law and two consequences of Schanuel’s conjecture. Irrationality remains open.",
+          "Saved Lean 4.19 replay · 138 named theorems",
+          "At most one positive truncation can depend on K under the prime Fourier law and two consequences of Schanuel’s conjecture. Whether K is irrational remains open.",
           "../treasure-hunt/proof-of-annoyance/#limits", [prime],
-          [("Assumptions", "../proofs/proof-of-annoyance/README.md"), ("Local record", "../" + prime_record)],
+          [("Assumptions", "../proofs/proof-of-annoyance/README.md"), ("Replay record", "../" + prime_record)],
           conditional=True)
 
     group(75, "local-cusp", "zeta", "Where do slope and curvature vanish together?",

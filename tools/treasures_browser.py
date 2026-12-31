@@ -23,6 +23,9 @@ def check(browser):
         for opened in (True, False):
             page.eval_on_selector_all("#tr-list details", "(rows,v)=>rows.forEach(row=>row.open=v)", opened)
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
+            if opened:
+                assert page.locator("#prime-phases dd").evaluate_all(
+                    "cells => cells.length === 3 && cells.every(c => c.offsetWidth >= 215)"), width
 
     factors = [2, 3, 5, 7]
     for mask in product((False, True), repeat=len(factors)):
@@ -38,11 +41,12 @@ def check(browser):
     page.locator("#tr-show").press("Space")
     assert "121" in page.inner_text("#tr-answer")
 
-    results = page.locator("#tr-list details:not([hidden])")
+    results = page.locator("#tr-list > .tr-result:not([hidden])")
     for group in ("lean", "proof", "exact", "conditional", "all"):
         page.locator("#" + group).click()
         assert results.count() == int(page.inner_text("#" + group + " span"))
-    for phrase in ("spinning top", "sixth bit", "rim", "Goldbach pairs", "Sun-Wan", "polygon map"):
+    for phrase in ("spinning top", "sixth bit", "rim", "Goldbach pairs", "Sun-Wan", "polygon map",
+                   "folded_orders", "Pirates against the crown", "540,852,167"):
         page.fill("#tr-query", phrase)
         assert results.count(), phrase
     for name in page.locator(".tr-sources a").all_text_contents():
@@ -56,6 +60,16 @@ def check(browser):
     assert results.first.get_attribute("data-rank") == "1"
     page.goto(HOST + "/treasures/#prime-phases")
     page.locator("#prime-phases[open]").wait_for()
+    for width in (375, 1200):
+        page.set_viewport_size({"width": width, "height": 850})
+        toggle = page.locator("#prime-phases .tr-plot summary")
+        toggle.press("Enter")
+        plot = page.locator("#prime-phases .tr-plot img")
+        plot.scroll_into_view_if_needed()
+        page.wait_for_function("document.querySelector('#prime-phases img').naturalWidth > 0")
+        assert plot.is_visible()
+        toggle.press("Space")
+        assert not plot.is_visible()
     page.goto(HOST + "/treasures/#lean")
     page.locator('#lean[aria-current]').wait_for()
     assert results.count() == int(page.inner_text("#lean span"))
@@ -67,6 +81,9 @@ def check(browser):
     assert plain.locator(".tr-sources a").count() == page.locator(".tr-sources a").count()
     plain.locator("#result-lag-13 summary").click()
     plain.locator('a[href$="/TopThirteen.lean"]').wait_for()
+    plain.locator("#prime-phases > summary").click()
+    plain.locator("#prime-phases .tr-plot summary").click()
+    plain.locator("#prime-phases figure a[href='prime-phases.svg']").first.wait_for()
     print("Treasures browser checks passed")
 
 

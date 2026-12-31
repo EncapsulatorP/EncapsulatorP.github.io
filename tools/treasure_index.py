@@ -53,7 +53,7 @@ ALIASES = {
     "atlas-grassmannian-html-two-rules": "five cells 5 cells Rule 150",
     "local-cusp": "zeta threshold alpha",
     "global-cusp": "zeta critical exponent alpha",
-    "prime-phases": "proof of annoyance pirates against the crown Schanuel",
+    "prime-phases": "proof of annoyance pirates against the crown Schanuel half_shift quarter_circle khinchin_atMostOne khinchin_joint folded_orders 512",
     "wheel-210": "wheel sieve 121 11 square coprime 210",
     "wansun": "solar fold sun wan parity fractal wansun",
     "finite-fields": "five cells 5 cells",
@@ -65,6 +65,7 @@ REASONS = {
     "alternating-tower-convergence": "This establishes the two phases needed to understand the sharp ceiling. The written proof includes a numerical cross-check.",
     "four-gate": "The classification, derivation and formal replay are available together. The first denominator is restricted.",
     "prime-polynomial": "One finite calculation connects two prime-pair questions. Neither infinite conjecture follows from the counting identity.",
+    "prime-phases": "A finite scan and a conditional limit can give very different answers. Compare their assumptions before interpreting a close match.",
     "lag-13": "This connects a hands-on decoder to its full package of formal results. The orbit-to-leg rule is a modelling choice.",
     "zeta-pairing": "Read the unconditional pairing argument before the two cusp reductions, which need additional bounds.",
     "logistic-quarter-turn": "This local result explains what happens at the boundary of the two-cycle and supplies the starting point for the collapse calculation.",
@@ -178,10 +179,9 @@ def collect(root: Path, twelve, forms):
     lag.files = dict(sorted(lag.files.items(), key=lambda pair: positions.get(pair[1], len(positions))))
     lag.notes.append("Start with TopThirteen for the decoder, Actual for the flight and Original for the pairing convention. ParityAudit explains why equal pairs matter.")
     phases = entries["prime-phases"]
-    phases.link("Finite experiment", "../treasure-hunt/proof-of-annoyance/#crossing")
     phases.link("Proof of Annoyance", "../treasure-hunt/proof-of-annoyance/")
-    phases.notes.append("For 13 terms, the first nonpositive sum occurs at 540,852,167. The prediction was 540,859,905, off by 7,738 or about 0.00143%. The six predictions for 8–13 terms were all within 0.17%.")
-    phases.notes.append("Under the stated inputs, taking the prime limit first gives a mean square gap of 1/6 for neighbouring approximations. Taking the term limit first gives zero.")
+    phases.link("Prime Polarity", "https://github.com/EncapsulatorP/prime-polarity")
+    entries["recaman-jumps"].link("See a gap close", "../atlas/entries/recaman-finite-gaps.html")
     entries["four-gate"].link("Zetheon in the Atlas", "../atlas/entries/prime-sectors.html")
     entries["four-gate"].notes.append("Zolton · GPT. The saved Lean replay covers the first channel of Zetheon.")
     entries["wheel-210"].link("Try the prime filter", "../treasure-hunt/proof-of-annoyance/#window")
@@ -194,6 +194,17 @@ def collect(root: Path, twelve, forms):
 
 def link(url, label):
     return f'<a href="{h(url)}">{h(label)}</a>'
+
+
+def phase_evidence():
+    # Line links use the exact revision of the recorded source, also pinned in the lab.
+    source = ("https://github.com/EncapsulatorP/EncapsulatorP.github.io/blob/"
+              "4cdc5119e3990e4e1570de75aa758c83be867298/proofs/proof-of-annoyance/KhinchinAudit.lean")
+    return f"""<dl class="tr-evidence">
+<dt>Exact identity</dt><dd>At harmonic 512, a shift of 1/1024 becomes a half-turn. The cosine changes sign for every odd prime. <a href="../treasure-hunt/proof-of-annoyance/#test">Test harmonic 512</a> · <a href="{source}#L62-L70">Half-turn proof</a></dd>
+<dt>Measured</dt><dd>For 13 terms, the forecast fixed before the scan was 540,859,905. The running cosine sum first reached zero or below at prime 540,852,167. The difference was 7,738 (0.00143%). <a href="../treasure-hunt/proof-of-annoyance/#crossing">Compare all six forecasts</a></dd>
+<dt>Conditional</dt><dd>Under the stated assumptions, the mean squared gap between adjacent folded approximations tends to 1/6 when the prime limit comes first and to 0 in the reverse order. <a href="{source}#L1771-L1781">Limit proof</a> · <a href="{source}#L863-L872">One-exception proof</a></dd>
+</dl>"""
 
 
 def row_html(entry, rank):
@@ -221,9 +232,14 @@ def row_html(entry, rank):
         sources = f'<div class="tr-sources"><strong>Lean source files</strong><div>{files}</div></div>'
     plate = ""
     if entry.key == "prime-phases":
-        plate = """<figure class="sx-plate"><a href="prime-phases.svg"><img src="prime-phases.svg" width="1600" height="1192" loading="lazy"
- alt="Eight scatter plots of folded prime phases. For 5 and 12 terms the correlations with K are 0.0004 and 0.9998."></a>
-<figcaption>Zolton · GPT, 31 December 2026. The plots show samples. Correlations use all 76,122 primes. The 12-term approximation tracks K closely on this finite range.</figcaption></figure>"""
+        notes = phase_evidence() + notes
+        plate = """<details class="tr-plot">
+<summary>Compare eight plots from the scan of 76,122 primes</summary>
+<figure class="sx-plate"><a href="prime-phases.svg"><img src="prime-phases.svg" width="1600" height="1192" loading="lazy"
+ alt="Eight scatter plots of folded prime phases. The 12-term sample lies close to the diagonal."></a>
+<figcaption>The dots show samples. Across all 76,122 primes, the rank correlation with K rises from 0.00043 at five terms to 0.99983 at twelve. <a href="prime-phases.svg">Open the full-size plots</a></figcaption></figure>
+</details>
+<p class="tr-byline">Pirates against the crown · Zolton · GPT · <time datetime="2026-12-31">31 December 2026</time></p>"""
     strong_id = ' id="prime-phases-title"' if entry.key == "prime-phases" else ""
     return f"""<details id="{item_id}" class="tr-result" data-kind="{' '.join(tags)}" data-keywords="{h(aliases)}" data-rank="{rank}">
 <summary><span class="tr-rank">{rank:02}</span><span class="tr-description"><strong{strong_id}>{h(entry.title)}</strong><span>{h(entry.summary)}</span></span>

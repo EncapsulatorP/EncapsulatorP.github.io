@@ -13,6 +13,9 @@ from build_sitemap import BASE, HOME_ROOMS
 def check_archive(indexed):
     out, rank, depth = analyse(archive=True)
     assert set(out) - set(indexed) == {page(r) for r in ARCHIVE}
+    # Dropping a row from ARCHIVE must not make a disconnected experiment disappear.
+    experiments = {p.relative_to(ROOT).as_posix() for p in (ROOT / "interactive").glob("*.html")}
+    assert experiments | {"recaman/index.html"} <= out.keys(), "Review the exhibit inventory"
     assert set(out) == set(depth), f"Unreachable: {out.keys() - depth.keys()}"
     assert max(depth.values()) <= 2
     assert not any(out[d] for d in DIRECTORIES)
