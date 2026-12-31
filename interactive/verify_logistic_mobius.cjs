@@ -43,5 +43,10 @@ for (let q = 1; q <= 12; q++) {
     const m = r * (1 - (q + 1) * Math.pow(R, q)); ok(Math.abs(m - (1 - q * s)) < 1e-12, 'spoke multiplier is 1 - q(r - 1)'); } }
   ok(LM.radii(q, 1 + 1.9 / q, 60000, 128).period === 1 && LM.radii(q, 1 + 2.2 / q, 60000, 128).period === 2, 'radius doubles at r = 1 + 2/q, q = ' + q);
 }
+for (let q = 1; q <= 12; q++) { const o = LM.radii(q, LM.rmaxQ(q), 6000, 128); ok(o.seq.every(x => x >= 0 && x <= 1), 'radius stays in [0, 1] at r_max, q = ' + q);
+  if (q > 1) ok(LM.radii(q, 1 + 1.99 / q, 60000, 128).period === 1, 'settled just below the doubling point, q = ' + q); }
+for (const [q, p] of [[4, 2], [6, 2], [6, 3], [12, 8]]) { const g = gcd(p, q), r = 1 + 1 / q; let z = [LM.critQ(q), 0]; for (let i = 0; i < 20000; i++) z = LM.fz(q, p, r, z[0], z[1]);
+  const z0 = z; let per = 0; for (let i = 1; i <= q && !per; i++) { z = LM.fz(q, p, r, z[0], z[1]); if (Math.hypot(z[0] - z0[0], z[1] - z0[1]) < 1e-9) per = i; }
+  ok(per === q / g, 'non-coprime step: cycle length q/gcd for q = ' + q + ', p = ' + p); }
 { ok(Math.abs(LM.rmaxQ(1) - 4) < 1e-12, 'r_max = 4 at q = 1'); ok(LM.radii(1, 2.9, 60000, 128).period === 1 && LM.radii(1, 3.2, 60000, 128).period === 2, 'q = 1 doubles at r = 3'); }
 console.log('ALL OK (' + n + ' checks)');
