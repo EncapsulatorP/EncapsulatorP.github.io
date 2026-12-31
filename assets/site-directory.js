@@ -14,6 +14,7 @@
     ['evidence', 'Evidence'], ['main', 'Site pages']
   ]);
   const titles = new Map([
+    ['/treasure-hunt/proof-of-annoyance/', 'Proof of Annoyance · Can an LLM be annoyed by irrational questions?'],
     ['/', 'Home'], ['/treasures/', 'Treasures · exact results and flagships'], ['/proofs/', 'Proofs · every written proof'], ['/map/', 'Site map'], ['/atlas/README.html', 'Complete atlas reader'],
     ['/interactive/', 'Interactive Tools · experiments'],
     ['/treasure-hunt/', 'Treasure Hunt · quests and proof board'], ['/treasure-hunt/quest/', 'Flying cubic quest'], ['/treasure-hunt/swallow-duels/', 'The swallow duels'],
@@ -22,6 +23,7 @@
     ['/atlas/proofs/alternating-towers.html', 'Alternating real towers · Picard iteration']
   ]);
   const keywords = new Map([
+    ['/treasure-hunt/proof-of-annoyance/', 'annoyed annoyance LLM irrational questions hot mermaids computing Khinchin Khintchine Shanks Wrench primes prime polarity harmonic correlation dependence independence limits Lean proof'],
     ['/treasure-hunt/water-bear/', 'tardigrade tardigrades waterbear water bear pirate Collatz zeta Mandelbrot conjugacy complex dynamics multiplier seahorse'],
     ['/proofs/', 'proof index Lean written conditional review alternating towers logistic dyadic palindrome Schanuel mixed towers Newton degrees'],
     ['/treasures/', 'exact results flagships formulas statements treasures towers Catalan twin primes Goldbach Collatz zeta Grassmannian'],
