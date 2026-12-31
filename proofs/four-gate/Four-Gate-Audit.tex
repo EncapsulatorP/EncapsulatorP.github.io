@@ -1,0 +1,113 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=24mm,bottom=24mm,headheight=16pt,headsep=13pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor,fancyhdr,booktabs}
+\usepackage{hyperref}
+\definecolor{navy}{HTML}{112038}
+\definecolor{ink}{HTML}{192943}
+\definecolor{blue}{HTML}{24528C}
+\definecolor{gold}{HTML}{A05208}
+\definecolor{wash}{HTML}{ECF2F9}
+\hypersetup{colorlinks=true,urlcolor=blue,pdftitle={Four gates | Prime kinship and powers}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\bfseries\color{blue} ENCAPSULATORP \quad / \quad FOUR GATES}
+\fancyhead[R]{\footnotesize\sffamily\color{ink} RESEARCH NOTE \quad 31 DEC 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{blue} Egyptian fractions \quad / \quad Prime kinship}
+\fancyfoot[R]{\footnotesize\sffamily\color{ink} \thepage \quad / \quad 3}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{6.5pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}
+\newcommand{\titleline}[2]{{\sffamily\bfseries\small\color{gold}#1\par}\vspace{2pt}{\fontsize{24}{28}\selectfont\color{navy}#2\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\bfseries\large\color{blue}#1}\par\nopagebreak}
+\newcommand{\boxeq}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\centering\color{navy}$\displaystyle #1$}}\endgroup\par}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\ssm}{\small\sffamily}
+\newcommand{\pnote}[1]{\par\vfill{\small\color{blue}#1\par}}
+\begin{document}
+\color{ink}\raggedbottom
+\titleline{01 \quad THE CORRESPONDENCE}{Four gates and a prime zeta series}
+For a positive integer $n$, a gate $m\in\{1,2,3,4\}$ hits if there are positive integers $b,c$ with
+\[
+ \frac4n=\frac1{mn}+\frac1b+\frac1c.
+\]
+Let $M(n)$ mean that all four gates miss. Other first denominators remain available. The result gives an exact classification for this restricted search and leaves the unrestricted Erd\H{o}s--Straus problem open.
+\sub{Which factors can coexist?}
+First keep only primes in the six classes $1,4,16,46,64,79\bmod 105$. Split those according to their residue modulo 11. Put all remaining primes in $D$, including any discarded in the first step. Let $H=J\cup R$.
+\begin{center}\small
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}llll@{}}
+\toprule
+Prime class & Residue modulo 11 & Example & Effect on a product\\
+\midrule
+$J$ & $1$ & $331$ & Preserves the verdict\\
+$R$ & $3,4,5,9$ & $379$ & Incompatible with any $T$\\
+$T$ & $2,6$ & $79$ & At most two copies, with only $J$ beside them\\
+$D$ & All excluded cases & $2$ & Forces a hit\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Thus $M(n)$ holds exactly when all factors lie in $H$, or there are one or two $T$ factors counted with multiplicity and every other factor lies in $J$. The empty factorization of 1 is included.
+\sub{The exact identity}
+For a prime set $A$, write $P_A(s)=\sum_{p\in A}p^{-s}$ and $E_A(s)=\prod_{p\in A}(1-p^{-s})^{-1}$. For every complex $s$ with $\Re s>1$, absolute convergence permits the following decomposition.
+\boxeq{\sum_{M(n)} n^{-s}=E_H(s)+E_J(s)\left(P_T(s)+\frac{P_T(s)^2+P_T(2s)}2\right)}
+The square counts ordered pairs. Halving it counts distinct pairs once, but gives each repeated prime weight $1/2$. The term $P_T(2s)/2$ restores that missing half. The two parts above are disjoint by unique factorization.
+\sub{How the arithmetic enters}
+Write $A=4m-1$, $B=mn$. The equation is equivalent to $(Ab-B)(Ac-B)=B^2$ with both factors positive and congruent to $-B$ modulo $A$. Appending a prime $p$ to $n$ distributes two new copies of $p$ between the factors. The three possible updates are exhaustive even when $p\mid B$. Tracking residues modulo $3,7,11,15$ gives the classification above. The Lean proof treats primes dividing the moduli separately before using inverses.
+\pnote{Lean entry points \quad \texttt{Four.four\_gate\_iff} \quad and \quad \texttt{Four.four\_gate\_prime\_zeta}.}
+\newpage
+\titleline{02 \quad PRIME PAIRS}{Two misses can make a hit}
+Call two distinct primes \emph{friendly} here when both miss separately. They are \emph{siblings} if either can replace the other in any product without changing its verdict. Friends \emph{with benefits} produce a hit when multiplied. Twins and cousins retain their usual gap definitions.
+\sub{The closest possible friends}
+Every prime that misses is $1\bmod 6$ and $\pm1\bmod 5$. The gap between two such primes must be a multiple of 6. Gap 6 would change the residue modulo 5 by 1, impossible between two elements of $\{1,4\}$. The minimum is therefore at least 12, attained by $739\in T$ and $751\in R$. They miss separately, but their product has the witness
+\boxeq{\frac4{554989}=\frac1{1664967}+\frac1{201008}+\frac1{612816}.}
+Here $1664967=3\cdot554989$. This is universal for the benefit relation. Both inputs have already passed the conditions for $m=1,2,4$, which depend only on their individual prime factors. A product of two survivors hits exactly when it mixes $R$ and $T$, and then only $m=3$ works. Each such product has one factor of each type, so its series is $P_R(s)P_T(s)$.
+\sub{A census with both primes at most one million}
+\begin{center}\small
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lllr@{}}
+\toprule
+Relation & Test for $p<q$ & Example & Pairs\\
+\midrule
+Twins & $q-p=2$ & $5,7$ & 8,169\\
+Cousins & $q-p=4$ & $7,11$ & 8,144\\
+\midrule
+All friendly & $M(p)$ and $M(q)$ & $79,331$ & 23,375,703\\
+\quad Siblings & Same type in $J,R,T$ & $79,211$ & 9,931,638\\
+\quad Other friendly & $J$ with $R$ or $T$ & $79,331$ & 5,760,336\\
+\quad With benefits & $R$ with $T$ & $739,751$ & 7,683,729\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The last three rows partition all friendly pairs. The census found $984$ primes in $J$, $3,867$ in $R$ and $1,987$ in $T$. The resulting $6,838$ survivors give $\binom{6838}{2}$ pairs. Of the 315 at gap 12, exactly 119 have benefits. The cutoff applies to the factors, so the products may be larger.
+\sub{Two tests settle sibling status}
+For primes already known to miss, multiply each by 79 and by 379. Type $J$ misses both, $R$ hits only with 79, and $T$ hits only with 379. Matching answers imply agreement for \emph{every} positive multiplier. The same pair of tests classifies surviving primes even if nested powers are allowed, as all such primes exceed 2.
+\pnote{The kinship labels are local conventions. In the \href{https://mathworld.wolfram.com/FriendlyPair.html}{usual abundancy definition}, distinct primes cannot be friendly because their abundancies $1+1/p$ differ. The counts above are reproducible computations.}
+\newpage
+\titleline{03 \quad POWERS AND TOWERS}{Seven classes decide every expression}
+Take any finite expression $f(x)$ built from positive integers, $x$, multiplication and exponentiation. The variable can repeat, even in both the base and the exponent. Two positive inputs give the same four-gate verdict for \emph{every} $f$ exactly when they agree on four tests.
+\boxeq{x,\qquad 79x,\qquad379x,\qquad79^x}
+\begin{center}\small
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Description of $x$ & Example & $x$ & $79x$ & $379x$ & $79^x$\\
+\midrule
+Exactly 1 & 1 & Miss & Miss & Miss & Miss\\
+Only $J$, above 1 & 331 & Miss & Miss & Miss & Hit\\
+Only $H$, some $R$ & 379 & Miss & Hit & Miss & Hit\\
+One $T$, rest $J$ & 79 & Miss & Miss & Hit & Hit\\
+Two $T$, rest $J$ & 6,241 & Miss & Hit & Hit & Hit\\
+Exactly 2 & 2 & Hit & Hit & Hit & Miss\\
+Any other hit & 3 & Hit & Hit & Hit & Hit\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\sub{Why seven is exact}
+The first three columns of tests distinguish five multiplication classes. For a power, the base contributes its multiplication class, and the exponent matters only as $1$, $2$ or $\ge3$. Indeed, a third $T$ forces a hit, and powers of products supported on $H$ preserve their original class. The extra test $79^x$ recognizes $x\le2$. The test $x$ itself distinguishes 1 from 2.
+These seven classes are closed under both operations. Structural induction now covers all finite expressions. The seven different rows prove that any complete classification needs at least seven classes.
+\sub{The age of a prime}
+Define age by the first hit among powers $p^e$, or separately by the first hit among towers of heights $1,2,\ldots$ starting with $p,p^p,\ldots$. For $D$ the two ages are $(1,1)$, for $T$ they are $(3,2)$, and for $J,R$ neither hit ever occurs. For example, $79^{379}$ hits while $379^{79}$ misses. For every positive base and height at least two, a tower misses exactly when the base has only $H$ prime factors.
+\sub{What survived the audit}
+All one million coefficients matched. Seven alternative formulas failed. The first failures include $79^2$ for losing the diagonal, $79\cdot379$ for a single Euler product, and $79^3$ for allowing a third $T$. Lean 4.19.0 checked the infinite statements and all 28 dependency reports used only its standard axioms.
+\pnote{Prior work covers \href{https://arxiv.org/pdf/1111.2574}{binary exceptions}, \href{https://arxiv.org/pdf/0803.0900}{semiprime sums} and \href{https://www.labri.fr/perso/courcell/Book/TheBook.pdf\#page=245}{syntactic congruences}. This review found no exact match for the four fixed choices with the five and seven classes. Priority remains open.}
+\end{document}

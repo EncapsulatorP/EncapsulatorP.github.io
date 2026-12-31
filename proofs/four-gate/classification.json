@@ -1,0 +1,37 @@
+{
+  "max_prime_inclusive": 1000000,
+  "total": 78498,
+  "counts": {
+    "D": 71660,
+    "T": 1987,
+    "J": 984,
+    "R": 3867
+  },
+  "distinct_unordered_pairs": {
+    "twin": 8169,
+    "cousin": 8144,
+    "friendly": 23375703,
+    "sibling": 9931638,
+    "benefits": 7683729,
+    "friendly_other": 5760336
+  },
+  "friendly_gap_12": 315,
+  "benefits_gap_12": 119,
+  "first_benefit_gap_12": [
+    739,
+    751
+  ],
+  "witness": [
+    1664967,
+    201008,
+    612816
+  ],
+  "residue_counts": {
+    "J": 6,
+    "D": 438,
+    "R": 24,
+    "T": 12
+  },
+  "probes_checked": 235494,
+  "mismatches": 0
+}

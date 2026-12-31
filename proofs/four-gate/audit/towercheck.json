@@ -1,0 +1,192 @@
+{
+  "domain": "Positive integers. Operands are ordered, columns are exponents for the power table.",
+  "profiles": {
+    "1": "exactly 1",
+    "2": "exactly 2",
+    "J*": "J-only and greater than 1",
+    "R+": "all H with at least one H outside J",
+    "T1": "one T and all other factors J",
+    "T2": "two T with multiplicity and all other factors J",
+    "D": "hit, excluding 2"
+  },
+  "row_and_column_order": [
+    "1",
+    "2",
+    "J*",
+    "R+",
+    "T1",
+    "T2",
+    "D"
+  ],
+  "small_representatives": [
+    1,
+    2,
+    331,
+    379,
+    79,
+    6241,
+    3
+  ],
+  "probe_order": [
+    "miss(x)",
+    "miss(79*x)",
+    "miss(379*x)",
+    "miss(79^x)"
+  ],
+  "probe_bits": {
+    "1": "1111",
+    "2": "0001",
+    "J*": "1110",
+    "R+": "1010",
+    "T1": "1100",
+    "T2": "1000",
+    "D": "0000"
+  },
+  "distinct_pairs_separated": 21,
+  "multiplication": [
+    [
+      "1",
+      "2",
+      "J*",
+      "R+",
+      "T1",
+      "T2",
+      "D"
+    ],
+    [
+      "2",
+      "D",
+      "D",
+      "D",
+      "D",
+      "D",
+      "D"
+    ],
+    [
+      "J*",
+      "D",
+      "J*",
+      "R+",
+      "T1",
+      "T2",
+      "D"
+    ],
+    [
+      "R+",
+      "D",
+      "R+",
+      "R+",
+      "D",
+      "D",
+      "D"
+    ],
+    [
+      "T1",
+      "D",
+      "T1",
+      "D",
+      "T2",
+      "D",
+      "D"
+    ],
+    [
+      "T2",
+      "D",
+      "T2",
+      "D",
+      "D",
+      "D",
+      "D"
+    ],
+    [
+      "D",
+      "D",
+      "D",
+      "D",
+      "D",
+      "D",
+      "D"
+    ]
+  ],
+  "power": [
+    [
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1",
+      "1"
+    ],
+    [
+      "2",
+      "D",
+      "D",
+      "D",
+      "D",
+      "D",
+      "D"
+    ],
+    [
+      "J*",
+      "J*",
+      "J*",
+      "J*",
+      "J*",
+      "J*",
+      "J*"
+    ],
+    [
+      "R+",
+      "R+",
+      "R+",
+      "R+",
+      "R+",
+      "R+",
+      "R+"
+    ],
+    [
+      "T1",
+      "T2",
+      "D",
+      "D",
+      "D",
+      "D",
+      "D"
+    ],
+    [
+      "T2",
+      "D",
+      "D",
+      "D",
+      "D",
+      "D",
+      "D"
+    ],
+    [
+      "D",
+      "D",
+      "D",
+      "D",
+      "D",
+      "D",
+      "D"
+    ]
+  ],
+  "evidence": {
+    "raw_certificate_edges": 76230,
+    "augmented_states": 69,
+    "letter_classes": 44,
+    "synchronized_product_edges": 209484,
+    "raw_products": 4761,
+    "raw_associativity_checks": 328509,
+    "power_orbit_states_through_exact_repetition": 633,
+    "maximum_period": 30,
+    "profile_pairs_per_operation": 49,
+    "stress_cases_per_operation": 196,
+    "stress_exponent_max_bits": 34299,
+    "stress_rule": "Keep 1 and 2 fixed. For each other representative use x and x*331^4096.",
+    "disagreements": 0
+  },
+  "interpretation": "Both operations preserve profiles, hence so do all expressions built from positive constants, multiplication and exponentiation. The four displayed expressions distinguish every profile pair. This is an exhaustive Python check using the divisor certificate."
+}
