@@ -14,13 +14,14 @@
     :root{--atlas-paper:#f4f5fa;--atlas-surface:#fafbfd;--atlas-ink:#182b35;--atlas-muted:#596d69;--atlas-accent:#236b67;--atlas-line:#d8ddd2}
     *{box-sizing:border-box}html{background:var(--atlas-paper);color:var(--atlas-ink)}body{margin:0;font-family:system-ui,sans-serif}a{color:var(--atlas-accent)}.rx-route-nav{width:min(1120px,calc(100% - 48px));margin:0 auto;padding:23px 0;display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid var(--atlas-line);font-size:12px}.rx-route-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--atlas-ink);font-weight:600}.rx-route-brand img{width:36px;height:36px}.rx-route-nav>div{display:flex;flex-wrap:wrap;gap:9px 19px}.rx-route-nav a{text-underline-offset:4px}.rx-route-main{width:min(1120px,calc(100% - 48px));margin:34px auto 48px}.rx-route-source{border-top:1px solid var(--atlas-line);padding-top:18px;margin-top:23px;font-size:12px;line-height:1.8;color:var(--atlas-muted)}.rx-route-source h2{color:var(--atlas-ink);font-size:18px;font-weight:500}.rx-route-source p{max-width:95ch}.rx-route-source a{overflow-wrap:anywhere}:focus-visible{outline:3px solid var(--atlas-accent);outline-offset:4px}@media(max-width:480px){.rx-route-nav,.rx-route-main{width:calc(100% - 28px)}.rx-route-nav{align-items:flex-start;flex-direction:column;gap:15px;padding:18px 0}.rx-route-main{margin-top:25px}.rx-route-source{font-size:11px}}
   </style>
+  <link rel="stylesheet" href="../assets/exhibit-links.css?v=1">
   <script src="../assets/recaman-explorer.js?v=proofs-1" defer></script>
 <script src="../assets/pq-wordmark.js?v=violet-unify-1" defer></script>
 <script async src="/assets/site-analytics.js"></script></head>
 <body>
   <nav class="rx-route-nav" aria-label="Research navigation">
     <a class="rx-route-brand" href="../#atlas"><img src="../assets/logo-encapsulatorp-96.png" alt="" width="36" height="36">EncapsulatorP</a>
-    <div><a href="../#paper-table">Back to the table</a><a href="../#buried-recaman">Research thread</a><a href="https://github.com/EncapsulatorP/recaman">Repository ↗</a></div>
+    <div><a href="../#paper-table">Back to the table</a><a href="../atlas/grassmannian.html#recaman">Matched controls</a><a href="https://github.com/EncapsulatorP/recaman">Repository ↗</a></div>
   </nav>
   <main class="rx-route-main">
     <section data-recaman-explorer data-recaman-heading="h1">
@@ -28,6 +29,13 @@
       <p>Start at zero. At step n, subtract n if the result is nonnegative and unvisited. Otherwise add n. This explorer displays finite prefixes; permanent omissions are still an open question.</p>
       <p>Enable JavaScript to use the interactive views. <a href="https://oeis.org/A005132">Read the sequence definition</a> or <a href="https://github.com/EncapsulatorP/recaman">open the research repository</a>.</p>
     </section>
+    <nav class="exhibit-links" aria-label="Explore next">
+      <strong>Explore next</strong>
+      <a href="../atlas/entries/recaman-finite-gaps.html">See how a gap closes at step four</a>
+      <a href="../interactive/recaman-obstructions.html">Compare the 3D gap markers</a>
+      <a href="../interactive/recaman.html">Change the coordinates</a>
+      <a href="../interactive/recaman-ghost-limbs.html">Inspect rejected subtractions</a>
+    </nav>
     <section class="rx-route-source" aria-labelledby="rx-research-title">
       <h2 id="rx-research-title">A place in the research collection</h2>
       <p>The supplied Gemini study proposed delay-coordinate and Möbius views. Here, the delay view uses observed triples; the ribbon is labeled as an illustrative coordinate choice. Unvisited integers appear in a separate scalar rail so the picture does not invent missing triples.</p>

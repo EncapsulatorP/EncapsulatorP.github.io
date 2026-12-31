@@ -1,8 +1,9 @@
-"""Build /map/reach/ with the same public pages as the sitemap.
+"""Build /map/reach/ from indexed pages and explicitly reviewed archive exhibits.
 
 Run from the repository root: python3 assets/build_reach.py
 The chart ignores directory outlinks so indexing a page cannot hide a missing
-path through the content. For the full navigation graph use analyse(True).
+path through the content. analyse() retains the indexed-only audit. Use
+analyse(archive=True) for chart scope, directories=True for the full navigation.
 """
 from __future__ import annotations
 
@@ -23,6 +24,27 @@ DIRECTORIES = {"map/index.html", "map/reach/index.html", "wiki/index.html"}
 HOME = "index.html"
 HUB = "interactive/index.html"
 HOSTS = {"encapsulatorp.com", "www.encapsulatorp.com", "encapsulatorp.github.io"}
+# Search indexing and human navigation have different scopes. Only the eight
+# reviewed exhibits get a place here. Each has a contextual route in BOTH directions.
+# URL -> (reader, scope note). A compact view can share another view's source.
+ARCHIVE = {
+    "interactive/phase-slip.html": ("atlas/entries/phase-sophomore-dream.html",
+                                    "A full turn restores the angle. The lift records the turns."),
+    "interactive/torus.html": ("interactive/trade-routes.html",
+                               "Four passes overlap under a chosen reset rule."),
+    "interactive/threshold.html": ("atlas/entries/delay-geometry.html",
+                                   "Compact view of the threshold model in the Poincaré experiment."),
+    "interactive/poincare.html": ("atlas/entries/delay-geometry.html",
+                                  "Step through a toy map. No physical flow is assumed."),
+    "interactive/recaman.html": ("atlas/entries/recaman-finite-gaps.html",
+                                 "Compare coordinates for the same finite sequence."),
+    "interactive/recaman-obstructions.html": ("atlas/entries/recaman-finite-gaps.html",
+                                              "The red markers represent missing numbers in a finite run."),
+    "interactive/recaman-ghost-limbs.html": ("atlas/entries/recaman-finite-gaps.html",
+                                            "Follow rejected steps alongside the chosen path."),
+    "recaman/": ("atlas/entries/recaman-finite-gaps.html",
+                 "A gap at one cutoff can close later."),
+}
 TRICKY = {
     "treasure-hunt/water-bear/index.html": "a change of chart erases the legs",
     "interactive/zeta-collatz-abc-lab.html": "overlap measured on a chosen display coordinate",
@@ -104,14 +126,15 @@ def hub_topics(script):
     return {f"interactive/{topic}.html" for topic in ids}
 
 
-def graph(directories=False):
+def graph(directories=False, *, archive=False):
     raw, aliases = {}, {}
     for file in sorted(ROOT.rglob("*.html")):
         rel = file.relative_to(ROOT).as_posix()
         if rel in sitemap.EXCLUDE_FILES or rel.startswith(sitemap.EXCLUDE_PREFIX) or "/vendor/" in rel:
             continue
         text = file.read_text(encoding="utf-8", errors="ignore")
-        if sitemap.indexable(text, sitemap.BASE + sitemap.url_of(rel)):
+        url = sitemap.url_of(rel)
+        if sitemap.indexable(text, sitemap.BASE + url) or (archive and url in ARCHIVE):
             raw[rel] = set() if rel in DIRECTORIES and not directories else Links(text).hrefs
         else:
             head = Alias()
@@ -119,6 +142,10 @@ def graph(directories=False):
             if head.refresh or head.canonical:
                 aliases[rel] = local_path(rel, head.refresh or head.canonical)
 
+    if archive:
+        missing = ARCHIVE.keys() - {sitemap.url_of(r) for r in raw}
+        if missing:
+            raise ValueError(f"Missing archived exhibits: {sorted(missing)}")
     out = {src: {t for h in hrefs if (t := resolve(src, h, raw, aliases))}
            for src, hrefs in raw.items()}
     if HUB in out:
@@ -130,13 +157,19 @@ def graph(directories=False):
     return out
 
 
-def pagerank(out):
-    """Uniform teleportation, damping 0.85, uniform dangling redistribution."""
-    n = len(out)
-    rank = {r: 1 / n for r in sorted(out)}
+def pagerank(out, weights=None):
+    """Damping 0.85. Restarts and dangling pages use the same distribution."""
+    if weights is None:
+        weights = dict.fromkeys(out, 1)
+    if (not out or weights.keys() != out.keys() or
+            any(not math.isfinite(w) or w <= 0 for w in weights.values())):
+        raise ValueError("Supply one finite positive restart weight per node")
+    total = math.fsum(weights.values())
+    restart = {r: weights[r] / total for r in sorted(out)}
+    rank = restart
     for _ in range(200):
         dangling = sum(rank[r] for r in rank if not out[r])
-        new = {r: (0.15 + 0.85 * dangling) / n for r in rank}
+        new = {r: (0.15 + 0.85 * dangling) * restart[r] for r in rank}
         for r in rank:
             for t in out[r]:
                 new[t] += 0.85 * rank[r] / len(out[r])
@@ -159,16 +192,17 @@ def paths(out, rank):
     return depth, parent
 
 
-def analyse(directories=False):
+def analyse(directories=False, *, archive=False):
     """Return adjacency sets, PageRank probabilities and hops for reachable pages."""
-    out = graph(directories)
+    out = graph(directories, archive=archive)
     rank = pagerank(out)
     depth, _ = paths(out, rank)
     return out, rank, depth
 
 
-def main():
-    out = graph()
+def render(*, report=False):
+    out = graph(archive=True)
+    archived = {r: ARCHIVE[sitemap.url_of(r)] for r in out if sitemap.url_of(r) in ARCHIVE}
     rank = pagerank(out)
     depth, parent = paths(out, rank)
     names = sorted(out)
@@ -222,6 +256,9 @@ def main():
     for r in sorted(names, key=lambda r: rank[r]):
         x, y = pos[r]; t = titles[r]
         cls = "rc-node" + (" rc-tricky" if r in tricky else "") + (" rc-far" if ring[r] == OUTER and r != HOME else "")
+        if r in archived:
+            cls += " rc-archive"
+            t += " · Earlier experiment"
         svg.append(f'<a href="{esc(url(r))}" aria-label="{esc(t)}"><circle class="{cls}" cx="{x:.1f}" cy="{y:.1f}" r="{size(r):.1f}"><title>{esc(t)} · rank {1000 * rank[r]:.1f} · {inbound[r]} pages link here</title></circle></a>')
     # Prefer a clear label for each leading page. The list retains every full title.
     for r in sorted(names, key=lambda r: -rank[r])[:10]:
@@ -256,6 +293,11 @@ def main():
             if r in parent and parent[r] != HOME:
                 prev = parent[r]
                 via = f'<span class="rc-note">Via <a href="{esc(url(prev))}">{esc(titles[prev])}</a></span>'
+            if r in archived:
+                reader, note = archived[r]
+                chip += ' <span class="rc-chip rc-earlier">Earlier experiment</span>'
+                via += (f'<span class="rc-note">{esc(note)} '
+                        f'<a href="{esc(url(reader))}">{esc(titles[reader])}</a></span>')
             bar = max(2, round(100 * math.sqrt(rank[r] / rmax)))
             items.append(f'<li><a href="{esc(url(r))}">{esc(t)}</a>{chip}{via}<span class="rc-meta"><i style="width:{bar}%"></i></span><span class="rc-num">{1000 * rank[r]:.1f} · {inbound[r]} in</span></li>')
         groups.append(f'<section class="sx-section"><div class="sx-head"><h2>{head}</h2><p>{len(members)} page{"s" if len(members) != 1 else ""}</p></div><ol class="rc-list">{"".join(items)}</ol></section>')
@@ -277,7 +319,7 @@ def main():
 <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png">
 <link rel="stylesheet" href="../../assets/atlas-palette.css?v=paper-tabs">
 <link rel="stylesheet" href="../../assets/site-index.css?v=1">
-<link rel="stylesheet" href="../../assets/site-reach.css?v=1">
+<link rel="stylesheet" href="../../assets/site-reach.css?v=2">
 <script src="../../assets/pq-wordmark.js?v=violet-unify-1" defer></script>
 <script async src="/assets/site-analytics.js"></script></head>
 <body class="sx-page">
@@ -286,13 +328,13 @@ def main():
 <header class="sx-hero"><div class="sx-wrap">
 <p class="sx-kicker">Pirates against the crown · the sailing chart</p>
 <h1>Reach chart.</h1>
-<p class="sx-lede">Each dot opens one of {n} pages. Rings count links from Home. Larger dots have higher PageRank within this site.</p>
+<p class="sx-lede">Follow a dot to one of {n - len(archived)} indexed pages or {len(archived)} earlier experiments. Rings count links from Home. Larger dots have higher PageRank within this site.</p>
 </div></header>
 <main class="sx-wrap" id="main-content">
-<p class="rc-key"><span><i class="rc-dot"></i>Page</span><span><i class="rc-dot rc-dot-tricky"></i>Tricky oceans · {nt} pages built on a counterexample or a speculative comparison</span>{coverage}</p>
+<p class="rc-key"><span><i class="rc-dot"></i>Page</span><span><i class="rc-dot rc-dot-tricky"></i>Tricky oceans · {nt} pages built on a counterexample or a speculative comparison</span><span><i class="rc-dot rc-dot-archive"></i><a href="../../wiki/#archive">Earlier experiments</a></span>{coverage}</p>
 <figure class="rc-figure">{"".join(svg)}</figure>
-<p class="rc-how">The chart counts links between pages in the sitemap and exhibits available in Interactive. It skips links out of the <a href="../../wiki/">wiki</a>, the <a href="../">site map</a> and this chart so missing connections stay visible. Each line shows one shortest route.</p>
-<p class="rc-how">“In” counts distinct pages linking here. Scores show internal PageRank × 1,000 with damping 0.85. They measure link structure. For the strength of a result, check its <a href="../../evidence/">evidence</a>.</p>
+<p class="rc-how">The chart includes the sitemap, the Interactive selector and the earlier experiments kept out of search indexes. It skips links out of the <a href="../../wiki/">wiki</a>, the <a href="../">site map</a> and this chart so missing connections stay visible. Each line shows one shortest route.</p>
+<p class="rc-how">“In” counts distinct pages linking here. Scores show internal PageRank × 1,000 with damping 0.85. They measure link structure. Compare <a href="../../wiki/#ranking">wiki rankings with and without evidence weights</a> or check a result’s <a href="../../evidence/">evidence</a>.</p>
 {"".join(groups)}
 <p class="sx-next"><a href="../">The Site map →</a> <a href="../../kernels/">The Kernel map →</a></p>
 </main>
@@ -300,11 +342,20 @@ def main():
 </body>
 </html>
 '''
-    dest = ROOT / "map/reach/index.html"; dest.parent.mkdir(parents=True, exist_ok=True)
-    dest.write_text(page, encoding="utf-8")
-    print(f"map/reach/index.html: {n} pages, deepest {maxd} links, {far} in the outer ring, {nt} tricky")
-    for r in sorted(names, key=lambda r: -rank[r])[:6]: print(f"  {1000*rank[r]:6.1f}  d={ring[r]}  {r}")
-    print("  outer ring:", [r for r in names if ring[r] == OUTER])
+    if report:
+        print(f"map/reach/index.html: {n} pages including {len(archived)} earlier experiments, "
+              f"deepest {maxd} links, {far} in the outer ring, {nt} tricky")
+        for r in sorted(names, key=lambda r: -rank[r])[:6]:
+            print(f"  {1000*rank[r]:6.1f}  d={ring[r]}  {r}")
+        print("  outer ring:", sorted(out.keys() - depth.keys()))
+    return page
+
+
+def main():
+    dest = ROOT / "map/reach/index.html"
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_text(render(report=True), encoding="utf-8")
+
 
 if __name__ == "__main__":
     main()

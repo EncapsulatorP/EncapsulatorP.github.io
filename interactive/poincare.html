@@ -10,6 +10,7 @@
   <link rel="icon" href="../assets/favicon-32.png">
   <link rel="stylesheet" href="shared.css?v=fit-1">
   <link rel="stylesheet" href="poincare.css?v=sweet-spots-2">
+  <link rel="stylesheet" href="../assets/exhibit-links.css?v=1">
   <script src="runtime.js?v=fit-1" defer></script>
   <script src="poincare.js?v=sweet-spots-2" defer></script>
 </head>
@@ -31,6 +32,11 @@
     </fieldset>
   </section>
   <noscript><p>The interactive display requires JavaScript. With λ = 1, Vth = 2, shift = 1 and x₀ = 2, the raw orbit is 2 → 7 → 22 → 67 → 202; this finite display stops after recording 202.</p></noscript>
+  <nav class="exhibit-links" aria-label="Explore next">
+    <strong>Explore next</strong>
+    <a href="../atlas/entries/delay-geometry.html">Compare the two Collatz lines</a>
+    <a href="threshold.html">Try the same map in compact form</a>
+  </nav>
   <details class="ix-notes" open><summary>Map, cobweb &amp; source notes</summary>
     <p class="ix-equation">b(x) = ⌊λx / Vth⌋.<br>F(x) = λx/2 when b(x) is even;<br>F(x) = 3λx + Vshift when b(x) is odd.<br>x<sub>n+1</sub> = F(x<sub>n</sub>).</p>
     <p>The cobweb starts at (x₀, 0). Each iteration first moves vertically to (x<sub>n</sub>, x<sub>n+1</sub>), then horizontally to (x<sub>n+1</sub>, x<sub>n+1</sub>) on y = x. “Next leg” reveals one of those two moves. The bright gold segment is the latest move; the coral trail is the revealed history. A faint full trace and the complete finite orbit remain available as context.</p>
@@ -42,9 +48,9 @@
       <li>“Orbit focus” fits the finite run so the cobweb remains legible. “Original 0–20” preserves the source’s return-map window and may clip the trace. Threshold bands are drawn separately, with filled left and open right endpoints, so the plot does not join across a jump.</li>
       <li>Play pauses when this exhibit is hidden. Reset returns to (x₀, 0); Play at the end replays from the start. Animation is off initially.</li>
     </ul>
-    <p class="ix-source-code">Gemini source: <code>interactive_visual_im_3fd6497132606067.html</code>. <a href="sources/gemini-poincare-original.js.txt">Read the supplied topic script</a> or <a href="sources.json">inspect the complete source inventory</a>. The earlier <a href="threshold.html">Threshold branching view</a> remains available.</p>
+    <p class="ix-source-code">Gemini source: <code>interactive_visual_im_3fd6497132606067.html</code>. <a href="sources/gemini-poincare-original.js.txt">Read the supplied topic script</a> or <a href="sources.json">inspect the complete source inventory</a>. The earlier Threshold branching view uses the same source.</p>
   </details>
-  <footer class="ix-footer"><a href="index.html?topic=poincare">All interactive contributions</a><a href="../index.html#collatz">Collatz laboratory</a><a href="https://github.com/EncapsulatorP/EncapsulatorP.github.io/blob/main/atlas/gemini-interactive-notes.md">Adaptation notes</a></footer>
+  <footer class="ix-footer"><a href="index.html">Interactive exhibits</a><a href="../index.html#collatz">Collatz laboratory</a><a href="https://github.com/EncapsulatorP/EncapsulatorP.github.io/blob/main/atlas/gemini-interactive-notes.md">Adaptation notes</a></footer>
 </main>
 </body>
 </html>

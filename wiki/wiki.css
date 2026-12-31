@@ -76,3 +76,11 @@
 
 .shelf li > div > a, .trail li > a, .neighbors a { display:block; width:fit-content; min-height:1.5em }
 #wiki .kit { margin:16px 0 22px; font-size:14px }
+#ranking { scroll-margin-top:72px }
+#ranking table { width:100%; border-collapse:collapse; margin-bottom:18px; font-variant-numeric:tabular-nums }
+#ranking caption { text-align:left; padding-block:0 12px }
+#ranking th,#ranking td { border-bottom:1px solid var(--atlas-line); text-align:right; padding:8px 5px }
+#ranking th:first-child { text-align:left }
+#ranking th[scope=row] { font-weight:500 }
+#ranking td:last-child { color:var(--atlas-action-ink); font-weight:700 }
+#ranking th:not(:first-child) { white-space:nowrap }

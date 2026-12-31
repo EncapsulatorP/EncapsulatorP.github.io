@@ -13,7 +13,18 @@
   },
   "delay-geometry": {
     "atlas/entries/recaman-finite-gaps.html": "Compare a second sequence with a memory of past steps",
-    "proofs/lag-13/Lag-13.html": "Inspect the five exits at lag 13"
+    "proofs/lag-13/Lag-13.html": "Inspect the five exits at lag 13",
+    "interactive/threshold.html": "Replace integer parity with a threshold in a toy map",
+    "interactive/poincare.html": "Step through the same toy map on a Poincaré cobweb"
+  },
+  "phase-sophomore-dream": {
+    "interactive/phase-slip.html": "What does the helix remember after the phase makes a full turn?",
+    "interactive/torus.html": "Compare a periodic angle with a torus whose reset rule is chosen"
+  },
+  "recaman-finite-gaps": {
+    "interactive/recaman.html": "Plot triples of consecutive terms in different coordinates",
+    "interactive/recaman-obstructions.html": "See where the drawing places missing values on a Möbius strip",
+    "interactive/recaman-ghost-limbs.html": "Trace the steps that the subtraction rule rejects"
   },
   "logistic-quarter-turn": {
     "atlas/proofs/logistic-quarter-turn.html": "Prove the local quarter-turn",

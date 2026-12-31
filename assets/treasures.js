@@ -142,7 +142,7 @@
     const rows = Array.from(list.children, node => {
       const title = node.querySelector('strong').textContent;
       const parts = [node.dataset.kind, node.dataset.keywords, title, node.querySelector('.tr-description span').textContent,
-        ...Array.from(node.querySelectorAll('.tr-links a, .tr-formula, .tr-sources a, .tr-detail > p:not(.tr-why)'), el => el.textContent)];
+        ...Array.from(node.querySelectorAll('.tr-links a, .tr-formula, .tr-sources a, .tr-evidence, .tr-byline, .tr-detail > p:not(.tr-why)'), el => el.textContent)];
       return {node, title, kinds: node.dataset.kind.split(' '), text: new Set(words(parts.join(' '))),
         files: node.querySelectorAll('.tr-sources a').length};
     });

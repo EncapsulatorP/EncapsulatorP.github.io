@@ -37,7 +37,7 @@
 <div>@@TRAILS@@</div>
 </section>
 <nav class="shortcuts" aria-label="Research shortcuts">
-<a href="#library">Browse all topics ↓</a><a href="#repositories">Find the code ↓</a><a href="../kernels/">Kernel map ↗</a><a href="../map/reach/">PageRank chart ↗</a>
+<a href="#library">Browse all topics ↓</a><a href="#repositories">Find the code ↓</a><a href="#archive">Earlier experiments ↓</a><a href="../kernels/">Kernel map ↗</a><a href="../map/reach/">PageRank chart ↗</a>
 </nav>
 <section id="library" aria-labelledby="library-title">
 <div class="heading"><h2 id="library-title">Topic index</h2><p id="count" role="status"></p></div>
@@ -45,9 +45,15 @@
 @@SHELVES@@
 <p class="kit">Take the <a href="../proofs/four-gate/Prime-Kinship.html" download>four-gate calculator</a> offline. The <a href="https://github.com/EncapsulatorP/EncapsulatorP.github.io/tree/main/proofs/four-gate">evidence kit</a> includes its checksum and replay log.</p>
 </section>
-<details class="method"><summary>How the links are chosen</summary>
-<p>The three <a href="../#flagships">flagships</a> come first in their topics, then written arguments and exact identities. Within each group, PageRank measures links between pages and public GitHub projects. We ignore outgoing links from the wiki itself, the site map and the reach chart. Proof status comes from the source records.</p>
-<p>“Few links” finds pages with at most two incoming links from other site pages. “Connections” shows up to three related articles in each direction. The <a href="../map/reach/">reach chart</a> measures the website alone. The <a href="https://github.com/EncapsulatorP/EncapsulatorP.github.io/tree/main/wiki">build notes</a> explain the repository snapshot.</p>
+<details class="method" id="ranking"><summary>How evidence changes the reading order</summary>
+<p>The <a href="../#flagships">flagships</a> come first in each topic, followed by proofs and identities. Within a group, the wiki favours work you can check. These ranks describe reading order. Each result keeps its original evidence label.</p>
+<table>
+<caption>Rank among @@NODES@@ pages and public repositories, including the site and organization profile. Smaller numbers rank higher.</caption>
+<thead><tr><th scope="col">Selected pages</th><th scope="col">Ordinary</th><th scope="col">Weighted</th></tr></thead>
+<tbody>@@RANKS@@</tbody>
+</table>
+<p>Both versions of PageRank follow the same links 85% of the time. Ordinary restarts give every node one share. Weighted restarts add three shares for a proof or identity, two for a counterexample or one for a finite check. A linked check script, Lean file or replay log adds two. A flagship adds two, otherwise a guided stop or a project cited by the Atlas adds one. Pages with no outgoing links restart too.</p>
+<p>“Few links” finds pages with at most two incoming site links. “Connections” shows up to three related pages or projects in each direction. The <a href="../map/reach/">Reach chart</a> uses ordinary PageRank on the website alone. Both views ignore links out of the wiki, site map and chart. See the <a href="https://github.com/EncapsulatorP/EncapsulatorP.github.io/tree/main/wiki">build notes and repository snapshot</a>.</p>
 </details>
 <p class="credit">Mini wiki &nbsp;·&nbsp; Zolton &amp; ChatGPT (Codex) &nbsp;·&nbsp; <a href="../#atlas-credits">Contributors</a> &nbsp;·&nbsp; <a href="https://github.com/EncapsulatorP">Organization</a> &nbsp;·&nbsp; <a href="https://github.com/EncapsulatorP/.github">Profile source</a></p>
 </main>
