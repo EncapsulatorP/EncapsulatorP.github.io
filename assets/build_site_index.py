@@ -385,6 +385,9 @@ def build_kernels() -> str:
                 '(Lean 4.19.0). The Mahler degree laws stay in K2 beside it. '
                 '<a href="../proofs/kernel-bridge/README.md">Notes</a>.', bridge),
         section("forms", "Normal forms behind K1", "The first two are derived by hand from the Taylor expansion at the fixed point; the third is computed. None is machine-checked.", forms),
+        '<p class="sx-next">Test the limits of K1 '
+        '<a href="../atlas/traps/logistic-global-identity.html">Does every point return after four steps?</a> '
+        '<a href="../atlas/traps/tower-two-bases-at-ceiling.html">Do two bases still work at the peak?</a></p>',
         f'<section class="sx-section" id="alone" aria-labelledby="alone-title"><div class="sx-head"><h2 id="alone-title">Standing alone</h2>'
         f'<p>{len(KERNEL_ALONE)} independent topics, including conditional results. One kernel for everything would need the prime-pair counts '
         'written as a trace of a transfer operator; that step is open.</p></div><div class="sx-families"><div class="sx-family"><ul>'

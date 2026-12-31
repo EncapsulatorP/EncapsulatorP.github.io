@@ -119,11 +119,6 @@ ENTRIES = {
     "evidence": "rolt-depth validatron",
 }
 
-# Public legacy exhibits stay available without changing their noindex directives.
-ARCHIVE = """interactive/phase-slip.html interactive/poincare.html interactive/recaman-ghost-limbs.html
-    interactive/recaman-obstructions.html interactive/recaman.html interactive/threshold.html
-    interactive/torus.html recaman/""".split()
-
 # Prefer a cited entry's actual source. These five projects are topical neighbours only.
 COMPANIONS = {
     "Catalan_ruelle_mayer": "beta-catalan-disk",

@@ -1,0 +1,29 @@
+/* Shared by the older standalone exhibits and the Recamán explorer. */
+nav.exhibit-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 4px 22px;
+  margin: 12px 0;
+  color: var(--atlas-muted);
+  font: 500 14px/1.5 system-ui, sans-serif;
+}
+.exhibit-links strong {
+  font: 600 11px/1.5 ui-monospace, monospace;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.exhibit-links a {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  color: var(--atlas-accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.exhibit-links a:hover { color: var(--atlas-violet, var(--atlas-accent)); }
+.exhibit-links a:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+@media (max-width: 620px) {
+  nav.exhibit-links { flex-direction: column; align-items: flex-start; }
+}

@@ -267,6 +267,7 @@ def build_traps():
     if not path.exists():
         return
     source = json.loads(path.read_text())
+    titles = {e["id"]: e["title"] for e in json.loads((ATLAS / "catalog.json").read_text())["entries"]}
     (ATLAS / "traps").mkdir(exist_ok=True)
     guides = {
         "logistic-global-identity": {
@@ -300,6 +301,12 @@ def build_traps():
         back = site_href(ATLAS_CONTENTS, output)
         content = f'''<article id="{esc(eid)}" class="reader-document trap-document" data-trap-id="{esc(eid)}" data-reader-kind="trap" data-source-status="refuted"><header class="document-heading"><p class="reader-kicker">REJECTED CLAIM</p><h1>{esc(entry['title'])}</h1><p class="reader-origin">This sentence is false. Its precise correction remains available below.</p></header><section id="trap-claim" aria-label="False claim"><p class="trap-claim" data-passage-id="{eid}-claim">{esc(entry['claim'])}</p></section><p class="reader-entry-action"><a href="{esc(back)}">Back to the Atlas contents →</a></p><details open id="trap-correction" data-trap-correction class="reader-correction"><summary>Read the correction</summary><h2>The correction</h2>{explanation(guides[eid])}<p>{esc(entry['correction'])}</p>{proof}{eqs}<h3>What remains true</h3><ul>{facts}</ul><h3>Sources</h3><ul>{sources}</ul></details></article>'''
         config = {"entryId": eid, "startPlain": True, "title": entry["title"], "status": "false", "root": "#reader-content", "controls": "#reader-tools", "passages": ps, "gifBlocks": blocks, "trapSelector": "#trap-claim", "correctionSelector": "#trap-correction", "menuHref": back, "credit": "Zolton / EncapsulatorP · exact corrections retained"}
+        related = "".join(f'<li><a href="../entries/{esc(key)}.html">{esc(titles[key])}</a></li>'
+                          for key in entry["relatedEntries"])
+        if eid in {"tower-two-bases-at-ceiling", "logistic-global-identity"}:
+            related += '<li><a href="../../kernels/#k1">Compare the fixed points in K1</a></li>'
+        content += ('<nav class="reader-related" data-reader-chrome aria-label="Further reading">'
+                    '<h3>Return to the argument</h3><ul>' + related + '</ul></nav>')
         output.write_text(shell(entry["title"], entry["correction"], content, config, 2, f"traps/{eid}.html"))
     print(f"Separate rejected-claim readers: {len(source['entries'])}")
 

@@ -101,6 +101,10 @@
     const related = id.startsWith('shelf-') ? id.slice(6) : id;
     showTrail(related);
     update();
+    if (id === 'ranking') {
+      by('ranking').open = true;
+      by('ranking').scrollIntoView();
+    }
     if (target && !target.hidden) {
       target.open = true;
       target.scrollIntoView();
@@ -124,10 +128,10 @@
     storeFilter();
   });
   document.querySelector('.shortcuts').addEventListener('click', event => {
-    if (event.target.hash === '#repositories' || event.target.hash === '#library') {
+    if (['#repositories', '#archive', '#library'].includes(event.target.hash)) {
       query.value = active = '';
       storeFilter();
-      if (event.target.hash === '#repositories') by('repositories').open = true;
+      if (event.target.hash !== '#library') by(event.target.hash.slice(1)).open = true;
     }
   });
   window.addEventListener('popstate', restore);
