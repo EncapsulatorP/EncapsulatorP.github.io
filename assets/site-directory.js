@@ -9,6 +9,8 @@
   const groups = directory.querySelector('[data-directory-groups]');
   const count = directory.querySelector('[data-directory-count]');
   const topLab = '/proofs/lag-13/Lag-13.html';
+  const ringLab = '/proofs/water-bear-ring/Water-Bear-Ring-Pirate.html';
+  const skyLab = '/proofs/zetheon-sky/Zetheon-Sky.html';
   const strips = '/interactive/logistic-mobius.html';
 
   const labels = new Map([
@@ -29,7 +31,9 @@
     ['/atlas/proofs/alternating-towers.html', 'Alternating real towers · Picard iteration']
   ]);
   const keywords = new Map([
-    [topLab, 'top13 lag13 seed 1016 two legs two leg two histories odd steps freeze frozen leg delay decoder 5 to 7'],
+    [topLab, 'top13 lag13 seed 1016 two legs two leg two histories odd steps freeze frozen leg delay decoder 5 to 7 Lag13Doubling LagDepthLaw doubling 9 18 24/25'],
+    [ringLab, 'WaterBearRingPirate Water Bear Wansun logistic mask period three digit 92'],
+    [skyLab, 'ZetheonSky prime tape 751 lane 121 sample flight'],
     ['/interactive/riemann-hypersphere.html', 'spinning top preset lag 13 top13 Hopf height orbit needles delay embedding'],
     ['/interactive/riemann-hypersphere-deductions.html', 'spinning top proof B5b parity proof two leg proof'],
     ['/interactive/wansun.html', 'Sun Wan SunWan Wansun kernel solar fold parity fractal dark row binomial triangles'],
@@ -78,7 +82,7 @@
     const path = canonical.pathname;
     const [, prefix] = path.split('/');
     const group = prefix === 'treasure-hunt' ? 'treasure' :
-      prefix === 'recaman' || path === topLab ? 'interactive' :
+      prefix === 'recaman' || [topLab, ringLab, skyLab].includes(path) ? 'interactive' :
       labels.has(prefix) ? prefix : 'main';
     const slug = path.split('/').filter(Boolean).pop() || '';
     const title = titles.get(path) || pageTitles[path] || slug.replace(/\.html$/, '').replace(/[-_]/g, ' ')

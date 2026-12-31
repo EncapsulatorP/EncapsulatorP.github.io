@@ -69,6 +69,19 @@ class ReachTest(unittest.TestCase):
         self.assertLessEqual(topics, out[reach.HUB])
         self.assertTrue(all(not out[r] for r in reach.DIRECTORIES if r in out))
 
+    def test_personalized_rank(self):
+        out = {"a": {"b"}, "b": set()}
+        # With 3:1 restarts, a receives 3/4 of the restart and dangling mass.
+        # r(a) = (3/4) * (0.15 + 0.85 * (1 - r(a))).
+        score = reach.pagerank(out, {"a": 3, "b": 1})
+        self.assertAlmostEqual(score["a"], 60 / 131)
+        self.assertAlmostEqual(sum(score.values()), 1)
+        self.assertEqual(score, reach.pagerank(out, {"a": 6, "b": 2}))
+        self.assertEqual(reach.pagerank(out), reach.pagerank(out, {"a": 3, "b": 3}))
+        for weights in ({"a": 1}, {"a": 1, "b": 0}, {"a": 1, "b": float("nan")}):
+            with self.assertRaises(ValueError):
+                reach.pagerank(out, weights)
+
     def test_dangling_rank_and_stable_shortest_path(self):
         # For a → b with b dangling, r(a) = (0.15 + 0.85 * (1 - r(a))) / 2.
         ranks = reach.pagerank({"a": {"b"}, "b": set()})

@@ -58,9 +58,13 @@ def check(browser):
     assert tab.locator('.shelf li:visible a[href$="logistic-mobius.html"]').count()
     tab.locator("#query").fill("zetheon")
     tab.locator("[data-filter=result]").click()
-    assert tab.locator('.shelf li:visible').count() == 1
-    tab.reload()
-    assert tab.locator('.shelf li:visible a[href="../proofs/four-gate/"]').count()
+    for attempt in range(2):
+        if attempt:
+            tab.reload()
+        results = tab.locator('.shelf li:visible')
+        assert results.count() == 2
+        for path in ("../proofs/four-gate/", "../proofs/zetheon-sky/Zetheon-Sky.html"):
+            assert results.locator(f'a[href="{path}"]').count() == 1, path
     shot("filtered")
     tab.locator("#query").fill("does not exist xxx")
     tab.locator("#empty button").click()
@@ -75,6 +79,17 @@ def check(browser):
     tab.locator('#repositories[open]').wait_for()
     tab.set_viewport_size({"width": 320, "height": 840})
     assert tab.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    tab.goto(HOST + "/map/reach/")
+    tab.locator('.rc-key a[href$="#archive"]').click()
+    tab.locator('#archive[open]').wait_for()
+    tab.locator('[data-path="interactive/poincare.html"] .neighbors summary').click()
+    tab.locator('[data-path="interactive/poincare.html"] .neighbors a[href$="/threshold.html"]').first.wait_for()
+    tab.goto(HOST + "/wiki/#ranking")
+    tab.locator('#ranking[open] tbody tr').first.wait_for()
+    assert tab.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    tab.goto(HOST + "/wiki/#repositories")
+    tab.locator('[data-path="recaman"] .neighbors summary').click()
+    tab.locator('[data-path="recaman"] .neighbors a[href$="/recaman-finite-gaps.html"]').wait_for()
     assert not errors, errors
     plain = browser.new_page(java_script_enabled=False)
     plain.route("**/*", fixture)

@@ -88,6 +88,47 @@ def lean_groups(root: Path) -> list[dict]:
           "../proofs/lag-13/Lag-13.html", [_LAG + name for name, _ in modules],
           [("Module log", "../" + _LAG + "verification.txt"), ("Model and scope", "../proofs/lag-13/README.md")])
 
+    # The three labs share one reproducible Lean 4.19 dependency audit.
+    record = "proofs/treasure-verification.json"
+    audit = json.loads((root / record).read_text(encoding="utf-8"))
+    lock = json.loads((root / _LAG / "lake-manifest.json").read_text(encoding="utf-8"))
+    pin = next(p["rev"] for p in lock["packages"] if p["name"] == "mathlib")
+    if audit["lean"] != "4.19.0" or audit["mathlib"] != pin:
+        raise ValueError("Refresh the Treasure proofs with the pinned toolchain")
+
+    def verified(priority, key, topic, title, summary, lab, paths, extra):
+        count = 0
+        for path in paths:
+            item = audit["modules"][path]
+            check_hash("proofs/" + path, item["sha256"])
+            if (not 0 < item["theorem_declarations"] <= item["kernel_theorems"]
+                    or not set(item["dependencies"]) <= {"propext", "Quot.sound", "Classical.choice"}):
+                raise ValueError(f"Review the dependency audit for {path}")
+            count += item["theorem_declarations"]
+        group(priority, key, topic, title, f"Lean 4.19 · {count} theorem declarations · zero admissions",
+              summary, "../proofs/" + lab, ["proofs/" + path for path in paths],
+              [("Verification record", "../" + record), *extra])
+
+    verified(93, "lag-depth", "collatz", "When does doubling change the word?",
+             "Seeds 9 and 18 give the same shifts with different words. Among matching heights, the limiting "
+             "fraction of changed words is 24/25 at depth three for every lag from three onward, "
+             "and at lag three with depth four. Finite blocks can differ.",
+             "lag-13/Lag-13.html#doubling", ["lag-13/lean/LagDepthLaw.lean", "lag-13/lean/Lag13Doubling.lean"],
+             [("Compare the counts", "../proofs/lag-13/cases.csv"), ("Integer check", "../proofs/lag-13/challenge.py")])
+    verified(90, "water-bear-ring", "logistic", "Water-Bear Ring Pirate",
+             "A stable period-three orbit can stay visible at every binary resolution. Truncate the parameter "
+             "to 28 decimal places and the mask first hides the point at digit 92. The orbit remains stable.",
+             "water-bear-ring/Water-Bear-Ring-Pirate.html", ["water-bear-ring/WaterBearRingPirate.lean"],
+             [("Logistic strips", "../interactive/logistic-mobius.html#q3"),
+              ("Reproduce 36 cases", "../proofs/water-bear-ring/reproduce.py")])
+    verified(88, "zetheon-sky", "primes", "Zetheon in the sky",
+             "One sample at s = 4 recovers four prime indicators through 751 with absolute error at most "
+             "10⁻¹⁴ in the input. All 32 six-step flights have prime witnesses. The general prime steering "
+             "theorem assumes PrimeSupply.",
+             "zetheon-sky/Zetheon-Sky.html#sky-proof", ["zetheon-sky/ZetheonSky.lean"],
+             [("Fly the 32 tapes", "../proofs/zetheon-sky/Zetheon-Sky.html#lab"),
+              ("Four gates", "../proofs/four-gate/"), ("Check the sample", "../proofs/zetheon-sky/check_jet.py")])
+
     group(92, "zeta-pairing", "zeta", "When do two points swap places?",
           "Lean · algebraic equivalence",
           "The pairing identity works in both directions and applies to the real zeta kernel away from its pole.",
@@ -120,12 +161,18 @@ def lean_groups(root: Path) -> list[dict]:
 
     prime = "proofs/proof-of-annoyance/KhinchinAudit.lean"
     prime_record = "proofs/proof-of-annoyance/verification.json"
-    receipt(prime, prime_record)
+    verification = receipt(prime, prime_record)
+    theorems = set(verification["theorems"])
+    if len(theorems) != 138 or not {
+        "Breakers.half_shift", "Breakers.quarter_circle", "Phase.khinchin_atMostOne",
+        "Phase.khinchin_joint", "Phase.folded_orders",
+    } <= theorems:
+        raise ValueError("Review the named results in the Khinchin record")
     group(78, "prime-phases", "primes", "How many approximations can depend on Khinchin’s constant?",
-          "Conditional · saved Lean replay",
-          "At most one truncation can depend on K, given the prime Fourier law and two consequences of Schanuel’s conjecture. Irrationality remains open.",
+          "Saved Lean 4.19 replay · 138 named theorems",
+          "At most one positive truncation can depend on K under the prime Fourier law and two consequences of Schanuel’s conjecture. Whether K is irrational remains open.",
           "../treasure-hunt/proof-of-annoyance/#limits", [prime],
-          [("Assumptions", "../proofs/proof-of-annoyance/README.md"), ("Local record", "../" + prime_record)],
+          [("Assumptions", "../proofs/proof-of-annoyance/README.md"), ("Replay record", "../" + prime_record)],
           conditional=True)
 
     group(75, "local-cusp", "zeta", "Where do slope and curvature vanish together?",

@@ -74,7 +74,7 @@ SUBJECTS = {
         interactive/prime-forms-deductions.html
     """,
     "primes": """
-        proofs/four-gate/ atlas/proofs/prime-polynomial-counts.html
+        proofs/four-gate/ atlas/proofs/prime-polynomial-counts.html proofs/zetheon-sky/Zetheon-Sky.html
         interactive/goldbach-involution.html interactive/goldbach-involutions.html
         interactive/goldbach.html interactive/twin-torus.html treasure-hunt/swallow-duels/
     """,
@@ -90,6 +90,7 @@ SUBJECTS = {
         atlas/proofs/logistic-collapse-vanishing.html atlas/proofs/logistic-quarter-turn.html
         atlas/proofs/fractional-exponential-maps.html interactive/logistic-mobius.html
         interactive/logistic-period-three.html interactive/logistic.html treasure-hunt/quest/
+        proofs/water-bear-ring/Water-Bear-Ring-Pirate.html
     """,
     "geometry": """
         atlas/grassmannian-15/ atlas/grassmannian.html hopf-onion/ hopf-onion/classic.html
@@ -118,11 +119,6 @@ ENTRIES = {
     "geometry": "delay-geometry grassmannian-shear-invariance recaman-finite-gaps",
     "evidence": "rolt-depth validatron",
 }
-
-# Public legacy exhibits stay available without changing their noindex directives.
-ARCHIVE = """interactive/phase-slip.html interactive/poincare.html interactive/recaman-ghost-limbs.html
-    interactive/recaman-obstructions.html interactive/recaman.html interactive/threshold.html
-    interactive/torus.html recaman/""".split()
 
 # Prefer a cited entry's actual source. These five projects are topical neighbours only.
 COMPANIONS = {

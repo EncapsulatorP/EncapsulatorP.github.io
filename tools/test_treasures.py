@@ -93,6 +93,54 @@ class Checks(unittest.TestCase):
                 self.assertIn(link["href"], hrefs)
         self.assertIn(f"{len(files)} public Lean files", self.raw)
 
+    def test_new_lean_trails(self):
+        proofs = Index()
+        proofs.feed((ROOT / "proofs/index.html").read_text(encoding="utf-8"))
+        for key, page, names in [
+            ("lag-depth", "lag-13/Lag-13.html#doubling", ["lean/Lag13Doubling", "lean/LagDepthLaw"]),
+            ("water-bear-ring", "water-bear-ring/Water-Bear-Ring-Pirate.html", ["WaterBearRingPirate"]),
+            ("zetheon-sky", "zetheon-sky/Zetheon-Sky.html#sampler", ["ZetheonSky"]),
+        ]:
+            anchor = "#result-" + key
+            self.assertIn("../treasures/" + anchor, proofs.hrefs)
+            row = self.raw.split('<details id="' + anchor[1:] + '"', 1)[1].split("</details>", 1)[0]
+            self.assertIn('class="tr-play" href="../proofs/' + page + '"', row)
+            file = ROOT / "proofs" / urlsplit(page).path
+            lab = Index()
+            lab.feed(file.read_text(encoding="utf-8"))
+            self.assertIn("../../treasures/" + anchor, lab.hrefs)
+            for name in names:
+                path = name + ".lean"
+                self.assertIn(path, lab.hrefs)
+                self.assertIn("../" + (file.parent / path).relative_to(ROOT).as_posix(), row)
+                self.assertIn("../" + (file.parent / path).relative_to(ROOT).as_posix(), proofs.hrefs)
+
+    def test_phase_evidence(self):
+        self.assertIn('<details id="prime-phases" class="tr-result"', self.raw)
+        self.assertIn('Pirates against the crown · Zolton · GPT', self.raw)
+        self.assertIn('<details class="tr-plot">', self.raw)
+        for label in ("Exact identity", "Measured", "Conditional"):
+            self.assertIn(f'<dt>{label}</dt>', self.raw)
+        source = (ROOT / "proofs/proof-of-annoyance/KhinchinAudit.lean").read_text().splitlines()
+        lines = [int(urlsplit(h).fragment[1:].split("-")[0]) for h in self.index.hrefs
+                 if "KhinchinAudit.lean#L" in h]
+        self.assertEqual({source[n-1].split()[1] for n in lines},
+                         {"half_shift", "folded_orders", "khinchin_atMostOne"})
+
+    def test_proof_routes(self):
+        proofs = Index()
+        proofs.feed((ROOT / "proofs/index.html").read_text(encoding="utf-8"))
+        for route in ("proofs/lag-13/lean/TopThirteen.lean", "proofs/lag-13/lean/ParityAudit.lean",
+                      "proofs/two-leg-lag13/TwoLegLag13.lean", "proofs/wansun/WansunCheck.lean",
+                      "atlas/collatz-mahler-receipt.json", "treasures/#result-recaman-jumps",
+                      "treasures/#prime-phases"):
+            self.assertIn("../" + route, proofs.hrefs)
+            path, _, fragment = route.partition("#")
+            if fragment:
+                self.assertIn(fragment, self.index.ids)
+            else:
+                self.assertTrue((ROOT / path).is_file(), path)
+
     def test_ranks_and_filters(self):
         self.assertEqual([i for i, _ in self.index.rows], list(range(1, len(self.index.rows)+1)))
         self.assertEqual(sum("twelve" in kinds for _, kinds in self.index.rows), 12)

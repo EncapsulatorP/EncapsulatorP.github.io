@@ -101,7 +101,8 @@ def build_proofs() -> str:
              "For integer-valued maps that are affine on each class modulo 2<sup>r</sup>, with an odd increment on at least one class, the least Newton degrees "
              "modulo 2 and 4 determine those modulo every power of two. Two more bits add exactly 2<sup>r</sup>.",
              '<p class="sx-more"><a href="../atlas/collatz-mahler.html">Calculator: 3n + 1, 3n − 1 and 5n + 1</a> · '
-             '<a href="../atlas/CollatzMahler.lean">Lean source</a></p>'),
+             '<a href="../atlas/CollatzMahler.lean">Lean source</a> · '
+             '<a href="../atlas/collatz-mahler-receipt.json">Degree-law verification</a></p>'),
         card("Lean 4 with Mathlib · no sorry, no custom axioms · built in pinned CI", "lean",
              "Zeta branch pairing: the algebraic core", "../atlas/zeta-branch-pairing.md",
              "For the step s ↦ b + T(s): two-cycles are exactly the solutions of the pairing identity, in both directions, with the fixed-parameter "
@@ -116,14 +117,51 @@ def build_proofs() -> str:
              '<p class="sx-more"><a href="../proofs/kernel-bridge/KernelBridge.lean">Lean source</a> · '
              '<a href="../kernels/">Kernel map</a></p>'),
     ]
+    # Finite audits and the model-dependent statements stay distinct from the
+    # broader theorems. Reuse the exact sibling-repository revision in Treasures.
+    recaman = next(g for g in treasure_index.external_groups() if g["id"] == "recaman-jumps")
+    lean.extend([
+        card("Lag 13 · 24 modules · 201 declarations in the saved replay", "lean",
+             "Two heights recover a whole schedule’s net effect", "../proofs/lag-13/Lag-13.html#readout",
+             "For a positive start and scale, two exact normalized heights recover the shifts of both histories "
+             "at any depth for lags through 18. Different schedules can give the same shifts.",
+             '<p class="sx-more"><a href="../proofs/lag-13/lean/TopThirteen.lean">Decoder proof</a> · '
+             '<a href="../proofs/lag-13/lean/verification.txt">Replay log</a> · '
+             '<a href="../treasures/#result-lag-13">All 24 modules</a></p>'),
+        card("Two-leg model · mixed pairs and unrestricted pairs", "lean",
+             "Which scores sit beside 20?", "../proofs/lag-13/Lag-13.html#parity",
+             "With 60 mixed pairs the neighbours are 18 and 22. Allow equal pairs and vary their count z, "
+             "and 19 and 21 become possible. The score has the parity of 60 − z.",
+             '<p class="sx-more"><a href="../proofs/two-leg-lag13/TwoLegLag13.lean">Mixed pairs</a> · '
+             '<a href="../proofs/lag-13/lean/ParityAudit.lean">General parity proof</a> · '
+             '<a href="../interactive/riemann-hypersphere-deductions.html#b5b">See the two legs</a></p>'),
+        card("Sun–Wan · finite Lean check", "computed",
+             "Which cells are odd?", "../interactive/wansun.html",
+             "The bit test agrees with the defining sum in all 1,360 cells for r from 1 to 4 and m from 2 to 5. "
+             "The general proof is written separately.",
+             '<p class="sx-more"><a href="../proofs/wansun/WansunCheck.lean">Lean source</a> · '
+             '<a href="../proofs/wansun/README.md">Checked ranges</a></p>'),
+        card(recaman["evidence"], "computed", recaman["title"], recaman["href"], esc(recaman["why"]),
+             '<p class="sx-more"><a href="../treasures/#result-recaman-jumps">Nine source files</a> · '
+             '<a href="../atlas/entries/recaman-finite-gaps.html">Gaps in finite runs</a></p>'),
+    ])
+    for result in treasure_index.lean_groups(ROOT):
+        if result["id"] not in {"lag-depth", "water-bear-ring", "zetheon-sky"}:
+            continue
+        sources = [f'<a href="../{p}">{pathlib.Path(p).name}</a>' for p in result["files"]]
+        sources += ['<a href="../proofs/treasure-verification.json">Verification record</a>',
+                    f'<a href="../treasures/#result-{result["id"]}">Open in Treasures</a>']
+        lean.append(card(result["evidence"], "lean", result["title"], result["href"],
+                         esc(result["why"]), '<p class="sx-more">' + ' · '.join(sources) + '</p>'))
     reductions = [
         card("Conditional · 138 Lean theorems · local replay with no admissions", "conditional",
-             "Prime phases near Khinchin’s constant · Pirates against the crown · Proof of Annoyance",
+             "Prime phases near Khinchin’s constant",
              "../treasure-hunt/proof-of-annoyance/",
              "Two irrational rotations hide their relation for 511 harmonics. The 512th reveals perfect reversal. "
              "The limit laws use prime equidistribution. The Khinchin exception result also assumes two consequences of Schanuel’s statement.",
              '<p class="sx-more"><a href="../proofs/proof-of-annoyance/KhinchinAudit.lean">Lean source</a> · '
-             '<a href="../proofs/proof-of-annoyance/README.md">Assumptions and replay</a></p>'),
+             '<a href="../proofs/proof-of-annoyance/README.md">Assumptions and replay</a> · '
+             '<a href="../treasures/#prime-phases">Compare the scan and the proof</a></p>'),
         card("Reduction checked in Lean · analytic bounds are stated hypotheses, certified by directed intervals outside Lean", "conditional",
              "The local cusp of the zeta-induced map", "../proofs/zeta-branch-pairing/cusp-certificate.md",
              "For B(s, a) = s − exp(a·u(s)), slope and curvature vanish together exactly when a = −q′/q² and one scalar residual is zero. "
@@ -198,7 +236,7 @@ def build_proofs() -> str:
         '<nav class="sx-jump" aria-label="On this page"><a href="../treasures/">Ranked index</a><a href="../treasures/#lean">All Lean sources</a><a href="#lean">Checked in Lean</a><a href="#lean-reductions">Lean reductions</a>'
         '<a href="#lean-proposals">Lean proposals</a><a href="#written">Written proofs</a>'
         '<a href="#conditional">Conditional</a><a href="#reviews">Reviews</a><a href="#live">Proofs you can operate</a></nav>',
-        section("lean", "Checked in Lean", "Statements that compile in Lean 4. Each card says which toolchain, which axioms and what stays outside Lean.", lean),
+        section("lean", "Checked in Lean", "Each entry states the scope of its Lean evidence. Finite checks cover only the indicated ranges.", lean),
         section("lean-reductions", "Lean reductions with stated hypotheses",
                 "Lean checks the deductions. Each entry names the mathematical inputs that remain outside its proof.", reductions),
         section("lean-proposals", "Lean proposals",
@@ -213,7 +251,7 @@ def build_proofs() -> str:
     return page("proofs", "Proofs", "Every written proof on EncapsulatorP in one place: status, statement and a link to the full text.",
                 "One place for every proof", "Proofs.",
                 f"{total} written proofs, each with its status and a link to the full text, with the Lean work first: "
-                f"{len(lean)} checked, {len(reductions)} reductions and {len(proposals)} proposals. "
+                f"{len(lean)} results and checks, {len(reductions)} reductions and {len(proposals)} proposals. "
                 'The statements themselves are collected under <a href="../treasures/">Treasures</a>.', body)
 
 
@@ -385,6 +423,9 @@ def build_kernels() -> str:
                 '(Lean 4.19.0). The Mahler degree laws stay in K2 beside it. '
                 '<a href="../proofs/kernel-bridge/README.md">Notes</a>.', bridge),
         section("forms", "Normal forms behind K1", "The first two are derived by hand from the Taylor expansion at the fixed point; the third is computed. None is machine-checked.", forms),
+        '<p class="sx-next">Test the limits of K1 '
+        '<a href="../atlas/traps/logistic-global-identity.html">Does every point return after four steps?</a> '
+        '<a href="../atlas/traps/tower-two-bases-at-ceiling.html">Do two bases still work at the peak?</a></p>',
         f'<section class="sx-section" id="alone" aria-labelledby="alone-title"><div class="sx-head"><h2 id="alone-title">Standing alone</h2>'
         f'<p>{len(KERNEL_ALONE)} independent topics, including conditional results. One kernel for everything would need the prime-pair counts '
         'written as a trace of a transfer operator; that step is open.</p></div><div class="sx-families"><div class="sx-family"><ul>'
