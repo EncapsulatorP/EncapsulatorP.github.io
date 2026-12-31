@@ -143,7 +143,7 @@ if (typeof document !== 'undefined') (() => {
   const c3 = $('poly3'), g3 = c3.getContext('2d'), b3 = $('bif3'), gb = b3.getContext('2d'); const BIF = {};
   function fit(cv, cx) { const b = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1; cv.width = b.width * dpr; cv.height = b.height * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, b.width, b.height); return [b.width, b.height]; }
   function drawMap() { const q = +$('q3').value, ps = $('p3'); ps.max = Math.max(1, q - 1); ps.disabled = q < 3; if (+ps.value > q - 1) ps.value = Math.max(1, q - 1); const p = q === 1 ? 0 : +ps.value;
-    const rm = LM.rmaxQ(q), r = Math.min(1 + (+$('r3').value) * (rm - 1), rm * (1 - 1e-9)); // at r_max itself the critical orbit lands on 1, then 0 $('q3Out').textContent = q; $('p3Out').textContent = p; $('r3Out').textContent = r.toFixed(4) + ' of ' + rm.toFixed(4);
+    const rm = LM.rmaxQ(q), r = Math.min(1 + (+$('r3').value) * (rm - 1), rm * (1 - 1e-9)); $('q3Out').textContent = q; $('p3Out').textContent = p; $('r3Out').textContent = r.toFixed(4) + ' of ' + rm.toFixed(4);
     const o = LM.radii(q, r, 60000, 128), [w, h] = fit(c3, g3), sc = Math.min(w, h) * 0.46, X = (x, k) => w / 2 + x * sc * Math.cos(2 * Math.PI * k / q), Y = (x, k) => h / 2 - x * sc * Math.sin(2 * Math.PI * k / q);
     g3.strokeStyle = 'rgba(120,120,120,.35)'; g3.lineWidth = 1; for (let k = 0; k < q; k++) { g3.beginPath(); g3.moveTo(w / 2, h / 2); g3.lineTo(X(1, k), Y(1, k)); g3.stroke(); }
     g3.beginPath(); g3.arc(w / 2, h / 2, sc, 0, 2 * Math.PI); g3.stroke();
