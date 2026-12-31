@@ -14,7 +14,7 @@
     ['evidence', 'Evidence'], ['main', 'Site pages']
   ]);
   const titles = new Map([
-    ['/treasure-hunt/proof-of-annoyance/', 'Proof of Annoyance · Can an LLM be annoyed by irrational questions?'],
+    ['/treasure-hunt/proof-of-annoyance/', 'Prime phases near Khinchin’s constant · Pirates against the crown · Proof of Annoyance'],
     ['/', 'Home'], ['/treasures/', 'Treasures · exact results and flagships'], ['/proofs/', 'Proofs · every written proof'], ['/map/', 'Site map'], ['/atlas/README.html', 'Complete atlas reader'],
     ['/interactive/', 'Interactive Tools · experiments'],
     ['/treasure-hunt/', 'Treasure Hunt · quests and proof board'], ['/treasure-hunt/quest/', 'Flying cubic quest'], ['/treasure-hunt/swallow-duels/', 'The swallow duels'],

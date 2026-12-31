@@ -106,7 +106,7 @@ def build_proofs() -> str:
     ]
     reductions = [
         card("Conditional · 138 Lean theorems · local replay with no admissions", "conditional",
-             "Proof of Annoyance · Can an LLM be annoyed by irrational questions?",
+             "Prime phases near Khinchin’s constant · Pirates against the crown · Proof of Annoyance",
              "../treasure-hunt/proof-of-annoyance/",
              "Two irrational rotations hide their relation for 511 harmonics. The 512th reveals perfect reversal. "
              "The limit laws use prime equidistribution. The Khinchin exception result also assumes two consequences of Schanuel’s statement.",
