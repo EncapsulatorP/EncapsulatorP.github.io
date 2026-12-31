@@ -1,0 +1,149 @@
+"""Lean shelf for /treasures/. Editorial priority orders topics, not proof strength.
+
+The site can compare a source with a saved receipt. It does not run Lean here.
+The public sources are disjoint. Mixed towers has an explicit private-source
+entry. Any new module gets a source-only listing until its scope is reviewed.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+
+
+_SKIP = {".git", ".lake", ".venv", "node_modules", "vendor", "vendored", "third_party", "third-party", "lean_packages"}
+_ZETA = "proofs/zeta-branch-pairing/"
+_LAG = "proofs/lag-13/lean/"
+_ZETA_CI = "https://github.com/EncapsulatorP/EncapsulatorP.github.io/actions/runs/52098209662"
+
+
+def _sources(root: Path) -> set[str]:
+    paths = set()
+    for directory, children, names in os.walk(root):
+        children[:] = [name for name in children if name not in _SKIP]
+        for name in names:
+            if name.endswith(".lean"):
+                paths.add((Path(directory) / name).relative_to(root).as_posix())
+    return paths
+
+
+def lean_groups(root: Path) -> list[dict]:
+    """Return one record per subject. Files are relative to root, links to /treasures/."""
+    root = Path(root)
+    remaining = _sources(root)
+    groups = []
+
+    def group(priority, key, topic, title, evidence, why, href, files, links, *, conditional=False):
+        for path in files:
+            if path not in remaining:
+                raise ValueError(f"{key}: missing or duplicate Lean source {path}")
+            remaining.remove(path)
+        groups.append(dict(
+            id=key, title=title, topic=topic, evidence=evidence, conditional=conditional,
+            why=why, href=href, priority=priority, files=files,
+            links=[dict(label=label, href=url) for label, url in links],
+        ))
+
+    def check_hash(path, digest):
+        if hashlib.sha256((root / path).read_bytes()).hexdigest() != digest:
+            raise ValueError(f"{path}: refresh the Lean receipt or revise its evidence label")
+
+    def receipt(source, record):
+        data = json.loads((root / record).read_text(encoding="utf-8"))
+        check_hash(source, data["sha256"])
+        return data
+
+    ma = "atlas/CollatzMahler.lean"
+    ma_record = "atlas/collatz-mahler-receipt.json"
+    if receipt(ma, ma_record)["status"] != "verified":
+        raise ValueError(f"{ma_record}: expected a successful check")
+    group(99, "collatz-mahler", "collatz", "What degree polynomial fits a Collatz flight?",
+          "Lean 4.24 · saved verification record",
+          "At fixed depth, the degrees modulo 2 and 4 determine the minimum Newton degree at every binary precision.",
+          "../atlas/dyadic-classification.html", [ma],
+          [("Verification record", "../" + ma_record), ("Calculator", "../atlas/collatz-mahler.html")])
+
+    four = "proofs/four-gate/FourGateZeta.lean"
+    four_record = "proofs/four-gate/lean-replay.json"
+    if receipt(four, four_record)["exit"] != 0:
+        raise ValueError(f"{four_record}: expected a successful replay")
+    group(96, "four-gate", "primes", "Which numbers miss all four gates?",
+          "Lean · four-gate replay verified",
+          "Prime factors classify the misses for 4/n when the first denominator is n, 2n, 3n or 4n, leaving the unrestricted question open.",
+          "../proofs/four-gate/", [four],
+          [("Replay record", "../" + four_record), ("Derivation", "https://github.com/EncapsulatorP/EncapsulatorP.github.io/blob/main/proofs/four-gate/Four-Gate-Audit.pdf")])
+
+    log = (root / _LAG / "verification.txt").read_text(encoding="utf-8")
+    modules = re.findall(r"^\s*(\w+\.lean) ([0-9a-f]{64})$", log, re.M)
+    passed = re.search(r"^PASS\. \d+ theorem declarations, (\d+) modules", log, re.M)
+    if not modules or not passed or int(passed[1]) != len(modules):
+        raise ValueError("Lag 13: incomplete module log")
+    for name, digest in modules:
+        check_hash(_LAG + name, digest)
+    group(94, "lag-13", "collatz", "When does one leg stand still?",
+          "Lean · 201 declarations · verified replay",
+          "Two height readings decode the net shifts for the chosen lag-13 rule, including pairs that leave the score unchanged.",
+          "../proofs/lag-13/Lag-13.html", [_LAG + name for name, _ in modules],
+          [("Module log", "../" + _LAG + "verification.txt"), ("Model and scope", "../proofs/lag-13/README.md")])
+
+    group(92, "zeta-pairing", "zeta", "When do two points swap places?",
+          "Lean · algebraic equivalence",
+          "The pairing identity works in both directions and applies to the real zeta kernel away from its pole.",
+          "../atlas/zeta-branch-pairing.md", [_ZETA + "BranchPairing.lean"],
+          [("Proof scope", "../" + _ZETA + "README.md"), ("Explore the branches", "../interactive/zeta-branching.html")])
+
+    group(89, "kernel-bridge", "collatz", "Why does 31 fly to 242?",
+          "Lean · core library · verified replay",
+          "Measuring from −1 gives an exact formula for the first flight from every number one less than a power of two.",
+          "../kernels/#bridge", ["proofs/kernel-bridge/KernelBridge.lean"],
+          [("Scope and replay", "../proofs/kernel-bridge/README.md")])
+
+    group(87, "mixed-towers", "towers", "When must a mixed tower converge?",
+          "Lean reported · private source",
+          "One growing sum decides convergence under the caps. The public checks reproduce numerical examples.",
+          "../atlas/proofs/mixed-tower-criterion.html", [],
+          [("Numerical checks", "../atlas/mixed-tower-checks.json"), ("Python script", "../atlas/verify_mixed_towers.py")])
+
+    group(82, "two-leg", "collatz", "Why does the score skip a neighbour?",
+          "Lean · mixed pairs only · verified replay",
+          "With only AB and BA, the score moves in steps of two at fixed length. Allowing AA and BB restores the missing values.",
+          "../interactive/riemann-hypersphere-deductions.html#b5b", ["proofs/two-leg-lag13/TwoLegLag13.lean"],
+          [("Restricted model", "../proofs/two-leg-lag13/README.md"), ("General model", "../proofs/lag-13/README.md")])
+
+    group(80, "wansun", "parity", "Which cells in the Sun–Wan pattern are odd?",
+          "Lean · finite check · verified replay",
+          "A bit test matches all 1,360 cells checked in Lean. The general argument is given separately.",
+          "../interactive/wansun.html", ["proofs/wansun/WansunCheck.lean"],
+          [("Checked ranges", "../proofs/wansun/README.md"), ("Python checks", "../proofs/wansun/Wansun-check.py")])
+
+    prime = "proofs/proof-of-annoyance/KhinchinAudit.lean"
+    prime_record = "proofs/proof-of-annoyance/verification.json"
+    receipt(prime, prime_record)
+    group(78, "prime-phases", "primes", "How many approximations can depend on Khinchin’s constant?",
+          "Conditional · saved Lean replay",
+          "At most one truncation can depend on K, given the prime Fourier law and two consequences of Schanuel’s conjecture. Irrationality remains open.",
+          "../treasure-hunt/proof-of-annoyance/#limits", [prime],
+          [("Assumptions", "../proofs/proof-of-annoyance/README.md"), ("Local record", "../" + prime_record)],
+          conditional=True)
+
+    group(75, "local-cusp", "zeta", "Where do slope and curvature vanish together?",
+          "Conditional · Lean reduction",
+          "One equation locates the real cusp in the stated box. A separate interval calculation supplies the bounds.",
+          "../" + _ZETA + "cusp-certificate.md", [_ZETA + "CuspReduction.lean"],
+          [("Interval data", "../" + _ZETA + "cusp-certificate.json"), ("Proof scope", "../" + _ZETA + "README.md")],
+          conditional=True)
+
+    group(74, "global-cusp", "zeta", "When does the negative slope disappear?",
+          "Conditional · Lean reduction",
+          "Lean proves uniqueness of the real threshold. Existence uses analytic bounds checked outside Lean.",
+          "../" + _ZETA + "global-cusp-certificate.md", [_ZETA + "GlobalCritical.lean"],
+          [("Interval data", "../" + _ZETA + "global-cusp-certificate.json"), ("Pinned CI run", _ZETA_CI)],
+          conditional=True)
+
+    if remaining:
+        group(0, "unreviewed", "other", "New Lean sources", "Source only · awaiting review",
+              "These files still need a scope and evidence review.",
+              "../proofs/", sorted(remaining), [])
+    return sorted(groups, key=lambda row: (-row["priority"], row["id"]))

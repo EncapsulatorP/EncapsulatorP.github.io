@@ -15,7 +15,7 @@ blue = '#284cad'; violet = '#8054b5'; pink = '#e0457f'
 SERIF = "Georgia,'Times New Roman',serif"; SANS = "system-ui,-apple-system,'Segoe UI',sans-serif"; MONO = "ui-monospace,Consolas,monospace"
 v = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1192" role="img" aria-labelledby="t d">'
      '<title id="t">When primes make constants look alike</title>'
-     '<desc id="d">Eight scatter plots of folded prime phases: three pairs of constants, then Khinchin’s constant against its first 5, 8, 9, 10 and 12 term approximations, whose rank correlation rises from 0.0004 to 0.9998.</desc>']
+     '<desc id="d">Eight scatter plots of folded prime phases: three pairs of constants, then Khinchin’s constant against its first 5, 8, 9, 10 and 12 term approximations, with rank correlations of 0.0004 and 0.9998 at 5 and 12 terms.</desc>']
 def rect(x, y, w, h, fill, stroke=None):
     v.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{fill}"' + (f' stroke="{stroke}"' if stroke else '') + '/>')
 def text(x, y, s, size=22, fill=ink, face=SANS, weight=400, space=0, anchor='start'):
@@ -62,8 +62,8 @@ for i, m in enumerate([5, 8, 9, 10, 12]):
     label(x, 824, 'm = ' + str(m), c)
     chart(x, 843, 276, 150, d['approxSample'][-1], d['approxSample'][m - 1], c, 1.22, .6)
     rho(x, 1033, d['approx'][m - 1][4])
-text(64, 1088, 'The approximation gets closer to K. At this scale their phases line up, even though distinct finite truncations', 22, ink)
-text(64, 1120, 'have independent limiting phases under Schanuel’s theorem. The irrationality of K itself remains open.', 22, ink)
+text(64, 1088, 'At 12 terms the phases nearly coincide in this finite sample. Independence in the limit uses the prime Fourier law', 22, ink)
+text(64, 1120, 'and two consequences of Schanuel’s conjecture. The irrationality of K itself remains open.', 22, ink)
 line(64, 1145, 1536, 1145)
 text(64, 1177, 'ρ = Spearman rank correlation on all 76,122 primes. Plots show samples of 2,000 points above and 2,800 below.', 17, muted)
 text(1536, 1177, 'Zolton · GPT   /   prime-polarity 93cff27', 16, muted, MONO, anchor='end')
