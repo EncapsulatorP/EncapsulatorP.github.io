@@ -1,0 +1,156 @@
+{
+  "command": [
+    "lean",
+    "--trust=0",
+    "-DwarningAsError=true",
+    "FourGateZeta.lean"
+  ],
+  "lean": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "mathlib": "v4.19.0",
+  "sha256": "2c46644bc5e7c5ac2fc2cfbca71305a8ffec20c20c2acae5d970a285021d3b20",
+  "source": "FourGateZeta.lean",
+  "entry_points": 28,
+  "exit": 0,
+  "axioms": {
+    "Four.hit_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Four.step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Four.invariant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Four.classification": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Four.original": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Four.four_gate_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FourSeries.duo_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "FourSeries.euler_hasProd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Four.four_gate_prime_zeta": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Four.pair_hit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Four.benefit_gate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Four.sharp_gap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Four.attained": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Four.same_type": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Four.two_probes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Four.prime_power": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Four.mixed_power": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Four.prime_tower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Four.all_powers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Four.all_towers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Four.context_test": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Four.exact_kind": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Four.all_five": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Four.benefit_series": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Four.cube_stable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Four.four_tests": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Four.exact_seven": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Four.all_seven": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

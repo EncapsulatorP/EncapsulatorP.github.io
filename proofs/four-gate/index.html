@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en" class="sf-type"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zetheon’s first checked channel · Prime kinship · Four-gate series · EncapsulatorP</title>
+<meta name="description" content="The four-gate miss series for 4/n is a sum over prime classes modulo 1155, checked in Lean. With a calculator for prime pairs.">
+<link rel="canonical" href="https://encapsulatorp.com/proofs/four-gate/">
+<link rel="stylesheet" href="../../assets/atlas-palette.css?v=paper-tabs">
+<link rel="stylesheet" href="../../assets/site-frame.css?v=2">
+<style>
+:root{color-scheme:light;--bg:#f4f5fa;--card:#fafbfd;--fg:#18243a;--mut:#4e586a;--line:#d5d9e6;--a:#8054b5;--b:#284cad;--c:#e0457f;--ser:Georgia,serif;--mono:ui-monospace,Consolas,'Liberation Mono',monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+main,header,footer{width:min(1150px,95%);margin:auto}header,.row,.line,nav,.hero,.picks{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,.line,.hero{justify-content:space-between}
+header{padding:16px 0;border-bottom:1px solid var(--line)}
+.logo{font-size:12px;letter-spacing:.16em;font-weight:650;display:flex;align-items:center;gap:10px}nav{gap:5px}
+button,input{font:inherit;color:inherit;background:#ecf0f6;border:1px solid #9fb2cd;border-radius:8px;padding:8px 13px;min-height:39px}button{cursor:pointer}button:hover{border-color:var(--b);filter:brightness(1.15)}button:focus-visible,input:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+nav button{border:0;background:none;color:var(--mut);font-size:14px}nav button.sel{color:var(--fg);background:#afc0db}
+.hero{padding:30px 0 23px;align-items:end}.hero p{max-width:720px;font-size:16px}
+h1,h2,h3,p{margin:0}h1,h2{font:normal clamp(40px,5.2vw,70px)/1.1 var(--ser);letter-spacing:-.035em;margin-bottom:9px}h2{font-size:32px;margin:8px 0 12px}h3{font-size:17px;font-weight:600;margin:5px 0 8px}
+p{font-size:15px;color:var(--mut)}.muted{color:var(--mut)}.gold,em{color:var(--a)}.blue,a{color:var(--b)}.violet{color:var(--c)}
+.tag,.num,.formula,.code,.kind{font-family:var(--mono);font-variant-numeric:tabular-nums}.tag{font-size:11px;text-transform:uppercase;letter-spacing:.12em}
+.pair{display:grid;grid-template-columns:1.15fr 1fr;gap:17px;margin-top:17px}.card{border:1px solid var(--line);background:var(--card);border-radius:16px;min-width:0;padding:24px}.controls{padding:16px 22px;margin:0}
+label{font:italic 22px var(--ser)}input{width:119px;min-width:0;font:18px var(--mono);padding:8px 9px}.apply{background:var(--a);color:#cedbeb;font-weight:bold;border:0}
+.picks{gap:7px}.picks button{font-size:13px;padding:5px 11px;min-height:32px;border-radius:22px}
+#error{color:var(--a);font-size:14px}
+#title{margin:11px 0;font-size:clamp(28px,3vw,40px);font-family:var(--ser);font-weight:400;line-height:1.08}
+.block{padding-top:17px;margin-top:18px;border-top:1px solid var(--line)}
+.mini{font-size:13px}.num{font-size:25px}.chip{font-size:12px;letter-spacing:.08em;border:1px solid #849bba;padding:3px 9px;border-radius:22px}
+table{border-collapse:collapse;width:100%;font:14px/1.5 var(--mono);margin:12px 0}
+td,th{text-align:center;padding:10px 6px;border-bottom:1px solid var(--line)}td:first-child,th:first-child{text-align:left}th{font-size:12px;font-weight:400;color:var(--mut)}
+tr:last-child td{border:0}.yes{color:var(--a)}.no{color:#455872}.gate{font-weight:600}
+.formula{overflow-wrap:anywhere;font-size:16px;background:#ebeff6;border-radius:8px;padding:16px;margin:13px 0;line-height:1.7}.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:2px 4px;font:20px var(--ser)}.frac span:first-child{border-bottom:1px solid currentColor}.frac span{padding:1px 2px}
+#exact{display:flex;gap:7px;justify-content:center;align-items:center;flex-wrap:wrap}
+#map{display:grid;grid-template-columns:31px repeat(4,1fr);gap:6px;align-items:stretch;text-align:center;margin:18px 0 13px}
+#map button{padding:6px 1px;min-height:64px;border:1px solid transparent;border-radius:7px;font-size:13px}
+#map .axis{font:bold 15px var(--mono);align-self:center;padding:2px}
+#map button.active{outline:2px solid white;outline-offset:1px}
+.dead{background:#c3d1e6;color:#2f4055}.plus{background:#592e8a;color:#ced2e3;font-weight:bold}.same{background:#9c93c1;color:#190046}.stay{background:#3553a0;color:#2e488a}.legend{display:flex;align-items:center;gap:15px;flex-wrap:wrap;font-size:12px;color:var(--mut)}.dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px}
+.subs{display:flex;align-items:center;gap:9px}.sub{border-radius:5px;font-family:var(--mono);padding:6px 9px;color:white}.D{background:#a2b0c6}.J{background:#86aace}.R{background:#8b7bb9}.T{background:#6836a0}
+.bars{margin:15px 0}.bars>div{font:14px var(--mono);display:grid;grid-template-columns:28px 1fr 65px;gap:10px;align-items:center;margin:8px 0}.bar{display:block;height:12px;border-radius:3px}.bars b{text-align:right;font-weight:400}
+.numbers{font:30px var(--mono);line-height:1.4}.under{margin-top:17px}a{text-underline-offset:3px}
+details{margin:15px 0 0}summary{cursor:pointer;color:var(--b);font-size:14px}details p,.spaced p+p{margin-top:10px}
+#towerGrid th,#towerGrid td{padding:12px 3px}.arrow{font:26px var(--ser);color:var(--a)}
+.tile{background:#ebeff5;padding:15px 17px;border-radius:10px;margin:13px 0}.tile strong{font-size:18px}
+footer{font-size:12px;color:var(--mut);padding:22px 0 36px}.data th:not(:first-child),.data td:not(:first-child){text-align:right}
+@media(max-width:940px){.pair{grid-template-columns:1fr 1fr}.card{padding:18px}.picks{margin-top:5px}.formula{font-size:14px}.frac{font-size:18px}}
+@media(max-width:760px){.pair{grid-template-columns:1fr}.hero{padding:21px 0 17px}.hero p{font-size:15px}.hero>span{display:none}header{justify-content:center;gap:8px}nav{gap:2px}nav button{font-size:13px;min-height:33px;padding:6px 9px}input{width:90px;font-size:16px}.card{padding:16px}.row{gap:8px}.pair{gap:13px;margin-top:13px}#map button{min-height:56px}.picks button{font-size:12px}table{font-size:13px}td,th{padding:9px 3px}.mini{font-size:13px}.tag{font-size:10px}.numbers{font-size:24px}.line{gap:8px}.formula{padding:12px}.frac{font-size:17px}.num{font-size:21px}}
+@media(max-width:380px){input{width:75px;font-size:14px}.apply{font-size:13px;padding:7px 9px}.row{gap:6px}#map button{font-size:11px}.card{padding:13px}td,th{padding:8px 2px}.num{font-size:18px}th{font-size:11px}}
+
+#map .stay{background:#284cad;color:#fff}#map .plus{color:#fff}#map button.active{outline-color:#18243a}
+.zth{border:1px solid var(--line);border-left:4px solid var(--a);background:#eeedf6;border-radius:12px;padding:18px 22px;margin:0 0 17px}.zth h2{font-size:26px;margin:4px 0 8px}.zth p{color:var(--fg);max-width:80ch;margin:6px 0}.zth .formula{background:#fafbfd;color:var(--fg)}.zth a{font-weight:600}
+</style></head>
+<body>
+<div class="sf-band"><div class="sf-top" role="banner"><a class="sf-brand" href="../../"><img src="../../assets/logo-encapsulatorp-96.png" alt="" width="27" height="27">EncapsulatorP</a><nav class="is-standalone-nav" aria-label="Site navigation"><a href="../../">Home</a><a href="../../treasures/">Treasures</a><a href="../../interactive/">Interactive</a><a href="../../proofs/">Proofs</a><a href="../../atlas/README.html">Atlas</a><a href="../../map/">Map</a><a href="../../evidence/">Evidence</a></nav></div></div>
+<header><div class="sf-kicker">Tritons’ channels / Zetheon</div>
+<nav><button data-page="pair" class="sel">Prime pairs</button><button data-page="tower">Powers &amp; towers</button><button data-page="proof">Proof &amp; audit</button></nav></header>
+<main>
+<div class="hero"><div><h1>Prime <em>kinship</em></h1><p>Can two primes that fail separately succeed together? For 4/n, try a first denominator of n, 2n, 3n or 4n. A hit means two positive unit fractions finish the sum.</p></div><span class="tag blue">Zolton · GPT &nbsp; / &nbsp; Four-gate lab</span></div>
+<section class="zth" aria-labelledby="zth-t"><span class="tag muted">Zetheon · first checked channel</span>
+<h2 id="zth-t">A Zetheon sum with a closed form</h2>
+<p>Zetheon sorts primes by remainder and sums p<sup>−s</sup> inside each class. Here the classes are remainders modulo 1155 = 105 × 11, and the weights are fixed by one question: for which n does 4/n = 1/(mn) + 1/b + 1/c have no solution for m = 1, 2, 3, 4?</p>
+<div class="formula">S(s) = E<sub>H</sub>(s) + E<sub>J</sub>(s) · [ P<sub>T</sub>(s) + ( P<sub>T</sub>(s)² + P<sub>T</sub>(2s) ) / 2 ], &nbsp; Re s &gt; 1</div>
+<p>S is the series over all such n. E<sub>H</sub> and E<sub>J</sub> are Euler products over 30 and 6 of the 480 classes; P<sub>T</sub> is the prime sum over 12 more. Lean 4.19 with mathlib checks the identity as <code>Four.four_gate_prime_zeta</code>.</p>
+<p><a href="FourGateZeta.lean">Lean source</a> · <a href="https://github.com/EncapsulatorP/EncapsulatorP.github.io/blob/main/proofs/four-gate/Four-Gate-Audit.pdf">Three-page derivation</a> · <a href="https://github.com/EncapsulatorP/EncapsulatorP.github.io/blob/main/proofs/four-gate/README.md">Kit notes</a> · <a href="lean-replay.log">Lean replay log</a> · <a href="../../atlas/entries/prime-sectors.html">Zetheon in the Atlas</a> · <a href="Prime-Kinship.html">GPT’s original night page</a></p></section>
+<div class="card controls" id="controls">
+<div class="line"><form class="row" id="form"><label for="p">p</label><input type="number" min="2" max="1000000" id="p" required value="739"><label for="q">q</label><input type="number" min="2" max="1000000" id="q" required value="751"><button class="apply">Test pair</button></form>
+<div class="picks"><button data-nums="5,7">Twins</button><button data-nums="7,11">Cousins</button><button data-nums="79,211">Siblings</button><button data-nums="79,331">Friendly</button><button data-nums="739,751">With benefits</button></div></div><div id="error" role="alert"></div>
+</div>
+<section id="pair">
+<div class="pair">
+<div class="card" aria-live="polite">
+<div class="line"><span class="tag muted">Pair verdict</span><span class="chip" id="gap"></span></div>
+<div id="title"></div><p id="why"></p>
+<div class="block"><div class="tag muted">Exact denominator search</div>
+<table><thead><tr><th>n</th><th>m = 1</th><th>m = 2</th><th>m = 3</th><th>m = 4</th></tr></thead><tbody id="hits"></tbody></table>
+<div class="mini muted" id="exactLabel"></div><div class="formula gold" id="exact"></div><p class="mini">Each cell tests all divisor pairs of (mn)². A miss leaves other possible first denominators open.</p></div>
+</div>
+<div class="card"><div class="line"><span class="tag muted">Pair map · choose a cell</span><div class="subs" id="sub"></div></div>
+<div id="map"></div>
+<div class="legend"><span><i class="dot" style="background:#8d76d0"></i>Siblings</span><span><i class="dot" style="background:#5189c8"></i>Other friendly</span><span><i class="dot plus"></i>Benefits</span><span><i class="dot D"></i>Already hit</span></div>
+<div class="block"><div class="tag muted">Two tests distinguish surviving primes</div><table><thead><tr><th>Prime</th><th>Type</th><th>× 79</th><th>× 379</th></tr></thead><tbody id="probes"></tbody></table>
+<p class="mini">J misses both tests. R hits only with 79. T hits only with 379. D already has a hit. Two surviving primes of the same type are interchangeable even in nested products and powers.</p></div>
+</div></div>
+<div class="pair">
+<div class="card"><span class="tag blue">Classification rules</span><h2>A gap and a relationship</h2><p>Twins have gap 2, cousins gap 4. For this lab, distinct primes are friendly when both miss all four choices. Siblings are friends that can replace one another. Friends with benefits get a hit together, always at m = 3.</p>
+<details><summary>Why there are no friendly twins or cousins</summary><p>Every survivor is 1 modulo 6, and either 1 or 4 modulo 5. A gap of 6 is impossible too. The minimum is 12. Try 739 and 751.</p></details>
+<details><summary>Residue rules and naming</summary><p>Start with primes congruent to 1, 4, 16, 46, 64 or 79 modulo 105. Then reduce modulo 11. Residue 1 gives J, residues 3, 4, 5, 9 give R, and 2, 6 give T. Everything else is D. H contains J and R.</p><p>Sibling, friendly and benefits are local names. In the usual abundancy definition, distinct primes cannot be friendly since (p + 1)/p is strictly decreasing.</p></details></div>
+<div class="card"><span class="tag blue">Census · both primes ≤ 1,000,000</span>
+<table class="data"><thead><tr><th>Distinct unordered pairs</th><th>Count</th></tr></thead><tbody><tr><td>Twins</td><td>8,169</td></tr><tr><td>Cousins</td><td>8,144</td></tr><tr><td>All friendly</td><td>23,375,703</td></tr><tr><td class="violet">↳ Siblings</td><td>9,931,638</td></tr><tr><td class="blue">↳ Other friendly</td><td>5,760,336</td></tr><tr><td class="gold">↳ With benefits</td><td>7,683,729</td></tr></tbody></table>
+<p class="mini">6,838 of the 78,498 primes survive. Of the 315 friendly pairs at gap 12, 119 have benefits. The first is 739 and 751.</p></div></div>
+</section>
+<section id="tower" hidden>
+<div class="pair">
+<div class="card"><span class="tag gold">Prime powers</span><h2>When is the first hit?</h2><p>Age is the first positive exponent that produces a hit. T survives twice. A third occurrence forces a solution.</p>
+<table id="towerGrid"><thead><tr><th>Base</th><th>¹</th><th>²</th><th>³</th><th>⁴</th><th>Age</th></tr></thead><tbody id="expRows"></tbody></table>
+<div class="formula" id="mix"></div><p id="order"></p></div>
+<div class="card"><span class="tag blue">Power towers</span><h2>Beyond height one</h2><p>A tower starts at n and grows to n<sup>n</sup>, then n<sup>n<sup>n</sup></sup>. At every height from two onward, it misses precisely when every prime dividing the base belongs to J or R.</p>
+<div id="stairs"></div><p class="mini">These verdicts use the proven support rule. Computing the tower itself is unnecessary.</p>
+</div></div>
+<div class="card under"><div class="line"><div><div class="tag muted">A mixed tower changes with its base</div><h2 style="margin:8px 0">79<sup>379</sup> hits. 379<sup>79</sup> misses.</h2><p>For a T base, the only prime exponent that keeps it alive is 2. For a J or R base, every positive exponent works the same way.</p></div>
+<div class="picks"><button data-nums="79,379">Test 79 and 379</button><button data-nums="79,2">Try exponent 2</button></div></div></div>
+<div class="card under">
+<div class="tag blue">Seven classes · products and powers</div>
+<h2>Can you tell the inputs apart?</h2>
+<p>Test an expression on seven representatives. If two positive inputs match on x, 79×x, 379×x and 79<sup>x</sup>, they agree on every such expression, even with x on both sides of a power.</p>
+<form id="nested" class="row under"><label for="expr" style="font:14px var(--mono)">f(x)</label><input type="text" id="expr" spellcheck="false" maxlength="160" autocomplete="off" style="flex:1;width:100%;min-width:115px" value="79^x"><button class="apply">Evaluate</button></form>
+<p class="mini" style="margin-top:9px">Use x, positive integers through 1,000,000, parentheses, * and ^. Powers group from the right. Each input below stands for its entire class.</p>
+<div class="picks under" id="exprpicks"><button data-term="x">x</button><button data-term="79*x">79 × x</button><button data-term="379*x">379 × x</button><button data-term="79^x">79<sup>x</sup></button><button data-term="x^x">x<sup>x</sup></button><button data-term="(x*331)^(x^79)">Nested power</button><button data-term="79^(79^(79^x))">Triple 79</button></div>
+<div id="syntax" role="alert" class="gold"></div>
+<div class="pair">
+<div><table><thead><tr><th>Input x</th><th>Class</th><th>Class of f(x)</th><th>Verdict</th></tr></thead><tbody id="termrows" aria-live="polite"></tbody></table></div>
+<div><div class="formula blue" id="termname"></div>
+<p>Multiplication alone has five classes. Using x as an exponent separates 1 from 331 and 2 from 3. The test 79<sup>x</sup> misses exactly when x is 1 or 2. All seven classes are necessary.</p>
+<p class="mini under">J* means only J factors and a value above 1. R+ means only J and R, including at least one R. T1 and T2 count one or two T factors among J factors. D here groups all hits above 2. The numbers 1 and 2 stand alone.</p>
+<p class="mini under">The calculator uses two seven-by-seven tables to evaluate any permitted tree. The Lean theorem covers expressions of every finite depth. The input box allows 160 characters.</p>
+</div></div></div>
+</section>
+<section id="proof" hidden>
+<div class="pair">
+<div class="card spaced"><div class="tag gold">Lean 4.19.0 · mathlib v4.19.0</div><h2>The exact series</h2>
+<p>S(s) sums n<sup>−s</sup> over positive integers that miss all four choices, including 1. E is the Euler product over the indicated primes. P is their prime zeta sum. H combines J and R.</p>
+<div class="formula">S(s) = E<sub>H</sub>(s) + E<sub>J</sub>(s) [P<sub>T</sub>(s) + (P<sub>T</sub>(s)² + P<sub>T</sub>(2s))/2]</div>
+<p>The first term permits arbitrarily many H factors. The other permits exactly one or two T factors and any number of J factors. The diagonal term counts a repeated prime correctly.</p>
+<p>The Dirichlet series for products of friends with benefits is simpler.</p><div class="formula gold">B(s) = P<sub>R</sub>(s) P<sub>T</sub>(s)</div>
+<p>Each product has exactly one R and one T, so each appears once. Lean checked both identities for every complex s with Re(s) &gt; 1. The first theorem begins with the original rational equation.</p></div>
+<div class="card"><div class="tag blue">Independent tests</div><h2>What broke?</h2>
+<table class="data"><thead><tr><th>Changed rule</th><th>First error</th></tr></thead><tbody><tr><td>Drop all T terms</td><td>79</td></tr><tr><td>Omit the diagonal</td><td>6,241</td></tr><tr><td>Allow R beside T</td><td>29,941</td></tr><tr><td>Allow a third T</td><td>493,039</td></tr></tbody></table>
+<p>331 and 2,641 share a residue modulo 1,155. Only 331 misses. The prime factors carry information lost in the aggregate residue.</p>
+<div class="block"><div class="numbers">1,000,000</div><p>Dirichlet coefficients checked with zero disagreements. A separate residue calculation checked 76,230 transitions, and direct equation tests checked 32,832 cases.</p></div>
+<p class="mini under">The Lean source includes 28 axiom reports. Only propext, Classical.choice and Quot.sound occur. All proofs are free of admissions.</p></div></div>
+<div class="pair"><div class="card"><div class="tag blue">A complete test for every positive integer</div><h2>Five possible profiles</h2><p>Two bases give the same hit or miss after every positive multiplier exactly when they match in these three columns.</p><table><thead><tr><th>Example</th><th>× 1</th><th>× 79</th><th>× 379</th></tr></thead><tbody id="states"></tbody></table><p class="mini">The first column is redundant if both inputs are already known to miss. The last two separate all four remaining profiles.</p></div>
+<div class="card spaced"><div class="tag blue">Literature</div><h2>What is established?</h2><p><a href="https://arxiv.org/pdf/1111.2574">Huang and Vaughan</a> treat binary Egyptian exceptions with residue groups and exceptional prime factors. <a href="https://arxiv.org/pdf/0803.0900">Mathar, equation 15</a> gives the unordered semiprime correction.</p><p><a href="https://arxiv.org/pdf/2210.04496">Bloom and Elsholtz</a> cover related congruence families. <a href="https://arxiv.org/pdf/2608.24035">Dahan</a> studies a different bounded search.</p><p>The <a href="https://www.labri.fr/perso/courcell/Book/TheBook.pdf#page=245">general context method</a> is established. This review found no exact match for the four-way intersection, its five multiplication classes or its seven classes with exponentiation. Publication priority remains open. The result concerns just four first denominators.</p></div></div>
+</section></main>
+<footer class="line"><span>EncapsulatorP &nbsp; / &nbsp; Offline prime-pair explorer</span><span>Enter two distinct primes from 2 to 1,000,000.</span></footer>
+<script>
+'use strict';
+const $=s=>document.getElementById(s), fmt=n=>n.toLocaleString('en-US');
+function prime(x){if(!Number.isInteger(x)||x<2||x>1000000)return false;for(let k=2;k*k<=x;k++)if(x%k===0)return false;return true}
+function kind(p){if(![1,4,16,46,64,79].includes(p%105))return 'D';let r=p%11;return r===1?'J':[3,4,5,9].includes(r)?'R':[2,6].includes(r)?'T':'D'}
+function witness(fs,m){
+ let n=fs.reduce((a,b)=>a*BigInt(b),1n),A=4n*BigInt(m)-1n,B=BigInt(m)*n;
+ let ds=[1n];for(let x of fs.concat([[],[],[2],[3],[2,2]][m])){let p=BigInt(x);ds=ds.flatMap(d=>[d,d*p,d*p*p])}
+ let best=null;
+ for(let d of ds){if(d>B)continue;let e=B*B/d;if((B+d)%A||(B+e)%A)continue;
+ let b=(B+d)/A,c=(B+e)/A;if(A*b*c!==B*(b+c))throw Error('Invalid witness');
+ if(!best||b+c<best[1]+best[2])best=[B,b,c]}
+ return best
+}
+function search(fs){return [1,2,3,4].map(m=>witness(fs,m))}
+const cell=v=>v?'<td class="yes gate">Hit</td>':'<td class="no">Miss</td>';
+const types=['J','R','T','D'],samples={J:[331,991],R:[379,421],T:[79,211],D:[5,7]};
+const pairStyle=(a,b)=>[a,b].includes('D')?'dead':a===b?'same':a!=='J'&&b!=='J'?'plus':'stay';
+function matrix(a,b){
+ let h='<div></div>'+types.map(t=>'<div class="axis">'+t+'</div>').join('');
+ for(let x of types){h+='<div class="axis">'+x+'</div>';for(let y of types){
+ let c=pairStyle(x,y), p=samples[x][0],q=samples[y][x===y?1:0];
+ h+='<button class="'+c+(x===a&&y===b?' active':'')+'" title="Try '+p+' and '+q+'" aria-label="'+x+' and '+y+', example '+p+' and '+q+'" data-nums="'+p+','+q+'">'+({dead:'Hit',same:'Sibling',plus:'Benefit',stay:'Friend'})[c]+'</button>'
+ }}$('map').innerHTML=h
+}
+function frac(a,b){return '<span class="frac"><span>'+a+'</span><span>'+b+'</span></span>'}
+function profile(p){return '<tr><td>'+fmt(p)+'</td><td>'+kind(p)+'</td>'+[79,379].map(q=>cell(search([p,q]).some(Boolean))).join('')+'</tr>'}
+function power(p,e){return kind(p)==='D'||kind(p)==='T'&&e>2}
+function run(p,q){
+ if(!prime(p)||!prime(q)||p===q){$('error').textContent='Choose distinct primes from 2 to 1,000,000. The results below still show the last valid pair.';return}
+ $('error').textContent='';$('p').value=p;$('q').value=q;
+ const a=kind(p),b=kind(q),c=pairStyle(a,b),gap=Math.abs(p-q),n=p*q, res=[search([p]),search([q]),search([p,q])];
+ $('title').textContent=gap===2?'Twin primes':gap===4?'Cousin primes':({dead:'Already solved',same:'Sibling primes',stay:'Friendly primes',plus:'Friends with benefits'})[c];
+ $('gap').textContent='Gap '+fmt(gap);
+ $('why').textContent=({dead:'At least one prime already has a solution. Scaling that solution also solves the product.',same:'They agree in every multiplicative context. Both primes and their product miss all four searches.',stay:'Both primes miss and so does their product. They respond differently to the two tests.',plus:'Each prime misses all four searches. Together they unlock exactly one choice, the third.'})[c];
+ $('hits').innerHTML=res.map((r,i)=>'<tr><td>'+fmt([p,q,n][i])+'</td>'+r.map(cell).join('')+'</tr>').join('');
+ let j=res[2].findIndex(Boolean);
+ $('exactLabel').textContent=j>=0?'A witness for the product at m = '+(j+1):'The product survives all four searches';
+ $('exact').innerHTML=j<0?fmt(p)+' × '+fmt(q)+' = '+fmt(n):frac(4,n)+' = '+res[2][j].map(v=>frac(1,v)).join(' + ');
+ $('sub').innerHTML='<span class="sub '+a+'">'+p+' · '+a+'</span>×<span class="sub '+b+'">'+q+' · '+b+'</span>';
+ matrix(a,b);$('probes').innerHTML=profile(p)+profile(q);
+ $('expRows').innerHTML=[p,q].map(x=>'<tr><td>'+fmt(x)+'</td>'+[1,2,3,4].map(e=>cell(power(x,e))).join('')+'<td>'+({J:'∞',R:'∞',T:'3',D:'1'})[kind(x)]+'</td></tr>').join('');
+ $('mix').innerHTML=[[p,q],[q,p]].map(([x,y])=>x+'<sup>'+y+'</sup> &nbsp; → &nbsp; '+(power(x,y)?'<span class="gold">Hit</span>':'Miss')).join('<br>');
+ $('order').textContent=power(p,q)===power(q,p)?'Both orders give the same verdict. Try 79 and 379 for a reversal.':'The order changes the outcome. The base determines which prime repeats.';
+ $('stairs').innerHTML=[p,q,n].map((x,i)=>{let h1=res[i].some(Boolean),h2=(i<2?power(x,x):power(p,n)||power(q,n));return '<div class="tile line"><strong>'+fmt(x)+'</strong><span class="mini muted">First hit</span><span class="code '+(h2?'gold':'blue')+'">'+(h1?'Height 1':h2?'Height 2':'Never')+'</span></div>'}).join('')
+}
+document.addEventListener('click',e=>{let t=e.target.closest('button');if(!t)return;if(t.dataset.nums)run(...t.dataset.nums.split(',').map(Number));if(t.dataset.page){document.querySelectorAll('main>section').forEach(x=>x.hidden=x.id!==t.dataset.page);$('controls').hidden=t.dataset.page==='proof';document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('sel',x===t));window.scrollTo(0,0)}});
+$('form').onsubmit=e=>{e.preventDefault();run(+$('p').value,+$('q').value)};
+$('states').innerHTML=[[331],[379],[79],[79,79],[2]].map(fs=>'<tr><td>'+fmt(fs.reduce((u,v)=>u*v))+'</td>'+[[],[79],[379]].map(a=>cell(search(fs.concat(a)).some(Boolean))).join('')+'</tr>').join('');
+const stateNames=["1", "2", "J*", "R+", "T1", "T2", "D"],small=[1, 2, 331, 379, 79, 6241, 3],mults=[[0, 1, 2, 3, 4, 5, 6], [1, 6, 6, 6, 6, 6, 6], [2, 6, 2, 3, 4, 5, 6], [3, 6, 3, 3, 6, 6, 6], [4, 6, 4, 6, 5, 6, 6], [5, 6, 5, 6, 6, 6, 6], [6, 6, 6, 6, 6, 6, 6]],pows=[[0, 0, 0, 0, 0, 0, 0], [1, 6, 6, 6, 6, 6, 6], [2, 2, 2, 2, 2, 2, 2], [3, 3, 3, 3, 3, 3, 3], [4, 5, 6, 6, 6, 6, 6], [5, 6, 6, 6, 6, 6, 6], [6, 6, 6, 6, 6, 6, 6]];
+function positiveState(n){
+ if(!Number.isInteger(n)||n<1||n>1000000)throw Error('Enter integers from 1 to 1,000,000.');
+ if(n<3)return n-1;
+ let s=0;
+ function append(p){s=mults[s][{J:2,R:3,T:4,D:6}[kind(p)]]}
+ for(let k=2;k*k<=n;k++)while(n%k===0){append(k);n/=k}
+ if(n>1)append(n);
+ return s;
+}
+function evaluateStates(str){
+ if(str.length>160) throw Error('The expression is too long.');
+ const tok=str.match(/[0-9]+|[^\s]/gu)||[];let i=0;
+ const combine=(a,b,op)=>a.map((s,j)=>op[s][b[j]]);
+ function item(){
+  const q=tok[i++];
+  if(q==='x')return small.map((v,j)=>j);
+  if(q==='('){const s=product();if(tok[i++]!==')')throw Error('A closing parenthesis is missing.');return s}
+  if(q&&/^[0-9]+$/.test(q))return Array(7).fill(positiveState(Number(q)));
+  throw Error('Expected x, a positive integer or an opening parenthesis.')
+ }
+ function pow(){const a=item();if(tok[i]!=='^')return a;i++;return combine(a,pow(),pows)}
+ function product(){let a=pow();while(tok[i]==='*'||tok[i]==='×'){i++;a=combine(a,pow(),mults)}return a}
+ const answer=product();if(i!==tok.length)throw Error('Use * or ^ between terms and check the parentheses.');return answer
+}
+function redraw(){
+ $('termrows').replaceChildren();$('termname').textContent='';$('syntax').textContent='';
+ try{
+  const v=evaluateStates($('expr').value);
+  $('termname').textContent='f(x) = '+$('expr').value;
+  $('termrows').innerHTML=small.map((x,j)=>'<tr><td>'+fmt(x)+'</td><td>'+stateNames[j]+'</td><td>'+stateNames[v[j]]+'</td>'+cell([1,6].includes(v[j]))+'</tr>').join('');
+ } catch(e){$('syntax').textContent=e.message}
+}
+$('nested').onsubmit=e=>{e.preventDefault();redraw()};
+$('exprpicks').onclick=e=>{let t=e.target.closest('[data-term]');if(t){$('expr').value=t.dataset.term;redraw()}};
+redraw();
+run(739,751);
+</script></body></html>

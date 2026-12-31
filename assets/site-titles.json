@@ -105,6 +105,7 @@
   "/kernels/": "Kernel map",
   "/map/reach/": "Reach chart · every page by clicks from Home and PageRank",
   "/proofs/": "Proofs",
+  "/proofs/four-gate/": "Zetheon’s first checked channel · Prime kinship · the four-gate series",
   "/proofs/lag-13/Lag-13.html": "One rim, five exits · lag 13 at depth three",
   "/treasure-hunt/": "Treasure Hunt · Mathematical quests and proofs",
   "/treasure-hunt/proof-of-annoyance/": "Prime phases near Khinchin’s constant · Pirates against the crown · Proof of Annoyance",
@@ -220,6 +221,7 @@
    "/kernels/",
    "/map/reach/",
    "/proofs/",
+   "/proofs/four-gate/",
    "/proofs/lag-13/Lag-13.html",
    "/treasure-hunt/",
    "/treasures/"

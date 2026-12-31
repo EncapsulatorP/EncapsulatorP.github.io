@@ -80,6 +80,13 @@ def build_proofs() -> str:
         return card(n["statusLabel"], tone, n["title"], "../" + n["html"], esc(n["summary"]))
 
     lean = [
+        card("Zetheon · Lean 4.19.0 with mathlib · replay log in the kit · not rerun by this site", "lean",
+             "The four-gate series: Zetheon’s first checked channel", "../proofs/four-gate/",
+             "The n for which 4/n = 1/(mn) + 1/b + 1/c has no solution with m = 1, 2, 3, 4 are classified by prime remainders modulo 1155, "
+             "and their Dirichlet series equals E<sub>H</sub> + E<sub>J</sub>·[P<sub>T</sub> + (P<sub>T</sub>² + P<sub>T</sub>(2s))/2] for Re s &gt; 1.",
+             '<p class="sx-more"><a href="../proofs/four-gate/FourGateZeta.lean">Lean source</a> · '
+             '<a href="https://github.com/EncapsulatorP/EncapsulatorP.github.io/blob/main/proofs/four-gate/Four-Gate-Audit.pdf">Derivation</a> · '
+             '<a href="../atlas/entries/prime-sectors.html">Zetheon in the Atlas</a></p>'),
         card("Written proof · core statements checked in Lean · outside review pending", "lean",
              "Mixed power towers: a convergence criterion", "../atlas/proofs/mixed-tower-criterion.html",
              "Every tower under the caps converges exactly when a computable sum B<sub>n</sub> grows without bound, "
@@ -246,6 +253,8 @@ LEAN_TREASURES = [
     f'<article class="sx-card sx-lean"><p class="sx-status">{esc(kind)}</p><h3><a href="{href}">{esc(title)}</a></h3>'
     f'<p class="sx-formula">{esc(formula)}</p><p>{esc(text)}</p></article>'
     for kind, href, title, formula, text in [
+        ("Zetheon · first checked channel", "../proofs/four-gate/", "The four-gate series for 4/n", "S = E_H + E_J·[P_T + (P_T² + P_T(2s))/2]",
+         "A sum over prime classes modulo 1155 with a closed form, checked in Lean 4.19.0 (Zolton · GPT). The kit carries its replay log."),
         ("Mixed power towers", "../atlas/proofs/mixed-tower-criterion.html", "A convergence criterion under caps", "converges ⇔ Bₙ → ∞",
          "The criterion, the two-sided width bound and the sharp threshold compile in Lean 4.24.0."),
         ("Collatz in two norms", "../atlas/dyadic-classification.html", "Newton degrees on dyadic classes", "D₍b+2₎ = D₍b₎ + 2ʳ",

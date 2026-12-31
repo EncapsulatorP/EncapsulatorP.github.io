@@ -1,0 +1,586 @@
+{
+  "closure": {
+    "raw_live_states": 66,
+    "raw_state_counts": {
+      "J*": 6,
+      "R+": 30,
+      "T1": 12,
+      "T2": 18
+    },
+    "live_letter_count": 42,
+    "alphabet_size": 1155,
+    "checked_edges": 76230,
+    "live_edges": 1476,
+    "absorbing_hit_edges": 74754,
+    "disagreements": 0
+  },
+  "coefficient_product": {
+    "n_inclusive": [
+      1,
+      1000000
+    ],
+    "mismatches": 0,
+    "misses_excluding_one": 7010,
+    "method": "integer convolution doubled throughout"
+  },
+  "killed_mutants": {
+    "ignore_T": {
+      "n": 79,
+      "true_coefficient": 1,
+      "mutant_coefficient": 0.0
+    },
+    "omit_the_diagonal": {
+      "n": 6241,
+      "true_coefficient": 1,
+      "mutant_coefficient": 0.5
+    },
+    "forbid_equal_T_factors": {
+      "n": 6241,
+      "true_coefficient": 1,
+      "mutant_coefficient": 0.0
+    },
+    "permit_T_at_most_once": {
+      "n": 6241,
+      "true_coefficient": 1,
+      "mutant_coefficient": 0.0
+    },
+    "allow_all_H_factors_beside_T": {
+      "n": 29941,
+      "true_coefficient": 0,
+      "mutant_coefficient": 1.0
+    },
+    "remove_T_multiplicity_cap": {
+      "n": 493039,
+      "true_coefficient": 0,
+      "mutant_coefficient": 1.0
+    },
+    "Euler_product_on_allowed_primes": {
+      "n": 29941,
+      "true_coefficient": 0,
+      "mutant_coefficient": 1.0
+    }
+  },
+  "aggregate_residue_fails": {
+    "modulus": 1155,
+    "same_residue": [
+      331,
+      2641
+    ],
+    "miss_indicator": [
+      1,
+      0
+    ]
+  },
+  "direct": {
+    "n_inclusive": [
+      1,
+      8192
+    ],
+    "total_n_including_targeted": 8208,
+    "gate_checks": 32832,
+    "disagreements": 0,
+    "single_misses_contiguous_excluding_one": [
+      809,
+      1436,
+      1754,
+      1415
+    ],
+    "joint_misses_contiguous_excluding_one": [
+      809,
+      264,
+      175,
+      80
+    ],
+    "targeted_pairs_in_m_order_null_if_absent": {
+      "1": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "3": [
+        [
+          2,
+          2
+        ],
+        [
+          1,
+          6
+        ],
+        null,
+        [
+          1,
+          4
+        ]
+      ],
+      "5": [
+        [
+          2,
+          10
+        ],
+        [
+          2,
+          5
+        ],
+        null,
+        [
+          2,
+          4
+        ]
+      ],
+      "7": [
+        null,
+        [
+          3,
+          6
+        ],
+        [
+          2,
+          42
+        ],
+        [
+          2,
+          28
+        ]
+      ],
+      "11": [
+        [
+          4,
+          44
+        ],
+        null,
+        [
+          4,
+          12
+        ],
+        [
+          3,
+          132
+        ]
+      ],
+      "79": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "211": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "331": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "379": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "421": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "499": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "541": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "631": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "709": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "739": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "751": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "919": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "991": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "1051": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "1155": [
+        [
+          386,
+          148610
+        ],
+        [
+          331,
+          109230
+        ],
+        [
+          316,
+          99540
+        ],
+        [
+          309,
+          95172
+        ]
+      ],
+      "1171": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "1201": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "1381": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "1549": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "1579": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "1621": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "1831": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "2011": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "2179": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "2269": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "2311": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "2641": [
+        null,
+        [
+          760,
+          105640
+        ],
+        [
+          722,
+          301074
+        ],
+        null
+      ],
+      "2671": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "3259": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "3271": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "3469": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "3529": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "4159": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "4519": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "4789": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "4909": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "5209": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "6241": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "6301": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "6661": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "6679": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "7459": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "10651": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "12391": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "12919": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "16669": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "22621": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "26149": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "29941": [
+        null,
+        null,
+        [
+          8166,
+          244498206
+        ],
+        null
+      ],
+      "36961": [
+        [
+          12328,
+          19811096
+        ],
+        null,
+        null,
+        null
+      ],
+      "44521": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "117649": [
+        null,
+        [
+          33615,
+          1129934610
+        ],
+        [
+          32088,
+          539303016
+        ],
+        [
+          31374,
+          1054605636
+        ]
+      ],
+      "125449": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "161051": [
+        [
+          53684,
+          8645861884
+        ],
+        null,
+        [
+          43924,
+          1929273852
+        ],
+        [
+          42947,
+          27666629188
+        ]
+      ],
+      "390625": [
+        [
+          130210,
+          10172656250
+        ],
+        [
+          111610,
+          4359765625
+        ],
+        null,
+        [
+          104167,
+          32552187500
+        ]
+      ],
+      "444675": [
+        [
+          148226,
+          21970798850
+        ],
+        [
+          127051,
+          16141829550
+        ],
+        [
+          121276,
+          14707746900
+        ],
+        [
+          118581,
+          14061334980
+        ]
+      ],
+      "493039": [
+        null,
+        null,
+        [
+          134466,
+          22098994058
+        ],
+        null
+      ],
+      "531441": [
+        [
+          177148,
+          31381236756
+        ],
+        [
+          151842,
+          13449177387
+        ],
+        null,
+        [
+          141718,
+          50209837092
+        ]
+      ]
+    }
+  }
+}

@@ -14,6 +14,7 @@
     ['evidence', 'Evidence'], ['main', 'Site pages']
   ]);
   const titles = new Map([
+    ['/proofs/four-gate/', 'Zetheon’s first checked channel · Prime kinship · the four-gate series'],
     ['/treasure-hunt/proof-of-annoyance/', 'Prime phases near Khinchin’s constant · Pirates against the crown · Proof of Annoyance'],
     ['/', 'Home'], ['/treasures/', 'Treasures · exact results and flagships'], ['/proofs/', 'Proofs · every written proof'], ['/map/', 'Site map'], ['/atlas/README.html', 'Complete atlas reader'],
     ['/interactive/', 'Interactive Tools · experiments'],
