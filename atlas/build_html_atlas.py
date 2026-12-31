@@ -196,6 +196,10 @@ def build_catalog_html():
         {"type": "paragraph", "text": READ_EVIDENCE},
         {"type": "caption", "text": data["attribution"]},
     ]
+    # Navigation stays outside the frozen claims, GIF text and source records.
+    next_reading = json.loads((ATLAS / "next-reading.json").read_text(encoding="utf-8"))
+    if next_reading.keys() - by_id.keys():
+        raise ValueError("Next reading references a missing entry")
     for index, entry in enumerate(entries):
         eid = entry["id"]
         guide = guides.get(eid)
@@ -208,6 +212,13 @@ def build_catalog_html():
         config = {"entryId": eid, "title": entry["title"], "status": entry["status"], "root": "#reader-content", "controls": "#reader-tools", "passages": single_ps, "gifBlocks": single_bs, "sourceLabel": "Zolton / EncapsulatorP · with ChatGPT", "sourceUrl": f"https://encapsulatorp.github.io/atlas/entries/{eid}.html", "credit": data["attribution"]}
         if guide:
             config["startPlain"] = True
+        if eid in next_reading:
+            links = []
+            for target, label in next_reading[eid].items():
+                href = site_href(target, ATLAS / "entries" / f"{eid}.html")
+                links.append(f'<li><a href="{esc(href)}">{esc(label)}</a></li>')
+            single += ('<nav class="reader-related" data-reader-chrome aria-label="Further reading">'
+                       '<h3>Follow the argument</h3><ul>' + "".join(links) + '</ul></nav>')
         single += f'<p class="reader-document-end"><a href="../README.html#{esc(eid)}">← Back to the complete atlas</a></p>'
         (ATLAS / "entries" / f"{eid}.html").write_text(shell(entry["title"], entry["summary"], single, config, 2, f"entries/{eid}.html", entry))
     intro = f'''<section class="atlas-introduction">

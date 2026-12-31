@@ -1,0 +1,60 @@
+{
+  ".github": [
+    "/",
+    "/atlas/entries/alternating-tower-convergence.html",
+    "/atlas/entries/binary-repunit-flight.html",
+    "/atlas/proofs/logistic-quarter-turn.html",
+    "/evidence/",
+    "/interactive/",
+    "/interactive/riemann-hypersphere-deductions.html",
+    "/treasure-hunt/quest/",
+    "EncapsulatorP.github.io",
+    "Erdos-Straus-Schinzel",
+    "Gaussian_Unitary_Ensemble",
+    "Periodic-Table-of-Primes-210",
+    "Some_playful_boundary_paths_and_brun_twin_prime_sign_flipping_towers",
+    "c3._2z",
+    "collatz_backoff",
+    "collatz_kesten-goldie",
+    "collatz_lift",
+    "collatz_quasi_particle_by_forced_tetration",
+    "collatz_rupert_delay_embedding",
+    "goldbach_busy_collatz",
+    "prime-polarity",
+    "prime-tower-diagnostics",
+    "recaman",
+    "rolt-phi-kappa3_expand",
+    "zeta_branching",
+    "zp-program"
+  ],
+  "Catalan_ruelle_mayer": [],
+  "EncapsulatorP.github.io": [
+    "/",
+    "/treasure-hunt/",
+    "c3._2z"
+  ],
+  "Erdos-Straus-Schinzel": [],
+  "Gaussian_Unitary_Ensemble": [],
+  "NT_goldbachy_disastrous_cake": [],
+  "Periodic-Table-of-Primes-210": [],
+  "Some_playful_boundary_paths_and_brun_twin_prime_sign_flipping_towers": [],
+  "c3._2z": [],
+  "collatz_backoff": [],
+  "collatz_kesten-goldie": [],
+  "collatz_lift": [],
+  "collatz_quasi_particle_by_forced_tetration": [],
+  "collatz_rupert_delay_embedding": [],
+  "goldbach_busy_collatz": [],
+  "prime-polarity": [
+    "EncapsulatorP.github.io"
+  ],
+  "prime-tower-diagnostics": [],
+  "recaman": [],
+  "rolt-phi-kappa3_expand": [
+    "EncapsulatorP.github.io"
+  ],
+  "zeta_branching": [
+    "/interactive/"
+  ],
+  "zp-program": []
+}

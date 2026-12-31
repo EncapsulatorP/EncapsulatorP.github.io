@@ -1,0 +1,78 @@
+/* Inherit paper, ink, type and focus styles from the reading edition. */
+#wiki [hidden] { display:none }
+#wiki { padding-block:clamp(24px,4vw,48px) 14px; overflow-wrap:anywhere }
+#wiki :is(input,button) { font:inherit; color:inherit }
+#wiki button, #wiki summary { cursor:pointer }
+#wiki h1, #wiki h2 { font:500 clamp(28px,3vw,40px)/1.12 var(--atlas-serif); letter-spacing:-.028em; margin:0 }
+#wiki h1 { font-size:clamp(42px,5.4vw,68px); margin:4px 0 8px }
+#wiki em { color:var(--atlas-violet) }
+#wiki p { margin:0; color:var(--atlas-muted) }
+#wiki .eyebrow, #wiki .trail li span { color:var(--atlas-accent); font:600 12px/1.4 ui-monospace,monospace; text-transform:uppercase; letter-spacing:.105em }
+.intro { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:22px 32px }
+.intro > div:first-child p:last-child { max-width:29rem }
+#tools label { font-size:14px; font-weight:600 }
+.search button { flex-shrink:0; white-space:nowrap }
+.search { display:flex; gap:6px; margin:8px 0 12px }
+#query,.search button,#filters button { border:1px solid var(--atlas-line); border-radius:9px; background:var(--atlas-surface); min-height:44px; padding:8px 14px }
+#query { width:100%; min-width:0; border-color:var(--atlas-muted-on-deep) }
+#filters { display:flex; flex-wrap:wrap; gap:6px }
+#wiki #filters button { font-size:13px; padding:5px 10px; min-height:35px; color:var(--atlas-action-ink) }
+#wiki #filters [aria-pressed=true] { background:var(--atlas-accent); color:white }
+#wiki button:hover, #questions a:hover { background:var(--atlas-selection-hover) }
+.journeys { display:grid; grid-template-columns:minmax(215px,27%) minmax(0,1fr); margin:30px 0 0; border:1px solid var(--atlas-line); border-radius:16px; background:var(--atlas-surface) }
+#questions { display:grid; grid-template-rows:repeat(7,minmax(44px,1fr)); gap:4px; padding:14px; background:var(--atlas-tint); border-radius:16px 0 0 16px; counter-reset:topic }
+#questions a { display:flex; align-items:center; gap:12px; padding:9px 12px; border-radius:9px; font-size:15px; line-height:1.35; font-weight:600; color:var(--atlas-ink); text-decoration:none }
+#questions a:before { counter-increment:topic; content:counter(topic,decimal-leading-zero); color:var(--atlas-violet); font:500 12px ui-monospace,monospace }
+#questions a[aria-current] { background:var(--atlas-accent); color:white }
+#questions a[aria-current]:before { color:white }
+#questions a[aria-current]:after { content:"→"; margin-left:auto }
+.trail { padding:clamp(20px,3vw,38px); scroll-margin-top:20px }
+.trail + .trail { border-top:1px solid var(--atlas-line) }
+#wiki .trail h2 { margin:8px 0 12px; text-wrap:balance }
+.trail ol { padding:0; margin:20px 0; list-style:none }
+.trail li { display:grid; grid-template-columns:86px 1fr; gap:10px; padding:10px 0; align-items:baseline; border-top:1px solid var(--atlas-line) }
+.trail li:last-child { border-bottom:1px solid var(--atlas-line) }
+.trail a, .shelf a, .shortcuts a { text-decoration:none }
+.trail li a, .shelf li > div > a { font-weight:600 }
+.trail a:hover, .shelf a:hover, .shortcuts a:hover { text-decoration:underline }
+.further,.shortcuts,.heading { display:flex; flex-wrap:wrap; gap:10px 22px; align-items:baseline; justify-content:space-between }
+.further, .shortcuts { font-size:14px; font-weight:600 }
+.shortcuts { padding-block:20px; justify-content:flex-start }
+#library, .shelf { scroll-margin-top:16px }
+.heading { padding:12px 0 18px }
+#library .heading h2 { font-size:30px }
+.shelf, .method { border-top:1px solid var(--atlas-line) }
+.shelf > summary { font:500 23px/1.35 var(--atlas-serif); padding-block:15px; color:var(--atlas-ink) }
+.shelf > summary span { float:right; color:var(--atlas-muted); font:500 14px/30px ui-monospace,monospace }
+.shelf > summary:hover,.shelf[open] > summary { color:var(--atlas-accent) }
+.shelf ul { padding:0; margin:0 0 18px }
+.shelf li { list-style:none; display:grid; grid-template-columns:165px minmax(0,1fr); align-items:baseline; padding:12px 18px; background:var(--atlas-surface); border-bottom:1px solid var(--atlas-line); gap:4px 18px }
+.shelf li:first-child { border-radius:10px 10px 0 0 }
+.shelf li:last-child { border-radius:0 0 10px 10px }
+.shelf small, .status, .neighbors, .method, #wiki .credit { display:block; font-size:14px; color:var(--atlas-muted) }
+.status { font-size:13px; font-weight:600 }
+.shelf [data-kind=result] .status { color:var(--atlas-violet) }
+.neighbors { margin-top:5px; font-size:13px }
+.neighbors > div { display:grid; gap:3px; margin-top:7px; padding-left:16px; border-left:2px solid var(--atlas-selection) }
+.shelf > p, .method p { padding-bottom:14px }
+.method { margin-bottom:20px }
+.method summary { padding-block:16px; font-weight:600 }
+#empty button { border:0; background:transparent; text-decoration:underline }
+@media(max-width:900px) {
+  .intro { grid-template-columns:1fr }
+  .intro > div:first-child p:last-child { max-width:none }
+}
+@media(max-width:760px) {
+  .journeys { grid-template-columns:1fr; margin-top:18px }
+  #questions { grid-template-columns:1fr 1fr; grid-template-rows:none; padding:10px; border-radius:16px 16px 0 0 }
+  #questions a { font-size:14px; padding:6px 8px; min-height:40px }
+  #questions a:last-child { grid-column:1 / -1 }
+  #questions a:before { display:none }
+  .shelf li { grid-template-columns:1fr; padding:12px }
+  .trail li { grid-template-columns:1fr; gap:5px }
+  .shortcuts { gap:10px 16px }
+  .trail { padding:20px 16px }
+}
+
+.shelf li > div > a, .trail li > a, .neighbors a { display:block; width:fit-content; min-height:1.5em }
+#wiki .kit { margin:16px 0 22px; font-size:14px }

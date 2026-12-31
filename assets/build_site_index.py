@@ -20,7 +20,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import link_markdown  # noqa: E402
 esc = html.escape
 
-MENU = [("Home", "../"), ("Treasures", "../treasures/"), ("Interactive", "../interactive/"),
+MENU = [("Home", "../"), ("Wiki", "../wiki/"), ("Treasures", "../treasures/"), ("Interactive", "../interactive/"),
         ("Proofs", "../proofs/"), ("Atlas", "../atlas/README.html"), ("Map", "../map/"),
         ("Evidence", "../evidence/")]
 
@@ -77,7 +77,9 @@ def build_proofs() -> str:
 
     def note(stem: str, tone: str) -> str:
         n = notes[stem]
-        return card(n["statusLabel"], tone, n["title"], "../" + n["html"], esc(n["summary"]))
+        extra = ('<p class="sx-more"><a href="../atlas/entries/alternating-tower-convergence.html">'
+                 'Start with the two phases</a></p>' if stem == "alternating-towers" else "")
+        return card(n["statusLabel"], tone, n["title"], "../" + n["html"], esc(n["summary"]), extra)
 
     lean = [
         card("Zetheon · Lean 4.19.0 with mathlib · replay log in the kit · not rerun by this site", "lean",
@@ -200,6 +202,8 @@ def build_proofs() -> str:
                 "Statements proposed for formalization. None is machine-checked yet; a certificate counts only with source file, toolchain version and a successful build.", proposals),
         section("written", "Written proofs", "Each note states its result, gives the argument in full and says what it leaves open.", written),
         section("conditional", "Conditional", "Proved under a named hypothesis.", conditional),
+        '<p class="sx-next"><a href="../atlas/traps/tower-two-bases-at-ceiling.html">Why the two bases merge at the ceiling</a> '
+        '<a href="../atlas/traps/logistic-global-identity.html">Why four steps fail to return every point</a></p>',
         section("reviews", "Reviews and the full collection", "Where the arguments were checked against each other.", reviews),
         section("live", "Proofs you can operate", "Exact statements with a calculation you can move.", live),
     ])
@@ -330,7 +334,7 @@ def build_treasures() -> str:
 # (label, href relative to the site root, formula or "")
 KERNELS = [
     ("k1", "K1 · Slope at a real fixed point",
-     "Iterate a real map and read the slope at its fixed point or two-cycle. Slope +1 gives an approach like 1/n, "
+     "Iterate a real map and read the slope at its fixed point or two-cycle. In the examples below, slope +1 gives an approach like 1/n, "
      "slope −1 gives n^(−1/2), and the boundary constants come from Lambert W.",
      [("Two alternating phases, one convergent construction", "atlas/entries/alternating-tower-convergence.html", "u = c^(−v) · v = c^u"),
       ("A sharp ceiling, and two bases for one remainder", "atlas/entries/tower-envelope.html", "v_max = exp(W₀(1/e))"),
@@ -345,13 +349,13 @@ KERNELS = [
       ("The logistic quarter-turn", "atlas/proofs/logistic-quarter-turn.html", "r = 1 + √6 · C² = −I"),
       ("Logistic collapse and vanishing terms", "atlas/proofs/logistic-collapse-vanishing.html", "error ∼ n^(−1/2)"),
       ("Zeta branch pairing: the algebraic core", "interactive/zeta-branching.html", "two-cycle ⇔ pairing identity"),
-      ("The local cusp and the critical exponent α*", "atlas/zeta-natural-folding.html", "")]),
+      ("Local cusp and critical exponent α* · certificate assumptions", "atlas/zeta-natural-folding.html", "")]),
     ("k2", "K2 · Two-adic binomial",
      "Collatz-type maps read modulo powers of 2, or of a prime p, and written in the binomial (Mahler) basis.",
      [("Collatz in two norms: exact minimum degrees", "atlas/collatz-mahler.html", "q·⌈b/2⌉ · (q/2)(b + 1)"),
       ("Exact Newton degrees on dyadic classes", "atlas/dyadic-classification.html", "D₍b+2₎ = D₍b₎ + 2ʳ"),
       ("A binary repunit hands its first flight to a power of three", "atlas/entries/binary-repunit-flight.html", "Sʲ(2ᵏ − 1) = 3ʲ·2ᵏ⁻ʲ − 1"),
-      ("Never-stopping Collatz flights", "interactive/zeta-collatz-flight-3d.html", "2^⌊jθ⌋ < 3^j"),
+      ("Never-stopping two-adic flights", "interactive/zeta-collatz-flight-3d.html", "2^⌊jθ⌋ < 3^j"),
       ("The alpha-decoupled flight plane", "atlas/grassmannian.html#inverse-flights", "3nₖ + 1 = m·2ᵏ · nₖ₊₂ = 4nₖ + 1"),
       ("A shear changes the frame, not the Grassmannian shadow", "atlas/entries/grassmannian-shear-invariance.html", "u ∧ (v + εu) = u ∧ v"),
       ("Two legs and the lag-13 ring", "interactive/riemann-hypersphere-deductions.html#b5b", "2⁸ − 3⁵ = 13"),
@@ -370,7 +374,7 @@ KERNELS = [
 KERNEL_ALONE = [
     ("Catalan’s constant at the centre of a beta disk", "atlas/entries/beta-catalan-disk.html"),
     ("Z(p): a Bernoulli reduction worth keeping", "atlas/entries/zp-even-zeta.html"),
-    ("The Z(p) family under Schanuel", "atlas/proofs/schanuel-zeta-family.html"),
+    ("The Z(p) family · conditional on Schanuel", "atlas/proofs/schanuel-zeta-family.html"),
     ("A reciprocal orbit leaves an Abel signature", "atlas/entries/abel-orbit-signature.html"),
     ("A dyadic vanishing remainder", "atlas/proofs/dyadic-remainder.html"),
     ("Two constructions of six", "atlas/proofs/fractional-exponential-maps.html"),
@@ -447,21 +451,21 @@ def build_kernels() -> str:
         '<nav class="sx-jump" aria-label="On this page"><a href="#kernels">Three kernels</a><a href="#bridge">Bridge K1–K2</a>'
         '<a href="#forms">Normal forms</a><a href="#alone">Standing alone</a></nav>',
         f'<section class="sx-section" id="kernels" aria-labelledby="kernels-title"><div class="sx-head"><h2 id="kernels-title">Three kernels</h2>'
-        f'<p>{placed} exact results, each under the mechanism that produces it.</p></div><div class="sx-families">{groups}</div></section>',
+        f'<p>{placed} entries grouped by mechanism. Follow the links for hypotheses and scope.</p></div><div class="sx-families">{groups}</div></section>',
         section("bridge", "The bridge between K1 and K2",
                 'The repunit flight and the inverse flight are K1 statements read in the two-adic norm, at the fixed points −1 and −1/3. Run <code>lean proofs/kernel-bridge/KernelBridge.lean</code> '
                 '(Lean 4.19.0). The Mahler degree laws stay in K2 beside it. '
                 '<a href="../proofs/kernel-bridge/README.md">Notes</a>.', bridge),
         section("forms", "Normal forms behind K1", "The first two are derived by hand from the Taylor expansion at the fixed point; the third is computed. None is machine-checked.", forms),
         f'<section class="sx-section" id="alone" aria-labelledby="alone-title"><div class="sx-head"><h2 id="alone-title">Standing alone</h2>'
-        f'<p>{len(KERNEL_ALONE)} exact results that hold by themselves. One kernel for everything would need the prime-pair counts '
+        f'<p>{len(KERNEL_ALONE)} independent topics, including conditional results. One kernel for everything would need the prime-pair counts '
         'written as a trace of a transfer operator; that step is open.</p></div><div class="sx-families"><div class="sx-family"><ul>'
         + "".join(li(t, h) for t, h in KERNEL_ALONE) + "</ul></div></div></section>",
-        '<p class="sx-next"><a href="../treasures/">The statements: Treasures →</a> <a href="../proofs/">The arguments: Proofs →</a></p>',
+        '<p class="sx-next"><a href="../treasures/">The statements: Treasures →</a> <a href="../proofs/">The arguments: Proofs →</a> <a href="../map/reach/">Which pages connect?</a></p>',
     ])
-    return page("kernels", "Kernel map", "The exact results of EncapsulatorP grouped under three mechanisms, with a Lean-checked bridge between two of them.",
+    return page("kernels", "Kernel map", "The research of EncapsulatorP grouped under three mechanisms, with a Lean-checked bridge between two of them.",
                 "How the results connect", "Kernel map.",
-                f"{placed} exact results under three kernels, one bridge checked in Lean, and {len(KERNEL_ALONE)} results that stand alone.", body)
+                f"{placed} entries under three kernels, one bridge checked in Lean, and {len(KERNEL_ALONE)} independent topics.", body)
 
 
 def main() -> None:
