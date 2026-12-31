@@ -11,6 +11,8 @@ on:
       - 'map/**'
       - 'evidence/**'
       - 'treasure-hunt/**'
+      - 'interactive/logistic-mobius.*'
+      - 'interactive/verify_logistic_mobius.cjs'
       - 'package*.json'
       - '.github/workflows/atlas-reader.yml'
   pull_request:
@@ -23,6 +25,8 @@ on:
       - 'map/**'
       - 'evidence/**'
       - 'treasure-hunt/**'
+      - 'interactive/logistic-mobius.*'
+      - 'interactive/verify_logistic_mobius.cjs'
       - 'package*.json'
       - '.github/workflows/atlas-reader.yml'
   workflow_dispatch:
