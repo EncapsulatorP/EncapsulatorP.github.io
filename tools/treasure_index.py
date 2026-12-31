@@ -10,6 +10,7 @@ from urllib.parse import urlsplit
 
 from treasure_external import external_groups
 from treasure_lean import lean_groups
+from treasure_labs import labs
 from treasure_supplement import supplement
 
 # Reading order is editorial. Keep scores internal, never treat them as confidence.
@@ -90,6 +91,7 @@ class Entry:
     notes: list[str] = field(default_factory=list)
     formula: str = ""
     aliases: list[str] = field(default_factory=list)
+    lab: tuple[str, str] | None = None
 
     def link(self, label, href):
         target = self.files if href.endswith(".lean") else self.links
@@ -211,6 +213,10 @@ def row_html(entry, rank):
     item_id = "prime-phases" if entry.key == "prime-phases" else "result-" + entry.key
     tags = sorted(entry.tags)
     aliases = " ".join(dict.fromkeys([entry.key, *entry.aliases, ALIASES.get(entry.key, "")]))
+    play = ""
+    if entry.lab:
+        url, title = entry.lab
+        play = f'<a class="tr-play" href="{h(url)}" aria-label="Open {h(title)}" title="{h(title)}">Open lab ↗</a>'
     badges = []
     for tag, label in TAGS.items():
         if tag in tags:
@@ -243,7 +249,7 @@ def row_html(entry, rank):
     strong_id = ' id="prime-phases-title"' if entry.key == "prime-phases" else ""
     return f"""<details id="{item_id}" class="tr-result" data-kind="{' '.join(tags)}" data-keywords="{h(aliases)}" data-rank="{rank}">
 <summary><span class="tr-rank">{rank:02}</span><span class="tr-description"><strong{strong_id}>{h(entry.title)}</strong><span>{h(entry.summary)}</span></span>
-<span class="tr-tags">{''.join(badges)}</span><span class="tr-expand" aria-hidden="true"></span></summary>
+<span class="tr-tags">{''.join(badges)}{play}</span><span class="tr-expand" aria-hidden="true"></span></summary>
 <div class="tr-detail"><div class="tr-links">{links}</div>{formula}{notes}{sources}{plate}
 <p class="tr-why"><b>{level}</b> · {h(reason)} <a href="#{item_id}">Permalink</a></p></div>
 </details>"""
@@ -257,8 +263,11 @@ def render(root, twelve, forms):
     counts = {tag: sum(tag == "all" or tag in e.tags for e in entries) for tag in FILTERS}
     choices = "".join(f'<a href="#{key}" id="{key}" data-filter="{key}"><b id="{key}-title">{name}</b> <span>{counts[key]}</span></a>'
                       for key, name in FILTERS.items())
+    shelf, links = labs(root, entries)
+    for entry in entries:
+        entry.lab = links.get(entry.key)
     rows = "\n".join(row_html(e, i) for i, e in enumerate(entries, 1))
     template = (root / "tools/treasures.inc").read_text(encoding="utf-8")
     hero, body = template.split("<!-- INDEX -->")
-    return hero.replace("@COUNT@", str(len(entries))), (body.replace("@FILTERS@", choices).replace("@ROWS@", rows)
+    return hero.replace("@COUNT@", str(len(entries))), (body.replace("@LABS@", shelf).replace("@FILTERS@", choices).replace("@ROWS@", rows)
                   .replace("@FILES@", str(len(files))).replace("@COUNT@", str(len(entries))))

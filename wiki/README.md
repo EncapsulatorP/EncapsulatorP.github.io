@@ -45,22 +45,22 @@ Within each topic the order is flagships, then proofs and identities, then other
 
 Run `python3 wiki/audit.py /path/to/earlier-checkout .` to compare built HTML using this parser and the same archive list. With no arguments it audits the current tree.
 
-| Reader graph | Original 73e1e4e | Wiki 04f4116 | Treasures 72965af | This patch |
+| Reader graph | Original 73e1e4e | Wiki 04f4116 | Treasures ce2eaf8 | This patch |
 | --- | ---: | ---: | ---: | ---: |
-| Reachable from Home | 110/121 | 116/122 | 116/122 | 122/122 |
-| Directed links | 1,136 | 1,191 | 1,218 | 1,271 |
-| Pages with fewer than two incoming links | 21 | 7 | 6 | 0 |
+| Reachable from Home | 110/121 | 116/122 | 122/122 | 122/122 |
+| Directed links | 1,136 | 1,191 | 1,252 | 1,298 |
+| Pages with fewer than two incoming links | 21 | 7 | 0 | 0 |
 | Dead ends outside the directories | 2 | 0 | 0 | 0 |
 | Longest finite shortest path | 3 | 2 | 2 | 2 |
 
-Home reaches 41 pages in one link and 80 in two. All 119 pages outside the three directories can return Home. The indexed-only audit remains separate and covers 114 pages with 1,204 links.
+Home reaches 41 pages in one link and 80 in two. All 119 pages outside the three directories can return Home. The indexed-only audit remains separate and covers 114 pages with 1,224 links.
 
-**Why the original chart showed twelve.** Holding its parser and 124 HTML paths fixed gives 112 reachable originally, 116 with the wiki, and 122 here. The wiki connected the Atlas section, research plan and two counterexamples. The six restored experiments are phase slip, torus, threshold, Poincaré, Recamán and Recamán obstructions. The two remaining paths are a Grassmannian build template and an alternate copy of the logistic proof. The [published study](../atlas/grassmannian-15/) and [canonical proof](../atlas/proofs/logistic-collapse-vanishing.html) are linked. The reader graph also omits two standalone downloads and includes Reach and the wiki itself.
+**Why the original chart showed twelve.** Holding its parser and 124 HTML paths fixed gives 112 reachable originally, 116 with the wiki, and 122 in both the updated Treasures draft and this revision. The wiki connected the Atlas section, research plan and two counterexamples. Treasures and Interactive link the six remaining experiments. This revision adds 46 directed links, including paths between the archive exhibits and their readers. The six experiments are phase slip, torus, threshold, Poincaré, Recamán and Recamán obstructions. The two remaining paths are a Grassmannian build template and an alternate copy of the logistic proof. The [published study](../atlas/grassmannian-15/) and [canonical proof](../atlas/proofs/logistic-collapse-vanishing.html) are linked. The reader graph also omits two standalone downloads and includes Reach and the wiki itself.
 
 | Selected results | Incoming site pages, original → current | Ordinary → weighted rank on the current joint graph |
 | --- | ---: | ---: |
-| Alternating towers | 9 → 12 | 23 → 12 |
-| Mixed towers | 5 → 8 | 32 → 14 |
-| Collatz in two norms | 5 → 9 | 18 → 11 |
+| Alternating towers | 9 → 12 | 25 → 12 |
+| Mixed towers | 5 → 8 | 36 → 14 |
+| Collatz in two norms | 5 → 9 | 20 → 11 |
 
 The last column compares two editorial settings on the same version of the site. It is independent of the change in inbound links over time.
