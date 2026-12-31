@@ -96,6 +96,13 @@ def build_proofs() -> str:
              "transfer, the finite-cycle sum, the reflection conjugacy and the specialization to Mathlib’s real-axis zeta kernel away from the pole.",
              '<p class="sx-more"><a href="../proofs/zeta-branch-pairing/BranchPairing.lean">Lean source</a> · '
              '<a href="../interactive/zeta-branching.html">Zeta branching</a></p>'),
+        card("Lean 4 core library · no sorry, no native_decide · 19 theorems", "lean",
+             "Kernel bridge: the repunit flight is a slope at a fixed point", "../kernels/#bridge",
+             "The shortcut step fixes −1 and is exactly linear around it, −1 + 2t ↦ −1 + 3t. So 2^k − 1 flies along "
+             "3^j·2^(k−j) − 1, and the exact power of two in its distance to −1 drops by one at each step. "
+             "The inverse flight has the same form around −1/3.",
+             '<p class="sx-more"><a href="../proofs/kernel-bridge/KernelBridge.lean">Lean source</a> · '
+             '<a href="../kernels/">Kernel map</a></p>'),
     ]
     reductions = [
         card("Reduction checked in Lean · analytic bounds are stated hypotheses, certified by directed intervals outside Lean", "conditional",
@@ -267,7 +274,7 @@ def build_treasures() -> str:
         rows.append(f'<div class="sx-family"><h3>{esc(family)}</h3><ul>{links}</ul></div>')
     body = "\n".join([
         '<nav class="sx-jump" aria-label="On this page"><a href="#twelve">Twelve exact results</a><a href="#prime-forms">Prime Forms</a><a href="#lean">Checked in Lean</a><a href="#flagships">Flagships</a>'
-        f'<a href="#exact">All {len(exact)} exact entries</a></nav>',
+        f'<a href="#exact">All {len(exact)} exact entries</a><a href="../kernels/">Kernel map</a></nav>',
         section("twelve", "Twelve exact results", "Each has a statement, a proof and a check you can run.", twelve),
         section("prime-forms", "Prime Forms: six exact results",
                 'From the c3.2z tour of lattice, knot, Ω layers and detector. Every derivation and its check is on the '
@@ -285,8 +292,146 @@ def build_treasures() -> str:
                 f"The exact results first: twelve to start with, the flagship projects, and all {len(exact)} exact entries of the atlas.", body)
 
 
+# Kernel map: each exact result of the site, grouped by the mechanism behind it.
+# (label, href relative to the site root, formula or "")
+KERNELS = [
+    ("k1", "K1 · Slope at a real fixed point",
+     "Iterate a real map and read the slope at its fixed point or two-cycle. Slope +1 gives an approach like 1/n, "
+     "slope −1 gives n^(−1/2), and the boundary constants come from Lambert W.",
+     [("Two alternating phases, one convergent construction", "atlas/entries/alternating-tower-convergence.html", "u = c^(−v) · v = c^u"),
+      ("A sharp ceiling, and two bases for one remainder", "atlas/entries/tower-envelope.html", "v_max = exp(W₀(1/e))"),
+      ("The ordinary tower that slows down near e", "atlas/entries/critical-tower.html", "e − xₙ ∼ 2e / n"),
+      ("Mixed power towers: a convergence criterion", "atlas/proofs/mixed-tower-criterion.html", "√n·Δₙ → √(12/c) · a² + b = c/6"),
+      ("Carry a perturbation back through a power tower", "atlas/entries/logarithmic-transport.html", ""),
+      ("Omega Stability · the connected thread", "atlas/entries/omega-stability.html", ""),
+      ("Reverse two prime layers; change the second harmonic", "atlas/entries/prime-layer-waves.html", ""),
+      ("One fixed point, many stabilities", "interactive/prime-forms-deductions.html#e2", "attracts ⇔ p < e^(1/Ω)"),
+      ("A loop that rests on W(g)/g", "interactive/prime-forms-deductions.html#e6", "slope −W(g) · settles ⇔ g ≤ e"),
+      ("The knot’s slope is 3 − 2r", "interactive/prime-forms-deductions.html#d2", ""),
+      ("The logistic quarter-turn", "atlas/proofs/logistic-quarter-turn.html", "r = 1 + √6 · C² = −I"),
+      ("Logistic collapse and vanishing terms", "atlas/proofs/logistic-collapse-vanishing.html", "error ∼ n^(−1/2)"),
+      ("Zeta branch pairing: the algebraic core", "interactive/zeta-branching.html", "two-cycle ⇔ pairing identity"),
+      ("The local cusp and the critical exponent α*", "atlas/zeta-natural-folding.html", "")]),
+    ("k2", "K2 · Two-adic binomial",
+     "Collatz-type maps read modulo powers of 2, or of a prime p, and written in the binomial (Mahler) basis.",
+     [("Collatz in two norms: exact minimum degrees", "atlas/collatz-mahler.html", "q·⌈b/2⌉ · (q/2)(b + 1)"),
+      ("Exact Newton degrees on dyadic classes", "atlas/dyadic-classification.html", "D₍b+2₎ = D₍b₎ + 2ʳ"),
+      ("A binary repunit hands its first flight to a power of three", "atlas/entries/binary-repunit-flight.html", "Sʲ(2ᵏ − 1) = 3ʲ·2ᵏ⁻ʲ − 1"),
+      ("Never-stopping Collatz flights", "interactive/zeta-collatz-flight-3d.html", "2^⌊jθ⌋ < 3^j"),
+      ("The alpha-decoupled flight plane", "atlas/grassmannian.html#inverse-flights", "3nₖ + 1 = m·2ᵏ · nₖ₊₂ = 4nₖ + 1"),
+      ("A shear changes the frame, not the Grassmannian shadow", "atlas/entries/grassmannian-shear-invariance.html", "u ∧ (v + εu) = u ∧ v"),
+      ("Two legs and the lag-13 ring", "interactive/riemann-hypersphere-deductions.html#b5b", "2⁸ − 3⁵ = 13"),
+      ("Prime towers made of carries", "atlas/entries/factorial-valuations.html", ""),
+      ("Carry drift lab", "interactive/carry-drift.html", ""),
+      ("Wansun · the Sun–Wan parity fractal", "interactive/wansun.html", "odd ⇔ u ≥ h and (z AND u) = z")]),
+    ("k3", "K3 · Prime-pair convolution",
+     "The indicator of the primes multiplied by itself, as a sum (Goldbach) or a shift (twins), and read modulo 6 and 210.",
+     [("Goldbach fixes the centre; twins fix the gap", "atlas/entries/prime-pair-coordinates.html", ""),
+      ("Reflection and translation in one prime polynomial", "atlas/entries/prime-polynomial.html", "G(N) = [z^N] P_N(z)²"),
+      ("Prime polynomials count exactly", "atlas/proofs/prime-polynomial-counts.html", ""),
+      ("A square next door to every twin-prime product", "atlas/entries/twin-mobius.html", "Ω(m² − 1) = 2 ⇔ m − 1, m + 1 prime"),
+      ("Where twins can meet a power-of-two centre", "atlas/entries/goldbach-power-two-spine.html", "d ≡ 3 (mod 6)"),
+      ("Forty-eight arithmetic lanes", "atlas/entries/wheel-210.html", "")]),
+]
+KERNEL_ALONE = [
+    ("Catalan’s constant at the centre of a beta disk", "atlas/entries/beta-catalan-disk.html"),
+    ("Z(p): a Bernoulli reduction worth keeping", "atlas/entries/zp-even-zeta.html"),
+    ("The Z(p) family under Schanuel", "atlas/proofs/schanuel-zeta-family.html"),
+    ("A reciprocal orbit leaves an Abel signature", "atlas/entries/abel-orbit-signature.html"),
+    ("A dyadic vanishing remainder", "atlas/proofs/dyadic-remainder.html"),
+    ("Two constructions of six", "atlas/proofs/fractional-exponential-maps.html"),
+    ("A phase inside the Sophomore’s dream", "atlas/entries/phase-sophomore-dream.html"),
+    ("XO sectors: ten roots, five mirror pairs", "atlas/entries/xo-sector-algebra.html"),
+    ("An exponential map leaves one value out", "atlas/entries/exponential-closure.html"),
+    ("A fixed integer spine in a changing complex map", "atlas/entries/collatz-integer-spine.html"),
+    ("Conjugate pairs cancel an antisymmetric kick", "atlas/entries/paired-cancellation.html"),
+    ("Two rails, one orbit, and a geometric question", "atlas/entries/delay-geometry.html"),
+    ("A tower can reorder a Fourier basis", "atlas/entries/tower-hadamard.html"),
+    ("A depth sweet spot we can actually solve", "atlas/entries/rolt-depth.html"),
+    ("Collatz supplies a seed; a permutation supplies the guarantee", "atlas/entries/slot-permutations.html"),
+    ("Remainder-filtered Euler-product resolvents", "atlas/entries/euler-resolvent.html"),
+    ("Egyptian fractions through a divisor gate", "atlas/entries/egyptian-factor-gate.html"),
+    ("Rule 150 on five cells", "atlas/grassmannian.html#finite-fields"),
+    ("42 for the inch, 154 for the nautical mile", "interactive/prime-forms-deductions.html#a5"),
+    ("Coarse-graining only removes variance", "interactive/prime-forms-deductions.html#b2"),
+    ("Palindrome counting", "atlas/proofs/palindrome-counting.html"),
+    ("Dimensions and recovered fragments", "atlas/proofs/dimensions-and-fragments.html"),
+]
+
+
+def build_kernels() -> str:
+    def li(title: str, href: str, formula: str = "", note: str = "") -> str:
+        assert (ROOT / href.split("#")[0]).is_file(), f"kernel map links a missing page: {href}"
+        return (f'<li><a href="../{esc(href)}">{esc(title)}</a>'
+                + (f"<code>{esc(formula)}</code>" if formula else "")
+                + (f'<span class="sx-note">{esc(note)}</span>' if note else "") + "</li>")
+
+    placed = sum(len(items) for _, _, _, items in KERNELS)
+    groups = "".join(
+        f'<div class="sx-family" id="{anchor}"><h3>{esc(title)}</h3><p>{esc(rule)}</p>'
+        f'<ul>{"".join(li(*item) for item in items)}</ul></div>'
+        for anchor, title, rule, items in KERNELS)
+    bridge = [
+        card("Checked in Lean · core library, no sorry", "lean", "One step is exactly linear around −1",
+             "../proofs/kernel-bridge/KernelBridge.lean",
+             "The shortcut step x ↦ (3x + 1)/2 fixes −1, and only −1. Around it, −1 + 2t ↦ −1 + 3t for every integer t: "
+             "slope 3/2, with no remainder."),
+        card("Checked in Lean · core library, no sorry", "lean", "The repunit flight follows",
+             "../proofs/kernel-bridge/KernelBridge.lean",
+             "Since 2^k − 1 = −1 + 2^k, j steps give −1 + 3^j·2^(k−j) for every j ≤ k. This is the closed form of the "
+             "repunit’s first flight, and it lands on 3^k − 1."),
+        card("Checked in Lean · core library, no sorry", "lean", "One slope, two norms",
+             "../proofs/kernel-bridge/KernelBridge.lean",
+             "The distance to −1 is 3^j·2^(k−j). Its size grows by 3/2 at each step, and its exact power of two drops by one. "
+             "The same slope is read in the real norm and in the two-adic norm."),
+        card("Checked in Lean · core library, no sorry", "lean", "The inverse flight is linear around −1/3",
+             "../proofs/kernel-bridge/KernelBridge.lean",
+             "The odd predecessors of m satisfy 3n + 1 = m·2^k. Two more halvings send n to 4n + 1, which fixes −1/3 and "
+             "multiplies 3n + 1 by exactly 4. So 91, 365, 1461, 5845 lead to 137, and 3n ≡ −1 modulo 2^k."),
+        card("Hand derivation from the Lean-checked form", "proved", "The fixed point opens the flight plane",
+             "../atlas/grassmannian.html#inverse-flights",
+             "Since nₖ = −1/3 + (m/3)·2^k, the correction of the flight plane is r(k) = log(nₖ / (nₖ + 1/3)). "
+             "The slope gives the linear term, which the shear removes; the offset −1/3 of the fixed point gives the second direction of the plane."),
+    ]
+    forms = [
+        card("Hand derivation · agrees with the proved tower law", "proved", "Slope +1: approach like 1/n",
+             "../atlas/entries/critical-tower.html",
+             "For x ↦ x − a·x² the distance to the fixed point behaves like 1/(a·n). The tower x ↦ e^(x/e) has "
+             "second derivative 1/e at e, so a = 1/(2e) and e − xₙ ∼ 2e/n."),
+        card("Hand derivation · agrees with the proved collapse rate", "proved", "Slope −1: approach like n^(−1/2)",
+             "../atlas/proofs/logistic-collapse-vanishing.html",
+             "For f(x) = −x + a·x² + b·x³ with a² + b > 0 the second iterate is x − 2(a² + b)·x³ up to fourth order. "
+             "After n applications of f, from a small nonzero start, the distance behaves like (2(a² + b)·n)^(−1/2). "
+             "The logistic two-cycle at r = 1 + √6 is this case."),
+        card("Computed · agrees with the proved width constant to 12 digits", "computed", "Mixed towers are the slope −1 form",
+             "../atlas/proofs/mixed-tower-criterion.html",
+             "In u = x^(−1/√2) the critical pair has slope −1 and a² + b = c/6, which gives √n·Δₙ → √(12/c) = 0.98907…. "
+             "For changing pairs, step 4 of the written proof is the same cubic loss with a multiplier Mᵢ at each pair. "
+             'Run <code>python3 proofs/kernel-bridge/mixed_tower_normal_form.py</code>.'),
+    ]
+    body = "\n".join([
+        '<nav class="sx-jump" aria-label="On this page"><a href="#kernels">Three kernels</a><a href="#bridge">Bridge K1–K2</a>'
+        '<a href="#forms">Normal forms</a><a href="#alone">Standing alone</a></nav>',
+        f'<section class="sx-section" id="kernels" aria-labelledby="kernels-title"><div class="sx-head"><h2 id="kernels-title">Three kernels</h2>'
+        f'<p>{placed} exact results, each under the mechanism that produces it.</p></div><div class="sx-families">{groups}</div></section>',
+        section("bridge", "The bridge between K1 and K2",
+                'The repunit flight and the inverse flight are K1 statements read in the two-adic norm, at the fixed points −1 and −1/3. Run <code>lean proofs/kernel-bridge/KernelBridge.lean</code> '
+                '(Lean 4.19.0). The Mahler degree laws stay in K2 beside it. '
+                '<a href="../proofs/kernel-bridge/README.md">Notes</a>.', bridge),
+        section("forms", "Normal forms behind K1", "The first two are derived by hand from the Taylor expansion at the fixed point; the third is computed. None is machine-checked.", forms),
+        f'<section class="sx-section" id="alone" aria-labelledby="alone-title"><div class="sx-head"><h2 id="alone-title">Standing alone</h2>'
+        f'<p>{len(KERNEL_ALONE)} exact results that hold by themselves. One kernel for everything would need the prime-pair counts '
+        'written as a trace of a transfer operator; that step is open.</p></div><div class="sx-families"><div class="sx-family"><ul>'
+        + "".join(li(t, h) for t, h in KERNEL_ALONE) + "</ul></div></div></section>",
+        '<p class="sx-next"><a href="../treasures/">The statements: Treasures →</a> <a href="../proofs/">The arguments: Proofs →</a></p>',
+    ])
+    return page("kernels", "Kernel map", "The exact results of EncapsulatorP grouped under three mechanisms, with a Lean-checked bridge between two of them.",
+                "How the results connect", "Kernel map.",
+                f"{placed} exact results under three kernels, one bridge checked in Lean, and {len(KERNEL_ALONE)} results that stand alone.", body)
+
+
 def main() -> None:
-    for slug, text in (("proofs", build_proofs()), ("treasures", build_treasures())):
+    for slug, text in (("proofs", build_proofs()), ("treasures", build_treasures()), ("kernels", build_kernels())):
         out = ROOT / slug / "index.html"
         out.parent.mkdir(exist_ok=True)
         text, _ = link_markdown.rewrite(f"{slug}/index.html", text)  # .md is served raw; link GitHub's rendered view

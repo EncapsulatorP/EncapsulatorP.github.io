@@ -42,3 +42,5 @@
 .sx-family code{display:block;margin-top:2px;font:500 .8rem/1.4 ui-monospace,Consolas,monospace;color:var(--atlas-muted);overflow-wrap:anywhere}
 .sx-next{display:flex;flex-wrap:wrap;gap:10px 26px;margin:34px 0 8px;font-weight:650}
 .sx-foot{margin-top:44px;padding:22px 0 34px;border-top:1px solid var(--atlas-line);font-size:.9rem;color:var(--atlas-muted)}
+.sx-family p{margin:0 0 8px;color:var(--atlas-muted);font-size:.93rem}
+.sx-note{display:block;margin-top:2px;color:var(--atlas-muted);font-size:.88rem}

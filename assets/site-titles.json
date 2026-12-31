@@ -101,6 +101,7 @@
   "/interactive/zeta-natural-folding.html": "Natural folding and exclusion · Zeta branching",
   "/map/": "Map",
   "/planning/room.html": "Pirates Plan",
+  "/kernels/": "Kernel map",
   "/proofs/": "Proofs",
   "/treasure-hunt/": "Treasure Hunt · Mathematical quests and proofs",
   "/treasure-hunt/quest/": "Zebracorn crew · the flat tangent hides a cubic",
@@ -211,6 +212,7 @@
    "/",
    "/interactive/",
    "/map/",
+   "/kernels/",
    "/proofs/",
    "/treasure-hunt/",
    "/treasures/"
