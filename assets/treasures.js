@@ -93,6 +93,45 @@
     document.querySelector('.tr-switches').hidden = false;
   }
 
+  function directory() {
+    const details = byId('interactives'), input = byId('lab-query');
+    const groups = all('.lab-groups section');
+    const clean = s => s.replace(/[ζΖ]/g, ' zeta ').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/moebius/g, 'mobius');
+    const records = all('.lab-groups li').map(node => ({
+      node, terms: clean(node.textContent + ' ' + node.dataset.alias).split(/[^a-z0-9]+/)
+    }));
+    function search() {
+      const words = clean(input.value).split(/[^a-z0-9]+/).filter(Boolean);
+      let count = 0;
+      for (const {node, terms} of records) {
+        node.hidden = !words.every(word => terms.some(t => t.startsWith(word)));
+        if (!node.hidden) count++;
+      }
+      for (const group of groups) group.hidden = !group.querySelector('li:not([hidden])');
+      byId('lab-count').textContent = count ? count + (count === 1 ? ' experiment' : ' experiments')
+        : 'No matches. Try a shorter name or clear the search.';
+    }
+    input.parentElement.hidden = false;
+    input.addEventListener('input', search);
+    search();
+    function show() {
+      if (location.hash !== '#interactives') return;
+      details.open = true;
+      byId('labs').scrollIntoView();
+    }
+    document.querySelector('.tr-name a[href="#interactives"]').addEventListener('click', () => {
+      details.open = true;
+      input.value = '';
+      search();
+    });
+    details.addEventListener('toggle', () => {
+      if (!details.open && location.hash === '#interactives') history.replaceState(null, '', '#labs');
+    });
+    window.addEventListener('hashchange', show);
+    window.addEventListener('load', show, {once:true});
+    show();
+  }
+
   function collection() {
     const list = byId('tr-list'), input = byId('tr-query'), order = byId('tr-order');
     const filters = all('[data-filter]'), tally = byId('tr-tally'), empty = byId('tr-empty');
@@ -182,6 +221,7 @@
     route();
     if (location.hash) window.addEventListener('load', route, {once: true});
   }
+  directory();
   collection();
   wheel();
 })();

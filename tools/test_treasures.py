@@ -35,6 +35,24 @@ class Checks(unittest.TestCase):
         cls.index = Index()
         cls.index.feed(cls.raw)
 
+    def test_experiment_directory(self):
+        labs = Index()
+        labs.feed(self.raw.split('<div class="lab-groups">', 1)[1].split('</div>', 1)[0])
+        self.assertEqual(len(set(labs.hrefs)), len(labs.hrefs))
+        self.assertIn(f"Browse all {len(labs.hrefs)} interactives", self.raw)
+        hub = Index()
+        hub.feed((ROOT / "interactive/index.html").read_text(encoding="utf-8"))
+        for path in ROOT.glob("interactive/*.html"):
+            if path.name == "index.html":
+                continue
+            self.assertIn(path.name, hub.hrefs)
+            if not path.name.endswith("-deductions.html"):
+                self.assertIn("../interactive/" + path.name, [urlsplit(h).path for h in labs.hrefs])
+        for name in ("../proofs/lag-13/Lag-13.html", "../interactive/logistic-mobius.html#q3",
+                     "../interactive/wansun.html"):
+            self.assertIn(name, labs.hrefs)
+            self.assertGreaterEqual(self.index.hrefs.count(name), 3)
+
     def test_rebuild(self):
         result, _ = rewrite("treasures/index.html", build_treasures())
         self.assertTrue(result == self.raw, "Regenerate with python3 assets/build_site_index.py")

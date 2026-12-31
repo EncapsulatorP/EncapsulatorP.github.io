@@ -10,7 +10,7 @@
   </svg>
   <div class="tr-stage">
     <div class="tr-intro">
-      <div class="tr-name"><h1>Treasures<span>.</span></h1><a href="#collection">Index ↓</a></div>
+      <div class="tr-name"><h1>Treasures<span>.</span></h1><a href="#collection">Index ↓</a><a href="#interactives">Labs ↓</a></div>
       <div class="tr-label"><svg viewBox="-10 -10 20 20" aria-hidden="true"><use href="#spark"/><use href="#spark" transform="rotate(45) scale(.62)"/></svg>The prime wheel</div>
       <p class="tr-question">Can a perfect square slip through a prime sieve?</p>
     </div>
@@ -60,6 +60,7 @@
   </div>
 </div></header>
 <!-- INDEX -->
+@LABS@
 <section aria-labelledby="tr-heading" id="collection">
   <div class="tr-tools">
     <h2 id="tr-heading">Research index</h2>

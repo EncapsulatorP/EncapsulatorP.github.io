@@ -41,19 +41,56 @@
   const featured = ['20', '19', '18', '17', '16', '15', '15b', '9', '8', '1'].map(number => topicsByNumber.get(number));
   const legacyTopics = topics.filter(topic => !featured.includes(topic));
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; };
-  function requestedTopic() {
-    const query = location.hash.startsWith('#interactive?') ? location.hash.split('?')[1] : location.search.slice(1);
-    return new URLSearchParams(query).get('topic');
+  // Standalone pages own their layout and controls. Only these fixed destinations
+  // can open outside the frame, never a path supplied by a query parameter.
+  const directGroups = [
+    ['Standalone labs', [
+      ['wansun', 'Wansun · Sun–Wan fractal'],
+      ['logistic-mobius', 'Logistic strips and polygons'],
+      ['lag-13', 'One rim, five exits · lag 13', '../proofs/lag-13/Lag-13.html'],
+      ['logistic-period-three', 'Period-three window'],
+      ['zeta-complementary-escape', 'Branch continuation · 3D time sweep'],
+      ['zeta-boundary-atlas', 'Bifurcation boundary atlas'],
+      ['zeta-natural-folding', 'Natural folding and exclusion'],
+      ['zeta-logistic-branch-lab', 'Zeta–logistic branch lab'],
+      ['zeta-collatz-flight-3d', 'Shared Collatz flight in 3D'],
+      ['zeta-collatz-abc-lab', 'Zeta folds and abc quality']
+    ]],
+    ['Earlier exhibits', [
+      ['phase-slip', 'Phase slip and lifted helix'],
+      ['poincare', 'Poincaré return map'],
+      ['recaman-ghost-limbs', 'Recamán · rejected steps'],
+      ['recaman-obstructions', 'Recamán obstructions'],
+      ['recaman', 'Recamán coordinates'],
+      ['threshold', 'Threshold branching'],
+      ['torus', 'Bitemporal torus']
+    ]],
+    ['Deductions and checks', [
+      ['prime-forms-deductions', 'Prime Forms'],
+      ['riemann-hypersphere-deductions', 'Riemann hypersphere']
+    ]]
+  ];
+  const direct = new Map();
+  for (const [, items] of directGroups) {
+    for (const [id, , path] of items) direct.set(id, new URL(path || id + '.html', base).href);
+  }
+  for (const alias of ['lag13', 'lag 13', 'top13', 'spinning-top', 'one-rim-five-exits']) {
+    direct.set(alias, direct.get('lag-13'));
   }
   document.querySelectorAll('[data-interactive-space]').forEach((mount, mountIndex) => {
     if (mount.dataset.interactiveReady) return;
     mount.dataset.interactiveReady = 'true'; mount.classList.add('is-space');
     const standalone = !mount.closest('.page');
-    let selected = topicsById.get(requestedTopic()) || featured[0];
+    let selected = featured[0];
     let frame = null, lastActive = null, inViewport = !('IntersectionObserver' in window);
     const prefix = 'gemini-space-' + mountIndex;
     const head = el('header', 'is-heading');
-    head.append(el('h2', '', 'Interactive'), el('p', 'is-kicker', featured.length + ' featured exhibits'));
+    const browse = mount.querySelector('[data-browse-exhibits]') || el('a', '', 'Browse all exhibits →');
+    browse.href = new URL('../treasures/#interactives', base).href;
+    head.append(el('h2', '', 'Interactive'), browse, el('p', 'is-kicker', featured.length + ' featured exhibits'));
+    const missing = el('p', 'is-placeholder', 'That topic was not found. Choose another exhibit or browse the full list above.');
+    missing.setAttribute('role', 'status');
+    missing.hidden = true;
     const panel = el('section', 'is-selected');
     panel.id = prefix + '-panel';
 
@@ -73,7 +110,18 @@
       }
     }
     pickerSelect.append(legacyOptions);
-    pickerSelect.addEventListener('change', () => choose(topicsById.get(pickerSelect.value), true, true));
+    for (const [name, items] of directGroups) {
+      const group = el('optgroup');
+      group.label = name + ' · open full page';
+      for (const [id, label] of items) group.append(new Option(label + ' ↗', id));
+      pickerSelect.append(group);
+    }
+    pickerSelect.addEventListener('change', () => {
+      const destination = direct.get(pickerSelect.value);
+      if (!destination) return choose(topicsById.get(pickerSelect.value), true, true);
+      pickerSelect.value = panel.hidden ? '' : selected.id;
+      location.assign(destination);
+    });
     picker.append(pickerSelect);
 
     const archive = el('details', 'is-ledger is-archive');
@@ -126,9 +174,9 @@
     const related = el('p', 'is-links is-related'), duels = el('a', '', 'The swallow duels · Treasure Hunt ↗');
     duels.href = new URL('../treasure-hunt/swallow-duels/', base).href;
     related.append(duels);
-    mount.replaceChildren(head, bar, panel, archive, ledger, related);
+    mount.replaceChildren(head, bar, missing, panel, archive, ledger, related);
 
-    function visible() { return inViewport && !document.hidden && mount.getClientRects().length > 0 && !document.querySelector('dialog[open]'); }
+    function visible() { return !panel.hidden && inViewport && !document.hidden && mount.getClientRects().length > 0 && !document.querySelector('dialog[open]'); }
     function tellFrame(active) { if (frame?.contentWindow) frame.contentWindow.postMessage({ type: 'atlas-interactive-visibility', active }, location.origin); }
     // Height of any site header pinned to the top, so the bar parks under it.
     function pinnedTop() {
@@ -229,6 +277,8 @@
       cards.append(card);
     });
     function choose(topic, updateAddress, fromUser) {
+      missing.hidden = true;
+      panel.hidden = false;
       const changed = selected.id !== topic.id; selected = topic;
       const index = featured.indexOf(topic);
       const chip = buttons.get(topic.id);
@@ -262,7 +312,10 @@
       }
       if (updateAddress) {
         const url = new URL(location.href);
-        if (standalone) url.searchParams.set('topic', topic.id); else url.hash = 'interactive?topic=' + topic.id;
+        if (standalone) {
+          if (url.hash.startsWith('#interactive?')) url.hash = '';
+          url.searchParams.set('topic', topic.id);
+        } else url.hash = 'interactive?topic=' + topic.id;
         history.replaceState(null, '', url);
       }
       syncVisibility();
@@ -281,16 +334,31 @@
     let resizeTimer = 0;
     window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(tellViewport, 120); });
     window.addEventListener('load', tellViewport); setTimeout(tellViewport, 900);
-    window.addEventListener('hashchange', () => {
-      if (standalone || location.hash.split('?')[0] === '#interactive') {
-        const target = topicsById.get(requestedTopic()) || featured[0];
-        if (target !== selected) choose(target, false);
+    function route() {
+      const hash = location.hash;
+      const query = hash.startsWith('#interactive?') ? hash.slice('#interactive?'.length) :
+        standalone || hash === '#interactive' ? location.search : '';
+      const id = new URLSearchParams(query).get('topic')?.trim().toLowerCase();
+      if (direct.has(id)) return location.replace(direct.get(id));
+      if (!id || topicsById.has(id)) {
+        choose(topicsById.get(id) || featured[0], false);
+      } else {
+        missing.hidden = false;
+        panel.hidden = true;
+        pickerSelect.selectedIndex = -1;
+        counter.textContent = '';
+        buttons.forEach(button => button.setAttribute('aria-selected', 'false'));
+        cardButtons.forEach(card => card.setAttribute('aria-current', 'false'));
       }
       syncVisibility();
       tellViewport();
+    }
+    window.addEventListener('hashchange', () => {
+      if (standalone || location.hash.split('?')[0] === '#interactive') route();
+      else syncVisibility();
     });
     window.addEventListener('pagehide', () => tellFrame(false));
     window.addEventListener('pageshow', () => { lastActive = null; syncVisibility(); });
-    choose(selected, false); tellViewport();
+    route();
   });
 }());

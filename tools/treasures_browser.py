@@ -24,6 +24,25 @@ def check(browser):
             page.eval_on_selector_all("#tr-list details", "(rows,v)=>rows.forEach(row=>row.open=v)", opened)
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
 
+    page.goto(HOST + "/treasures/#interactives")
+    page.locator("#interactives[open]").wait_for()
+    visible = page.locator(".lab-groups li:visible a")
+    size = visible.count()
+    for width in (320, 390, 768, 1090, 1440):
+        page.set_viewport_size({"width": width, "height": 910})
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
+    for term, url in [("Klein bottle", "zeta-collatz-flight-3d.html"), ("2-leg", "Lag-13.html"),
+                      ("Sun Wan", "wansun.html"), ("Moebius polygon", "logistic-mobius.html#q3")]:
+        page.fill("#lab-query", term)
+        assert visible.count() == 1 and visible.first.get_attribute("href").endswith(url), term
+    page.fill("#lab-query", "no-matches-12345678")
+    assert not visible.count()
+    page.fill("#lab-query", "")
+    assert visible.count() == size
+    page.locator("#interactives summary").click()
+    assert page.locator("#result-lag-13 summary .tr-play").get_attribute("href").endswith("/Lag-13.html")
+    page.goto(HOST + "/treasures/")
+
     factors = [2, 3, 5, 7]
     for mask in product((False, True), repeat=len(factors)):
         active = [p for p, bit in zip(factors, mask) if bit]
@@ -61,13 +80,34 @@ def check(browser):
     assert results.count() == int(page.inner_text("#lean span"))
     assert not errors, errors
 
+    tested_hub = browser.new_page()
+    tested_hub.route("**/*", fixture)
+    tested_hub.set_default_timeout(5000)
+    tested_hub.on("pageerror", lambda error: errors.append(str(error)))
+    check_hub(tested_hub)
+    assert not errors, errors
     plain = browser.new_page(java_script_enabled=False)
     plain.route("**/*", fixture)
     plain.goto(HOST + "/treasures/")
     assert plain.locator(".tr-sources a").count() == page.locator(".tr-sources a").count()
+    plain.locator("#interactives summary").click()
+    assert plain.locator(".lab-groups li:visible a").count() == size
+
     plain.locator("#result-lag-13 summary").click()
     plain.locator('a[href$="/TopThirteen.lean"]').wait_for()
     print("Treasures browser checks passed")
+
+
+def check_hub(page):
+    page.set_viewport_size({"width": 390, "height": 840})
+    for key, route in (("wansun", "/interactive/wansun.html"),
+                       ("logistic-mobius", "/interactive/logistic-mobius.html"),
+                       ("lag13", "/proofs/lag-13/Lag-13.html")):
+        page.goto(HOST + "/interactive/?topic=" + key, wait_until="commit")
+        page.wait_for_url(HOST + route, wait_until="domcontentloaded")
+    page.goto(HOST + "/interactive/?topic=no-such-experiment")
+    page.locator("[data-interactive-space] [role=status]:visible").first.wait_for()
+    assert not page.locator(".is-selected:visible").count()
 
 
 if __name__ == "__main__":
