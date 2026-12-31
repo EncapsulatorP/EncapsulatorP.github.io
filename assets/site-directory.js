@@ -17,10 +17,12 @@
     ['/', 'Home'], ['/treasures/', 'Treasures · exact results and flagships'], ['/proofs/', 'Proofs · every written proof'], ['/map/', 'Site map'], ['/atlas/README.html', 'Complete atlas reader'],
     ['/interactive/', 'Interactive Tools · experiments'],
     ['/treasure-hunt/', 'Treasure Hunt · quests and proof board'], ['/treasure-hunt/quest/', 'Flying cubic quest'], ['/treasure-hunt/swallow-duels/', 'The swallow duels'],
+    ['/treasure-hunt/water-bear/', 'Pirate Water Bear · Can eight legs survive the complex seas?'],
     ['/evidence/', 'Evidence index'],
     ['/atlas/proofs/alternating-towers.html', 'Alternating real towers · Picard iteration']
   ]);
   const keywords = new Map([
+    ['/treasure-hunt/water-bear/', 'tardigrade tardigrades waterbear water bear pirate Collatz zeta Mandelbrot conjugacy complex dynamics multiplier seahorse'],
     ['/proofs/', 'proof index Lean written conditional review alternating towers logistic dyadic palindrome Schanuel mixed towers Newton degrees'],
     ['/treasures/', 'exact results flagships formulas statements treasures towers Catalan twin primes Goldbach Collatz zeta Grassmannian'],
     ['/atlas/dyadic-classification.html', 'Newton degree Mahler expansion integer-valued polynomial modulo powers of two 2-adic Collatz shortcut 3n+1 3n-1 5n+1 Sun Wan research note'],
