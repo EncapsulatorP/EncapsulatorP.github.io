@@ -66,7 +66,8 @@ const LM = (() => {
   const rmaxQ = q => Math.pow(q + 1, 1 + 1 / q) / q;
   function fz(q, p, r, zr, zi) { let wr = 1, wi = 0; for (let j = 0; j < q; j++) { const t = wr * zr - wi * zi; wi = wr * zi + wi * zr; wr = t; }
     const ar = zr * (1 - wr) + zi * wi, ai = zi * (1 - wr) - zr * wi, a = 2 * Math.PI * p / q, lr = r * Math.cos(a), li = r * Math.sin(a); return [lr * ar - li * ai, lr * ai + li * ar]; }
-  function radii(q, r, transient, keep) { let x = critQ(q); for (let n = 0; n < transient; n++) x = hq(q, r, x); const seq = []; for (let n = 0; n < keep; n++) { seq.push(x); x = hq(q, r, x); }
+  const hc = (q, r, x) => Math.min(1, Math.max(0, hq(q, r, x))); // rounding at r_max must not leave [0, 1]
+  function radii(q, r, transient, keep) { let x = critQ(q); for (let n = 0; n < transient; n++) x = hc(q, r, x); const seq = []; for (let n = 0; n < keep; n++) { seq.push(x); x = hc(q, r, x); }
     let period = 0; for (let m = 1; m <= keep / 2 && !period; m++) { let ok = true; for (let i = 0; i + m < keep; i++) if (Math.abs(seq[i + m] - seq[i]) > 1e-7) { ok = false; break; } if (ok) period = m; }
     return {seq, period, start: transient}; }
   return {hq, critQ, rmaxQ, fz, radii, SHAPES, size, maskFn, rowStart, density, attractors, cellOf, fit, search, escape, lambdaOf, orbit, cycle, powerSupport, R0, DR, NC};
@@ -142,8 +143,8 @@ if (typeof document !== 'undefined') (() => {
   const c3 = $('poly3'), g3 = c3.getContext('2d'), b3 = $('bif3'), gb = b3.getContext('2d'); const BIF = {};
   function fit(cv, cx) { const b = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1; cv.width = b.width * dpr; cv.height = b.height * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, b.width, b.height); return [b.width, b.height]; }
   function drawMap() { const q = +$('q3').value, ps = $('p3'); ps.max = Math.max(1, q - 1); ps.disabled = q < 3; if (+ps.value > q - 1) ps.value = Math.max(1, q - 1); const p = q === 1 ? 0 : +ps.value;
-    const rm = LM.rmaxQ(q), r = 1 + (+$('r3').value) * (rm - 1); $('q3Out').textContent = q; $('p3Out').textContent = p; $('r3Out').textContent = r.toFixed(4) + ' of ' + rm.toFixed(4);
-    const o = LM.radii(q, r, 6000, 128), [w, h] = fit(c3, g3), sc = Math.min(w, h) * 0.46, X = (x, k) => w / 2 + x * sc * Math.cos(2 * Math.PI * k / q), Y = (x, k) => h / 2 - x * sc * Math.sin(2 * Math.PI * k / q);
+    const rm = LM.rmaxQ(q), r = Math.min(1 + (+$('r3').value) * (rm - 1), rm * (1 - 1e-9)); $('q3Out').textContent = q; $('p3Out').textContent = p; $('r3Out').textContent = r.toFixed(4) + ' of ' + rm.toFixed(4);
+    const o = LM.radii(q, r, 60000, 128), [w, h] = fit(c3, g3), sc = Math.min(w, h) * 0.46, X = (x, k) => w / 2 + x * sc * Math.cos(2 * Math.PI * k / q), Y = (x, k) => h / 2 - x * sc * Math.sin(2 * Math.PI * k / q);
     g3.strokeStyle = 'rgba(120,120,120,.35)'; g3.lineWidth = 1; for (let k = 0; k < q; k++) { g3.beginPath(); g3.moveTo(w / 2, h / 2); g3.lineTo(X(1, k), Y(1, k)); g3.stroke(); }
     g3.beginPath(); g3.arc(w / 2, h / 2, sc, 0, 2 * Math.PI); g3.stroke();
     const rs = o.period ? o.seq.slice(0, o.period) : o.seq;
@@ -153,9 +154,10 @@ if (typeof document !== 'undefined') (() => {
     const name = q === 1 ? 'point' : q === 2 ? 'segment' : 'regular ' + q + '-gon'; let msg;
     if (q === 1) msg = 'q = 1 is the logistic map itself. ';
     else msg = '';
-    if (o.period === 1) msg += 'One ' + name + ', radius ' + o.seq[0].toFixed(4) + ' (exact value (1 − 1/r)^(1/q) = ' + Math.pow(1 - 1 / r, 1 / q).toFixed(4) + ')' + (q > 2 && p > 1 ? ', visited in steps of ' + p + ' as a star.' : '.');
-    else if (o.period) msg += o.period + ' nested ' + name + 's: the radius has period ' + o.period + '.';
-    else msg += 'Chaotic radius: the points fill bands' + (q > 1 ? ', and every one of them still sits on one of the ' + q + ' spokes.' : '.');
+    const gc = (a, b) => b ? gc(b, a % b) : a, g = q > 1 ? gc(p, q) : 1, m = o.period || 1, cyc = g * gc(m, q / g), split = o.period && cyc > 1 ? ' The attractor is ' + cyc + ' separate cycles of ' + (m * q / cyc) + ' points each.' : '';
+    if (o.period === 1) msg += (g > 1 ? 'The vertices of one ' : 'One ') + name + ', radius ' + o.seq[0].toFixed(4) + ' (exact value (1 − 1/r)^(1/q) = ' + Math.pow(1 - 1 / r, 1 / q).toFixed(4) + ')' + (g === 1 && p > 1 && p < q - 1 ? ', visited in steps of ' + p + ' as a star.' : '.') + split;
+    else if (o.period) msg += o.period + ' nested ' + name + 's: the radius has period ' + o.period + '.' + split;
+    else msg += 'No period up to 64 found: chaotic bands, or a radius still settling next to a doubling point.' + (q > 1 ? ' Every point sits on one of the ' + q + ' spokes.' : '');
     $('map3Out').textContent = msg; c3.setAttribute('aria-label', 'Attractor of the polygon map for q = ' + q + ', p = ' + p + ', r = ' + r.toFixed(4) + '. ' + msg);
     const [bw, bh] = fit(b3, gb), cols = Math.max(120, Math.min(520, Math.round(bw))); if (!BIF[q] || BIF[q].length !== cols) { const A = []; for (let i = 0; i < cols; i++) { const rr = 1 + (i + 0.5) / cols * (rm - 1); A.push(LM.radii(q, rr, 400, 60).seq); } BIF[q] = A; }
     gb.fillStyle = 'rgba(108,70,196,.55)'; BIF[q].forEach((a, i) => { for (const x of a) gb.fillRect(i / cols * bw, bh - 4 - x * (bh - 8), 1.2, 1.2); });
