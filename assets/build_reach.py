@@ -40,10 +40,13 @@ def pages():
 
 def resolve(src: str, href: str, known: set[str]):
     href = href.split("#")[0].split("?")[0]
-    if not href or re.match(r"[a-z]+:", href) and "encapsulatorp.com/" not in href:
+    own = re.match(r"https?://(?:www\.)?encapsulatorp\.(?:com|github\.io)(/.*)?$", href, re.I)
+    if not href and not own:
         return None
-    if "encapsulatorp.com/" in href:
-        target = href.split("encapsulatorp.com/", 1)[1]
+    if own:                               # both site hostnames are local pages
+        target = (own.group(1) or "/")[1:]
+    elif re.match(r"[a-z][a-z0-9+.-]*:", href, re.I) or href.startswith("//"):
+        return None
     elif href.startswith("/"):
         target = href[1:]
     else:

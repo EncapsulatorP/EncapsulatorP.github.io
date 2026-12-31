@@ -49,7 +49,7 @@ rep('The 15-cycle alone does not specify a code. The construction below supplies
 rep('The labels A, B, C describe individual prime contributions. They do not classify the logarithmic plane as a rational plane.',
     'The labels A, B, C describe individual prime contributions, one prime at a time.')
 rep('The frequency does not establish a special status for 137 or a claim about a physical constant.',
-    'It holds for every seed m = 6t + 5, and 137 is one of them.')
+    'The frequency is the density over the whole family m = 6t + 5; 137 is one seed that hits all three planes.')
 rep('It does not compute the whole Siegel product or derive the Mathieu mock modular module from the automaton.',
     'The software’s part is that one coefficient, expanded through q²⁰.')
 Path('index.html').write_text(s, encoding='utf-8')
