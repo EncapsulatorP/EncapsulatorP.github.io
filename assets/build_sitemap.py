@@ -18,6 +18,8 @@ BASE = "https://encapsulatorp.com/"
 EXCLUDE_PREFIX = ("qa/", ".git/", "node_modules/")
 EXCLUDE_FILES = {
     "404.html", "paper-atlas-preview.html", "reading-room-preview.html",
+    # Original offline calculator is part of the checksummed kit at /proofs/four-gate/.
+    "proofs/four-gate/Prime-Kinship.html",
     # Lab template and offline export. Its published page is /atlas/grassmannian-15/.
     "atlas/grassmannian-15/study.html", "atlas/grassmannian-15/Grassmannian-15.html",
 }
@@ -46,7 +48,8 @@ HOME_ROOMS = [
 ]
 
 GROUPS = [
-    ("Main routes", lambda r: "/" not in r.rstrip("/")),
+    ("Main routes", lambda r: "/" not in r.rstrip("/") or r == "map/reach/"),
+    ("Proof projects", lambda r: r.startswith("proofs/")),
     ("Interactive exhibits", lambda r: r.startswith("interactive/")),
     ("Atlas · written proofs", lambda r: r.startswith("atlas/proofs/")),
     ("Atlas · entries", lambda r: r.startswith("atlas/entries/")),
@@ -86,6 +89,15 @@ def indexable(text: str, url: str) -> bool:
 
 
 def title_of(text: str, fallback: str) -> str:
+    # Keep the subject searchable where the page title is intentionally short.
+    expanded = {
+        "interactive/wansun.html": "Wansun · the Sun–Wan parity fractal and its counting series",
+        "proofs/lag-13/Lag-13.html": "One rim, five exits · lag 13 at depth three",
+        "map/reach/index.html": "Reach chart · internal PageRank and shortest routes",
+        "atlas/section.html": "Interactive research atlas",
+    }
+    if fallback in expanded:
+        return expanded[fallback]
     m = re.search(r"<title>(.*?)</title>", text, re.S | re.I)
     t = html.unescape(m.group(1)).strip() if m else fallback
     return re.sub(r"\s*[·|–-]\s*EncapsulatorP\s*$", "", t) or fallback

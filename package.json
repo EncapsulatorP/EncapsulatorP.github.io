@@ -10,6 +10,8 @@
     "@napi-rs/canvas": "0.1.100"
   },
   "scripts": {
+    "build:wiki": "python3 assets/build_site_index.py && python3 wiki/build.py && python3 assets/build_reach.py && python3 assets/build_sitemap.py",
+    "check:wiki": "python3 assets/test_reach.py && python3 wiki/check.py && node --check wiki/wiki.js",
     "check:reader": "node atlas/verify_reader.cjs",
     "check:logistic": "node interactive/verify_logistic.cjs",
     "export:gif": "node atlas/export_gif.cjs"

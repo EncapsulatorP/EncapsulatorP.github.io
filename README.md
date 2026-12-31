@@ -8,7 +8,7 @@
 
 Questions worth keeping. Constructions worth exploring. Arguments worth finishing.
 
-**[Open the research atlas →](https://encapsulatorp.github.io/#atlas)**
+**[Research mini wiki](https://encapsulatorp.com/wiki/)** · **[Public projects and companion reading](https://encapsulatorp.com/wiki/#repositories)** · **[Open the research atlas →](https://encapsulatorp.com/#atlas)**
 
 [![Omega Stability — a connected research thread](assets/omega-stability-thread-cover.png)](https://encapsulatorp.github.io/#atlas?entry=omega-stability)
 

@@ -1,0 +1,67 @@
+{
+  "abel-orbit-signature": {
+    "atlas/collatz-mahler.html": "Compare orbit limits with finite-step polynomial degrees",
+    "atlas/entries/kesten-regimes.html": "See what changes when the multipliers are sampled"
+  },
+  "binary-repunit-flight": {
+    "kernels/#bridge": "Read the same flight around the fixed point −1",
+    "atlas/collatz-mahler.html": "How many low bits does a polynomial preserve?"
+  },
+  "collatz-integer-spine": {
+    "atlas/collatz-mahler.html": "Compare three rules at six bits of precision",
+    "treasure-hunt/water-bear/": "Test which visual features survive a change of coordinates"
+  },
+  "delay-geometry": {
+    "atlas/entries/recaman-finite-gaps.html": "Compare a second sequence with a memory of past steps",
+    "proofs/lag-13/Lag-13.html": "Inspect the five exits at lag 13"
+  },
+  "logistic-quarter-turn": {
+    "atlas/proofs/logistic-quarter-turn.html": "Prove the local quarter-turn",
+    "atlas/traps/logistic-global-identity.html": "Counterexample · four steps need not return every point"
+  },
+  "logistic-distributions": {
+    "interactive/logistic-period-three.html": "Zoom into the period-three window",
+    "atlas/traps/logistic-global-identity.html": "Why local flatness does not imply a global identity"
+  },
+  "tower-envelope": {
+    "atlas/traps/tower-two-bases-at-ceiling.html": "Counterexample · at the peak the two bases merge",
+    "atlas/proofs/mixed-tower-criterion.html": "Let the base change at every layer"
+  },
+  "alternating-tower-convergence": {
+    "atlas/proofs/alternating-towers.html": "Follow the contraction argument",
+    "atlas/proofs/mixed-tower-criterion.html": "Replace the fixed pair with changing caps"
+  },
+  "critical-tower": {
+    "atlas/proofs/mixed-tower-criterion.html": "Compare the threshold for changing pairs",
+    "interactive/complex-tetration.html": "Explore finite complex towers and sheet jumps"
+  },
+  "omega-stability": {
+    "atlas/entries/alternating-tower-convergence.html": "Start with the two phases",
+    "atlas/section.html": "Trace the Ω connections in the interactive atlas"
+  },
+  "egyptian-factor-gate": {
+    "proofs/four-gate/": "Restrict the first denominator and classify every miss"
+  },
+  "prime-sectors": {
+    "proofs/four-gate/": "Zetheon’s first checked series · switch from modulus 210 to 1155"
+  },
+  "prime-pair-coordinates": {
+    "interactive/goldbach-involution.html": "Reflect one pair about its centre",
+    "atlas/proofs/prime-polynomial-counts.html": "Derive exact counts from coefficients"
+  },
+  "twin-mobius": {
+    "interactive/goldbach-involutions.html": "Compare the two involutions",
+    "treasure-hunt/swallow-duels/": "Test the twin-prime folds on two surfaces"
+  },
+  "prime-polarity": {
+    "treasure-hunt/proof-of-annoyance/": "Find the dependence hidden until harmonic 512"
+  },
+  "zeta-branching": {
+    "interactive/zeta-branching.html": "Move the branch cut and compare the basins",
+    "treasure-hunt/water-bear/": "Can a coordinate change erase the legs?"
+  },
+  "validatron": {
+    "planning/room.html": "Find the public research plan and proposed links",
+    "proofs/": "Compare formal checks with conditional reductions"
+  }
+}
