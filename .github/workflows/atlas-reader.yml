@@ -11,6 +11,8 @@ on:
       - 'map/**'
       - 'evidence/**'
       - 'treasure-hunt/**'
+      - 'interactive/logistic-mobius.*'
+      - 'interactive/verify_logistic_mobius.cjs'
       - 'package*.json'
       - '.github/workflows/atlas-reader.yml'
   pull_request:
@@ -23,6 +25,8 @@ on:
       - 'map/**'
       - 'evidence/**'
       - 'treasure-hunt/**'
+      - 'interactive/logistic-mobius.*'
+      - 'interactive/verify_logistic_mobius.cjs'
       - 'package*.json'
       - '.github/workflows/atlas-reader.yml'
   workflow_dispatch:
@@ -52,3 +56,5 @@ jobs:
           node --check assets/atlas-reader-init.js
           node --check assets/research-atlas.js
           node --check treasure-hunt/hunt.js
+      - name: Check the logistic strips mathematics
+        run: node interactive/verify_logistic_mobius.cjs
