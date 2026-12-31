@@ -108,6 +108,7 @@
   "/treasure-hunt/": "Treasure Hunt · Mathematical quests and proofs",
   "/treasure-hunt/quest/": "Zebracorn crew · the flat tangent hides a cubic",
   "/treasure-hunt/swallow-duels/": "The swallow duels · twin-prime swallows on T² → K²",
+  "/treasure-hunt/water-bear/": "Pirate Water Bear · Can eight legs survive the complex seas?",
   "/treasures/": "Treasures"
  },
  "rooms": [
@@ -327,7 +328,8 @@
   ],
   "Treasure hunt": [
    "/treasure-hunt/quest/",
-   "/treasure-hunt/swallow-duels/"
+   "/treasure-hunt/swallow-duels/",
+   "/treasure-hunt/water-bear/"
   ],
   "Other pages": [
    "/hopf-onion/classic.html",

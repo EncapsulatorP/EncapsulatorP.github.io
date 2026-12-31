@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a1830">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Pirate Water Bear · Can eight legs survive the complex seas? · EncapsulatorP</title>
+<meta name="description" content="Sail through Collatz, branched zeta and the Mandelbrot set. Test sixteen water bear silhouettes, catch a coordinate trick and find the mathematics that survives.">
+<link rel="canonical" href="https://encapsulatorp.com/treasure-hunt/water-bear/">
+<link rel="icon" href="../../assets/favicon-32.png">
+<link rel="stylesheet" href="voyage.css">
+<script defer src="sightings.js"></script>
+<script defer src="voyage.js"></script>
+</head>
+<body>
+<a href="#voyage" class="skip">Skip to the quest</a>
+<header><nav aria-label="Site"><a href="../../" class="brand">Encapsulator<b>P</b></a>
+<a href="../">← Proof board &amp; quests</a><a href="../../map/">Map</a></nav></header>
+<main>
+<div class="mast">
+ <svg viewBox="0 0 112 114" aria-hidden="true" class="flag">
+  <circle cx="55" cy="57" r="50" fill="#102746" stroke="#42628a" stroke-dasharray="2 5"/>
+  <path d="M29 85L38 15" stroke="#ffbe55" stroke-width="4" stroke-linecap="round"/>
+  <path d="M38 18Q52 10 67 19T102 19L88 38L96 58Q77 64 62 56T33 56Z" fill="#ffbd55"/>
+  <g transform="translate(64 37) rotate(12)" stroke="#0b1b35" stroke-width="5" stroke-linecap="round">
+   <path d="M-10 -8V8M-3 -9V9M4 -9V9M11 -7V7"/><ellipse rx="17" ry="6" fill="#0b1b35" stroke="none"/>
+   <circle cx="-12" cy="-1" r="1.5" fill="#ffbd55" stroke="none"/>
+  </g>
+  <path d="M15 78Q24 71 33 78T51 78T69 78T87 78T105 78M26 89Q35 82 44 89T62 89T80 89" fill="none" stroke="#7dc9ff" stroke-width="3"/>
+ </svg>
+ <div><p class="eyebrow">Treasure hunt &nbsp; / &nbsp; The complex seas</p>
+ <h1>Pirate Water Bear</h1>
+ <p class="lead">The captain swears those eight legs are seaworthy. Change the chart. See what floats.</p></div>
+</div>
+<noscript>The quest needs JavaScript. Read the ship’s log below for the experiment and proof.</noscript>
+<div id="voyage">
+ <div class="route" aria-label="Choose a crossing" role="group">
+  <button data-leg="0" aria-pressed="true"><b>01</b> Two storms</button>
+  <button data-leg="1" aria-pressed="false"><b>02</b> The stowaway</button>
+  <button data-leg="2" aria-pressed="false"><b>03</b> Seahorse Valley</button>
+  <span id="score" aria-live="polite">0 / 3 coins</span>
+ </div>
+ <div class="deck">
+  <section class="scope" aria-label="Experiment">
+   <div class="strip"><span id="label"></span><span id="metric"></span></div>
+   <canvas id="sea" width="1280" height="640" role="img" aria-label="Measured water bear silhouette"></canvas>
+   <div id="weather">
+    <div class="tools" role="group" aria-label="Chart transformation">
+     <button data-wind="0">Calm</button><button data-wind="1">Shrink</button>
+     <button data-wind="2">Port</button><button data-wind="3">Starboard</button>
+    </div>
+    <div class="select"><label for="sample">Crew</label><div class="pick"><span id="crew-name" aria-hidden="true"></span><select id="sample"></select></div></div>
+   </div>
+   <div id="control" hidden><label for="swell">Raise the swell <output id="t"></output></label>
+    <input type="range" id="swell" min="0" max="100" value="0">
+    <div class="tools"><button id="flat">Flatten</button><button id="wave">Full swell</button></div>
+   </div>
+   <div id="coast" class="tools" hidden><button id="near">Four feet</button><button id="far">See the spiral</button></div>
+   <div id="readout" aria-live="polite"></div>
+  </section>
+  <aside>
+   <p id="chapter" class="eyebrow"></p>
+   <h2 id="question"></h2><p id="hint"></p>
+   <div id="answers"></div>
+   <p id="feedback" role="status"></p>
+   <button id="next" class="gold" hidden>Next crossing →</button>
+   <button id="reset">Restart quest</button>
+  </aside>
+ </div>
+ <section id="finish" aria-live="polite" hidden><p class="eyebrow">Three coins recovered</p>
+ <h2>The legs went overboard. The cycles made it home.</h2>
+ <p>The captain has been demoted to deckhand. You’ve earned the proof below.</p><a href="#proof" id="open-proof">Read the exact counterexample ↓</a></section>
+</div>
+<section id="log">
+<p class="eyebrow">Captain’s log &nbsp; / &nbsp; Evidence</p><h2>What survived the crossing?</h2>
+<p>We started with 16 pictures of possible water bears. Fifteen came from 11 branched-zeta settings, with repeat visits at different depths. One came from complex Collatz near 390. We counted four peaks in a mirrored thickness profile as four possible pairs of legs.</p>
+<details id="ledger"><summary>01 &nbsp; The crew list and both storms <span>Finite test</span></summary>
+<p>To pass, the same picture must keep four qualifying peaks at widths of 320, 640 and 1,280 pixels. Seven passed port, four passed starboard and <strong>none passed both</strong>. The shrink control alone left nine. Zoom and pixel sampling already affect the count.</p>
+<div class="tablewrap"><table><caption>Passing views at all three resolutions. Select a row’s name to inspect it.</caption>
+<thead><tr><th scope="col">Crew member</th><th scope="col">Calm</th><th scope="col">Shrink</th><th scope="col">Port</th><th scope="col">Starboard</th></tr></thead>
+<tbody id="ledger-body"></tbody></table></div>
+<p>Each wind is a reversible change of coordinates on the complex sphere. In a centred frame with half-width 1 and half-height ½ we use</p>
+<p class="eq">h(u) = 0.8u / (1 + τu) &nbsp; · &nbsp; τ = 0, +0.2, −0.2</p>
+<p>For each new pixel we sample the old binary silhouette at h⁻¹(v) = v/(0.8 − τv). No sampled foreground centre leaves the frame. The calm view uses the identity. These are stress tests of a picture under replotting. Neither wind maps the Collatz dynamics onto zeta. We picked these winds after trying several charts.</p>
+<p>Collatz uses C(z) = z + ¼ − (z/2 + ¼) cos(πz). The window has width 2.4/390 about 390 − 1/(390.5π²). Foreground stays inside |Im z| ≤ 4 and |Re z| ≤ 10⁸ for samples 0 through 69. Zeta uses |F iterated d times| &lt; 1 on [−2.5, 1.5] × [−1, 1] with a = cut = 0, λ = 1 and N = 3.</p>
+<p>Count the upper-half foreground per column. Smooth using a Gaussian with σ = 1.8% of frame width for Collatz or 0.8% for zeta. The minimum prominences are 12% and 5% of the maximum respectively. We kept the earlier survey’s body and spacing tests. The fine rule was chosen after seeing zeta. Counts are exploratory and specific to these masks.</p>
+</details>
+<details id="proof"><summary>02 &nbsp; Make eight legs from a rectangle <span>Exact proof</span></summary>
+<p>A conjugacy relabels each point so taking a step and then relabelling gives the same answer as relabelling first and taking the new step. Here the original map L(z) = ¾z shrinks the open rectangle R = { |Re z| &lt; π, |Im z| &lt; 1 } into itself. For 0 ≤ t ≤ 1 take</p>
+<p class="eq">Hₜ(z) = z − t sin(4z)/128 &nbsp; · &nbsp; Gₜ = Hₜ ∘ L ∘ Hₜ⁻¹</p>
+<p>Throughout the closed rectangle, |Hₜ′ − 1| ≤ cosh(4)/32 &lt; 1. Integrating along the segment from z to w bounds |Hₜ(w) − Hₜ(z) − (w − z)| strictly below |w − z| for distinct points. Thus Hₜ is injective with nonzero derivative, and Gₜ is genuinely conjugate to L on the image.</p>
+<p>The vertical sides stay vertical. On the top and bottom edges the new coordinates are</p>
+<p class="eq">X = x − t cosh(4) sin(4x)/128<br>Y = ±[1 − t sinh(4) cos(4x)/128].</p>
+<p>X is strictly increasing. At t = 0 the thickness is constant. For every t &gt; 0 there are exactly four strict interior maxima at x = ±π/4, ±3π/4. Yet Gₜ′(0) = ¾ throughout. Run the chart backwards and all four pairs vanish. <strong>Counting paired bumps is not a conjugacy invariant.</strong> This example counts continuous maxima. A pixel detector may miss a shallow bump or count a flat plateau as one peak.</p>
+</details>
+<details id="cycles"><summary>03 &nbsp; The treasure that survives <span>Local dynamics</span></summary>
+<p>The multiplier is the product of derivatives around one cycle. A holomorphic coordinate change with a holomorphic inverse preserves it by the chain rule. Near a periodic point, Koenigs’ theorem linearizes a first-return map with 0 &lt; |μ| &lt; 1 to w ↦ μw. Equal multipliers therefore give a local analytic conjugacy of those returns.</p>
+<p><strong>Period two.</strong> For C, the orbit 1 → 2 → 1 has derivative product (3/2)(1/2) = ¾. For Q<sub>c</sub>(z) = z² + c, the two genuine period-two points satisfy z² + z + c + 1 = 0, so the product of derivatives is 4(c + 1). At c = −13/16 it equals ¾ exactly.</p>
+<p>The zeta family here uses the principal power off the negative real axis, with a = 0.</p>
+<p class="eq">r = λ / (1 + exp(ζ(z<sup>α</sup> + b))) &nbsp; · &nbsp; F(z) = r + r² + … + r<sup>N</sup></p>
+<p><strong>Third ship, different rigging.</strong> For α = ¼, λ = 1.2, N = 8 the interval check brackets a shift −0.131685397740632 &lt; b &lt; −0.131685397740631 with a real two-cycle of multiplier exactly ¾. This tuned example is outside the crew list.</p>
+<p><strong>The original bear.</strong> At α = ½, b = 0.70, λ = 1, N = 3, the cycle near 0.247123 → 0.003467 → 2.841406 has period three and μ ≈ 0.06558268383523. A matching quadratic parameter lies in (−1.754272429162371, −1.754272429162370). Each bracket proves existence by interval bounds and opposite signs. Its endpoints are not the exact solution.</p>
+<p><strong>Where the charts end.</strong> The original three-cycle cannot be carried to a two-cycle by conjugacy. Its multiplier also differs. At z = 0.09 the original zeta map has one-sided limits 3 and 0, so the full picture crosses a discontinuity. C has an attracting fixed point at 0. Both finite fixed points of Q at −13/16 repel, with derivatives 1 ± √17/2. No global conjugacy of these two plane maps can carry that attracting point across.</p>
+<p>A Mandelbrot pixel varies <em>c</em> with initial point 0. A Collatz or zeta pixel varies the initial point. The seahorse’s apparent feet are a visual comparison in the parameter plane.</p>
+</details>
+<details><summary>Reproduce the voyage <span>Code &amp; sources</span></summary>
+<p>From the quest directory run <code>python3 check_cycles.py</code> with Python 3.10 or newer. It bounds ζ and its derivative using the Euler-transformed eta series, verifies disjoint cycle boxes and brackets both multiplier matches. This is a computer-assisted interval argument. It uses correctly rounded decimal elementary functions and outward padding.</p>
+<p>Run <code>python3 check_weather.py</code> with NumPy, SciPy and Node.js to regenerate all masks in memory and compare the results with the shipped data. The field test uses floating-point samples, so library differences can change borderline pixels.</p>
+<p><a href="check_cycles.py">Interval check</a> · <a href="check_weather.py">Weather check</a> · <a href="sample.cjs">Zeta sampler</a> · <a href="sightings.js">Measured views</a> · <a href="../../interactive/zeta-branching.html">Zeta laboratory</a> · <a href="https://www.ltcc.ac.uk/media/london-taught-course-centre/documents/Holomorphic-Dynamics-and-Hyperbolic-Geometry-%282012-2013%29.pdf#page=20">Koenigs’ theorem 4.6</a> · <a href="https://www.spektrum.de/lexikon/mathematik/das-collatz-problem/1712">Chamberland formula</a></p>
+</details>
+</section>
+<footer><a href="../">← Back to Proof board &amp; quests</a><a href="../../interactive/zeta-branching.html">Explore branched zeta →</a></footer>
+</main>
+</body></html>
