@@ -88,6 +88,10 @@ def check(browser):
         plot.scroll_into_view_if_needed()
         page.wait_for_function("document.querySelector('#prime-phases img').naturalWidth > 0")
         assert plot.is_visible()
+        for selector in (".tr-plot figcaption a", ".tr-why a"):
+            link = page.locator("#prime-phases " + selector)
+            assert link.bounding_box()["height"] >= 24
+            link.click(trial=True)
         toggle.press("Space")
         assert not plot.is_visible()
     page.goto(HOST + "/treasures/#lean")

@@ -199,7 +199,7 @@
 .tr-evidence { display:grid; grid-template-columns:max-content minmax(0,1fr); gap:12px 22px; margin-block:12px 18px }
 .tr-evidence dt { color:var(--atlas-action-ink); font-weight:600 }
 .tr-evidence dd { margin:0; max-width:42rem; font-variant-numeric:tabular-nums }
-.tr-evidence a { display:inline-block }
+.tr-evidence a, .tr-plot figcaption a, .tr-why a { display: inline-block; min-height: 24px; }
 .tr-plot summary { color:var(--atlas-accent); font-weight:550; padding-block:10px; list-style:none }
 .tr-plot summary::-webkit-details-marker { display:none }
 .tr-plot summary::before { content:"+"; display:inline-block; width:1.25em }
