@@ -135,3 +135,34 @@ node replay.cjs riemann-hypersphere.js
 ```
 
 The recorded build used a local Lean installation, matching cached Mathlib and a fresh temporary build directory. The browser experiment is an independent rendering of the preset and uses its own camera and highlighted tracks.
+
+## What changes when you double a seed?
+
+Zolton & ChatGPT (Codex) · 31 December 2026
+
+Compare [9 and 18](Lag-13.html#doubling) at lag 13 and depth 3. Both shift the histories by (−3, −3), but their words are AB BA BB and BB AB BA. [Lag13Doubling](lean/Lag13Doubling.lean) proves this distinction. [LagDepthLaw](lean/LagDepthLaw.lean) counts the changed words among starts with matching heights.
+
+With the same positive scale, positive start and positive odd stride, the limiting fraction is 24/25 exactly at depth 3 and lag at least 3, or at depth 4 and lag 3. The first block can have extra matches. At depth 3 the assertion about the first full block for every lag at least 3 is equivalent to excluding other positive cycles. That question remains open.
+
+The [integer check](challenge.py) reproduces [the table](cases.csv). Run `python3 challenge.py --csv` from this directory. The count at lag 13 and depth 3 is 16,392 changed words among 17,075 matching pairs in 65,536 starts.
+
+## Replaying the three Treasures
+
+The original 24-module log above remains the record for the base package. Two new modules extend it. The verifier also checks the standalone [Water Bear](../water-bear-ring/WaterBearRingPirate.lean) and [Zetheon](../zetheon-sky/ZetheonSky.lean) sources against the same Lean 4.19 and locked Mathlib. From the repository root run the following commands.
+
+```sh
+cd proofs/lag-13/lean
+lake exe cache get
+lake env python3 verify.py
+```
+
+The verifier rebuilds from sources in an empty directory, treats warnings as errors, rejects admissions and checks all four modules against the [verification record](../treasure-verification.json). The kernel walk includes private and compiler-generated theorems. Each dependency must be one of propext, Classical.choice and Quot.sound. Source declaration counts exclude generated theorems. An explicit mathematical premise such as PrimeSupply remains a hypothesis. To refresh the record after reviewing source or toolchain changes, add `--refresh-treasures` to the final command.
+
+Independent checks from the repository root use standard Python. The optional browser check needs Playwright and Chromium.
+
+```sh
+python3 proofs/water-bear-ring/reproduce.py | diff - proofs/water-bear-ring/evidence.json
+python3 proofs/zetheon-sky/check_jet.py
+python3 proofs/zetheon-sky/check_tapes.py
+python3 proofs/zetheon-sky/sky_browser_test.py
+```

@@ -5,6 +5,7 @@ from math import cos, sin, tau
 # Name, URL from Treasures (a bare slug means interactive/<slug>.html), search terms, related rows.
 GROUPS = {
     "Collatz and branching": [
+        ("Doubling · 9 and 18", "../proofs/lag-13/Lag-13.html#doubling", "lag depth 24/25 LagDepthLaw Lag13Doubling", "lag-depth"),
         ("Spinning top · Lag 13", "../proofs/lag-13/Lag-13.html", "1016 rim freeze two legs 2 leg lag13 top13", "lag-13 two-leg"),
         ("Collatz in two norms", "../atlas/collatz-mahler.html", "dyadic degree sixth bit", "collatz-mahler"),
         ("Shared flight in 3D", "zeta-collatz-flight-3d", "Klein bottle Collatz flights", "atlas-zeta-collatz-abc-md-the-never-stopping-flight-3d-lab"),
@@ -19,6 +20,7 @@ GROUPS = {
         ("Zeta and logistic branches", "zeta-logistic-branch-lab", "bifurcations cusp", "interactive-zeta-logistic-branch-lab-html"),
     ],
     "Geometry and dynamics": [
+        ("Water-Bear Ring Pirate", "../proofs/water-bear-ring/Water-Bear-Ring-Pirate.html", "WaterBearRingPirate stable logistic digit 92", "water-bear-ring"),
         ("Wansun", "wansun", "Sun Wan sunwan parity triangle solar fold", "wansun"),
         ("Logistic strips", "logistic-mobius.html#q3", "polygon map Möbius band", "interactive-logistic-mobius-html-q3"),
         ("Logistic swallows", "logistic", "Navier Stokes water fluid folds", "interactive-logistic-html"),
@@ -36,6 +38,7 @@ GROUPS = {
         ("Complex tetration", "complex-tetration", "power towers", ""),
     ],
     "Primes, proofs and quests": [
+        ("Zetheon in the sky", "../proofs/zetheon-sky/Zetheon-Sky.html#sampler", "ZetheonSky lane 121 cutoff 751 helicopter", "zetheon-sky"),
         ("Goldbach mirror", "goldbach", "prime pairs", "prime-polynomial prime-pair-coordinates goldbach-power-two-spine"),
         ("Goldbach involution", "goldbach-involution", "reflection energy", "interactive-goldbach-involution-html"),
         ("Goldbach involutions", "goldbach-involutions", "prime symmetry", ""),

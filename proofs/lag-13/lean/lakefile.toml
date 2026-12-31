@@ -9,4 +9,4 @@ rev = "v4.19.0"
 
 [[lean_lib]]
 name = "Audit"
-roots = ["Histories", "ShiftPowers", "Schedule", "Returns", "Stationary", "TwoLeg", "Boundary", "Growth", "HopfRead", "Rare", "Envelope", "Aim", "Decode", "Driver", "Crossing", "RingRead", "ParityLaw", "ParityPartition", "TopThirteen", "Actual", "FractalSchedules", "Original", "ParityAudit", "Audit"]
+roots = ["Histories", "ShiftPowers", "Schedule", "Returns", "Stationary", "TwoLeg", "Boundary", "Growth", "HopfRead", "Rare", "Envelope", "Aim", "Decode", "Driver", "Crossing", "RingRead", "ParityLaw", "ParityPartition", "TopThirteen", "Actual", "FractalSchedules", "Original", "ParityAudit", "Audit", "Lag13Doubling", "LagDepthLaw"]

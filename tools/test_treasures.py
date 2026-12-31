@@ -93,6 +93,28 @@ class Checks(unittest.TestCase):
                 self.assertIn(link["href"], hrefs)
         self.assertIn(f"{len(files)} public Lean files", self.raw)
 
+    def test_new_lean_trails(self):
+        proofs = Index()
+        proofs.feed((ROOT / "proofs/index.html").read_text(encoding="utf-8"))
+        for key, page, names in [
+            ("lag-depth", "lag-13/Lag-13.html#doubling", ["lean/Lag13Doubling", "lean/LagDepthLaw"]),
+            ("water-bear-ring", "water-bear-ring/Water-Bear-Ring-Pirate.html", ["WaterBearRingPirate"]),
+            ("zetheon-sky", "zetheon-sky/Zetheon-Sky.html#sampler", ["ZetheonSky"]),
+        ]:
+            anchor = "#result-" + key
+            self.assertIn("../treasures/" + anchor, proofs.hrefs)
+            row = self.raw.split('<details id="' + anchor[1:] + '"', 1)[1].split("</details>", 1)[0]
+            self.assertIn('class="tr-play" href="../proofs/' + page + '"', row)
+            file = ROOT / "proofs" / urlsplit(page).path
+            lab = Index()
+            lab.feed(file.read_text(encoding="utf-8"))
+            self.assertIn("../../treasures/" + anchor, lab.hrefs)
+            for name in names:
+                path = name + ".lean"
+                self.assertIn(path, lab.hrefs)
+                self.assertIn("../" + (file.parent / path).relative_to(ROOT).as_posix(), row)
+                self.assertIn("../" + (file.parent / path).relative_to(ROOT).as_posix(), proofs.hrefs)
+
     def test_phase_evidence(self):
         self.assertIn('<details id="prime-phases" class="tr-result"', self.raw)
         self.assertIn('Pirates against the crown · Zolton · GPT', self.raw)

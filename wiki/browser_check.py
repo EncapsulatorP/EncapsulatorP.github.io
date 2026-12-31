@@ -58,9 +58,13 @@ def check(browser):
     assert tab.locator('.shelf li:visible a[href$="logistic-mobius.html"]').count()
     tab.locator("#query").fill("zetheon")
     tab.locator("[data-filter=result]").click()
-    assert tab.locator('.shelf li:visible').count() == 1
-    tab.reload()
-    assert tab.locator('.shelf li:visible a[href="../proofs/four-gate/"]').count()
+    for attempt in range(2):
+        if attempt:
+            tab.reload()
+        results = tab.locator('.shelf li:visible')
+        assert results.count() == 2
+        for path in ("../proofs/four-gate/", "../proofs/zetheon-sky/Zetheon-Sky.html"):
+            assert results.locator(f'a[href="{path}"]').count() == 1, path
     shot("filtered")
     tab.locator("#query").fill("does not exist xxx")
     tab.locator("#empty button").click()

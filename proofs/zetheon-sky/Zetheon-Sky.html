@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="en" class="sf-type"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zetheon’s sky · Collatz &amp; Newton · EncapsulatorP</title>
+<meta name="description" content="Test five Egyptian-fraction gates, fly all 32 six-step Collatz tapes, and recover four prime indicators from one noisy sample in lane 121. Explore the Lean proofs.">
+<link rel="canonical" href="https://encapsulatorp.com/proofs/zetheon-sky/Zetheon-Sky.html">
+<link rel="stylesheet" href="../../assets/atlas-palette.css?v=paper-tabs">
+<link rel="stylesheet" href="../../assets/site-frame.css?v=2">
+<style>
+:root{--navy:#0c2947;--slate:#435e77;--blue:#075dbc;--rule:#cbd9e3;--orange:#ffae38;--mono:ui-monospace,Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}body{margin:0;color:var(--navy);background:#f1f5f7;font:16px/1.5 system-ui,-apple-system,sans-serif}main{width:min(1136px,94%);margin:auto}button,input{border:0;font:inherit;color:inherit;border-radius:6px}button,summary{cursor:pointer}button{background:white;font-weight:650}button:hover{filter:brightness(.95)}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #3489dd;outline-offset:3px}h1,h2,p{margin:0}small,.sub{color:var(--slate);font-size:14px}.mono,b{font-family:var(--mono);font-variant-numeric:tabular-nums}header,footer,.row,.intro,.controls,.examples,.meter,.pair,.mini{display:flex;align-items:center;gap:12px;justify-content:space-between}.label,header,footer{font:600 11px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.095em}header{padding:17px 0;border-bottom:1px solid var(--rule)}header span{display:flex;gap:9px;align-items:center}header svg{height:24px;width:27px}header .right,.label{color:var(--slate)}.intro{padding:21px 0 16px;gap:16px}h1{font-size:clamp(31px,4.3vw,52px);line-height:1.1;letter-spacing:-.053em;font-weight:650}h1 em{font-style:normal;color:var(--blue)}.intro p{color:var(--slate);margin-top:5px}.entry{min-width:228px}.input{border:1px solid #afc4d5;background:white;border-radius:9px;display:flex;padding:4px;margin-top:4px}.input input{min-width:0;width:128px;flex:1;font:600 20px var(--mono);padding-left:8px}.input button,.fly{background:var(--navy);color:white;padding:9px 18px;font-size:14px}#error{font-size:13px;color:#a33b0d;max-width:250px}.examples{justify-content:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:16px}.pair{gap:3px}.pair small{margin-right:4px;font-size:13px}.pair button{font:600 14px var(--mono);border:1px solid var(--rule);padding:7px 11px}.pair [aria-pressed=true]{color:white;background:var(--blue);border-color:var(--blue)}
+.station,details{background:white;border:1px solid var(--rule);border-radius:14px;overflow:hidden}.station{box-shadow:0 7px 18px #1433540c}.sky{height:clamp(270px,30vw,338px);position:relative;overflow:hidden;background:linear-gradient(#86bee9,#d6effc 57%,#fff2d1);isolation:isolate;user-select:none}.air,.route{position:absolute;inset:0;width:100%;height:100%}.route{z-index:0}.hud,.pad,.shadow,#chopper{position:absolute}.hud{inset:15px 18px auto;display:flex;justify-content:space-between;align-items:center;font:600 12px var(--mono);letter-spacing:.05em}.hud span{background:#f7fcffce;padding:6px 11px;border-radius:6px}.hud #status{background:var(--navy);color:#eff8ff}.hud #status:before{content:"";display:inline-block;width:8px;height:8px;border-radius:100%;background:#ffb132;margin-right:7px}.pad{bottom:3%;width:40%;text-align:center;color:#fff;font:600 clamp(12px,1.4vw,16px) var(--mono);letter-spacing:.02em;transform:translateX(-50%)}#p1{left:20%}#p2{left:80%}#chopper{width:clamp(139px,23vw,248px);left:20%;top:80%;transform:translate(-50%,-98%);z-index:2;will-change:left,top;pointer-events:none}#heli{width:100%;display:block;transform-origin:50% 52%}.shadow{background:#061b32a8;top:80%;left:20%;width:17%;height:4%;border-radius:100%;transform:translate(-50%,-50%);filter:blur(3px)}.rotor{transform-origin:140px 18px;animation:whirl .21s linear infinite}.tail{transform-origin:22px 55px;animation:spin .32s linear infinite}.wind{animation:gust 2.1s ease-in-out infinite;transform-origin:963px 171px}@keyframes spin{to{transform:rotate(360deg)}}@keyframes whirl{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.23)}}@keyframes gust{50%{transform:rotate(6deg)}}@media(prefers-reduced-motion:reduce){.rotor,.tail,.wind{animation:none}}
+.controls{padding:20px 22px;gap:20px}.meter{justify-content:flex-start;gap:9px}.dial{padding:10px 16px;background:#eef4f9;border-radius:8px;min-width:117px}.dial strong{font:650 31px/1.1 var(--mono);display:block;margin-top:4px}.dial.highlight{background:#fff1d8}.controls .readout{flex:1}.controls h2{font-size:21px;letter-spacing:-.03em;line-height:1.2}.controls p{margin-top:4px;font-size:14px;color:var(--slate)}.fly{background:#ffb638;color:#112943;min-width:164px;padding:15px 18px;font-size:16px}.fly:disabled{cursor:progress}.footnote{padding:11px 22px;background:#f7fafc;font-size:14px;color:var(--slate);border-top:1px solid #d5e0ea}.footnote b{color:var(--navy)}.extras{display:grid;grid-template-columns:1.4fr 1fr;gap:12px;align-items:start;margin-top:13px}summary{display:flex;justify-content:space-between;align-items:center;font-weight:650;font-size:17px;padding:15px 19px;list-style:none}summary::-webkit-details-marker{display:none}summary:after{content:"+";font-size:23px;color:var(--blue);line-height:1}details[open] summary:after{content:"−"}.inside{padding:0 19px 17px;font-size:14px;color:var(--slate)}.inside p+p{margin-top:9px}.inside strong,.inside b{color:var(--navy)}.stops{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:12px 0}.stop{background:#edf3f8;border:1px solid transparent;border-radius:6px;padding:7px 1px;text-align:center}.stop b{font-size:21px;display:block}.stop small{font-size:12px;display:block}.stop.first{background:#fff0d2;border-color:#e7b25a}.stop span{font:12px var(--mono)}.mini{margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:5px}.mini div{font-size:13px;background:#f4f7fb;padding:6px 8px;border-radius:4px}.mini b{color:var(--blue);margin-right:5px}footer{padding:20px 0;color:var(--slate);font-size:10px}.inside .legend{font-size:13px;color:#204468;font-weight:600;margin-top:10px}
+@media(max-width:950px){.extras{grid-template-columns:1fr}.examples{gap:10px}.controls{flex-wrap:wrap;gap:12px}.dial{min-width:85px;padding:9px}.entry{min-width:200px}.fly{min-width:135px;padding:13px}.pair button{padding:7px 8px}.controls h2{font-size:18px}.controls p{font-size:13px}}
+@media(max-width:720px){.intro{flex-direction:column;align-items:stretch;gap:7px;padding:14px 0 12px}.intro p{font-size:14px}.entry{display:flex;align-items:center;flex-wrap:wrap;gap:7px}.input{flex:1;margin:0}.input button{padding:7px 14px}.input input{font-size:17px;width:60px}header{font-size:10px;padding:10px 0}.pair{display:grid;grid-template-columns:1fr 1fr;gap:2px}.pair small{grid-column:1/-1;text-align:center;font-size:11px}.pair button{font-size:12px;padding:8px 3px}.examples{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:11px}.sky{height:clamp(215px,48vw,262px)}.hud{inset:10px 10px auto;font-size:10px}.controls{padding:13px;gap:10px}.meter{flex:1;gap:5px}.dial{flex:1;min-width:0;padding:6px 8px}.dial .label{font-size:10px}.dial strong{font-size:23px}.readout{order:3;min-width:100%}.controls .fly{min-width:0;padding:15px 11px;font-size:14px}.footnote{padding:11px 13px;font-size:13px}.pad{font-size:11px;bottom:2.2%}.inside{padding:0 12px 15px}summary{font-size:16px;padding:13px 12px}.stops{gap:3px}footer{font-size:9px}.air{width:100%}.long{display:none}#error:not(:empty){width:100%}#chopper{width:clamp(122px,37vw,165px)}}
+@media(max-width:390px){.pair button{font-size:11px;padding:8px 2px}.pair small{letter-spacing:-.035em}.controls .fly{font-size:13px;padding:14px 8px}.dial .label{letter-spacing:0}.hud span{padding:6px}.pad{font-size:10px}#chopper{width:36.6vw}.mini div{font-size:12px}.inside{font-size:13px}.stop small{font-size:11px}.right{letter-spacing:.025em}.stops{gap:2px}}
+/* Paint controls */
+.livery{display:flex;align-items:center;gap:7px;margin-left:auto;min-height:33px;padding-right:4px}
+.livery strong{font:600 12px/1.1 var(--mono);color:var(--slate);margin-right:2px}
+.paintchip,.bespoke{display:block;width:28px;height:28px;padding:0;border-radius:50%;border:2px solid white;box-shadow:0 0 0 1px #183d6030;cursor:pointer;position:relative}
+.paintchip{background:linear-gradient(135deg,#ffffff80,transparent 60%,#0002),var(--chip)}
+.paintchip[aria-pressed=true],.bespoke.selected{box-shadow:0 0 0 2px var(--navy)}
+.bespoke{background:conic-gradient(#ff7964,#ffc443,#efeacc,#58bbfe,#5235e6,#ed4fa1,#ff7964)}
+.bespoke:focus-within{outline:3px solid #3489dd;outline-offset:3px}
+.bespoke svg{position:absolute;inset:4px;width:16px;height:16px;pointer-events:none}
+.bespoke input{opacity:0;cursor:pointer;width:100%;height:100%;position:absolute;inset:0}
+.sr{position:absolute;overflow:hidden;clip-path:inset(50%);white-space:nowrap;height:1px;width:1px}
+@media(max-width:1020px){.livery{margin-left:0}.examples{row-gap:8px}}
+@media(max-width:720px){.livery{grid-column:1/-1;justify-content:center;gap:11px;padding:2px 0}.livery strong{font-size:11px}.paintchip,.bespoke{width:26px;height:26px}.bespoke svg{inset:3px}}
+
+/* Collatz and the two interpolants */
+.lab{margin-top:14px;font-size:15px}.night{background:#0d2844;background-image:radial-gradient(ellipse at right top,#17466b,transparent 60%);color:#eef7ff}
+.night,.band{padding:24px 25px}.lab h2{font-size:clamp(23px,2.5vw,29px);line-height:1.22;letter-spacing:-.035em}.lab p{line-height:1.5}
+.night p{color:#c8ddf1;font-size:14px}.night .label{color:#aacfee}.lab .label{letter-spacing:.07em}.lab h3{font-size:22px;letter-spacing:-.025em;line-height:1.25;margin:0}
+.deck,.selector,.actions,.tapeLabel,.keys,.controls2,.stripLegend{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+.deck,.controls2{justify-content:space-between}
+.deck+p{margin:9px 0 19px}
+.selector{gap:3px}.selector .label{margin-right:6px}.selector button{background:#183957;color:#d5eaff;border:1px solid #416682;font:600 15px var(--mono);min-width:34px;min-height:34px}.selector button[aria-pressed=true]{color:#102c46;background:#ffbd4f;border-color:#ffcd74}
+.tapes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:13px}.tapeCard{border:1px solid #527492;border-radius:10px;background:#0d213ac2;padding:15px 17px}
+.tapeLabel{justify-content:space-between;gap:6px}.tapeLabel small{font-size:12px;line-height:1.2;color:#adcce6}.tapeTitle{font:650 clamp(19px,2.4vw,24px) var(--mono);letter-spacing:-.02em;color:white}
+.tape{margin:12px 0 11px;display:grid;gap:5px;grid-template-columns:repeat(var(--steps),1fr)}
+.digit{display:flex;justify-content:center;align-items:center;border-radius:4px;color:#0e2941;height:34px;font:700 17px var(--mono)}.odd{background:#ffbf53}.even{background:#92cffb}
+.tape button{border:1px solid transparent;position:relative}.tape button.on{outline:2px solid white;outline-offset:1px}
+.tape button.diff:before{position:absolute;content:"";height:3px;width:41%;background:white;border-radius:4px;top:-8px}
+.machine{line-height:1.45;display:flex;flex-wrap:wrap;align-items:center;gap:5px 9px;font-size:13px;color:#b8d3e9}
+.machine b{font-size:15px;color:#fff}.machine .nextVal{padding-left:3px}
+.keys{gap:16px;font-size:13px;color:#cee4f6}.keys i{display:inline-block;width:11px;height:11px;margin-right:6px;border-radius:3px;vertical-align:-1px}
+.night .summary{margin-top:14px;font-size:14px;color:white}.night .summary strong{color:#ffca76}
+.controls2{margin-top:14px}.actions{gap:5px}.actions button,.actions input,.compare{padding:9px 12px;line-height:1.2;font-size:14px}
+.actions button{background:#234b6e;border:1px solid #4e7091;color:#f4f9ff}
+.actions .nextPrime{background:#ffbd4f;border-color:#ffbd4f;color:#092948}
+.actions button:disabled{opacity:.5;cursor:default}
+.actions input{width:77px;padding:8px 5px 8px 8px;font:600 16px var(--mono);color:var(--navy)}
+.actions label{font:600 15px var(--mono)}.compare{background:none;color:#d8eaff;text-decoration:underline;text-underline-offset:4px;padding:7px 0}
+.statusLine{font-size:13px;color:#c2def7;margin-top:6px}.statusLine:empty{display:none}
+.band h3{margin-right:8px}.badge{font:600 12px/1.4 var(--mono);background:#e6f1ff;color:#104f8b;padding:4px 8px;border-radius:4px}.band p{font-size:14px;color:var(--slate);margin-top:7px}.band p b,.band p strong{color:var(--navy)}
+.choices{display:grid;gap:5px;margin:12px 0 10px;grid-template-columns:repeat(var(--cols),minmax(0,1fr))}
+.tile{display:grid;gap:2px;background:#f1f5f8;border:1px solid #dce6ee;border-radius:6px;padding:5px 4px;min-width:0}.tile b{font-size:13px;padding-bottom:3px;color:#294761}.tile[aria-pressed=true]{background:#143858;border-color:#143858}.tile[aria-pressed=true] b{color:#fff}
+.tile .digit{font-size:12px;border-radius:2px;height:17px}.tile .even{background:#c9e7fc}.tile .odd{background:#ffd389}
+.tile:hover .digit,.tile[aria-pressed=true] .digit{filter:saturate(1.7)}
+.ledger{padding:14px 16px;background:#eff5fb;border-radius:8px;margin-top:14px;display:grid;grid-template-columns:1.2fr 1fr;gap:15px;align-items:start}.ledger p{margin:4px 0 0;font-size:14px}.ledger .eq{font:600 16px/1.45 var(--mono);letter-spacing:-.025em;overflow-wrap:anywhere;color:var(--navy)}
+.lab details{border:0;border-radius:0;border-top:1px solid var(--rule);margin-top:17px}.lab summary{padding:13px 0 0;font-size:16px;gap:9px}.lab details p{max-width:91ch}
+.math{font:600 15px/1.45 var(--mono);margin-top:10px;color:#164465;overflow-wrap:anywhere}
+.scroll{max-height:260px;overflow:auto;border:1px solid #d2e3ed;border-radius:6px;margin:13px 0 10px}.scroll table{width:100%;border-collapse:collapse;font:13px/1.3 var(--mono);text-align:right;font-variant-numeric:tabular-nums}.scroll td,.scroll th{padding:6px 12px;white-space:nowrap}
+.scroll th{position:sticky;top:0;background:#e6f0fa;color:#133657}.scroll tr:nth-child(even){background:#f2f6fa}
+@media(max-width:960px){.choices{grid-template-columns:repeat(var(--mid),minmax(0,1fr))}.ledger{grid-template-columns:1fr}.tapeCard{padding:12px}}
+@media(max-width:720px){.tapes{grid-template-columns:1fr;gap:8px}.night,.band{padding:17px 14px}.tape{margin:9px 0 7px}.digit{height:30px}.selector button{min-width:30px;min-height:31px}.selector{flex:1}.selector button{flex:1}.keys{gap:9px;font-size:12px}.deck+p{margin:9px 0 12px}.choices{grid-template-columns:repeat(var(--narrow),minmax(0,1fr));gap:4px}.ledger{padding:12px;gap:11px}.tile{padding:4px 3px}.ledger .eq{font-size:15px}.actions button{font-size:13px;padding:9px 8px}.band p,.night p{font-size:13px}.lab .label{font-size:10px}.lab details summary{font-size:15px}.controls2{gap:3px}.scroll table{font-size:12px}.scroll td,.scroll th{padding:6px}.compare{font-size:13px}.night .summary{font-size:13px}.tape button.diff:before{top:-7px}}
+@media(max-width:420px){.choices{gap:3px}.tile b{font-size:12px}.actions .nextPrime{width:100%}.actions input{flex:1}.actions .smallstep{padding:8px 14px}.tapeCard{padding:11px}.tapeTitle{font-size:18px}.machine{gap:3px 5px;font-size:12px}.machine b{font-size:14px}.keys{font-size:11px}.lab .night{padding:15px 12px}.night .keys span:last-child{flex-basis:100%}.ledger .eq{font-size:14px}}
+@media(max-width:510px){.air text[x="560"],.air path[d^="M541"],.air path[d^="M574"]{display:none}}
+.lab .probe{background:transparent;border-top-color:#4f708c}.lab .probe summary:after{color:#ffbf53}.probe .mobileAction{color:#ffcc7a;padding-bottom:0}
+.probeCard{padding:13px 15px;border-radius:8px;background:#183b5c;line-height:1.45;overflow-wrap:anywhere}.probeCard p{font-size:13px!important}.probeCard .label{margin-bottom:5px}
+.probeCard .answer{color:#ffe0a3;margin:6px 0 0;font:600 14px/1.3 var(--mono)}.probe p{margin-top:7px}.probeCard p{margin-top:2px}.probe .tapes{gap:8px;margin-top:10px}.lab .probe[open] summary{margin-bottom:10px}
+.lab .flipControl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px;color:#cee3f9;margin-top:10px}
+.flipControl button{background:#224b6e;border:1px solid #577899;border-radius:6px;color:#eff8ff;padding:7px 10px;font-size:13px}.flipControl button:disabled{opacity:.65}
+.sampler{margin-top:13px;padding:23px 25px}.sampler h2{font-size:23px;letter-spacing:-.035em;line-height:1.2}.sampler p{margin-top:8px;font-size:14px;color:var(--slate)}.sampler .label{margin-bottom:4px}.sampler .outputLine{padding-top:5px;display:flex;gap:15px;align-items:center;flex-wrap:wrap}.power{background:#e9f1fb;padding:16px 18px;margin-top:14px;display:grid;gap:14px;grid-template-columns:1fr 1fr;border-radius:8px}
+.power .label{display:block}.power input{width:100%;min-height:26px;accent-color:#0d61c1}.power .action{display:flex;justify-content:space-between;gap:8px;align-items:center}.power .action button{font-size:13px;background:transparent;color:#075dbc;text-decoration:underline}.power .action output{font:600 14px var(--mono)}
+.power .big{font:600 clamp(19px,2.1vw,22px) var(--mono);letter-spacing:-.025em}.power p{margin-top:4px;font-size:13px}.digits4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}.sample{border-radius:8px;border:1px solid #d2e1ef;padding:14px;background:#f5f8fb}.sample small{font-size:12px;display:block}.sample b{font-size:15px}.sample.match{background:#fff2d7;border-color:#f0c36a}.sample .digit{margin-top:6px}.sample .label{color:#244566}.outputLine b{font-size:21px;letter-spacing:.12em}.sampler .outputLine strong{font-size:14px}.sampler details{border:0;border-top:1px solid var(--rule);border-radius:0;margin-top:15px}.sampler summary{padding:13px 0 0;font-size:16px;gap:8px}
+@media(max-width:720px){.sampler{padding:17px 14px}.power{grid-template-columns:1fr;padding:12px}.sample{padding:8px}.sample b{font-size:13px}.sampler p{font-size:13px}.sampler .outputLine{gap:8px}.digits4{gap:5px}.sampler h2{font-size:21px}}
+@media(max-width:540px){.digits4{grid-template-columns:1fr 1fr}.sample{padding:10px}.power .big{font-size:17px}.sampler summary{font-size:15px}}
+.lab details p{max-width:56rem}
+header a{color:#0755a9;text-transform:none;letter-spacing:0;text-decoration:underline;text-underline-offset:4px;font-size:13px}
+@media(max-width:410px){header a{font-size:11px}header .right{gap:7px}}
+header,header .right,footer{flex-wrap:wrap}
+main a{color:var(--atlas-accent,#284cad);text-underline-offset:3px}
+#sky-proof{overflow-wrap:anywhere}
+#sky-proof p{max-width:51rem}
+.sky-links{display:flex;gap:8px 22px;flex-wrap:wrap;margin-top:15px;font-size:15px;font-weight:600}
+#sky-proof code{font-family:var(--mono);font-size:.95em}
+@media(max-width:420px){header span{gap:5px}header .right a{font-size:12px}}
+</style></head>
+<body>
+<div class="sf-band"><div class="sf-top" role="banner"><a class="sf-brand" href="../../"><img src="../../assets/logo-encapsulatorp-96.png" alt="" width="27" height="27">EncapsulatorP</a><nav class="is-standalone-nav" aria-label="Site navigation"><a href="../../">Home</a><a href="../../treasures/">Treasures</a><a href="../../interactive/">Interactive</a><a href="../../proofs/">Proofs</a><a href="../../atlas/README.html">Atlas</a><a href="../../map/">Map</a><a href="../../evidence/">Evidence</a></nav></div></div>
+<main>
+<header><span><svg viewBox="0 0 32 28" aria-hidden="true"><path d="M2 12 30 2 17 26 13 15Z" fill="#0962bf"/><path d="m13 15 17-13-13 24Z" fill="#ff9526"/></svg>Five gates</span><span class="right"><a href="#lab">Collatz</a> <a href="#sampler">Zero derivatives</a> <a href="#sky-proof">Lean</a></span></header>
+<div class="intro"><div><h1>Zetheon’s <em>helicopter</em></h1><p>Choose your colours, test for age seven and pick a Collatz flight below.</p></div>
+<form id="form" class="entry" novalidate><label class="label" for="prime">Prime <span class="long">· 11 to 1,000,000</span></label><div class="input"><input id="prime" inputmode="numeric" autocomplete="off" maxlength="10" value="751"><button>Load</button></div><div role="alert" id="error"></div></form></div>
+<div class="examples" id="presets">
+<div class="pair"><small>Same first read</small><button data-p="751">751</button><button data-p="36451">36451</button></div>
+<div class="pair"><small>Same first two</small><button data-p="34981">34981</button><button data-p="15031">15031</button></div>
+<div class="pair"><small>Same first five</small><button data-p="26161">26161</button><button data-p="54091">54091</button></div>
+<div id="paintbar" class="livery" role="group" aria-label="Choose your helicopter colour"><strong>Paint</strong><label class="bespoke" id="customWrap" title="Custom colour">
+<svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="#132e48" stroke-width="1.4" stroke-linejoin="round"><path d="m9 4 3 3-6 6-4 1 1-4z" fill="white"/><path d="m7.5 2.5 6 6m-4-4L13 1l2 2-3 3" fill="#132e48"/></svg>
+<input type="color" id="picker" aria-label="Custom helicopter colour" value="#fa7c18"></label><span class="sr" id="paintName" aria-live="polite"></span></div>
+</div>
+<section class="station" aria-label="Two readings in one lane">
+<div class="sky" aria-hidden="true">
+<svg class="air" viewBox="0 0 1120 330" preserveAspectRatio="none">
+<defs>
+<linearGradient id="ridge" x2="0" y2="1"><stop stop-color="#6ea6cb"/><stop offset="1" stop-color="#aacbdd"/></linearGradient>
+<pattern id="light" width="52" height="16" patternUnits="userSpaceOnUse"><rect width="20" height="3" y="13" fill="#ffce71" rx="1"/></pattern>
+<pattern id="windows" width="24" height="15" patternUnits="userSpaceOnUse"><path fill="#7299b6" d="M1 3h19v7H1z"/></pattern>
+<g id="cloud" fill="white"><path d="M0 21q0-11 19-11Q21-3 46 3q15-8 31 6 18 0 17 9 17 1 16 6H1Z"/></g>
+<g id="tree"><path fill="#48749c" d="M0 0l8-30 8 30Z"/><path fill="#345b83" d="M8 0v-30l8 30Z"/></g>
+<g id="pad"><ellipse rx="102" ry="15" fill="#57718c"/><ellipse rx="94" ry="12" fill="none" stroke="#ffcd61" stroke-width="3"/><path d="M-29-7  -39 7M30-7 20 7M-34 0 25 0" fill="none" stroke="#fff" stroke-width="8"/></g>
+</defs>
+<g opacity=".7"><use href="#cloud" transform="translate(127 71) scale(1.25)"/><use href="#cloud" transform="translate(870 48) scale(1.65)"/><use href="#cloud" transform="translate(490 142)"/><use href="#cloud" transform="translate(14 155) scale(1.7)"/></g>
+<g id="sun"><circle cx="708" cy="74" r="37" fill="#fff1c7"/><circle cx="708" cy="74" r="49" fill="none" stroke="#fff6d0" stroke-opacity=".3" stroke-width="6"/></g>
+<path fill="#91b9d9" d="M0 160 105 114 173 168 277 139 382 186 490 130 542 175 690 143 803 191 952 123 1120 155V255H0Z"/>
+<path fill="url(#ridge)" d="M0 147 61 176 119 168 245 203 423 169 515 191 601 173 726 157 880 188 1040 156 1120 173V246H0Z"/>
+<path fill="#6e99bc" d="M0 190Q82 163 170 207L437 195 604 215 813 175 928 191Q1061 203 1120 175V242H0Z"/>
+<g transform="translate(29 218)"><use href="#tree"/><use href="#tree" x="23"/><use href="#tree" x="310"/><use href="#tree" x="740"/><use href="#tree" x="1042"/><use href="#tree" x="1018"/></g>
+<path fill="#88afcb" d="M0 215H1120V245H0Z"/>
+<g transform="translate(357 178)"><path fill="#dce9ee" d="M0 40V11L68-8 136 11V40Z"/><path d="m-4 11 72-20 72 20" fill="none" stroke="#345273" stroke-width="4"/><path d="M12 40V14H124V40" fill="#6084a2"/><path fill="url(#windows)" d="M15 16H120V30H15Z"/><text x="68" y="9" text-anchor="middle" font-size="12" fill="#1a3c5e" font-family="monospace" font-weight="bold">Z • 210</text></g>
+<path fill="#d6e3eb" d="M503 218V186H750V218Z"/><path fill="url(#windows)" d="M510 193H743V213H510Z"/><path stroke="#365677" stroke-width="5" d="M499 186H755"/>
+<g transform="translate(624 121)"><path d="M-14 97V33H14V97Z" fill="#e3edf3"/><path d="M2 97V33H14V97Z" fill="#89afc9"/><path d="M-19 39 -34 14H34L19 39Z" fill="#244566"/><path d="M-23 28 -29 17H29L23 28Z" fill="#94d1ed"/><path stroke="#244566" stroke-width="3" d="M-12 15 -9 30M12 15 9 30M0 15V30M0 12V-5"/><path d="M-29 15V10H29V15Z" fill="#e8f0f6"/><circle cy="-6" r="3.4" fill="#ff6324"/></g>
+<path stroke="#2e4a6a" stroke-width="3" d="M963 216V166"/><g class="wind"><path fill="#fb6b26" d="M963 162l-61 10v8l61 1Z"/><path fill="#fff5e8" d="m951 164-14 2v14h14ZM924 168l-12 2v10h12Z"/></g>
+<path d="M0 220H1120V330H0Z" fill="#183553"/><path d="M0 223H1120V298H0Z" fill="#35546e"/><path d="M0 223H1120V231H0Z" fill="#7596ad"/><rect y="229" width="1120" height="13" fill="url(#light)"/>
+<path stroke="#d8e6ed" stroke-opacity=".58" stroke-dasharray="34 30" stroke-width="4" d="M0 264H1120"/>
+<path stroke="#93aec7" d="M0 288H1120"/><use href="#pad" x="224" y="264"/><use href="#pad" x="896" y="264"/>
+<path d="M224 206 C340 -30 780 -30 896 206" fill="none" stroke="#355f83" stroke-dasharray="5 7" stroke-width="2.2" opacity=".74"/>
+<path d="M541 29H581" stroke="#355f83" stroke-width="2.6"/><path d="M574 24 581 29 574 34" fill="none" stroke="#355f83" stroke-width="2.6"/>
+<text x="560" y="51" text-anchor="middle" font-family="monospace" font-weight="bold" font-size="15" fill="#24476a">+ 210</text>
+</svg>
+<div class="hud"><span id="lane"></span><span id="status"></span></div><div class="shadow" id="shadow"></div>
+<div id="chopper"><svg id="heli" viewBox="0 0 252 138">
+<defs><linearGradient id="paint" x1="0" y1="0" x2=".28" y2="1"><stop id="sunny" stop-color="#ffbf39"/><stop offset=".55" id="enamel" stop-color="#fa7c18"/><stop offset="1" id="shade" stop-color="#d64310"/></linearGradient><linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#15395d"/><stop offset=".7" stop-color="#386d94"/><stop offset="1" stop-color="#83bfd6"/></linearGradient></defs>
+<g stroke="#112f49" stroke-linejoin="round" stroke-linecap="round">
+<path d="M126 109 119 130M187 109 193 130M98 130H201Q213 130 220 123" fill="none" stroke-width="5"/><path d="M126 104H192V115H131Z" fill="#21384c" stroke-width="3"/>
+<path fill="#234361" stroke-width="2" d="M137 19H143V44H137Z"/><ellipse cx="140" cy="18" rx="106" ry="8" fill="#ffffff50" stroke="#183951" stroke-opacity=".2"/>
+<g class="rotor"><path d="M36 18H245" stroke-width="4"/><path d="M36 18H52M229 18H245" stroke="#ffd84c" stroke-width="4"/></g><ellipse cx="140" cy="17" rx="10" ry="5" fill="#203851" stroke-width="3"/>
+<rect x="102" y="33" width="66" height="24" rx="10" id="engine" fill="#e96513" stroke-width="3"/><path d="M115 38H129M115 43H129" stroke-width="3"/>
+<path d="M116 65 36 55 22 32H10L17 68 112 88Z" fill="url(#paint)" stroke-width="3"/>
+<path stroke="#fdf4d9" stroke-width="5" d="M45 63 100 74"/>
+<path d="M103 57Q121 40 163 44C192 44 220 63 226 83Q235 111 191 114H133Q102 111 94 89L91 76Q91 68 103 57Z" fill="url(#paint)" stroke-width="3.5"/>
+<path d="M98 88Q113 105 161 102H207Q218 102 226 96" fill="none" stroke-width="5" stroke="#ffefc1"/>
+<path d="M163 52 163 85Q164 91 173 91H219Q221 81 212 71 197 53 163 52Z" stroke-width="3" fill="url(#glass)"/>
+<path d="M152 53V86H115L111 75Q111 58 123 55Z" stroke-width="3" fill="url(#glass)"/>
+<path d="M196 64 206 85H219L216 78Q204 63 196 64Z" stroke="none" fill="#a0d5ec" opacity=".7"/>
+<path d="M161 89Q169 75 185 81L190 90" fill="#e9ad37" stroke-width="2"/><circle cx="176" cy="72" r="11" stroke-width="2" fill="#ffce5b"/><path d="M175 68Q191 67 189 73T175 77Z" fill="#092645" stroke-width="1"/>
+<path d="M196 60 203 90M121 93H129" stroke-width="3"/><circle cx="219" cy="99" r="4" fill="#ffe598" stroke-width="1.6"/>
+<g class="tail"><path d="M5 54H39M22 37V71" stroke-width="4"/><path d="M5 54H10M34 54H39M22 37V42M22 66V71" stroke="#fff" stroke-width="3"/></g><circle cx="22" cy="54" r="4" id="tailCap" fill="#ffa235" stroke-width="2"/>
+</g><text x="131" y="79" fill="#edfaff" font-family="monospace" font-size="22" font-weight="bold" text-anchor="middle">Z</text></svg></div>
+<div class="pad" id="p1"></div><div class="pad" id="p2"></div>
+</div>
+<div class="controls">
+<div class="meter"><div class="dial"><div class="label">Read A</div><strong id="a">10</strong></div><div class="dial" id="bdial"><div class="label">Read B</div><strong id="b">?</strong></div></div>
+<div class="readout" aria-live="polite"><h2 id="verdict"></h2><p id="why"></p></div>
+<button id="fly" class="fly">Fly +210 →</button></div>
+<div class="footnote"><b>Age seven</b> requires an active lane, A equal to 2 or 10, and B² ≡ (A + 1)² modulo 19. The second landing pad can be composite.</div>
+</section>
+<section class="extras">
+<details id="more"><summary>Six stops or a three-read shortcut?</summary><div class="inside">
+<p id="match"></p><div id="fullGrid">
+<div style="display:flex;gap:5px;margin-top:12px" id="modes"><button class="next" data-mode="six" aria-pressed="true">Consecutive</button><button class="next" data-mode="three" aria-pressed="false">Adaptive</button><button class="next" data-mode="two" aria-pressed="false">Age only</button></div>
+<div class="stops" id="strip"></div>
+<p id="legend"></p>
+<p class="legend">Worst-case reads using consecutive stops</p><div class="mini"><div><b>2</b> Detect age seven</div><div><b>3</b> Split age seven by ×79</div><div><b>4</b> Identify the exact age</div><div><b>6</b> Recover both residues</div></div>
+<p style="margin-top:10px">Each stop adds 210. The shortcut can skip stops. Try 26161 and 54091, which agree for the first five consecutive readings.</p>
+</div></div></details>
+<details><summary>How does one sensor do it?</summary><div class="inside"><p><strong>The five gates.</strong> Start with <a href="../four-gate/">the four-gate test</a> and add a fifth choice, m = 5. For n = p<sup>e</sup>, a gate m succeeds if 4/n = 1/(mn) + 1/b + 1/c with positive integers b, c. Try m from 1 to 5. Age is the first positive exponent e with any success. ∞ means all powers miss.</p>
+<p><strong>The lane.</strong> The remainder p mod 210 stays fixed. Only 1, 79, 109, 121, 151 and 169 can have age seven.</p>
+<p><strong>The sensor.</strong> H(n) = sign(n) × n mod 19. The sign depends on n mod 11. Use +1 for 1, 3, 4, 5 or 9, zero for 0 and −1 otherwise.</p>
+<p>Age seven in an active lane requires a positive sign and p mod 19 equal to 2 or 10. A = H(p) hides the sign. Since 210 = 11 × 19 + 1, moving one stop adds one in both hidden coordinates.</p>
+<p>If the sign was positive, the next sign cannot be zero, so B = H(p + 210) has B² ≡ (A + 1)². If it was negative, B² is either 0 or (1 − A)². Neither equals (A + 1)² for A = 2 or 10 modulo 19.</p>
+<p><strong>Try 751 and 36451.</strong> Both sit in lane 121 and read 10 at takeoff. The landing reading separates them. Only the starting number must be prime.</p>
+</div></details></section>
+<section class="station lab" id="lab" aria-labelledby="labHeading">
+<div class="night">
+<div class="deck"><h2 id="labHeading">Same sensor, different flights</h2>
+<div class="selector" id="depth" role="group" aria-label="Collatz flight length"><span class="label">Steps k</span></div></div>
+<p>Move by 43,890 = 210 × 11 × 19. Every reading on the original route stays the same. The next Collatz choice can change. Pick a bit on either tape to inspect the step.</p>
+<div class="keys"><span><i class="odd"></i>1 &nbsp;Odd → (3n + 1)/2</span><span><i class="even"></i>0 &nbsp;Even → n/2</span><span>Read left to right</span></div>
+<div class="tapes">
+<div class="tapeCard"><div class="tapeLabel"><div><div id="baseLabel" class="label">Original prime</div><div class="tapeTitle" id="baseN"></div></div><small id="baseEnd"></small></div>
+<div class="tape" id="baseTape" role="group" aria-label="Original seed parity tape"></div><div class="machine" id="baseStep"></div></div>
+<div class="tapeCard"><div class="tapeLabel"><div><div id="seedLabel" class="label"></div><div class="tapeTitle" id="seedN"></div></div><small id="seedEnd"></small></div>
+<div class="tape" id="seedTape" role="group" aria-label="Shifted seed parity tape"></div><div class="machine" id="seedStep"></div></div>
+</div>
+<p class="summary" id="summary" aria-live="polite"></p><div class="flipControl"><button id="flip">Flip the selected bit</button><span id="flipInfo"></span></div>
+<details class="probe" id="probe"><summary>How can the sensor read a Collatz bit?</summary>
+<p>Grant the sensor one extra operation. It can now measure the output of one Collatz step T. At the selected step, let x = n mod 209. Since 2 × 105 ≡ 1 mod 209, the even and odd hypotheses give H(105x) and H(105(3x + 1)).</p>
+<p>When those readings tie, add 210 before applying T. This preserves parity and replaces x by x + 1 modulo 209. All 11 ties among the 209 residues break on that detour.</p>
+<div class="tapes"><div class="probeCard" id="baseProbe"></div><div class="probeCard" id="seedProbe"></div></div>
+<p>After decoding the bit, update x along the original flight. The detour only changes the observation. This probe measures the outcome of T, so it cannot predict a bit from the old lane readings alone.</p>
+<button id="tryTie" class="compare mobileAction">Try a tie at prime 109</button>
+</details>
+
+<div class="controls2"><div class="actions">
+<label for="index">j</label><input id="index" type="number" min="0" max="4095" inputmode="numeric" value="1" aria-label="Offset j from 0 to 4095">
+<button class="smallstep" id="prev" aria-label="Subtract one from j">−1</button><button class="smallstep" id="next" aria-label="Add one to j">+1</button>
+<button id="period"></button><button class="nextPrime" id="primeSeek">Find prime on this tape</button>
+</div>
+<button class="compare" id="reset">Replay 751 and 44,641</button></div>
+<div id="notice" class="statusLine" role="status"></div>
+<p style="font-size:12px;margin-top:7px">Seed = p + 43,890j. Prime search starts at the selected residue and scans through j = 4,095. It can reuse the original prime.</p>
+</div>
+<div class="band">
+<div class="deck"><h3>Choose a Collatz tape</h3><span class="badge" id="count"></span></div>
+<p id="explain"></p><p><button id="cover" style="font-size:14px;color:#075dbc;text-decoration:underline;text-underline-offset:3px;padding:0">Try all 32 tapes at 751</button> · Each has a prime below 12 million. Pick a column and use “Find prime on this tape”.</p>
+<div class="choices" id="choices" role="group" aria-label="Select an odd-leading parity word"></div>
+<p id="shiftExplanation"></p>
+<div class="ledger">
+<div><div class="label">One period later</div><p class="eq" id="jumpEq"></p><p id="jumpInfo"></p></div>
+<div><div class="label">Newton prediction</div><p class="eq" id="newtonEq"></p><p id="equality"></p></div>
+</div>
+<details id="newton"><summary>Open the Newton difference table</summary>
+<p>Write F(j) for the value after k steps from p + 43,890j. The first q seeds supply the band. For each r from 0 to q − 1, store A(r) = F(r) and B(r) = 21,945 × 3<sup>a(r)</sup>, with a(r) the number of odd steps.</p>
+<p>A jump of q adds 21,945 × 2<sup>k</sup> to the input. The first k parities stay fixed because each step halves this difference and each odd step also triples it. The final difference is exactly B(r).</p>
+<p>Write j = tq + r. Form forward differences of the two columns, with ΔA(r) = A(r+1) − A(r). The first entry in each successive difference row supplies one coefficient. Evaluate the two Newton polynomials only at r in the band.</p>
+<div class="math">F(j) = ∑<sub>i = 0…r</sub> C(r,i) [Δ<sup>i</sup>A(0) + t Δ<sup>i</sup>B(0)]</div>
+<p id="newtonEval"></p>
+<div class="scroll" tabindex="0" aria-label="Newton coefficients"><table><thead><tr><th>i</th><th>Δⁱ A(0)</th><th>Δⁱ B(0)</th><th>C(r,i)</th></tr></thead><tbody id="coeffs"></tbody></table></div>
+<p>The parity tape is a Turing-inspired record of the decisions, read in time order. Each row here covers a finite flight. It gives no guarantee about eventual arrival at 1.</p>
+</details>
+</div>
+</section>
+<section class="station sampler" id="sampler" aria-labelledby="sampleHeading">
+<div class="deck"><div><div class="label">Fixed experiment · Lane 121</div><h2 id="sampleHeading">Four bits on zero derivatives</h2></div><span class="badge">One sample at s = 4</span></div>
+<p>Start with Z<sub>121</sub>(4), the sum of 1/p⁴ over all primes in lane 121. Can a single measurement tell which of its first four positions are prime? Drag the noise slider to test the decoder. The helicopter above can stay on any lane.</p>
+<div class="power"><div><div class="label">Sample with added error</div><output id="inputSample" class="big"></output><p>Reference 9.91812 × 10⁻¹¹, certified to within 1.5 × 10⁻¹⁶.</p></div>
+<div><div class="action"><label for="noise" class="label">Add noise</label><output id="noiseOut" for="noise"></output><button id="zero">Reset</button></div>
+<input type="range" min="-25" max="25" step="1" id="noise" value="0"><p id="cert"></p></div></div>
+<p>At each n, multiply the remaining sample by n⁴. At 0.97 or above, output 1 and subtract 1/n⁴ from the sample. Otherwise output 0 and keep the remainder.</p>
+<div class="digits4" id="digits"></div>
+<div class="outputLine" aria-live="polite"><b id="bits"></b><strong id="bitMsg"></strong></div>
+<details><summary>Why does this threshold work?</summary>
+<p>Even if every later position held a 1, its total scaled contribution at n is bounded by (n/(n + 210))⁴ + n⁴/(630(n + 210)³). The first term counts the next slot. The second bounds the rest by integrating the decreasing function.</p>
+<p>All these bounds grow with n. At n = 751 the scaled tail is below 0.942. The largest allowed scaled error is less than 0.003181. A zero therefore scores below 0.946, and a one scores above 0.996. Subtracting correct bits preserves the original absolute error.</p>
+<p>The error is measured against the exact sum. The certified reference error plus the magnitude of the slider correction must stay within 10⁻¹⁴ for this guarantee. Going outside can still produce the right bits. We obtain the reference interval by summing the first 100 slots and allowing a tail from 0 to 1/(630 × 20,911³). A longer prefix needs a fresh bound.</p>
+</details>
+</section>
+<section class="station sampler" id="sky-proof" aria-labelledby="sky-proof-title">
+<div class="label">Lean 4.19 · ZetheonSky.lean</div>
+<h2 id="sky-proof-title">What the flight proves</h2>
+<p><strong>One sample.</strong> In lane 121, <code>Jet.real_four</code> recovers the prime indicators for 121, 331, 541 and 751. It needs a sample of the sum at s = 4 with total absolute error at most 10⁻¹⁴, including the error in the reference value.</p>
+<p><strong>All 32 tapes.</strong> For each six-step tape starting with an odd step, <code>Sky.thirty_two</code> gives a prime below 12 million with age seven and the same sensor readings as 751. This finite result is unconditional.</p>
+<p><strong>Longer flights.</strong> For a starting prime above 19, <code>NewtonBand.prime_steer</code> gives arbitrarily large prime witnesses for any chosen finite suffix. This step assumes <code>PrimeSupply</code>, the existence of arbitrarily large primes in every reduced arithmetic progression.</p>
+<nav class="sky-links" aria-label="Flight proofs and related experiments">
+<a href="../treasure-verification.json">Verification record</a>
+<a href="ZetheonSky.lean">Lean source</a>
+<a href="PrimeTapes.csv" download>32 prime witnesses (CSV)</a>
+<a href="../../treasures/#result-zetheon-sky">Zetheon in Treasures</a>
+<a href="../four-gate/">Four-gate calculator</a>
+</nav>
+</section>
+<footer><span>EncapsulatorP · Zolton + ChatGPT</span><span>Five gates · 31 December 2026</span></footer></main>
+<style>
+#modes button{background:#e8eff6;color:var(--navy);padding:8px 10px;font-size:13px}#modes button[aria-pressed=true]{background:var(--navy);color:white}
+@media(max-width:390px){#modes button{font-size:12px;padding:8px 6px}}
+</style>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),active=[1,79,109,121,151,169],qr=[1,3,4,5,9],red=matchMedia('(prefers-reduced-motion: reduce)');
+function H(i,j=i){return (j%19*(qr.includes(i%11)?1:i%11===0?0:18))%19}
+function isPrime(n){if(!Number.isInteger(n)||n<2)return false;for(let k=2;k*k<=n;k++)if(n%k===0)return false;return true}
+function accept(r,a,b){return active.includes(r)&&[2,10].includes(a)&&(b*b)%19===((a+1)**2)%19}
+const coords=[];for(let i=1;i<11;i++)for(let j=1;j<19;j++)coords.push([i,j]);
+function scan(p,steps){let list=coords;return steps.map(k=>{const value=H(p+210*k);list=list.filter(([i,j])=>H(i+k,j+k)===value);return {k,value,list}})}
+function age(r,i,j){
+ const a=active.includes(r)?qr.includes(i)?Infinity:[2,6].includes(i)?3:1:1;
+ const b=[2,10].includes(j)?7:[3,13].includes(j)?5:[8,12].includes(j)?3:[0,14,15,18].includes(j)?1:Infinity;
+ return Math.min(a,b)
+}
+let p=751,atB=false,frame=0,mode='six';
+function drawMore(){
+ const small=p===11||p===19;$('fullGrid').hidden=small;
+ $('match').textContent=small?'This prime is a divisor of 11 × 19. The 180-pair grid excludes it. Its lane already rules out age seven.':'The grid starts with 180 nonzero pairs modulo 11 and 19. Each tile shows the offset in stops, the sensor reading and the number of pairs left.';
+ if(small)return;
+ const first=H(p),d=[1,2,17,18].includes(first)?3:1,steps=mode==='six'?[0,1,2,3,4,5]:mode==='three'?[0,d,2*d]:[0,4],rec=scan(p,steps),last=rec[rec.length-1],single=rec.findIndex(o=>o.list.length===1);
+ $('strip').style.gridTemplateColumns='repeat('+steps.length+',1fr)';
+ $('strip').innerHTML=rec.map(({k,value,list},i)=>'<div class="stop '+(i===single?'first':'')+'"><span>+'+k+'</span><b>'+value+'</b><small>'+list.length+' left</small></div>').join('');
+ let pair=last.list[0],a=age(p%210,...pair),answer=a===Infinity?'∞':a;
+ let intro=mode==='three'?'Use stride 3 if A is 1, 2, 17 or 18. Otherwise use stride 1. Here the stride is '+d+'. ':mode==='two'?'Read at offsets 0 and 4. All remaining pairs agree on the age. ':'Gold marks the first unique pair. ';
+ let result=last.list.length===1?'Recovered pair ('+pair[0]+', '+pair[1]+') after '+(single+1)+' reads. ':'';
+ $('legend').textContent=intro+result+'Age '+answer+'.'+(a===7&&mode!=='two'?' Multiplying by 79 '+(pair[0]===1?'still misses all five gates.':'hits gate three.'):'');
+ document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode))
+}
+function place(t,tilt=0){
+ const lift=Math.sin(Math.PI*t);
+ $('chopper').style.left=$('shadow').style.left=(20+60*t)+'%';
+ $('chopper').style.top=(80-29*lift)+'%';
+ $('shadow').style.opacity=1-.78*lift;
+ $('heli').style.transform='rotate('+tilt+'deg)'
+}
+function render(){
+ const r=p%210,a=H(p),b=H(p+210),yes=accept(r,a,b),ok=active.includes(r);
+ $('lane').textContent='LANE '+r+' · '+(ok?'ACTIVE':'INACTIVE');$('status').textContent=atB?'LANDED':'READY';
+ $('p1').textContent='p = '+p;$('p2').textContent='p + 210 = '+(p+210);
+ $('a').textContent=a;$('b').textContent=atB?b:'?';$('bdial').classList.toggle('highlight',atB);
+ $('fly').disabled=false;$('fly').textContent=atB?'← Return':'Fly +210 →';
+ $('verdict').textContent=atB?(yes?'Age seven confirmed':'Age seven ruled out'):'First reading taken';
+ $('why').textContent=atB?
+ (!ok?'Lane '+r+' is outside the six active lanes.':![2,10].includes(a)?'The first read was '+a+'. Only 2 or 10 can qualify.':
+ 'B² gives '+(b*b%19)+'. (A + 1)² gives '+((a+1)**2%19)+' modulo 19. '+(yes?'They match.':'They differ.')):
+ (ok&&[2,10].includes(a)?'Lane '+r+' and A = '+a+' qualify. Fly to '+(p+210)+' to check the hidden sign.':!ok?'This lane already rules out age seven. Fly to inspect the second read.':'A = '+a+' already rules out age seven. Fly to inspect the second read.');
+ document.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.p===p));place(+atB);drawMore();drawLab()
+}
+function fly(){
+ if(frame)return;
+ $('fly').disabled=true;$('status').textContent='IN FLIGHT';$('verdict').textContent=atB?'Returning to the first pad':'Reading the next pad';$('why').textContent='The same sensor stays in lane '+p%210+'.';
+ const start=performance.now();
+ function advance(time){
+ const u=red.matches?1:Math.min(1,Math.max(0,(time-start)/1550)),s=(1-Math.cos(Math.PI*u))/2;
+ place(atB?1-s:s,(atB?-1:1)*Math.sin(Math.PI*u)*6);
+ if(u<1)frame=requestAnimationFrame(advance);else{frame=0;atB=!atB;render();$('fly').focus({preventScroll:true})}
+ }
+ frame=requestAnimationFrame(advance)
+}
+function load(n){
+ if(n<11||n>1000000||!isPrime(n)){$('error').textContent='Use a prime from 11 to 1,000,000.';return}
+ cancelAnimationFrame(frame);frame=0;atB=false;p=n;j=1;$('prime').value=p;$('error').textContent='';render()
+}
+$('fly').onclick=fly;
+$('form').onsubmit=e=>{e.preventDefault();const s=$('prime').value.trim();load(/^\d+$/.test(s)?Number(s):0)};
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>load(+b.dataset.p));
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;drawMore()});
+const sky=document.querySelector('.sky');
+function sunSize(){
+ const ratio=sky.clientWidth*330/(sky.clientHeight*1120);
+ $('sun').setAttribute('transform','translate(708 74) scale('+1/Math.sqrt(ratio)+' '+Math.sqrt(ratio)+') translate(-708 -74)')
+}
+// Colour is an independent choice. It never changes the sensor.
+const paints=[['Tangerine','#fa7c18'],['Cobalt','#166cec'],['Pearl','#e7f3ff'],['Orchid','#ad58ee'],['Cherry','#e63258']];
+const storageKey='zetheon.sky.colour.v1';
+for(const [name,hex] of paints){
+ const el=document.createElement('button'); el.className='paintchip'; el.title=name; el.setAttribute('aria-label',name+' helicopter');
+ el.dataset.hex=hex;el.style.setProperty('--chip',hex);el.onclick=()=>paint(hex,true);
+ $('paintbar').insertBefore(el,$('customWrap'));
+}
+function paint(hex,persist=false){
+ if(!/^#[0-9a-f]{6}$/i.test(hex))hex=paints[0][1];
+ hex=hex.toLowerCase();
+ const rgb=hex.slice(1).match(/../g).map(v=>parseInt(v,16));
+ const blend=(v,t)=>'rgb('+rgb.map(a=>Math.round(a+(v-a)*t)).join(',')+')';
+ const stops=[$('sunny'),$('enamel'),$('shade')];
+ [blend(255,.41),hex,blend(0,.34)].forEach((v,i)=>stops[i].setAttribute('stop-color',v));
+ $('engine').setAttribute('fill',blend(0,.13));
+ $('tailCap').setAttribute('fill',blend(255,.26));
+ $('picker').value=hex;
+ document.querySelectorAll('.paintchip').forEach(el=>el.setAttribute('aria-pressed',el.dataset.hex===hex));
+ const match=paints.find(([,v])=>v===hex);
+ $('customWrap').classList.toggle('selected',!match);
+ $('paintName').textContent='Helicopter colour '+(match?match[0]:hex);
+ if(persist){try{localStorage.setItem(storageKey,hex)}catch(e){/* Guest contexts may disable storage. */}}
+}
+$('picker').oninput=$('picker').onchange=e=>paint(e.target.value,true);
+let savedColour;try{savedColour=localStorage.getItem(storageKey)}catch(e){}
+paint(savedColour||paints[0][1]);
+
+// Each of the q records stores one affine branch at the selected depth.
+const GAP=43890,MAXJ=4095;
+let k=4,j=1,cursor=1,bandData;
+const fmt=n=>n.toLocaleString('en-US');
+function flight(n,k){
+ let order=[],nodes=[n],a=0;
+ for(let s=0;s<k;s++){
+  const odd=n%2;
+  order.push(odd); a+=odd;
+  n=odd?(3*n+1)/2:n/2;nodes.push(n);
+ }
+ return {nodes,order,a,end:n,word:order.join('')};
+}
+function diffs(arr){
+ let row=arr.map(x=>BigInt(x)),out=[];
+ while(row.length){out.push(row[0]);row=row.slice(1).map((v,i)=>v-row[i])}
+ return out;
+}
+function makeBand(base,steps){
+ const q=2**(steps-1);
+ const flights=Array.from({length:q},(_,r)=>flight(base+GAP*r,steps));
+ const A=diffs(flights.map(v=>v.end)), B=diffs(flights.map(v=>21945*3**v.a));
+ return {q,flights,A,B,base,steps};
+}
+function predict(D,index){
+ const r=index%D.q,t=Math.floor(index/D.q);
+ let C=[1n],y=0n,delta=0n;
+ for(let i=0;i<D.q;i++){
+  if(i)C[i]=i>r?0n:C[i-1]*BigInt(r-i+1)/BigInt(i);
+  y+=C[i]*D.A[i];delta+=C[i]*D.B[i];
+ }
+ return {r,t,C,y,delta,value:y+BigInt(t)*delta}
+}
+function digit(d){return '<span class="digit '+(d?'odd':'even')+'">'+d+'</span>'}
+for(let s=1;s<=6;s++){
+ const btn=document.createElement('button');btn.textContent=s;btn.dataset.k=s;
+ btn.onclick=()=>{k=s;cursor=Math.min(cursor,k-1);drawLab()};
+ $('depth').append(btn);
+}
+function showTape(id,f,other){
+ $(id+'N').textContent=fmt(f.nodes[0]);
+ $(id+'End').textContent='After '+k+' → '+fmt(f.end);
+ const target=$(id+'Tape');target.style.setProperty('--steps',k);
+ if(target.children.length!==k){
+  target.replaceChildren();
+  for(let i=0;i<k;i++){
+   const b=document.createElement('button');
+   b.onclick=()=>{cursor=i;drawLab()};target.append(b);
+  }
+ }
+ f.order.forEach((d,i)=>{
+  const b=target.children[i];
+  b.textContent=d;b.className='digit '+(d?'odd':'even')+(i===cursor?' on':'')+(other.order[i]!==d?' diff':'');
+  b.setAttribute('aria-label','Step '+(i+1)+', '+(d?'odd':'even'));
+  b.setAttribute('aria-pressed',i===cursor)
+ });
+ $(id+'Step').innerHTML='<span>Step '+(cursor+1)+'</span><b>'+fmt(f.nodes[cursor])+'</b><span>'+(f.order[cursor]?'odd':'even')+' →</span><b>'+fmt(f.nodes[cursor+1])+'</b>';
+}
+function drawLab(msg=''){
+ if(!bandData||bandData.base!==p||bandData.steps!==k){
+  bandData=makeBand(p,k);
+  const grid=$('choices'),q=bandData.q;
+  grid.replaceChildren();grid.style.setProperty('--cols',Math.min(32,q));grid.style.setProperty('--mid',Math.min(16,q));grid.style.setProperty('--narrow',Math.min(8,q));
+  bandData.flights.forEach((v,r)=>{
+   const btn=document.createElement('button');btn.className='tile';btn.dataset.r=r;
+   btn.innerHTML='<b>'+r+'</b>'+v.order.map(digit).join('');
+   btn.title='r = '+r+' · '+v.word;
+   btn.setAttribute('aria-label','Offset '+r+', tape '+v.order.join(' '));
+   btn.onclick=()=>selectOffset(r);grid.append(btn)
+  });
+ }
+ const D=bandData,q=D.q,base=D.flights[0],seed=p+GAP*j,current=flight(seed,k),z=predict(D,j),r=z.r,t=z.t;
+ const prime=isPrime(seed),split=base.order.findIndex((d,i)=>d!==current.order[i]);
+ $('seedLabel').textContent='j = '+fmt(j)+' · '+(prime?'Prime':'Composite');
+ $('index').value=j;$('period').textContent='+q ('+q+')';$('prev').disabled=!j;
+ $('next').disabled=j>=MAXJ;$('period').disabled=j+q>MAXJ;
+ $('notice').textContent=msg;
+ document.querySelectorAll('[data-k]').forEach(btn=>btn.setAttribute('aria-pressed',+btn.dataset.k===k));
+ document.querySelectorAll('[data-r]').forEach(btn=>btn.setAttribute('aria-pressed',+btn.dataset.r===r));
+ showTape('base',base,current);showTape('seed',current,base);showTools(base,current);
+ $('summary').innerHTML='<strong>'+(split<0?'Same tape for '+k+' step'+(k>1?'s':'')+'.':'First split at step '+(split+1)+'.')+'</strong> Both start in lane '+p%210+' and give H = '+H(p)+'. '+(split<0?(k===1?'Every seed here starts odd.':'The offset is a multiple of '+q+'.'):'White marks show every differing bit.');
+ $('count').textContent=q+' possible tape'+(q>1?'s':'')+' · q = 2⁽ᵏ⁻¹⁾';
+ $('explain').textContent='Each column starts at offset r. Read down for the '+k+' parity bit'+(k>1?'s':'')+'. Every word beginning with 1 appears once. Choose a column, then look for a prime on that tape.';
+ $('shiftExplanation').innerHTML='At j = <b>'+fmt(j)+'</b>, the selected column is <b>r = '+r+'</b> modulo '+q+'. Adding '+q+' to j keeps the tape <b>'+current.word+'</b> and moves the endpoint by a fixed amount.';
+ const direct=flight(seed+GAP*q,k);
+ $('jumpEq').textContent=fmt(direct.end)+' − '+fmt(current.end)+' = '+fmt(direct.end-current.end);
+ $('jumpInfo').innerHTML='With <b>'+current.a+'</b> odd step'+(current.a>1?'s':'')+', the jump is 21,945 × 3<sup>'+current.a+'</sup>.';
+ $('newtonEq').textContent=fmt(z.y)+' + '+fmt(t)+' × '+fmt(z.delta)+' = '+fmt(z.value);
+ $('equality').textContent=z.value===BigInt(current.end)?'Matches the direct flight after '+k+' step'+(k>1?'s':'')+'.':'Mismatch. Check this flight.';
+ $('newtonEval').textContent='Here j = '+fmt(j)+' = '+fmt(t)+' × '+q+' + '+r+'. The two interpolated values are '+fmt(z.y)+' and '+fmt(z.delta)+'.';
+ $('coeffs').innerHTML=z.C.map((n,i)=>'<tr><td>'+i+'</td><td>'+fmt(D.A[i])+'</td><td>'+fmt(D.B[i])+'</td><td>'+fmt(n)+'</td></tr>').join('');
+}
+function selectOffset(index,msg=''){
+ if(!Number.isInteger(index)||index<0||index>MAXJ){$('index').value=j;$('notice').textContent='Enter an integer offset from 0 to 4,095.';return}
+ j=index;drawLab(msg)
+}
+$('index').onchange=()=>selectOffset($('index').valueAsNumber);
+$('index').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();selectOffset($('index').valueAsNumber)}};
+$('prev').onclick=()=>selectOffset(j-1);
+$('next').onclick=()=>selectOffset(j+1);
+$('period').onclick=()=>selectOffset(j+bandData.q);
+$('cover').onclick=()=>{k=6;cursor=1;load(751)};
+$('reset').onclick=()=>{k=4;cursor=1;load(751)};
+$('primeSeek').onclick=()=>{
+ const q=bandData.q,r=j%q;
+ if((p===11||p===19)&&r){$('notice').textContent='All shifted seeds on this tape are multiples of '+p+' greater than '+p+'. They are composite.';return}
+ for(let h=r;h<=MAXJ;h+=q){
+  const candidate=p+GAP*h;
+  if(isPrime(candidate)){selectOffset(h,h?'First prime on this tape at j = '+fmt(h)+'. Trial division verifies '+fmt(candidate)+'.':'The original prime already gives this tape at j = 0.');return}
+ }
+ $('notice').textContent='No prime found on this tape through j = 4,095. Larger offsets were not tested.'
+};
+
+function hypotheses(x){return [H(105*x),H(105*(3*x+1))]}
+function measure(n,x){
+ const initial=hypotheses(x),d=+(initial[0]===initial[1]);
+ const tests=hypotheses(x+d);
+ const raw=n+210*d,observed=H(flight(raw,1).end);
+ const bit=+(observed===tests[1]);
+ return {x,initial,d,tests,raw,observed,bit,next:(105*(bit?3*x+1:x))%209}
+}
+function inspectProbe(id,f){
+ let x=f.nodes[0]%209,m;
+ for(let h=0;h<=cursor;h++){
+  m=measure(f.nodes[h],x);x=m.next
+ }
+ const which=id==='base'?'Original':'Shifted';
+ $(id+'Probe').innerHTML='<div class="label">'+which+' · Step '+(cursor+1)+' · x = '+m.x+'</div>'+
+ '<p>Even '+m.initial[0]+' · Odd '+m.initial[1]+(m.d?' · Tie':'')+'</p>'+
+ '<p>'+(m.d?'Detour +210 → even '+m.tests[0]+' · odd '+m.tests[1]:'Direct measurement')+'</p>'+
+ '<p class="answer">H(T('+fmt(m.raw)+')) = '+m.observed+' → bit '+m.bit+'</p><p>Next x = '+x+'</p>';
+}
+function showTools(f,g){
+ inspectProbe('base',f);inspectProbe('seed',g);
+ const hop=cursor?2**(cursor-1):0;
+ $('flip').disabled=cursor===0;
+ $('flip').textContent=cursor?'Flip bit '+(cursor+1):'Bit 1 is fixed';
+ $('flipInfo').textContent=cursor?'Change j by '+hop+' to keep the prefix and flip this bit. Later bits may change.':'All seeds start odd. Select a later bit to steer the shifted seed.'
+}
+$('flip').onclick=()=>{
+ if(!cursor)return;
+ const hop=2**(cursor-1);
+ selectOffset(j+hop<=MAXJ?j+hop:j-hop)
+};
+$('tryTie').onclick=()=>{cursor=0;load(109)};
+const noiseScale=[0,1,2,3,4,5,6,7,8,9,10,20,30,50,100,200,300,500,700,1000,1200,1500,2000,2500,3000,5000];
+function sampleDecode(err){
+ let y=9.91812e-11+err;
+ return [121,331,541,751].map(n=>{
+  const score=y*n**4,bit=+(score>=.97);
+  y-=bit/n**4;
+  return {n,score,bit}
+ });
+}
+function sampleDisplay(){
+ const range=Number($('noise').value),err=Math.sign(range)*noiseScale[Math.abs(range)]*1e-15;
+ const sample=9.91812e-11+err,rows=sampleDecode(err),bits=rows.map(x=>x.bit).join('');
+ $('inputSample').textContent=(sample*1e11).toFixed(6)+' × 10⁻¹¹';
+ $('noiseOut').textContent=err===0?'0':(err<0?'−':'+')+noiseScale[Math.abs(range)]+' × 10⁻¹⁵';
+ $('noise').setAttribute('aria-valuetext',$('noiseOut').textContent);
+ $('cert').textContent=Math.abs(err)+1.5e-16<=1e-14?'Within the guaranteed error budget.':'Outside the guaranteed error budget.';
+ $('digits').innerHTML=rows.map(x=>'<div class="sample '+(x.n===751?'match':'')+'"><div class="label">n = '+x.n+'</div><small>Scaled remainder</small><b>'+x.score.toFixed(8)+'</b>'+digit(x.bit)+'</div>').join('');
+ $('bits').textContent=bits;
+ $('bitMsg').textContent=bits==='0111'?'Correct. Among all six active lanes, 751 is the only age-seven prime up to 751.':'The noise has changed the answer. The correct word is 0111.';
+}
+$('noise').oninput=sampleDisplay;$('zero').onclick=()=>{$('noise').value='0';sampleDisplay()};
+sampleDisplay();
+
+sunSize();window.addEventListener('resize',sunSize);
+render();
+</script>
+</body></html>

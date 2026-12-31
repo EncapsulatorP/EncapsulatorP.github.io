@@ -94,6 +94,13 @@ def check(browser):
             link.click(trial=True)
         toggle.press("Space")
         assert not plot.is_visible()
+    for key, target in (("lag-depth", "#doubling"), ("water-bear-ring", "#scenario"),
+                        ("zetheon-sky", "#sampler")):
+        page.goto(HOST + "/treasures/#result-" + key)
+        page.locator("#result-" + key + "[open] .tr-play").click()
+        page.locator(target).wait_for()
+        page.locator('a[href$="#result-' + key + '"]').first.click()
+        page.locator("#result-" + key + "[open] .tr-sources").wait_for()
     page.goto(HOST + "/treasures/#lean")
     page.locator('#lean[aria-current]').wait_for()
     assert results.count() == int(page.inner_text("#lean span"))
@@ -124,7 +131,10 @@ def check_hub(page):
     page.set_viewport_size({"width": 390, "height": 840})
     for key, route in (("wansun", "/interactive/wansun.html"),
                        ("logistic-mobius", "/interactive/logistic-mobius.html"),
-                       ("lag13", "/proofs/lag-13/Lag-13.html")):
+                       ("lag13", "/proofs/lag-13/Lag-13.html"),
+                       ("lag-depth", "/proofs/lag-13/Lag-13.html#doubling"),
+                       ("water-bear-ring", "/proofs/water-bear-ring/Water-Bear-Ring-Pirate.html"),
+                       ("zetheon-sky", "/proofs/zetheon-sky/Zetheon-Sky.html#sampler")):
         page.goto(HOST + "/interactive/?topic=" + key, wait_until="commit")
         page.wait_for_url(HOST + route, wait_until="domcontentloaded")
     page.goto(HOST + "/interactive/?topic=no-such-experiment")

@@ -1,0 +1,274 @@
+<!doctype html><html lang="en" class="sf-type"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Water-Bear Ring Pirate · When a stable orbit disappears · EncapsulatorP</title>
+<meta name="description" content="Compare an attracting logistic three-cycle with its binary mask. Test the first miss at digit 92, keep the orbit fixed, and follow the proof in Lean.">
+<link rel="canonical" href="https://encapsulatorp.com/proofs/water-bear-ring/Water-Bear-Ring-Pirate.html">
+<link rel="icon" href="../../assets/favicon-32.png">
+<link rel="stylesheet" href="../../assets/atlas-palette.css?v=paper-tabs">
+<link rel="stylesheet" href="../../assets/site-frame.css?v=1">
+<style>
+:root{color-scheme:light;--night:var(--atlas-paper,#f4f5fa);--rule:var(--atlas-line,#d5d9e6);--pale:var(--atlas-muted,#4e586a);--fg:var(--atlas-ink,#18243a);--blue:var(--atlas-accent,#284cad);--gold:var(--atlas-violet,#8054b5);--alert:#a63917;--mon:ui-monospace,Consolas,'Liberation Mono',monospace}
+*{box-sizing:border-box}
+body{background:var(--night);color:var(--fg);margin:0;font:16px/1.55 "Segoe UI",Arial,sans-serif}
+main{width:min(1110px,93%);margin:auto;padding:28px 0 50px}
+h1,h2,h3,p{margin:0}
+p{color:var(--pale);font-size:15px}
+h1{font:400 clamp(34px,4.7vw,61px) Georgia,serif;line-height:1.09;letter-spacing:-.045em;margin:14px 0 8px}
+h2{font-size:clamp(23px,2.9vw,34px);line-height:1.1;letter-spacing:-.035em;margin:10px 0}
+header p{font-size:17px}
+h3{font-size:19px;line-height:1.3;letter-spacing:-.015em;margin:6px 0 9px}
+strong,b{color:var(--fg)}
+.cap,.badge,small,.mono,code{font:13px/1.45 var(--mon);font-variant-numeric:tabular-nums}
+.cap,.badge{font-size:11px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--blue)}
+.badge{color:var(--gold);letter-spacing:.06em}
+small{color:var(--pale);font-size:12px}
+button,select,input{font:inherit;font-size:14px;cursor:pointer;accent-color:var(--blue)}
+button,select{border:1px solid var(--rule);background:var(--atlas-surface,#fafbfd);color:var(--fg);padding:8px 13px;border-radius:7px}
+.panel button,.panel select{background:#132441}
+button:hover,select:hover{border-color:var(--blue)}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:white}
+#go{color:#071222;background:var(--fg);font-weight:600;border-color:var(--fg)}
+.top,.cases,.legend,.control,.meta,.pick,.digits,.demo{display:flex;align-items:center;gap:10px}
+.top,.pick,.meta{justify-content:space-between;flex-wrap:wrap}
+.top{border-bottom:1px solid var(--rule);padding-bottom:12px}
+.cases{flex-wrap:wrap;margin:23px 0 13px;gap:7px}
+.panel{border:1px solid var(--rule);color-scheme:dark;--rule:#324867;--pale:#bdcbe1;--fg:#f4f8ff;--blue:#64cbff;--gold:#ffbd61;--alert:#ff876c;color:var(--fg);background:#0e192b;border-radius:15px;overflow:hidden}
+.demo{align-items:stretch;gap:0}
+.chart{width:44%;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse,#15294a 0%,#091426 70%);padding:8px 4px 18px}
+.legend{font-size:13px;flex-wrap:wrap;color:var(--pale);justify-content:center;gap:14px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:currentColor}
+.blue{color:var(--blue)}
+.gold{color:var(--gold)}
+.red{color:var(--alert)}
+#ring{width:100%;max-width:438px;aspect-ratio:1;display:block;touch-action:pan-y;cursor:crosshair}
+.info{padding:clamp(16px,2.5vw,31px);flex:1;min-width:0;border-left:1px solid var(--rule);display:flex;flex-direction:column;justify-content:center}
+.pick{margin-bottom:17px}
+.pick select{min-height:40px;max-width:100%;min-width:175px}
+.meta{padding:10px 0;border-bottom:1px solid var(--rule);font-size:14px;gap:3px}
+.meta output{color:var(--fg);font:14px var(--mon);overflow-wrap:anywhere}
+.meta label{color:var(--pale)}
+.digits{display:grid;grid-template-columns:36px repeat(12,minmax(0,1fr));gap:4px;margin:15px 0 7px}
+.digits span,.digits button{padding:5px 0;text-align:center;line-height:1.28;min-width:0;font:14px var(--mon);border-radius:4px}
+.digits .idx{font-size:11px;color:var(--pale);padding:2px 0;background:none;border:0}
+.digits span.key{text-align:left}
+.digits .zero{background:#1c2a40;color:#a4b2c8}
+.digits .one.blue{background:#153953}
+.digits .one.gold{background:#463621}
+.digits .bad{color:var(--alert);background:#52232a}
+.digits .chosen{outline:1px solid white}
+.control{border-top:1px solid var(--rule);padding:16px 22px;gap:8px}
+.control input{flex:1;min-width:0;width:100%;margin:0 8px}
+.control button{padding:7px 12px}
+.control #go{min-width:70px}
+#note{min-height:3em}
+#bitlabel{min-height:1.6em}
+#kout{font:14px var(--mon);min-width:73px;text-align:right}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin:30px 0 24px}
+.facts p{font-size:15px}
+table{border-collapse:collapse;text-align:center;width:100%;margin:10px 0;font:14px/1.45 var(--mon)}
+th,td{padding:8px;border-bottom:1px solid var(--rule)}
+td:first-child,th:first-child{text-align:left}
+th{font-size:12px;font-weight:400;color:var(--pale)}
+details{border-top:1px solid var(--rule);padding:14px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin-top:10px;max-width:52rem}
+code{color:var(--fg);overflow-wrap:anywhere}
+a{color:var(--blue);text-underline-offset:3px}
+footer{font-size:13px;color:var(--pale);margin-top:20px}
+@media(max-width:800px){
+  .demo{display:block}
+  .chart{width:100%}
+  #ring{max-width:330px}
+  .info{border:0;border-top:1px solid var(--rule)}
+  .facts{grid-template-columns:1fr;gap:20px}
+  main{padding-top:15px}
+  .cases{gap:5px}
+  button{font-size:13px;padding:8px}
+  .top{gap:4px}
+  #note{min-height:0}
+  .control{padding:13px 12px}
+  .control button{padding:7px 10px}
+  .control input{margin:0}
+  .pick{margin-bottom:7px}
+  .digits{gap:3px}
+  .digits .idx{font-size:10px}
+  .legend{font-size:12px}
+  .cap,.badge{font-size:10px}
+  .meta output{font-size:13px}
+  header p{font-size:15px}
+}
+@media(max-width:480px){
+  .control{flex-wrap:wrap;gap:6px}
+  .control input{order:-1;flex:1 0 100%}
+  #kout{margin-left:auto;font-size:12px}
+  #ring{max-width:285px}
+  .digits{grid-template-columns:26px repeat(12,minmax(0,1fr));gap:2px}
+  .digits .idx{font-size:9px}
+  .digits span,.digits button{font-size:12px}
+  .info{padding:14px}
+  th,td{padding:7px 3px}
+  #bitlabel{font-size:11px}
+  .control #go{min-width:56px}
+  #jump{padding:7px}
+  .legend{gap:9px}
+}
+.sources{display:flex;gap:.5rem 1.2rem;flex-wrap:wrap;margin:1rem 0;font-size:.9rem;font-weight:600}
+a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+a code{color:inherit}
+main p a{display:inline-block;max-width:100%}
+a:hover{text-decoration-thickness:2px}
+.skip{position:absolute;left:-200vw}
+.skip:focus{left:1rem;top:1rem;padding:.7rem;background:var(--night)}
+th[scope=row]{font-size:inherit}
+h3{font:500 1.5rem/1.15 Georgia,serif}
+@media(max-width:520px){
+  .cases button{min-height:40px}
+  .control{flex-wrap:wrap}
+  .control input{order:-1;flex:1 0 100%}
+}
+@media(max-width:360px){
+  .control{padding:12px 8px;gap:4px}
+  .control button,#jump{padding:7px 6px}
+  .control #go{min-width:48px}
+  #kout{min-width:0}
+  .digits .idx{font-size:8px}
+  .digits{gap:1px;grid-template-columns:18px repeat(12,minmax(0,1fr))}
+}
+</style>
+<noscript><style>.cases,.panel{display:none}</style></noscript></head>
+<body>
+<a class="skip" href="#lab">Skip to the experiment</a>
+<div class="sf-band"><div class="sf-top" role="banner"><a class="sf-brand" href="../../"><img src="../../assets/logo-encapsulatorp-96.png" alt="" width="27" height="27">EncapsulatorP</a><nav class="is-standalone-nav" aria-label="Site navigation"><a href="../../">Home</a><a href="../../treasures/">Treasures</a><a href="../../interactive/">Interactive</a><a href="../../proofs/">Proofs</a><a href="../../atlas/README.html">Atlas</a><a href="../../map/">Map</a><a href="../../evidence/">Evidence</a></nav></div></div>
+<main id="lab"><header><div class="top"><span class="cap">Wansun &nbsp;/&nbsp; Logistic map</span><span class="badge">Lean 4.19 &nbsp;·&nbsp; Exact results</span></div>
+<h1>Water-Bear Ring Pirate</h1>
+<p>A stable three-cycle can disappear from view. Compare the exact parameter with its 28-place truncation at depths 91 and 92.</p></header>
+<div class="sources">
+<a href="WaterBearRingPirate.lean">Lean source</a>
+<a href="../../treasures/#result-water-bear-ring">Result in Treasures</a>
+<a href="../../interactive/logistic-mobius.html">Logistic strips</a>
+<a href="../../interactive/logistic-period-three.html">Period-three window</a>
+<a href="../../interactive/wansun.html">Wansun mask</a>
+<a href="#evidence">Reproduce the digits</a>
+</div>
+<noscript><p>The exact point stays visible at every depth. With the truncated parameter, the first forbidden pair appears at digit 92. Enable JavaScript to explore the rings, or read the proof below.</p></noscript>
+<div class="cases" role="group" aria-label="Compare experiments">
+<button data-case="matched">Exact survivor</button><button data-case="cut28">Truncate r</button><button data-case="shift96">Shift the grid</button><button data-case="left">Original pair</button><button data-case="center">Critical point</button></div>
+<section class="panel">
+<div class="demo"><div class="chart"><canvas id="ring" width="940" height="940" role="img" aria-label="Ring of 128 binary digits. Outer blue represents the grid row and inner gold the cycle point."></canvas>
+<div class="legend"><span><i class="dot blue"></i>Row</span><span><i class="dot gold"></i>Point</span><span><i class="dot red"></i>First miss</span><span>Dim = 0</span></div></div>
+<article class="info"><div class="pick"><span id="mode" class="cap"></span><select id="scenario" aria-label="Parameter or grid shift"></select></div>
+<h2 id="status" aria-live="polite"></h2><p id="note"></p>
+<div class="meta"><label for="r">Parameter r</label><output id="r"></output></div>
+<div class="meta"><label for="a">Row a</label><output id="a"></output></div>
+<div class="meta"><label for="x">Point x</label><output id="x"></output></div>
+<div id="bits" class="digits"></div><small id="bitlabel"></small>
+</article></div>
+<div class="control">
+<button id="go">Play</button><button id="minus" aria-label="Previous depth">−</button><button id="plus" aria-label="Next depth">+</button>
+<input aria-label="Depth" aria-describedby="bitlabel" type="range" id="depth" min="1" max="128" value="92"><button id="jump">First miss</button><output id="kout" for="depth"></output>
+</div></section>
+<section class="facts">
+<div><div class="cap">01 &nbsp; The original pair</div><h3>At depth 11, both cycles vanish from view</h3>
+<p>Each entry gives the first missing digit for one phase. Once a digit fails, every finer view also fails.</p>
+<table aria-label="First missing digit of each phase"><thead><tr><th scope="col">r</th><th scope="col">Near ½</th><th scope="col">High</th><th scope="col">Low</th></tr></thead>
+<tbody><tr><th scope="row">3.8300</th><td class="red">11</td><td>4</td><td>7</td></tr><tr><th scope="row">3.8325</th><td class="red">4</td><td>4</td><td>8</td></tr></tbody></table></div>
+<div><div class="cap">02 &nbsp; The stronger test</div><h3>Keep the orbit fixed. Move only the grid.</h3>
+<p>Choose <b>Shift the grid</b>. The logistic parameter and all three points stay fixed. Subtracting 2<sup>−96</sup> from the row changes the first mismatch to digit 95. Try a smaller shift. For any finite number of digits, some shifts pass all of them and fail later.</p>
+<p style="margin-top:10px">Here depth counts binary digits. For a different test of what a change of coordinates can hide, visit the <a href="../../treasure-hunt/water-bear/#proof">Pirate Water Bear quest</a>.</p></div>
+</section>
+<details><summary>How to read the rings</summary>
+<p>Read clockwise from the top, one bit per sector. A bright segment means 1. The outer ring gives the row, the inner ring the point. Only the pair <b>0 outside, 1 inside</b> breaks the mask. The white marker shows the selected depth. The red marker records the first forbidden pair, even when you inspect a later digit. Click any sector or digit.</p>
+<p>The real map is <code>fᵣ(x) = r x (1 − x)</code>. We follow the phase x in [0.49, 0.51] satisfying <code>fᵣ³(x) = x</code>. With Start r = 2.8 and both orientation switches off, the normalized row is <code>a = (5r − 8)/12</code>. At depth k, <code>u = floor(2ᵏ a)</code> and <code>z = floor(2ᵏ x)</code>. A hit requires <code>(u &amp; z) = z</code>. The decision weights on hits are proportional to <code>(2ᵏ − 1 − u, u − z, z)</code>. C leads at x ≥ ½ and B below it. In a gap no leader is assigned.</p>
+</details>
+<details><summary>What survives the attempt to break it</summary>
+<p><strong>The orbit.</strong> For every r in [3.83, 3.8325], the third iterate contracts distances by a factor of at most ¾ on [0.49, 0.51] and maps that interval strictly inside itself. The other two phases are outside the interval. This proves exact period three and attraction.</p>
+<p><strong>The exact survivor.</strong> Choose the unique parameter near 3.8317708721772964 where x = a − 55/128 on the stable branch. The first seven row bits are 1110111 and the point bits are 1000000. The tails then coincide forever. Neither coordinate lies on a binary grid line. The decimal shown in the exact view is a prefix of the root, never its definition.</p>
+<p><strong>The family.</strong> Infinitely many such parameters accumulate from below at the superstable value R near 3.8318740552833156, where x = ½. Above R through 3.8325, every phase misses by depth 8. Every open interval inside the tested window contains a parameter where the near-half phase eventually misses. No claim of a positive measure or an escape-time law in the complex plane follows.</p>
+<p><strong>The stopping depth.</strong> At the matched parameter r₀, reducing r to s in (3.8317, r₀) separates the tails. A hit at depth k ≥ 7 requires <code>11 × 2ᵏ × (r₀ − s) &lt; 12</code>. With the orbit frozen and the row reduced by ε while retaining its first seven bits, a hit requires <code>2ᵏ ε &lt; 1</code>.</p>
+</details>
+<details id="evidence"><summary>Evidence and reproducibility</summary>
+<p><a href="../treasure-verification.json">Lean verification record</a> · <a href="../">Proofs</a></p>
+<p>The <a href="WaterBearRingPirate.lean">Lean source</a> proves attraction on the full interval, all-depth survival for the designated points, the original sample table, the first miss at 92 and the displacement bounds. The additional finite examples use rational bisection. Both ends of each enclosing interval give the same 128 bits. All displayed digits come from the bundled data. The highlighted ring is a diagram of those digits, independent of browser floating-point iterative dynamics.</p>
+<p>In the <code>WaterBear</code> namespace, start with <code>stable_cycle</code> for attraction, <code>first_miss_92</code> for truncation, <code>water_bear_ring_pirate</code> for arbitrarily late loss and <code>frozen_orbit</code> for the grid shift.</p>
+<p>Run <a href="reproduce.py"><code>python3 reproduce.py</code></a> with Python 3.9 or later. Compare the output against <a href="evidence.json">all 36 cases</a>. A null first miss records a pass through 128 digits. The proof covers infinite survival for the exact cases.</p>
+<p>Reference model &nbsp; <a target="_blank" rel="noopener" href="https://github.com/EncapsulatorP/EncapsulatorP.github.io/blob/main/interactive/logistic-mobius.js">Logistic strips source</a> &nbsp;·&nbsp; <a target="_blank" rel="noopener" href="https://sprott.physics.wisc.edu/chaos/3cycle.htm">Superstable three-cycle</a></p>
+</details>
+<footer>Independent experiment · Zolton &amp; ChatGPT (Codex) · 31 December 2026 · The rings run offline with 128 digits per case.</footer>
+</main><script>
+'use strict';
+const data=[{"id":"left","label":"Original left","r":"3.8300","x":"0.50466648740841366631137667114953…","a":"0.92916666666666666666666666666666…","aBits":"11101101110111011101110111011101110111011101110111011101110111011101110111011101110111011101110111011101110111011101110111011101","xBits":"10000001001100011101001010101010110011100110101111001110011000110000101100010011110011100001001011001100011101010010000000110001","miss":11},{"id":"right","label":"Original right","r":"3.8325","x":"0.49874756180889786296047628052390…","a":"0.93020833333333333333333333333333…","aBits":"11101110001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010001000100010","xBits":"01111111101011011110101110010010111011011100111111111101011001101010111110100011111100110001101100010111110101011110111010111110","miss":4},{"id":"matched","label":"Matched tails","r":"3.83177087217729639908170141931439…","x":"0.50021703007387349961737559138099…","a":"0.92990453007387349961737559138099…","aBits":"11101110000011100011100100101001000100011100110100001110001001010100001000011011010000110100111011000100011110001101110100101001","xBits":"10000000000011100011100100101001000100011100110100001110001001010100001000011011010000110100111011000100011110001101110100101001","miss":null},{"id":"center","label":"Superstable centre","r":"3.83187405528331556841036277549610…","x":"0.5","a":"0.92994752303471482017098448979004…","aBits":"11101110000100010000101001110110011011100010100010010110100011011111111110110100100000100111011100010100110111111010110111110011","xBits":"10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000","miss":null},{"id":"cut4","label":"Truncated to 4 places","r":"3.8317","x":"0.50036803663058540824557254039918…","a":"0.92987500000000000000000000000000","aBits":"11101110000011000100100110111010010111100011010100111111011111001110110110010001011010000111001010110000001000001100010010011011","xBits":"10000000000110000001111010100001010010101100011010110010001100110000111101101110011111001101111001011110001101110101111001000001","miss":12},{"id":"cut5","label":"Truncated to 5 places","r":"3.83177","x":"0.50021887867347724064368472369276…","a":"0.92990416666666666666666666666666…","aBits":"11101110000011100011001100010000001111110101100111111001101110000010111011110111101010111110010100111101010011011010111111111101","xBits":"10000000000011100101100000101100101111101000111101110111001100001101110001011010101111011010001001011110101011101001011010010101","miss":18},{"id":"cut7","label":"Truncated to 7 places","r":"3.8317708","x":"0.50021718304618072643793315328345…","a":"0.92990450000000000000000000000000","aBits":"11101110000011100011100010100111111001110011101000110110010111001011001101011111001111010111110100111001000100001100001011000101","xBits":"10000000000011100011101110111010000101001010000110101011010101110100100110000011100001011111000001111000100010001011111010111011","miss":23},{"id":"cut8","label":"Truncated to 8 places","r":"3.83177087","x":"0.50021703468840375180168645456278…","a":"0.92990452916666666666666666666666…","aBits":"11101110000011100011100100100101001011000101000100001000011101111110010101011011100000001010000011101011111001010000011110011101","xBits":"10000000000011100011100100111100111000111000011111011001101110111011000101001110101110111001001000111010011010100111101101100010","miss":28},{"id":"cut9","label":"Truncated to 9 places","r":"3.831770872","x":"0.50021703044963284762330358799104…","a":"0.92990453000000000000000000000000","aBits":"11101110000011100011100100101000110000001001001110000011011111111111110010111010011110110011101110001010100110101010001100101110","xBits":"10000000000011100011100100101010101011101111001111101000101100110011101001000000011100001110011101011111111001100011100101001101","miss":31},{"id":"cut10","label":"Truncated to 10 places","r":"3.8317708721","x":"0.50021703023769433555271049471039…","a":"0.92990453004166666666666666666666…","aBits":"11101110000011100011100100101000111011100110001110100011010000000110010001001100000001111100001101000101101111010101000101011100","xBits":"10000000000011100011100100101001110001011110110010000101011011111011001011010001101101010000100001001111000110000110111100001011","miss":32},{"id":"cut11","label":"Truncated to 11 places","r":"3.83177087217","x":"0.50021703008933737898113319675266…","a":"0.92990453007083333333333333333333…","aBits":"11101110000011100011100100101001000011100111010101010011000100111101111111111110101101101110111100010101100010001100101101001001","xBits":"10000000000011100011100100101001001000101100110111000000000101100100010010100111101011010010001110000011111011110110100111110001","miss":35},{"id":"cut12","label":"Truncated to 12 places","r":"3.831770872177","x":"0.50021703007450168340903047399291…","a":"0.92990453007375000000000000000000","aBits":"11101110000011100011100100101001000100011010101001001011000011110110110001011101011000100000110100010000101101101011110111100001","xBits":"10000000000011100011100100101001000100100111110111011111100011101110010011100110010001000110111111110000000011100101010000111001","miss":39},{"id":"cut13","label":"Truncated to 13 places","r":"3.8317708721772","x":"0.50021703007407780639291191606753…","a":"0.92990453007383333333333333333333…","aBits":"11101110000011100011100100101001000100011100000110111111110111000001100010011010100110100010001111011101011000000100100001110111","xBits":"10000000000011100011100100101001000100100000011010010000000000000000111100011111010101100001100010000000111110011010010011111000","miss":39},{"id":"cut14","label":"Truncated to 14 places","r":"3.83177087217729","x":"0.50021703007388706173566268362013…","a":"0.92990453007387083333333333333333…","aBits":"11101110000011100011100100101001000100011100110001001110000001001111111110110110001001101001010010000110010001100010110100111011","xBits":"10000000000011100011100100101001000100011101000011011111011001100010111011110001001100100100101011111001111001011111000100100111","miss":44},{"id":"cut15","label":"Truncated to 15 places","r":"3.831770872177296","x":"0.50021703007387434542517949235063…","a":"0.92990453007387333333333333333333…","aBits":"11101110000011100011100100101001000100011100110100000010001010011101101111101011001011111111000101011110010101011000000010111111","xBits":"10000000000011100011100100101001000100011100110101001011000101111010100010000111110101001001000111001111111001010001101110100101","miss":50},{"id":"cut16","label":"Truncated to 16 places","r":"3.8317708721772963","x":"0.50021703007387370960965533308540…","a":"0.92990453007387345833333333333333…","aBits":"11101110000011100011100100101001000100011100110100001011001010111011001110111010101000111001110001101001001000110001000110111001","xBits":"10000000000011100011100100101001000100011100110100011101010001101110111010011100001010011001001101100010000111100101011100000000","miss":52},{"id":"cut17","label":"Truncated to 17 places","r":"3.83177087217729639","x":"0.50021703007387351886499808531137…","a":"0.92990453007387349583333333333333…","aBits":"11101110000011100011100100101001000100011100110100001101110111110111010001111000110111111110100101010010110001110010001110011110","xBits":"10000000000011100011100100101001000100011100110100001111100010000101000001101111000011111110000100010111111011010010110000000010","miss":55},{"id":"cut18","label":"Truncated to 18 places","r":"3.831770872177296399","x":"0.50021703007387349979053236053411…","a":"0.92990453007387349958333333333333…","aBits":"11101110000011100011100100101001000100011100110100001110001001001010000101011000101100101011110111010000100010101011111100000001","xBits":"10000000000011100011100100101001000100011100110100001110001010000111001111010000111100111011010110101100111101010111111101111000","miss":61},{"id":"cut20","label":"Truncated to 20 places","r":"3.83177087217729639908","x":"0.50021703007387349962098155409165…","a":"0.92990453007387349961666666666666…","aBits":"11101110000011100011100100101001000100011100110100001110001001010011111011000010001110011011110001001010010000111010101011000101","xBits":"10000000000011100011100100101001000100011100110100001110001001010101001100100010100110101011011001101101011011101100010110000101","miss":66},{"id":"cut21","label":"Truncated to 21 places","r":"3.831770872177296399081","x":"0.50021703007387349961886216901111…","a":"0.92990453007387349961708333333333…","aBits":"11101110000011100011100100101001000100011100110100001110001001010100000010111001111100011101001010101011110010010010110110110111","xBits":"10000000000011100011100100101001000100011100110100001110001001010100100100100000011011001100110011010110001111010001011001101010","miss":69},{"id":"cut22","label":"Truncated to 22 places","r":"3.8317708721772963990817","x":"0.50021703007387349961737859945474…","a":"0.92990453007387349961737500000000","aBits":"11101110000011100011100100101001000100011100110100001110001001010100001000011010100011000100100010111100110110011101011000101110","xBits":"10000000000011100011100100101001000100011100110100001110001001010100001000011110111001100100001011101100011001110001101111010110","miss":78},{"id":"cut24","label":"Truncated to 24 places","r":"3.831770872177296399081701","x":"0.50021703007387349961737648006966…","a":"0.92990453007387349961737541666666…","aBits":"11101110000011100011100100101001000100011100110100001110001001010100001000011011000011010011110001111000110110100011100111100101","xBits":"10000000000011100011100100101001000100011100110100001110001001010100001000011100010101100101011111110000000101110111000101101100","miss":78},{"id":"cut25","label":"Truncated to 25 places","r":"3.8317708721772963990817014","x":"0.50021703007387349961737563231563…","a":"0.92990453007387349961737558333333…","aBits":"11101110000011100011100100101001000100011100110100001110001001010100001000011011010000001101000100101010011100111111101101100001","xBits":"10000000000011100011100100101001000100011100110100001110001001010100001000011011010011111111100111110001100100010010110101000010","miss":85},{"id":"cut26","label":"Truncated to 26 places","r":"3.83177087217729639908170141","x":"0.50021703007387349961737561112178…","a":"0.92990453007387349961737558750000","aBits":"11101110000011100011100100101001000100011100110100001110001001010100001000011011010000100001101101001000011111100011100111010001","xBits":"10000000000011100011100100101001000100011100110100001110001001010100001000011011010010010110101011001011001101000011100001011010","miss":85},{"id":"cut27","label":"Truncated to 27 places","r":"3.831770872177296399081701419","x":"0.50021703007387349961737559204731…","a":"0.92990453007387349961737559125000","aBits":"11101110000011100011100100101001000100011100110100001110001001010100001000011011010000110100010001100011100001110111001000000011","xBits":"10000000000011100011100100101001000100011100110100001110001001010100001000011011010000111000001110001111000100111100001001010111","miss":89},{"id":"cut28","label":"Truncated to 28 places","r":"3.8317708721772963990817014193","x":"0.50021703007387349961737559141150…","a":"0.92990453007387349961737559137500","aBits":"11101110000011100011100100101001000100011100110100001110001001010100001000011011010000110100111001001010110101001000110101111100","xBits":"10000000000011100011100100101001000100011100110100001110001001010100001000011011010000110101000100101111001101001100111101111001","miss":92},{"id":"shift14","label":"Row minus 2^(-14)","r":"3.83177087217729639908170141931439…","x":"0.50021703007387349961737559138099…","a":"0.92984349491762349961737559138099…","aBits":"11101110000010100011100100101001000100011100110100001110001001010100001000011011010000110100111011000100011110001101110100101001","xBits":"10000000000011100011100100101001000100011100110100001110001001010100001000011011010000110100111011000100011110001101110100101001","miss":14},{"id":"shift19","label":"Row minus 2^(-19)","r":"3.83177087217729639908170141931439…","x":"0.50021703007387349961737559138099…","a":"0.92990262272524068711737559138099…","aBits":"11101110000011100001100100101001000100011100110100001110001001010100001000011011010000110100111011000100011110001101110100101001","xBits":"10000000000011100011100100101001000100011100110100001110001001010100001000011011010000110100111011000100011110001101110100101001","miss":19},{"id":"shift24","label":"Row minus 2^(-24)","r":"3.83177087217729639908170141931439…","x":"0.50021703007387349961737559138099…","a":"0.92990447046922872422675059138099…","aBits":"11101110000011100011100000101001000100011100110100001110001001010100001000011011010000110100111011000100011110001101110100101001","xBits":"10000000000011100011100100101001000100011100110100001110001001010100001000011011010000110100111011000100011110001101110100101001","miss":24},{"id":"shift32","label":"Row minus 2^(-32)","r":"3.83177087217729639908170141931439…","x":"0.50021703007387349961737559138099…","a":"0.92990452984104285596350596247474…","aBits":"11101110000011100011100100101000000100011100110100001110001001010100001000011011010000110100111011000100011110001101110100101001","xBits":"10000000000011100011100100101001000100011100110100001110001001010100001000011011010000110100111011000100011110001101110100101001","miss":32},{"id":"shift48","label":"Row minus 2^(-48)","r":"3.83177087217729639908170141931439…","x":"0.50021703007387349961737559138099…","a":"0.92990453007386994690369679088006…","aBits":"11101110000011100011100100101001000100011100110000001110001001010100001000011011010000110100111011000100011110001101110100101001","xBits":"10000000000011100011100100101001000100011100110100001110001001010100001000011011010000110100111011000100011110001101110100101001","miss":48},{"id":"shift64","label":"Row minus 2^(-64)","r":"3.83177087217729639908170141931439…","x":"0.50021703007387349961737559138099…","a":"0.92990453007387349956316548275672…","aBits":"11101110000011100011100100101001000100011100110100001110001001000100001000011011010000110100111011000100011110001101110100101001","xBits":"10000000000011100011100100101001000100011100110100001110001001010100001000011011010000110100111011000100011110001101110100101001","miss":64},{"id":"shift91","label":"Row minus 2^(-91)","r":"3.83177087217729639908170141931439…","x":"0.50021703007387349961737559138099…","a":"0.92990453007387349961737559097710…","aBits":"11101110000011100011100100101001000100011100110100001110001001010100001000011011010000110010111011000100011110001101110100101001","xBits":"10000000000011100011100100101001000100011100110100001110001001010100001000011011010000110100111011000100011110001101110100101001","miss":90},{"id":"shift96","label":"Row minus 2^(-96)","r":"3.83177087217729639908170141931439…","x":"0.50021703007387349961737559138099…","a":"0.92990453007387349961737559136837…","aBits":"11101110000011100011100100101001000100011100110100001110001001010100001000011011010000110100110111000100011110001101110100101001","xBits":"10000000000011100011100100101001000100011100110100001110001001010100001000011011010000110100111011000100011110001101110100101001","miss":95},{"id":"shift116","label":"Row minus 2^(-116)","r":"3.83177087217729639908170141931439…","x":"0.50021703007387349961737559138099…","a":"0.92990453007387349961737559138099…","aBits":"11101110000011100011100100101001000100011100110100001110001001010100001000011011010000110100111011000100011110001100110100101001","xBits":"10000000000011100011100100101001000100011100110100001110001001010100001000011011010000110100111011000100011110001101110100101001","miss":116},{"id":"shift128","label":"Row minus 2^(-128)","r":"3.83177087217729639908170141931439…","x":"0.50021703007387349961737559138099…","a":"0.92990453007387349961737559138099…","aBits":"11101110000011100011100100101001000100011100110100001110001001010100001000011011010000110100111011000100011110001101110100101000","xBits":"10000000000011100011100100101001000100011100110100001110001001010100001000011011010000110100111011000100011110001101110100101001","miss":128}];
+const by=id=>document.getElementById(id),ctx=by('ring').getContext('2d'),tau=2*Math.PI;
+const modeOf=id=>id.startsWith('cut')?'cut':id.startsWith('shift')?'shift':['left','right'].includes(id)?'original':id;
+const heads={cut:'Decimal truncation',shift:'Frozen orbit',matched:'Matching binary tails',center:'Superstable orbit',original:'Original grid'};
+const labels={left:'r = 3.8300',right:'r = 3.8325'};
+const blue='#64cbff',gold='#ffbd61',red='#ff876c',white='#f4f8ff';
+let d,k,timer=null;
+function ang(i){return tau*i/128-Math.PI/2}
+function paint(){
+ const g=ctx;g.setTransform(2,0,0,2,470,470);g.clearRect(-235,-235,470,470);
+ function arc(r,w,start,len,color){g.strokeStyle=color;g.lineWidth=w;g.beginPath();g.arc(0,0,r,ang(start),ang(start+len));g.stroke()}
+ function line(i,d1,d2,w,col){g.strokeStyle=col;g.lineWidth=w;g.beginPath();g.moveTo(Math.cos(ang(i))*d1,Math.sin(ang(i))*d1);g.lineTo(Math.cos(ang(i))*d2,Math.sin(ang(i))*d2);g.stroke()}
+ function text(s,x,y,f,c){g.textAlign='center';g.textBaseline='middle';g.fillStyle=c;g.font=f;g.fillText(s,x,y)}
+ arc(113,1,0,128,'#314661');arc(196,1,0,128,'#314661');arc(113,3,0,k,white);
+ for(let i=0;i<128;i++){
+  let miss=i+1===d.miss;
+  arc(172,32,i+.075,.85,d.aBits[i]==='1'?blue:'#203750');
+  arc(137,26,i+.075,.85,d.xBits[i]==='1'?gold:'#403849');
+  if(miss){arc(154,70,i-.1,1.2,red);line(i+.5,115,208,2.4,red)}
+  if(i%4===0)line(i,196,i%16===0?204:200,1.1,'#8397b2');
+  if(i%16===0){const t=ang(i);text(String(i||128),Math.cos(t)*218,Math.sin(t)*218,'13px monospace','#c6d5ec')}
+ }
+ line(k-.5,108,201,2,white);g.fillStyle=white;g.beginPath();g.arc(Math.cos(ang(k-.5))*201,Math.sin(ang(k-.5))*201,4.7,0,tau);g.fill();
+ const gone=d.miss!==null&&k>=d.miss;
+ text('DEPTH',0,-54,'bold 14px monospace','#b6c5de');text(String(k),0,-3,'bold 70px Arial',white);
+ text(gone?'HIDDEN':d.xBits[0]==='1'?'C LEADS':'B LEADS',0,52,'bold 17px monospace',gone?red:blue);
+}
+function show(depth){
+ k=Math.max(1,Math.min(128,depth));by('depth').value=k;by('kout').textContent=k+' / 128';
+ const m=d.miss,mode=modeOf(d.id),gone=m&&k>=m;
+ const verdict=m?'First miss at depth '+m:'Visible at every depth';
+ if(by('status').textContent!==verdict)by('status').textContent=verdict;
+ by('status').style.color=gone?red:white;
+ by('depth').setAttribute('aria-valuetext', 'Depth '+k+', '+(gone?'hidden since '+m:'visible'));
+ by('note').textContent=mode==='matched'?'The first seven bits pass. Every later pair matches exactly. This point lies strictly inside its cell at every depth.':mode==='center'?'The point is exactly ½. The floor rule assigns it to the upper cell. Its only 1 is the first bit.':mode==='shift'?'The orbit is unchanged. Only the row moves left by 2⁻'+String(+d.id.slice(5)).split('').map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[+c]).join('')+'. The first '+(m-1)+' digits pass.':mode==='original'?'This is the near-half phase of the original example. Its last visible depth is '+(m-1)+'. The exact three-cycle continues.':'Keeping '+d.id.slice(3)+' decimal places gives '+(m-1)+' successful digits. The first miss hides this phase at every finer depth.';
+ for(const t of ['r','a','x'])by(t).textContent=d[t];
+ by('jump').textContent=m?'First miss':'Depth 128';
+ let start=Math.max(1,Math.min(117,k-5)),html='';
+ for(const group of ['i','a','x']){
+   html+='<span class="key '+(group==='a'?'blue':group==='x'?'gold':'')+'">'+(group==='i'?'k':group)+'</span>';
+   for(let j=start;j<start+12;j++){
+    const bit=group==='i'?j:d[group+'Bits'][j-1];
+    const cl=group==='i'?'idx':(bit==='1'?'one ':'zero ')+(group==='a'?'blue':'gold')+(m===j?' bad':'')+(j===k?' chosen':'');
+    html+='<button tabindex="-1" data-at="'+j+'" class="'+cl+'" aria-label="Digit '+j+' '+group+' '+bit+'">'+bit+'</button>'
+   }
+ }
+ by('bits').innerHTML=html;
+ by('bitlabel').textContent='Digit '+k+' · '+d.aBits[k-1]+' / '+d.xBits[k-1]+' · '+(k===m?'first forbidden pair':gone?'already hidden since '+m:'prefix accepted');
+ paint()
+}
+function stop(){clearInterval(timer);timer=null;by('go').textContent='Play'}
+function pick(id){
+ stop();d=data.find(q=>q.id===id);const mode=modeOf(id);
+ for(const b of document.querySelectorAll('[data-case]'))b.setAttribute('aria-pressed',mode===modeOf(b.dataset.case));
+ const same=data.filter(q=>modeOf(q.id)===mode);
+ const select=by('scenario');select.hidden=same.length===1;
+ select.innerHTML=same.map(q=>'<option value="'+q.id+'">'+(labels[q.id]||q.label)+'</option>').join('');
+ select.value=id;by('mode').textContent=heads[mode];show(d.miss|| (mode==='matched'?92:7));
+}
+document.querySelectorAll('[data-case]').forEach(b=>b.onclick=()=>pick(b.dataset.case));
+by('scenario').onchange=e=>pick(e.target.value);by('depth').oninput=e=>{stop();show(+e.target.value)};
+by('bits').onclick=e=>{if(e.target.dataset.at){stop();show(+e.target.dataset.at);by('depth').focus({preventScroll:true})}};
+by('minus').onclick=()=>{stop();show(k-1)};by('plus').onclick=()=>{stop();show(k+1)};
+by('jump').onclick=()=>{stop();show(d.miss||128)};
+by('go').onclick=()=>{if(timer){stop();return}let end=d.miss||128;if(k>=end)show(1);by('go').textContent='Pause';timer=setInterval(()=>{show(k+1);if(k>=end)stop()},100)};
+by('ring').onclick=e=>{const box=e.currentTarget.getBoundingClientRect(),x=e.clientX-box.left-box.width/2,y=e.clientY-box.top-box.height/2;if(Math.hypot(x,y)<box.width*.22)return;stop();show(Math.floor(((Math.atan2(y,x)+Math.PI/2+tau)%tau)/tau*128)+1)};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+function revealEvidence(){
+ if(location.hash==='#evidence')by('evidence').open=true;
+}
+document.querySelector('a[href="#evidence"]').addEventListener('click',()=>{by('evidence').open=true});
+window.addEventListener('hashchange',revealEvidence);
+revealEvidence();
+pick('cut28');
+</script></body></html>

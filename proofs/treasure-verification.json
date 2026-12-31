@@ -1,0 +1,50 @@
+{
+  "lean": "4.19.0",
+  "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "flags": [
+    "--trust=0",
+    "-DwarningAsError=true"
+  ],
+  "modules": {
+    "lag-13/lean/Lag13Doubling.lean": {
+      "sha256": "4f80b0995678c449df5413464446766936a5681c80decc42ff87142cfebf0b59",
+      "theorem_declarations": 42,
+      "kernel_theorems": 93,
+      "dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "lag-13/lean/LagDepthLaw.lean": {
+      "sha256": "d81e209f9209c544d9f41c56fdfbc5d7eeb265ca04160577886d170601296700",
+      "theorem_declarations": 103,
+      "kernel_theorems": 283,
+      "dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "water-bear-ring/WaterBearRingPirate.lean": {
+      "sha256": "84cdc4641f1b740d2c67df79d9a78949320130322d3212c6cfabaa9294d64d27",
+      "theorem_declarations": 78,
+      "kernel_theorems": 122,
+      "dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "zetheon-sky/ZetheonSky.lean": {
+      "sha256": "44d4a767139b37432563e63b66f7aa38b2a4e0048bd791a4fe57261a04a5596d",
+      "theorem_declarations": 329,
+      "kernel_theorems": 844,
+      "dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  }
+}

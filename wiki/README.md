@@ -27,11 +27,11 @@ Optional browser checks use Playwright with local page fixtures and no external 
 
 **Reach** counts distinct links between site pages, including selectable Interactive exhibits. It collapses fragments, queries and host aliases. It ignores the outlinks of the site map, Reach and the wiki, plus shared navigation injected by JavaScript. A directory listing alone cannot repair a missing reading path. Distance counts page transitions. Expanding a section can take another interaction.
 
-The chart uses ordinary PageRank with damping 0.85. The sitemap has 114 pages. Reach adds eight reviewed, non-indexed experiments from `ARCHIVE` in `assets/build_reach.py`. Each needs a link from its reader and a route back. The check repeats the walk with the Interactive hub removed. Keep the reader links in the generated Atlas navigation or in the source page for a hand-built reader. Keep the return path in static HTML.
+The chart uses ordinary PageRank with damping 0.85. The sitemap has 116 pages. Reach adds eight reviewed, non-indexed experiments from `ARCHIVE` in `assets/build_reach.py`. Each needs a link from its reader and a route back. The check repeats the walk with the Interactive hub removed. Keep the reader links in the generated Atlas navigation or in the source page for a hand-built reader. Keep the return path in static HTML.
 
 **The wiki** adds 21 nodes from the dated README snapshot, including the site repository and organization profile. Links to project files resolve to that project. The 19 research projects have their own entries. Only observed links count. The five editorial companion suggestions do not create edges.
 
-The [ranking comparison](https://encapsulatorp.com/wiki/#ranking) measures two restart distributions on the same graph of 143 nodes. Ordinary PageRank gives each node one share. The weighted version starts with one for every node and adds the following preferences. Pages with no outgoing edges restart from that same distribution.
+The [ranking comparison](https://encapsulatorp.com/wiki/#ranking) measures two restart distributions on the same graph of 145 nodes. Ordinary PageRank gives each node one share. The weighted version starts with one for every node and adds the following preferences. Pages with no outgoing edges restart from that same distribution.
 
 | Preference | Extra shares |
 | --- | --- |
@@ -47,20 +47,20 @@ Run `python3 wiki/audit.py /path/to/earlier-checkout .` to compare built HTML us
 
 | Reader graph | Original 73e1e4e | Wiki 04f4116 | Treasures ce2eaf8 | This patch |
 | --- | ---: | ---: | ---: | ---: |
-| Reachable from Home | 110/121 | 116/122 | 122/122 | 122/122 |
-| Directed links | 1,136 | 1,191 | 1,252 | 1,298 |
+| Reachable from Home | 110/121 | 116/122 | 122/122 | 124/124 |
+| Directed links | 1,136 | 1,191 | 1,252 | 1,327 |
 | Pages with fewer than two incoming links | 21 | 7 | 0 | 0 |
 | Dead ends outside the directories | 2 | 0 | 0 | 0 |
 | Longest finite shortest path | 3 | 2 | 2 | 2 |
 
-Home reaches 41 pages in one link and 80 in two. All 119 pages outside the three directories can return Home. The indexed-only audit remains separate and covers 114 pages with 1,224 links.
+Home reaches 41 pages in one link and 82 in two. All 121 pages outside the three directories can return Home. The indexed-only audit remains separate and covers 116 pages with 1,253 links.
 
-**Why the original chart showed twelve.** Holding its parser and 124 HTML paths fixed gives 112 reachable originally, 116 with the wiki, and 122 in both the updated Treasures draft and this revision. The wiki connected the Atlas section, research plan and two counterexamples. Treasures and Interactive link the six remaining experiments. This revision adds 46 directed links, including paths between the archive exhibits and their readers. The six experiments are phase slip, torus, threshold, Poincaré, Recamán and Recamán obstructions. The two remaining paths are a Grassmannian build template and an alternate copy of the logistic proof. The [published study](../atlas/grassmannian-15/) and [canonical proof](../atlas/proofs/logistic-collapse-vanishing.html) are linked. The reader graph also omits two standalone downloads and includes Reach and the wiki itself.
+**Why the original chart showed twelve.** Holding its parser and 124 HTML paths fixed gives 112 reachable originally, 116 with the wiki, and 122 here. The wiki connected the Atlas section, research plan and two counterexamples. The interactive index restored six experiments. This patch adds paths to them even with the hub removed. They are phase slip, torus, threshold, Poincaré, Recamán and Recamán obstructions. The two remaining paths are a Grassmannian build template and an alternate copy of the logistic proof. The [published study](../atlas/grassmannian-15/) and [canonical proof](../atlas/proofs/logistic-collapse-vanishing.html) are linked. The reader graph also omits two standalone downloads and includes Reach, the wiki, Water-Bear Ring Pirate and Zetheon’s sky.
 
 | Selected results | Incoming site pages, original → current | Ordinary → weighted rank on the current joint graph |
 | --- | ---: | ---: |
 | Alternating towers | 9 → 12 | 25 → 12 |
-| Mixed towers | 5 → 8 | 36 → 14 |
-| Collatz in two norms | 5 → 9 | 20 → 11 |
+| Mixed towers | 5 → 8 | 38 → 14 |
+| Collatz in two norms | 5 → 9 | 19 → 11 |
 
 The last column compares two editorial settings on the same version of the site. It is independent of the change in inbound links over time.

@@ -62,6 +62,9 @@ ALIASES = {
 }
 # A priority rationale is separate from the scope of the mathematical result.
 REASONS = {
+    "lag-depth": "The limit holds along positive starts with odd stride at a shared positive scale. The first-block identity for every lag at depth three would settle an open cycle question.",
+    "water-bear-ring": "Move only the grid to see how the mask can fail while the cycle stays put. Depth counts binary digits.",
+    "zetheon-sky": "The sampler and the flight controls test separate results. Earlier gates and rotor work are included once in this module.",
     "collatz-mahler": "One classification predicts every higher precision. You can test three maps in the calculator and trace the proof to its receipt.",
     "alternating-tower-convergence": "This establishes the two phases needed to understand the sharp ceiling. The written proof includes a numerical cross-check.",
     "four-gate": "The classification, derivation and formal replay are available together. The first denominator is restricted.",
@@ -177,6 +180,9 @@ def collect(root: Path, twelve, forms):
                "Decode HopfRead Crossing Aim ParityLaw ParityPartition FractalSchedules "
                "TwoLeg Driver Envelope Growth Stationary Returns Histories ShiftPowers Audit").split()
     lag = entries["lag-13"]
+    lag.link("Compare 9 and 18", "#result-lag-depth")
+    entries["four-gate"].link("One sample through 751", "#result-zetheon-sky")
+    entries["water-bear-ring"].link("Compare the Water Bear quest", "../treasure-hunt/water-bear/")
     positions = {name + ".lean": rank for rank, name in enumerate(modules)}
     lag.files = dict(sorted(lag.files.items(), key=lambda pair: positions.get(pair[1], len(positions))))
     lag.notes.append("Start with TopThirteen for the decoder, Actual for the flight and Original for the pairing convention. ParityAudit explains why equal pairs matter.")

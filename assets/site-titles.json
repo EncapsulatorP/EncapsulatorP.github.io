@@ -107,6 +107,8 @@
   "/proofs/four-gate/": "Zetheon’s first checked channel · Prime kinship · Four-gate series",
   "/proofs/": "Proofs",
   "/proofs/lag-13/Lag-13.html": "One rim, five exits · lag 13 at depth three",
+  "/proofs/water-bear-ring/Water-Bear-Ring-Pirate.html": "Water-Bear Ring Pirate · When a stable orbit disappears",
+  "/proofs/zetheon-sky/Zetheon-Sky.html": "Zetheon’s sky · Collatz & Newton",
   "/treasure-hunt/": "Treasure Hunt · Mathematical quests and proofs",
   "/treasure-hunt/proof-of-annoyance/": "Prime phases near Khinchin’s constant · Pirates against the crown · Proof of Annoyance",
   "/treasure-hunt/quest/": "Zebracorn crew · the flat tangent hides a cubic",
@@ -228,7 +230,9 @@
   ],
   "Proof projects": [
    "/proofs/four-gate/",
-   "/proofs/lag-13/Lag-13.html"
+   "/proofs/lag-13/Lag-13.html",
+   "/proofs/water-bear-ring/Water-Bear-Ring-Pirate.html",
+   "/proofs/zetheon-sky/Zetheon-Sky.html"
   ],
   "Interactive exhibits": [
    "/interactive/banquet-after-conquest.html",

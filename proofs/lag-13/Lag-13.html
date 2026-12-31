@@ -30,9 +30,29 @@ table{width:100%;border-collapse:collapse;font:13px/1.6 var(--mono);font-variant
 
 /* The canvas keeps its night stage; everything around it is on site paper. */
 body{background:#f4f5fa;color:#18243a}.light,.formula{background:#eeedf6}.formula{color:#18243a}button,select,input[type=number]{background:#fafbfd;border-color:#d5d9e6}button:hover,select:hover{background:#dfe8ff}button.active,button[aria-pressed=true]{background:#284cad;color:#fff;border-color:#284cad}.left .foot{color:#b5c8df}.left{--gold:#ffbf60;--sky:#80d9ff;--pale:#c0cee3;--line:#283954;color:#f2f7ff}.left button{background:#111f35;border-color:#394c69;color:#f2f7ff}.left button:hover{background:#203454}.left small{color:#9fb3cd}
+#doubling { scroll-margin-top:14px }
+#doubling .cols > div { min-width:0 }
+#doubling .tog { align-items:center; gap:8px }
+#doubling [hidden] { display:none }
+#doubling label { display:flex; align-items:center; gap:6px; font-size:13px; white-space:nowrap }
+#doubling th[scope=row] { vertical-align:middle }
+#doubling tr:last-child th { border-bottom:0 }
+#doubling input { max-width:95px }
+#doubling table { table-layout:fixed; margin-top:12px }
+#doubling th:first-child { width:26% }
+#doubling td { overflow-wrap:anywhere }
+#doubling th[scope=col] { font:600 14px var(--mono); color:var(--sky) }
+#doubling .formula { min-height:3em; font-size:14px }
+#doubling a { text-decoration:underline; text-underline-offset:3px }
+#doubling .trails { line-height:2 }
+#doubling .rate { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:15px 0 }
+#doubling .rate div { border-top:1px solid var(--line); padding-top:10px; color:var(--pale); font-size:13px }
+#doubling .rate b { display:block; color:var(--sky); font:30px/1.35 Georgia,serif }
+@media(max-width:900px) { header nav a[href="#doubling"] { display:inline } }
+@media(max-width:410px) { header .eyebrow { display:none } header nav { width:100%; justify-content:space-between } }
 </style></head><body>
 <div class="sf-band"><div class="sf-top" role="banner"><a class="sf-brand" href="../../"><img src="../../assets/logo-encapsulatorp-96.png" alt="" width="27" height="27">EncapsulatorP</a><nav class="is-standalone-nav" aria-label="Site navigation"><a href="../../">Home</a><a href="../../treasures/">Treasures</a><a href="../../interactive/">Interactive</a><a href="../../proofs/">Proofs</a><a href="../../atlas/README.html">Atlas</a><a href="../../map/">Map</a><a href="../../evidence/">Evidence</a></nav></div></div>
-<header><div class="eyebrow">Dynamics</div><nav><a href="#readout">Decoder</a><a href="#parity">Parity</a><a href="https://encapsulatorp.com/interactive/?topic=riemann-hypersphere" target="_blank" rel="noopener">Open original ↗</a></nav></header>
+<header><div class="eyebrow">Dynamics</div><nav><a href="#readout">Decoder</a><a href="#parity">Parity</a><a href="#doubling">Doubling · 9 and 18</a><a href="https://encapsulatorp.com/interactive/?topic=riemann-hypersphere" target="_blank" rel="noopener">Open original ↗</a></nav></header>
 <main>
 <div class="heading"><div class="eyebrow">Spinning top &nbsp;/&nbsp; Standard Collatz &nbsp; · &nbsp; Lag 13</div>
 <h1>One rim, five exits</h1><p class="intro">Start on the five-odd ring. Advance three steps. Two heights tell you whether the left history freezes, the right history freezes, or both move.</p></div>
@@ -81,6 +101,50 @@ body{background:#f4f5fa;color:#18243a}.light,.formula{background:#eeedf6}.formul
 </div><div><div class="eyebrow">05 &nbsp; / &nbsp; Survival limit</div><h2>Why the freeze ends</h2><p>Two consecutive odd inputs are impossible, so a 13-step count lies between 0 and 7. At depth n the score is the difference of two such counts. To freeze, n must equal 3|D|. This caps the depth at 21, or 15 for a start on J = 5.</p>
 <p><strong>Sharp examples</strong> &nbsp; Start 46,025 reaches 5 → 0 in 15 rounds. Start 2,078,079 reaches 7 → 0 in 21. These seeds extend beyond the site sample. Drag the depth control one step further to break the freeze.</p><div class="tog"><button data-show="46025,0,15">Try round 15</button><button data-show="2078079,0,21">Try round 21</button></div>
 <p class="note">The lag-13 orbit cannot realize any of the three 60-round examples on the left. Its score always lies in [−7, 7].</p></div></div></section>
+<section id="doubling" aria-labelledby="doubling-title">
+<div class="eyebrow">06 &nbsp; / &nbsp; Doubling at lag 13</div>
+<h2 id="doubling-title">Can two readings recover the word?</h2>
+<div class="cols">
+<div>
+<p>Start with 9 and 18. The first and last ratios agree, so the two normalized heights match at any shared positive scale. The histories move by the same amounts. Yet the three parity pairs tell different stories.</p>
+<div class="tog" id="double-controls" hidden>
+<label>Start x <input type="number" min="1" max="65536" value="9" id="double-seed"></label>
+<button data-pair="9">9 and 18</button><button data-pair="240">240 and 480</button><button data-pair="739">739 and 1,478</button>
+</div>
+<table aria-label="Exact comparison at lag 13 and depth three">
+<thead><tr><th>Start</th><th scope="col" id="double-x">9</th><th scope="col" id="double-y">18</th></tr></thead>
+<tbody>
+<tr><th scope="row">Ratio at 0</th><td>9/10</td><td>18/20</td></tr>
+<tr><th scope="row">Ratio at 3</th><td>7/8</td><td>14/16</td></tr>
+<tr><th scope="row">Word</th><td>AB BA BB</td><td>BB AB BA</td></tr>
+<tr><th scope="row">Shifts</th><td>(−3, −3)</td><td>(−3, −3)</td></tr>
+</tbody></table>
+<div class="formula" id="double-verdict" role="status">Both heights match. The word changes.</div>
+<p class="note">Each ratio divides the current value by the value 13 steps later. Read odd as A and even as B. Doubling inserts an even step before the original orbit. At lag 13 and depth 3 the two heights match exactly when steps 2, 12 and 15 of the original orbit are even.</p>
+<div class="tog" id="double-views" hidden><button data-show="9,0,3">Plot 9 ↑</button><button data-show="18,0,3">Plot 18 ↑</button></div>
+</div>
+<div class="light">
+<h3>How often does the word change?</h3>
+<p>Among starts with matching heights, count those with a different word. Try lag 3 at depth 4 to see the first block diverge from the limit.</p>
+<div class="tog" id="census-controls" hidden>
+<label>Lag <select id="census-lag"></select></label>
+<label>Depth <select id="census-depth"></select></label>
+<button id="census-contrast">Try 3 at depth 4</button>
+</div>
+<div role="status" aria-atomic="true">
+<div class="rate"><div>First block<b id="census-rate">24/25</b></div><div>Limit<b id="census-limit">24/25</b></div></div>
+<p id="census-counts">Of the first 65,536 starts, 17,075 match both heights. The word changes for 16,392 of them.</p>
+<p class="note" id="census-extra">There are no extra matches from odd returns in this block.</p>
+</div>
+<details><summary>When does 24/25 hold?</summary>
+<p class="note">Fix a positive lag and depth. Use standard Collatz steps, continuing through 1, and compare x with 2x at time zero and at the chosen depth. Each block contains 2<sup>lag + depth</sup> starts. The display begins at 1 with stride 1.</p>
+<p class="note">For any positive start and positive odd stride, the fraction over growing prefixes tends to 24/25 exactly at depth 3 with lag at least 3, or lag 3 with depth 4. A full block in those cases gives 24/25 exactly when no odd return adds an extra match. Lag 13 admits no such return.</p>
+<p class="note"><strong>Open question.</strong> At depth 3, proving 24/25 on the first block of consecutive positive starts for every lag of at least 3 would be equivalent to ruling out all positive cycles beyond 1, 2, 4. The proof establishes this equivalence. The cycle question remains open.</p>
+</details>
+</div></div>
+<p class="note trails"><a href="lean/Lag13Doubling.lean">Lean · 9 and 18</a> &nbsp; · &nbsp; <a href="lean/LagDepthLaw.lean">Lean · the lag and depth law</a> &nbsp; · &nbsp; <a href="../treasure-verification.json">Verification record</a> &nbsp; · &nbsp; <a href="../../treasures/#result-lag-depth">Treasures · proof and scope</a></p>
+<p class="note muted">Zolton &amp; ChatGPT (Codex) · 31 December 2026</p>
+</section>
 <footer>Offline experiment · December 2026 · <a href="https://github.com/EncapsulatorP/EncapsulatorP.github.io/blob/14bd875e69c84b55fd586117292db054d8a38a7e/interactive/riemann-hypersphere.js#L552-L555" target="_blank" rel="noopener">Pinned top13 preset ↗</a> · Continuous scalar observables on two sign histories. No arithmetic zero data enter this model.</footer></main>
 <script>
 'use strict';
@@ -209,6 +273,89 @@ function parity(only){
  $('mixed').classList.toggle('active',only);$('free').classList.toggle('active',!only)
 }
 $('mixed').onclick=()=>parity(true);$('free').onclick=()=>parity(false);
+function compareDouble() {
+  const x=clamp('double-seed'), a=orbit(x,16), b=orbit(2*x,16);
+  const matches=i=>a[i].x*b[i+13].x===b[i].x*a[i+13].x;
+  const starts=[x,2*x];
+  const plots=$('double-views').querySelectorAll('button');
+  const rows=$('doubling').querySelector('tbody').rows;
+  const words=[a,b].map((path,j)=>{
+    const ratio=i=>path[i].x+'/'+path[i+13].x;
+    const word=[0,1,2].map(i=>'BA'[path[i].odd]+'BA'[path[i+13].odd]).join(' ');
+    const d=count(path,0)-count(path,3);
+    const shifts='('+sign(-3-3*d)+', '+sign(-3+3*d)+')';
+    [ratio(0),ratio(3),word,shifts].forEach((s,i)=>rows[i].cells[j+1].textContent=s);
+    plots[j].dataset.show=starts[j]+',0,3';
+    plots[j].textContent='Plot '+fmt(starts[j])+' ↑';
+    return word;
+  });
+  $('double-x').textContent=fmt(x);
+  $('double-y').textContent=fmt(2*x);
+  $('double-verdict').textContent=(matches(0)&&matches(3)?'Both heights match. ':
+    matches(0)?'Only the first height matches. ':matches(3)?'Only the last height matches. ':'Neither height matches. ')+
+    (words[0]===words[1]?'The word stays the same.':'The word changes.');
+  for(const button of document.querySelectorAll('[data-pair]')) button.setAttribute('aria-pressed',Number(button.dataset.pair)===x);
+}
+for(const button of document.querySelectorAll('[data-pair]')) button.onclick=()=>{
+  $('double-seed').value=button.dataset.pair;
+  compareDouble();
+};
+$('double-seed').onchange=compareDouble;
+
+// Count directly using the parity criteria, independently of the Jacobsthal limit.
+function firstBlock(t,d) {
+  const size=2**(t+d), path=new Array(t+d);
+  let matched=0, changed=0, extra=0;
+  // Here t+d ≤ 18. Even the bound 2^18 · 3^18 + (3^18−1)/2 is below 2^53.
+  for(let x=1;x<=size;x++) {
+    path[0]=x;
+    for(let i=1;i<path.length;i++) {
+      const prev=path[i-1];
+      path[i]=prev%2?3*prev+1:prev/2;
+    }
+    const u=path[d-1], v=path[t+d-1];
+    if(path[t-1]%2) continue;
+    if(u%2 || v%2) {
+      if(u!==v) continue;
+      extra++;
+    }
+    matched++;
+    if(x % (2**d) || path[t-1] % (2**(d+1))) changed++;
+  }
+  return {size,matched,changed,extra};
+}
+function census() {
+  const t=Number($('census-lag').value), d=Number($('census-depth').value);
+  const {size,matched,changed,extra}=firstBlock(t,d);
+  const J=n=>(2**(n+1)+(-1)**n)/3;
+  const base=J(Math.min(t,d))**2*J(Math.abs(t-d));
+  const same=J(Math.max(t-d,0));
+  const gcd=(a,b)=>b?gcd(b,a%b):a;
+  const fraction=(a,b)=>{
+    const divisor=gcd(a,b);
+    return a===0?'0':(a/divisor)+'/'+(b/divisor);
+  };
+  $('census-rate').textContent=fraction(changed,matched);
+  $('census-limit').textContent=fraction(base-same,base);
+  $('census-counts').textContent='Of the first '+fmt(size)+' starts, '+fmt(matched)+
+    (matched===1?' matches':' match')+' both heights. The word changes for '+fmt(changed)+' of them.';
+  $('census-extra').textContent=extra?
+    'An odd value returns after '+t+' steps, adding '+extra+(extra===1?' extra match.':' extra matches.'):
+    'There are no extra matches from odd returns in this block.';
+  $('census-contrast').textContent=t===3&&d===4?'Back to lag 13':'Try 3 at depth 4';
+}
+for(const [id,max,value] of [['census-lag',13,13],['census-depth',5,3]]) {
+  for(let i=1;i<=max;i++) $(id).add(new Option(i,i,i===value,i===value));
+  $(id).onchange=census;
+}
+$('census-contrast').onclick=()=>{
+  const reset=$('census-lag').value==='3' && $('census-depth').value==='4';
+  $('census-lag').value=reset?13:3;
+  $('census-depth').value=reset?3:4;
+  census();
+};
+for(const id of ['double-controls','double-views','census-controls']) $(id).hidden=false;
+compareDouble();census();
 let frame,last=0;
 function tick(t){if(!spin)return;if(t-last>32){yaw+=.008;draw();last=t}frame=requestAnimationFrame(tick)}
 function run(s){spin=s;cancelAnimationFrame(frame);$('spin').textContent=s?'Pause':'Spin';if(s)frame=requestAnimationFrame(tick)}

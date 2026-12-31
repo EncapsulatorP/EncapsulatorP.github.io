@@ -1,6 +1,7 @@
 """Run under lake env python3 verify.py or with Lean and matching Mathlib already on the paths."""
 from pathlib import Path
 import hashlib, os, re, shutil, subprocess, sys, tempfile
+import treasure_audit
 
 root=Path(__file__).resolve().parent
 modules=['Histories', 'ShiftPowers', 'Schedule', 'Returns', 'Stationary', 'TwoLeg', 'Boundary', 'Growth', 'HopfRead', 'Rare', 'Envelope', 'Aim', 'Decode', 'Driver', 'Crossing', 'RingRead', 'ParityLaw', 'ParityPartition', 'TopThirteen', 'Actual', 'FractalSchedules', 'Original', 'ParityAudit', 'Audit']
@@ -37,5 +38,6 @@ with tempfile.TemporaryDirectory() as tmp:
             used={x.strip() for x in group.split(',')}
             if not used<=allowed: raise SystemExit('Unexpected dependencies '+str(used-allowed))
         count+=len(decl)
+    treasure_audit.verify(Path(tmp), env, version, "--refresh-treasures" in sys.argv)
 print(f'PASS. {count} theorem declarations, {len(modules)} modules including the import check.')
 print('Zero admissions. No project axioms. All reported dependencies within',sorted(allowed))

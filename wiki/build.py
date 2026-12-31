@@ -33,7 +33,9 @@ SPECIAL = {
     "atlas/collatz-mahler.html": ("lean", "Fixed-depth degree laws only. The stopping problem remains open."),
     "atlas/proofs/mixed-tower-criterion.html": ("written", "Convergence under caps. Lean checks are reported, with private source and outside review pending."),
     "proofs/four-gate/": ("lean", "A saved replay covers four prescribed first denominators. The unrestricted question remains open."),
-    "proofs/lag-13/Lag-13.html": ("lab", "Compare the parity of mixed pairs with that of all pairs at lag 13."),
+    "proofs/lag-13/Lag-13.html": ("lean", "Compare the words for 9 and 18. Check the 24/25 limit against the first block."),
+    "proofs/water-bear-ring/Water-Bear-Ring-Pirate.html": ("lean", "A binary mask loses a point at digit 92 while the orbit stays stable."),
+    "proofs/zetheon-sky/Zetheon-Sky.html": ("lean", "Recover four prime indicators from one sample. General prime steering assumes PrimeSupply."),
     "atlas/dyadic-classification.html": ("review", "Research draft on fixed-depth iterates."),
     "treasure-hunt/proof-of-annoyance/": ("conditional", "Dependence at harmonic 512. Check the external inputs to the Khinchin argument."),
     "treasure-hunt/water-bear/": ("counter", "A change of coordinates can erase the legs."),
@@ -46,6 +48,11 @@ SPECIAL = {
 
 
 CHECKS = {
+    "proofs/water-bear-ring/Water-Bear-Ring-Pirate.html": [
+        ("proofs/water-bear-ring/WaterBearRingPirate.lean", "Survival proof"),
+        ("proofs/water-bear-ring/reproduce.py", "36 cases")],
+    "proofs/zetheon-sky/Zetheon-Sky.html": [("proofs/zetheon-sky/ZetheonSky.lean", "Sky proofs"),
+                                           ("proofs/zetheon-sky/check_tapes.py", "Flight checks")],
     "atlas/entries/alternating-tower-convergence.html": [("atlas/reproduce.py", "Decimal check")],
     "atlas/collatz-mahler.html": [("atlas/collatz-mahler-receipt.json", "Lean receipt"),
                                  ("atlas/verify_collatz_mahler.cjs", "Integer check")],
@@ -54,6 +61,7 @@ CHECKS = {
     "proofs/four-gate/": [("proofs/four-gate/lean-replay.log", "Replay log")],
     "proofs/lag-13/Lag-13.html": [("proofs/lag-13/lean/ParityAudit.lean", "Parity audit"),
                                 ("proofs/lag-13/lean/TopThirteen.lean", "Schedule recovery"),
+                                ("proofs/lag-13/lean/LagDepthLaw.lean", "Lag and depth law"),
                                 ("proofs/two-leg-lag13/TwoLegLag13.lean", "Two-leg extension")],
     "kernels/": [("proofs/kernel-bridge/KernelBridge.lean", "Fixed-point bridge")],
     "treasure-hunt/proof-of-annoyance/": [("proofs/proof-of-annoyance/README.md", "Assumptions"),
