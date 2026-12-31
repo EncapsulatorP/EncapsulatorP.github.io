@@ -59,7 +59,17 @@ const LM = (() => {
     for (let step = 0; step < e; step++) { const nx = new Uint8Array(N * N); for (let u = 0; u < N; u++) for (let z = 0; z < N; z++) { const c = cur[u * N + z]; if (!c) continue;
       for (const [a, b] of sh.D) { const uu = u + a, zz = z + b; if (uu < N && zz < N) nx[uu * N + zz] = (nx[uu * N + zz] + c) % mod; } } cur = nx; }
     return cur; }
-  return {SHAPES, size, maskFn, rowStart, density, attractors, cellOf, fit, search, escape, lambdaOf, orbit, cycle, powerSupport, R0, DR, NC};
+  // Polygon map: f(z) = r e^{2 pi i p/q} z (1 - z^q). It commutes with the 1/q turn, so the q spokes arg z = 2 pi k/q are
+  // carried to each other, and along a spoke the radius follows the real map h_q(x) = r x (1 - x^q). q = 1 is the logistic map.
+  const hq = (q, r, x) => r * x * (1 - Math.pow(x, q));
+  const critQ = q => Math.pow(q + 1, -1 / q);
+  const rmaxQ = q => Math.pow(q + 1, 1 + 1 / q) / q;
+  function fz(q, p, r, zr, zi) { let wr = 1, wi = 0; for (let j = 0; j < q; j++) { const t = wr * zr - wi * zi; wi = wr * zi + wi * zr; wr = t; }
+    const ar = zr * (1 - wr) + zi * wi, ai = zi * (1 - wr) - zr * wi, a = 2 * Math.PI * p / q, lr = r * Math.cos(a), li = r * Math.sin(a); return [lr * ar - li * ai, lr * ai + li * ar]; }
+  function radii(q, r, transient, keep) { let x = critQ(q); for (let n = 0; n < transient; n++) x = hq(q, r, x); const seq = []; for (let n = 0; n < keep; n++) { seq.push(x); x = hq(q, r, x); }
+    let period = 0; for (let m = 1; m <= keep / 2 && !period; m++) { let ok = true; for (let i = 0; i + m < keep; i++) if (Math.abs(seq[i + m] - seq[i]) > 1e-7) { ok = false; break; } if (ok) period = m; }
+    return {seq, period, start: transient}; }
+  return {hq, critQ, rmaxQ, fz, radii, SHAPES, size, maskFn, rowStart, density, attractors, cellOf, fit, search, escape, lambdaOf, orbit, cycle, powerSupport, R0, DR, NC};
 })();
 // MATH-END
 if (typeof module !== 'undefined') module.exports = LM;
@@ -128,5 +138,29 @@ if (typeof document !== 'undefined') (() => {
     else msg = 'Past the branch point the attractor has ' + (cyc.length >= 64 ? 'not settled into a short cycle' : cyc.length + ' points') + ' at this distance.';
     $('polyOut').textContent = msg; pc.setAttribute('aria-label', 'Orbit around the fixed point for q = ' + q + ', s = ' + s.toFixed(4) + '. ' + msg); }
   $('q').oninput = drawPoly; $('s').oninput = drawPoly; new ResizeObserver(drawPoly).observe(pc);
+  /* ---------- polygon map ---------- */
+  const c3 = $('poly3'), g3 = c3.getContext('2d'), b3 = $('bif3'), gb = b3.getContext('2d'); const BIF = {};
+  function fit(cv, cx) { const b = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1; cv.width = b.width * dpr; cv.height = b.height * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, b.width, b.height); return [b.width, b.height]; }
+  function drawMap() { const q = +$('q3').value, ps = $('p3'); ps.max = Math.max(1, q - 1); ps.disabled = q < 3; if (+ps.value > q - 1) ps.value = Math.max(1, q - 1); const p = q === 1 ? 0 : +ps.value;
+    const rm = LM.rmaxQ(q), r = 1 + (+$('r3').value) * (rm - 1); $('q3Out').textContent = q; $('p3Out').textContent = p; $('r3Out').textContent = r.toFixed(4) + ' of ' + rm.toFixed(4);
+    const o = LM.radii(q, r, 6000, 128), [w, h] = fit(c3, g3), sc = Math.min(w, h) * 0.46, X = (x, k) => w / 2 + x * sc * Math.cos(2 * Math.PI * k / q), Y = (x, k) => h / 2 - x * sc * Math.sin(2 * Math.PI * k / q);
+    g3.strokeStyle = 'rgba(120,120,120,.35)'; g3.lineWidth = 1; for (let k = 0; k < q; k++) { g3.beginPath(); g3.moveTo(w / 2, h / 2); g3.lineTo(X(1, k), Y(1, k)); g3.stroke(); }
+    g3.beginPath(); g3.arc(w / 2, h / 2, sc, 0, 2 * Math.PI); g3.stroke();
+    const rs = o.period ? o.seq.slice(0, o.period) : o.seq;
+    if (o.period && o.period <= 16 && q >= 2) { g3.strokeStyle = '#0f8a6a'; g3.lineWidth = 1.3; for (const x of rs) { g3.beginPath(); for (let k = 0; k <= q; k++) k ? g3.lineTo(X(x, k), Y(x, k)) : g3.moveTo(X(x, k), Y(x, k)); g3.stroke(); } }
+    g3.fillStyle = '#6c46c4'; for (const x of rs) for (let k = 0; k < q; k++) g3.fillRect(X(x, k) - 1.5, Y(x, k) - 1.5, 3, 3);
+    if (o.period && o.period <= 8) { g3.strokeStyle = 'rgba(194,65,12,.8)'; g3.lineWidth = 1; g3.beginPath(); const L = o.period * q; for (let n = 0; n <= L; n++) { const x = o.seq[n % o.period], k = (p * (o.start + n)) % q; n ? g3.lineTo(X(x, k), Y(x, k)) : g3.moveTo(X(x, k), Y(x, k)); } g3.stroke(); }
+    const name = q === 1 ? 'point' : q === 2 ? 'segment' : 'regular ' + q + '-gon'; let msg;
+    if (q === 1) msg = 'q = 1 is the logistic map itself. ';
+    else msg = '';
+    if (o.period === 1) msg += 'One ' + name + ', radius ' + o.seq[0].toFixed(4) + ' (exact value (1 − 1/r)^(1/q) = ' + Math.pow(1 - 1 / r, 1 / q).toFixed(4) + ')' + (q > 2 && p > 1 ? ', visited in steps of ' + p + ' as a star.' : '.');
+    else if (o.period) msg += o.period + ' nested ' + name + 's: the radius has period ' + o.period + '.';
+    else msg += 'Chaotic radius: the points fill bands' + (q > 1 ? ', and every one of them still sits on one of the ' + q + ' spokes.' : '.');
+    $('map3Out').textContent = msg; c3.setAttribute('aria-label', 'Attractor of the polygon map for q = ' + q + ', p = ' + p + ', r = ' + r.toFixed(4) + '. ' + msg);
+    const [bw, bh] = fit(b3, gb), cols = Math.max(120, Math.min(520, Math.round(bw))); if (!BIF[q] || BIF[q].length !== cols) { const A = []; for (let i = 0; i < cols; i++) { const rr = 1 + (i + 0.5) / cols * (rm - 1); A.push(LM.radii(q, rr, 400, 60).seq); } BIF[q] = A; }
+    gb.fillStyle = 'rgba(108,70,196,.55)'; BIF[q].forEach((a, i) => { for (const x of a) gb.fillRect(i / cols * bw, bh - 4 - x * (bh - 8), 1.2, 1.2); });
+    gb.strokeStyle = '#c2410c'; gb.lineWidth = 1.2; const mx = (r - 1) / (rm - 1) * bw; gb.beginPath(); gb.moveTo(mx, 0); gb.lineTo(mx, bh); gb.stroke();
+    b3.setAttribute('aria-label', 'Bifurcation diagram of the radius map for q = ' + q + ', r from 1 to ' + rm.toFixed(4) + ', marker at r = ' + r.toFixed(4)); }
+  for (const id of ['q3', 'p3', 'r3']) $(id).oninput = drawMap; new ResizeObserver(drawMap).observe(c3);
   syncDepth(); resize(); build(); drawPoly();
 })();

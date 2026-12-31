@@ -18,6 +18,7 @@
     .lm button[aria-pressed=true]{background:var(--ix-accent);color:#fff;border-color:var(--ix-accent)}
     .lm canvas{display:block;width:100%;background:var(--ix-stage);border:1px solid var(--ix-line);border-radius:12px;touch-action:none}
     #strip{height:520px;cursor:grab}#poly{height:440px}
+    .lm .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}.lm .pair canvas{height:400px}
     .lm .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
     .lm .stats div{background:var(--ix-surface);border:1px solid var(--ix-line);border-radius:10px;padding:9px 12px}
     .lm .stats small{display:block;font-size:11.5px;color:var(--ix-muted)}.lm .stats strong{font:500 22px Georgia,serif}
@@ -30,7 +31,7 @@
 </head>
 <body>
 <main class="ix-exhibit lm">
-  <header class="ix-header"><div><p class="ix-kicker">Interactive · logistic map × digit fractals</p><h1>Logistic strips</h1><p>The logistic bifurcation diagram wrapped on a Möbius band whose surface is a digit fractal: the <a href="wansun.html">Wansun</a> triangles, or a square, pentagon, hexagon or octagon. Search for the alignment where the attractor sits most, or least, on the shape. Then leave the real axis and watch the map branch into q arms instead of two.</p></div><div class="ix-signature">Zolton · Claude<small>31 December 2026</small></div></header>
+  <header class="ix-header"><div><p class="ix-kicker">Interactive · logistic map × digit fractals</p><h1>Logistic strips</h1><p>The logistic bifurcation diagram wrapped on a Möbius band whose surface is a digit fractal: the <a href="wansun.html">Wansun</a> triangles, or a square, pentagon, hexagon or octagon. Search for the alignment where the attractor sits most, or least, on the shape. Then leave the real axis and watch the map branch into q arms instead of two, and meet the map whose cycles are exactly regular polygons.</p></div><div class="ix-signature">Zolton · Claude<small>31 December 2026</small></div></header>
 
   <h2>1 · The strip</h2>
   <div class="bar">
@@ -61,6 +62,17 @@
   <canvas id="poly" role="img" aria-label="Orbit around the fixed point in the complex plane"></canvas>
   <p id="polyOut" aria-live="polite" aria-atomic="true" style="min-height:24px"></p>
 
+  <h2>3 · The polygon map</h2>
+  <div class="eq">f(z) = r · e^(2πi·p/q) · z · (1 − z^q)</div>
+  <div class="bar">
+    <label for="q3">Sides q</label><input type="range" id="q3" min="1" max="12" step="1" value="5"><output id="q3Out" for="q3"></output>
+    <label for="p3">Step p</label><input type="range" id="p3" min="1" max="4" step="1" value="2"><output id="p3Out" for="p3"></output>
+    <label for="r3">r</label><input type="range" id="r3" min="0.02" max="1" step="0.002" value="0.45"><output id="r3Out" for="r3"></output>
+  </div>
+  <div class="pair"><canvas id="poly3" role="img" aria-label="Attractor of the polygon map in the complex plane"></canvas><canvas id="bif3" role="img" aria-label="Bifurcation diagram of the radius map"></canvas></div>
+  <p class="key"><i style="background:#6c46c4;margin-left:0"></i>attractor<i style="background:#0f8a6a"></i>polygon at each radius<i style="background:#c2410c"></i>one orbit, in visiting order; marker at the current r. Left: the plane. Right: radius against r.</p>
+  <p id="map3Out" aria-live="polite" aria-atomic="true" style="min-height:24px"></p>
+
   <h2>What is deduced, and what is chosen</h2>
   <p><span class="st p">Proved here</span> holds for all inputs. <span class="st c">Finite computation</span> exact for the stated sizes, reproduced by the check. <span class="st h">Chosen</span> a design decision of this page.</p>
 
@@ -76,6 +88,16 @@
   <p><strong>What is impossible this way.</strong> <span class="st p">Proved here</span> The outline is a polygon with vertices on the integer grid. No regular pentagon, heptagon or octagon has all its vertices on a lattice, so those cannot come from any congruence pattern of this kind; the pentagon and octagon here are lattice ones.</p>
   <p><strong>The logistic map does branch along other axes.</strong> <span class="st p">Proved here</span> For z ↦ λz(1−z) the fixed point 1 − 1/λ has multiplier 2 − λ. On the real axis that multiplier leaves the unit circle only at −1, which is period doubling: two arms. Off the real axis it can leave at e^(2πi/q), at λ = 2 − e^(2πi/q), and there a q-cycle is born: q arms. Section 2 follows λ = 2 − (1+s)e^(2πi/q).</p>
   <p><strong>Those q arms form a q-gon, and it is not regular.</strong> <span class="st c">Finite computation</span> For q = 2..8 the attractor at s = 0.3/q² to 1.2/q² is a q-cycle, and its vertex radii differ by 24% to 58%. The polygon becomes regular only in the limit at the branch point.</p>
+  <p><strong>The impossible versions, gathered.</strong> <span class="st p">Proved here</span></p>
+  <table><tr><th>Shape</th><th>Where it cannot occur</th><th>Polygon map</th></tr>
+    <tr><td>Regular n-gon, n = 5, 7, 8, 9, 10, 11, 12, … (every n except 3, 4, 6)</td><td>Any lattice, in any dimension</td><td>q = n</td></tr>
+    <tr><td>Regular triangle, regular hexagon</td><td>The square grid (they need the triangular grid)</td><td>q = 3, 6</td></tr>
+    <tr><td>Star polygons {q/p}</td><td>Any lattice, in any dimension</td><td>step p</td></tr>
+    <tr><td>Branching into q ≥ 3 arms with a real parameter</td><td>The logistic map</td><td>r real, any q</td></tr>
+    <tr><td>An exactly regular q-gon away from the branch point</td><td>The logistic map at the parameters of section 2 <span class="st c">Finite computation</span></td><td>every r</td></tr></table>
+  <p><strong>The polygon map, from three assumptions.</strong> <span class="st p">Proved here</span> (1) f is a polynomial fixing 0. (2) f commutes with the turn by 1/q: f(ωz) = ωf(z), ω = e^(2πi/q). (3) f is not linear and has the lowest degree allowed. From (2) every monomial has degree 1 mod q, so f(z) = z·g(z^q); from (3) g has degree 1; rescaling z gives f(z) = λz(1 − z^q), and nothing else. At q = 1 this is the logistic map. Take λ = r·e^(2πi·p/q) with r real.</p>
+  <p><strong>What it does.</strong> <span class="st p">Proved here</span> The q spokes arg z = 2πk/q are sent to each other, k ↦ k + p, and along a spoke the radius follows the real map h(x) = r·x·(1 − x^q). All q critical points (z^q = 1/(q+1)) lie on the spokes, so every attracting cycle does too. For 1 &lt; r &lt; 1 + 2/q the attractor is the q points with z^q = 1 − 1/r: an exactly regular q-gon of radius (1 − 1/r)^(1/q), with multiplier (1 − q(r − 1))^q. At r = 1 + 2/q the radius period-doubles and the polygon splits into two nested ones, then four, down the usual cascade to chaos at r up to (q+1)^(1+1/q)/q. These are 3 and 4 at q = 1.</p>
+  <p><strong>Not proved.</strong> The turn symmetry is enough for exact polygons. That it is necessary is not shown here.</p>
   <p><strong>The fit score.</strong> <span class="st h">Chosen</span> r from Start r to 4 runs along the strip and x across it. The score is the share of attractor points on a shape cell, averaged over r, divided by the share of cells on the shape. 1.00× is chance. The search tries 96 start values, each with x flipped or not and r reversed or not. A best fit that moves when Depth changes is an accident of the grid.</p>
   <p><strong>The split fractal.</strong> <span class="st h">Chosen</span> Between sibling branches of period 2 to 16, the position across the gap is read as the imaginary part of λ, and each point is coloured by the escape time of the critical point ½. The height of the slice shrinks with the period.</p>
   <p><strong>The half twist.</strong> <span class="st p">Proved here</span> With one half twist, a full turn sends x to 1 − x, and f(x) = f(1 − x) for the logistic map.</p>
