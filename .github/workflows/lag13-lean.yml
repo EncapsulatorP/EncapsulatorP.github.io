@@ -1,0 +1,42 @@
+name: Lag 13 Lean package
+on:
+  pull_request:
+    paths:
+      - 'proofs/lag-13/**'
+      - '.github/workflows/lag13-lean.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  residues:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Exact residue and window checks
+        working-directory: proofs/lag-13
+        run: python3 top_residues.py
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Build all 24 modules against pinned Lean and Mathlib
+        uses: leanprover/lean-action@7a11232ed62ab94aa303df7ff411305f4e40e544
+        with:
+          lake-package-directory: proofs/lag-13/lean
+          auto-config: 'false'
+          build: 'true'
+          test: 'false'
+          lint: 'false'
+          use-mathlib-cache: 'true'
+          use-github-cache: 'false'
+      - name: Recheck every module with warnings as errors and audit axioms
+        working-directory: proofs/lag-13/lean
+        run: lake env python3 verify.py | tee /tmp/lag13-verify.log
+      - name: Summary
+        run: tail -n 3 /tmp/lag13-verify.log

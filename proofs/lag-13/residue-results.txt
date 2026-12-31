@@ -1,0 +1,42 @@
+All 65,536 starting residues verified directly against the recurrence.
+Unrestricted normalized-height aliases (lag, start, other start) through 23 [(23, 3, 39)]
+Depth 3, uniform starting residues. Initial ring nearest the equator.
+lag  ring  ring share    freeze share   freeze given ring
+  3     1         5/8            31/64  7/20
+  4     2         1/2           57/128  7/16
+  5     2        9/16          119/256  7/18
+  6     2         1/2          233/512  13/32
+  8     3       15/32         937/2048  5/12
+ 12     5      77/256      15017/32768  5/11
+ 13     5      91/256      30039/65536  40/91
+ 14     5     189/512     60073/131072  47/108
+ 19     7    627/2048  1922391/4194304  93/209
+ 31    12  88179/524288  7874106711/17179869184  739/1596
+
+Original single-window sample J=5, 13032/30651.
+Lag 13, depth 3. Initial J=5, final J=3,4,5,6,7.
+Uniform residues [1120, 7360, 11872, 2880, 64]
+Orbit windows    [111, 2242, 6951, 2886, 15]
+
+Lag 13. Exact densities and finite sample counts use distinct populations.
+depth   exact freeze   exact given J=5   sample freeze   sample given J=5
+    3      30039/65536             40/91     12564/27865  5128/12205
+    6     16581/131072          557/5824      1597/25202  343/11179
+    9    36951/1048576         993/46592       254/22689  34/10412
+   12    18981/2097152          97/26624        51/20335  0/9793
+   15     6249/4194304         35/212992        13/18143  0/9110
+   18    5467/67108864                 0         0/16095  0/8405
+   21    513/268435456                 0         0/14182  0/7704
+   24                0                 0         0/12408  0/6868
+
+Witnesses. Here xlag=x13 and xend=x(n+13).
+Window(seed=115, lag=13, depth=3, before=5, after=3, x0=115, xlag=112, xn=520, xend=14)
+Window(seed=19, lag=13, depth=3, before=5, after=4, x0=19, xlag=20, xn=88, xend=16)
+Window(seed=9, lag=13, depth=3, before=5, after=5, x0=9, xlag=10, xn=7, xend=8)
+Window(seed=73, lag=13, depth=3, before=5, after=6, x0=73, xlag=71, xn=55, xend=322)
+Window(seed=1016, lag=13, depth=3, before=5, after=7, x0=1016, xlag=971, xn=127, xend=4372)
+Window(seed=87, lag=13, depth=3, before=4, after=3, x0=87, xlag=14, xn=394, xend=11)
+Window(seed=46025, lag=13, depth=15, before=5, after=0, x0=46025, xlag=43690, xn=65536, xend=8)
+Window(seed=73728, lag=13, depth=15, before=0, after=5, x0=73728, xlag=9, xn=14, xend=16)
+Window(seed=2078079, lag=13, depth=21, before=7, after=0, x0=2078079, xlag=71011888, xn=9986048, xend=1219)
+Window(seed=7372800, lag=13, depth=21, before=0, after=7, x0=7372800, xlag=900, xn=127, xend=4372)

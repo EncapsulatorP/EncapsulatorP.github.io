@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One rim, five exits · EncapsulatorP</title>
+<style>
+:root{color-scheme:dark;--gold:#ffbf60;--sky:#80d9ff;--pale:#c0cee3;--ink:#091426;--line:#283954;--mono:ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:#070f1e;color:#f2f7ff;font:15px/1.55 -apple-system,BlinkMacSystemFont,Arial,sans-serif;}
+main,header{max-width:1180px;margin:auto;padding:0 28px}header,.row,.keys,nav{display:flex;align-items:center;justify-content:space-between;gap:12px}header{padding-top:22px;padding-bottom:19px;color:#afc4df;font-size:12px}
+a{color:var(--sky);text-decoration:none}a:hover{text-decoration:underline}.eyebrow{font:11px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--sky)}.brand{font-weight:700;font-size:15px;color:white}.brand b{color:var(--gold)}nav{gap:20px}h1,h2,h3,p{margin:0}h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.12;letter-spacing:-.035em}h1{font-size:clamp(40px,5.3vw,68px);margin:5px 0 11px}h2{font-size:clamp(28px,3.4vw,42px);margin:7px 0 15px}h3{font-size:17px;margin-bottom:6px}p{color:var(--pale)}.intro{max-width:800px;font-size:17px}.heading{border-top:1px solid var(--line);padding:24px 0 22px}.hero{display:grid;grid-template-columns:1.47fr 1fr;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#0d192d}
+.left{background:radial-gradient(ellipse at 48% 48%,#132949 0,#080f20 70%);position:relative;display:flex;flex-direction:column;min-width:0}
+#spinbox{position:relative;flex:1;min-height:423px}canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+.over{position:absolute;top:16px;left:20px;right:17px;display:flex;align-items:center;justify-content:space-between;pointer-events:none}.over button{pointer-events:all}.key{display:flex;gap:16px;font:12px var(--mono);align-items:center}.amber{color:var(--gold)}.sky{color:var(--sky)}
+button,input,select{font:inherit;color:inherit;cursor:pointer}button,select,input[type=number]{border-radius:7px;border:1px solid #394c69;background:#111f35;padding:7px 11px;font-weight:500;font-size:13px}button:hover,select:hover{background:#203454}button.active,button[aria-pressed=true]{background:#ffd187;color:#111827;border-color:#ffd187}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+input[type=range]{width:100%;accent-color:var(--gold);margin:4px 0}input[type=checkbox]{accent-color:var(--sky)}input[type=number]{max-width:130px;width:100%;cursor:text;font:14px var(--mono)}
+small,.muted,figcaption{color:#9fb3cd;font-size:12px}.foot{display:flex;align-items:center;gap:14px;padding:10px 18px 16px;flex-wrap:wrap;justify-content:space-between;font-size:12px;color:#b5c8df}.foot label{display:flex;align-items:center;gap:4px}
+aside{border-left:1px solid var(--line);padding:20px 23px}.controls{display:grid;grid-template-columns:1fr 1fr;gap:17px;margin:15px 0 8px}.lbl{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--pale);justify-content:space-between}
+.cases{margin:8px 0 12px;display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.cases button{font:15px var(--mono);padding:9px 3px 7px}.cases span{display:block;font-size:11px;opacity:.77;margin-top:5px}
+.res{margin:13px 0 10px;padding:13px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.big{font-size:22px;font-weight:600;letter-spacing:-.03em}#verdict{font-size:14px;color:var(--gold);font-weight:600}
+.flex{display:flex;flex-wrap:wrap;gap:5px}.flex button{font-size:12px;padding:5px 8px}
+table{width:100%;border-collapse:collapse;font:13px/1.6 var(--mono);font-variant-numeric:tabular-nums}td,th{padding:6px 0;text-align:right;border-bottom:1px solid var(--line)}td+td,th+th{padding-left:5px}td:first-child,th:first-child{text-align:left}th{font:12px Arial,sans-serif;color:#aabeD7}tr:last-child td{border-bottom:0}
+#word{font:13px/1.8 var(--mono);margin:6px 0 9px;word-spacing:3px;color:#90a6c5;overflow-wrap:anywhere}#word b{color:var(--sky)}#word i{color:var(--gold);font-style:normal}
+.line{margin:12px 0 4px;font:12px/1.5 var(--mono);color:#c0cfe5}section{padding:34px 0;border-bottom:1px solid var(--line)}#datawrap{overflow-x:auto}aside{min-width:0}.cols{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}.light{background:#0e1d33;border-radius:11px;padding:18px 22px}.formula{font:clamp(13px,1.34vw,16px)/1.65 var(--mono);color:#fff0d3;margin:13px 0;padding:12px 14px;background:#17253c;border-left:2px solid var(--gold);overflow-wrap:anywhere}
+.cols p+p{margin-top:12px}.note{margin-top:12px;font-size:13px}strong{color:#fff}#pop td{padding:8px 0}#pop b{display:inline-block;height:7px;border-radius:2px;background:#4aa1e6}
+#pop tr.selected{color:var(--gold)}.num{font:14px var(--mono);color:var(--gold)}.mini{font-size:12px}summary{cursor:pointer;color:var(--sky);font-weight:600;margin:12px 0 6px}footer{padding:24px 0 36px;color:#9fb3cd;font-size:13px}.tog{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 7px}
+@media(max-width:900px){.hero,.cols{grid-template-columns:1fr}.cols{gap:20px}aside{border:0;border-top:1px solid var(--line)}#spinbox{flex:none;min-height:0;height:clamp(330px,84vw,490px)}.foot{justify-content:center}.intro{font-size:15px}header,main{padding-left:16px;padding-right:16px}nav a:not(:last-child){display:none}aside,.light{padding:16px}section{padding:24px 0}.key{gap:9px;font-size:11px}.over{left:12px;top:12px;right:12px}button{padding:6px 9px}.controls{gap:10px}.foot{gap:8px}#pop td:nth-child(3),#pop th:nth-child(3){width:16%}.controls input[type=number]{max-width:96px}}
+@media(max-width:410px){.key{font-size:10px}#values{font-size:11px}.foot small{width:100%;text-align:center}.lbl{flex-wrap:wrap}.big{font-size:20px}aside{padding:13px}.num{font-size:13px}.cases button{font-size:14px}.controls input[type=number]{max-width:88px}table{font-size:12px}}
+</style></head><body>
+<header><div class="brand">Encapsulator<b>P</b> <span class="muted"> &nbsp; / &nbsp; DYNAMICS</span></div><nav><a href="#readout">Decoder</a><a href="#parity">Parity</a><a href="https://encapsulatorp.com/interactive/?topic=riemann-hypersphere" target="_blank" rel="noopener">Open original ↗</a></nav></header>
+<main>
+<div class="heading"><div class="eyebrow">Spinning top &nbsp;/&nbsp; Standard Collatz &nbsp; · &nbsp; Lag 13</div>
+<h1>One rim, five exits</h1><p class="intro">Start on the five-odd ring. Advance three steps. Two heights tell you whether the left history freezes, the right history freezes, or both move.</p></div>
+<div class="hero">
+<div class="left">
+<div id="spinbox"><canvas id="space" aria-label="Rotatable lag-13 Hopf trajectories. The selected seed has a gold starting point and a white ending point."></canvas>
+<div class="over"><div class="key"><span class="amber">● Start</span><span id="endkey">● Round 3</span></div><div style="pointer-events:auto"><button id="spin">Spin</button> <button id="reset">Reset</button></div></div></div>
+<div class="foot"><label><input type="checkbox" id="shell"> Visit shells</label><label><input type="checkbox" id="mesh" checked> Cloud</label><label><input type="checkbox" id="ring" checked> J = 5 rim</label><small>Drag to rotate</small></div>
+</div>
+<aside>
+<div class="eyebrow">Choose a three-round exit</div>
+<div class="cases" id="presets"></div>
+<div class="controls"><label class="lbl">Seed<input type="number" id="seed" min="1" max="100000000" value="1016"></label><label class="lbl">Start t<input type="number" id="time" min="0" max="48" value="0"></label></div>
+<div class="lbl">Depth in pairs <output class="num" id="depthLabel">3</output></div><input type="range" id="depth" value="3" min="1" max="24" aria-label="Depth in pairs">
+<div class="res" aria-live="polite"><div class="row"><div id="res" class="big"></div><div id="verdict"></div></div><div id="shifts" class="line"></div><div id="pairlabel" class="muted"></div><div id="word"></div><div class="muted" id="fixed"></div></div>
+<div id="datawrap"><table id="data" aria-label="Delay pairs and heights"><thead><tr><th>Step</th><th>Start x</th><th>x at +13</th><th>Height</th><th>J</th></tr></thead><tbody id="values"></tbody></table></div>
+<div id="read" class="line"></div>
+<div class="flex"><button data-show="87,0,3">Off rim</button><button data-show="46025,0,15">Last rim freeze</button><button data-show="2078079,0,21">Last freeze</button></div>
+</aside></div>
+<div class="note muted">The blue cloud uses every fourth seed from 2 to 1,024 and 64 steps. The gold guide is the ideal J = 5 ring. Visit shells restore the page’s radii of 0.76 and 1.24. All numerical heights are normalized.</div>
+<section id="readout"><div class="cols"><div><div class="eyebrow">01 &nbsp; / &nbsp; Recover the action</div><h2>Two readings suffice</h2>
+<p>Each round compares the parity at time <i>t</i> with the parity 13 steps later. Read odd as A and even as B. Move both clocks forward one step. AB adds 1 to D, BA subtracts 1, and matching letters add zero.</p>
+<div class="formula">J(t) = ⌊(13 − atanh(hₜ) / 1.02) / log₂6⌋<br>D = J(t) − J(t+n)<br>(p, q) = (−n − 3D, −n + 3D)</div>
+<p>Here J counts odd inputs over 13 steps. Overlapping windows cancel. A zero shift preserves a whole history for every input, so reading any one sign on it gives a nonconstant invariant. If both shifts are nonzero, all continuous invariants are constant.</p>
+<p class="note">A freeze refers to the net effect of the selected block on the two sign histories. The Collatz trajectory keeps moving. The viewer computes J by exact integer comparisons, avoiding rounding near the poles. Q divides the early three-step growth factor by the delayed one. At depth three, a leg freezes when 3 &lt; max(Q, 1/Q) &lt; 18.</p>
+</div>
+<div class="light"><h3>Where the five exits lead</h3><p class="note">Only starts in class J = 5. The counts change when we revisit states along the same orbit.</p>
+<div class="tog"><button id="local" class="active">Site windows</button><button id="uniform">Uniform residues</button></div>
+<table id="pop"><thead><tr><th>Exit</th><th>Cases</th><th>Share</th><th>Frozen leg</th></tr></thead><tbody></tbody></table>
+<p class="note" id="pdesc"></p>
+<details><summary>Why the totals differ</summary><p class="note">The site has 13,032 five-odd windows among 30,651 starts with x at +13 above 4. At depth three we also need a complete second reading with x at +16 above 4. The uniform check visits each start from 1 to 65,536 once, including trajectories in the terminal cycle.</p></details>
+</div></div></section>
+<section><div class="cols"><div><div class="eyebrow">02 &nbsp; / &nbsp; The exceptional start</div><h2>Why 1016?</h2>
+<p>At an odd lag 2k + 3, consider jumps of two in three rounds that land at the largest possible odd count, k + 2. Their starting values satisfy x + 8 = 2<sup>k+5</sup>m for a positive integer m. The delayed value is 4 · 3<sup>k</sup>m − 1.</p>
+<p><strong>Lag 13 and start 1016 uniquely minimize absolute starting height in that family</strong> for every positive scale. At scale 1.02 the start is at +0.066566. Three steps later it reaches −0.999940. Both histories move.</p>
+<p class="note">The ideal five-odd ring is at +0.076541. The fitted bicone’s rim is at +0.061418. The first is an arithmetic bound. The second comes from fitting a particular cloud.</p>
+</div><div><div class="eyebrow">03 &nbsp; / &nbsp; Counterexample</div><h2>Six decimals lose a leg</h2><p>These two pairs of heights both display as (0.999955, 1.000000) to six decimal places. Their exact ratios produce different actions. Select a case to inspect the full calculation above.</p>
+<table style="margin-top:12px"><thead><tr><th>Start</th><th>h₀</th><th>h₃</th><th>D</th></tr></thead><tbody><tr><td>255 · t12</td><td>0.999954671</td><td>0.999999765</td><td>+1</td></tr><tr><td>943 · t4</td><td>0.999954859</td><td>0.999999999</td><td>+2</td></tr></tbody></table>
+<div class="tog"><button data-show="255,12,3">255 at t = 12 · right freezes</button><button data-show="943,4,3">943 at t = 4 · both move</button></div>
+<p class="note">The two-height quotient recovered D in all 50,127 complete three-round windows from the original code. Rounding normalized heights to six decimals made 539 readings invalid or wrong. The theorem uses exact normalized coordinates before camera projection.</p></div></div>
+</section>
+<section id="parity"><div class="cols"><div><div class="eyebrow">04 &nbsp; / &nbsp; Schedule audit</div><h2>Who gets the neighbours?</h2>
+<p>Let z count AA and BB. A score D at length n is possible exactly when |D| + z ≤ n and D has the same parity as n − z. The December 29 definition permits all four pairs.</p>
+<div class="tog"><button id="free" class="active">All four pairs</button><button id="mixed">Only AB and BA</button></div>
+<table><thead><tr><th>D</th><th>AB</th><th>BA</th><th>AA</th><th>Shifts</th></tr></thead><tbody id="audit"></tbody></table><div class="note muted">Each row gives an explicit 60-pair schedule with zero BB pairs.</div>
+</div><div><div class="eyebrow">05 &nbsp; / &nbsp; Survival limit</div><h2>Why the freeze ends</h2><p>Two consecutive odd inputs are impossible, so a 13-step count lies between 0 and 7. At depth n the score is the difference of two such counts. To freeze, n must equal 3|D|. This caps the depth at 21, or 15 for a start on J = 5.</p>
+<p><strong>Sharp examples</strong> &nbsp; Start 46,025 reaches 5 → 0 in 15 rounds. Start 2,078,079 reaches 7 → 0 in 21. These seeds extend beyond the site sample. Drag the depth control one step further to break the freeze.</p><div class="tog"><button data-show="46025,0,15">Try round 15</button><button data-show="2078079,0,21">Try round 21</button></div>
+<p class="note">The lag-13 orbit cannot realize any of the three 60-round examples on the left. Its score always lies in [−7, 7].</p></div></div></section>
+<footer>Offline experiment · December 2026 · <a href="https://github.com/EncapsulatorP/EncapsulatorP.github.io/blob/14bd875e69c84b55fd586117292db054d8a38a7e/interactive/riemann-hypersphere.js#L552-L555" target="_blank" rel="noopener">Pinned top13 preset ↗</a> · Continuous scalar observables on two sign histories. No arithmetic zero data enter this model.</footer></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), fmt=n=>n.toLocaleString('en-US'), sign=n=>n>0?'+'+n:String(n).replace('-','−');
+const seeds=[115,19,9,73,1016], tau=13, sigma=1.02, PI=Math.PI, TAU=2*PI;
+let current=[],uniform=false,choice=4, selected,cloud=[],yaw=-.5,pitch=.21,spin=false,drag=null;
+const canvas=$('space'),g=canvas.getContext('2d');
+function orbit(seed,n){
+ let x=BigInt(seed),r=0n,budget=0n,seen=new Set([0n]),a=[];
+ for(let t=0;t<=n;t++){
+   const back=r-x,blocked=back>=0n&&seen.has(back);
+   a.push({x,u:t?Number(r)/Number(budget):0,rad:blocked?1.24:.76,odd:Number(x%2n)});
+   r=back>=0n&&!blocked?back:r+x;seen.add(r);budget+=x;x=x%2n?3n*x+1n:x/2n;
+ }
+ return a;
+}
+function point(a,t){
+ let p=a[t],q=a[t+13],alpha=sigma*(Math.log2(Number(p.x))-Math.log2(Number(q.x))),lon=2*TAU*(p.u-q.u)+4.58;
+ return [Math.cos(lon)/Math.cosh(alpha),Math.tanh(alpha),Math.sin(lon)/Math.cosh(alpha),p.rad];
+}
+function count(a,t){
+ let v=8192n*a[t+13].x,c=a[t].x,j=0;while(v>=6n*c){c*=6n;j++}return j;
+}
+for(let seed=2;seed<=1024;seed+=4){
+ let a=orbit(seed,64);cloud.push(Array.from({length:52},(_,t)=>point(a,t)));
+}
+function draw(){
+ const W=canvas.clientWidth,H=canvas.clientHeight,k=Math.min(devicePixelRatio||1,2);
+ if(canvas.width!==Math.round(W*k)||canvas.height!==Math.round(H*k)){canvas.width=Math.round(W*k);canvas.height=Math.round(H*k)}
+ g.setTransform(k,0,0,k,0,0);g.clearRect(0,0,W,H);
+ const S=Math.min((W-48)/2,(H-76)/2)/($('shell').checked?1.24:1),cx=W/2,cy=H/2+12,cp=Math.cos(pitch),sp=Math.sin(pitch),co=Math.cos(yaw),so=Math.sin(yaw);
+ const shells=$('shell').checked;
+ function proj(p){
+   const [x,y,z,r]=p,R=S*(shells?r:1),depth=(z*co+x*so);
+   return [cx+R*(x*co-z*so),cy-R*(cp*y-sp*depth),cp*depth+sp*y];
+ }
+ function stroke(a,col,l=1){
+    g.beginPath();a.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));
+    g.strokeStyle=col;g.lineWidth=l;g.stroke();
+ }
+ function disc(x,y,r,c){g.beginPath();g.arc(x,y,r,0,TAU);g.fillStyle=c;g.fill()}
+ const rim=Math.tanh(1.02*(8-5*Math.log2(3)));
+ const circle=(y,r)=>Array.from({length:121},(_,i)=>{let a=i*PI/60,u=Math.sqrt(1-y*y);return proj([u*Math.cos(a),y,u*Math.sin(a),r])});
+ const ss=shells?[.76,1.24]:[1];
+ for(const r of ss){
+   stroke([proj([0,1.08,0,r]),proj([0,-1.08,0,r])],'#5479a180');
+   g.setLineDash([4,6]);stroke(circle(0,r),'#93b8fd65');g.setLineDash([]);
+   for(let i=0;i<12;i++){
+     const a=i*PI/6;
+     stroke(Array.from({length:61},(_,j)=>proj([Math.sin(j*PI/60)*Math.cos(a),Math.cos(j*PI/60),Math.sin(j*PI/60)*Math.sin(a),r])),'#6082b12c',.8)
+   }
+ }
+ if($('mesh').checked){
+   g.save();g.globalCompositeOperation='lighter';
+   for(const a of cloud){
+     const pts=a.map(proj);
+     stroke(pts,'rgba(41,132,240,0.041)',.68);
+     for(let i=0;i<pts.length;i++){
+       let [x,y,z]=pts[i];
+       g.fillStyle=z>0?'rgba(98,184,255,.31)':'rgba(58,119,214,.16)';
+       g.fillRect(x-.62,y-.62,1.24,1.24);
+     }
+   }
+   g.restore();
+ }
+ if($('ring').checked)for(let r of ss)stroke(circle(rim,r),'#ffbb62cc',1.35);
+ let pts=current.map(proj);
+ stroke(pts,'#071321cc',5);stroke(pts,'#ffc569',2.1);
+ pts.forEach(([x,y],i)=>{
+   let edge=i===0||i===pts.length-1, c=i===0?'#ffc364':i===pts.length-1?'#ffffff':'#f49b38';
+   disc(x,y,edge?7:4,'#061125');disc(x,y,edge?4.6:2.5,c);
+ });
+ const label=(p,msg,c,dir)=>{
+  let x=p[0],y=p[1],dx=x>W*.55?-1:1;
+  let x2=x+dx*16,y2=Math.min(H-16,Math.max(53,y+dir*19));
+  if(x2<62){dx=1;x2=x+16}if(x2>W-62){dx=-1;x2=x-16}
+  stroke([[x+dx*5,y],[x2,y2],[x2+dx*9,y2]],c);
+  g.font='bold 12px monospace';g.textAlign=dx>0?'left':'right';g.lineWidth=4;g.strokeStyle='#081120';
+  g.strokeText(msg,x2+dx*12,y2+4);g.fillStyle=c;g.fillText(msg,x2+dx*12,y2+4);
+ };
+ if(pts.length){
+   label(pts[0],'J '+selected.j,'#ffc364',-1);
+   label(pts[pts.length-1],'J '+selected.l,'#f1f8ff',1);
+ }
+}
+function pop(){
+ let data=uniform?[1120,7360,11872,2880,64]:[111,2242,6951,2886,15],sum=data.reduce((a,b)=>a+b);
+ $('pop').querySelector('tbody').innerHTML=data.map((v,i)=>'<tr class="'+(i===choice?'selected':'')+'"><td>5 → '+(i+3)+'</td><td>'+fmt(v)+'</td><td style="width:27%"><b style="width:'+Math.max(.65,100*v/sum)+'%"></b></td><td>'+['—','Right','—','Left','—'][i]+'</td></tr>').join('');
+ $('pdesc').textContent=fmt(data[1]+data[3])+' of '+fmt(sum)+' starts on the rim freeze a leg ('+(100*(data[1]+data[3])/sum).toFixed(2)+'%). '+(uniform?'Within the rim, right freezes are more frequent.':'Within the rim, left freezes are more frequent.');
+ $('uniform').classList.toggle('active',uniform);$('local').classList.toggle('active',!uniform);
+}
+function clamp(id){let e=$(id),v=Math.max(+e.min,Math.min(+e.max,Math.trunc(+e.value)||0));e.value=v;return v}
+function showH(h){return Math.abs(h)>.9999999995?(h>0?'≈ +1':'≈ −1'):h.toFixed(9)}
+function refresh(){
+ const seed=clamp('seed'),t=clamp('time'),n=clamp('depth'),a=orbit(seed,t+n+13);
+ current=Array.from({length:n+1},(_,i)=>point(a,t+i));
+ const j=count(a,t),l=count(a,t+n),D=j-l,p=-n-3*D,q=-n+3*D;
+ selected={j,l,D,p,q};choice=t===0&&n===3?seeds.indexOf(seed):-1;
+ $('presets').querySelectorAll('button').forEach((el,i)=>el.classList.toggle('active',choice===i));
+ $('depthLabel').textContent=n;$('endkey').textContent='● Round '+n;
+ $('res').textContent='J '+j+' → '+l;
+ $('verdict').textContent=p===0?'Left freezes':q===0?'Right freezes':'Both move';
+ $('shifts').textContent='D = '+sign(D)+'    ·    shifts ('+sign(p)+', '+sign(q)+')';
+ let w=[],b=0,z=0;for(let i=t;i<t+n;i++){
+   let d=a[i].odd-a[i+13].odd,letters='BA'[a[i].odd]+'BA'[a[i+13].odd];
+   b+=d;z+=+(d===0);w.push(d===0?letters:d>0?'<b>'+letters+'</b>':'<i>'+letters+'</i>');
+ }
+ if(b!==D)throw Error('Score mismatch');
+ $('pairlabel').textContent=(n-z)+' mixed / '+z+' equal pairs · odd A, even B';
+ $('word').innerHTML=w.join(' ');
+ $('fixed').textContent=!p||!q?'Uncountably many fixed history pairs':'Fixed history pairs = 2^'+(Math.abs(p)+Math.abs(q));
+ $('values').innerHTML=[0,n].map(i=>'<tr><td>'+ (t+i)+'</td><td>'+fmt(a[t+i].x)+'</td><td>'+fmt(a[t+i+13].x)+'</td><td>'+showH(current[i][1])+'</td><td>'+(i?l:j)+'</td></tr>').join('');
+ let ratio=Number(a[t+n].x*a[t+13].x)/Number(a[t].x*a[t+n+13].x);
+ $('read').textContent=n===3?'Q = '+ratio.toPrecision(7)+'    ·    '+(Math.abs(D)===1?'one stationary leg':'no stationary leg'):'Depth bound for this starting class = '+3*Math.max(j,7-j);
+ pop();draw();
+}
+function choose(seed,t,n){$('seed').value=seed;$('time').value=t;$('depth').value=n;refresh()}
+seeds.forEach((s,i)=>{const b=document.createElement('button');b.innerHTML='5→'+(3+i)+'<span>'+s+'</span>';b.onclick=()=>choose(s,0,3);$('presets').appendChild(b)});
+document.querySelectorAll('[data-show]').forEach(e=>e.onclick=()=>{choose(...e.dataset.show.split(',').map(Number));document.querySelector('.hero').scrollIntoView({block:'start'})});
+$('seed').onchange=$('time').onchange=$('depth').oninput=refresh;
+$('mesh').onchange=$('shell').onchange=$('ring').onchange=draw;
+$('uniform').onclick=()=>{uniform=true;pop()};$('local').onclick=()=>{uniform=false;pop()};
+function parity(only){
+ const vals=only?[[39,21,0],[40,20,0],[41,19,0]]:[[19,0,41],[20,0,40],[21,0,39]];
+ $('audit').innerHTML=vals.map(([a,b,c])=>{let d=a-b;return '<tr><td>'+d+'</td><td>'+a+'</td><td>'+b+'</td><td>'+c+'</td><td>('+sign(-60-3*d)+', '+sign(-60+3*d)+')</td></tr>'}).join('');
+ $('mixed').classList.toggle('active',only);$('free').classList.toggle('active',!only)
+}
+$('mixed').onclick=()=>parity(true);$('free').onclick=()=>parity(false);
+let frame,last=0;
+function tick(t){if(!spin)return;if(t-last>32){yaw+=.008;draw();last=t}frame=requestAnimationFrame(tick)}
+function run(s){spin=s;cancelAnimationFrame(frame);$('spin').textContent=s?'Pause':'Spin';if(s)frame=requestAnimationFrame(tick)}
+$('spin').onclick=()=>run(!spin);
+$('reset').onclick=()=>{run(false);yaw=-.5;pitch=.21;draw()};
+canvas.onpointerdown=e=>{run(false);drag=[e.clientX,e.clientY,yaw,pitch];canvas.setPointerCapture(e.pointerId)};
+canvas.onpointermove=e=>{if(!drag)return;yaw=drag[2]+(e.clientX-drag[0])*.01;pitch=Math.max(-1.52,Math.min(1.52,drag[3]+(e.clientY-drag[1])*.01));draw()};
+canvas.onpointercancel=canvas.onpointerup=()=>{drag=null};
+new ResizeObserver(draw).observe(canvas);
+parity(false);refresh();
+</script></body></html>

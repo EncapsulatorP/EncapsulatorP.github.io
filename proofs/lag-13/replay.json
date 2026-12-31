@@ -1,0 +1,86 @@
+{
+  "sha": "59bdb28ed7424c29bbb9367063131d761e0f537da0a8922e3be5f2e29a277a18",
+  "cfg": {
+    "proj": "hopf",
+    "rule": "standard",
+    "psi": 4.58,
+    "sigma": 1.02,
+    "omega": 2,
+    "delta": 0.24,
+    "tau": 13,
+    "N": 1024,
+    "color": "visit",
+    "t": 24,
+    "ribbon": false,
+    "ladder": true,
+    "base": true,
+    "iso": false,
+    "cam": [
+      -0.5,
+      0.22
+    ]
+  },
+  "ring": {
+    "j": 5,
+    "bound": 0.07518749639421962,
+    "share": 0.4251737300577469,
+    "total": 30651
+  },
+  "ideal": 0.0765412448119918,
+  "model": {
+    "winner": "top",
+    "gap": 0.2227821338866677,
+    "rim": 0.061417837557743785
+  },
+  "all": {
+    "eligible": 27865,
+    "freeze": 12564,
+    "rim": 12205,
+    "rimFreeze": 5128,
+    "transitions": [
+      111,
+      2242,
+      6951,
+      2886,
+      15
+    ]
+  },
+  "totalUnfiltered": 50127,
+  "misclassifiedD": 0,
+  "maxRatioErrorFactor": 1.000000061987474,
+  "sixDecimalInvalidOrWrong": 539,
+  "unscaledInvalidOrWrong": 19780,
+  "naiveBinary64FloorMissesOutOf53196": 0,
+  "collision": [
+    {
+      "seed": 255,
+      "t": 12,
+      "x": 2915,
+      "y": 77,
+      "c": 13120,
+      "d": 58,
+      "D": 1,
+      "rounded": [
+        "0.999955",
+        "1.000000"
+      ],
+      "Q": 5.975276512687053,
+      "q": 5.975276511936543
+    },
+    {
+      "seed": 943,
+      "t": 4,
+      "x": 2123,
+      "y": 56,
+      "c": 9556,
+      "d": 7,
+      "D": 2,
+      "rounded": [
+        "0.999955",
+        "1.000000"
+      ],
+      "Q": 36.00942063118229,
+      "q": 36.009422863315315
+    }
+  ]
+}
