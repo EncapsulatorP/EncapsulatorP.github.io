@@ -105,6 +105,13 @@ def build_proofs() -> str:
              '<a href="../kernels/">Kernel map</a></p>'),
     ]
     reductions = [
+        card("Conditional · 138 Lean theorems · local replay with no admissions", "conditional",
+             "Proof of Annoyance · Can an LLM be annoyed by irrational questions?",
+             "../treasure-hunt/proof-of-annoyance/",
+             "Two irrational rotations hide their relation for 511 harmonics. The 512th reveals perfect reversal. "
+             "The limit laws use prime equidistribution. The Khinchin exception result also assumes two consequences of Schanuel’s statement.",
+             '<p class="sx-more"><a href="../proofs/proof-of-annoyance/KhinchinAudit.lean">Lean source</a> · '
+             '<a href="../proofs/proof-of-annoyance/README.md">Assumptions and replay</a></p>'),
         card("Reduction checked in Lean · analytic bounds are stated hypotheses, certified by directed intervals outside Lean", "conditional",
              "The local cusp of the zeta-induced map", "../proofs/zeta-branch-pairing/cusp-certificate.md",
              "For B(s, a) = s − exp(a·u(s)), slope and curvature vanish together exactly when a = −q′/q² and one scalar residual is zero. "
@@ -135,7 +142,7 @@ def build_proofs() -> str:
              '<p class="sx-more"><a href="../interactive/zeta-branching.html">Fly it on the Klein bottle</a></p>'),
         card("Proposal · obligations named in the Lean files", "review",
              "Construct the cusp certificates inside Lean", "../proofs/zeta-branch-pairing/README.md",
-             "The two reductions above take their analytic bounds as hypotheses: continuity, strict monotonicity, signs at the box ends and the "
+             "The two cusp reductions above take their analytic bounds as hypotheses: continuity, strict monotonicity, signs at the box ends and the "
              "exponent bounds. The directed-interval scripts certify them today; the proposal is to build them in the proof kernel."),
         card("Proposal · roadmap E52 · exact local result written in the source", "review",
              "The prime-layer order identity", "../index.html#roadmap",
@@ -181,7 +188,7 @@ def build_proofs() -> str:
         '<a href="#conditional">Conditional</a><a href="#reviews">Reviews</a><a href="#live">Proofs you can operate</a></nav>',
         section("lean", "Checked in Lean", "Statements that compile in Lean 4. Each card says which toolchain, which axioms and what stays outside Lean.", lean),
         section("lean-reductions", "Lean reductions with stated hypotheses",
-                "The reduction compiles; the analytic estimates it rests on are explicit hypotheses, certified by other means.", reductions),
+                "Lean checks the deductions. Each entry names the mathematical inputs that remain outside its proof.", reductions),
         section("lean-proposals", "Lean proposals",
                 "Statements proposed for formalization. None is machine-checked yet; a certificate counts only with source file, toolchain version and a successful build.", proposals),
         section("written", "Written proofs", "Each note states its result, gives the argument in full and says what it leaves open.", written),

@@ -106,6 +106,7 @@
   "/proofs/": "Proofs",
   "/proofs/lag-13/Lag-13.html": "One rim, five exits · lag 13 at depth three",
   "/treasure-hunt/": "Treasure Hunt · Mathematical quests and proofs",
+  "/treasure-hunt/proof-of-annoyance/": "Proof of Annoyance · Can an LLM be annoyed by irrational questions?",
   "/treasure-hunt/quest/": "Zebracorn crew · the flat tangent hides a cubic",
   "/treasure-hunt/swallow-duels/": "The swallow duels · twin-prime swallows on T² → K²",
   "/treasure-hunt/water-bear/": "Pirate Water Bear · Can eight legs survive the complex seas?",
@@ -327,6 +328,7 @@
    "/atlas/zeta-natural-folding.html"
   ],
   "Treasure hunt": [
+   "/treasure-hunt/proof-of-annoyance/",
    "/treasure-hunt/quest/",
    "/treasure-hunt/swallow-duels/",
    "/treasure-hunt/water-bear/"
