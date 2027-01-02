@@ -135,6 +135,11 @@ def lean_groups(root: Path) -> list[dict]:
     if flight_audit["lean"] != "4.24.0" or not {"--trust=0", "-DwarningAsError=true"} <= set(flight_audit["flags"]):
         raise ValueError(f"{flight_record}: expected a strict Lean 4.24.0 replay")
     for priority, key, modules, title, summary in [
+        (98, "dagger-and-exits", ["Dagger", "Bridge", "Harmonic", "Sharp", "Adjacency", "Escape", "Stop"],
+         "Where the dagger breaks",
+         "At index 9 the nearest half-gap jumps to 93. Measured Collatz exit caps imply at least 1,288,747 combined high visits to escape. The wider scan raises this to 3,712,235."),
+        (96, "mersenne-shadows", ["Mersenne", "Shadow", "Six"], "Mersenne flights and shadows",
+         "A prime and a composite share six steps of expansion. Track their shared tail and test why adding and removing the same columns can change rank by different amounts."),
         (97, "exit-wall", ["ExitLaw", "ExitWitness", "ExitBound"], "Can the three exits be replaced?",
          "Five disjoint flights ending through 21, 85, 341, 1,365 and 5,461 miss the decimal target by less "
          "than 10⁻⁹. One-state extensions work for every larger finite size. The search counts are separate "
@@ -168,7 +173,8 @@ def lean_groups(root: Path) -> list[dict]:
               [("Verification record", "../" + flight_record),
                ("Lean replay script", "../proofs/flight-field/verify_lean.py"),
                ("Scope and replay", "../proofs/flight-field/README.md"),
-               ("Experiment sources", "https://github.com/EncapsulatorP/collatz_rupert_delay_embedding/tree/main/flight-field")])
+               ("Experiment sources", "https://github.com/EncapsulatorP/collatz_rupert_delay_embedding/tree/main/flight-field")],
+              conditional=key == "dagger-and-exits")
 
     group(92, "zeta-pairing", "zeta", "When do two points swap places?",
           "Lean · algebraic equivalence",

@@ -5,6 +5,8 @@ from math import cos, sin, tau
 # Name, URL from Treasures (a bare slug means interactive/<slug>.html), search terms, related rows.
 GROUPS = {
     "Collatz and branching": [
+        ("Where the dagger breaks", "dagger-and-exits", "Goldbach half-gap 93 Collatz escape", "dagger-and-exits"),
+        ("Mersenne flights and shadows", "mersenne-shadows", "Collatz Lyapunov Grassmannian Moonshine", "mersenne-shadows"),
         ("Can the three exits be replaced?", "exit-wall", "Collatz recursion 21 85 341 1365 5461 disjoint Brun", "exit-wall"),
         ("The two towers of a flight", "flight-towers", "inverse sign flipping powers odd Collatz flight", "flight-towers"),
         ("Cross-spectra · Flight & Field", "cross-spectra", "Collatz Fourier durations Mertens Möbius partitions base 11", "cross-spectra"),

@@ -121,7 +121,17 @@ class Checks(unittest.TestCase):
         folder = "../proofs/flight-field/"
         for key, module in [("cross-spectra", "CrossSpectra"), ("wall-17", "Wall17"),
                             ("flight-towers", "Landscape"), ("exit-wall", "ExitLaw"),
-                            ("exit-wall", "ExitWitness"), ("exit-wall", "ExitBound")]:
+                            ("exit-wall", "ExitWitness"), ("exit-wall", "ExitBound"),
+                            ("dagger-and-exits", "Dagger"),
+                            ("dagger-and-exits", "Bridge"),
+                            ("dagger-and-exits", "Harmonic"),
+                            ("dagger-and-exits", "Sharp"),
+                            ("dagger-and-exits", "Adjacency"),
+                            ("dagger-and-exits", "Escape"),
+                            ("dagger-and-exits", "Stop"),
+                            ("mersenne-shadows", "Mersenne"),
+                            ("mersenne-shadows", "Shadow"),
+                            ("mersenne-shadows", "Six")]:
             with self.subTest(key=key):
                 anchor = "result-" + key
                 back = "../treasures/#" + anchor

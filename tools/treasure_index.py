@@ -44,6 +44,8 @@ LABELS = {
     "prime-phases": "Khinchin’s constant and the prime phases",
 }
 ALIASES = {
+    "dagger-and-exits": "Goldbach half-gap 93 exit 87381 high visits 1286448 1288747 3712235",
+    "mersenne-shadows": "Mersenne 2047 8191 shortcut Lyapunov rank Grassmannian Moonshine 15AB",
     "exit-wall": "Brun recursion disjoint Collatz exits 21 85 341 1365 5461 21845 87381",
     "flight-towers": "Collatz reciprocal inverse tower sign flipping heights Brun deficit",
     "cross-spectra": "CrossSpectra Fourier odd Collatz flights Mertens Möbius Moebius partitions base 11",
@@ -66,6 +68,8 @@ ALIASES = {
 }
 # A priority rationale is separate from the scope of the mathematical result.
 REASONS = {
+    "dagger-and-exits": "Index 9 passes the isolation test and fails the prime-pair test. Two separate bounds constrain what an escape would cost.",
+    "mersenne-shadows": "The first six steps agree for 2,047 and 8,191. Follow both to their meeting point and test a similar ambiguity in rank.",
     "exit-wall": "The number of available exits changes with the cutoff. The recursive extension works for any finite size from five onward.",
     "flight-towers": "Flip a choice of base and watch the upper heights stay fixed. Their exact differences recover the original visits.",
     "cross-spectra": "Switch from leg durations to remaining time to see which information about order survives.",
@@ -251,7 +255,7 @@ def row_html(entry, rank):
         files = " ".join(link(url, name) for url, name in entry.files.items())
         sources = f'<div class="tr-sources"><strong>Lean source files</strong><div>{files}</div></div>'
     plate = ""
-    if entry.key in {"cross-spectra", "wall-17", "flight-towers", "exit-wall"}:
+    if entry.key in {"cross-spectra", "wall-17", "flight-towers", "exit-wall", "dagger-and-exits", "mersenne-shadows"}:
         plate = '<p class="tr-byline">Zolton &amp; ChatGPT (Codex) · <time datetime="2027-01-02">2 January 2027</time></p>'
     if entry.key == "prime-phases":
         notes = phase_evidence() + notes
