@@ -69,7 +69,7 @@ def lean_groups(root: Path) -> list[dict]:
     four_record = "proofs/four-gate/lean-replay.json"
     if receipt(four, four_record)["exit"] != 0:
         raise ValueError(f"{four_record}: expected a successful replay")
-    group(96, "four-gate", "primes", "Which numbers miss all four gates?",
+    group(57, "four-gate", "primes", "Which numbers miss all four gates?",
           "Lean · four-gate replay verified",
           "Prime factors classify the misses for 4/n when the first denominator is n, 2n, 3n or 4n, leaving the unrestricted question open.",
           "../proofs/four-gate/", [four],
@@ -82,7 +82,7 @@ def lean_groups(root: Path) -> list[dict]:
         raise ValueError("Lag 13: incomplete module log")
     for name, digest in modules:
         check_hash(_LAG + name, digest)
-    group(94, "lag-13", "collatz", "When does one leg stand still?",
+    group(86, "lag-13", "collatz", "When does one leg stand still?",
           "Lean · 201 declarations · verified replay",
           "Two height readings decode the net shifts for the chosen lag-13 rule, including pairs that leave the score unchanged.",
           "../proofs/lag-13/Lag-13.html", [_LAG + name for name, _ in modules],
@@ -109,19 +109,19 @@ def lean_groups(root: Path) -> list[dict]:
               summary, "../proofs/" + lab, ["proofs/" + path for path in paths],
               [("Verification record", "../" + record), *extra])
 
-    verified(93, "lag-depth", "collatz", "When does doubling change the word?",
+    verified(85, "lag-depth", "collatz", "When does doubling change the word?",
              "Seeds 9 and 18 give the same shifts with different words. Among matching heights, the limiting "
              "fraction of changed words is 24/25 at depth three for every lag from three onward, "
              "and at lag three with depth four. Finite blocks can differ.",
              "lag-13/Lag-13.html#doubling", ["lag-13/lean/LagDepthLaw.lean", "lag-13/lean/Lag13Doubling.lean"],
              [("Compare the counts", "../proofs/lag-13/cases.csv"), ("Integer check", "../proofs/lag-13/challenge.py")])
-    verified(90, "water-bear-ring", "logistic", "Water-Bear Ring Pirate",
+    verified(56, "water-bear-ring", "logistic", "Water-Bear Ring Pirate",
              "A stable period-three orbit can stay visible at every binary resolution. Truncate the parameter "
              "to 28 decimal places and the mask first hides the point at digit 92. The orbit remains stable.",
              "water-bear-ring/Water-Bear-Ring-Pirate.html", ["water-bear-ring/WaterBearRingPirate.lean"],
              [("Logistic strips", "../interactive/logistic-mobius.html#q3"),
               ("Reproduce 36 cases", "../proofs/water-bear-ring/reproduce.py")])
-    verified(88, "zetheon-sky", "primes", "Zetheon in the sky",
+    verified(54, "zetheon-sky", "primes", "Zetheon in the sky",
              "One sample at s = 4 recovers four prime indicators through 751 with absolute error at most "
              "10⁻¹⁴ in the input. All 32 six-step flights have prime witnesses. The general prime steering "
              "theorem assumes PrimeSupply.",
@@ -135,22 +135,23 @@ def lean_groups(root: Path) -> list[dict]:
     if flight_audit["lean"] != "4.24.0" or not {"--trust=0", "-DwarningAsError=true"} <= set(flight_audit["flags"]):
         raise ValueError(f"{flight_record}: expected a strict Lean 4.24.0 replay")
     for priority, key, modules, title, summary in [
-        (98, "dagger-and-exits", ["Dagger", "Bridge", "Harmonic", "Sharp", "Adjacency", "Escape", "Stop"],
+        (58, "dagger-and-exits", ["Dagger", "Bridge", "Harmonic", "Sharp", "Adjacency", "Escape", "Stop"],
          "Where the dagger breaks",
          "At index 9 the nearest half-gap jumps to 93. Measured Collatz exit caps imply at least 1,288,747 combined high visits to escape. The wider scan raises this to 3,712,235."),
-        (96, "mersenne-shadows", ["Mersenne", "Shadow", "Six"], "Mersenne flights and shadows",
+        (78, "mersenne-shadows", ["Mersenne", "Shadow", "Six"], "Mersenne flights and shadows",
          "A prime and a composite share six steps of expansion. Track their shared tail and test why adding and removing the same columns can change rank by different amounts."),
-        (97, "exit-wall", ["ExitLaw", "ExitWitness", "ExitBound"], "Can the three exits be replaced?",
-         "Five disjoint flights ending through 21, 85, 341, 1,365 and 5,461 miss the decimal target by less "
-         "than 10⁻⁹. One-state extensions work for every larger finite size. The search counts are separate "
-         "and the escape bound uses measured upper limits."),
-        (95, "flight-towers", ["Landscape"], "The two towers of a flight",
+        (89, "exit-wall", ["ExitLaw", "ExitWitness", "ExitBound"], "Can the three exits be replaced?",
+         "Two finite odd flights share a state above 1 exactly when they leave through the same exit. "
+         "Every third exit has one possible start and every other exit has infinitely many. The five-flight "
+         "decimal match and the escape bound are separate and use measured upper limits."),
+        (76, "flight-towers", ["Landscape"], "The two towers of a flight",
          "The exact upper heights recover each odd visit by reciprocal differences. The Lean proof counts "
          "binary branch choices. The real inverse and the census are shown separately."),
-        (95, "cross-spectra", ["CrossSpectra"], "Can two Collatz flights have the same Fourier power?",
+        (90, "cross-spectra", ["CrossSpectra"], "Can two Collatz flights have the same Fourier power?",
          "Two five-leg flights have identical duration autocorrelations at every lag, yet their longest legs "
-         "last 27 and 28 steps. A separate residue experiment reveals a sign at the fourth base-11 digit."),
-        (94, "wall-17", ["Wall17"], "When does Wall 17 lose its fourth colour?",
+         "last 27 and 28 steps. The pair extends to an infinite family. The base-11 residue scan is a separate "
+         "finite computation."),
+        (55, "wall-17", ["Wall17"], "When does Wall 17 lose its fourth colour?",
          "Advance the 3n−1 orbit from 17 to 25. In this six-ring model one diagonal changes, "
          "reducing the minimum number of colours from four to three."),
     ]:
@@ -176,19 +177,19 @@ def lean_groups(root: Path) -> list[dict]:
                ("Experiment sources", "https://github.com/EncapsulatorP/collatz_rupert_delay_embedding/tree/main/flight-field")],
               conditional=key == "dagger-and-exits")
 
-    group(92, "zeta-pairing", "zeta", "When do two points swap places?",
+    group(74, "zeta-pairing", "zeta", "When do two points swap places?",
           "Lean · algebraic equivalence",
           "The pairing identity works in both directions and applies to the real zeta kernel away from its pole.",
           "../atlas/zeta-branch-pairing.md", [_ZETA + "BranchPairing.lean"],
           [("Proof scope", "../" + _ZETA + "README.md"), ("Explore the branches", "../interactive/zeta-branching.html")])
 
-    group(89, "kernel-bridge", "collatz", "Why does 31 fly to 242?",
+    group(80, "kernel-bridge", "collatz", "Why does 31 fly to 242?",
           "Lean · core library · verified replay",
           "Measuring from −1 gives an exact formula for the first flight from every number one less than a power of two.",
           "../kernels/#bridge", ["proofs/kernel-bridge/KernelBridge.lean"],
           [("Scope and replay", "../proofs/kernel-bridge/README.md")])
 
-    group(87, "mixed-towers", "towers", "When must a mixed tower converge?",
+    group(97, "mixed-towers", "towers", "When must a mixed tower converge?",
           "Lean reported · private source",
           "One growing sum decides convergence under the caps. The public checks reproduce numerical examples.",
           "../atlas/proofs/mixed-tower-criterion.html", [],
