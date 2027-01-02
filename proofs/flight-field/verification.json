@@ -1,0 +1,94 @@
+{
+  "lean": "4.24.0",
+  "flags": [
+    "--trust=0",
+    "-DwarningAsError=true"
+  ],
+  "modules": {
+    "flight-field/CrossSpectra.lean": {
+      "sha256": "4cb4271126eb01742761a3c0876a17141e8d88e3d7f943fc36c8cf233e5b6f73",
+      "status": "verified",
+      "theorem_declarations": 103,
+      "dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "axiom_reports": [
+        "TimeWave.recover",
+        "TimeWave.unique",
+        "FlightTwins.completed",
+        "FlightTwins.first_hits",
+        "FlightTwins.measured",
+        "FlightTwins.same_total",
+        "FlightTwins.all_lags",
+        "FlightTwins.peaks",
+        "FlightTwins.not_permutation",
+        "FlightTwins.third_gap",
+        "FlightTwins.third_separates",
+        "GapLifts.period",
+        "GapLifts.predecessor",
+        "GapLifts.lift_short",
+        "GapLifts.base_A",
+        "GapLifts.base_B",
+        "GapLifts.realized",
+        "FlightTwins.gap_from_equation",
+        "FlightTwins.complete_from_gap",
+        "FlightTwins.from_valid",
+        "FlightTwins.complete_first",
+        "FlightTwins.infinite_twins",
+        "FlightTwins.distinct_parameters",
+        "PulseWords.prepend",
+        "PulseWords.F_lift",
+        "PulseWords.all_relative_iff",
+        "PulseWords.all_locations_iff",
+        "PulseWords.all_ratios_iff",
+        "PulseWords.exact_skip",
+        "PulseWords.unequal_skips",
+        "PulseWords.single_coords",
+        "PulseWords.square_loss",
+        "PulseWords.blind16",
+        "OddAnchor.moment_shift",
+        "OddAnchor.raw_parity",
+        "OddAnchor.inverse_spec",
+        "OddAnchor.recover",
+        "OddAnchor.same_shift_iff",
+        "OddAnchor.example16",
+        "OddAnchor.recover16",
+        "MertensGaps.long_plateaus",
+        "MertensGaps.always_exits",
+        "MertensGaps.exit_obstruction",
+        "MertensGaps.no_eventual_jump_predictor",
+        "MertensGaps.opposite_signs",
+        "Cutoff.disappears_and_returns",
+        "Cutoff.odd_scale",
+        "Cutoff.normalized_identical",
+        "Cutoff.even_distinction",
+        "Nine.symmetry",
+        "Nine.actual_square",
+        "Nine.window",
+        "PartitionChecks.counts",
+        "PartitionChecks.split_at_cube",
+        "PartitionChecks.reversed_input",
+        "PartitionChecks.recurrence",
+        "OddChannels.remove_two",
+        "OddChannels.independent",
+        "OddChannels.supplied"
+      ]
+    },
+    "flight-field/Wall17.lean": {
+      "sha256": "23e8a62f6db896c4971c1ee03ed001e1d6249b7efb993d5ed7818553f3f91c2e",
+      "status": "verified",
+      "theorem_declarations": 6,
+      "dependencies": [
+        "Quot.sound",
+        "propext"
+      ],
+      "axiom_reports": [
+        "Wall17.period_and_opposite",
+        "Wall17.one_exchange",
+        "Wall17.four_to_three"
+      ]
+    }
+  }
+}

@@ -63,6 +63,7 @@ TRAILS = {
 # Exact path assignments avoid classifying a page from a word like “proof” in its title.
 SUBJECTS = {
     "collatz": """
+        interactive/cross-spectra.html interactive/wall-17.html
         atlas/collatz-mahler.html atlas/dyadic-classification.html
         proofs/lag-13/Lag-13.html interactive/riemann-optative.html
         interactive/carry-drift.html interactive/wansun.html interactive/banquet-after-conquest.html

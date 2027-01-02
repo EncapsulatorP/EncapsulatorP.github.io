@@ -30,6 +30,8 @@ LABELS = {
 STRONG = {"lean", "written", "exact"}
 BOUNDARIES = {"conditional", "conjectural", "exploratory", "counter", "reported", "finite"}
 SPECIAL = {
+    "interactive/cross-spectra.html": ("lean", "Compare two completed flights with equal duration autocorrelations at every lag."),
+    "interactive/wall-17.html": ("lean", "Exchange one diagonal and the graph needs three colours instead of four."),
     "atlas/collatz-mahler.html": ("lean", "Fixed-depth degree laws only. The stopping problem remains open."),
     "atlas/proofs/mixed-tower-criterion.html": ("written", "Convergence under caps. Lean checks are reported, with private source and outside review pending."),
     "proofs/four-gate/": ("lean", "A saved replay covers four prescribed first denominators. The unrestricted question remains open."),
@@ -48,6 +50,10 @@ SPECIAL = {
 
 
 CHECKS = {
+    "interactive/cross-spectra.html": [("proofs/flight-field/CrossSpectra.lean", "Flight proofs"),
+                                       ("proofs/flight-field/verification.json", "Replay record")],
+    "interactive/wall-17.html": [("proofs/flight-field/Wall17.lean", "Orbit and colouring proofs"),
+                                 ("proofs/flight-field/verification.json", "Replay record")],
     "proofs/water-bear-ring/Water-Bear-Ring-Pirate.html": [
         ("proofs/water-bear-ring/WaterBearRingPirate.lean", "Survival proof"),
         ("proofs/water-bear-ring/reproduce.py", "36 cases")],
