@@ -45,6 +45,8 @@
   // can open outside the frame, never a path supplied by a query parameter.
   const directGroups = [
     ['Standalone labs', [
+      ['exit-wall', 'Can the three exits be replaced?'],
+      ['flight-towers', 'The two towers of a flight'],
       ['wall-17', 'Wall 17 · The hidden eight'],
       ['cross-spectra', 'Cross-spectra · Flight & Field'],
       ['wansun', 'Wansun · Sun–Wan fractal'],

@@ -129,31 +129,42 @@ def lean_groups(root: Path) -> list[dict]:
              [("Fly the 32 tapes", "../proofs/zetheon-sky/Zetheon-Sky.html#lab"),
               ("Four gates", "../proofs/four-gate/"), ("Check the sample", "../proofs/zetheon-sky/check_jet.py")])
 
-    # These two labs use Std alone and have a separate compiler pin.
+    # These labs use Std alone and have a separate compiler pin.
     flight_record = "proofs/flight-field/verification.json"
     flight_audit = json.loads((root / flight_record).read_text(encoding="utf-8"))
     if flight_audit["lean"] != "4.24.0" or not {"--trust=0", "-DwarningAsError=true"} <= set(flight_audit["flags"]):
         raise ValueError(f"{flight_record}: expected a strict Lean 4.24.0 replay")
-    for priority, key, module, title, summary in [
-        (95, "cross-spectra", "CrossSpectra", "Can two Collatz flights have the same Fourier power?",
+    for priority, key, modules, title, summary in [
+        (97, "exit-wall", ["ExitLaw", "ExitWitness", "ExitBound"], "Can the three exits be replaced?",
+         "Five disjoint flights ending through 21, 85, 341, 1,365 and 5,461 miss the decimal target by less "
+         "than 10⁻⁹. One-state extensions work for every larger finite size. The search counts are separate "
+         "and the escape bound uses measured upper limits."),
+        (95, "flight-towers", ["Landscape"], "The two towers of a flight",
+         "The exact upper heights recover each odd visit by reciprocal differences. The Lean proof counts "
+         "binary branch choices. The real inverse and the census are shown separately."),
+        (95, "cross-spectra", ["CrossSpectra"], "Can two Collatz flights have the same Fourier power?",
          "Two five-leg flights have identical duration autocorrelations at every lag, yet their longest legs "
          "last 27 and 28 steps. A separate residue experiment reveals a sign at the fourth base-11 digit."),
-        (94, "wall-17", "Wall17", "When does Wall 17 lose its fourth colour?",
+        (94, "wall-17", ["Wall17"], "When does Wall 17 lose its fourth colour?",
          "Advance the 3n−1 orbit from 17 to 25. In this six-ring model one diagonal changes, "
          "reducing the minimum number of colours from four to three."),
     ]:
-        path = f"flight-field/{module}.lean"
-        item = flight_audit["modules"][path]
-        check_hash("proofs/" + path, item["sha256"])
-        source = (root / "proofs" / path).read_text(encoding="utf-8")
-        if (item["status"] != "verified" or not item["axiom_reports"]
-                or len(item["axiom_reports"]) != source.count("#print axioms ")
-                or not 0 < item["theorem_declarations"] == len(re.findall(r"^theorem ", source, re.M))
-                or not set(item["dependencies"]) <= {"propext", "Quot.sound", "Classical.choice"}):
-            raise ValueError(f"Review the dependency audit for {path}")
+        paths, count = [], 0
+        for module in modules:
+            path = f"flight-field/{module}.lean"
+            item = flight_audit["modules"][path]
+            check_hash("proofs/" + path, item["sha256"])
+            source = (root / "proofs" / path).read_text(encoding="utf-8")
+            if (item["status"] != "verified" or not item["axiom_reports"]
+                    or len(item["axiom_reports"]) != source.count("#print axioms ")
+                    or not 0 < item["theorem_declarations"] == len(re.findall(r"^theorem ", source, re.M))
+                    or not set(item["dependencies"]) <= {"propext", "Quot.sound", "Classical.choice"}):
+                raise ValueError(f"Review the dependency audit for {path}")
+            count += item["theorem_declarations"]
+            paths.append("proofs/" + path)
         group(priority, key, "collatz", title,
-              f'Lean 4.24 · {item["theorem_declarations"]} theorem declarations · verified replay',
-              summary, f"../interactive/{key}.html", ["proofs/" + path],
+              f"Lean 4.24 · {count} theorem declarations · verified replay",
+              summary, f"../interactive/{key}.html", paths,
               [("Verification record", "../" + flight_record),
                ("Lean replay script", "../proofs/flight-field/verify_lean.py"),
                ("Scope and replay", "../proofs/flight-field/README.md"),

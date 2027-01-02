@@ -119,7 +119,9 @@ class Checks(unittest.TestCase):
         proofs = Index()
         proofs.feed((ROOT / "proofs/index.html").read_text(encoding="utf-8"))
         folder = "../proofs/flight-field/"
-        for key, module in [("cross-spectra", "CrossSpectra"), ("wall-17", "Wall17")]:
+        for key, module in [("cross-spectra", "CrossSpectra"), ("wall-17", "Wall17"),
+                            ("flight-towers", "Landscape"), ("exit-wall", "ExitLaw"),
+                            ("exit-wall", "ExitWitness"), ("exit-wall", "ExitBound")]:
             with self.subTest(key=key):
                 anchor = "result-" + key
                 back = "../treasures/#" + anchor

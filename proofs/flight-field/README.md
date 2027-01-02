@@ -18,6 +18,15 @@ The ordinary 3n − 1 orbit starts 17 → 50 → 25 and returns to 17 at tick 18
 - `TimeWave.recover` recovers block order when the remaining-time cross-correlation is retained with the autocorrelation and total time. It relies on knowing the endpoint.
 - `OddChannels.independent` gives the criterion for two sign-sensitive character sums to vanish at an odd modulus. The partition-weighted count through one million is a separate computation. It makes no claim about the distribution of primes or the general Collatz conjecture.
 
+## The exit wall
+
+[Explore the census](../../interactive/exit-wall.html) · [Flight towers](../../interactive/flight-towers.html) · [Construction and code](https://github.com/EncapsulatorP/collatz_rupert_delay_embedding/tree/main/flight-field/exits)
+
+- [Landscape.lean](Landscape.lean) proves recovery from reciprocal differences and the binary branch count. The real inverse and numerical tower fits are separate.
+- [ExitLaw.lean](ExitLaw.lean) proves that two terminating odd flights share a state above 1 exactly when their exits coincide. Every third exit has a single possible start. All the others have infinitely many.
+- [ExitWitness.lean](ExitWitness.lean) checks explicit disjoint examples, excludes exact equality with the decimal benchmark and constructs a match for every finite number of flights from five onward, allowing the seed limit to grow.
+- [ExitBound.lean](ExitBound.lean) derives a lower bound on the length needed to escape, conditional on the per-exit bounds from a separate sweep. The finite counts and measured caps are reproducible computations.
+
 ## Replay
 
-Use Lean 4.24.0 with Std and Python 3.10 or later. From this directory run `python3 verify_lean.py`. This recompiles both files with `--trust=0 -DwarningAsError=true` and compares their SHA-256 digests and selected axiom reports to [verification.json](verification.json). The declaration counts include supporting lemmas. The full [experiment sources](https://github.com/EncapsulatorP/collatz_rupert_delay_embedding/tree/main/flight-field) include the integer scans, rational enclosure check and an independent numerical Fourier check.
+Use Lean 4.24.0 with Std and Python 3.10 or later. From this directory run `python3 verify_lean.py`. This recompiles all six files with `--trust=0 -DwarningAsError=true` and compares their SHA-256 digests and selected axiom reports to [verification.json](verification.json). The declaration counts include supporting lemmas. The full [experiment sources](https://github.com/EncapsulatorP/collatz_rupert_delay_embedding/tree/main/flight-field) include the integer scans, rational enclosure check and an independent numerical Fourier check.

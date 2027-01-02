@@ -5,6 +5,8 @@ from math import cos, sin, tau
 # Name, URL from Treasures (a bare slug means interactive/<slug>.html), search terms, related rows.
 GROUPS = {
     "Collatz and branching": [
+        ("Can the three exits be replaced?", "exit-wall", "Collatz recursion 21 85 341 1365 5461 disjoint Brun", "exit-wall"),
+        ("The two towers of a flight", "flight-towers", "inverse sign flipping powers odd Collatz flight", "flight-towers"),
         ("Cross-spectra · Flight & Field", "cross-spectra", "Collatz Fourier durations Mertens Möbius partitions base 11", "cross-spectra"),
         ("Wall 17 · The hidden eight", "wall-17", "3n−1 7n+1 phase shift interval diagonal colouring coloring graph", "wall-17"),
         ("Doubling · 9 and 18", "../proofs/lag-13/Lag-13.html#doubling", "lag depth 24/25 LagDepthLaw Lag13Doubling", "lag-depth"),
