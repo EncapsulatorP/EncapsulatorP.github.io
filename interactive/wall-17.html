@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Zolton &amp; ChatGPT (Codex)">
+<meta name="description" content="Follow the 18-step orbit of 17 under the 3n − 1 rule and see why replacing one contact reduces a graph’s minimum colouring from four to three.">
+<link rel="canonical" href="https://encapsulatorp.com/interactive/wall-17.html">
+<title>Wall 17 · The hidden eight · EncapsulatorP</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline';style-src 'unsafe-inline'; img-src data: blob:;base-uri 'none'; form-action 'none'">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#eaf3ff;background:#070e1b;--panel:#0d192b;--line:#253752;--amber:#ffc273;--cyan:#78deff;--muted:#aec1da;font:14px/1.53 system-ui,-apple-system,sans-serif;color-scheme:dark}main{max-width:1390px;margin:auto;padding:21px clamp(15px,3vw,48px) 36px}
+header,.row,.split,.nav,.key,.ctrl{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header,.split,.ctrl{justify-content:space-between}
+header{margin-bottom:20px}h1,h2,h3,p{margin:0}h1{font:normal clamp(31px,3.8vw,48px)/1.14 Georgia,serif;letter-spacing:-1.6px}i{color:var(--amber);font-weight:400}
+small,.tiny,.mono,output,th,td{font:12px/1.55 ui-monospace,"DejaVu Sans Mono",monospace;font-variant-numeric:tabular-nums}
+.tiny{letter-spacing:1.55px;font-weight:600;font-size:11px;text-transform:uppercase;color:var(--cyan)}
+h2{font:normal 26px/1.18 Georgia,serif;letter-spacing:-.3px}h3{font-size:15px}p,small,summary,.hint{color:var(--muted)}p{margin-top:7px}.orange{color:var(--amber)}.blue{color:var(--cyan)}
+button,input,select{font:inherit;color:inherit;min-width:0}button,select{background:#14233a;border:1px solid #304461;border-radius:8px;min-height:36px;padding:7px 12px}
+button,input[type=range],select,summary{cursor:pointer}button{font-weight:600;font-size:13px}button:hover,select:hover{background:#1b304d;border-color:#4d6787}
+button.active,button[aria-pressed=true]{color:var(--cyan);background:#14324b;border-color:#2b7397}button.primary,button.primary:hover{background:var(--amber);border-color:#ffcf80;color:#142031}
+input[type=range]{accent-color:var(--amber);margin:0}select{font-size:13px;padding:7px}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}b{font-weight:650}summary{font-weight:600;user-select:none}summary:hover{color:var(--cyan)}
+.grid{display:grid;grid-template-columns:1.28fr 1fr;gap:15px}.card,details{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:19px 21px}
+.scene{display:flex;flex-direction:column;background:radial-gradient(ellipse at 50% 49%,#192e48 0%,#12253a 31%,#0b1729 68%,#0a1424)}
+#orbit{min-height:340px;flex:1;position:relative;background-image:radial-gradient(#99caff21 .6px,transparent .85px);background-size:22px 22px;margin-top:8px}
+#view{position:absolute;width:100%;height:100%;touch-action:none;cursor:grab}#view:active{cursor:grabbing}.scene .row button{min-height:33px;padding:6px 10px}
+.projections{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}.projections button{display:flex;flex-direction:column;align-items:center;background:#091424bd;padding:6px 2px;color:var(--muted);gap:3px;font-size:12px}.projections button.active{border-color:var(--cyan);color:var(--cyan)}
+.projections canvas{display:block;width:100%;height:62px}.ctrl{padding:10px 0 0}.ctrl label{font-size:13px;display:flex;align-items:center;gap:8px;color:var(--muted);flex:1}.ctrl input{flex:1;width:90px}output{color:var(--amber)}
+.modecopy{font-size:13px;min-height:41px;margin-top:9px}.note{font-size:13px;color:var(--muted)}
+#chain{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;margin:12px 0}
+#chain button{padding:5px 0;font:13px monospace;min-height:32px}
+#chain button.active{color:var(--amber);border-color:#c58742;background:#422d1e}
+#chain button.goal{color:var(--cyan);border-color:#5085b0;background:#16314a}
+#pair{font-size:23px;margin-top:9px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
+#cost{padding:3px 8px;border-radius:6px;color:var(--cyan);background:#102e48;font-size:14px}
+#cut{display:block;width:100%;height:185px;margin:4px 0}
+.callout{border-left:2px solid var(--amber);padding-left:12px;margin:12px 0 0;font-size:13px;color:#d4e5f7}
+.divider{height:1px;background:var(--line);margin:14px 0}
+#counts{background:#0b1525;border-radius:9px;padding:11px;margin-top:10px;color:#cfe1f8;font-size:13px}
+#errors{color:#ffb888}
+.math{background:#081528;border-radius:9px;display:block;padding:11px 14px;margin:11px 0;color:#ffce86;font:14px/1.7 ui-monospace,monospace;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;margin:15px 0 7px}td,th{text-align:right;border-top:1px solid var(--line);padding:10px 3px}th{color:var(--muted)}td:first-child,th:first-child{text-align:left;font:13px system-ui}td:nth-child(3){color:var(--cyan)}td:nth-child(2){color:var(--amber)}
+select,label{vertical-align:middle}.choices{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.choices label{font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:3px;flex:1}.choices select{color:#edf4ff}
+select#B{min-width:60px}.docs{display:grid;grid-template-columns:1fr 1fr;gap:17px 26px;margin-top:14px}.docs p{font-size:13px}details{margin-top:15px}footer{margin-top:13px;color:var(--muted);font-size:12px}
+@media(max-width:1090px){.grid{grid-template-columns:1.1fr 1fr}.card{padding:15px}main{padding:17px}.scene .row button{font-size:12px}.ctrl label{flex-basis:100%}}
+@media(max-width:865px){.grid,.docs{grid-template-columns:1fr}.scene #orbit{min-height:clamp(265px,68vw,385px)}.modecopy{min-height:0}.ctrl label{flex-basis:46%}}
+@media(max-width:500px){main{padding:14px 10px}.card,details{padding:13px 12px}.ctrl label{flex-basis:100%}#chain button{font-size:11px}.row button,button{padding:6px 9px}#orbit{margin-top:4px}.tiny{font-size:10px}.projections button{font-size:10px}.projections canvas{height:45px}td,th{font-size:10px}td:first-child,th:first-child{font-size:11px}.scene .row button{padding:6px 9px}.scene p{font-size:13px}h2{font-size:23px}#cut{height:164px}.choices select{font-size:12px}.choices{gap:5px}.choices label{flex:1 1 28%}}
+
+.epbar{display:flex;align-items:center;justify-content:space-between;gap:8px 22px;flex-wrap:wrap;font-size:13px;margin-bottom:15px;border-bottom:1px solid #304560;padding:0 0 12px}
+.epbar .epnav{display:flex;flex-wrap:wrap;gap:7px 16px}.epbar a,.epnote a{color:#89dfff;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#3c6e8c}
+.epbar a:hover,.epnote a:hover{color:#ffcc84}.epbar .epmark{font-weight:650;color:#f7faff}.epsign{color:#d0deef;font-size:12px;letter-spacing:.015em}
+.epnote{font-size:14px;line-height:1.65;color:#bdcde1}
+.comparison{margin-top:16px;display:grid;grid-template-columns:1.12fr 1fr;gap:15px;align-items:center}.comparison h2{margin-top:8px}.wheelpair{display:grid;gap:10px;grid-template-columns:1fr 1fr}.wheelpair figure{margin:0}.wheelpair figcaption{text-align:center;font-size:13px;color:#bccfe7}.wheelpair svg{display:block;width:100%;max-width:285px;margin:0 auto}@media(max-width:930px){.comparison{grid-template-columns:1fr}}@media(max-width:420px){.wheelpair{grid-template-columns:1fr}}
+</style></head>
+<body><main>
+<div class="epbar"><nav class="epnav" aria-label="Flight and Field"><a class="epmark" href="../">EncapsulatorP</a><a href="../treasures/#result-wall-17">Treasures</a><a href="cross-spectra.html">Cross-spectra</a><a href="../proofs/flight-field/Wall17.lean" download>Lean proof ↓</a><a href="https://github.com/EncapsulatorP/collatz_rupert_delay_embedding/tree/main/flight-field">Reproduce</a></nav>
+<span class="epsign">Zolton &amp; ChatGPT (Codex) · 2 January 2027</span></div>
+<header><div><div class="tiny">Flight &amp; Field &nbsp; / &nbsp; Wall 17</div><h1>The hidden <i>eight</i></h1></div>
+<div class="row"><button id="restart">Reset</button><button id="save">Export counts ↓</button></div></header>
+<div id="errors" role="status"></div>
+<div class="grid">
+<section class="card scene">
+<div class="split"><div class="tiny">01 &nbsp; / &nbsp; One path, two figure eights</div><div class="row"><button id="tilt">Oblique</button><button id="turn">↻ Spin</button></div></div>
+<div id="orbit"><canvas id="view" tabindex="0" aria-label="Rotate the curve with arrow keys or by dragging"></canvas></div>
+<div class="split"><small>Drag to rotate · Pick a projection</small><span class="mono"><span class="orange">● 17</span> &nbsp; <span class="blue">● 41</span></span></div>
+<div class="projections"><button data-plane="0"><canvas id="xy"></canvas>XY · front</button><button data-plane="1"><canvas id="zy"></canvas>ZY · side</button><button data-plane="2"><canvas id="xz"></canvas>XZ · above</button></div>
+<div class="ctrl"><div class="row"><button data-mode="0">Curve</button><button data-mode="1">Sheet</button><button data-mode="2">Volume</button></div>
+<label>Thickness <input type="range" id="depth" min="0" max="60" step="1" value="0"><output id="vol"></output></label></div>
+<p class="modecopy" id="caption"></p>
+</section>
+<section class="card">
+<div class="tiny">02 &nbsp; / &nbsp; Phase and colour</div>
+<h2 style="margin-top:9px">Where the fourth colour goes</h2>
+<p class="note">Pick any value on the 18-tick cycle. Keep X at 29 on 7n + 1 and shift only the starting phase of Y on 3n − 1.</p>
+<div id="chain"></div>
+<div id="pair"><span id="steps"></span><span class="mono" id="cost"></span></div>
+<div class="divider"></div>
+<div class="split"><h3>Final cut on each arm</h3><span class="tiny" id="change"></span></div>
+<canvas id="cut" aria-label="Final cut heights before and after the shift"></canvas>
+<div class="split mono"><span id="before" class="orange"></span><span id="after" class="blue"></span></div>
+<div class="callout" id="why"></div><div id="counts"></div>
+<p class="note" id="fit"></p>
+</section>
+<section class="card">
+<div class="tiny">03 &nbsp; / &nbsp; Measured frequencies</div><h2 style="margin-top:8px">How many flights reach the wall?</h2>
+<p class="note">Count each start once. “First” tests the starting value itself. “Ever” follows it through a complete cycle. Only odd inputs to 3n − 1 qualify.</p>
+<div class="choices"><label>Upper limit<select id="limit"><option>1000</option><option>10000</option><option>100000</option><option selected>1000000</option></select></label><label>Starts<select id="group"><option value="0">All</option><option value="1">Odd</option><option value="2">Prime</option></select></label><label>Base<select id="B"></select></label></div>
+<table><thead><tr><th>Odd-step output</th><th>First</th><th>Ever</th><th>% ever</th></tr></thead><tbody id="rows"></tbody></table>
+<p class="note" id="sieved"></p>
+</section>
+<section class="card"><div class="tiny">04 &nbsp; / &nbsp; Arithmetic</div><h2 style="margin-top:8px">A zero depends on the base</h2>
+<div class="math" id="formula"></div><p id="residue"></p>
+<div class="divider"></div><h3>The stronger square test</h3>
+<p>One odd update sends 17 to 50 = 2 × 5². The equation 3n − 1 = 2q² gives n = (2q² + 1)/3 for any integer q not divisible by 3. For example, 5 gives 17 and 7 gives 33. A prime input is optional.</p>
+<p>The plus rule cannot produce 2q² at an odd step. Modulo 3, 3n + 1 is 1, but 2q² is 0 or 2. That obstruction survives a change of base.</p>
+</section>
+</div>
+<section class="card comparison"><div><div class="tiny">05 &nbsp; / &nbsp; The proof at phase 17</div><h2>One contact costs a colour</h2>
+<p>Start Y at 17, then advance two ticks to 25. The two 37-cell graphs share 101 edges. The highlighted contact 29–36 gives way to 30–35. Numbers in the drawings label cells.</p>
+<p>Before the swap, 36 → 29 → 24 → 25 → 31 → 36 forms a five-cycle around 30. Its neighbours must avoid the colour of 30. They cannot alternate two colours around an odd cycle.</p>
+<p>Afterwards only cell 36 needs a new colour in this assignment. A triangle at the hub still requires three. The diagrams show the affected part of each graph. Lean verifies both full colourings and lower bounds. A separate rational interval check connects the graphs to the cuts.</p>
+<p class="epnote"><a href="../proofs/flight-field/Wall17.lean" download>Wall17.lean</a> &nbsp; · &nbsp; <a href="https://github.com/EncapsulatorP/collatz_rupert_delay_embedding/blob/main/flight-field/Wall17.md">Colour table and geometry check</a></p></div><div class="wheelpair"><figure><figcaption>Before · four colours</figcaption><svg role="img" aria-label="Before · four colours, highlighted edge 29 to 36" viewBox="0 0 240 225"><path d="M70 30 Q245 -28 218 115" stroke="#7393b8" stroke-width="2" fill="none"/><line x1="120" y1="115" x2="70" y2="30" stroke="#7393b8" stroke-width="2"/><line x1="120" y1="115" x2="22" y2="115" stroke="#7393b8" stroke-width="2"/><line x1="120" y1="115" x2="70" y2="200" stroke="#7393b8" stroke-width="2"/><line x1="120" y1="115" x2="170" y2="200" stroke="#7393b8" stroke-width="2"/><line x1="120" y1="115" x2="218" y2="115" stroke="#7393b8" stroke-width="2"/><line x1="22" y1="115" x2="70" y2="200" stroke="#7393b8" stroke-width="2"/><line x1="70" y1="200" x2="170" y2="200" stroke="#7393b8" stroke-width="2"/><line x1="170" y1="200" x2="218" y2="115" stroke="#7393b8" stroke-width="2"/><line x1="70" y1="30" x2="170" y2="30" stroke="#7393b8" stroke-width="2"/><line x1="22" y1="115" x2="70" y2="30" stroke="#ffcf87" stroke-width="4"/><circle cx="120" cy="115" r="15" fill="#ffbe63"/><text x="120" y="120" text-anchor="middle" font-weight="700" font-size="13" fill="#051320">30</text><circle cx="70" cy="30" r="15" fill="#ff83aa"/><text x="70" y="35" text-anchor="middle" font-weight="700" font-size="13" fill="#051320">36</text><circle cx="22" cy="115" r="15" fill="#72dcff"/><text x="22" y="120" text-anchor="middle" font-weight="700" font-size="13" fill="#051320">29</text><circle cx="70" cy="200" r="15" fill="#b4a1ff"/><text x="70" y="205" text-anchor="middle" font-weight="700" font-size="13" fill="#051320">24</text><circle cx="170" cy="200" r="15" fill="#72dcff"/><text x="170" y="205" text-anchor="middle" font-weight="700" font-size="13" fill="#051320">25</text><circle cx="218" cy="115" r="15" fill="#b4a1ff"/><text x="218" y="120" text-anchor="middle" font-weight="700" font-size="13" fill="#051320">31</text><circle cx="170" cy="30" r="15" fill="#b4a1ff"/><text x="170" y="35" text-anchor="middle" font-weight="700" font-size="13" fill="#051320">35</text></svg></figure><figure><figcaption>After · three colours</figcaption><svg role="img" aria-label="After · three colours, highlighted edge 30 to 35" viewBox="0 0 240 225"><path d="M70 30 Q245 -28 218 115" stroke="#7393b8" stroke-width="2" fill="none"/><line x1="120" y1="115" x2="70" y2="30" stroke="#7393b8" stroke-width="2"/><line x1="120" y1="115" x2="22" y2="115" stroke="#7393b8" stroke-width="2"/><line x1="120" y1="115" x2="70" y2="200" stroke="#7393b8" stroke-width="2"/><line x1="120" y1="115" x2="170" y2="200" stroke="#7393b8" stroke-width="2"/><line x1="120" y1="115" x2="218" y2="115" stroke="#7393b8" stroke-width="2"/><line x1="22" y1="115" x2="70" y2="200" stroke="#7393b8" stroke-width="2"/><line x1="70" y1="200" x2="170" y2="200" stroke="#7393b8" stroke-width="2"/><line x1="170" y1="200" x2="218" y2="115" stroke="#7393b8" stroke-width="2"/><line x1="70" y1="30" x2="170" y2="30" stroke="#7393b8" stroke-width="2"/><line x1="120" y1="115" x2="170" y2="30" stroke="#ffcf87" stroke-width="4"/><circle cx="120" cy="115" r="15" fill="#ffbe63"/><text x="120" y="120" text-anchor="middle" font-weight="700" font-size="13" fill="#051320">30</text><circle cx="70" cy="30" r="15" fill="#72dcff"/><text x="70" y="35" text-anchor="middle" font-weight="700" font-size="13" fill="#051320">36</text><circle cx="22" cy="115" r="15" fill="#72dcff"/><text x="22" y="120" text-anchor="middle" font-weight="700" font-size="13" fill="#051320">29</text><circle cx="70" cy="200" r="15" fill="#b4a1ff"/><text x="70" y="205" text-anchor="middle" font-weight="700" font-size="13" fill="#051320">24</text><circle cx="170" cy="200" r="15" fill="#72dcff"/><text x="170" y="205" text-anchor="middle" font-weight="700" font-size="13" fill="#051320">25</text><circle cx="218" cy="115" r="15" fill="#b4a1ff"/><text x="218" y="120" text-anchor="middle" font-weight="700" font-size="13" fill="#051320">31</text><circle cx="170" cy="30" r="15" fill="#b4a1ff"/><text x="170" y="35" text-anchor="middle" font-weight="700" font-size="13" fill="#051320">35</text></svg></figure></div></section>
+<details><summary>Projection, volume and the count checks</summary><div class="docs">
+<section><h3>What is encoded</h3><p>Tick k is placed at t = 2πk/18 with 17 at k = 0. The drawing is a choice of phase coordinates. Its horizontal components are x = sin t and z = cos t. The vertical component is y = xz. At t = 0 and π the front view superposes 17 and 41. The two depth values separate them. Rotating a camera changes no iterates.</p></section>
+<section><h3>Filling a region</h3><p>Replace x,z by r sin t,r cos t with 0 ≤ r ≤ 1 and put y = xz + h. At r = 1 and h = 0 there is one loop. Varying r gives a saddle sheet. Allowing −H ≤ h ≤ H gives a vertical interval of length 2H above each point of the unit disk, hence volume 2πH. The dots sample this continuous family. A single smooth loop has zero 3D volume.</p></section>
+<section><h3>The neighbour check</h3><p>Each of six arms receives six ticks spaced six steps apart. Cells are neighbours if they follow one another on an arm, touch the hub, or overlap in distance on adjacent arms. The search checks three and four colours by the same graph rules as Tentacle Lab. The graph calculation uses the sequences directly, independently of the 3D phase drawing.</p></section>
+<section><h3>Why the order matters</h3><p>In these 2,880 graphs the corresponding cuts on adjacent arms never tie or skip a layer. With three colours the first ring must alternate two shades around the hub. When a neighbouring arm ends a layer earlier, its next cell touches both previous colours and has to take the third. Two adjacent early finishers would clash. Alternating high and low cuts avoids the clash and lets the next ring alternate again. All five rings of cuts have to pass. The colour solver separately verifies the result. The chart zooms into the last ring. With X fixed at 29 on 7n + 1, 37 → 110 → 55 stays at four colours while 55 → 164 → 82 drops to three. A prime start followed by a decimal zero is neither required nor sufficient.</p></section>
+<section><h3>Sample behind each count</h3><p>The 160 X choices are seeds 1–32 with odd updates 3n + 1, 3n − 1, 5n + 1, 7n + 1 or (3n + 1)/2. Even inputs halve. For each of 18 Y starts, 160 choices give 2,880 graphs. The fit is the pinwheel target in Tentacle Lab. Reordering Y by two ticks rotates the six arm length and diameter pairs. The score for this uniform target stays fixed.</p></section>
+<section><h3>Complete flights</h3><p>The count uses the unaccelerated 3n − 1 rule throughout. It caches events encountered before reaching the cycles of 1, 5 or 17 and checks all members of each reached cycle. It stops with a warning for an unresolved start or unsafe integer. Every tested start through one million reached one of those cycles. This is a finite census. A sieve selects prime starts. Decimal 50, its multiples and the last two decimal digits stay fixed when the first row changes base.</p></section>
+</div></details><footer class="split"><span>Computed locally · No network needed</span><span>Lengths, phases and colours use separate tests.</span></footer>
+</main><script>
+'use strict';
+const RULES=[
+ {label:'3n + 1',a:3n,d:1n},
+ {label:'3n − 1',a:3n,d:-1n},
+ {label:'5n + 1',a:5n,d:1n},
+ {label:'7n + 1',a:7n,d:1n},
+ {label:'(3n + 1)/2',a:3n,d:1n,half:true}
+];
+const rad=Math.PI/180,fmt=(n,k=2)=>Number(n).toFixed(k),arr=(n,f)=>Array.from({length:n},(_,i)=>f(i));
+const templates=[
+ {name:'Pinwheel',L:1.75,C:144,D:.20,A:0,K:6},
+ {name:'Star',L:1.55,C:48,D:.17,A:0,K:8},
+ {name:'Alternating',L:.95,C:68,D:.22,A:.15,K:6},
+ {name:'Deep curl',L:2.10,C:158,D:.225,A:0,K:5}
+];
+const saved=new Map();
+function orbitT(rule,seed){
+ const key=rule+'/'+seed;
+ if(saved.has(key))return saved.get(key);
+ const m=RULES[rule];let n=BigInt(seed);
+ const values=arr(60,()=>{
+  const odd=Number(n%2n),q=Math.log2(Number(n)),t={n:String(n),odd,v:q/(6+q)};
+  n=odd?(m.a*n+m.d)/(m.half?2n:1n):n/2n;
+  return t
+ });
+ const o={rule,seed,values,features:[]};
+ if(seed<=32)saved.set(key,o);
+ return o
+}
+function feat(o,K){
+ if(o.features[K])return o.features[K];
+ return o.features[K]=arr(K,j=>{
+  let odd=0,lo=0,hi=0;
+  for(let i=0;i<6;i++){let p=o.values[j+i*K];odd+=p.odd;if(i<3)lo+=p.v;else hi+=p.v}
+  let v=(lo+hi)/6;odd/=6;
+  return {odd,v,delta:(hi-lo)/3,L:.74+2.15*v,C:.25+2.85*v+.65*odd,D:2*(.066+.093*odd)*Math.min(1,6/K)}
+ })
+}
+function makeArmsT(x,y,K){
+ let a=feat(x,K),b=feat(y,K);
+ return arr(K,j=>({L:b[j].L,D:b[j].D,C:a[j].C,b:.9*b[j].delta+.5*(a[j].odd-1/3),a:2*Math.PI*j/K}))
+}
+function getCells(x,y,arms){
+ const K=arms.length;
+ return arms.map(({L},j)=>{
+  let w=arr(6,r=>.55+y.values[j+r*K].v+.18*x.values[j+r*K].odd);
+  let total=w.reduce((a,b)=>a+b,0)-.5*w[0],cum=0;
+  const s=arr(6,i=>.15+(L-.15)*(cum+=i?w[i]:0)/total);
+  return arr(6,i=>{
+   const t=j+i*K;
+   return {id:t+1,t,j,x:x.values[t].n,y:y.values[t].n,site:s[i],lo:i?(s[i-1]+s[i])/2:.075,hi:i===5?L:(s[i]+s[i+1])/2}
+  })
+ })
+}
+
+function scoreParts(orbit,K,target){
+ let x=0,y=0;
+ for(let [j,f] of feat(orbit,K).entries()){
+  x+=((f.C/rad-target.C)/36)**2;
+  y+=((f.L-target.L-(j%2?-1:1)*target.A)/.4)**2+((f.D-target.D+(j%2?-1:1)*target.A*.5)/.055)**2
+ }
+ return {x,y}
+}
+function score(x,y,K,target){
+ return Math.sqrt((scoreParts(x,K,target).x+scoreParts(y,K,target).y)/(3*K))
+}
+
+/** Colour a cyclic fan of non-overlapping intervals, ordered outwards on each arm.
+ * Cell ids run from 1 to n. Vertex 0 is the hub.
+ * false        Reserve hue 0 for the hub. Spread five hues across the arms.
+ * true         Minimise colours on the whole graph. Distant cells may reuse 0.
+ * 'exclusive'  Minimise colours subject to the hub having a private hue.
+ */
+function chromatic(arms, minimum=false) {
+  const n=1+arms.reduce((a,row)=>a+row.length,0);
+  const adj=Array.from({length:n},()=>[]), edges=[], order=[], seen=new Uint8Array(n);
+  const add=(a,b)=>{adj[a].push(b);adj[b].push(a);edges.push(a<b?[a,b]:[b,a])};
+  if(arms.length<3)throw new RangeError('A fan needs at least three arms');
+  for(let j=0;j<arms.length;j++) {
+    const row=arms[j];
+    for(let i=0;i<row.length;i++) {
+      const {id,lo,hi}=row[i];
+      if(!(id>=1 && id<n && Number.isInteger(id)) || seen[id]++)
+        throw new RangeError('Expected unique cell ids from 1 through n');
+      if(!Number.isFinite(lo)||!Number.isFinite(hi)||lo>hi||(i && row[i-1].hi-lo>1e-10))
+        throw new RangeError('Intervals must be finite and ordered from the hub outwards');
+      order.push({id,lo,pref:(j+2*i)%5});
+      add(i?row[i-1].id:0,id);
+    }
+  }
+  for(let j=0;j<arms.length;j++){
+    const a=arms[j], b=arms[(j+1)%arms.length];
+    for(const u of a)for(const v of b)
+      if(Math.min(u.hi,v.hi)-Math.max(u.lo,v.lo)>1e-10)add(u.id,v.id);
+  }
+  order.sort((a,b)=>a.lo-b.lo||a.id-b.id);
+  // A cell has at most three earlier neighbours in this order. The previous
+  // cell (or the hub) contributes one. On either adjacent arm at most one
+  // earlier interval can extend past the new cell's start by more than epsilon.
+  // Hence first-fit always yields a valid fallback even if exact search stops.
+  const exclusive=minimum!==true;
+  let colors=Array(n).fill(-1), proven=false;
+  colors[0]=0;
+  const uses=[1,0,0,0,0,0];
+  const free=(id,c)=>adj[id].every(j=>colors[j]!==c);
+  for(const {id,pref} of order){
+    let best=-1;
+    if(minimum){
+      best=exclusive?1:0;
+      while(!free(id,best))best++;
+    }else{
+      for(let d=0;d<5;d++){
+        const c=1+(pref+d)%5;
+        if(free(id,c)&&(best<0||uses[c]<uses[best]))best=c;
+      }
+    }
+    colors[id]=best;uses[best]++;
+  }
+  if(!minimum){
+    // Strictly decrease the sum of squared colour counts with each move.
+    let moved=true;
+    while(moved){
+      moved=false;
+      for(const {id} of order){
+        const src=colors[id];
+        let dest=src;
+        for(let c=1;c<=5;c++)if(uses[c]<uses[dest]&&free(id,c))dest=c;
+        if(uses[src]>uses[dest]+1){
+          colors[id]=dest;uses[dest]++;uses[src]--;moved=true;
+        }
+      }
+    }
+  }else{
+    // Bounded DSATUR search. Use new colour labels in order to eliminate
+    // equivalent permutations. Never claim a minimum after a budget cutoff.
+    let budget=20000;
+    const trial=Array(n).fill(-1);
+    trial[0]=0;
+    function fit(k,left,highest){
+      if(!left)return true;
+      if(--budget<0)return false;
+      let id=-1,mask=0,sat=-1,degree=-1;
+      for(let v=1;v<n;v++)if(trial[v]===-1){
+        let forbidden=exclusive?1:0;
+        for(const u of adj[v])if(trial[u]!==-1)forbidden|=1<<trial[u];
+        if(forbidden===(1<<k)-1)return false;
+        let s=0;for(let bits=forbidden;bits;bits&=bits-1)s++;
+        if(s>sat||(s===sat&&adj[v].length>degree)){
+          sat=s;degree=adj[v].length;id=v;mask=forbidden;
+        }
+      }
+      for(let c=0;c<k&&c<=highest+1;c++)if(!(mask&(1<<c))){
+        trial[id]=c;
+        if(fit(k,left-1,Math.max(highest,c)))return true;
+        trial[id]=-1;
+        if(budget<0)return false;
+      }
+      return false;
+    }
+    const upper=new Set(colors).size;
+    for(let k=1;k<upper;k++){
+      if(fit(k,n-1,0)){colors=trial;break}
+      if(budget<0)break;
+    }
+    proven=budget>=0;
+  }
+  const conflicts=edges.reduce((s,[u,v])=>s+(colors[u]===colors[v]?1:0),0);
+  return {edges,colors,count:new Set(colors).size,conflicts,proven};
+}
+if(typeof module!=='undefined'&&module.exports)module.exports={chromatic};
+
+function step(n){return n%2?n*3-1:n/2}
+function cycleAt(start){
+ let a=[],v=start;
+ do{a.push(v);v=step(v);if(a.length>100)throw Error('Not a cycle start')}while(v!==start);return a
+}
+const orbit=cycleAt(17);
+function countFlights(N,base){
+ // Each bit records one of four events at the current odd input.
+ const local=n=>n%2===0?0:((3*n-1)%base===0?1:0)|(n%50===17?2:0)|(n%100===17?4:0)|(n===17?8:0);
+ const memo=new Uint8Array(N+1),nonprime=new Uint8Array(N+1);
+ nonprime[1]=1;
+ for(let p=2;p*p<=N;p++)if(!nonprime[p])for(let n=p*p;n<=N;n+=p)nonprime[n]=1;
+ for(let seed of [1,5,17]){
+   const cy=cycleAt(seed),flags=cy.reduce((a,x)=>a|local(x),16);
+   for(let x of cy)if(x<=N)memo[x]=flags
+ }
+ const results=Array.from({length:3},()=>({total:0,start:[0,0,0,0],ever:[0,0,0,0]}));
+ let stack=[],maximum=0;
+ for(let i=1;i<=N;i++){
+  let n=i;
+  while(n>N||!memo[n]){
+   if(stack.length>10000||!Number.isSafeInteger(n))throw Error('Unresolved trajectory at '+i);
+   stack.push(n);n=step(n)
+  }
+  let bits=memo[n];
+  while(stack.length){let t=stack.pop();maximum=Math.max(maximum,t);bits|=local(t);if(t<=N)memo[t]=bits}
+  const first=local(i);
+  for(let k=0;k<3;k++){
+   if(k===1&&i%2===0||k===2&&nonprime[i])continue;
+   const out=results[k];out.total++;
+   for(let j=0;j<4;j++){out.start[j]+=(first>>j)&1;out.ever[j]+=(bits>>j)&1}
+  }
+ }
+ return {N,base,results,maximum}
+}
+
+const xs=RULES.flatMap((m,r)=>arr(32,j=>orbitT(r,j+1)));
+const K=6,X=orbitT(3,29),ys=orbit.map(t=>orbitT(1,t));
+function fan(x,y){
+ let a=makeArmsT(x,y,6),cells=getCells(x,y,a),p=chromatic(cells,true);
+ if(!p.proven||p.conflicts)throw Error('Palette not verified');
+ let cuts=arr(6,h=>arr(6,j=>cells[j][h].hi));
+ let signs=cuts.slice(0,5).map(row=>row.map((v,j)=>v>row[(j+1)%6]?'>':'<').join(''));
+ return {cuts,signs,count:p.count,edges:p.edges,err:score(x,y,6,templates[0])}
+}
+function verifyFan(){
+ let a=ys.map(y=>fan(X,y)),change=arr(18,()=>[0,0,0]),valid=0,three=0;
+ for(let x of xs){
+  let s=ys.map(y=>fan(x,y));
+  for(let i=0;i<18;i++){
+   let f=s[i],next=s[(i+2)%18];if(f.count===3)three++;
+   let predicted=f.signs.every(v=>v==='><><><'||v==='<><><>');
+   if(predicted!==(f.count===3))throw Error('Independent alternating-cut check failed');
+   if(Math.abs(f.err-next.err)>1e-10)throw Error('Phase score changes');
+   for(let j=0;j<6;j++)for(let h=0;h<5;h++){
+    let left=f.cuts[h][j],right=f.cuts[h][(j+1)%6];
+    if(Math.abs(left-right)<=1e-10||(Math.min(f.cuts[h+1][j],f.cuts[h+1][(j+1)%6])-Math.max(left,right)<=1e-10))throw Error('Tied or skipping intervals');
+   }
+   valid++;change[i][next.count-f.count+1]++
+  }
+ }
+ let diff=(i,j)=>a[i].edges.filter(e=>!a[j].edges.some(q=>String(q)===String(e)));
+ return {a,change,valid,three,removed:diff(0,2),added:diff(2,0)}
+}
+
+const $=s=>document.getElementById(s),pi=Math.PI,tau=2*pi,sin=Math.sin,cos=Math.cos,ice='#72ddff',honey='#ffbf64',milk='#e4f3ff',muted='#a3bfdf',num=x=>x.toLocaleString('en-US');
+let yaw=.55,elev=.43,mode=0,spin=false,index=0,fans,stats,queued=0,last=0;
+function canvas(id){
+ let c=$(id),r=c.getBoundingClientRect(),q=innerWidth<630?2.3:1.75;
+ c.width=Math.floor(q*r.width);c.height=Math.floor(q*r.height);let ctx=c.getContext('2d');ctx.scale(q,q);return [ctx,r.width,r.height]
+}
+function path(ctx,pts,col,size=1,dash=[]){
+ ctx.save();ctx.lineJoin='round';ctx.lineCap='round';ctx.strokeStyle=col;ctx.lineWidth=size;ctx.setLineDash(dash);ctx.beginPath();
+ pts.forEach(([x,y],j)=>ctx[j?'lineTo':'moveTo'](x,y));ctx.stroke();ctx.restore()
+}
+function dot(c,x,y,r,col,bg='#081327',line=1.3){c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,tau);c.fill();if(line){c.lineWidth=line;c.strokeStyle=bg;c.stroke()}}
+function textAt(c,t,x,y,col=milk,font='12px monospace',align='center'){c.font=font;c.fillStyle=col;c.textAlign=align;c.fillText(t,x,y)}
+function pts(f,n=172){return arr(n+1,i=>f(i*tau/n))}
+function coords(t,r=1,h=0){let x=r*sin(t),z=r*cos(t);return [x,x*z+h,z]}
+function icons(){
+ ['xy','zy','xz'].forEach((id,j)=>{
+  let [c,w,h]=canvas(id),s=Math.min(.41*w,(j===2?.41:.78)*h);
+  let p=pts(t=>{let [x,y,z]=coords(t);return [w/2+s*(j===1?z:x),h/2-s*(j===2?z:y)]});
+  path(c,p,ice,2);path(c,p.slice(0,44),honey,2.4)
+ })
+}
+function plot(){
+ const [c,w,h]=canvas('view'),cy=cos(yaw),sy=sin(yaw),ce=cos(elev),se=sin(elev),H=+$('depth').value/100;
+ const s=Math.min(.43*w,h*(mode===2?.375:.455)/(mode===2?Math.max(1,H+.57):1));
+ function project([x,y,z]){
+  const off=z*cy-x*sy;return [w/2+s*(x*cy+z*sy),h/2-s*(y*ce-off*se),off*ce+y*se]
+ }
+ const pos=(t,r=1,d=0)=>project(coords(t,r,d));
+ if(mode){
+  if(mode===2){
+   for(let j=0;j<3200;j++){
+    const r=Math.sqrt((j+.5)/3200),t=2.39996323*j,off=H*2*((j*.324717957)%1-.5);
+    let [x,y,z]=pos(t,r,off);dot(c,x,y,.95,z>0?'#84ddff61':'#6677ee61',null,0)
+   }
+   for(let u of [-H,H]){
+    for(let i=1;i<=5;i++)path(c,pts(t=>pos(t,i/5,u)),u>0?'#97e4ff78':'#9586fc84',.85)
+   }
+   for(let i=0;i<32;i++)path(c,[pos(i*tau/32,1,H),pos(i*tau/32,1,-H)],'#66cef757',.85)
+  }else{
+   for(let i=1;i<=15;i++)path(c,pts(t=>pos(t,i/16)),'#74cbff8f',.82);
+   for(let j=0;j<32;j++)path(c,arr(36,i=>pos(j*tau/32,i/35)),'#938cfe8c',.84)
+  }
+ }
+ const l=arr(222,i=>{let a=tau*i/222,b=tau*(i+1)/222,u=pos(a),v=pos(b);return {p:[u,v],z:(u[2]+v[2])/2,grp:cos((a+b)/2)>0}});
+ l.sort((a,b)=>a.z-b.z);
+ let P=pos(0),Q=pos(pi),dist=Math.hypot(P[0]-Q[0],P[1]-Q[1]);
+ path(c,[P,Q],'#d4ebffa0',1.25,[5,6]);
+ for(let f of l){
+  let col=f.grp?honey:ice;c.globalAlpha=Math.max(.56,Math.min(1,.83+.27*f.z));path(c,f.p,col,4.35+.9*f.z)
+ }
+ c.globalAlpha=1;
+ let nodes=orbit.map((n,j)=>({n,j,p:pos(j*tau/18)})).sort((a,b)=>a.p[2]-b.p[2]);
+ for(let {n,j,p:[x,y,d]} of nodes){
+  let hot=j===index||j===(index+2)%18,core=n===17||n===41;
+  if(dist<45&&core)continue;
+  if(hot)dot(c,x,y,10,'#0b172a',milk,1.3);
+  dot(c,x,y,core?7.3:hot?6:3.8,n===17?honey:n===41?ice:hot?milk:'#e7f3ff');
+ }
+ if(dist<45){
+  const x=(P[0]+Q[0])/2,y=(P[1]+Q[1])/2;
+  dot(c,x,y,9,honey,ice,3);textAt(c,'17 / 41',x,y-28,milk,'bold 15px monospace')
+ }else{
+  for(const [a,t,col] of [[P,'17',honey],[Q,'41',ice]]){
+   let x=Math.max(16,Math.min(w-16,a[0]+(a[0]>w/2?20:-20))),y=Math.max(17,Math.min(h-6,a[1]+(a[1]>h/2?22:-15)));
+   c.lineWidth=4;c.font='bold 16px monospace';c.textAlign='center';c.strokeStyle='#071329';c.strokeText(t,x,y);textAt(c,t,x,y,col,'bold 16px monospace')
+  }
+ }
+}
+function draw(){if(!queued)queued=requestAnimationFrame(ms=>{queued=0;if(spin){yaw+=Math.min(.08,(ms-(last||ms))/1000)*.62;last=ms}plot();if(spin)draw()})}
+function turn(b){spin=b;last=0;$('turn').textContent=spin?'Ⅱ Pause':'↻ Spin';$('turn').setAttribute('aria-pressed',b);if(b)selectPlane(-1);draw()}
+function selectPlane(k){
+ for(let b of document.querySelectorAll('[data-plane]'))b.classList.toggle('active',+b.dataset.plane===k)
+}
+function view(k){
+ turn(false);selectPlane(k);[yaw,elev]=[[0,0],[pi/2,0],[0,-pi/2],[.34,-.24]][k];draw()
+}
+function shape(m){
+ mode=m;
+ if(m!==2)$('depth').value=0;else if(+$('depth').value===0)$('depth').value=30;
+ let H=+$('depth').value/100;
+ for(let b of document.querySelectorAll('[data-mode]'))b.classList.toggle('active',+b.dataset.mode===mode);
+ $('vol').textContent=(2*H).toFixed(2);
+ $('caption').textContent=['In the front view, 17 and 41 meet on screen. In the side view they are two units apart. The upper view reveals the circular clock.','Sweep the radius from 0 to 1. The nested loops form a saddle sheet, y = xz, with zero volume.','Give each point an independent vertical offset. The solid has volume '+(2*pi*H).toFixed(3)+' cubic units. Dots are samples of the interior.'][m];draw()
+}
+function graph(){
+ if(!fans)return;
+ const [c,w,h]=canvas('cut'),a=fans.a[index],b=fans.a[(index+2)%18];
+ const p=a.cuts[4],q=b.cuts[4],v=p.concat(q),lo=Math.min(...v)-.012,hi=Math.max(...v)+.012,X=j=>49+(w-66)*j/5,Y=t=>14+(h-47)*(hi-t)/(hi-lo);
+ for(let j=0;j<=2;j++){
+  const t=lo+(hi-lo)*j*.5,py=Y(t);textAt(c,t.toFixed(3),18,py+3,muted,'10px monospace');path(c,[[41,py],[w-5,py]],'#283b54',.65,[3,4])
+ }
+ for(let j=0;j<6;j++){
+  const x=X(j);path(c,[[x,9],[x,h-23]],'#2c4161',.9);
+  textAt(c,'A'+(j+1),x,h-5,muted,'11px monospace')
+ }
+ for(let [row,col,sign] of [[p,honey,1],[q,ice,-1]]){
+  const points=row.map((z,j)=>[X(j),Y(z)]);path(c,points,col,2.3,sign===1?[5,4]:[]);
+  for(let [x,y] of points)dot(c,x,y,sign===1?5.7:4,col);
+ }
+}
+function phase(j){
+ index=j;let k=(j+2)%18;
+ for(let b of $('chain').children){b.classList.toggle('active',+b.dataset.k===j);b.classList.toggle('goal',+b.dataset.k===k)}
+ $('steps').innerHTML='<b class="orange">'+orbit[j]+'</b> → '+orbit[(j+1)%18]+' → <b class="blue">'+orbit[k]+'</b>';
+ if(!fans){draw();return}
+ let u=fans.a[j],v=fans.a[k],delta=u.signs[4].split('').filter((c,i)=>c!==v.signs[4][i]).length;
+ $('cost').textContent=u.count+' → '+v.count+' colours';
+ $('change').textContent=delta+' order '+(delta===1?'flip':'flips');
+ $('before').textContent=orbit[j]+'  '+u.signs[4].split('').join(' ');
+ $('after').textContent=orbit[k]+'  '+v.signs[4].split('').join(' ');
+ $('why').textContent=j===0?'Only arms 5 and 6 exchange order at the last cut. The contact 29–36 becomes 30–35. All five rings now alternate high and low, so three colours suffice.':
+ 'Each sign compares one cut with the next, including arm 6 with arm 1. Fully alternating rings before and after the shift: '+[u,v].map(d=>d.signs.filter(s=>s==='<><><>'||s==='><><><').length+'/5').join(' → ')+'.';
+ let [drop,same,rise]=fans.change[j];
+ $('counts').textContent='Across 160 X choices, '+drop+' drop from 4 to 3 ('+(drop/1.6).toFixed(3).replace(/\.?0+$/,'')+'%), '+same+' stay the same and '+rise+' rise to 4.';
+ $('fit').textContent='Pinwheel error at X = 29 stays at '+u.err.toFixed(5)+'. Numbers on the chain are Y values. Contact labels use cell IDs, starting at 1.';
+ graph();draw()
+}
+function totient(n){let out=n;for(let p=2;p<=n;p++)if(n%p===0){out-=out/p;while(n%p===0)n/=p}return out}
+function density(){
+ let N=+$('limit').value,b=+$('B').value;
+ if(!stats||stats.N!==N||stats.base!==b)stats=countFlights(N,b);
+ const r=stats.results[+$('group').value];
+ $('rows').innerHTML=['Multiple of '+b,'Multiple of 50','Decimal suffix 50','Exactly 50'].map((name,j)=>'<tr><td>'+name+'</td><td>'+num(r.start[j])+'</td><td>'+num(r.ever[j])+'</td><td>'+((r.ever[j]*100)/r.total).toFixed(3)+'%</td></tr>').join('');
+ $('sieved').textContent='These counts cover '+num(r.total)+' starts, including tick zero. The last row counts visits to 17. This finite sample gives no guarantee for larger starts.';
+ let t=1;while(t<b&&((3*t-1)%b!==0))t++;
+ $('formula').textContent=t===b?'3n − 1 ≡ 2 (mod 3)  ·  no hit in base '+b:'3n − 1 ≡ 0 (mod '+b+')  ⇔  n ≡ '+t+' (mod '+b+')';
+ $('residue').textContent=t===b?'This base is divisible by three. No odd step can produce a multiple of it. The flight and the colour graph are unchanged.':(b===2?'Every odd starting value produces an even output. Among primes, only 2 itself fails this odd-input test.':'One in '+(b/2)+' odd starting values hits this zero on the first update. Among primes, the limiting share is 1/'+totient(b)+' by the prime number theorem for arithmetic progressions. These first-step rates differ from the frequency later in a flight.')
+}
+function begin(){
+ $('B').innerHTML=[2,4,6,8,10,12,14,16,18,20,24,26,32,50].map(n=>'<option>'+n+'</option>').join('');$('B').value=10;
+ $('chain').innerHTML=orbit.map((n,j)=>'<button data-k="'+j+'" title="Tick '+j+'">'+n+'</button>').join('');
+ $('chain').onclick=e=>{if(e.target.dataset.k!==undefined)phase(+e.target.dataset.k)};
+ for(let b of document.querySelectorAll('[data-plane]'))b.onclick=()=>view(+b.dataset.plane);
+ for(let b of document.querySelectorAll('[data-mode]'))b.onclick=()=>shape(+b.dataset.mode);
+ $('tilt').onclick=()=>view(3);$('turn').onclick=()=>turn(!spin);
+ $('depth').oninput=()=>shape(+$('depth').value?2:1);
+ let prev=null,ca=$('view');
+ ca.onpointerdown=e=>{turn(false);selectPlane(-1);ca.setPointerCapture(e.pointerId);prev=[e.clientX,e.clientY]};
+ ca.onpointermove=e=>{if(prev){yaw+=(e.clientX-prev[0])*.009;elev+=(e.clientY-prev[1])*.009;prev=[e.clientX,e.clientY];draw()}};
+ ca.onpointerup=ca.onlostpointercapture=ca.onpointercancel=()=>{prev=null};
+ ca.onkeydown=e=>{let a={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,-.12],ArrowDown:[0,.12]}[e.key];if(a){e.preventDefault();turn(false);selectPlane(-1);yaw+=a[0];elev+=a[1];draw()}};
+ $('limit').onchange=$('group').onchange=$('B').onchange=density;
+ $('restart').onclick=()=>{view(3);shape(0);phase(0);$('B').value=10;$('group').value=0;$('limit').value=1000000;density()};
+ $('save').onclick=()=>{
+  const text=JSON.stringify({rule:'3n-1 on odd inputs, n/2 otherwise',statistics:stats,denominators:['all','odd','prime'],tests:['multiple of selected base','multiple of 50','decimal suffix 50','exactly 50'],Y:orbit,X:'7n+1 with seed 29',fanResults:fans,changeColumns:['drops','equal','rises'],changeScope:'shift Y by 2 ticks across five X maps and seeds 1 through 32'},null,2);
+  let link=document.createElement('a');link.download='Wall-17.json';link.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)
+ };
+ window.onresize=()=>{icons();draw();graph()};view(3);icons();shape(0);phase(0);
+ $('save').disabled=true;$('cost').textContent='Checking…';
+ setTimeout(()=>{fans=verifyFan();phase(0);density();$('save').disabled=false},40)
+}
+window.onerror=msg=>{$('errors').textContent=String(msg)};begin();
+
+</script></body></html>

@@ -146,10 +146,11 @@ def build_proofs() -> str:
              '<a href="../atlas/entries/recaman-finite-gaps.html">Gaps in finite runs</a></p>'),
     ])
     for result in treasure_index.lean_groups(ROOT):
-        if result["id"] not in {"lag-depth", "water-bear-ring", "zetheon-sky"}:
+        if result["id"] not in {"lag-depth", "water-bear-ring", "zetheon-sky", "cross-spectra", "wall-17"}:
             continue
         sources = [f'<a href="../{p}">{pathlib.Path(p).name}</a>' for p in result["files"]]
-        sources += ['<a href="../proofs/treasure-verification.json">Verification record</a>',
+        verification = next(link["href"] for link in result["links"] if link["label"] == "Verification record")
+        sources += [f'<a href="{esc(verification)}">Verification record</a>',
                     f'<a href="../treasures/#result-{result["id"]}">Open in Treasures</a>']
         lean.append(card(result["evidence"], "lean", result["title"], result["href"],
                          esc(result["why"]), '<p class="sx-more">' + ' · '.join(sources) + '</p>'))

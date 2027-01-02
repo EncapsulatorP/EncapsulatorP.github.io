@@ -115,6 +115,28 @@ class Checks(unittest.TestCase):
                 self.assertIn("../" + (file.parent / path).relative_to(ROOT).as_posix(), row)
                 self.assertIn("../" + (file.parent / path).relative_to(ROOT).as_posix(), proofs.hrefs)
 
+    def test_flight_field(self):
+        proofs = Index()
+        proofs.feed((ROOT / "proofs/index.html").read_text(encoding="utf-8"))
+        folder = "../proofs/flight-field/"
+        for key, module in [("cross-spectra", "CrossSpectra"), ("wall-17", "Wall17")]:
+            with self.subTest(key=key):
+                anchor = "result-" + key
+                back = "../treasures/#" + anchor
+                url = f"../interactive/{key}.html"
+                source = folder + module + ".lean"
+                row = self.raw.split(f'<details id="{anchor}"', 1)[1].split("</details>", 1)[0]
+                self.assertIn(f'class="tr-play" href="{url}"', row)
+                self.assertIn(folder + "verify_lean.py", row)
+                self.assertIn(back, proofs.hrefs)
+                for href in (url, source, folder + "verification.json"):
+                    self.assertIn(href, row)
+                    self.assertIn(href, proofs.hrefs)
+                lab = Index()
+                lab.feed((ROOT / "interactive" / f"{key}.html").read_text(encoding="utf-8"))
+                self.assertIn(source, lab.hrefs)
+                self.assertIn(back, lab.hrefs)
+
     def test_phase_evidence(self):
         self.assertIn('<details id="prime-phases" class="tr-result"', self.raw)
         self.assertIn('Pirates against the crown · Zolton · GPT', self.raw)
