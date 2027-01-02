@@ -92,6 +92,30 @@ FILTERS = {"all": "All topics", "lean": "Lean", "proof": "Written proofs",
            "exact": "Exact results", "conditional": "Conditional"}
 TAGS = {"lean": "Lean", "proof": "Proof", "exact": "Exact",
         "conditional": "Conditional", "reference": "Review"}
+# What kind of result a card holds. Separate from the reading order above.
+KINDS = {"kind-proof": "Proof", "kind-exact": "Exact result", "kind-novelty": "Novelty cool",
+         "kind-curiosity": "Just a curiosity", "kind-speculative-cool": "Speculative but cool",
+         "kind-speculative": "Speculative only", "kind-false": "False with counterexample"}
+# Cards reviewed one by one. Every other card takes its kind from its evidence tags.
+KIND_OF = {
+    "cross-spectra": ["kind-proof", "kind-novelty"],
+    "recaman-jumps": ["kind-exact"], "wansun": ["kind-exact"], "mersenne-shadows": ["kind-exact"],
+    "flight-towers": ["kind-exact"], "zeta-pairing": ["kind-exact"], "kernel-bridge": ["kind-exact"],
+    "local-cusp": ["kind-exact"], "global-cusp": ["kind-exact"],
+    "two-leg": ["kind-curiosity"], "four-gate": ["kind-curiosity"], "water-bear-ring": ["kind-curiosity"],
+    "wall-17": ["kind-curiosity"], "form-a5": ["kind-curiosity"],
+    "dagger-and-exits": ["kind-speculative-cool"], "zetheon-sky": ["kind-speculative-cool"],
+}
+
+
+def kinds_of(entry):
+    if entry.key in KIND_OF:
+        return KIND_OF[entry.key]
+    if "conditional" in entry.tags:
+        return ["kind-speculative-cool"]
+    if entry.tags & {"proof", "lean", "reference"}:
+        return ["kind-proof"]
+    return ["kind-exact"]
 
 
 @dataclass
@@ -209,6 +233,11 @@ def collect(root: Path, twelve, forms):
     entries["factorial-valuations"].link("Carry drift", "../interactive/carry-drift.html")
     entries["prime-polynomial"].link("Goldbach lab", "../interactive/goldbach.html")
     entries["two-leg"].link("The spinning top", "../proofs/lag-13/Lag-13.html")
+    unknown = set(KIND_OF) - set(entries)
+    if unknown:
+        raise ValueError(f"Kind table names missing cards: {sorted(unknown)}")
+    for entry in entries.values():
+        entry.tags.update(kinds_of(entry))
     return sorted(entries.values(), key=lambda e: (-e.priority, e.title.casefold()))
 
 
@@ -235,7 +264,8 @@ def row_html(entry, rank):
     if entry.lab:
         url, title = entry.lab
         play = f'<a class="tr-play" href="{h(url)}" aria-label="Open {h(title)}" title="{h(title)}">Open lab ↗</a>'
-    badges = []
+    kind = " · ".join(label for tag, label in KINDS.items() if tag in tags)
+    badges = [f'<span class="badge b-kind">{kind}</span>']
     for tag, label in TAGS.items():
         if tag in tags:
             if tag == "lean":
@@ -283,11 +313,14 @@ def render(root, twelve, forms):
     counts = {tag: sum(tag == "all" or tag in e.tags for e in entries) for tag in FILTERS}
     choices = "".join(f'<a href="#{key}" id="{key}" data-filter="{key}"><b id="{key}-title">{name}</b> <span>{counts[key]}</span></a>'
                       for key, name in FILTERS.items())
+    kinds = "".join(f'<a href="#{key}" id="{key}" data-filter="{key}"><b id="{key}-title">{name}</b> '
+                    f'<span>{n}</span></a>' for key, name in KINDS.items()
+                    if (n := sum(key in e.tags for e in entries)))
     shelf, links = labs(root, entries)
     for entry in entries:
         entry.lab = links.get(entry.key)
     rows = "\n".join(row_html(e, i) for i, e in enumerate(entries, 1))
     template = (root / "tools/treasures.inc").read_text(encoding="utf-8")
     hero, body = template.split("<!-- INDEX -->")
-    return hero.replace("@COUNT@", str(len(entries))), (body.replace("@LABS@", shelf).replace("@FILTERS@", choices).replace("@ROWS@", rows)
+    return hero.replace("@COUNT@", str(len(entries))), (body.replace("@LABS@", shelf).replace("@FILTERS@", choices).replace("@KINDS@", kinds).replace("@ROWS@", rows)
                   .replace("@FILES@", str(len(files))).replace("@COUNT@", str(len(entries))))

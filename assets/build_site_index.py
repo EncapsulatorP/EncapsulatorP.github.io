@@ -290,7 +290,7 @@ PRIME_FORMS = [
 def build_treasures() -> str:
     hero, body = treasure_index.render(ROOT, home_twelve(), PRIME_FORMS)
     assets = """
-<link rel="stylesheet" href="../assets/treasures.css?v=2">
+<link rel="stylesheet" href="../assets/treasures.css?v=3">
 <script defer src="../assets/treasures.js?v=2"></script>"""
     return page("treasures", "Treasures",
                 "Explore a prime sieve, then search the ranked collection of Lean sources, written proofs and exact results.",
