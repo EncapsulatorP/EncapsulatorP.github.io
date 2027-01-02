@@ -179,6 +179,9 @@
 .b-exact { color: #23536e; background: #dbebf7; }
 .b-conditional { color: #814715; background: #fbeacf; }
 .b-reference { color: #524d61; background: #e8e8f0; }
+.b-kind { color: #7a3d12; background: #fdeed6; }
+.tr-kinds { margin-top: 0; }
+.tr-kinds a { font-size: .86rem; }
 .tr-expand { display: grid; place-items: center; color: var(--atlas-accent); width: 24px; height: 24px; }
 .tr-expand::before, .tr-expand::after { grid-area: 1/1; content: ""; height: 1.6px; width: 15px; background: currentColor; }
 .tr-expand::after { transform: rotate(90deg); }

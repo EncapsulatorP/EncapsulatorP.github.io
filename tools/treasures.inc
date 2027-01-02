@@ -87,12 +87,14 @@
       </select>
     </label>
   </nav>
+  <nav class="tr-filters tr-kinds" aria-label="Filter by kind of result">@KINDS@</nav>
   <div class="tr-caption">
     <span id="tr-tally" role="status">@COUNT@ topics · @FILES@ public Lean files</span>
     <details id="ranking">
       <summary>How we rank</summary>
       <div>
         <p>Start with results you can reuse and check. The next group connects them to other questions. More specialized examples and reviews come later. Ties within a priority are alphabetical. The numbers stay fixed when you filter.</p>
+        <p><b>Kind of result.</b> Each card carries one label from this scale: proof, exact result, novelty cool, just a curiosity, speculative but cool, speculative only, false with counterexample. A kind with no card has no filter.</p>
         <p><b>Rank is a reading recommendation.</b> Open a topic to see the actual claim and its limits. A formalized deduction can still require assumptions. The filters overlap, so a written proof and its exact statement can share a row.</p>
         <p>Lean includes public source, finite checks, conditional reductions and one explicitly private project. The public file count covers this site and the Recamán repository. Sources in sibling repositories reflect the public tree review on 31 December 2026.</p>
       </div>
