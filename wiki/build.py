@@ -30,6 +30,10 @@ LABELS = {
 STRONG = {"lean", "written", "exact"}
 BOUNDARIES = {"conditional", "conjectural", "exploratory", "counter", "reported", "finite"}
 SPECIAL = {
+    "interactive/flight-towers.html": ("lean", "Inspect the arithmetic of one flight and its three-dimensional projection."),
+    "interactive/exit-wall.html": ("lean", "Distinct exits separate terminating flights. Test a witness with five flights."),
+    "interactive/dagger-and-exits.html": ("conditional", "At index 9 the nearest half-gap is 93. Escape bounds depend on measured exit caps."),
+    "interactive/mersenne-shadows.html": ("counter", "The six-step stretch agrees for 2,047 and 8,191. Only one is prime."),
     "interactive/cross-spectra.html": ("lean", "Compare two completed flights with equal duration autocorrelations at every lag."),
     "interactive/wall-17.html": ("lean", "Exchange one diagonal and the graph needs three colours instead of four."),
     "atlas/collatz-mahler.html": ("lean", "Fixed-depth degree laws only. The stopping problem remains open."),
@@ -50,6 +54,15 @@ SPECIAL = {
 
 
 CHECKS = {
+    "interactive/flight-towers.html": [("proofs/flight-field/Landscape.lean", "Flight geometry")],
+    "interactive/exit-wall.html": [("proofs/flight-field/ExitLaw.lean", "Exit law"),
+                                   ("proofs/flight-field/ExitWitness.lean", "Witness")],
+    "interactive/dagger-and-exits.html": [("proofs/flight-field/Dagger.lean", "Half-gap"),
+                                          ("proofs/flight-field/Stop.lean", "Stopping rule"),
+                                          ("proofs/flight-field/Escape.lean", "Larger census")],
+    "interactive/mersenne-shadows.html": [("proofs/flight-field/Mersenne.lean", "Stretch"),
+                                          ("proofs/flight-field/Shadow.lean", "Rank and coefficients"),
+                                          ("proofs/flight-field/Six.lean", "Six-step test")],
     "interactive/cross-spectra.html": [("proofs/flight-field/CrossSpectra.lean", "Flight proofs"),
                                        ("proofs/flight-field/verification.json", "Replay record")],
     "interactive/wall-17.html": [("proofs/flight-field/Wall17.lean", "Orbit and colouring proofs"),

@@ -27,6 +27,18 @@ The ordinary 3n − 1 orbit starts 17 → 50 → 25 and returns to 17 at tick 18
 - [ExitWitness.lean](ExitWitness.lean) checks explicit disjoint examples, excludes exact equality with the decimal benchmark and constructs a match for every finite number of flights from five onward, allowing the seed limit to grow.
 - [ExitBound.lean](ExitBound.lean) derives a lower bound on the length needed to escape, conditional on the per-exit bounds from a separate sweep. The finite counts and measured caps are reproducible computations.
 
+## Where the dagger breaks
+
+[Move the half-gap and inspect the escape bounds](../../interactive/dagger-and-exits.html) · [Arithmetic](Dagger.lean) · [Exit bridge](Bridge.lean)
+
+At j = 9 the exit is isolated and the nearest half-gap jumps to 93. [Harmonic](Harmonic.lean), [Sharp](Sharp.lean) and [Adjacency](Adjacency.lean) test how much the order of odd visits matters. [Stop](Stop.lean) proves a conditional minimum of 1,288,747 combined visits before first entry below 2²⁶. [Escape](Escape.lean) raises this to 3,712,235 under the larger census. Both deductions use measured upper bounds as hypotheses. The [independent scans](https://github.com/EncapsulatorP/collatz_rupert_delay_embedding/tree/main/flight-field/esc) supply those data.
+
+## Mersenne flights and shadows
+
+[Compare a prime and a composite](../../interactive/mersenne-shadows.html) · [Mersenne](Mersenne.lean) · [Shadow](Shadow.lean) · [Six](Six.lean)
+
+A run of six odd shortcut steps detects a residue class. The same run occurs at 2,047 and 8,191. The rank and coefficient examples test the effect of removing a block or inverting a product. The frequency survey and large rank calculations are separate experiments.
+
 ## Replay
 
-Use Lean 4.24.0 with Std and Python 3.10 or later. From this directory run `python3 verify_lean.py`. This recompiles all six files with `--trust=0 -DwarningAsError=true` and compares their SHA-256 digests and selected axiom reports to [verification.json](verification.json). The declaration counts include supporting lemmas. The full [experiment sources](https://github.com/EncapsulatorP/collatz_rupert_delay_embedding/tree/main/flight-field) include the integer scans, rational enclosure check and an independent numerical Fourier check.
+Use Lean 4.24.0 with Std and Python 3.10 or later. From this directory run `python3 verify_lean.py`. This recompiles all 16 files with `--trust=0 -DwarningAsError=true` and compares their SHA-256 digests and selected axiom reports to [verification.json](verification.json). The declaration counts include supporting lemmas. The full [experiment sources](https://github.com/EncapsulatorP/collatz_rupert_delay_embedding/tree/main/flight-field) include the integer scans, rational enclosure check and an independent numerical Fourier check.

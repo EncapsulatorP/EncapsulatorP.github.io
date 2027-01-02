@@ -183,6 +183,174 @@
         "ExitBound.escape",
         "ExitBound.forced"
       ]
+    },
+    "flight-field/Dagger.lean": {
+      "sha256": "25410c48a33a21f14212ffbc169b94e25d5732f7ac16965e229ae7570432f6cd",
+      "status": "verified",
+      "theorem_declarations": 14,
+      "dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "axiom_reports": [
+        "Dagger.narrowSpine",
+        "Dagger.narrowExit",
+        "Dagger.smallSpine",
+        "Dagger.nearest9",
+        "Dagger.earlier",
+        "Dagger.exponent2",
+        "Dagger.bridge",
+        "Dagger.obstruction9"
+      ]
+    },
+    "flight-field/Bridge.lean": {
+      "sha256": "928f20cb8a953f8113a2c3671be69084c1a4c926548fbbcc026965d1ea014d48",
+      "status": "verified",
+      "theorem_declarations": 2,
+      "dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "axiom_reports": [
+        "Dagger.gate",
+        "Dagger.first_failure"
+      ]
+    },
+    "flight-field/Harmonic.lean": {
+      "sha256": "7ef0b0cd1dd4819e69fbe1f083391d9dad746a73d6f7bb602a6c90c6c7bd11fb",
+      "status": "verified",
+      "theorem_declarations": 8,
+      "dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "axiom_reports": [
+        "ExitBound.Distinct.escape"
+      ]
+    },
+    "flight-field/Sharp.lean": {
+      "sha256": "7d2164eb2a46accf28c8f2be6ec5f9d00fdafadd7caf6432003696309b1067e9",
+      "status": "verified",
+      "theorem_declarations": 5,
+      "dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "axiom_reports": [
+        "ExitBound.Distinct.sharp"
+      ]
+    },
+    "flight-field/Adjacency.lean": {
+      "sha256": "72e19ce04a0848d9ff2cc9c9a9c862b107e61fe0a6377483ed450b57097d38c8",
+      "status": "verified",
+      "theorem_declarations": 7,
+      "dependencies": [
+        "Quot.sound",
+        "propext"
+      ],
+      "axiom_reports": [
+        "ExitBound.Adjacency.near_not_exit",
+        "ExitBound.Adjacency.paired",
+        "ExitBound.Adjacency.escape"
+      ]
+    },
+    "flight-field/Escape.lean": {
+      "sha256": "d92a71452d1eebf3e60aaea51d788909e8758927f6610430c4689c0b3748df82",
+      "status": "verified",
+      "theorem_declarations": 14,
+      "dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "axiom_reports": [
+        "Escape.shift",
+        "Escape.constraints",
+        "Escape.escape",
+        "Escape.original"
+      ]
+    },
+    "flight-field/Stop.lean": {
+      "sha256": "360871aea661a15d16453696015eb58b3d3e9a15cb8ebce17766cce0f84843ea",
+      "status": "verified",
+      "theorem_declarations": 23,
+      "dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "axiom_reports": [
+        "Stop.checked",
+        "Stop.certificate",
+        "Stop.escape",
+        "Stop.original",
+        "Stop.both"
+      ]
+    },
+    "flight-field/Mersenne.lean": {
+      "sha256": "4d12b8656b91032668b6d3fa569ed359c619d756d950a67af1171965053f1d0c",
+      "status": "verified",
+      "theorem_declarations": 15,
+      "dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "axiom_reports": [
+        "Mersenne.maximal_iff",
+        "Mersenne.six_iff",
+        "Mersenne.repunit_run",
+        "Mersenne.first_even",
+        "Mersenne.lag_six",
+        "Mersenne.residues",
+        "Mersenne.no_even_exponent_parent",
+        "Mersenne.odd_parent",
+        "Mersenne.six_counterexample",
+        "Mersenne.merge"
+      ]
+    },
+    "flight-field/Shadow.lean": {
+      "sha256": "4c1147a1c5b6b3b9d8125c578b58bf0a65ddd492fcb49ef5516a24cd564f2bed",
+      "status": "verified",
+      "theorem_declarations": 14,
+      "dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "axiom_reports": [
+        "Shadow.six",
+        "Shadow.isolation",
+        "Shadow.eta_two",
+        "Shadow.small_alias",
+        "Shadow.full_shadow",
+        "Shadow.composite",
+        "Shadow.nested",
+        "Shadow.deletion",
+        "Shadow.width256",
+        "Shadow.invert",
+        "Shadow.restore"
+      ]
+    },
+    "flight-field/Six.lean": {
+      "sha256": "63df2d1bf28a759a2b2abc2f6b0ede4fefaa8092e7a0e4dff71084f445eecfc7",
+      "status": "verified",
+      "theorem_declarations": 4,
+      "dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "axiom_reports": [
+        "Six.length_gate",
+        "Six.joint",
+        "Six.separate",
+        "Six.ninth"
+      ]
     }
   }
 }
