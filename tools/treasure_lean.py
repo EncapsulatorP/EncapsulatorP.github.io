@@ -177,6 +177,24 @@ def lean_groups(root: Path) -> list[dict]:
                ("Experiment sources", "https://github.com/EncapsulatorP/collatz_rupert_delay_embedding/tree/main/flight-field")],
               conditional=key == "dagger-and-exits")
 
+    # Copied from the Obstruction-Theory repository. Std alone, with its own receipt.
+    finite = "proofs/finite-observation/Obstructions.lean"
+    finite_record = "proofs/finite-observation/verification.json"
+    finite_audit = json.loads((root / finite_record).read_text(encoding="utf-8"))
+    finite_item = finite_audit["modules"]["finite-observation/Obstructions.lean"]
+    check_hash(finite, finite_item["sha256"])
+    if (finite_audit["lean"] != "4.24.0" or finite_item["status"] != "verified"
+            or not set(finite_item["dependencies"]) <= {"propext", "Quot.sound", "Classical.choice"}):
+        raise ValueError(f"{finite_record}: expected a strict Lean 4.24.0 replay")
+    group(70, "finite-observation", "primes", "What can a finite observation hide?",
+          f'Lean 4.24 · {finite_item["theorem_declarations"]} theorem declarations · verified replay',
+          "A residue and a window of Mertens levels can hide arbitrarily many different waits for the next "
+          "change. The first N parity samples of a flight are fixed by the seed modulo m exactly when 2ᴺ "
+          "divides m. The six-arm example concerns one chosen layout.",
+          "../proofs/finite-observation/README.md", [finite],
+          [("Verification record", "../" + finite_record),
+           ("Lean replay script", "../proofs/finite-observation/verify_lean.py")])
+
     group(74, "zeta-pairing", "zeta", "When do two points swap places?",
           "Lean · algebraic equivalence",
           "The pairing identity works in both directions and applies to the real zeta kernel away from its pole.",
