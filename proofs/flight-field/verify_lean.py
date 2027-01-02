@@ -39,12 +39,13 @@ def audit(source):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--write",action="store_true",help="Replace the receipt after both replays pass")
+    parser.add_argument("--write",action="store_true",help="Replace the receipt after all replays pass")
     args = parser.parse_args()
     if "version 4.24.0," not in command("--version"):
         raise RuntimeError("Use the pinned Lean 4.24.0 toolchain")
     result = {"lean":"4.24.0","flags":FLAGS,"modules":{}}
-    for name in ["CrossSpectra.lean","Wall17.lean"]:
+    for name in ["CrossSpectra.lean", "Wall17.lean", "Landscape.lean",
+                 "ExitLaw.lean", "ExitWitness.lean", "ExitBound.lean"]:
         module = audit(HERE / name)
         result["modules"]["flight-field/" + name] = module
         print(name, module["theorem_declarations"],"declarations,", len(module["axiom_reports"]), "axiom reports",flush=True)
@@ -53,7 +54,7 @@ def main():
         output.write_text(json.dumps(result,indent=2)+"\n", encoding="utf-8")
     if json.loads(output.read_text(encoding="utf-8")) != result:
         raise RuntimeError("Replay differs from saved receipt")
-    print("Verified both modules and hashes.")
+    print("Verified all modules and hashes.")
 
 
 if __name__ == "__main__":

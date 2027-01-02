@@ -44,6 +44,8 @@ LABELS = {
     "prime-phases": "Khinchin’s constant and the prime phases",
 }
 ALIASES = {
+    "exit-wall": "Brun recursion disjoint Collatz exits 21 85 341 1365 5461 21845 87381",
+    "flight-towers": "Collatz reciprocal inverse tower sign flipping heights Brun deficit",
     "cross-spectra": "CrossSpectra Fourier odd Collatz flights Mertens Möbius Moebius partitions base 11",
     "wall-17": "Wall17 Collatz 3n−1 3n-1 7n+1 colouring coloring chromatic number phase shift diagonal interval graph",
     "collatz-mahler": "sixth bit 6th bit precision mahler polynomials 3n+1 3n−1 5n+1",
@@ -64,6 +66,8 @@ ALIASES = {
 }
 # A priority rationale is separate from the scope of the mathematical result.
 REASONS = {
+    "exit-wall": "The number of available exits changes with the cutoff. The recursive extension works for any finite size from five onward.",
+    "flight-towers": "Flip a choice of base and watch the upper heights stay fixed. Their exact differences recover the original visits.",
     "cross-spectra": "Switch from leg durations to remaining time to see which information about order survives.",
     "wall-17": "Lean checks both finite graphs. A separate interval calculation checks which diagonal the phase selects.",
     "lag-depth": "The limit holds along positive starts with odd stride at a shared positive scale. The first-block identity for every lag at depth three would settle an open cycle question.",
@@ -247,7 +251,7 @@ def row_html(entry, rank):
         files = " ".join(link(url, name) for url, name in entry.files.items())
         sources = f'<div class="tr-sources"><strong>Lean source files</strong><div>{files}</div></div>'
     plate = ""
-    if entry.key in {"cross-spectra", "wall-17"}:
+    if entry.key in {"cross-spectra", "wall-17", "flight-towers", "exit-wall"}:
         plate = '<p class="tr-byline">Zolton &amp; ChatGPT (Codex) · <time datetime="2027-01-02">2 January 2027</time></p>'
     if entry.key == "prime-phases":
         notes = phase_evidence() + notes

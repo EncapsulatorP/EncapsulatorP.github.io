@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can the three exits be replaced? · Flight &amp; Field · EncapsulatorP</title>
+<meta name="description" content="Test disjoint Collatz flights against a reciprocal sum. Explore the exit recursion, count four- and five-flight matches, and verify the all-size construction.">
+<meta name="author" content="Zolton &amp; ChatGPT (Codex)">
+<link rel="canonical" href="https://encapsulatorp.com/interactive/exit-wall.html">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';img-src data: blob:;base-uri 'none';form-action 'none'">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--fg:#eff5ff;--dim:#b5c9df;--line:#294566;--sky:#76dfff;--sun:#ffc16b;--rose:#ff9a92;--mono:ui-monospace,'DejaVu Sans Mono',monospace}
+body{background:radial-gradient(ellipse at 14% 0,#142e4d 0,transparent 56%),#060e1b;color:var(--fg);font:15px/1.55 system-ui,sans-serif;font-variant-numeric:tabular-nums;margin:0}
+main{width:min(1390px,100%);margin:auto;padding:18px clamp(14px,3vw,44px) 36px}a{color:var(--sky);text-underline-offset:3px}p,h1,h2,h3{margin:0}p,small{color:var(--dim)}p{margin-top:9px}h1,h2{font:normal clamp(36px,4.3vw,62px)/1.09 Georgia,serif;letter-spacing:-.025em}h2{font-size:clamp(24px,2.5vw,31px)}h3{font-size:15px}em,.sun{color:var(--sun)}.sky{color:var(--sky)}.rose{color:var(--rose)}small{font-size:12px}.mono{font:13px/1.5 var(--mono);overflow-wrap:anywhere}
+nav,.row,.split,footer{display:flex;flex-wrap:wrap;align-items:center;gap:9px}nav,.split,footer{justify-content:space-between}nav,footer{padding:6px 0 15px;border-bottom:1px solid var(--line);font-size:13px}nav .row,footer .row{gap:9px 19px}nav strong{color:white}header{margin:24px 0}header p{max-width:940px}.tag{color:var(--sky);letter-spacing:1.6px;font:650 12px/1.5 var(--mono);text-transform:uppercase;margin-bottom:9px}
+.grid,.two{display:grid;grid-template-columns:1.48fr 1fr;gap:16px;margin:16px 0}.two{grid-template-columns:1fr 1fr}
+section,aside,details{border:1px solid var(--line);border-radius:17px;min-width:0;background:linear-gradient(145deg,#102540,#0b192d 76%);padding:21px}
+button,select{font:600 13px system-ui,sans-serif;background:#132a46;color:var(--fg);cursor:pointer;border:1px solid #335373;padding:8px 13px;border-radius:9px;min-height:36px;max-width:100%}
+button:hover,select:hover{background:#1b3e60;border-color:var(--sky)}button.on{background:var(--sky);color:#081b2e;border-color:var(--sky)}button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--sun);outline-offset:3px}
+label,.minor{color:var(--dim);font-size:13px}input[type=range]{accent-color:var(--sky);cursor:pointer;width:100%;min-width:0;margin:12px 0}
+.choices{display:flex;gap:5px}.choices button{min-width:39px;padding:7px 10px}
+.controls{margin-bottom:10px}.controls label{display:block;margin-bottom:6px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}.well{background:#07172a;border:1px solid #223b59;padding:12px 14px;border-radius:11px;min-width:0}.well b{display:block;font:600 clamp(17px,2.2vw,28px)/1.22 var(--mono);letter-spacing:-.045em;overflow-wrap:anywhere}
+#sigs{display:grid;gap:6px;margin-top:10px}#sigs button{display:flex;justify-content:space-between;align-items:center;gap:4px;text-align:left}#sigs b{font:600 13px var(--mono)}#sigs button.on{background:#153958;border-color:var(--sky);color:var(--sky)}
+#chart{display:block;width:100%;margin:14px 0 6px;min-height:140px}#chart text{font-family:var(--mono)}.flight{display:grid;grid-template-columns:minmax(72px,1fr) minmax(80px,1fr) minmax(50px,.7fr) minmax(97px,1fr);text-align:right;gap:9px;align-items:center;width:100%;font:13px var(--mono);padding:7px 10px}
+.flight span:first-child{text-align:left}.flight.on{background:#153959;border-color:var(--sky);color:white}.flight i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;background:currentColor}.flight span:last-child{color:var(--dim)}
+#visits{margin:10px 0;max-height:90px;overflow:auto}.paths{display:grid;gap:4px}#err{font:600 16px var(--mono);color:var(--sun)}#selected{margin-top:15px;padding-top:12px;border-top:1px solid var(--line)}
+#tally{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:13px 0}#tally button{text-align:left;padding:11px;border-radius:11px;font-weight:450}
+#tally b{display:block;font:600 clamp(14px,1.45vw,22px) var(--mono);margin:6px 0;letter-spacing:-.04em}
+#tally .bar{background:#345276;height:5px;border-radius:8px;display:block;overflow:hidden}#tally .bar i{display:block;height:5px;background:var(--sun)}
+.outputs{padding:11px 14px;border-left:2px solid var(--sun);background:#08172a;margin-top:10px;line-height:1.65;overflow-wrap:anywhere}
+#chain{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:13px}#chain button{font:13px var(--mono);padding:7px 10px}#chain .single{color:var(--sun);border-color:#825935}#chain .on{background:#254763;color:white;border-color:#b9edff}
+details{margin:16px 0;padding:14px 20px}summary{font-size:16px;font-weight:600;cursor:pointer}.cols{display:grid;grid-template-columns:1fr 1fr;gap:15px 28px;margin:14px 0}.cols p{font-size:14px}
+footer{padding:10px 0;border:0}#pcap{color:var(--sun)}#margin{margin-top:14px;font:13px/1.65 var(--mono)}#margin div{display:flex;justify-content:space-between;gap:6px;border-bottom:1px solid var(--line);padding:7px 0}.block{display:block;margin-top:10px}
+@media(max-width:1040px){.grid{grid-template-columns:1.28fr 1fr}section,aside{padding:16px}.choices button{min-width:34px}.row{gap:6px}.flight{font-size:12px}}
+@media(max-width:850px){.grid,.two,.cols{grid-template-columns:1fr;gap:13px}#tally{grid-template-columns:repeat(3,1fr)}header{margin:17px 0}.grid aside{grid-row:1}.grid{margin:13px 0}.controls{gap:8px}.choices button{min-width:37px}nav .row{gap:7px 14px}}
+@media(max-width:520px){main{padding-top:9px}section,aside,details{padding:14px}p{font-size:14px}.tag{font-size:11px}header h1{font-size:34px}.flight{font-size:11px;grid-template-columns:1fr 1fr .65fr 1.3fr;gap:3px;padding:6px 5px}.flight i{width:5px;height:5px;margin-right:4px}.well{padding:10px}.choices button{min-width:32px}.controls{align-items:flex-end}.minor{font-size:12px}#tally{gap:5px}#tally button{padding:7px 6px;font-size:12px}#tally b{font-size:13px}#chart{min-height:0}.stats{margin:11px 0}.mono{font-size:12px}#margin{font-size:11px}.outputs{font-size:13px}#err{font-size:14px}#sigs button{font-size:12px}}
+@media(max-width:390px){#tally{grid-template-columns:1fr 1fr}.choices button{min-width:30px}.well b{font-size:16px}}
+</style></head>
+<body><main>
+<nav><div class="row"><a href="../"><strong>EncapsulatorP</strong></a><a href="../treasures/#result-exit-wall">Treasures</a><a href="flight-towers.html">3D towers</a><a href="wall-17.html">Wall 17</a></div><small>Zolton &amp; ChatGPT (Codex) · 2 January 2027</small></nav>
+<header><div class="tag">Flight &amp; Field &nbsp; / &nbsp; 05 &nbsp; · &nbsp; Ordinary 3n + 1</div><h1>Can the <em>three exits</em> be replaced?</h1>
+<p>Five disjoint flights can finish through 21, 85, 341, 1,365 and 5,461. The last two can join the first three. To replace one, something else has to give. Start with the tolerance.</p></header>
+<div class="grid">
+<section><div class="split"><div class="tag">01 &nbsp; / &nbsp; Closest example for the selected exits</div><span class="mono" id="verdict"></span></div>
+<h2 id="pathTitle"></h2><svg role="img" id="chart" viewBox="0 0 660 218" aria-label="Odd flight profiles, aligned at the final odd state"></svg>
+<div class="split"><small>log₂ of each odd state · exits at right</small><span id="err"></span></div>
+<div class="flight minor"><span>Seed</span><span>Exit</span><span>Visits</span><span>Mass</span></div>
+<div id="paths" class="paths"></div>
+<div id="selected"><div class="split"><b id="chosen"></b><a id="tower" href="flight-towers.html">Trace in 3D →</a></div><div id="visits" class="mono"></div><p class="minor" id="mass"></p></div>
+</section>
+<aside><div class="tag">02 &nbsp; / &nbsp; Change the search</div>
+<div class="split controls"><div><label>Flights per set</label><div class="choices" id="sizes"></div></div><div><label for="eps">Absolute error ≤</label><select id="eps"></select></div></div>
+<div class="stats"><div class="well"><small>Matching seed sets</small><b id="count" class="sky"></b></div><div class="well"><small>Matching exit sets</small><b id="distinct" class="sun"></b></div></div>
+<p class="minor">Choose one odd seed per exit. Each seed is at most 131,071. Sum 1/x for every recorded odd state x before 1, then compare with the fixed reference <b>0.097839416896</b>.</p>
+<h3 style="margin-top:16px" id="add"></h3><div id="sigs"></div><p id="explain" class="minor"></p>
+<div class="outputs" id="outside"></div>
+</aside></div>
+<section><div class="split"><div><div class="tag">03 &nbsp; / &nbsp; All disjoint combinations at the original cutoff</div><h2>How many flights fit?</h2></div><button id="all">Try 10⁻⁸</button></div><div id="tally"></div>
+<p id="read" class="minor"></p><p class="minor">At 10⁻⁸, all 16 subsets of the four extra exits occur. The 1, 4, 6, 4, 1 pattern counts subsets by size. The nearest triple misses 10⁻⁹. Eight flights force an exit through 5, worth 0.2 on its own.</p></section>
+<div class="two"><section><div class="tag">04 &nbsp; / &nbsp; Recursion in two directions</div>
+<h2>Every third exit stands alone</h2><p>Every last odd state q satisfies 3q + 1 = 4ʲ. Advancing one index gives 4q + 1. Choose an exit to see its possible immediate predecessors.</p>
+<div id="chain" aria-label="Select an exit"></div><div class="outputs" id="parents"></div>
+<p class="minor">Gold marks every third index j. Here q is a multiple of 3 and only the seed q itself can exit through q. For every other index there are infinitely many two-state starts. The exit itself can always start a one-state flight.</p>
+<a class="block" href="../proofs/flight-field/ExitLaw.lean">ExitLaw.lean</a>
+</section>
+<section><div class="tag">05 &nbsp; / &nbsp; Lift the seed ceiling</div>
+<h2>Five flights, then as many as you like</h2>
+<p>Use the five-flight match with exits 21, 85, 341, 1,365 and 5,461. Append one-state flights from q₁₇ = 5,726,623,061 onward. Each new exit exceeds four times the last. The entire extra mass is below 2.33 × 10⁻¹⁰.</p>
+<div class="split block"><label for="more">Extra flights</label> <output class="sun mono" id="number"></output></div>
+<input id="more" type="range" min="0" max="60" value="3"><div id="extension" class="outputs"></div>
+<p class="minor">The control shows up to 60 additions. The proof covers every finite number of additions. Every result is above the reference and within 10⁻⁹ of it.</p>
+<a class="block" href="../proofs/flight-field/ExitWitness.lean">ExitWitness.lean</a>
+</section></div>
+<div class="two"><section><div class="tag">06 &nbsp; / &nbsp; Vary the seed cutoff</div><h2>Try omitting one exit</h2>
+<p>Exclude 5 because it already overshoots. For every remaining exit but one, take the largest upper bound on mass. Even adding all of them can leave a gap.</p>
+<div class="block"><label for="cut">Maximum odd seed </label><output class="mono" id="pcap"></output></div>
+<input type="range" min="8" max="26" value="26" id="cut">
+<div id="margin"></div><p id="limit" class="minor"></p>
+</section>
+<section><div class="tag">07 &nbsp; / &nbsp; How to break the rule</div><h2>Relax the tolerance</h2>
+<p>At the original cutoff the first disjoint triple missing 341 uses seeds <b class="sun">21, 75 and 1,365</b>. The middle flight is 75 → 113 → 85 → 1.</p>
+<div class="outputs">The threshold is exactly<br><b class="mono">127340295640937 / 8194265625000000</b><br>≈ 0.01554017180654 for triples.</div>
+<p>Allow any number of flights and the first failure comes earlier, at ≈ 0.01487434282705 with six starts. If shared visits are allowed, two flights can instead end through 85 and reuse their common tail.</p>
+<p class="minor">A finite sum of reciprocals of odd integers has an odd reduced denominator. The chosen decimal has an even denominator. No finite combination can equal it exactly.</p>
+</section></div>
+<details><summary>Evidence, definitions and limits</summary><div class="cols">
+<div><h3>How the paths are counted</h3><p>Multiply an odd x by 3, add 1 and remove every factor of 2. A shared odd state forces a shared ending. Consequently disjointness before 1 is equivalent to distinct last odd states. Set order has no effect. The chart covers 65,535 odd seeds and is aligned by the number of visits left.</p></div>
+<div><h3>Why this decimal?</h3><p>The <a href="../atlas/entries/brun-comparison.html">Brun comparison</a> used 1.902160583104 as a numerical estimate. Here we take the decimal difference from 2 as an exact benchmark. Near matches after many comparisons supply no evidence for a twin-prime identity.</p></div>
+<div><h3>What holds beyond the cutoff?</h3><p>Cut every terminating flight just before its first odd state below 2²⁶. A flight that never enters the scanned set before 1 contributes entirely to the prefix. The recorded suffixes satisfy the measured per-exit bounds. Any disjoint match within 0.001 missing a required exit would therefore need at least 928,061 combined odd visits before those cuts. This is a necessary condition. Whether such flights exist remains open here.</p></div>
+<div><h3>Which conclusions are formal?</h3><p>Lean checks the exit law, exact witnesses, impossibility of exact equality with this decimal, the extension to arbitrary finite sizes from five and the bound conditional on the class limits. Two independent searches check the small census. A separate C++ sweep supplies the larger finite table. The flights shown here all terminate. No assumption about arbitrary starts is needed.</p></div></div>
+</details>
+<footer><div class="row"><a href="../proofs/flight-field/ExitLaw.lean">ExitLaw.lean</a><a href="../proofs/flight-field/ExitWitness.lean">ExitWitness.lean</a><a href="../proofs/flight-field/ExitBound.lean">ExitBound.lean</a><a href="../proofs/flight-field/verification.json">Verification record</a></div><a href="https://github.com/EncapsulatorP/collatz_rupert_delay_embedding/tree/main/flight-field/exits">Source, counts and methods ↗</a></footer>
+</main>
+<script>
+"use strict";
+const data={"limit":131071,"target":"0.097839416896","powers":[3,4,5,6,7,8,9,10,11,12,13,14],"classes":[{"exit":5,"size":61363,"minSeed":5,"minMass":0.2,"maxSeed":993,"maxMass":0.6898634583660933},{"exit":21,"size":1,"minSeed":21,"minMass":0.047619047619047616,"maxSeed":21,"maxMass":0.047619047619047616},{"exit":85,"size":1598,"minSeed":85,"minMass":0.011764705882352941,"maxSeed":75,"maxMass":0.03394759673781017},{"exit":341,"size":2532,"minSeed":341,"minMass":0.002932551319648094,"maxSeed":4449,"maxMass":0.02405069324741539},{"exit":1365,"size":1,"minSeed":1365,"minMass":0.0007326007326007326,"maxSeed":1365,"maxMass":0.0007326007326007326},{"exit":5461,"size":9,"minSeed":5461,"minMass":0.00018311664530305805,"maxSeed":7281,"maxMass":0.0003204604167630223},{"exit":21845,"size":30,"minSeed":21845,"minMass":4.5777065690089265e-05,"maxSeed":107623,"maxMass":0.0003339244272726288},{"exit":87381,"size":1,"minSeed":87381,"minMass":1.1444135452787219e-05,"maxSeed":87381,"maxMass":1.1444135452787219e-05}],"sizes":[{"k":3,"total":259122550258,"counts":[383683,45606,4524,475,47,6,0,0,0,0,0,0],"signatures":[{"exits":[21,85,341],"counts":[383683,45606,4524,475,47,6,0,0,0,0,0,0],"best":{"seeds":[21,64077,86525],"exits":[21,85,341],"mass":0.09783941250009237,"error":-4.3959076336032616e-09}}],"best":{"seeds":[21,64077,86525],"exits":[21,85,341],"mass":0.09783941250009237,"error":-4.3959076336032616e-09},"outside":{"seeds":[21,75,1365],"exits":[21,85,1365],"mass":0.08229924508945852,"error":-0.01554017180654148}},{"k":4,"total":10528363976949,"counts":[16091429,1754498,175638,17728,1786,202,13,0,0,0,0,0],"signatures":[{"exits":[21,85,341,1365],"counts":[405624,36092,3554,377,39,5,0,0,0,0,0,0],"best":{"seeds":[21,28097,105385,1365],"exits":[21,85,341,1365],"mass":0.09783941230113453,"error":-4.5948654635612465e-09}},{"exits":[21,85,341,5461],"counts":[3537538,383258,38390,3857,339,34,1,0,0,0,0,0],"best":{"seeds":[21,119943,120227,116501],"exits":[21,85,341,5461],"mass":0.09783941724033733,"error":3.4433733208973034e-10}},{"exits":[21,85,341,21845],"counts":[11764097,1289492,129121,12975,1369,155,12,0,0,0,0,0],"best":{"seeds":[21,59973,105427,61367],"exits":[21,85,341,21845],"mass":0.09783941668741278,"error":-2.0858722587785317e-10}},{"exits":[21,85,341,87381],"counts":[384170,45656,4573,519,39,8,0,0,0,0,0,0],"best":{"seeds":[21,54051,16901,87381],"exits":[21,85,341,87381],"mass":0.09783941555801101,"error":-1.337988995229164e-09}}],"best":{"seeds":[21,59973,105427,61367],"exits":[21,85,341,21845],"mass":0.09783941668741278,"error":-2.0858722587785317e-10},"outside":{"seeds":[21,75,1365,107623],"exits":[21,85,1365,21845],"mass":0.08263316951673115,"error":-0.015206247379268852}},{"k":5,"total":97069379619875,"counts":[139481626,13806228,1378976,138304,13817,1366,126,13,2,0,0,0],"signatures":[{"exits":[21,85,341,1365,5461],"counts":[3658525,323641,32280,3227,324,32,1,0,0,0,0,0],"best":{"seeds":[21,106701,74007,1365,103555],"exits":[21,85,341,1365,5461],"mass":0.09783941757155856,"error":6.755585682957298e-10}},{"exits":[21,85,341,1365,21845],"counts":[12194357,1077653,107171,10781,981,96,8,1,0,0,0,0],"best":{"seeds":[21,70119,88983,1365,20455],"exits":[21,85,341,1365,21845],"mass":0.097839416864694,"error":-3.130601080633772e-11}},{"exits":[21,85,341,1365,87381],"counts":[405600,35968,3494,383,29,2,0,0,0,0,0,0],"best":{"seeds":[21,54067,45067,1365,87381],"exits":[21,85,341,1365,87381],"mass":0.09783941442873044,"error":-2.467269566453221e-09}},{"exits":[21,85,341,5461,21845],"counts":[107905923,10704835,1069544,107432,10762,1079,95,9,1,0,0,0],"best":{"seeds":[21,9483,10705,38833,103557],"exits":[21,85,341,5461,21845],"mass":0.09783941690408204,"error":8.082037149350272e-12}},{"exits":[21,85,341,5461,87381],"counts":[3540935,381041,38181,3676,368,29,3,0,0,0,0,0],"best":{"seeds":[21,128153,93665,5461,87381],"exits":[21,85,341,5461,87381],"mass":0.0978394166940781,"error":-2.0192190638254406e-10}},{"exits":[21,85,341,21845,87381],"counts":[11776286,1283090,128306,12805,1353,128,19,3,1,0,0,0],"best":{"seeds":[21,33723,18771,20455,87381],"exits":[21,85,341,21845,87381],"mass":0.0978394168899269,"error":-6.0731014930457336e-12}}],"best":{"seeds":[21,33723,18771,20455,87381],"exits":[21,85,341,21845,87381],"mass":0.0978394168899269,"error":-6.0731014930457336e-12},"outside":{"seeds":[21,75,1365,7281,107623],"exits":[21,85,1365,5461,21845],"mass":0.08295362993349417,"error":-0.014885786962505828}},{"k":6,"total":230625278480388,"counts":[234945603,22599637,2258788,225563,22577,2300,239,27,7,0,0,0],"signatures":[{"exits":[21,85,341,1365,5461,21845],"counts":[111095955,10516982,1051765,104374,10399,1142,116,8,3,0,0,0],"best":{"seeds":[21,99961,15819,1365,51777,96971],"exits":[21,85,341,1365,5461,21845],"mass":0.09783941689768534,"error":1.6853388419785007e-12}},{"exits":[21,85,341,1365,5461,87381],"counts":[3659338,324732,32382,3284,319,29,2,0,0,0,0,0],"best":{"seeds":[21,126473,42193,1365,38833,87381],"exits":[21,85,341,1365,5461,87381],"mass":0.09783941670268716,"error":-1.9331283906207336e-10}},{"exits":[21,85,341,1365,21845,87381],"counts":[12196906,1080552,107719,10917,1079,75,9,3,0,0,0,0],"best":{"seeds":[21,63225,118555,1365,92049,87381],"exits":[21,85,341,1365,21845,87381],"mass":0.097839416944069,"error":4.8069001689333154e-11}},{"exits":[21,85,341,5461,21845,87381],"counts":[107993404,10677371,1066922,106988,10780,1054,112,16,4,0,0,0],"best":{"seeds":[21,91249,21631,116501,109095,87381],"exits":[21,85,341,5461,21845,87381],"mass":0.09783941689798602,"error":1.9860126774606954e-12}}],"best":{"seeds":[21,99961,15819,1365,51777,96971],"exits":[21,85,341,1365,5461,21845],"mass":0.09783941689768534,"error":1.6853388419785007e-12},"outside":{"seeds":[21,75,1365,7281,107623,87381],"exits":[21,85,1365,5461,21845,87381],"mass":0.08296507406894696,"error":-0.014874342827053041}},{"k":7,"total":210861822157452,"counts":[111230355,10559529,1056292,105755,10721,1041,90,7,0,0,0,0],"signatures":[{"exits":[21,85,341,1365,5461,21845,87381],"counts":[111230355,10559529,1056292,105755,10721,1041,90,7,0,0,0,0],"best":{"seeds":[21,106563,100159,1365,103555,25889,87381],"exits":[21,85,341,1365,5461,21845,87381],"mass":0.09783941691127612,"error":1.527612056153684e-11}}],"best":{"seeds":[21,106563,100159,1365,103555,25889,87381],"exits":[21,85,341,1365,5461,21845,87381],"mass":0.09783941691127612,"error":1.527612056153684e-11},"outside":{"seeds":[5,85,341,1365,5461,21845,87381],"exits":[5,85,341,1365,5461,21845,87381],"mass":0.2156701957810477,"error":0.1178307788850477}},{"k":8,"total":67036421709360,"counts":[0,0,0,0,0,0,0,0,0,0,0,0],"signatures":[],"best":{"seeds":[5,21,85,341,1365,5461,21845,87381],"exits":[5,21,85,341,1365,5461,21845,87381],"mass":0.2632892434000953,"error":0.16544982650409532},"outside":null}]},cutoffs={"8":{"power":8,"classes":4,"omissions":["0.052883075336","0.066554526217","0.081566644357"]},"9":{"power":9,"classes":4,"omissions":["0.056468942117","0.070140392999","0.081566644357"]},"10":{"power":10,"classes":4,"omissions":["0.057340963028","0.071012413910","0.081566644357"]},"11":{"power":11,"classes":5,"omissions":["0.058073563761","0.071745014642","0.082299245090"]},"12":{"power":12,"classes":5,"omissions":["0.058506121107","0.072177571988","0.082299245090"]},"13":{"power":13,"classes":6,"omissions":["0.059051351135","0.072722802016","0.082619705507"]},"14":{"power":14,"classes":7,"omissions":["0.059165795371","0.072837246252","0.082734149743"]},"15":{"power":15,"classes":7,"omissions":["0.059366825684","0.073038276566","0.082935180056"]},"16":{"power":16,"classes":7,"omissions":["0.059371981743","0.073043432624","0.082940336114"]},"17":{"power":17,"classes":8,"omissions":["0.059396719698","0.073068170579","0.082965074069"]},"18":{"power":18,"classes":9,"omissions":["0.059434991298","0.073106442179","0.083003345669"]},"19":{"power":19,"classes":9,"omissions":["0.059437640749","0.073109091630","0.083005995120"]},"20":{"power":20,"classes":10,"omissions":["0.059441359589","0.073112810470","0.083009713961"]},"21":{"power":21,"classes":10,"omissions":["0.059441359589","0.073112810470","0.083009713961"]},"22":{"power":22,"classes":10,"omissions":["0.059441359589","0.073112810470","0.083009713961"]},"23":{"power":23,"classes":11,"omissions":["0.059441538403","0.073112989284","0.083009892775"]},"24":{"power":24,"classes":12,"omissions":["0.059441742363","0.073113193244","0.083010096734"]},"25":{"power":25,"classes":13,"omissions":["0.059441889745","0.073113340626","0.083010244116"]},"26":{"power":26,"classes":13,"omissions":["0.059441889745","0.073113340626","0.083010244116"]}};
+// Zolton & ChatGPT (Codex) · 2 January 2027
+const $=id=>document.getElementById(id),put=(id,s)=>$(id).innerHTML=s,txt=(id,s)=>$(id).textContent=s;
+const fmt=n=>n.toLocaleString('en-US'),range=n=>Array.from({length:n},(_,i)=>i);
+const colors=['#73deff','#bbabff','#ff91b5','#ffc16b','#a2ccff','#f7e3af','#c0dcff','#f59e87'];
+const scale=1000000000000n,target=97839416896n;
+function check(ok){if(!ok)throw new Error('Inconsistent arithmetic in the exhibit')}
+function flight(x){
+ let v=[],seen=new Set();
+ while(x!==1){
+  check(!seen.has(x)&&x>1&&x%2===1&&Number.isSafeInteger(x));seen.add(x);v.push(x);
+  x=3*x+1;while(x%2===0)x/=2
+ }
+ return v
+}
+function mass(xs){
+ let a=0n,b=1n;
+ for(let x of xs){let n=BigInt(x);a=a*n+b;b*=n}
+ return [a,b]
+}
+function error(xs){const [a,b]=mass(xs);return [a*scale-b*target,b*scale]}
+function approx([a,b],n=22){return Number(a*10n**BigInt(n)/b)/10**n}
+function diff(v){return (v<0?'−':'+')+Math.abs(v).toExponential(5)}
+const base=data.sizes[2].signatures[0].best;
+let k=5,p=9,sig=0,idx=0,current,lines;
+function draw(){
+ const largest=Math.max(...lines.map(x=>x.length)),high=Math.ceil(Math.log2(Math.max(...lines.flat()))),X=i=>39+523*i/Math.max(1,largest-1),Y=x=>190-169*Math.log2(x)/high;
+ let s='';
+ for(let i=0;i<=high;i+=4){
+  const y=Y(2**i);
+  s+='<path d="M37 '+y+'H575" stroke="#33506f"/><text x="23" y="'+(y+4)+'" font-size="13" fill="#a6bfdc" text-anchor="end">'+i+'</text>'
+ }
+ s+='<path d="M562 14V192" stroke="#8db3d8" stroke-dasharray="3 4"/>';
+ const exits=lines.map((v,j)=>[Y(v.at(-1)),j]).sort((a,b)=>a[0]-b[0]);
+ const labels=[];let h=5;
+ for(let [y,j] of exits){h=Math.max(h+21,y);labels[j]=h}
+ for(let j of lines.map((_,i)=>i).sort((a,b)=>Number(a===idx)-Number(b===idx))){
+  const row=lines[j],c=colors[j],pts=row.map((n,i)=>[X(largest-row.length+i),Y(n)]),end=pts.at(-1);
+  s+='<g data-i="'+j+'" style="cursor:pointer" opacity="'+(idx===j?1:.76)+'"><title>'+row.join(' → ')+' → 1</title>';
+  s+='<polyline points="'+pts.join(' ')+'" fill="none" stroke="'+c+'" stroke-width="'+(idx===j?3:1.7)+'" stroke-linejoin="round"/>';
+  s+='<polyline points="'+pts.join(' ')+'" fill="none" stroke="transparent" stroke-width="12"/>';
+  pts.forEach(([x,y],i)=>{s+='<circle cx="'+x+'" cy="'+y+'" r="'+(i===row.length-1?5:idx===j?3.5:2.4)+'" fill="'+c+'" stroke="#0d1e35" stroke-width=".8"/>'});
+  s+='<line x1="567" y1="'+end[1]+'" x2="581" y2="'+labels[j]+'" stroke="'+c+'"/><text x="585" y="'+(labels[j]+5)+'" font-size="16" fill="'+c+'">'+fmt(row.at(-1))+'</text></g>'
+ }
+ put('chart',s);$('chart').querySelectorAll('g').forEach(g=>g.onclick=()=>select(+g.dataset.i));
+}
+function select(j){
+ idx=j;draw();
+ const row=lines[j];
+ txt('chosen','Seed '+fmt(row[0])+' · '+row.length+(row.length===1?' visit':' visits'));
+ $('tower').href='flight-towers.html#seed='+row[0];
+ txt('visits',row.join(' → ')+' → 1');
+ $('paths').querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',i===idx))
+}
+function show(){
+ const row=data.sizes[k-3],a=row.signatures[sig];
+ current=a?a.best:row.best;
+ lines=current.seeds.map(flight);
+ const all=lines.flat(),[e,d]=error(all),hit=(e<0n?-e:e)*10n**BigInt(p)<=d;
+ check(new Set(all).size===all.length && lines.every((v,j)=>v.at(-1)===current.exits[j]));
+ check(hit===!!a?.counts[p-3]);
+ txt('pathTitle',k+' flights · '+(hit?'inside tolerance':'outside tolerance'));
+ txt('verdict',hit?'✓ Match':'No match');$('verdict').className='mono '+(hit?'sky':'rose');
+ txt('err','Error '+diff(approx([e,d])));
+ txt('mass','Combined mass '+approx(mass(all)).toFixed(15)+'. The comparison uses integer cross-products before rounding.');
+ put('paths',lines.map((v,j)=>'<button class="flight"><span style="color:'+colors[j]+'"><i></i>'+fmt(v[0])+'</span><span>'+fmt(v.at(-1))+'</span><span>'+v.length+'</span><span>'+approx(mass(v)).toFixed(7)+'</span></button>').join(''));
+ $('paths').querySelectorAll('button').forEach((b,j)=>b.onclick=()=>select(j));
+ $('sigs').querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',j===sig));
+ select(k===5&&sig===0?4:lines.reduce((best,v,i)=>v.length>lines[best].length?i:best,0))
+}
+function refresh(){
+ const row=data.sizes[k-3],j=p-3,counts=data.sizes.map(r=>r.counts[j]),top=Math.max(1,...counts);
+ $('sizes').querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.textContent===k));
+ $('eps').value=p;
+ txt('count',fmt(row.counts[j]));txt('distinct',row.signatures.filter(a=>a.counts[j]>0).length);
+ txt('add',row.signatures.length?'Alongside 21, 85 and 341':'No extra exit available');
+ put('sigs',row.signatures.map(a=>'<button><span>'+(a.exits.length===3?'These three alone':'+ '+a.exits.slice(3).map(fmt).join(' · '))+'</span><b>'+fmt(a.counts[j])+'</b></button>').join(''));
+ $('sigs').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{sig=i;show()});
+ txt('explain',k===8?'Only eight classes occur at this cutoff. Taking all eight forces 5.':k===3?'Two flights using 85 would share at least that odd state and fail the disjointness test.':'Each row counts seed sets using exactly these exits. Select a row to see its closest example, including when it misses.');
+ const out=row.outside;
+ put('outside',out?'First loss of a required exit at this size<br><b class="sun mono">ε ≈ '+Math.abs(out.error).toFixed(14)+'</b><br><small>Seeds '+out.seeds.map(fmt).join(' · ')+' omit '+[21,85,341].filter(q=>!out.exits.includes(q)).join(', ')+'.</small>':'A disjoint set of eight cannot omit any of the eight exits at this cutoff.');
+ put('tally',counts.map((v,i)=>'<button class="'+(k===i+3?'on':'')+'">'+(i+3)+' flights<b>'+fmt(v)+'</b><span class="bar"><i style="width:'+100*v/top+'%"></i></span></button>').join(''));
+ $('tally').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>size(i+3));
+ txt('read',fmt(counts.reduce((s,x)=>s+x,0))+' matching seed sets across sizes three to eight at the chosen tolerance. Each unordered set is counted once.');
+ show()
+}
+function size(n){k=n;sig=0;refresh()}
+put('sizes',range(6).map(i=>'<button>'+(i+3)+'</button>').join(''));
+$('sizes').querySelectorAll('button').forEach(b=>b.onclick=()=>size(+b.textContent));
+const supers=n=>String(n).split('').map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[+c]).join('');
+put('eps',data.powers.map(j=>'<option value="'+j+'">10⁻'+supers(j)+'</option>').join(''));
+$('eps').onchange=()=>{p=+$('eps').value;refresh()};
+$('all').onclick=()=>{p=8;refresh()};
+function family(j){
+ const q=(4**j-1)/3;
+ $('chain').querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',i+2===j));
+ let s='<b>j = '+j+' · q = '+fmt(q)+'</b><br>';
+ if(j%3===0)s+='No predecessor. Since 3 divides '+fmt(q)+', the equation 3x + 1 = 2ᵏ × '+fmt(q)+' has no solution modulo 3.';
+ else{
+  const h=q%3===1?2:1,x=(2**h*q-1)/3;
+  s+='Odd predecessors start at ('+2**h+' × '+fmt(q)+' − 1) / 3.<br><span class="sun">'+[x,4*x+1,16*x+5,64*x+21].map(fmt).join(' · ')+' …</span><br>Apply p → 4p + 1 to get the next one.'
+ }
+ put('parents',s)
+}
+put('chain',range(8).map(i=>'<button class="'+((i+2)%3?'':'single')+'">'+fmt((4**(i+2)-1)/3)+'</button>').join(''));
+$('chain').querySelectorAll('button').forEach((b,j)=>b.onclick=()=>family(j+2));
+function extend(){
+ let r=+$('more').value,q=5726623061n,extra=[];
+ for(let i=0;i<r;i++){
+  check(3n*q+1n===4n**BigInt(17+i));extra.push(q);q=4n*q+1n
+ }
+ let [e,d]=error([...base.seeds.flatMap(flight),...extra]);
+ check(e>0n && e*1000000000n<d);
+ txt('number',r+' · '+(5+r)+' flights total');
+ put('extension','<b class="sun mono">Error '+diff(approx([e,d]))+'</b><br>'+(r?'Last new seed <span class="mono">'+fmt(extra.at(-1))+'</span>':'Original five seeds · '+base.seeds.map(fmt).join(' · ')))
+}
+function sweep(){
+ const a=cutoffs[$('cut').value];txt('pcap',fmt(2**a.power-1));
+ put('margin',a.omissions.map((n,i)=>'<div><span>Without '+[21,85,341][i]+'</span><b>≤ '+n+'</b></div>').join(''));
+ txt('limit',fmt(2**(a.power-1)-1)+' starts · '+a.classes+' exit classes. Each upper bound stays below 0.096839416896, the lower edge at tolerance 0.001. The exact counts above keep the original seed limit.')
+}
+$('cut').oninput=sweep;$('more').oninput=extend;refresh();family(7);extend();sweep()
+
+</script></body></html>

@@ -89,6 +89,100 @@
         "Wall17.one_exchange",
         "Wall17.four_to_three"
       ]
+    },
+    "flight-field/Landscape.lean": {
+      "sha256": "fb3fb4181fe386c001c5beffa65c43ba7c491e93a6a3e7a1b8394e87b051983b",
+      "status": "verified",
+      "theorem_declarations": 13,
+      "dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "axiom_reports": [
+        "Landscape.same_mass",
+        "Landscape.rotation",
+        "Landscape.height_drop",
+        "Landscape.strict_drop",
+        "Landscape.round_trip",
+        "Landscape.unique",
+        "Landscape.wall_cycle",
+        "Landscape.wall_mass",
+        "Landscape.wall_collision",
+        "Landscape.words_iff",
+        "Landscape.words_distinct",
+        "Landscape.word_count"
+      ]
+    },
+    "flight-field/ExitLaw.lean": {
+      "sha256": "c4cf81a7622bca02b49b5a86a42c3e6f3fc599b5f7d58ae6c80f6bbabf8c0432",
+      "status": "verified",
+      "theorem_declarations": 28,
+      "dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "axiom_reports": [
+        "ExitLaw.exponent",
+        "ExitLaw.recurrence",
+        "ExitLaw.formula",
+        "ExitLaw.q_mod",
+        "ExitLaw.exit_iff",
+        "ExitLaw.all_predecessors",
+        "ExitLaw.parent_strict",
+        "ExitLaw.predecessors5461",
+        "ExitLaw.unique_flight",
+        "ExitLaw.intersect_iff",
+        "ExitLaw.singleton_iff",
+        "ExitLaw.infinite_class",
+        "ExitLaw.examples",
+        "ExitLaw.exit1365",
+        "ExitLaw.exit5461"
+      ]
+    },
+    "flight-field/ExitWitness.lean": {
+      "sha256": "4dfd1a9825b7cc067f1034376f6b56663ce32417e05a4fc7f4ebf695c3c54bb4",
+      "status": "verified",
+      "theorem_declarations": 21,
+      "dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "axiom_reports": [
+        "ExitWitness.never_exact",
+        "ExitWitness.separation",
+        "ExitWitness.decimal_separation",
+        "ExitWitness.flight_separation",
+        "ExitWitness.triple_hit",
+        "ExitWitness.quart1365_hit",
+        "ExitWitness.quart5461_hit",
+        "ExitWitness.both_hit",
+        "ExitWitness.shortBoth_hit",
+        "ExitWitness.extra_cert",
+        "ExitWitness.extra_bound",
+        "ExitWitness.extra17_bound",
+        "ExitWitness.arbitrary_size"
+      ]
+    },
+    "flight-field/ExitBound.lean": {
+      "sha256": "cc6ff1b595fab7c61b6eec83e4c99dc68660b71153fd8e1e137c08173dd46cb7",
+      "status": "verified",
+      "theorem_declarations": 6,
+      "dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "axiom_reports": [
+        "ExitBound.rounds_up",
+        "ExitBound.big_entry",
+        "ExitBound.prefix_bound",
+        "ExitBound.sum_bound",
+        "ExitBound.escape",
+        "ExitBound.forced"
+      ]
     }
   }
 }

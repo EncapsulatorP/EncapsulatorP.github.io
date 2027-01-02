@@ -146,7 +146,7 @@ def build_proofs() -> str:
              '<a href="../atlas/entries/recaman-finite-gaps.html">Gaps in finite runs</a></p>'),
     ])
     for result in treasure_index.lean_groups(ROOT):
-        if result["id"] not in {"lag-depth", "water-bear-ring", "zetheon-sky", "cross-spectra", "wall-17"}:
+        if result["id"] not in {"lag-depth", "water-bear-ring", "zetheon-sky", "cross-spectra", "wall-17", "flight-towers", "exit-wall"}:
             continue
         sources = [f'<a href="../{p}">{pathlib.Path(p).name}</a>' for p in result["files"]]
         verification = next(link["href"] for link in result["links"] if link["label"] == "Verification record")
