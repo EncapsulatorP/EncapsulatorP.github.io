@@ -1,0 +1,64 @@
+{
+  "lean": "4.24.0",
+  "flags": [
+    "--trust=0",
+    "-DwarningAsError=true"
+  ],
+  "modules": {
+    "finite-observation/Obstructions.lean": {
+      "sha256": "752671303e09bf59d9dc0925e0dcdf0273f2afc8bcdf9e04e6e55286cdeffa1c",
+      "status": "verified",
+      "theorem_declarations": 88,
+      "dependencies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "axiom_reports": [
+        "FlightPrecision.grid_word",
+        "FlightPrecision.observable_sharp",
+        "FlightPrecision.swap_roles",
+        "FlightPrecision.sharpness_test",
+        "FlightPrecision.shortcut_realize",
+        "FlightPrecision.shortcut_observable_sharp",
+        "FlightPrecision.shortcut_smaller_iff",
+        "FlightPrecision.shortcut_obstruction",
+        "FlightPrecision.large_twin",
+        "FlightPrecision.no_tail_predictor_with_extra",
+        "FlightPrecision.no_tail_predictor",
+        "Six.powers",
+        "Six.exact_height",
+        "Six.zero_case",
+        "Six.one_case",
+        "Six.six_sharp",
+        "Six.moving_sharp",
+        "MertensGaps.long_plateaus",
+        "MertensGaps.always_exits",
+        "MertensGaps.exit_obstruction",
+        "MertensGaps.no_eventual_jump_predictor",
+        "MertensGaps.opposite_signs",
+        "MertensGaps.many_exits",
+        "MertensGaps.distinct_waits",
+        "MertensGaps.every_wait",
+        "MertensGaps.unbounded_error",
+        "MertensGaps.aligned_flat_tile",
+        "MertensGaps.aligned_zero_step",
+        "MertensGaps.aligned_mixed_tile",
+        "MertensGaps.hilbert_tiles",
+        "MertensGaps.same_support",
+        "MertensGaps.odd_jump",
+        "MertensGaps.even_jump",
+        "MertensGaps.even_jump_iff_half",
+        "MertensGaps.eight_flat",
+        "MertensGaps.four_opens",
+        "MertensGaps.dilation_plateaus",
+        "MertensGaps.indistinguishable_support",
+        "FiniteHyperbola.hyperbola",
+        "FiniteHyperbola.inverse_iff",
+        "FiniteHyperbola.transfer_of_cancellation",
+        "FiniteHyperbola.mobius_unique",
+        "FiniteHyperbola.mertens_transfer"
+      ]
+    }
+  }
+}
